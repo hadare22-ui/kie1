@@ -6,9 +6,7 @@
 ## מה צריך לעשות פעם אחת (בחשבון שלך, כ-10 דקות)
 
 1. **חשבון Cloudflare** (חינם): https://dash.cloudflare.com/sign-up
-2. **פרויקט Pages:** Workers & Pages → Create → Pages → *Upload assets* (Direct Upload). שם הפרויקט: `kie1`.
-   מעלים פעם אחת תיקייה כלשהי (גם קובץ index.html ריק). מכאן והלאה GitHub Actions מעלה לבד.
-   הכתובת תהיה `https://kie1.pages.dev`.
+2. **פרויקט Pages:** לא צריך ליצור ידנית — הפרסום הראשון יוצר פרויקט בשם `kie1` (כתובת: `https://kie1.pages.dev`).
 3. **מפתח API:** My Profile → API Tokens → Create Token → *Custom token* → הרשאה אחת:
    `Account` · `Cloudflare Pages` · `Edit`. מעתיקים את המפתח.
 4. **Account ID:** מופיע בצד ימין בדף הבית של החשבון (Workers & Pages → Account details).
