@@ -1131,9 +1131,9 @@ async function loadFromFiles() {
 function okN(v) { return typeof v === 'number' && isFinite(v); }
 function overlayStock(t, d, M) {
   var x = M && M.tickers && M.tickers[t]; if (!x) return;
-  if (x.px && ['last', 'd1', 'w', 'm', 'ytd', 'y1'].every(function (k) { return okN(x.px[k]); })) d.px = x.px;
+  if (x.px && okN(x.px.last)) { var px = Object.assign({}, d.px || {}); Object.keys(x.px).forEach(function (k) { if (okN(x.px[k])) px[k] = x.px[k]; }); if (['last', 'd1', 'w', 'm', 'ytd', 'y1'].every(function (k) { return okN(px[k]); })) d.px = px; }
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
-  if (x.cd && x.cd.length > 20) d.cd = x.cd;
+  if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
   if (x.pxDate && 'pxDate' in d) d.pxDate = x.pxDate;
 }
 function overlayBonds(B, R) {
