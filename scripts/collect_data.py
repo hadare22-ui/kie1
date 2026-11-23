@@ -83,25 +83,29 @@ def close_on_or_before(rows, day):
 
 
 def price_block(rows, candles_days):
+    """מניה שהונפקה לאחרונה: שדות שנופלים לפני יום המסחר הראשון (w/m/ytd/y1) לא נכתבים, והמעטפת משאירה בהם את הערך מ-content/."""
     last = rows[-1]
-    prev = rows[-2]
     d = last[0]
+    first = rows[0][0]
     one_year = d - dt.timedelta(days=365)
     w52 = [r for r in rows if r[0] > one_year]
-    prev_year_end = dt.date(d.year - 1, 12, 31)
-    return {
-        "px": {
-            "last": r2(last[4]),
-            "d1": r2((last[4] / prev[4] - 1) * 100),
-            "w": r2(close_on_or_before(rows, d - dt.timedelta(days=7))),
-            "m": r2(close_on_or_before(rows, d - dt.timedelta(days=30))),
-            "ytd": r2(close_on_or_before(rows, prev_year_end)),
-            "y1": r2(close_on_or_before(rows, one_year)),
-        },
+    px = {"last": r2(last[4])}
+    if len(rows) >= 2:
+        px["d1"] = r2((last[4] / rows[-2][4] - 1) * 100)
+    for k, day in (("w", d - dt.timedelta(days=7)), ("m", d - dt.timedelta(days=30)),
+                   ("ytd", dt.date(d.year - 1, 12, 31)), ("y1", one_year)):
+        if day >= first:
+            px[k] = r2(close_on_or_before(rows, day))
+    out = {
+        "px": px,
         "w52": [r2(min(r[3] for r in w52)), r2(max(r[2] for r in w52))],
-        "cd": [[dm(r[0]), r2(r[1]), r2(r[2]), r2(r[3]), r2(r[4]), r[5]] for r in rows[-candles_days:]],
         "pxDate": dmy(d),
     }
+    if candles_days:
+        out["cd"] = [[dm(r[0]), r2(r[1]), r2(r[2]), r2(r[3]), r2(r[4]), r[5]] for r in rows[-candles_days:]]
+    if first > one_year:
+        out["listed"] = dmy(first)
+    return out
 
 
 def collect_stocks(cfg):
@@ -110,7 +114,7 @@ def collect_stocks(cfg):
         sym = spec.get("symbol", t)
         try:
             rows = history(sym)
-            if len(rows) < 30:
+            if len(rows) < 2:
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
             out[t] = price_block(rows, cfg.get("candles_days", 66))
         except Exception as e:  # noqa: BLE001 — כל כישלון נאסף ומכשיל את כל הריצה
