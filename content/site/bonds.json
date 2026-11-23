@@ -1,0 +1,1026 @@
+{
+ "asof": "20–23.11.2026",
+ "companies": [
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": 97.85,
+     "coupon": 2.875,
+     "maturity": "04/2033",
+     "name": "2.875% להמרה 2033",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 3.7,
+     "spread_bp": null,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Prices-Upsized-3-7-Billion-Convertible-Senior-Notes-Offering/default.aspx",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": 119.6,
+     "coupon": 1.75,
+     "maturity": "10/2032",
+     "name": "1.75% להמרה 2032",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 3.5,
+     "spread_bp": null,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Prices-Upsized-3-5-Billion-Convertible-Senior-Notes-Offering/default.aspx",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 9.625,
+     "maturity": "07/2032",
+     "name": "9.625% בכירה 2032 בדולר",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 1.25,
+     "spread_bp": null,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Pricing-of-1-25-Billion-of-Senior-Notes-and-2-Billion-of-Senior-Notes",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 8.5,
+     "maturity": "07/2032",
+     "name": "8.500% בכירה 2032 באירו, 2 מיליארד €",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Pricing-of-1-25-Billion-of-Senior-Notes-and-2-Billion-of-Senior-Notes",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": null,
+     "maturity": null,
+     "name": "מסגרת אשראי 5.0 מגובת מעבדים, ריבית בסיס דולרית + 4.50%, כ-5.5 שנים",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 3.1,
+     "spread_bp": 450,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-מעבדים גרפיים-Backed-Financing/default.aspx",
+     "type": "מובטחת",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": null,
+     "maturity": null,
+     "name": "מסגרת אשראי 4.0 מגובת מעבדים (דירוג השקעה)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 8.5,
+     "spread_bp": null,
+     "src": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-מעבדים גרפיים-Backed-Financing/default.aspx",
+     "type": "מובטחת",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 2 2026",
+    "cash_bn": 5.524,
+    "net_bn": 46.029,
+    "src": "https://stockanalysis.com/stocks/crwv/financials/balance-sheet/?p=quarterly",
+    "total_bn": 51.613
+   },
+   "events": [
+    [
+     "10.04.2026",
+     "תמחור אג\"ח להמרה 1.75% 2032 בהיקף 3.5 מיליארד דולר, מחיר המרה כ-119.60 דולר"
+    ],
+    [
+     "18.05.2026",
+     "סגירת מסגרת אשראי 5.0 בהיקף 3.1 מיליארד דולר, ריבית הבסיס הדולרית + 4.50%, דירוג Ba2 (מודי'ס) ו-BB+ (פיץ') למסגרת"
+    ],
+    [
+     "11.06.2026",
+     "תמחור אג\"ח בכירות 9.625% 2032 בהיקף 1.25 מיליארד דולר ואג\"ח 8.500% 2032 באירו"
+    ],
+    [
+     "18.09.2026",
+     "תמחור אג\"ח להמרה 2.875% 2033 בהיקף 3.7 מיליארד דולר, מחיר המרה כ-97.85 דולר (פרמיה 22.5%)"
+    ]
+   ],
+   "he": "קורוויב",
+   "note": "קורוויב ממנת את הצמיחה בחוב נטו של כ-46 מיליארד דולר, שרובו מסגרות מובטחות בשרתי מעבדים גרפיים, לצד אג\"ח בכירות בקופון של 8.5%–9.6%, כלומר עלות הון של חברת תשואה גבוהה ותלות מתמשכת בשוקי האשראי למחזור. אג\"ח להמרה בהיקף 7.2 מיליארד דולר במחירי המרה של 98–120 דולר יוצרות דילול פוטנציאלי משמעותי אם המניה תעלה, ולכן הן בפועל גיוס הון עצמי נדחה.",
+   "rating": {
+    "date": "18.05.2026",
+    "fitch": "BB+ (למסגרת אשראי 5.0)",
+    "moodys": "Ba2 (למסגרת אשראי 5.0)",
+    "outlook": null,
+    "sp": null,
+    "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-3-1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-מעבדים גרפיים-Backed-Financing/default.aspx"
+   },
+   "t": "CRWV",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": 313.46,
+     "coupon": 0.5,
+     "maturity": "02/2030",
+     "name": "0.50% להמרה 2030",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 3,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-5-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": 324.65,
+     "coupon": 4.5,
+     "maturity": "02/2034",
+     "name": "4.50% להמרה 2034",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 2,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-5-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": 183.22,
+     "coupon": 1.25,
+     "maturity": "03/2031",
+     "name": "1.250% להמרה 2031",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 2.25,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-4-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": 180.31,
+     "coupon": 2.625,
+     "maturity": "03/2033",
+     "name": "2.625% להמרה 2033",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 1.75,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-4-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 2,
+     "maturity": "2029",
+     "name": "2.00% להמרה 2029 (400 מיליון דולר הוחלפו במניות באוג' 2026)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-5-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 3,
+     "maturity": "2031",
+     "name": "3.00% להמרה 2031 (400 מיליון דולר הוחלפו במניות באוג' 2026)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://nebius.com/newsroom/nebius-group-announces-pricing-of-upsized-private-offering-of-5-0-billion-of-convertible-senior-notes",
+     "type": "להמרה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 2026",
+    "cash_bn": 7.426,
+    "net_bn": 8.671,
+    "src": "https://stockanalysis.com/stocks/nbis/financials/balance-sheet/?p=quarterly",
+    "total_bn": 16.097
+   },
+   "events": [
+    [
+     "18.03.2026",
+     "תמחור אג\"ח להמרה בהיקף 4.0 מיליארד דולר: 1.250% 2031 ו-2.625% 2033"
+    ],
+    [
+     "19.08.2026",
+     "תמחור אג\"ח להמרה בהיקף 5.0 מיליארד דולר: 0.50% 2030 ו-4.50% 2034, והחלפת 800 מיליון דולר מסדרות 2029 ו-2031 בכ-15.8 מיליון מניות"
+    ]
+   ],
+   "he": "נביוס",
+   "note": "נביוס ממנת את בניית מרכזי הנתונים כמעט רק באג\"ח להמרה בקופון נמוך, כך שעלות הריבית השוטפת זולה אבל המחיר האמיתי הוא דילול: מעל 9 מיליארד דולר בהמרה במחירים של 180–325 דולר, וההחלפה של 2026 כבר הוסיפה כ-15.8 מיליון מניות. עם מזומן של כ-7.4 מיליארד דולר מול חוב של כ-16 מיליארד, סיכון המחזור נמוך עד 2029, והשאלה המרכזית היא אם המניה תחצה את מחירי ההמרה.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "NBIS",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": null,
+     "coupon": 4.55,
+     "maturity": "06/2029",
+     "name": "4.550% 2029",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.75,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1168165/000110465926060293/tm2614164-2_424b2.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 4.8,
+     "maturity": "01/2032",
+     "name": "4.800% 2032",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.6,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1168165/000110465926060293/tm2614164-2_424b2.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 5.3,
+     "maturity": "06/2036",
+     "name": "5.300% 2036",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.85,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1168165/000110465926060293/tm2614164-2_424b2.htm",
+     "type": "בכירה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 2026 (30.09.2026)",
+    "cash_bn": 0.603,
+    "net_bn": 22.784,
+    "src": "https://stockanalysis.com/stocks/ceg/financials/balance-sheet/?p=quarterly",
+    "total_bn": 23.387
+   },
+   "events": [
+    [
+     "12.05.2026",
+     "חברת הבת קונסטליישן אנרג׳י ג׳נריישן תמחרה אג״ח בכירות ב-2.2 מיליארד $ (2029/2032/2036) לפירעון אשראי קצר ונייר ערך מסחרי."
+    ]
+   ],
+   "he": "קונסטליישן",
+   "note": "קונסטליישן היא הממונפת בקבוצה, עם חוב נטו של כ-22.8 מיליארד דולר ומזומן של 0.6 מיליארד בלבד, והיא מממנת חוב קצר בהנפקות ארוכות. הקופונים של 4.55%-5.3% מעידים על דירוג השקעה סביר, אבל עליית ריבית או עיכוב בחוזי חשמל ל-בינה מלאכותית ישפיעו גם על האג\"ח וגם על המניה.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "CEG",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": null,
+     "coupon": 5.05,
+     "maturity": "07/2027",
+     "name": "5.050% 2027",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526003525/d917883d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 3.9,
+     "maturity": "08/2027",
+     "name": "וי-אם-וור 3.900% 2027",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526003525/d917883d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 4.15,
+     "maturity": "02/2028",
+     "name": "4.150% 2028",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526003525/d917883d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 4.11,
+     "maturity": "09/2028",
+     "name": "4.110% 2028",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526003525/d917883d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 שנ״כ 26 (02.08.2026)",
+    "cash_bn": 23.975,
+    "net_bn": 35.444,
+    "src": "https://stockanalysis.com/stocks/avgo/financials/balance-sheet/?p=quarterly",
+    "total_bn": 59.419
+   },
+   "events": [
+    [
+     "06.01.2026",
+     "הנפקת ארבע סדרות אג״ח בכירות למחזור פירעונות 2027–2028 (כולל 3.900% 2027 של וי-אם-וור); קרן החוב עמדה על 67.1 מיליארד $ ב-02.11.2025."
+    ]
+   ],
+   "he": "ברודקום",
+   "note": "ברודקום נושאת חוב נטו של כ-35 מיליארד דולר בעקבות רכישת וי-אם-וור, אבל היא ממחזרת באופן שוטף את פירעונות 2027-2028 לטווחים ארוכים, מה שמעיד על גישה נוחה לשוק החוב. סיכון האשראי מתון כל עוד תזרים הבינה המלאכותית נמשך, אך המינוף הופך את המניה לרגישה יותר מבנות-ענף נטולות חוב.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "AVGO",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": 194.97,
+     "coupon": 0,
+     "maturity": "11/2030",
+     "name": "0% להמרה 2030",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 2.2,
+     "spread_bp": null,
+     "src": "https://www.bloomenergy.com/news/bloom-energy-corporation-prices-upsized-2-2-billion-convertible-senior-notes-offering/",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 3,
+     "maturity": "2029",
+     "name": "3.00% ירוקה להמרה 2029 (יתרה לאחר החלפת 443.1 מיליון דולר)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.bloomenergy.com/news/bloom-energy-corporation-prices-upsized-2-2-billion-convertible-senior-notes-offering/",
+     "type": "להמרה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 3,
+     "maturity": "2028",
+     "name": "3.00% ירוקה להמרה 2028 (יתרה לאחר החלפת כ-532.8 מיליון דולר)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": null,
+     "spread_bp": null,
+     "src": "https://www.bloomenergy.com/news/bloom-energy-corporation-prices-upsized-2-2-billion-convertible-senior-notes-offering/",
+     "type": "להמרה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 2026",
+    "cash_bn": 2.487,
+    "net_bn": 0.29989,
+    "src": "https://stockanalysis.com/stocks/be/financials/balance-sheet/?p=quarterly",
+    "total_bn": 2.787
+   },
+   "events": [],
+   "he": "בלום אנרג׳י",
+   "note": "בלום אנרג'י החליפה ב-2025 חוב בקופון 3% באג\"ח להמרה בריבית אפס עד 2030, כך שעלות המימון כמעט אפסית והחוב נטו זניח (כ-0.3 מיליארד דולר). המחיר הוא דילול: מחיר ההמרה של כ-195 דולר נמוך בהרבה מרמות המניה בשנה האחרונה, ולכן סביר שהסדרה תומר במניות ולא תיפרע במזומן.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "BE",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": 9.45,
+     "coupon": 1.25,
+     "maturity": "03/2029",
+     "name": "1.25% להמרה 2029",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.75,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000039/march52024pricingsofipress.htm",
+     "type": "להמרה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 2 2026",
+    "cash_bn": 3.126237,
+    "net_bn": 0.17,
+    "src": "https://www.sec.gov/Archives/edgar/data/0001818874/000181887426000054/sofi-20260630.htm",
+    "total_bn": 3.300544
+   },
+   "events": [],
+   "he": "סופי",
+   "note": "רוב החוב של סופיי הוא מימון מחסן ואיגוח של תיק ההלוואות, שממומן בעיקר בפיקדונות הבנק, ולכן סיכון המחזור ברמת החברה נמוך יחסית; החוב הכולל עלה לכ-3.3 מיליארד דולר ביוני 2026 מול כ-1.8 מיליארד בסוף 2025. אג\"ח 2029 בקופון 1.25% במחיר המרה של כ-9.45 דולר עמוק בתוך הכסף, כלומר דילול כמעט ודאי ולא פירעון במזומן.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "SOFI",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": "החוב המימוני היחיד הוא אג״ח להמרה של 2 מיליארד $; שאר ההתחייבויות (כ-22.6 מיליארד $) הן תפעוליות של הברוקר",
+   "bonds": [
+    {
+     "conv_price": 174.42,
+     "coupon": 0,
+     "maturity": "10/2029",
+     "name": "0.00% להמרה 2029 (מנגנון תקרת דילול עד כ-237.85 דולר)",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 2,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000074/projectcatalyst-pricingp.htm",
+     "type": "להמרה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 2026",
+    "cash_bn": 5.829,
+    "net_bn": -2.277,
+    "src": "https://stockanalysis.com/stocks/hood/financials/balance-sheet/?p=quarterly",
+    "total_bn": null
+   },
+   "events": [
+    [
+     "22.06.2026",
+     "תמחור הנפקה פרטית של אג\"ח להמרה 0% 2029 בהיקף 2.0 מיליארד דולר, מחיר המרה כ-174.42 דולר, עם מנגנון תקרת דילול עד כ-237.85 דולר"
+    ]
+   ],
+   "he": "רובינהוד",
+   "note": "ה\"חוב\" של רובינהוד (כ-22.6 מיליארד דולר) הוא ברובו התחייבויות תפעוליות של הברוקר כמו השאלת ניירות ומימון מרג'ין, ולא חוב מימוני, והחברה במצב מזומן נטו. אג\"ח 2029 בריבית אפס היא הגיוס המימוני היחיד, ועסקת ה-מנגנון תקרת דילול מגבילה את הדילול עד כ-238 דולר למניה, כך שעלות ההון בפועל נמוכה מאוד.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "HOOD",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 4 שנ״כ 26 (27.09.2026)",
+    "cash_bn": 7.681,
+    "net_bn": 7.431,
+    "src": "https://stockanalysis.com/stocks/qcom/financials/balance-sheet/?p=quarterly",
+    "total_bn": 15.112
+   },
+   "events": [
+    [
+     "31.07.2026",
+     "רכישת מודולר מומנה בכ-17.8 מיליון מניות, בלי חוב חדש."
+    ]
+   ],
+   "he": "קוואלקום",
+   "note": "לקוואלקום חוב נטו צנוע של כ-7.4 מיליארד דולר ביחס לתזרים שלה, והרכישות האחרונות מומנו במניות ולא בחוב. האג\"ח לא מאותתות על סיכון. הסיכון במניה הוא עסקי: תלות באפל ובשוק הסמארטפונים.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "QCOM",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [
+    {
+     "conv_price": null,
+     "coupon": 4.125,
+     "maturity": "2028",
+     "name": "4.125% 2028",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.85,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526071600/d92394d424b5.htm",
+     "type": "מובטחת",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 4.85,
+     "maturity": "03/2036",
+     "name": "4.850% 2036",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.6,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526071600/d92394d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 5.65,
+     "maturity": "03/2046",
+     "name": "5.650% 2046",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.5,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526071600/d92394d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    },
+    {
+     "conv_price": null,
+     "coupon": 5.95,
+     "maturity": "03/2066",
+     "name": "5.950% 2066",
+     "price": null,
+     "pxDate": null,
+     "size_bn": 0.5,
+     "spread_bp": null,
+     "src": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526071600/d92394d424b5.htm",
+     "type": "בכירה",
+     "ytm": null
+    }
+   ],
+   "debt": {
+    "asof": "רבעון 3 2026 (30.09.2026)",
+    "cash_bn": 3.712,
+    "net_bn": -0.355,
+    "src": "https://stockanalysis.com/stocks/vrt/financials/balance-sheet/?p=quarterly",
+    "total_bn": 3.357
+   },
+   "events": [
+    [
+     "23.02.2026",
+     "תמחור אג״ח בכירות לא מובטחות ב-2.1 מיליארד $ (2036/2046/2056/2066, כולל 5.800% 2056 בהיקף 0.5 מיליארד $) לפירעון מלא של הלוואת הטווח המובטחת."
+    ],
+    [
+     "01.09.2026",
+     "הסכם לרכישת יוטיליטי אינוביישן בכ-1.45 מיליארד $ מראש ועד 1.15 מיליארד $ תשלום מותנה, ממקורות עצמיים בלי חוב חדש."
+    ]
+   ],
+   "he": "ורטיב",
+   "note": "ורטיב עברה ב-2026 מחוב מובטח (הלוואת טווח) לאג\"ח לא מובטחות עד 2066, צעד שבדרך כלל מתאפשר רק לחברה ששוק החוב רואה בה סיכון השקעה. עם מזומן נטו קל ורכישה שממומנת ממקורות עצמיים, האג\"ח משדרות סיכון אשראי נמוך בהרבה מהתנודתיות של המניה.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "VRT",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 1 שנ״כ 27 (30.09.2026)",
+    "cash_bn": 64.509,
+    "net_bn": -29.028,
+    "src": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+    "total_bn": 35.481
+   },
+   "events": [
+    [
+     "רבעון 3 2026",
+     "פרעה 4.85 מיליארד $ של חוב ביולי–ספטמבר בלי הנפקה חדשה; החלויות השוטפות ירדו מ-9.2 ל-4.4 מיליארד $."
+    ]
+   ],
+   "he": "מיקרוסופט",
+   "note": "למיקרוסופט קופת מזומנים (64.5 מיליארד דולר) שגדולה בהרבה מחוב האג\"ח (35.5 מיליארד), והיא פורעת חוב בלי לגייס חדש, כך שהסיכון האשראי זניח. האג\"ח שלה הן תחליף אג\"ח ממשלתית יותר מאשר אינדיקטור לסיכון במניה, שתלויה בעיקר בתשואת ההשקעה ב-בינה מלאכותית.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "MSFT",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 3 2026 (30.09.2026)",
+    "cash_bn": 4016.98,
+    "net_bn": -3198.6,
+    "src": "https://stockanalysis.com/stocks/tsm/financials/balance-sheet/?p=quarterly",
+    "total_bn": 818.38
+   },
+   "events": [],
+   "he": "טי-אס-אם-סי",
+   "note": "ל-טי-אס-אם-סי מזומנים נטו של כ-3.2 טריליון דולר טייוואני, כמעט פי חמישה מהחוב, כך שסיכון האשראי זניח. החוב משמש בעיקר למימון זול של ההשקעות ההוניות, והסיכון במניה הוא גאופוליטי ותפעולי ולא פיננסי.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "TSM",
+   "unit": "מיליארד דולר טייוואני"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 3 2026 (30.09.2026)",
+    "cash_bn": 114460,
+    "net_bn": -98661,
+    "src": "https://stockanalysis.com/quote/krx/000660/financials/balance-sheet/?p=quarterly",
+    "total_bn": 15799
+   },
+   "events": [],
+   "he": "אס-קיי הייניקס",
+   "note": "לאס-קיי הייניקס מזומנים נטו של כ-98.7 טריליון וון אחרי גל רווחי הזיכרון המהיר, היפוך חד מהמינוף של 2023. החוב שלה כבר לא מהווה סיכון, ולכן הסיכון במניה הוא תנודתיות מחזור הזיכרון ולא יכולת הפירעון.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "000660",
+   "unit": "מיליארד וון"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 1 שנ״כ 27 (02.10.2026)",
+    "cash_bn": 5.206,
+    "net_bn": -5.005,
+    "src": "https://stockanalysis.com/stocks/sndk/financials/balance-sheet/?p=quarterly",
+    "total_bn": 0.201
+   },
+   "events": [
+    [
+     "04.03.2026",
+     "פירעון מלא של הלוואת הטווח (2.0 מיליארד $) ממזומנים."
+    ],
+    [
+     "רבעון 3 2026",
+     "מסגרת האשראי המתחדשת (1.5 מיליארד $, לא מנוצלת) הוארכה מ-21.02.2030 ל-09.09.2031."
+    ]
+   ],
+   "he": "סאנדיסק",
+   "note": "סנדיסק פרעה את כל הלוואת הטווח של 2 מיליארד דולר כבר במרץ 2026, ואין לה אג\"ח או חוב להמרה במחזור, כך שאין בכלל שוק אג\"ח שממנו אפשר לקרוא את סיכון האשראי. הסיכון במניה הוא מחזורי בלבד, כלומר מחירי זיכרון פלאש.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "SNDK",
+   "unit": "מיליארד $"
+  },
+  {
+   "basis": null,
+   "bonds": [],
+   "debt": {
+    "asof": "רבעון 2 2026",
+    "cash_bn": 1.384,
+    "net_bn": -1.343,
+    "src": "https://stockanalysis.com/stocks/onds/financials/balance-sheet/?p=quarterly",
+    "total_bn": 0.0411
+   },
+   "events": [],
+   "he": "אונדס",
+   "note": "לאונדס חוב זניח של כ-41 מיליון דולר מול מזומן והשקעות קצרות של כ-1.38 מיליארד דולר, וללא סדרת אג\"ח או אג\"ח להמרה מהותית במחזור. המשמעות למניה: אין כמעט סיכון מחזור ועלות חוב, והסיכון לבעלי המניות הוא דילול מגיוסי הון עצמי ולא מנטל החוב.",
+   "rating": {
+    "date": null,
+    "fitch": null,
+    "moodys": null,
+    "outlook": null,
+    "sp": null,
+    "url": null
+   },
+   "t": "ONDS",
+   "unit": "מיליארד $"
+  }
+ ],
+ "credit": {
+  "asof": "19.11.2026",
+  "hy_chg1m": 19,
+  "hy_oas_bp": 352,
+  "ig_chg1m": 7,
+  "ig_oas_bp": 94,
+  "note": "המרווחים מתרחבים: בתשואה גבוהה עלה המרווח מ-323 נ״ב ב-13.11 ל-352 נ״ב ב-19.11 — חמישה ימי התרחבות ברצף — ובדירוג השקעה ל-94 נ״ב (פרד). זו התרחבות של 19 ו-7 נ״ב בחודש, בעיקר סביב חוב הבינה המלאכותית והניאו-קלאוד. המרווחים עדיין צרים מבחינה היסטורית, אבל הכיוון התהפך: שוק האשראי מתחיל לתמחר את הסיכון שהמניות כבר מתמחרות.",
+  "src": [
+   [
+    "FRED – ICE BofA US Corporate OAS (BAMLC0A0CM)",
+    "https://fred.stlouisfed.org/data/BAMLC0A0CM"
+   ],
+   [
+    "FRED – ICE BofA US High Yield OAS (BAMLH0A0HYM2)",
+    "https://fred.stlouisfed.org/data/BAMLH0A0HYM2"
+   ]
+  ]
+ },
+ "global": [
+  [
+   "ארה״ב",
+   4.92,
+   null,
+   "סגירת 20.11 (משרד האוצר האמריקאי): ‎−23 נ״ב בשבוע בבריחה מסיכון, ועדיין העקום הגבוה בעולם המפותח."
+  ],
+  [
+   "בריטניה",
+   5.22,
+   null,
+   "23.11 (טריידינג-אקונומיקס): כ-10 נ״ב פחות משבוע קודם — הירידה השבועית החמישית בשישה שבועות, אבל עדיין מהגבוהות בעולם המפותח, עם אינפלציה של 3.6% וריבית 4.00%."
+  ],
+  [
+   "צרפת",
+   4.83,
+   null,
+   "23.11 (טריידינג-אקונומיקס): המרווח מול גרמניה כ-151 נ״ב — ביטוי למשבר התקציב והפוליטיקה."
+  ],
+  [
+   "איטליה",
+   4.39,
+   null,
+   "23.11 (טריידינג-אקונומיקס): ירידה מכ-4.5% בשבוע שעבר; נמוכה מצרפת למרות חוב גבוה יותר."
+  ],
+  [
+   "ישראל",
+   4.22,
+   null,
+   "סגירת 20.11 (טריידינג-אקונומיקס): כ-70 נ״ב מתחת לארה״ב."
+  ],
+  [
+   "גרמניה",
+   3.29,
+   null,
+   "23.11 (טריידינג-אקונומיקס): ירדה מכ-3.40% ב-19.11 בבריחה לאג״ח; עוגן התשואות באירופה."
+  ],
+  [
+   "יפן",
+   2.79,
+   null,
+   "23.11 (טריידינג-אקונומיקס): ירידה רביעית ברציפות ביום שישי לכ-2.8%, אחרי כ-2.88% ב-16.11; הנורמליזציה של בנק יפן מחזיקה את הרצפה גבוהה."
+  ],
+  [
+   "סין",
+   1.6,
+   null,
+   "סגירת 20.11 (טריידינג-אקונומיקס): ליד השפל ההיסטורי — עדות ללחצים דפלציוניים, בניגוד לכיוון של ארה״ב."
+  ]
+ ],
+ "houses": [
+  [
+   "ג׳יי-פי מורגן — בנקאות פרטית",
+   "תשואת אוצר ל-10 שנים: 5.0% (±25 נ״ב) לסוף 2027. ריבית הפד: 4.38%. צפויות עוד כ-50 נ״ב העלאות בחצי השנה הקרובה, עם שיא תשואות סביב רבעון 1 של 2027",
+   "11.2026",
+   "https://privatebank.jpmorgan.com/content/dam/jpm-pb-aem/global/en/documents/the-november-view.pdf"
+  ]
+ ],
+ "il": {
+  "asof": "תשואות שוק 20–23.11 (טריידינג-אקונומיקס, אינבסטינג, מדדי תל-גוב)",
+  "boi": {
+   "next": "23.11.2026",
+   "note": "ב-21.10 הריבית הושארה ללא שינוי, פה אחד, כשהאינפלציה מעט מתחת לאמצע היעד. מדד אוקטובר (1.1% שנתי) תומך בהורדה, אבל פיחות השקל לשפל של כמעט שנה מקשה על הורדה כבר ב-23.11.",
+   "rate": "3.25%"
+  },
+  "cpi": [
+   [
+    "צמוד 5–10 שנים (מדד תל-גוב)",
+    2.09
+   ],
+   [
+    "צמוד 10+ שנים (מדד תל-גוב)",
+    2.64
+   ]
+  ],
+  "curve": [
+   [
+    "2 שנים",
+    3.42,
+    null
+   ],
+   [
+    "5 שנים",
+    3.87,
+    null
+   ],
+   [
+    "10 שנים",
+    4.22,
+    null
+   ]
+  ],
+  "note": "תשואת ה-10 שנים השקלית (4.22% ב-20.11) נמוכה בכ-70 נ״ב מזו של ארה״ב, והאינפלציה הגלומה בטווחים הבינוניים כ-1.8%–2.0% — מתחת לאמצע היעד. השקל נחלש ב-20.11 ל-3.326 לדולר (+1.34% ביום; בנק ישראל) על רקע הבריחה מסיכון, וזה השיקול המרכזי נגד הורדת ריבית מהירה.",
+  "spread10y_vs_us_bp": -70,
+  "src": [
+   [
+    "Bizportal – השוק מתמחר אינפלציה של 1.9% (10.11.2026)",
+    "https://www.bizportal.co.il/calculators/news/article/20047944"
+   ],
+   [
+    "Bizportal – תשואות האג\"ח בעולם יורדות (06.11.2026)",
+    "https://www.bizportal.co.il/globalmarkets/news/article/20047529"
+   ],
+   [
+    "Bank of Israel – Interest rate decision, October 2026",
+    "https://www.boi.org.il/media/h1bl2ng2/october-2026.pdf"
+   ],
+   [
+    "Bank of Israel – Interest rate announcement dates 2026",
+    "https://www.boi.org.il/en/economic-roles/monetary-policy/interest-rate-announcement-dates-2026/"
+   ],
+   [
+    "Globes – Shekel at weakest against dollar for nearly a year (18.11.2026)",
+    "https://en.globes.co.il/en/article-shekel-at-weakest-against-dollar-for-nearly-a-year-1001563968"
+   ]
+  ],
+  "usdIls": 3.326,
+  "usdIlsDate": "20.11"
+ },
+ "impact": [
+  [
+   "ניאו-קלאוד (קורוויב, נביוס)",
+   "רגישות הגבוהה ביותר לתשואות ולמרווחים: הצמיחה ממומנת בחוב ובאג״ח להמרה, ועלייה של 50 נ״ב במרווח התשואה הגבוהה מתורגמת ישירות לעלות המחזור של קורוויב.",
+   "neg"
+  ],
+  [
+   "חשמל (קונסטליישן, בלום)",
+   "קונסטליישן ממונפת אבל בדירוג השקעה ובחוזים ארוכים — רגישה לתשואה הארוכה דרך המכפיל; בלום כמעט בלי חוב נטו, והאג״ח להמרה שלה בריבית אפס.",
+   "warn"
+  ],
+  [
+   "שבבים (ברודקום, טי-אס-אם-סי, הייניקס, קוואלקום, סאנדיסק)",
+   "מאזנים חזקים; ההשפעה של התשואות עוברת דרך המכפילים ולא דרך עלות החוב. ברודקום היחידה עם חוב נטו מהותי, והיא ממחזרת בקלות.",
+   "acc"
+  ],
+  [
+   "פינטק (סופי, רובינהוד)",
+   "לסופי, כבנק, ריבית גבוהה מרחיבה את מרווח הריבית אבל מעלה סיכון אשראי בתיק ההלוואות; לרובינהוד ריבית גבוהה מגדילה הכנסות ריבית על יתרות לקוחות.",
+   "warn"
+  ],
+  [
+   "מיקרוסופט וורטיב",
+   "מזומן נטו — מגן יחסי. מיקרוסופט פורעת חוב בלי לגייס חדש; ורטיב עברה לאג״ח לא מובטחות עד 2066, סימן לאמון של שוק החוב.",
+   "pos"
+  ]
+ ],
+ "takeaways": [
+  "העקום האמריקאי ירד בחדות בשבוע של המכירה במניות: תשואת 10 השנים נסגרה ב-20.11 ב-4.92% (‎−23 נ״ב בשבוע) והשנתיים ב-4.63% (‎−25 נ״ב), בבריחה לאג״ח — למרות שהשוק עדיין מתמחר העלאת ריבית בדצמבר (משרד האוצר האמריקאי). לתיק של מניות צמיחה זו הקלה חלקית בלבד: התשואה הריאלית ל-10 שנים עדיין כ-2.9%, והירידה בתשואות נובעת מפחד ולא מהקלה מוניטרית.",
+  "מרווחי האשראי התרחבו (דירוג השקעה 94 נ״ב, תשואה גבוהה 352 נ״ב ב-19.11 — 29 נ״ב יותר משבוע קודם), בעיקר סביב חוב הבינה המלאכותית. החוליה החשופה בתיק היא קורוויב: חוב נטו של כ-46 מיליארד $ ואג״ח בכירות בקופון 8.5%–9.6% — עלות הון של חברת תשואה גבוהה, שכל התרחבות מרווחים מייקרת לה את המחזור.",
+  "אג״ח להמרה הן בפועל הון עצמי נדחה: אצל סופי מחיר ההמרה (9.45$) נמוך בהרבה מהמניה — דילול כמעט ודאי; אצל בלום הוא קרוב (195$); ואצל קורוויב ונביוס מחירי ההמרה רחוקים מעל המחיר, כך שהן מתנהגות כחוב שיצטרך להיפרע או להתגלגל.",
+  "רוב התיק במצב מזומן נטו — מיקרוסופט, טי-אס-אם-סי, הייניקס, סאנדיסק, ורטיב ואונדס — ולכן הסיכון בהן עסקי ולא פיננסי. המינוף מרוכז בשלוש: קורוויב, קונסטליישן (כ-22.8 מיליארד $ חוב נטו) וברודקום (כ-35 מיליארד $ אחרי וי-אם-וור)."
+ ],
+ "us": {
+  "asof": "20.11.2026",
+  "breakeven10y": 2.15,
+  "curve": [
+   [
+    "3 ח׳",
+    4.32,
+    0,
+    6,
+    65
+   ],
+   [
+    "2 שנים",
+    4.63,
+    -25,
+    -16,
+    116
+   ],
+   [
+    "5 שנים",
+    4.71,
+    -27,
+    -23,
+    98
+   ],
+   [
+    "10 שנים",
+    4.92,
+    -23,
+    -20,
+    74
+   ],
+   [
+    "30 שנים",
+    5.31,
+    -16,
+    -11,
+    47
+   ]
+  ],
+  "fed": {
+   "next": "09.12.2026",
+   "note": "ב-28.10 הריבית הושארה ללא שינוי ברוב של 10 מול 2 (קוק והאמאק העדיפו העלאה של 25 נ״ב). הפרוטוקול שפורסם ב-18.11 הראה שכמעט כל החברים צופים העלאות נוספות, ושני משתתפים העלו אפשרות ליותר מ-25 נ״ב בדצמבר; וולר תומך בחצי אחוז (ביזפורטל, כלכליסט). לפי הפד-ווטש החוזים מתמחרים העלאה ב-09.12 בסיכוי של כ-95% (יאהו פייננס, 20.11). למרות זאת, בשבוע שהסתיים ב-20.11 ירדו התשואות בחדות — השנתיים ב-25 נ״ב וה-10 שנים ב-23 נ״ב — כשהמכירה במניות דחפה כסף לאג״ח (משרד האוצר האמריקאי).",
+   "rate": "3.75%–4.00%"
+  },
+  "real10y": 2.88,
+  "spread2s10s_bp": 29,
+  "src": [
+   [
+    "US Treasury – Daily Par Yield Curve Rates 2026 (CSV)",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp=&field_tdr_date_value=2026&amp=&page=&amp=&_format=csv"
+   ],
+   [
+    "US Treasury – Daily Par Yield Curve Rates 2025 (CSV, 31.12.2025 base)",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv"
+   ],
+   [
+    "FRED – DFII10 (10Y TIPS, 17.11.2026)",
+    "https://fred.stlouisfed.org/series/DFII10"
+   ],
+   [
+    "FRED – T10YIE (10Y breakeven, 18.11.2026)",
+    "https://fred.stlouisfed.org/series/T10YIE"
+   ],
+   [
+    "Federal Reserve – FOMC statement 28.10.2026",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+   ],
+   [
+    "Federal Reserve – FOMC meeting calendars",
+    "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   ]
+  ]
+ }
+}
