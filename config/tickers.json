@@ -1,0 +1,19 @@
+{
+ "_note": "רשימת המניות לאיסוף. symbol = הסימול ביאהו פייננס, אם שונה מהמפתח. כל המניות או אף אחת: אם מניה אחת נכשלת, הריצה לא נשמרת.",
+ "portfolio": {
+  "MSFT": {}, "CRWV": {}, "NBIS": {}, "AVGO": {}, "TSM": {}, "QCOM": {}, "CEG": {},
+  "BE": {}, "VRT": {}, "SOFI": {}, "HOOD": {}, "ONDS": {}, "SNDK": {},
+  "000660": {"symbol": "000660.KS"},
+  "MU": {}, "NVDA": {}, "GOOG": {}, "AMZN": {}, "PLTR": {}, "MRVL": {}, "IBM": {}, "ANT": {}
+ },
+ "indices": {
+  "SPX": "^GSPC", "NDX": "^NDX", "COMP": "^IXIC", "DJI": "^DJI", "RUT": "^RUT", "SOX": "^SOX",
+  "VIX": "^VIX", "TA35": "TA35.TA", "N225": "^N225", "KOSPI": "^KS11", "TWII": "^TWII",
+  "STOXX50": "^STOXX50E", "DAX": "^GDAXI", "FTSE": "^FTSE"
+ },
+ "fx": {"USDILS": "ILS=X", "EURUSD": "EURUSD=X", "USDJPY": "JPY=X", "USDKRW": "KRW=X", "DXY": "DX-Y.NYB"},
+ "fred": {
+  "breakeven10y": "T10YIE", "real10y": "DFII10", "ig_oas": "BAMLC0A0CM", "hy_oas": "BAMLH0A0HYM2", "fedfunds_upper": "DFEDTARU"
+ },
+ "candles_days": 66
+}

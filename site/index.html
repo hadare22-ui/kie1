@@ -1114,13 +1114,46 @@ window.EXTERNAL_SITE = (typeof claude === 'undefined');
 async function loadFromFiles() {
   var base = new URL('content/', document.baseURI).href;
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
+  var dataBase = new URL('data/', document.baseURI).href;
+  async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json')]);
   return Promise.all(['site', 'companies', 'stocks', 'news'].map(async function (c) {
     var docs = await Promise.all((man[c] || []).map(async function (id) {
       var d = await (await fetch(base + c + '/' + id + '.json', { cache: 'no-store' })).json();
+      if (c === 'stocks') overlayStock(id, d, market[0]);
+      if (c === 'site' && id === 'bonds') overlayBonds(d, market[1]);
       return { id: id, data: function () { return JSON.parse(JSON.stringify(d)); } };
     }));
     return { docs: docs, size: docs.length };
   }));
+}
+/* שכבת המספרים: data/ (נאסף אוטומטית ב-GitHub Actions) גובר על המספרים שב-content/. הטקסטים נשארים מ-content/. */
+function okN(v) { return typeof v === 'number' && isFinite(v); }
+function overlayStock(t, d, M) {
+  var x = M && M.tickers && M.tickers[t]; if (!x) return;
+  if (x.px && ['last', 'd1', 'w', 'm', 'ytd', 'y1'].every(function (k) { return okN(x.px[k]); })) d.px = x.px;
+  if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
+  if (x.cd && x.cd.length > 20) d.cd = x.cd;
+  if (x.pxDate && 'pxDate' in d) d.pxDate = x.pxDate;
+}
+function overlayBonds(B, R) {
+  if (!B || !R) return;
+  var U = B.us, F = R.fred || {};
+  if (U && R.us && R.us.curve && U.curve) {
+    var key = function (s) { var m = String(s).match(/(\d+)\s*(חוד|שנ|Mo|Yr|M|Y)?/); if (!m) return null; var mo = /חוד|Mo|^M$/.test(m[2] || '') ; return m[1] + (mo ? 'm' : 'y'); };
+    var keyN = function (c) { return c.col.replace(' Mo', 'm').replace(' Yr', 'y'); };
+    U.curve.forEach(function (row) {
+      var k = key(row[0]), n = R.us.curve.filter(function (c) { return keyN(c) === k; })[0]; if (!n) return;
+      row[1] = n.y; if (okN(n.w_bp)) row[2] = n.w_bp; if (okN(n.m_bp)) row[3] = n.m_bp; if (okN(n.ytd_bp)) row[4] = n.ytd_bp;
+    });
+    if (okN(R.us.spread2s10s_bp)) U.spread2s10s_bp = R.us.spread2s10s_bp;
+    if (R.us.date && 'asof' in U) U.asof = R.us.date;
+  }
+  if (U && F.real10y && okN(F.real10y.v)) U.real10y = F.real10y.v;
+  if (U && F.breakeven10y && okN(F.breakeven10y.v)) U.breakeven10y = F.breakeven10y.v;
+  var K = B.credit;
+  if (K && F.ig_oas && okN(F.ig_oas.v)) { K.ig_oas_bp = Math.round(F.ig_oas.v * 100); if (okN(F.ig_oas.chg1m)) K.ig_chg1m = Math.round(F.ig_oas.chg1m * 100); }
+  if (K && F.hy_oas && okN(F.hy_oas.v) && 'hy_oas_bp' in K) { K.hy_oas_bp = Math.round(F.hy_oas.v * 100); if (okN(F.hy_oas.chg1m) && 'hy_chg1m' in K) K.hy_chg1m = Math.round(F.hy_oas.chg1m * 100); }
 }
 </script>
 <script>
