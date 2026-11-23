@@ -1,0 +1,43 @@
+# פרסום אוטומטי של עדכוני תוכן: ענף update/** -> בדיקת רינדור -> מיזוג ל-main ופרסום.
+name: auto-publish
+on:
+  push:
+    branches: ["update/**"]
+permissions:
+  contents: write
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Merge onto latest main
+        run: |
+          git config user.name "kie1-auto-publish"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B publish origin/main
+          git merge --no-edit "origin/${GITHUB_REF_NAME}"
+      - name: Verify render (all pages, desktop + mobile)
+        run: |
+          python3 scripts/make_manifest.py
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          node scripts/verify.js site/index.html content | tee /tmp/verify.txt
+          tail -1 /tmp/verify.txt | grep -q "VERIFY OK"
+      - name: Publish to main
+        run: |
+          git add content/manifest.json
+          git diff --cached --quiet || git commit -m "manifest"
+          git push origin publish:main
+          git push origin --delete "${GITHUB_REF_NAME}"
+      - uses: ./.github/actions/deploy
+        with:
+          cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLODEFLARE }}
+          cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLODEFLAREID }}
+          cf_project: ${{ vars.CF_PAGES_PROJECT || 'kie1' }}
