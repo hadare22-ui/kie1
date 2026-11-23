@@ -1,0 +1,21 @@
+# בונה את dist/ ומעלה ל-Cloudflare Pages (שלב 3). אם הסודות לא הוגדרו עדיין — מדלג בלי להכשיל.
+name: deploy
+inputs:
+  cf_token: {required: false}
+  cf_account: {required: false}
+  cf_project: {required: false, default: kie1}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: bash scripts/build_dist.sh
+    - shell: bash
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cf_token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cf_account }}
+      run: |
+        if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID לא הוגדרו — דילוג על פרסום (ראו docs/hosting.md)"
+          exit 0
+        fi
+        npx --yes wrangler@3 pages deploy dist --project-name "${{ inputs.cf_project }}" --branch main --commit-dirty=true

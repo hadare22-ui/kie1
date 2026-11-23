@@ -1,0 +1,43 @@
+# איסוף נתוני שוק (שלב 2). רץ בלי טוקנים של Claude.
+# שעון ישראל: 23:30 (ב'–ו', אחרי סגירת ארה"ב) ו-08:45 (א'–ו', אחרי סגירת אסיה).
+# הזמנים ב-UTC לפי שעון חורף (UTC+2). בשעון קיץ (סוף מרץ–סוף אוקטובר) הריצות יוצאות שעה מאוחר יותר; אפשר להזיז שעה אחורה.
+# GitHub עלול לעכב ריצות מתוזמנות בכמה דקות עד כחצי שעה.
+name: collect-data
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"
+    - cron: "45 6 * * 0-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: collect-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Collect (all stocks or nothing)
+        run: python3 scripts/collect_data.py --out data
+      - name: Commit data/
+        run: |
+          git config user.name "kie1-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Deploy
+        if: success()
+        uses: ./.github/actions/deploy
+        with:
+          cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cf_project: ${{ vars.CF_PAGES_PROJECT || 'kie1' }}

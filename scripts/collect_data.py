@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""איסוף נתוני שוק אוטומטי (בלי טוקנים) לתיקייה data/.
+
+מקורות: yfinance (מניות, מדדים, מט"ח), FRED (CSV ציבורי, בלי מפתח), משרד האוצר האמריקאי (עקום par yield),
+בנק ישראל (שער יציג, עם גיבוי מיאהו).
+
+כללים:
+- מניות התיק: כל המניות או אף אחת. אם מניה אחת חסרה או לא תקינה, שום קובץ לא נכתב והריצה נכשלת (exit 1).
+- אין null/NaN/inf באף ערך מספרי שנכתב.
+- כתיבה אטומית: כל הקבצים נכתבים לתיקייה זמנית ומוחלפים רק אחרי שהכול עבר בדיקה.
+
+שימוש: python3 scripts/collect_data.py [--out data] [--config config/tickers.json]
+"""
+import argparse
+import csv
+import datetime as dt
+import io
+import json
+import math
+import pathlib
+import shutil
+import sys
+import tempfile
+import urllib.request
+
+UA = {"User-Agent": "Mozilla/5.0 (kie1 data collector)"}
+
+
+class CollectError(Exception):
+    pass
+
+
+def http_get(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8-sig")
+
+
+def ok_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def r2(x, n=2):
+    x = float(x)
+    if not math.isfinite(x):
+        raise CollectError(f"ערך לא תקין: {x}")
+    return round(x, n)
+
+
+def dm(d):
+    return d.strftime("%d.%m")
+
+
+def dmy(d):
+    return d.strftime("%d.%m.%Y")
+
+
+# ---------- מחירים (yfinance) ----------
+
+def history(symbol, period="2y"):
+    import yfinance as yf
+
+    h = yf.Ticker(symbol).history(period=period, interval="1d", auto_adjust=False, actions=False)
+    if h is None or h.empty:
+        raise CollectError(f"{symbol}: אין נתונים")
+    h = h.dropna(subset=["Open", "High", "Low", "Close"])
+    if h.empty:
+        raise CollectError(f"{symbol}: אין שורות שלמות")
+    rows = []
+    for idx, r in h.iterrows():
+        d = idx.date() if hasattr(idx, "date") else idx
+        vol = r.get("Volume", 0)
+        vol = 0 if vol is None or (isinstance(vol, float) and not math.isfinite(vol)) else int(vol)
+        rows.append((d, float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"]), vol))
+    return rows
+
+
+def close_on_or_before(rows, day):
+    c = [r for r in rows if r[0] <= day]
+    if not c:
+        raise CollectError("אין סגירה לפני " + str(day))
+    return c[-1][4]
+
+
+def price_block(rows, candles_days):
+    last = rows[-1]
+    prev = rows[-2]
+    d = last[0]
+    one_year = d - dt.timedelta(days=365)
+    w52 = [r for r in rows if r[0] > one_year]
+    prev_year_end = dt.date(d.year - 1, 12, 31)
+    return {
+        "px": {
+            "last": r2(last[4]),
+            "d1": r2((last[4] / prev[4] - 1) * 100),
+            "w": r2(close_on_or_before(rows, d - dt.timedelta(days=7))),
+            "m": r2(close_on_or_before(rows, d - dt.timedelta(days=30))),
+            "ytd": r2(close_on_or_before(rows, prev_year_end)),
+            "y1": r2(close_on_or_before(rows, one_year)),
+        },
+        "w52": [r2(min(r[3] for r in w52)), r2(max(r[2] for r in w52))],
+        "cd": [[dm(r[0]), r2(r[1]), r2(r[2]), r2(r[3]), r2(r[4]), r[5]] for r in rows[-candles_days:]],
+        "pxDate": dmy(d),
+    }
+
+
+def collect_stocks(cfg):
+    out, errors = {}, []
+    for t, spec in cfg["portfolio"].items():
+        sym = spec.get("symbol", t)
+        try:
+            rows = history(sym)
+            if len(rows) < 30:
+                raise CollectError(f"רק {len(rows)} ימי מסחר")
+            out[t] = price_block(rows, cfg.get("candles_days", 66))
+        except Exception as e:  # noqa: BLE001 — כל כישלון נאסף ומכשיל את כל הריצה
+            errors.append(f"{t} ({sym}): {e}")
+    if errors:
+        raise CollectError("מניות שנכשלו — שום דבר לא נשמר:\n  " + "\n  ".join(errors))
+    return out
+
+
+def collect_simple(mapping, label):
+    """מדדים ומט"ח: מה שנכשל נרשם ב-missing ולא נכתב (לא מכשיל את הריצה)."""
+    out, missing = {}, []
+    for k, sym in mapping.items():
+        try:
+            rows = history(sym, period="2y")
+            b = price_block(rows, 0)
+            out[k] = {"symbol": sym, "px": b["px"], "w52": b["w52"], "date": b["pxDate"],
+                      "spark": [r2(r[4]) for r in rows[-66:]]}
+        except Exception as e:  # noqa: BLE001
+            missing.append(f"{k}: {e}")
+    if missing:
+        print(f"[{label}] חסרים: " + "; ".join(missing), file=sys.stderr)
+    return out, missing
+
+
+# ---------- ריביות ----------
+
+def fred_series(sid):
+    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")
+    pts = []
+    for row in csv.reader(io.StringIO(txt)):
+        if len(row) < 2 or row[0].lower().startswith("observation") or row[0] == "DATE":
+            continue
+        try:
+            pts.append((dt.date.fromisoformat(row[0]), float(row[1])))
+        except ValueError:
+            continue  # FRED מסמן ימים חסרים ב-'.'
+    if not pts:
+        raise CollectError(f"FRED {sid}: אין נתונים")
+    return pts
+
+
+def value_before(pts, day):
+    c = [v for d, v in pts if d <= day]
+    return c[-1] if c else None
+
+
+def treasury_curve(today):
+    rows = []
+    for y in (today.year - 1, today.year):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        for r in csv.DictReader(io.StringIO(http_get(url))):
+            try:
+                d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
+            except (KeyError, ValueError):
+                continue
+            rows.append((d, r))
+    if not rows:
+        raise CollectError("משרד האוצר: אין נתוני עקום")
+    rows.sort(key=lambda x: x[0])
+    last_d, last = rows[-1]
+
+    def at(day, col):
+        for d, r in reversed(rows):
+            if d <= day and r.get(col) not in (None, ""):
+                return float(r[col])
+        return None
+
+    tenors = [("3 חודשים", "3 Mo"), ("6 חודשים", "6 Mo"), ("1 שנה", "1 Yr"), ("2 שנים", "2 Yr"), ("5 שנים", "5 Yr"),
+              ("10 שנים", "10 Yr"), ("30 שנים", "30 Yr")]
+    curve = []
+    for he, col in tenors:
+        v = at(last_d, col)
+        if v is None:
+            continue
+        bp = lambda ref: None if ref is None else round((v - ref) * 100)  # noqa: E731
+        curve.append({
+            "tenor": he, "col": col, "y": r2(v),
+            "w_bp": bp(at(last_d - dt.timedelta(days=7), col)),
+            "m_bp": bp(at(last_d - dt.timedelta(days=30), col)),
+            "ytd_bp": bp(at(dt.date(last_d.year - 1, 12, 31), col)),
+        })
+    for c in curve:  # אין null בקובץ: שינוי שאי אפשר לחשב יורד מהשורה
+        for k in ("w_bp", "m_bp", "ytd_bp"):
+            if c[k] is None:
+                del c[k]
+    y2 = next((c["y"] for c in curve if c["col"] == "2 Yr"), None)
+    y10 = next((c["y"] for c in curve if c["col"] == "10 Yr"), None)
+    out = {"date": dmy(last_d), "curve": curve, "src": "U.S. Department of the Treasury — Daily Par Yield Curve Rates"}
+    if y2 is not None and y10 is not None:
+        out["spread2s10s_bp"] = round((y10 - y2) * 100)
+    return out
+
+
+def collect_rates(cfg, today):
+    out, missing = {}, []
+    try:
+        out["us"] = treasury_curve(today)
+    except Exception as e:  # noqa: BLE001
+        missing.append(f"treasury: {e}")
+    fred = {}
+    for k, sid in cfg.get("fred", {}).items():
+        try:
+            pts = fred_series(sid)
+            d, v = pts[-1]
+            m = value_before(pts, d - dt.timedelta(days=30))
+            item = {"id": sid, "v": r2(v), "date": dmy(d)}
+            if m is not None:
+                item["chg1m"] = r2(v - m)
+            fred[k] = item
+        except Exception as e:  # noqa: BLE001
+            missing.append(f"FRED {sid}: {e}")
+    out["fred"] = fred
+    out["src_fred"] = "FRED, Federal Reserve Bank of St. Louis"
+    return out, missing
+
+
+def boi_usd_ils():
+    """שער יציג דולר-שקל מבנק ישראל (SDMX). מחזיר (תאריך, שער) או מעלה חריגה."""
+    url = ("https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS"
+           "?format=csv&lastNObservations=5")
+    rows = list(csv.DictReader(io.StringIO(http_get(url))))
+    pts = []
+    for r in rows:
+        d, v = r.get("TIME_PERIOD"), r.get("OBS_VALUE")
+        if d and v:
+            pts.append((dt.date.fromisoformat(d[:10]), float(v)))
+    if not pts:
+        raise CollectError("בנק ישראל: אין נתונים")
+    pts.sort()
+    return pts[-1]
+
+
+# ---------- ראשי ----------
+
+def check_clean(obj, path="$"):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            check_clean(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            check_clean(v, f"{path}[{i}]")
+    elif obj is None:
+        raise CollectError(f"null ב-{path}")
+    elif isinstance(obj, float) and not math.isfinite(obj):
+        raise CollectError(f"NaN/inf ב-{path}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data")
+    ap.add_argument("--config", default="config/tickers.json")
+    a = ap.parse_args()
+    cfg = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8"))
+    now = dt.datetime.now(dt.timezone.utc)
+    today = now.date()
+
+    try:
+        stocks = collect_stocks(cfg)
+    except CollectError as e:
+        print("FAIL:", e, file=sys.stderr)
+        return 1
+    indices, miss_i = collect_simple(cfg.get("indices", {}), "indices")
+    fx, miss_f = collect_simple(cfg.get("fx", {}), "fx")
+    try:
+        d, v = boi_usd_ils()
+        fx["USDILS_BOI"] = {"rate": round(v, 4), "date": dmy(d), "src": "בנק ישראל — שער יציג"}
+    except Exception as e:  # noqa: BLE001
+        miss_f.append(f"BOI: {e}")
+    rates, miss_r = collect_rates(cfg, today)
+
+    stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}
+    files = {
+        "stocks.json": dict(stamp, tickers=stocks, src="Yahoo Finance (yfinance)"),
+        "indices.json": dict(stamp, items=indices, src="Yahoo Finance (yfinance)"),
+        "fx.json": dict(stamp, items=fx),
+        "rates.json": dict(stamp, **rates),
+        "status.json": dict(stamp, ok=True, stocks=len(stocks), indices=len(indices), fx=len(fx),
+                            missing=miss_i + miss_f + miss_r),
+    }
+    try:
+        for name, obj in files.items():
+            check_clean(obj, name)
+    except CollectError as e:
+        print("FAIL:", e, file=sys.stderr)
+        return 1
+
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = pathlib.Path(tempfile.mkdtemp(dir=out.parent if out.parent != pathlib.Path("") else "."))
+    try:
+        for name, obj in files.items():
+            (tmp / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for name in files:
+            shutil.move(str(tmp / name), str(out / name))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(json.dumps(files["status.json"], ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

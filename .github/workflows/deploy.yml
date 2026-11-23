@@ -1,0 +1,31 @@
+# פרסום אחרי שינוי בקוד או בתוכן (content/ נכתב ע"י Claude). שינויי data/ מתפרסמים מתוך collect-data.
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "content/**", "scripts/**", ".github/**"]
+  workflow_dispatch: {}
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Verify render (all routes, 1300 + 390)
+        run: |
+          python3 scripts/make_manifest.py
+          if [ "$(python3 -c 'import json;print(sum(len(v) for v in json.load(open("content/manifest.json")).values()))')" = "0" ]; then
+            echo "::warning::content/ ריק — מדלג על בדיקת רינדור"; exit 0; fi
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          node scripts/verify.js site/index.html content | tee /tmp/verify.txt
+          tail -1 /tmp/verify.txt | grep -q "VERIFY OK"
+      - uses: ./.github/actions/deploy
+        with:
+          cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cf_project: ${{ vars.CF_PAGES_PROJECT || 'kie1' }}

@@ -1,0 +1,24 @@
+// Usage: node scripts/verify.js <shell.html> <contentdir>   (contentdir has site/ companies/ stocks/ news/ *.json)
+// Renders every route at 1300 and 390 against a mock db built from the files. Prints problems; last line "VERIFY OK" or "VERIFY FAIL n".
+// זהה ל-claude/db-verify.js של האתר הנוכחי (מבוסס על window.claude מדומה), כך שאותה בדיקה רצה על המעטפת החדשה.
+const {chromium}=require('playwright');const fs=require('fs');
+const [shell,dir]=process.argv.slice(2);
+const S={};for(const c of ['site','companies','stocks','news']){const p=dir+'/'+c;S[c]=fs.existsSync(p)?fs.readdirSync(p).filter(f=>f.endsWith('.json')).map(f=>{let d=JSON.parse(fs.readFileSync(p+'/'+f,'utf8'));if(d&&d.data&&typeof d.data==='object'&&Object.keys(d).length<=4&&('version' in d))d=d.data;return {id:f.slice(0,-5),d};}):[];}
+const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
+const html='<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync(shell,'utf8')+'</body></html>';
+fs.writeFileSync('/tmp/dbv.html',html);
+(async()=>{const b=await chromium.launch();let bad=0;
+ const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','asia','europe','method','scenarios','bonds','present'];
+ ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
+ (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
+ for(const c of S.companies) if(!(meta.portfolio||[]).includes(c.id)) {console.log('NOTE company not in portfolio:',c.id);}
+ for(const t of meta.portfolio||[]){ if(!S.companies.find(c=>c.id===t)){bad++;console.log('MISSING companies/'+t);} if(!S.stocks.find(c=>c.id===t)){bad++;console.log('MISSING stocks/'+t);} }
+ for(const w of [1300,390]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
+  await p.addInitScript(S=>{const mk=c=>({limit:()=>({get:async()=>{const docs=(S[c]||[]).map(x=>({id:x.id,data:()=>JSON.parse(JSON.stringify(x.d))}));return {docs,size:docs.length};}})});window.claude={use:async n=>n==='db'?{collection:mk}:null};},S);
+  await p.goto('file:///tmp/dbv.html');await p.waitForTimeout(500);
+  for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForTimeout(80);
+   const o=await p.evaluate(()=>{const t=document.getElementById('view').innerText;return {len:t.length,bad:(t.match(/undefined|NaN|\bnull\b|\[object/g)||[]).slice(0,3),sw:document.documentElement.scrollWidth,err:/שגיאה בטעינת/.test(t)}});
+   if(o.len<300||o.bad.length||o.err||(w===390&&o.sw>392)){bad++;console.log('PROBLEM',w,r,JSON.stringify(o));}}
+  if(errs.length){bad++;console.log('JS ERRORS',w,errs.slice(0,5));}await p.close();}
+ await b.close();console.log(bad?'VERIFY FAIL '+bad:'VERIFY OK');})();
