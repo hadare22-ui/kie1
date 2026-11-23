@@ -1219,4 +1219,88 @@ function overlayBonds(B, R) {
 })();
 </script>
 
+<style>
+.lv-wrap{margin:0 0 18px}.lv-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.lv-h h2{margin:0;font-size:1.25rem}.lv-dot{width:8px;height:8px;border-radius:50%;background:#2FE6A0;display:inline-block;animation:lvp 1.6s infinite}
+@keyframes lvp{50%{opacity:.25}}.lv-note{opacity:.65;font-size:.85em}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.lv-t{width:100%;border-collapse:collapse;font-size:.92rem}.lv-t th{text-align:start;opacity:.6;font-weight:500;padding:4px 6px;font-size:.8em}
+.lv-t td{padding:5px 6px;border-top:1px solid rgba(127,127,127,.15)}.lv-t td.n{text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
+.lv-t .rg td{opacity:.6;font-size:.78em;padding-top:10px;border-top:0}.lv-up{color:#1fbf85}.lv-dn{color:#e5486a}
+.lv-fu{animation:lvfu 1.2s}.lv-fd{animation:lvfd 1.2s}@keyframes lvfu{0%{background:rgba(47,230,160,.35)}}@keyframes lvfd{0%{background:rgba(255,93,125,.35)}}
+.lv-chart{margin:0 0 18px;padding:14px;border:1px solid rgba(127,127,127,.2);border-radius:10px}
+.lv-chart .big{font-size:1.9rem;font-weight:700;direction:ltr;display:inline-block}.lv-chart svg{width:100%;height:220px;display:block;margin-top:8px}
+</style>
+<script>
+/* שכבה חיה (אתר חיצוני בלבד): טבלת מחירים חיה בדף הבית במקום כותרת הפתיחה, וגרף תוך-יומי חי בכל עמוד מניה. נתונים מ-/api (Cloudflare Functions). */
+(function () {
+  if (typeof claude !== 'undefined') return;
+  var V = document.getElementById('view'), LAST = {}, timers = [];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function num(v) { return v >= 10000 ? v.toLocaleString('en-US', {maximumFractionDigits: 0}) : v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function pct(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
+  function cur(c) { return c === 'USD' ? '$' : c === 'KRW' ? '₩' : c === 'ILS' || c === 'ILA' ? '₪' : ''; }
+  function hm(t) { var d = new Date(t * 1000); return d.toLocaleTimeString('he-IL', {hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}); }
+  function clear() { timers.forEach(clearInterval); timers = []; }
+  function row(id, name, q, noCur) {
+    var p = LAST[id], fl = p == null || p === q.last ? '' : (q.last > p ? ' lv-fu' : ' lv-fd'); LAST[id] = q.last;
+    var c = q.chg >= 0 ? 'lv-up' : 'lv-dn';
+    return '<tr class="' + fl + '"><td>' + name + (q.session && q.session !== 'מסחר' ? ' <small class="lv-note">' + q.session + '</small>' : '') + '</td><td class="n">' + (noCur ? '' : cur(q.cur)) + num(q.last) + '</td><td class="n ' + c + '">' + pct(q.chg) + '</td><td class="n lv-note">' + hm(q.t) + '</td></tr>';
+  }
+  var HEAD = '<thead><tr><th>שם</th><th style="text-align:end">מחיר</th><th style="text-align:end">שינוי יומי</th><th style="text-align:end">עדכון</th></tr></thead>';
+  async function board(el) {
+    try {
+      var list = (window.META && META.portfolio) || [];
+      var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
+      var st = list.filter(function (t) { return d.stocks[t]; }).map(function (t) {
+        var co = (window.COMPANIES || []).filter(function (c) { return c.t === t; })[0];
+        return row('s' + t, '<a href="#co-' + t.toLowerCase() + '"><b>' + esc(t) + '</b></a>' + (co ? ' <span class="lv-note">' + esc(co.he) + '</span>' : ''), d.stocks[t]);
+      }).join('');
+      var reg = '', ix = d.indices.map(function (q) { var h = q.reg !== reg ? '<tr class="rg"><td colspan="4">' + esc(q.reg) + '</td></tr>' : ''; reg = q.reg; return h + row('i' + q.s, esc(q.name), q, true); }).join('');
+      if (!st && !ix) return;
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>שוק חי</h2><span class="lv-note">מתעדכן כל 30 שניות · שעון ישראל · מקור: יאהו פייננס</span></div>' +
+        '<div class="lv-grid"><div class="panel"><h3>מניות התיק</h3><table class="lv-t">' + HEAD + '<tbody>' + st + '</tbody></table></div>' +
+        '<div class="panel"><h3>מדדים מרכזיים</h3><table class="lv-t">' + HEAD + '<tbody>' + ix + '</tbody></table></div></div>';
+    } catch (e) {}
+  }
+  function svg(q) {
+    var P = q.pts; if (!P || P.length < 2) return '';
+    var W = 800, H = 220, L = 8, R = W - 56, T = 10, B = H - 22, t0 = Math.min(P[0][0], q.open || P[0][0]), t1 = Math.max(P[P.length - 1][0], q.close || 0);
+    var vs = P.map(function (p) { return p[1]; }).concat([q.prev]), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    var x = function (t) { return L + (t - t0) / (t1 - t0 || 1) * (R - L); }, y = function (v) { return B - (v - lo) / (hi - lo) * (B - T); };
+    var col = q.last >= q.prev ? '#1fbf85' : '#e5486a', d = P.map(function (p, i) { return (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join('');
+    var ticks = [lo + pad, (lo + hi) / 2, hi - pad].map(function (v) { return '<text x="' + (R + 6) + '" y="' + (y(v) + 4) + '" font-size="11" fill="currentColor" opacity=".55">' + num(v) + '</text>'; }).join('');
+    var lx = x(P[P.length - 1][0]), ly = y(q.last);
+    return '<svg direction="ltr" style="direction:ltr" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="גרף מחיר תוך-יומי">' +
+      (q.open ? '<rect x="' + x(q.open) + '" y="' + T + '" width="' + Math.max(0, x(q.close) - x(q.open)) + '" height="' + (B - T) + '" fill="currentColor" opacity=".04"/>' : '') +
+      '<line x1="' + L + '" x2="' + R + '" y1="' + y(q.prev) + '" y2="' + y(q.prev) + '" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/>' +
+      '<path d="' + d + 'L' + lx + ' ' + B + 'L' + x(P[0][0]) + ' ' + B + 'Z" fill="' + col + '" opacity=".1"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="4" fill="' + col + '"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>' + ticks +
+      '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="currentColor" opacity=".55">' + hm(P[0][0]) + '</text><text x="' + R + '" y="' + (H - 6) + '" font-size="11" fill="currentColor" opacity=".55" text-anchor="end">' + hm(P[P.length - 1][0]) + '</text></svg>';
+  }
+  async function stockChart(el, t) {
+    try {
+      var q = await (await fetch('api/chart?s=' + encodeURIComponent(t), {cache: 'no-store'})).json();
+      if (!q || q.error || !q.pts) return;
+      var c = q.chg >= 0 ? 'lv-up' : 'lv-dn';
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>מחיר חי · ' + esc(t) + '</h2><span class="lv-note">' + esc(q.session) + ' · עדכון ' + hm(q.t) + ' שעון ישראל · מתעדכן כל 30 שניות</span></div>' +
+        '<span class="big">' + cur(q.cur) + num(q.last) + '</span> <b class="' + c + '" style="direction:ltr;display:inline-block">' + pct(q.chg) + '</b> <span class="lv-note">מול סגירה קודמת ' + cur(q.cur) + num(q.prev) + ' (קו מקווקו)</span>' + svg(q);
+    } catch (e) {}
+  }
+  function mount() {
+    if (!V || !window.META) return;
+    var h = location.hash.replace('#', '') || 'home';
+    if (h === 'home' && !document.getElementById('lv-board')) {
+      var hero = V.querySelector('.hero'), el = document.createElement('section'); el.id = 'lv-board'; el.className = 'lv-wrap';
+      if (hero) hero.replaceWith(el); else V.prepend(el);
+      clear(); board(el); timers.push(setInterval(function () { if (document.body.contains(el)) board(el); }, 30000));
+    } else if (h.indexOf('co-') === 0 && !document.getElementById('lv-chart')) {
+      var t = h.slice(3).toUpperCase(), el2 = document.createElement('section'); el2.id = 'lv-chart'; el2.className = 'lv-chart';
+      var first = V.firstElementChild; if (first && first.nextSibling) V.insertBefore(el2, first.nextSibling); else V.appendChild(el2);
+      clear(); stockChart(el2, t); timers.push(setInterval(function () { if (document.body.contains(el2)) stockChart(el2, t); }, 30000));
+    }
+  }
+  if (V) new MutationObserver(function () { setTimeout(mount, 0); }).observe(V, {childList: true});
+})();
+</script>
 </body></html>
