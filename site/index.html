@@ -1228,7 +1228,7 @@ function overlayBonds(B, R) {
 .lv-t td{padding:5px 6px;border-top:1px solid rgba(127,127,127,.15)}.lv-t td.n{text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
 .lv-t .rg td{opacity:.6;font-size:.78em;padding-top:10px;border-top:0}.lv-up{color:#1fbf85}.lv-dn{color:#e5486a}
 .lv-fu{animation:lvfu 1.2s}.lv-fd{animation:lvfd 1.2s}@keyframes lvfu{0%{background:rgba(47,230,160,.35)}}@keyframes lvfd{0%{background:rgba(255,93,125,.35)}}
-.lv-hot{margin:0;padding-inline-start:22px;line-height:1.55}.lv-hot li{padding:5px 0;border-top:1px solid rgba(127,127,127,.12)}.lv-hot li:first-child{border-top:0}.lv-hot a{color:inherit;text-decoration:none;font-weight:600}.lv-hot a:hover{text-decoration:underline}
+.lv-hot{margin:0;padding-inline-start:22px;line-height:1.55}.lv-hot li{padding:5px 0;border-top:1px solid rgba(127,127,127,.12)}.lv-hot li:first-child{border-top:0}.lv-hot .lv-tr{font-weight:400;font-size:.82em;color:#3FE0FF;margin-inline-start:6px}.lv-hot a{color:inherit;text-decoration:none;font-weight:600}.lv-hot a:hover{text-decoration:underline}
 .lv-chart{margin:0 0 18px;padding:14px;border:1px solid rgba(127,127,127,.2);border-radius:10px}
 .lv-chart .big{font-size:1.9rem;font-weight:700;direction:ltr;display:inline-block}.lv-chart svg{width:100%;height:220px;display:block;margin-top:8px}
 </style>
@@ -1268,7 +1268,7 @@ function overlayBonds(B, R) {
     try {
       var d = await (await fetch('api/news', {cache: 'no-store'})).json(); if (!d.items || !d.items.length) return;
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>10 החדשות הכלכליות החמות</h2><span class="lv-note">לפי מספר האתרים שמדווחים · מתעדכן כל 10 דקות · עדכון ' + hm(d.at / 1000) + '</span></div><div class="panel"><ol class="lv-hot">' +
-        d.items.map(function (i) { var m = Math.max(1, Math.round((Date.now() - i.t) / 60000)); return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a><small class="lv-note"> · ' + esc(i.sources.join(', ')) + ' · ' + (m < 60 ? 'לפני ' + m + ' דק׳' : 'לפני ' + Math.round(m / 60) + ' שע׳') + '</small></li>'; }).join('') + '</ol></div>';
+        d.items.map(function (i) { var m = Math.max(1, Math.round((Date.now() - i.t) / 60000)); return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (i.he ? '' : ' dir="ltr" lang="en"') + '>' + esc(i.title) + '</a>' + (i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + ' · ' + (m < 60 ? 'לפני ' + m + ' דק׳' : 'לפני ' + Math.round(m / 60) + ' שע׳') + '</small></li>'; }).join('') + '</ol></div>';
     } catch (e) {}
   }
   function svg(q) {
