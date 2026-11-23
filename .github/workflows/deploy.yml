@@ -26,6 +26,6 @@ jobs:
           tail -1 /tmp/verify.txt | grep -q "VERIFY OK"
       - uses: ./.github/actions/deploy
         with:
-          cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLODEFLARE }}
+          cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLODEFLAREID }}
           cf_project: ${{ vars.CF_PAGES_PROJECT || 'kie1' }}
