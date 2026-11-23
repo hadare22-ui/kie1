@@ -30,10 +30,19 @@ class CollectError(Exception):
     pass
 
 
-def http_get(url, timeout=30):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8-sig")
+def http_get(url, timeout=60, tries=3):
+    """שלושה ניסיונות עם המתנה הולכת וגדלה (FRED איטי לפעמים משרתי GitHub)."""
+    import time
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8-sig")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(5 * (i + 1))
+    raise last
 
 
 def ok_num(x):
