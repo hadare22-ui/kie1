@@ -1219,4 +1219,46 @@ function overlayBonds(B, R) {
 })();
 </script>
 
+<style>
+#livebar{position:fixed;inset:auto 0 0 0;z-index:50;background:rgba(10,14,22,.96);color:#e8eef6;font-size:13px;border-top:1px solid #2a3442;direction:rtl}
+#livebar .lb-row{display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap;padding:6px 10px;scrollbar-width:none}
+#livebar .lb-row::-webkit-scrollbar{display:none}
+#livebar b{font-weight:600}#livebar .up{color:#2FE6A0}#livebar .dn{color:#FF5D7D}#livebar .tag{background:#FF5D7D;color:#fff;border-radius:3px;padding:0 6px;font-size:11px}
+#livebar .lb-news{border-top:1px solid #1d2632;overflow:hidden}
+#livebar .lb-track{display:inline-block;padding-inline-start:100%;animation:lbscroll 120s linear infinite}
+#livebar .lb-track:hover{animation-play-state:paused}
+#livebar .lb-track a{color:#cfd8e3;text-decoration:none;margin-inline-end:28px}#livebar .lb-track small{color:#8a97a8}
+@keyframes lbscroll{from{transform:translateX(0)}to{transform:translateX(100%)}}
+body{padding-bottom:64px}
+</style>
+<div id="livebar" hidden><div class="lb-row" id="lb-mk"></div><div class="lb-row lb-news"><div class="lb-track" id="lb-nw"></div></div></div>
+<script>
+/* שכבה חיה: מחירים כל דקה ומבזק חדשות כל 5 דקות, דרך /api (Cloudflare Functions). אם אין /api — הסרגל נשאר מוסתר. */
+(function () {
+  if (window.EXTERNAL_SITE === false) return;
+  var B = document.getElementById('livebar'), MK = document.getElementById('lb-mk'), NW = document.getElementById('lb-nw');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function chip(n, q) { var c = q.chg >= 0 ? 'up' : 'dn'; return '<span><b>' + esc(n) + '</b> <span class="num">' + (q.last >= 1000 ? Math.round(q.last).toLocaleString('en-US') : q.last.toFixed(2)) + '</span> <span class="num ' + c + '">' + (q.chg > 0 ? '+' : '') + q.chg.toFixed(2) + '%</span>' + (q.session && q.session !== 'מסחר' ? ' <small>' + q.session + '</small>' : '') + '</span>'; }
+  function tickers() { return (window.META && META.portfolio) || window.PORTFOLIO_LIST || []; }
+  async function live() {
+    try {
+      var r = await fetch('api/live?t=' + tickers().join(','), { cache: 'no-store' }); if (!r.ok) return; var d = await r.json();
+      var mk = Object.keys(d.markets).map(function (s) { return chip(d.markets[s].name, d.markets[s]); });
+      var st = Object.keys(d.stocks).sort(function (a, b) { return Math.abs(d.stocks[b].chg) - Math.abs(d.stocks[a].chg); }).map(function (t) { return chip(t, d.stocks[t]); });
+      if (!mk.length && !st.length) return;
+      MK.innerHTML = '<span class="tag">חי</span>' + mk.concat(st).join('');
+      B.hidden = false;
+    } catch (e) {}
+  }
+  async function news() {
+    try {
+      var r = await fetch('api/news?t=' + tickers().filter(function (t) { return /^[A-Z]+$/.test(t); }).join(','), { cache: 'no-store' }); if (!r.ok) return; var d = await r.json();
+      if (!d.items || !d.items.length) return;
+      NW.innerHTML = d.items.map(function (i) { var m = Math.max(1, Math.round((Date.now() - i.t) / 60000)); return '<a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.title) + ' <small>· ' + esc(i.src) + ' · ' + (m < 60 ? 'לפני ' + m + ' דק׳' : 'לפני ' + Math.round(m / 60) + ' שע׳') + '</small></a>'; }).join('');
+      B.hidden = false;
+    } catch (e) {}
+  }
+  setTimeout(function () { live(); news(); setInterval(live, 60000); setInterval(news, 300000); }, 1500);
+})();
+</script>
 </body></html>
