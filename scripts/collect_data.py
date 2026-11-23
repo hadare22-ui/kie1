@@ -152,7 +152,7 @@ def collect_simple(mapping, label):
 # ---------- ריביות ----------
 
 def fred_series(sid):
-    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")
+    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=20, tries=1)
     pts = []
     for row in csv.reader(io.StringIO(txt)):
         if len(row) < 2 or row[0].lower().startswith("observation") or row[0] == "DATE":
@@ -219,6 +219,23 @@ def treasury_curve(today):
     return out
 
 
+def treasury_real10(today):
+    rows = []
+    for y in (today.year - 1, today.year):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_real_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        for r in csv.DictReader(io.StringIO(http_get(url))):
+            try:
+                d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
+                v = float(r.get("10 YR") or r.get("10 Yr") or "")
+            except (KeyError, ValueError):
+                continue
+            rows.append((d, v))
+    if not rows:
+        raise CollectError("משרד האוצר: אין נתוני תשואה ריאלית")
+    return max(rows)
+
+
 def collect_rates(cfg, today):
     out, missing = {}, []
     try:
@@ -226,7 +243,11 @@ def collect_rates(cfg, today):
     except Exception as e:  # noqa: BLE001
         missing.append(f"treasury: {e}")
     fred = {}
+    fred_down = False
     for k, sid in cfg.get("fred", {}).items():
+        if fred_down:
+            missing.append(f"FRED {sid}: דילוג (השרת לא ענה)")
+            continue
         try:
             pts = fred_series(sid)
             d, v = pts[-1]
@@ -237,6 +258,17 @@ def collect_rates(cfg, today):
             fred[k] = item
         except Exception as e:  # noqa: BLE001
             missing.append(f"FRED {sid}: {e}")
+            fred_down = True
+    # גיבוי ממשרד האוצר: ריבית ריאלית 10 שנים (TIPS) ואינפלציה גלומה = נומינלית פחות ריאלית
+    if "real10y" not in fred or "breakeven10y" not in fred:
+        try:
+            d, real = treasury_real10(today)
+            fred.setdefault("real10y", {"id": "UST real 10Y", "v": r2(real), "date": dmy(d)})
+            nom = next((c["y"] for c in out.get("us", {}).get("curve", []) if c["col"] == "10 Yr"), None)
+            if nom is not None:
+                fred.setdefault("breakeven10y", {"id": "UST 10Y nominal - real", "v": r2(nom - real), "date": dmy(d)})
+        except Exception as e:  # noqa: BLE001
+            missing.append(f"treasury real: {e}")
     out["fred"] = fred
     out["src_fred"] = "FRED, Federal Reserve Bank of St. Louis"
     return out, missing
