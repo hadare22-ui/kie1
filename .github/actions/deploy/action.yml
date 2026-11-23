@@ -14,6 +14,9 @@ runs:
         CLOUDFLARE_API_TOKEN: ${{ inputs.cf_token }}
         CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cf_account }}
       run: |
+        # מנקה רווחים/ירידות שורה שנכנסו בהדבקת הסוד (גורמות לשגיאת Headers.append)
+        export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+        export CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
         if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
           echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID לא הוגדרו — דילוג על פרסום (ראו docs/hosting.md)"
           exit 0
