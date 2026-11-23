@@ -1228,6 +1228,7 @@ function overlayBonds(B, R) {
 .lv-t td{padding:5px 6px;border-top:1px solid rgba(127,127,127,.15)}.lv-t td.n{text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
 .lv-t .rg td{opacity:.6;font-size:.78em;padding-top:10px;border-top:0}.lv-up{color:#1fbf85}.lv-dn{color:#e5486a}
 .lv-fu{animation:lvfu 1.2s}.lv-fd{animation:lvfd 1.2s}@keyframes lvfu{0%{background:rgba(47,230,160,.35)}}@keyframes lvfd{0%{background:rgba(255,93,125,.35)}}
+.lv-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lv-day{border:1px solid rgba(127,127,127,.3);background:none;color:inherit;border-radius:14px;padding:3px 11px;cursor:pointer;font:inherit;font-size:.85em}.lv-day.on{background:#3FE0FF;color:#06121c;border-color:#3FE0FF}
 .lv-hot{margin:0;padding-inline-start:22px;line-height:1.55}.lv-hot li{padding:5px 0;border-top:1px solid rgba(127,127,127,.12)}.lv-hot li:first-child{border-top:0}.lv-hot .lv-tr{font-weight:400;font-size:.82em;color:#3FE0FF;margin-inline-start:6px}.lv-hot a{color:inherit;text-decoration:none;font-weight:600}.lv-hot a:hover{text-decoration:underline}
 .lv-chart{margin:0 0 18px;padding:14px;border:1px solid rgba(127,127,127,.2);border-radius:10px}
 .lv-chart .big{font-size:1.9rem;font-weight:700;direction:ltr;display:inline-block}.lv-chart svg{width:100%;height:220px;display:block;margin-top:8px}
@@ -1264,11 +1265,16 @@ function overlayBonds(B, R) {
         '<div class="panel"><h3>מדדים מרכזיים</h3><table class="lv-t">' + HEAD + '<tbody>' + ix + '</tbody></table></div></div>';
     } catch (e) {}
   }
+  var HOTDAY = 0;
   async function hot(el) {
     try {
-      var d = await (await fetch('api/news', {cache: 'no-store'})).json(); if (!d.items || !d.items.length) return;
-      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>10 החדשות הכלכליות החמות</h2><span class="lv-note">לפי מספר האתרים שמדווחים · מתעדכן כל 10 דקות · עדכון ' + hm(d.at / 1000) + '</span></div><div class="panel"><ol class="lv-hot">' +
-        d.items.map(function (i) { var m = Math.max(1, Math.round((Date.now() - i.t) / 60000)); return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (i.he ? '' : ' dir="ltr" lang="en"') + '>' + esc(i.title) + '</a>' + (i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + ' · ' + (m < 60 ? 'לפני ' + m + ' דק׳' : 'לפני ' + Math.round(m / 60) + ' שע׳') + '</small></li>'; }).join('') + '</ol></div>';
+      var d = await (await fetch('data/hotnews.json', {cache: 'no-store'})).json(); if (!d.days || !d.days.length) return;
+      var D = d.days, k = Math.min(HOTDAY, D.length - 1);
+      var tabs = D.map(function (x, i) { return '<button class="lv-day' + (i === k ? ' on' : '') + '" data-hd="' + i + '">' + (i === 0 ? 'היום' : x.date.slice(0, 5)) + '</button>'; }).join('');
+      var li = D[k].items.map(function (i) { return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (i.he ? '' : ' dir="ltr" lang="en"') + '>' + esc(i.title) + '</a>' + (i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small></li>'; }).join('');
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>10 החדשות הכלכליות החמות</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
+        '<div class="lv-days">' + tabs + '</div><div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
+      [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { HOTDAY = +bt.getAttribute('data-hd'); hot(el); }; });
     } catch (e) {}
   }
   function svg(q) {
@@ -1303,7 +1309,9 @@ function overlayBonds(B, R) {
       if (hero) hero.replaceWith(el); else V.prepend(el);
       var nw = document.createElement('section'); nw.id = 'lv-news'; nw.className = 'lv-wrap'; el.after(nw);
       clear(); board(el); hot(nw); timers.push(setInterval(function () { if (document.body.contains(el)) board(el); }, 30000));
-      timers.push(setInterval(function () { if (document.body.contains(nw)) hot(nw); }, 600000));
+      timers.push(setInterval(function () { if (document.body.contains(nw)) hot(nw); }, 900000));
+    } else if (h === 'news' && !document.getElementById('lv-news')) {
+      var nw2 = document.createElement('section'); nw2.id = 'lv-news'; nw2.className = 'lv-wrap'; V.prepend(nw2); clear(); hot(nw2);
     } else if (h.indexOf('co-') === 0 && !document.getElementById('lv-chart')) {
       var t = h.slice(3).toUpperCase(), el2 = document.createElement('section'); el2.id = 'lv-chart'; el2.className = 'lv-chart';
       var first = V.firstElementChild; if (first && first.nextSibling) V.insertBefore(el2, first.nextSibling); else V.appendChild(el2);
