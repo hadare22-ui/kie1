@@ -1,0 +1,30 @@
+# מפרסם את kie1-cron (Cloudflare Worker) שמפעיל את collect-data בשעה מדויקת.
+# דורש: סוד GH_DISPATCH_TOKEN (טוקן GitHub עם הרשאת Actions: Read and write על המאגר הזה בלבד),
+# והטוקן הקיים של Cloudflare צריך גם הרשאת Workers Scripts: Edit.
+name: deploy-cron
+on:
+  push:
+    branches: [main]
+    paths: ["cron/**", ".github/workflows/deploy-cron.yml"]
+  workflow_dispatch: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Deploy worker + secret
+        working-directory: cron
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLODEFLARE }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLODEFLAREID }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          if [ -z "$GH_DISPATCH_TOKEN" ]; then
+            echo "::error::חסר הסוד GH_DISPATCH_TOKEN — ראו docs/hosting.md, סעיף 'תזמון מדויק'"; exit 1; fi
+          npx --yes wrangler@3 deploy
+          printf '%s' "$GH_DISPATCH_TOKEN" | tr -d '[:space:]' | npx --yes wrangler@3 secret put GH_TOKEN

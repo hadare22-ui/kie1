@@ -23,3 +23,12 @@
 
 ## אלטרנטיבה
 GitHub Pages: חינם רק למאגר ציבורי (במאגר פרטי דורש תוכנית בתשלום), ואין בו הגבלת צופים. לא מומלץ לאתר הזה.
+
+## תזמון מדויק של איסוף הנתונים (cron/)
+ריצות מתוזמנות של GitHub מתעכבות בשעות, ולכן Cloudflare Worker בשם `kie1-cron` מפעיל את `collect-data` בדיוק ב-23:05 (ב׳–ו׳) וב-08:35 (א׳–ו׳) שעון ישראל, כולל מעבר אוטומטי בין שעון חורף לקיץ. התזמון ב-collect-data.yml נשאר כגיבוי.
+
+הגדרה חד-פעמית:
+1. טוקן GitHub מסוג fine-grained: https://github.com/settings/personal-access-tokens/new — Repository access: Only select repositories → `hadare22-ui/kie1`; Permissions → Repository → **Actions: Read and write** (שום הרשאה אחרת). תוקף: עד שנה.
+2. לשמור אותו כסוד במאגר בשם `GH_DISPATCH_TOKEN`: https://github.com/hadare22-ui/kie1/settings/secrets/actions/new
+3. הטוקן הקיים של Cloudflare צריך גם הרשאת **Workers Scripts: Edit** (https://dash.cloudflare.com/profile/api-tokens → Edit על הטוקן).
+4. מיזוג השינוי ל-main מפעיל את `deploy-cron`, שמפרסם את ה-Worker ושומר בו את הטוקן. בדיקה: Actions → deploy-cron ירוק, ובדשבורד Cloudflare → Workers → kie1-cron → Triggers מופיעים שני מועדים.
