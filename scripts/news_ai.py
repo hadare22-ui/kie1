@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
-from auto_brief import _post, NUM, norm, FORBIDDEN  # noqa: E402
+from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -42,13 +42,12 @@ def hid(*parts):
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12]
 
 
-def ask_json(prompt, key, model, max_tokens=8000):
-    res = _post({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, key)
-    text = "".join(c.get("text", "") for c in res.get("content", []))
-    m = re.search(r"[\[{][\s\S]*[\]}]", text)
-    if not m:
-        raise ValueError("no JSON in model output")
-    return json.loads(m.group(0)), res.get("usage", {})
+def ask_json(prompt, key, model, max_tokens=12000):
+    res = ask({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, key)
+    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    if res.get("stop_reason") == "max_tokens":
+        raise ValueError("output cut at max_tokens")
+    return parse_json(text), res.get("usage", {})
 
 
 def nums_ok(text, allowed_text):
@@ -130,6 +129,7 @@ PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לא�
 - "tone": "pos" אם הידיעה חיובית לחברה, "neg" אם שלילית, "neu" אם ניטרלית או לא ברורה.
 - "impact": 1 (שולי), 2 (רלוונטי), 3 (מהותי לחברה).
 אם הידיעה לא באמת קשורה לחברה — impact 0.
+בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב) ולא במירכאות ".
 החזר JSON בלבד: רשימה של אובייקטים {{"id": "...", "he": "...", "why": "...", "tone": "...", "impact": 0}}.
 
 <items>
@@ -140,8 +140,8 @@ PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לא�
 def process(items, names, key, model, log):
     cache = load("data/news_ai_cache.json", {})
     todo = [x for x in items.values() if x["id"] not in cache]
-    for i in range(0, len(todo), 40):
-        batch = todo[i:i + 40]
+    for i in range(0, len(todo), 25):
+        batch = todo[i:i + 25]
         payload = [{"id": x["id"], "company": names.get(x["t"], x["t"]), "relation": x["rel"], "title": x["title"], "source": x["src"]}
                    for x in batch]
         try:
@@ -212,6 +212,7 @@ PROMPT_MAIN = """אתה עורך ראשי של עמוד החדשות באתר מ
 - "tone": "pos" / "neg" / "warn" (סיכון) / "acc" (ניטרלי).
 - "cat": קטגוריה קצרה (שבבים, ענן, אנרגיה, מאקרו, פינטק, ביטחון, זיכרון, תוכנה...).
 כללים: כל מספר חייב להופיע בכותרות המועמדות או ב-prices. בלי המלצות קנייה/מכירה ובלי תחזיות מחיר.
+בקיצורים עבריים השתמש בגרשיים ״ ולא במירכאות ".
 החזר JSON בלבד: רשימה של אובייקטים."""
 
 
