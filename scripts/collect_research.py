@@ -353,6 +353,7 @@ def sec_form4(cik, days=90, max_filings=30):
     r = sub.get("filings", {}).get("recent", {})
     since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
     rows, buy, sell, nb, ns, n = [], 0.0, 0.0, 0, 0, 0
+    seen = {}
     for i, form in enumerate(r.get("form", [])):
         if r["filingDate"][i] < since:
             break
@@ -380,6 +381,10 @@ def sec_form4(cik, days=90, max_filings=30):
             d = t.findtext("transactionDate/value") or r["filingDate"][i]
             v = round(sh * px)
             kind = "buy" if code == "P" else "sell"
+            key = (d[:10], who, kind, int(sh), v, num(px, 4))
+            if key in seen and seen[key] != acc:  # אותה עסקה בשני טפסים נפרדים (מגישים משותפים) — נספרת פעם אחת
+                continue
+            seen[key] = acc
             if kind == "buy":
                 buy += v; nb += 1
             else:

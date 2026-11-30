@@ -38,3 +38,13 @@ print("== bonds.global:", (pd.get("bonds") or {}).get("global"))
 al = load("data/alerts.json")
 print("== alerts:", len(al.get("items", [])), [a.get("text") for a in al.get("items", [])][:8])
 print("== health:", load("data/health.json"))
+cw = load("data/company_weekly.json")
+print("== weekly errors:", cw.get("errors"), "| texts:", len(cw.get("texts", {})))
+for t, x in list(cw.get("texts", {}).items())[:3]:
+    print(f"  {t}: {x[:300]}")
+log = pd.get("log") or {}
+print("== pages rejected:", log.get("rejected"))
+print("== pages errors:", log.get("errors"))
+for k in ("regions", "macro", "sectors"):
+    v = pd.get(k)
+    print(f"== draft {k}:", json.dumps(v, ensure_ascii=False)[:900] if v else None)

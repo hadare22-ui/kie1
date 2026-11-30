@@ -230,6 +230,24 @@ def collect_simple(mapping, label):
                       "spark": [r2(r[4]) for r in rows[-66:]]}
         except Exception as e:  # noqa: BLE001
             missing.append(f"{k}: {e}")
+    # סדרה יומית שנעצרה (כך הקוספי ב-30.11: היומי עצר ב-27.11 אף שהמסחר התקיים) — השלמה מנרות שעתיים
+    dates = {k: dt.datetime.strptime(v["date"], "%d.%m.%Y").date() for k, v in out.items()}
+    if dates:
+        newest = max(dates.values())
+        for k, d in dates.items():
+            if d >= newest:
+                continue
+            try:
+                rows = history(mapping[k], period="2y")
+                extra = [r for r in hourly_days(mapping[k]) if r[0] > rows[-1][0]]
+                if extra:
+                    rows += extra
+                    b = price_block(rows, 0)
+                    out[k] = {"symbol": mapping[k], "px": b["px"], "w52": b["w52"], "date": b["pxDate"],
+                              "spark": [r2(r[4]) for r in rows[-66:]]}
+                    print(f"[{label}] {k}: הושלם משעתי עד {b['pxDate']}", file=sys.stderr)
+            except Exception as e:  # noqa: BLE001
+                missing.append(f"{k}: השלמה משעתי נכשלה ({e})")
     if missing:
         print(f"[{label}] חסרים: " + "; ".join(missing), file=sys.stderr)
     return out, missing
