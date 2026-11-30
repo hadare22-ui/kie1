@@ -134,6 +134,57 @@ def _pct(v, n=1):
     return round(v * 100, n) if v is not None else None
 
 
+def _ttm(df, names):
+    """סכום 4 הרבעונים האחרונים של השורה הראשונה שקיימת מתוך names (None אם חסר רבעון)."""
+    if df is None or df.empty:
+        return None
+    for n in names:
+        if n in df.index:
+            vals = [num(df.at[n, c], 4) for c in list(df.columns)[:4]]
+            if len(vals) == 4 and all(v is not None for v in vals):
+                return sum(vals)
+    return None
+
+
+def complete_val(t, i, val, fcur, pcur, mixed):
+    """מכפילים שיאהו לא מחזירה — מחושבים מהדוחות הרבעוניים (4 רבעונים אחרונים), עם המרת מטבע כשצריך.
+    מכפיל רווח רק כשהרווח חיובי; מכפיל EBITDA רק כשה-EBITDA חיובי."""
+    import yfinance as yf
+    out = {}
+    mcap = num(i.get("marketCap"), 0)
+    price = num(i.get("currentPrice") or i.get("regularMarketPrice"), 4)
+    fx = 1.0
+    if mixed:
+        h = yf.Ticker(f"{fcur}{pcur}=X").history(period="5d")
+        fx = float(h["Close"].dropna().iloc[-1]) if h is not None and not h.empty else None
+        if not fx:
+            return out
+    q = t.quarterly_income_stmt
+    rev = _ttm(q, ["Total Revenue"])
+    if mcap and rev and val.get("ps") is None:
+        out["ps"] = round(mcap / (rev * fx), 1)
+    if val.get("pe") is None and price and not mixed:
+        eps = _ttm(q, ["Diluted EPS", "Basic EPS"])
+        if eps and eps > 0:
+            out["pe"] = round(price / eps, 1)
+    if val.get("pe") is None and "pe" not in out and mcap:
+        ni = _ttm(q, ["Net Income Common Stockholders", "Net Income"])
+        if ni and ni > 0:
+            out["pe"] = round(mcap / (ni * fx), 1)
+    if val.get("ev_ebitda") is None and mcap and i.get("sector") != "Financial Services":  # בבנקים וברוקרים המכפיל לא משמעותי
+        ebitda = _ttm(q, ["EBITDA", "Normalized EBITDA"])
+        b = t.quarterly_balance_sheet
+        if ebitda and ebitda > 0 and b is not None and not b.empty:
+            c0 = b.columns[0]
+            g = lambda n: num(b.at[n, c0], 0) if n in b.index else None  # noqa: E731
+            debt = g("Total Debt") or 0
+            cash = g("Cash Cash Equivalents And Short Term Investments") or g("Cash And Cash Equivalents") or 0
+            ev = mcap + (debt - cash) * fx
+            if ev > 0:
+                out["ev_ebitda"] = round(ev / (ebitda * fx), 1)
+    return out
+
+
 def fund_block(symbol, ud_days=60, ins_days=90):
     import yfinance as yf
     t = yf.Ticker(symbol)
@@ -143,9 +194,15 @@ def fund_block(symbol, ud_days=60, ins_days=90):
         val = {"pe": num(i.get("trailingPE"), 1), "fpe": num(i.get("forwardPE"), 1),
                "ps": num(i.get("priceToSalesTrailing12Months"), 1), "ev_ebitda": num(i.get("enterpriseToEbitda"), 1),
                "peg": num(i.get("trailingPegRatio") or i.get("pegRatio"), 2), "mcap": num(i.get("marketCap"), 0)}
-        if i.get("financialCurrency") and i.get("currency") and i["financialCurrency"] != i["currency"]:
-            val.pop("ps", None)  # יאהו מערבבת מטבעות (למשל TSM: מחיר בדולר, הכנסות בדולר טייוואני)
+        fcur, pcur = i.get("financialCurrency"), i.get("currency")
+        mixed = bool(fcur and pcur and fcur != pcur)
+        if mixed:
+            val.pop("ps", None)  # יאהו מערבבת מטבעות (למשל TSM: מחיר בדולר, הכנסות בדולר טייוואני) — מחושב מחדש למטה
             val.pop("ev_ebitda", None)
+        try:
+            val.update({k: v for k, v in complete_val(t, i, val, fcur, pcur, mixed).items() if val.get(k) is None})
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"val-calc: {e}")
         val = {k: v for k, v in val.items() if v is not None and v > 0}
         if val:
             out["val"] = val
