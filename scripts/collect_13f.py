@@ -7,6 +7,7 @@
 """
 import datetime as dt
 import json
+import urllib.parse
 import pathlib
 import re
 import sys
@@ -42,16 +43,66 @@ def parse_infotable(xml, patterns):
     return out
 
 
-def latest_13f(cik, n=2):
+def filings_13f(cik):
     sub = json.loads(cr.get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", cr.SEC_UA))
     r = sub.get("filings", {}).get("recent", {})
     res = []
     for i, form in enumerate(r.get("form", [])):
         if form == "13F-HR":
-            res.append({"acc": r["accessionNumber"][i], "period": r["reportDate"][i], "filed": r["filingDate"][i]})
-            if len(res) == n:
-                break
+            res.append({"cik": cik, "acc": r["accessionNumber"][i], "period": r["reportDate"][i],
+                        "filed": r["filingDate"][i]})
     return sub.get("name", ""), res
+
+
+def discover_ciks(query, expect):
+    """קרן שעברה לדווח תחת ישות חדשה (למשל Pershing Square Inc. אחרי ההנפקה) — חיפוש מלא-טקסט ב-EDGAR
+    של דוחות 13F-HR מהשנה האחרונה, ולקיחת כל ה-CIK ששמם מכיל את מילת הבדיקה."""
+    since = (dt.date.today() - dt.timedelta(days=400)).isoformat()
+    url = ("https://efts.sec.gov/LATEST/search-index?q=" + urllib.parse.quote(f'"{query}"')
+           + f"&forms=13F-HR&dateRange=custom&startdt={since}&enddt={dt.date.today().isoformat()}")
+    js = json.loads(cr.get(url, cr.SEC_UA))
+    found = set()
+    for hit in js.get("hits", {}).get("hits", []):
+        src = hit.get("_source", {})
+        for c, nm in zip(src.get("ciks", []), src.get("display_names", [])):
+            if expect.upper() in nm.upper():  # הסינון לפי 'exclude' נעשה אחרי קריאת השם הרשמי
+                found.add(int(c))
+    return found
+
+
+def latest_13f(f, n=2):
+    """שני הדוחות האחרונים (תקופות שונות) מכל ה-CIK של הקרן. אם הדוח האחרון ישן מ-135 יום — מחפשים ישות מדווחת חדשה."""
+    ciks = [c for c in ([f.get("cik")] + f.get("ciks", [])) if c]
+    names, allf = {}, []
+    for c in ciks:
+        nm, fl = filings_13f(c)
+        names[c] = nm
+        allf += fl
+        time.sleep(0.15)
+    fresh_lim = (dt.date.today() - dt.timedelta(days=135)).isoformat()
+    if not allf or max(x["period"] for x in allf) < fresh_lim:
+        try:
+            for c in discover_ciks(f.get("search") or f["expect"], f["expect"]) - set(ciks):
+                nm, fl = filings_13f(c)
+                names[c] = nm
+                allf += fl
+                time.sleep(0.15)
+        except Exception as e:  # noqa: BLE001
+            print(f"13F discover {f['expect']}: {e}", file=sys.stderr)
+    bad = [f"CIK {c} = '{nm}'" for c, nm in names.items() if f["expect"].upper() not in nm.upper()]
+    excl = [e.upper() for e in f.get("exclude", [])]
+    allf = [x for x in allf if f["expect"].upper() in names.get(x["cik"], "").upper()
+            and not any(e in names.get(x["cik"], "").upper() for e in excl)]
+    allf.sort(key=lambda x: (x["period"], x["filed"]), reverse=True)
+    res, seen = [], set()
+    for x in allf:
+        if x["period"] in seen:
+            continue
+        seen.add(x["period"])
+        res.append(x)
+        if len(res) == n:
+            break
+    return bad, res
 
 
 def infotable_xml(cik, acc):
@@ -79,20 +130,19 @@ def main():
     prev_funds = {f["cik"]: f for f in prev.get("funds", [])}
     funds, errors = [], []
     for f in cfg["funds"]:
-        cik = f["cik"]
+        cik = f.get("cik") or f["expect"]
         try:
-            name, fl = latest_13f(cik)
-            time.sleep(0.15)
-            if f["expect"].upper() not in name.upper():
-                raise ValueError(f"CIK {cik} שייך ל-'{name}', לא ל-{f['expect']}")
+            bad, fl = latest_13f(f)
+            if bad and not fl:
+                raise ValueError(f"שם לא תואם ל-{f['expect']}: {'; '.join(bad)}")
             if not fl:
                 raise ValueError("אין דוח 13F-HR")
             old = prev_funds.get(cik)
             if old and old.get("acc") == fl[0]["acc"]:
                 funds.append(old)  # אין דוח חדש — בלי בקשות נוספות
                 continue
-            cur = parse_infotable(infotable_xml(cik, fl[0]["acc"]), pats)
-            before = parse_infotable(infotable_xml(cik, fl[1]["acc"]), pats) if len(fl) > 1 else {}
+            cur = parse_infotable(infotable_xml(fl[0]["cik"], fl[0]["acc"]), pats)
+            before = parse_infotable(infotable_xml(fl[1]["cik"], fl[1]["acc"]), pats) if len(fl) > 1 else {}
             h = {}
             for t in sorted(set(cur) | set(before)):
                 s1, s0 = cur.get(t, {}).get("shares", 0), before.get(t, {}).get("shares", 0)
@@ -105,7 +155,7 @@ def main():
                     st = "added" if ch and ch >= 5 else "cut" if ch and ch <= -5 else "same"
                 h[t] = {"shares": int(s1), "prev_shares": int(s0), "value": round(cur.get(t, {}).get("value", 0)),
                         "change_pct": ch, "status": st}
-            funds.append({"he": f["he"], "who": f.get("who", ""), "cik": cik, "acc": fl[0]["acc"],
+            funds.append({"he": f["he"], "who": f.get("who", ""), "cik": cik, "filer_cik": fl[0]["cik"], "acc": fl[0]["acc"],
                           "period": fl[0]["period"], "quarter": quarter_he(fl[0]["period"]), "filed": fl[0]["filed"],
                           "holdings": h})
         except Exception as e:  # noqa: BLE001

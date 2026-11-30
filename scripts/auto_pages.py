@@ -45,6 +45,9 @@ def load(p, d=None):
         return {} if d is None else d
 
 
+MW = load("data/macro_world.json")  # scripts/collect_macro.py
+
+
 def dmy(s):
     try:
         return dt.datetime.strptime(s[:10], "%d.%m.%Y").date()
@@ -84,16 +87,16 @@ def update_events(ev, research, names, cfg, bonds):
         kept.append({"d": nx, "h": "מועד משוער", "k": "דוח", "note": "דוח רבעוני (מועד לפי יאהו פייננס).",
                      "t": [t], "title": f"{names.get(t, t)} — דוח רבעוני", "auto": True})
         added += 1
-    fixed = list(cfg.get("calendar", []))
+    fixed = list(cfg.get("calendar", [])) + list(MW.get("calendar", []))
     boi = (bonds.get("il") or {}).get("boi") or {}
     if dmy(boi.get("next", "")):
         fixed.append({"d": boi["next"], "title": "החלטת הריבית של בנק ישראל", "k": "מאקרו", "t": ["ONDS"]})
     for f in fixed:
         d = dmy(f["d"])
-        key = "בנק ישראל" if "בנק ישראל" in f["title"] else "הפד" if "הפד" in f["title"] else f["title"]
+        key = next((k for k in ("בנק ישראל", "הפד", "האירופי", "BEA") if k in f["title"]), f["title"])
         dup = any(e.get("d") == f["d"] and key in e.get("title", "") for e in kept)
         if d and TODAY <= d <= TODAY + dt.timedelta(days=45) and not dup:
-            kept.append({"d": f["d"], "h": "", "k": f["k"], "note": "", "t": f["t"], "title": f["title"], "auto": True})
+            kept.append({"d": f["d"], "h": "", "k": f.get("k", "מאקרו"), "note": "", "t": f.get("t", []), "title": f["title"], "auto": True})
             added += 1
     kept.sort(key=lambda e: (dmy(e.get("d", "")) or TODAY))
     LOG["written"].append(f"events: {len(lst)}→{len(kept)} (+{added} אוטומטי)")
@@ -139,6 +142,76 @@ def update_credit(bonds, rates):
               "ig_chg1m": round((ig.get("chg1m") or 0) * 100), "hy_chg1m": round((hy.get("chg1m") or 0) * 100),
               "asof": hy.get("date", "")})
     LOG["written"].append("bonds.credit")
+    return bonds
+
+
+def bp_txt(x):
+    return f"{'+' if x > 0 else ''}{x} נ״ב" if x else "ללא שינוי"
+
+
+def update_yields(bonds, rates):
+    """טבלת 'אג״ח ממשלתיות בעולם' ועקום ישראל — בקוד, ממקורות רשמיים (data/macro_world.json + אוצר ארה״ב/יאהו)."""
+    C = MW.get("countries", {})
+    rows = []
+    live = (rates.get("us_live") or {}).get("UST10Y") or {}
+    us_curve = {c.get("col"): c for c in (rates.get("us") or {}).get("curve", [])}
+    if live.get("v") is not None:
+        rows.append(["ארה״ב", live["v"], None, f"{live.get('date', '')} (יאהו פייננס, בזמן אמת)"
+                     + (f": {bp_txt(live['chg_w_bp'])} בשבוע" if live.get("chg_w_bp") is not None else "")])
+    elif us_curve.get("10 Yr"):
+        u = us_curve["10 Yr"]
+        rows.append(["ארה״ב", u["y"], None, f"{(rates.get('us') or {}).get('date', '')} (משרד האוצר האמריקאי)"
+                     + (f": {bp_txt(u['w_bp'])} בשבוע" if u.get("w_bp") is not None else "")])
+    old = {r[0]: r for r in bonds.get("global", [])}
+
+    def row_date(r):
+        """תאריך הנתון בשורה קיימת: 'dd.mm' / 'dd.mm.yyyy' או 'ממוצע mm.yyyy' (סוף החודש)."""
+        note = str(r[3] if len(r) > 3 else "")
+        m = re.search(r"ממוצע (\d{1,2})\.(\d{4})", note)
+        if m:
+            mm, yy = int(m.group(1)), int(m.group(2))
+            return dt.date(yy + mm // 12, mm % 12 + 1, 1) - dt.timedelta(days=1)
+        m = re.search(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?", note)
+        if m:
+            yy = int(m.group(3)) if m.group(3) else TODAY.year - (1 if int(m.group(2)) > TODAY.month else 0)
+            try:
+                return dt.date(yy, int(m.group(2)), int(m.group(1)))
+            except ValueError:
+                return None
+        return None
+
+    for k, he in (("uk", "בריטניה"), ("france", "צרפת"), ("italy", "איטליה"), ("il", "ישראל"), ("eu", "גרמניה"),
+                  ("japan", "יפן"), ("south-korea", "דרום קוריאה"), ("india", "הודו"), ("poland", "פולין"), ("china", "סין")):
+        y = (C.get(k) or {}).get("y10")
+        if not y or y.get("v") is None:
+            continue
+        when = y.get("date") or f"ממוצע {y.get('period', '')}"
+        ch = y.get("chg_m_bp")
+        new = [he, round(y["v"], 2), None, f"{when} ({y.get('src', '')})" + (f": {bp_txt(ch)} בחודש" if ch is not None else "")]
+        o = old.get(he)
+        # שורה קיימת עם נתון עדכני יותר (למשל סגירה יומית) נשארת עד שהמקור הרשמי מתעדכן
+        if o and row_date(o) and row_date(new) and row_date(o) > row_date(new):
+            rows.append(o)
+        else:
+            rows.append(new)
+    if len(rows) >= 4:
+        rows.sort(key=lambda r: -r[1])
+        bonds["global"] = rows
+        LOG["written"].append(f"bonds.global ({len(rows)})")
+    # ישראל: עקום בנק ישראל (חודשי) — רק אם הוא חדש מהנתונים שכבר בעמוד
+    ilc = MW.get("il_curve") or {}
+    I = bonds.get("il") or {}
+    if ilc.get("nominal") and ilc.get("period"):
+        mm, yy = ilc["period"].split(".")
+        per_end = (dt.date(int(yy) + int(mm) // 12, int(mm) % 12 + 1, 1) - dt.timedelta(days=1))
+        cur = [dt.date(TODAY.year - (1 if int(m2) > TODAY.month else 0), int(m2), int(d2))
+               for d2, m2 in re.findall(r"(\d{1,2})\.(\d{1,2})(?!\.\d)", I.get("asof", ""))]
+        if not cur or per_end >= max(cur):
+            I["curve"] = [[r[0], r[1], r[2]] for r in ilc["nominal"]]
+            I["cpi"] = [[f"צמוד {r[0]} (אפס-קופון)", r[1]] for r in ilc.get("real", [])]
+            I["asof"] = f"ממוצע {ilc['period']} ({ilc.get('src', 'בנק ישראל')})"
+            bonds["il"] = I
+            LOG["written"].append("bonds.il.curve (בנק ישראל)")
     return bonds
 
 
@@ -241,6 +314,23 @@ def idx_facts(I, k):
             "change_month": signed(pct(px["last"], px.get("m"))), "change_ytd": signed(pct(px["last"], px.get("ytd"))), "date": v.get("date")}
 
 
+def mw_country(cid):
+    """ריבית, אינפלציה ותשואת 10 שנים רשמיות של מדינה — כעובדות למודל (בלי שדות ריקים)."""
+    c = (MW.get("countries") or {}).get(cid) or {}
+    o = {}
+    if c.get("policy"):
+        o["policy_rate_pct"] = c["policy"]["v"]
+        o["policy_rate_source"] = c["policy"].get("src")
+    if c.get("cpi"):
+        o["inflation_yoy_pct"] = c["cpi"]["v"]
+        o["inflation_month"] = c["cpi"].get("period")
+        o["inflation_source"] = c["cpi"].get("src")
+    if c.get("y10"):
+        o["gov_bond_10y_pct"] = c["y10"]["v"]
+        o["gov_bond_10y_asof"] = c["y10"].get("date") or c["y10"].get("period")
+    return o
+
+
 def fred_macro(cfg):
     out = {}
     for k, sid in cfg.get("fred_macro", {}).items():
@@ -288,6 +378,7 @@ def main():
     S["events"] = update_events(S["events"], research, names, cfg, S["bonds"])
     S["reports"] = update_reports(S["reports"], research, names, stocks)
     S["bonds"] = update_credit(S["bonds"], rates)
+    S["bonds"] = update_yields(S["bonds"], rates)
 
     # ב. מודל — משימות במקביל
     jobs = []
@@ -310,7 +401,9 @@ def main():
                 for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
                     jobs.append((f"regions.{reg}.{c['id']}.{fld}", ("country", reg, c["id"], fld),
                                  f"עדכן את פסקת {what} של {c['name']}: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף את מה שחדש בחדשות.",
-                                 lambda cc=cc: {"news": news(cc["q"], days=8, n=8)}, c.get(fld, ""), 1200))
+                                 lambda cc=cc, cid=c["id"], fld=fld: {"news": news(cc["q"], days=8, n=8),
+                                                                      **({"official_data": mw_country(cid)} if fld == "macro" and mw_country(cid) else {})},
+                                 c.get(fld, ""), 1200))
     for sec in S["sectors"].get("list", []):
         ov = sec.get("overview", "")
         if "השקלול כעת" not in ov:
@@ -346,7 +439,8 @@ def main():
                 if fld in M:
                     jobs.append((f"macro.{k}.{fld}", ("macro", k, fld),
                                  "עדכן את הפסקה הקיימת: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף נתונים וחדשות עדכניים.",
-                                 lambda mc=mc, k=k: {"news": news(mc["q"], days=8, n=8), **({"us_macro_fred": fm} if k == "us" else {})},
+                                 lambda mc=mc, k=k: {"news": news(mc["q"], days=8, n=8), **({"us_macro_fred": fm} if k == "us" else {}),
+                                                     **({"official_data": mw_country(mc.get("mw", k))} if mw_country(mc.get("mw", k)) else {})},
                                  M.get(fld, ""), 2200))
 
     def run(j):

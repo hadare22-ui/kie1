@@ -289,6 +289,51 @@ def sec_cik_map():
     return {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
 
 
+def sec_form4(cik, days=90, max_filings=30):
+    """בעלי עניין ישירות מטופסי 4 ב-SEC — כשיאהו לא מחזירה (מניה חדשה כמו ANT, או פיגור בעדכון)."""
+    import xml.etree.ElementTree as ET  # noqa: N817
+    sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", SEC_UA))
+    r = sub.get("filings", {}).get("recent", {})
+    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    rows, buy, sell, nb, ns, n = [], 0.0, 0.0, 0, 0, 0
+    for i, form in enumerate(r.get("form", [])):
+        if r["filingDate"][i] < since:
+            break
+        if form != "4" or n >= max_filings:
+            continue
+        n += 1
+        acc, doc = r["accessionNumber"][i].replace("-", ""), r["primaryDocument"][i].split("/")[-1]
+        try:
+            x = ET.fromstring(get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}", SEC_UA))
+        except Exception:  # noqa: BLE001
+            continue
+        time.sleep(0.12)
+        who = (x.findtext(".//reportingOwner/reportingOwnerId/rptOwnerName") or "").title()
+        rel = x.find(".//reportingOwner/reportingOwnerRelationship")
+        pos = ""
+        if rel is not None:
+            pos = rel.findtext("officerTitle") or ("Director" if (rel.findtext("isDirector") or "") in ("1", "true") else
+                                                   "10% Owner" if (rel.findtext("isTenPercentOwner") or "") in ("1", "true") else "")
+        for t in x.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
+            code = t.findtext("transactionCoding/transactionCode") or ""
+            if code not in ("P", "S"):
+                continue
+            sh = num(t.findtext("transactionAmounts/transactionShares/value"), 0) or 0
+            px = num(t.findtext("transactionAmounts/transactionPricePerShare/value"), 4) or 0
+            d = t.findtext("transactionDate/value") or r["filingDate"][i]
+            v = round(sh * px)
+            kind = "buy" if code == "P" else "sell"
+            if kind == "buy":
+                buy += v; nb += 1
+            else:
+                sell += v; ns += 1
+            rows.append([dmy(dt.date.fromisoformat(d[:10])), who, pos, kind, int(sh), v])
+    if not n:
+        return None
+    rows.sort(key=lambda z: dt.datetime.strptime(z[0], "%d.%m.%Y"), reverse=True)
+    return {"days": days, "buy": buy, "sell": sell, "nb": nb, "ns": ns, "rows": rows[:8], "src": "SEC — טופסי 4"}
+
+
 def sec_block(cik, days, forms):
     sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", SEC_UA))
     r = sub.get("filings", {}).get("recent", {})
@@ -400,6 +445,12 @@ def main():
         y, errs = yf_block(sym, cfg.get("earnings_history", 8))
         if o.get("earnings", True) is False:
             y.pop("earnings", None)
+        elif o.get("earnings") == "next" and y.get("earnings"):
+            # מניות בסיאול: נתוני הרווח למניה של יאהו לא אמינים, אבל מועד הדוח הבא כן
+            nx = y["earnings"].get("next")
+            y["earnings"] = {"history": [], "next": nx} if nx else None
+            if not nx:
+                y.pop("earnings", None)
         block.update(y)
         errors += [f"{t} {e}" for e in errs]
         try:
@@ -415,6 +466,13 @@ def main():
                     block["sec"] = s
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{t} sec: {e}")
+            if "ins" not in block:
+                try:
+                    f4 = sec_form4(ciks[t.upper()])
+                    if f4:
+                        block["ins"] = f4
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"{t} form4: {e}")
         try:
             name_en = o.get("news_query") or re.sub(r"\s*\(.*?\)", "", comp.get("name", t))
             nb = news_block(name_en, comp.get("he"), cfg.get("news_days", 10), cfg.get("news_per_ticker", 6), ok)

@@ -1,5 +1,5 @@
 {
- "_doc": "משקיעי-העל שהאתר עוקב אחריהם (דוחות 13F רבעוניים ב-SEC) ושמות המניות כפי שהם מופיעים בדוחות. scripts/collect_13f.py קורא את שני הדוחות האחרונים של כל קרן ומחשב מה השתנה במניות התיק. 'expect' — מילה שחייבת להופיע בשם הרשום ב-SEC (בדיקה שה-CIK נכון).",
+ "_doc": "משקיעי-העל שהאתר עוקב אחריהם (דוחות 13F רבעוניים ב-SEC) ושמות המניות כפי שהם מופיעים בדוחות. scripts/collect_13f.py קורא את שני הדוחות האחרונים של כל קרן ומחשב מה השתנה במניות התיק. 'expect' — מילה שחייבת להופיע בשם הרשום ב-SEC (בדיקה שה-CIK נכון). 'ciks' — ישויות נוספות של אותה קרן; 'search' — אם הדוח האחרון ישן מ-135 יום, הסקריפט מחפש ב-EDGAR ישות מדווחת חדשה בשם הזה; 'exclude' — ישויות קשורות שאינן התיק הראשי.",
  "funds": [
   {"he": "ברקשייר האת׳וויי", "who": "גרג אייבל", "cik": 1067983, "expect": "BERKSHIRE"},
   {"he": "ברידג׳ווטר", "who": "", "cik": 1350694, "expect": "BRIDGEWATER"},
@@ -8,11 +8,11 @@
   {"he": "Duquesne", "who": "סטנלי דרוקנמילר", "cik": 1536411, "expect": "DUQUESNE"},
   {"he": "ARK", "who": "קתי ווד", "cik": 1697748, "expect": "ARK"},
   {"he": "Altimeter", "who": "בראד גרסטנר", "cik": 1541617, "expect": "ALTIMETER"},
-  {"he": "Pershing Square", "who": "ביל אקמן", "cik": 1336528, "expect": "PERSHING"},
+  {"he": "Pershing Square", "who": "ביל אקמן", "cik": 1336528, "search": "Pershing Square", "exclude": ["HOLDCO"], "expect": "PERSHING"},
   {"he": "Tiger Global", "who": "צ׳ייס קולמן", "cik": 1167483, "expect": "TIGER"},
   {"he": "Coatue", "who": "פיליפ לפונט", "cik": 1135730, "expect": "COATUE"},
   {"he": "Soros Fund Management", "who": "", "cik": 1029160, "expect": "SOROS"},
-  {"he": "Scion", "who": "מייקל ברי", "cik": 1649339, "expect": "SCION"}
+  {"he": "Baupost", "who": "סת׳ קלרמן", "cik": 1061768, "search": "Baupost Group", "expect": "BAUPOST"}
  ],
  "names": {
   "MSFT": "^MICROSOFT CORP", "NVDA": "^NVIDIA CORP", "AVGO": "^BROADCOM INC", "TSM": "^TAIWAN SEMICONDUCTOR",

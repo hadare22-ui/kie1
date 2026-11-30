@@ -52,6 +52,8 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/collect_13f.py || echo "::warning::collect_13f failed — keeping previous data/superinvestors.json"
+      - name: World macro (BIS, OECD, central banks, Bundesbank, MOF, BoE, BEA calendars) — non-blocking
+        run: python3 scripts/collect_macro.py || echo "::warning::collect_macro failed — keeping previous data/macro_world.json"
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}

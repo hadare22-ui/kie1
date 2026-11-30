@@ -1262,7 +1262,7 @@ function autoMarket(c) {
     var I = X.ins;
     out.push('<h3>בעלי עניין (' + I.days + ' יום)</h3><p>' + (I.nb ? I.nb + ' קניות בכ-' + M(I.buy) + ' $' : 'אין קניות') + ' · ' + (I.ns ? I.ns + ' מכירות בכ-' + M(I.sell) + ' $' : 'אין מכירות') + '.</p><ul>' + I.rows.slice(0, 4).map(function (r) {
       return '<li>' + r[0].slice(0, 5) + ' · ' + esc(r[1]) + ' (' + esc(r[2]) + ') — ' + (r[3] === 'buy' ? 'קנייה' : 'מכירה') + ' של ' + r[4].toLocaleString('en-US') + ' מניות' + (r[5] ? ', כ-' + M(r[5]) + ' $' : '') + '</li>';
-    }).join('') + '</ul><p class="note">(יאהו פייננס, לפי טופסי 4 ל-SEC. מכירות של בעלי עניין הן לרוב מתוכננות מראש.)</p>');
+    }).join('') + '</ul><p class="note">(' + (I.src ? 'טופסי 4 שהוגשו ל-SEC' : 'יאהו פייננס, לפי טופסי 4 ל-SEC') + '. מכירות של בעלי עניין הן לרוב מתוכננות מראש.)</p>');
   }
   if (X.fin && X.fin.length) {
     out.push('<h3>הרבעונים האחרונים</h3><div class="tbl-wrap"><table><thead><tr><th>רבעון שהסתיים</th><th>הכנסות</th><th>רווח גולמי</th><th>רווח תפעולי</th></tr></thead><tbody>' + X.fin.map(function (q) {
