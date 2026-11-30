@@ -877,9 +877,10 @@ function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) ==
 function superAuto() {
   var S = window.SUPER; if (!S || !S.funds || !S.funds.length) return '';
   var tk = function (t) { return '<a class="mono" href="#co-' + t.toLowerCase() + '">' + t + '</a>'; };
-  var rows = S.funds.map(function (f) {
+  var pc = function (x) { return x.change_pct > 500 ? 'פי ' + Math.round(x.change_pct / 100 + 1) : (x.change_pct > 0 ? '+' : '') + x.change_pct + '%'; };
+  var rows = S.funds.filter(function (f) { return !f.stale; }).map(function (f) {
     var H = f.holdings || {}, g = {added: [], new: [], cut: [], exited: []};
-    Object.keys(H).forEach(function (t) { var x = H[t]; if (g[x.status]) g[x.status].push(x.status === 'added' || x.status === 'cut' ? tk(t) + ' <span class="num">' + (x.change_pct > 0 ? '+' : '') + x.change_pct + '%</span>' : tk(t)); });
+    Object.keys(H).forEach(function (t) { var x = H[t]; if (g[x.status]) g[x.status].push(x.status === 'added' || x.status === 'cut' ? tk(t) + ' <span class="num">' + pc(x) + '</span>' : tk(t)); });
     var parts = [['קנו לראשונה', g.new], ['הגדילו', g.added], ['קיצצו', g.cut], ['מכרו הכול', g.exited]].filter(function (p) { return p[1].length; });
     if (!parts.length) return '';
     return '<tr><td><b>' + esc(f.he) + '</b>' + (f.who ? '<br><small>' + esc(f.who) + '</small>' : '') + '</td><td>' + esc(f.quarter) + '</td><td>' + parts.map(function (p) { return '<b>' + p[0] + ':</b> ' + p[1].join(', '); }).join('<br>') + '</td></tr>';
@@ -1254,7 +1255,7 @@ function autoMarket(c) {
     var SW = {new: 'קנתה לראשונה', added: 'הגדילה', cut: 'קיצצה', exited: 'מכרה את כל האחזקה', same: 'החזיקה בלי שינוי'};
     var su = SU.filter(function (x) { return x.status !== 'same'; }).concat(SU.filter(function (x) { return x.status === 'same'; })).slice(0, 8);
     out.push('<h3>משקיעי-העל (' + esc(su[0].quarter) + ')</h3><ul>' + su.map(function (x) {
-      return '<li><b>' + esc(x.fund) + '</b>' + (x.who ? ' (' + esc(x.who) + ')' : '') + ' — ' + SW[x.status] + (x.status === 'added' || x.status === 'cut' ? ' ' + Math.abs(x.change_pct) + '%' : '') + (x.shares ? ', ' + x.shares.toLocaleString('en-US') + ' מניות' : '') + '</li>';
+      return '<li><b>' + esc(x.fund) + '</b>' + (x.who ? ' (' + esc(x.who) + ')' : '') + ' — ' + SW[x.status] + (x.status === 'added' || x.status === 'cut' ? ' ' + (x.change_pct > 500 ? 'פי ' + Math.round(x.change_pct / 100 + 1) : Math.abs(x.change_pct) + '%') : '') + (x.shares ? ', ' + x.shares.toLocaleString('en-US') + ' מניות' : '') + '</li>';
     }).join('') + '</ul><p class="note">(דוחות 13F ל-SEC)</p>');
   }
   if (X.ins && (X.ins.nb || X.ins.ns)) {

@@ -266,6 +266,35 @@ def allowed_numbers(F):
     return ok
 
 
+UP = re.compile(r"(עלה|עלתה|עלו|זינק|זינקה|זינקו|טיפס|טיפסה|קפץ|קפצה|התחזק|התחזקה|הוסיף|הוסיפה|בעלייה)")
+DOWN = re.compile(r"(ירד|ירדה|ירדו|צנח|צנחה|נפל|נפלה|איבד|איבדה|נסוג|נסוגה|נחלש|נחלשה|בירידה)")
+
+
+def direction_errors(text, facts_json):
+    """מספר עם % שמופיע בעובדות רק כחיובי (או רק כשלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
+    (מספרים הנכונים לא מספיקים: "ירד 0.81%" כשהמדד עלה 0.81% עובר את בדיקת המספרים.)"""
+    signs = {}
+    for m in re.finditer(r"(?<![\d.])([+-−]?)(\d+(?:\.\d+)?)%?", facts_json):
+        v = norm(m.group(2))
+        signs.setdefault(v, set()).add("-" if m.group(1) in "-−" and m.group(1) else "+")
+    errs = []
+    for m in re.finditer(r"(\d+(?:\.\d+)?)%", text):
+        v = norm(m.group(1))
+        sg = signs.get(v)
+        if not sg or len(sg) != 1:
+            continue
+        ctx = text[max(0, m.start() - 22):m.start()]
+        up, down = UP.findall(ctx), DOWN.findall(ctx)
+        if not up and not down:
+            continue
+        last_up = max((ctx.rfind(w) for w in up), default=-1)
+        last_dn = max((ctx.rfind(w) for w in down), default=-1)
+        said = "+" if last_up > last_dn else "-"
+        if said not in sg:
+            errs.append(f"כיוון שגוי: '{ctx.strip()[-15:]} {m.group(0)}' — בנתונים {'עלייה' if '+' in sg else 'ירידה'}")
+    return errs
+
+
 def validate(out, F):
     errs = []
     if not isinstance(out, dict) or not out.get("headline") or not isinstance(out.get("points"), list):
@@ -288,6 +317,7 @@ def validate(out, F):
         bad = sorted({n for n in NUM.findall(t) if norm(n) not in ok})
         if bad:
             errs.append(f"{where}: מספרים שאינם בעובדות: {', '.join(bad)}")
+        errs += [f"{where}: {e}" for e in direction_errors(t, json.dumps(F, ensure_ascii=False))]
         low = t.lower()
         for f in FORBIDDEN:
             if f in low:
