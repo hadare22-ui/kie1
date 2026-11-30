@@ -159,7 +159,7 @@ td.num,th.num{text-align:left}
 .tl.done::before{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .tl .d{font:700 .78rem var(--f-mono);color:var(--cyan)}
 .tl.done .d{color:var(--dim)}
-.foot{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--dim);font-size:.8rem}
+.foot{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--dim);font-size:.8rem;line-height:1.7}.foot-brand{font-weight:800;color:var(--text,#E8EEF7);letter-spacing:.01em;margin-bottom:8px;text-align:right}.foot-disc{margin:0 0 8px;max-width:900px}.foot-disc b{color:var(--muted)}.foot-meta{margin:0;opacity:.85}
 .src{font-size:.84rem;display:flex;flex-direction:column;gap:5px;margin:0;padding-inline-start:1.1em}
 .flag{font:600 .7rem var(--f-mono);color:var(--warn)}
 .news{display:flex;flex-direction:column;gap:10px}
@@ -361,7 +361,9 @@ details.deep .prose{padding:0 18px 18px}
 <main class="wrap" id="view" tabindex="-1"></main>
 <div class="pop" id="pop" role="dialog" aria-live="polite" hidden><button type="button" id="popx" aria-label="סגירה">×</button><h4 id="popt"></h4><p id="popd"></p></div>
 <footer class="wrap foot">
-  המידע באתר הוא מחקר וניתוח לצורכי לימוד והחלטה עצמאית, ואינו ייעוץ השקעות. <span id="footdates"></span> מחירי מניות משתנים — לנתון חי השתמשו בקישורים לטריידינגוויו ולסטוק-אנליסיס בכל עמוד חברה. מונח עם קו מקווקו — הקישו עליו להסבר. סימולי המניות (כמו MSFT) נשארים באותיות לועזיות כי כך הן נסחרות.
+  <div class="foot-brand" dir="ltr">F4U · Finance for You</div>
+  <p class="foot-disc"><b>הבהרה:</b> כל המידע באתר הוא מחקר וניתוח כללי בלבד, ואינו מהווה ייעוץ השקעות, המלצה או הצעה לקנות, למכור או להחזיק ניירות ערך כלשהם. המידע אינו מותאם לצרכיו ולנתוניו של אדם מסוים, ואינו תחליף לייעוץ אישי מבעל רישיון. השקעה בשוק ההון כרוכה בסיכון, וכל החלטה היא באחריות המשקיע בלבד.</p>
+  <p class="foot-meta"><span id="footdates"></span> מקורות הנתונים מצוינים בכל עמוד.</p>
 </footer>
 
 <script>
@@ -469,7 +471,7 @@ function nbU(s) { return String(s).replace(/ (\$|₩|%|מיליארד|מיליו
 function kpiTiles(list) { return list.map(function (k) { return '<div class="kpi"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
 /* ---------- chrome: status, tabs, tape ---------- */
-var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים'],['method','מתודולוגיה והצעות']];
+var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
 function chrome(route) {
   var top = route.indexOf('sector-') === 0 ? 'sectors' : route.indexOf('co-') === 0 ? 'companies' : route;
   $('#tabs').innerHTML = TABS.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === top ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
@@ -479,7 +481,7 @@ function chrome(route) {
   }).join('');
   $('#tape').innerHTML = '<div class="tape-in">' + one + one + '</div>';
 }
-(function(){var M=window.META||{},B=window.BRIEF||{},u=M.updated||B.date||'';var e=document.getElementById('upd');if(e)e.textContent=u;var f=document.getElementById('footdates');if(f)f.textContent=(u?'הנתונים מעודכנים ל-'+u+' שעון ישראל. ':'')+(M.statusNote?'נכון ל: '+M.statusNote+'. ':'')+'סאנדיסק — מותאם לפיצול 1:8.';})();
+(function(){var M=window.META||{},B=window.BRIEF||{},u=M.updated||B.date||'';var e=document.getElementById('upd');if(e)e.textContent=u;var f=document.getElementById('footdates');if(f)f.textContent=(u?'עודכן לאחרונה: '+u+'.':'');})();
 $('#status').innerHTML = (window.CHARTS ? window.CHARTS.bar : []).map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + s[0] + ' <em class="num">' + s[1] + '</em>' + (ch ? ' <em class="num ' + c + '">' + ch + '</em>' : '') + '</span>'; }).join('') + '<span class="note">' + ((window.META && window.META.statusNote) || '') + '</span>';
 
 /* ---------- views ---------- */
@@ -673,7 +675,7 @@ function upside(t) { var g = CH.tg[t]; return g ? pct(g.avg, CH.px[t].last) : nu
 function retTable() {
   var rows = PORTFOLIO.map(function (t) {
     var r = retOf(t), c = byT[t.toLowerCase()], w = CH.w52[t], fh = pct(CH.px[t].last, w[1]), u = upside(t);
-    return '<tr><td><a class="mono" href="#co-' + t.toLowerCase() + '">' + t + '</a> · ' + c.he + '</td><td>' + N(CH.px[t].last.toFixed(2) + '$') + '</td>' +
+    return '<tr><td><a class="mono" href="#co-' + t.toLowerCase() + '">' + t + '</a> · ' + c.he + '</td><td>' + N(CUR(t) === '$' ? CH.px[t].last.toFixed(2) + '$' : Math.round(CH.px[t].last).toLocaleString('en-US') + ' ' + CUR(t)) + '</td>' +
       ['d','w','m','y','a'].map(function (k) { return '<td class="rc ' + cls(r[k]) + '">' + N(fmtP(r[k])) + '</td>'; }).join('') +
       '<td class="rc ' + cls(fh) + '">' + N(fmtP(fh)) + '</td><td class="rc ' + cls(u) + '">' + N(fmtP(u)) + '</td><td>' + N(c.verdict.score) + '</td></tr>';
   }).join('');
@@ -1112,7 +1114,6 @@ function route() {
   else if (h === 'news') html = vNews();
   else if (h === 'calendar') html = vCalendar();
   else if (h === 'asia' || h === 'europe') html = vRegion(h);
-  else if (h === 'method') html = window.METHOD_HTML;
   else if (h === 'scenarios') html = vScenarios();
   else if (h === 'bonds') html = vBonds();
   else if (h === 'present') html = vPresent();
@@ -1296,8 +1297,12 @@ function overlayBonds(B, R) {
     W.NEWS = Object.assign({}, S.newsmeta || {}, {items: items, count: items.length});
     var H = S.home || {html: '', parts: []};
     W.HOME_HTML = function (bars) {
-      return H.html.replace(/\{\{(P\d+|PF|HOUSES)\}\}/g, function (m, k) {
+      return H.html.replace(/\{\{(P\d+|PF|HOUSES|SNAP)\}\}/g, function (m, k) {
         if (k === 'PF') return W.PF_HTML ? W.PF_HTML() : '';
+        if (k === 'SNAP') { var B = W.BRIEF || {}; if (!B.points) return '';
+          return '<div class="callout warn"><b>תמונת מצב — ' + (B.date || '') + '</b><p style="margin:6px 0">' + B.headline + '</p><ul>' +
+            B.points.slice(0, 4).map(function (p) { return '<li><b>' + p[0] + ':</b> ' + p[1] + '</li>'; }).join('') +
+            '</ul><a href="#brief">לתדריך המלא ולמחירי כל החברות ←</a></div>'; }
         if (k === 'HOUSES') return W.HOUSES_HTML ? W.HOUSES_HTML() : '';
         var p = H.parts[+k.slice(1)]; return p ? bars(p[0], p[1]) : '';
       });
@@ -1316,6 +1321,15 @@ function overlayBonds(B, R) {
     ['px','w52','tg','rt','eps','epsNote','qrev','qrevNote','cur','pxDate','cd','et','multi','val','health','tl','inst'].forEach(function (k) { CH[k] = {}; });
     cols[2].docs.forEach(function (d) { var o = d.data(); Object.keys(o).forEach(function (k) { (CH[k] = CH[k] || {})[d.id] = o[k]; }); });
     W.PORTFOLIO_LIST = W.PORTFOLIO_LIST.filter(function (t) { return CH.px[t]; });
+    (function () { /* תוויות "נכון ל-" מחושבות מהנתונים שנאספו — לא נכתבות ביד */
+      var cnt = {}; W.PORTFOLIO_LIST.forEach(function (t) { var d = CH.pxDate[t]; if (d) cnt[d] = (cnt[d] || 0) + 1; });
+      var last = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+      if (last) CH.lastDate = last;
+      var cd = (CH.cd[W.PORTFOLIO_LIST[0]] || []); if (cd.length) CH.cdAsof = cd[cd.length - 1][0] + '.' + new Date().getFullYear();
+      var ra = rDate(W.RESEARCH_AT);
+      CH.asof = 'סגירות ' + (CH.lastDate || '') + (ra ? ' · יעדים והמלצות: ' + ra : '') + ' · יאהו פייננס';
+      CH.retNote = 'תשואות מחיר בלבד, בלי דיבידנדים, לפי סגירות יאהו פייננס. "עד יעד ממוצע" — לפי יעד האנליסטים הממוצע. "ציון" — ציון הכדאיות של חדר המחקר (מתוך 10).';
+    })();
     W.CHARTS = CH;
   }
   msg('טוען את נתוני התיק…');

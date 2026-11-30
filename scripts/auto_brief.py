@@ -99,7 +99,7 @@ def build_facts(now):
         tg = (r.get("targets") or {}).get("mean")
         e = r.get("earnings") or {}
         row = {
-            "ticker": t, "price": f"{cur}{f2(px['last'])}" if cur == "₩" else f"{f2(px['last'])}$",
+            "ticker": t, "price": f"₩{px['last']:,.0f}" if cur == "₩" else f"{f2(px['last'])}$",
             "d1": sp(px.get("d1") or 0), "week": sp(pct(px["last"], px.get("w")) or 0),
             "date": ddmm(s.get("pxDate")), "from_52w_high": sp(pct(px["last"], hi) or 0),
         }
@@ -111,7 +111,7 @@ def build_facts(now):
         if (r.get("quant") or {}).get("grade"):
             row["quant_grade"] = r["quant"]["grade"]
         if tg:
-            row["target_mean"] = f2(tg)
+            row["target_mean"] = f"{tg:,.0f}" if cur == "₩" else f2(tg)
             row["upside_to_target"] = sp(pct(tg, px["last"]) or 0)
         if e.get("next"):
             row["next_earnings"] = e["next"]
