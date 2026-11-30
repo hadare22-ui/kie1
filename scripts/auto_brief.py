@@ -150,7 +150,7 @@ def build_facts(now):
     news = []
     for d in hot[:2]:
         for it in d.get("items", [])[:10]:
-            news.append({"date": ddmm(d.get("date")), "title": it.get("he") or it.get("title"),
+            news.append({"date": ddmm(d.get("date")), "title": it.get("title"),
                          "title_en": it.get("title"), "source": it.get("src"), "link": it.get("link")})
     F["news"] = news
     tn = []
@@ -330,7 +330,7 @@ def prices_table(old_rows, F):
 # ---------------------------------------------------------------- ראשי
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["draft", "live"], default="draft")
+    ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
     ap.add_argument("--model", default=os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")
     ap.add_argument("--fake-output", help="לבדיקה: קובץ JSON במקום קריאה למודל")
     a = ap.parse_args()
