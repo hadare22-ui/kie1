@@ -103,6 +103,13 @@ def build_facts(now):
             "d1": sp(px.get("d1") or 0), "week": sp(pct(px["last"], px.get("w")) or 0),
             "date": ddmm(s.get("pxDate")), "from_52w_high": sp(pct(px["last"], hi) or 0),
         }
+        v = r.get("val") or {}
+        if v.get("pe"):
+            row["pe"] = f"{v['pe']:.1f}"
+        if v.get("fpe"):
+            row["forward_pe"] = f"{v['fpe']:.1f}"
+        if (r.get("quant") or {}).get("grade"):
+            row["quant_grade"] = r["quant"]["grade"]
         if tg:
             row["target_mean"] = f2(tg)
             row["upside_to_target"] = sp(pct(tg, px["last"]) or 0)
@@ -163,6 +170,8 @@ def build_facts(now):
             except (ValueError, IndexError):
                 pass
     F["ticker_news"] = tn[:30]
+    al = load("data/alerts.json").get("items", [])
+    F["alerts"] = [a["text"] for a in al if a.get("date", "")[:10] in (F["today"], (now - dt.timedelta(days=1)).strftime("%d.%m.%Y"))][:12]
     return F
 
 
@@ -179,7 +188,7 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 2. אל תוסיף עובדות, אירועים או הסברים שאינם בעובדות, גם אם אתה "יודע" אותם. אם אין מידע — אל תכתוב.
 3. בכל נקודה ציין בסוגריים את המקור: לחדשות — שם האתר (שדה source); למחירים ומדדים — (נתוני שוק).
 4. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
-5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק.
+5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
 6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
 
 החזר JSON בלבד, בלי טקסט נוסף, במבנה:
@@ -320,6 +329,8 @@ def prices_table(old_rows, F):
         new = list(old)
         new[1] = f"{r['price']} ({r['d1']})"
         new[2] = r["date"] + (" (תעודת מניה אמריקאית)" if t == "TSM" else "")
+        new[3] = r.get("pe", "—")
+        new[4] = r.get("forward_pe", "—")
         if r.get("target_mean"):
             new[5] = (f"₩{r['target_mean']}" if t == "000660" else f"{r['target_mean']}$") + " (קונצנזוס יאהו)"
         new[6] = f"{float(r['from_52w_high'].rstrip('%')):.1f}%"

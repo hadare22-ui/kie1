@@ -11,6 +11,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: collect-data
   cancel-in-progress: false
@@ -30,6 +31,11 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/collect_research.py --out data/research.json || echo "::warning::collect_research failed — keeping the previous data/research.json"
+      - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT_MENTION: ${{ vars.ALERT_MENTION || '@hadare22-ui' }}
+        run: python3 scripts/alerts.py || echo "::warning::alerts failed"
       # תדריך אוטומטי (שלב 3). vars.AUTO_BRIEF: draft (ברירת מחדל — רק data/brief_draft.json) או live (גם content/site).
       - name: Auto brief — non-blocking
         env:

@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""התראות אוטומטיות (בלי מודל): data/alerts.json + התראה ב-GitHub (issue עם אזכור, שמגיע לאפליקציה ולמייל).
+
+סוגים:
+  move     — מניה בתיק זזה 5% ומעלה ביום
+  earnings — דוח שפורסם ב-3 הימים האחרונים (רווח מול צפי)
+  sec      — דיווח מהותי ל-SEC (תוצאות, שינוי הנהלה, הסכם מהותי, סייבר, אי-הסתמכות על דוחות)
+  rating   — שדרוג או הורדת דירוג של בית השקעות
+  insider  — קנייה של בעל עניין מעל מיליון $ ב-14 הימים האחרונים
+  revision — צפי הרווח לשנה הבאה זז 5% ומעלה ב-30 יום
+
+כל התראה נשלחת פעם אחת (data/alerts_state.json שומר מפתחות שנשלחו).
+בהרצה הראשונה (אין קובץ מצב) — רק נרשם מצב התחלתי, בלי שליחה.
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import subprocess
+from zoneinfo import ZoneInfo
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IL = ZoneInfo("Asia/Jerusalem")
+SEC_KEYS = ["תוצאות כספיות", "שינוי בהנהלה", "הסכם מהותי", "אירוע סייבר", "אי-הסתמכות", "השלמת רכישה", "ירידת ערך"]
+MENTION = os.environ.get("ALERT_MENTION", "")  # למשל @hadare22-ui — מי מקבל את ההתראה
+
+
+def load(p, default=None):
+    try:
+        return json.loads((ROOT / p).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {} if default is None else default
+
+
+def d(s):
+    return dt.datetime.strptime(s, "%d.%m.%Y").date()
+
+
+def main():
+    now = dt.datetime.now(IL)
+    today = now.date()
+    stocks = load("data/stocks.json").get("tickers", {})
+    research = load("data/research.json").get("tickers", {})
+    names = {}
+    for t in set(stocks) | set(research):
+        c = load(f"content/companies/{t}.json")
+        names[t] = c.get("he") or t
+    state_path = ROOT / "data/alerts_state.json"
+    first = not state_path.exists()
+    state = load("data/alerts_state.json", {"seen": {}})
+    seen = state.setdefault("seen", {})
+    found = []
+
+    def add(key, t, kind, text, link=""):
+        if key not in seen:
+            found.append({"key": key, "t": t, "kind": kind, "text": text, "link": link, "date": now.strftime("%d.%m.%Y %H:%M")})
+
+    for t, s in stocks.items():
+        px = s.get("px") or {}
+        if px.get("d1") is not None and abs(px["d1"]) >= 5 and s.get("pxDate"):
+            add(f"move:{t}:{s['pxDate']}", t, "move",
+                f"{names[t]} {'עלתה' if px['d1'] > 0 else 'ירדה'} {abs(px['d1']):.2f}% ב-{s['pxDate'][:5]} ל-{px['last']:,.{0 if px['last'] >= 10000 else 2}f}")
+
+    for t, r in research.items():
+        n = names.get(t, t)
+        h = ((r.get("earnings") or {}).get("history") or [None])[0]
+        if h and h[2] is not None and 0 <= (today - d(h[0])).days <= 3:
+            sur = f", הפתעה של {h[3]:+.1f}%" if h[3] is not None else ""
+            add(f"earn:{t}:{h[0]}", t, "earnings", f"{n} פרסמה דוח ({h[0][:5]}): רווח למניה {h[2]} מול צפי {h[1]}{sur}")
+        for f in r.get("sec") or []:
+            if (today - d(f[0])).days <= 5 and any(k in f[2] for k in SEC_KEYS):
+                add(f"sec:{t}:{f[3]}", t, "sec", f"{n} דיווחה ל-SEC ({f[0][:5]}, {f[1]}): {f[2]}", f[3])
+        for u in r.get("ud") or []:
+            if u[4] in ("up", "down") and (today - d(u[0])).days <= 3:
+                tg = f", יעד {u[6]:g}" if u[6] else ""
+                add(f"ud:{t}:{u[0]}:{u[1]}", t, "rating",
+                    f"{u[1]} {'שדרג' if u[4] == 'up' else 'הוריד'} את {n} מ-{u[2]} ל-{u[3]}{tg} ({u[0][:5]})")
+        for row in (r.get("ins") or {}).get("rows") or []:
+            if row[3] == "buy" and row[5] >= 1_000_000 and (today - d(row[0])).days <= 14:
+                add(f"ins:{t}:{row[0]}:{row[1]}", t, "insider",
+                    f"{row[1]} ({row[2]}) קנה מניות {n} בכ-{row[5] / 1e6:.1f} מיליון $ ({row[0][:5]})")
+        e = (r.get("est") or {}).get("eps_y1") or {}
+        if e.get("cur") is not None and e.get("d30") and abs(e["d30"]) >= 0.25:
+            ch = (e["cur"] - e["d30"]) / abs(e["d30"]) * 100  # ערך מוחלט במכנה — נכון גם להפסד (צפי שלילי)
+            if 5 <= abs(ch) <= 200:
+                wk = today.isocalendar()
+                what = (f"צפי הרווח של {n} לשנה הבאה {'עלה' if ch > 0 else 'ירד'}" if e["d30"] > 0 else
+                        f"ההפסד הצפוי של {n} בשנה הבאה {'הצטמצם' if ch > 0 else 'גדל'}")
+                add(f"rev:{t}:{'u' if ch > 0 else 'd'}:{wk[0]}-{wk[1]}", t, "revision",
+                    f"{what} {abs(ch):.1f}% ב-30 יום (למניה: {e['d30']:g} ← {e['cur']:g})")
+
+    for a in found:
+        seen[a["key"]] = a["date"]
+    # ניקוי מפתחות ישנים (מעל 60 יום)
+    cutoff = today - dt.timedelta(days=60)
+    state["seen"] = {k: v for k, v in seen.items() if d(v[:10]) >= cutoff}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=0), encoding="utf-8")
+
+    hist = load("data/alerts.json", {"items": []}).get("items", [])
+    items = (found + hist)[:40]
+    (ROOT / "data/alerts.json").write_text(json.dumps(
+        {"generated": now.isoformat(timespec="minutes"), "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"alerts: {len(found)} new (first run: {first})")
+    for a in found:
+        print(" -", a["text"])
+
+    if first or not found or not os.environ.get("GH_TOKEN"):
+        return 0
+    body = "\n".join(f"- {a['text']}" + (f" — [לדיווח]({a['link']})" if a["link"] else "") for a in found)
+    body += "\n\nהאתר: https://kie1.pages.dev" + (f"\n\n{MENTION}" if MENTION else "")
+    title = f"התראות תיק — {now.strftime('%d.%m %H:%M')} ({len(found)})"
+    try:
+        subprocess.run(["gh", "issue", "create", "--title", title, "--body", body, "--label", "alert"],
+                       check=True, cwd=ROOT, capture_output=True, text=True)
+    except subprocess.CalledProcessError:
+        subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], cwd=ROOT, check=False)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
