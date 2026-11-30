@@ -180,6 +180,9 @@ def check(text, facts, old=""):
         errs.append("תגית HTML אסורה")
     if any(f in plain.lower() for f in FORBIDDEN):
         errs.append("ביטוי אסור")
+    meta = re.search(r"שנמסר|שסופק|נמסרו לי|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
+    if meta:
+        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
     return errs
@@ -192,7 +195,9 @@ def write(name, instructions, facts, old="", maxlen=1400):
     prompt = (f"אתה כותב בעמוד מחקר שוק בעברית, באתר שמוצג לציבור. {instructions}\n"
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
-              "בלי הערות על העבודה עצמה. מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "האתר מוצג לציבור: אסור להזכיר את 'הנתונים', 'העובדות', מה חסר או מה לא נמסר — אם אין נתון, פשוט אל תכתוב עליו. "
+              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
               f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n"
               'החזר JSON בלבד: {"text": "..."}\n\n'
               f"<facts>\n{json.dumps(facts, ensure_ascii=False)}\n</facts>\n" + (f"<existing>\n{old}\n</existing>\n" if old else ""))
@@ -204,6 +209,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
         except Exception as e:  # noqa: BLE001
             LOG["errors"].append(f"{name}: {e}")
             return None
+        text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
         errs = check(text, facts, old)

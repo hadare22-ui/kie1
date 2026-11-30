@@ -73,8 +73,10 @@ def build_facts(now):
     meta = load("content/site/meta.json")
     portfolio = meta.get("portfolio") or list(stocks)
 
+    us_open = now.weekday() < 5 and (now.hour, now.minute) >= (16, 30) and now.hour < 23
     F = {"today": now.strftime("%d.%m.%Y"), "weekday": DAYS[now.weekday()],
-         "session": "morning" if now.hour < 15 else "closing"}
+         "session": "morning" if now.hour < 15 else "closing",
+         "us_market_open_now": us_open}
 
     F["indices"] = []
     for k, v in idx.items():
@@ -187,8 +189,8 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 1. כל מספר שאתה כותב (מחיר, אחוז, תאריך, סכום) חייב להופיע בעובדות בדיוק כפי שהוא כתוב שם. אל תעגל, אל תחשב ואל תמציא מספרים.
 2. אל תוסיף עובדות, אירועים או הסברים שאינם בעובדות, גם אם אתה "יודע" אותם. אם אין מידע — אל תכתוב.
 3. בכל נקודה ציין בסוגריים את המקור: לחדשות — שם האתר (שדה source); למחירים ומדדים — (נתוני שוק).
-4. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
-5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
+4. אם us_market_open_now הוא true — המסחר בוול סטריט עדיין פתוח: המחירים של ארה״ב הם תוך-יומיים; כתוב "במסחר" ולא "נסגר", ואל תכתוב שהשבוע הסתיים. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
+5. כשכל העובדות בנקודה מאותו מקור — ציין אותו פעם אחת בסוף הנקודה. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
 6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
 
 בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב) ולא במירכאות ".
@@ -270,20 +272,46 @@ UP = re.compile(r"(עלה|עלתה|עלו|זינק|זינקה|זינקו|טיפ�
 DOWN = re.compile(r"(ירד|ירדה|ירדו|צנח|צנחה|נפל|נפלה|איבד|איבדה|נסוג|נסוגה|נחלש|נחלשה|בירידה)")
 
 
-def direction_errors(text, facts_json):
-    """מספר עם % שמופיע בעובדות רק כחיובי (או רק כשלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
-    (מספרים הנכונים לא מספיקים: "ירד 0.81%" כשהמדד עלה 0.81% עובר את בדיקת המספרים.)"""
+def _change_signs(facts_json):
+    """מספר → סימנים, רק לשינויים: ערכים תחת מפתחות של שינוי (change/d1/pct/week/surprise/chg) או מחרוזות עם +/− מפורש."""
     signs = {}
-    for m in re.finditer(r"(?<![\d.])([+-−]?)(\d+(?:\.\d+)?)%?", facts_json):
-        v = norm(m.group(2))
-        signs.setdefault(v, set()).add("-" if m.group(1) in "-−" and m.group(1) else "+")
+
+    def add(v, sg):
+        signs.setdefault(norm(v), set()).add(sg)
+
+    def walk(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, str(k).lower())
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key)
+        elif isinstance(o, (int, float)) and not isinstance(o, bool):
+            if any(w in key for w in ("change", "d1", "pct", "week", "surprise", "chg", "upside", "from_52w")) and o != 0:
+                add(f"{abs(o)}", "+" if o > 0 else "-")
+        elif isinstance(o, str):
+            for m in re.finditer(r"([+\-−])(\d+(?:\.\d+)?)%", o):
+                add(m.group(2), "-" if m.group(1) in "-−" else "+")
+    try:
+        walk(json.loads(facts_json))
+    except Exception:  # noqa: BLE001
+        for m in re.finditer(r"([+\-−])(\d+(?:\.\d+)?)%", facts_json):
+            add(m.group(2), "-" if m.group(1) in "-−" else "+")
+    return signs
+
+
+def direction_errors(text, facts_json):
+    """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
+    "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
+    signs = _change_signs(facts_json)
     errs = []
     for m in re.finditer(r"(\d+(?:\.\d+)?)%", text):
-        v = norm(m.group(1))
-        sg = signs.get(v)
+        sg = signs.get(norm(m.group(1)))
         if not sg or len(sg) != 1:
             continue
         ctx = text[max(0, m.start() - 22):m.start()]
+        if re.search(r"(^|\s)ל-?\s*[+\-−]?$|לרמה של\s*$|עומד(ת)? על\s*$", ctx):
+            continue  # רמה, לא שינוי
         up, down = UP.findall(ctx), DOWN.findall(ctx)
         if not up and not down:
             continue

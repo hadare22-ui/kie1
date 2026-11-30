@@ -80,6 +80,8 @@ if bd:
 # תאריכים ב-content/site: התאריך החדש ביותר בכל קובץ
 old = {}
 for p in sorted((ROOT / "content/site").glob("*.json")):
+    if p.stem in ("home", "meta", "newsmeta"):
+        continue  # נבנים מנתונים חיים — תאריכים בטקסט לא מעידים על עדכניות
     ds = []
     for d, m, y in DATE.findall(p.read_text(encoding="utf-8")):
         try:
