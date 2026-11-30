@@ -1,0 +1,24 @@
+{
+ "_doc": "משקיעי-העל שהאתר עוקב אחריהם (דוחות 13F רבעוניים ב-SEC) ושמות המניות כפי שהם מופיעים בדוחות. scripts/collect_13f.py קורא את שני הדוחות האחרונים של כל קרן ומחשב מה השתנה במניות התיק. 'expect' — מילה שחייבת להופיע בשם הרשום ב-SEC (בדיקה שה-CIK נכון).",
+ "funds": [
+  {"he": "ברקשייר האת׳וויי", "who": "גרג אייבל", "cik": 1067983, "expect": "BERKSHIRE"},
+  {"he": "ברידג׳ווטר", "who": "", "cik": 1350694, "expect": "BRIDGEWATER"},
+  {"he": "Appaloosa", "who": "דייוויד טפר", "cik": 1656456, "expect": "APPALOOSA"},
+  {"he": "Third Point", "who": "דניאל לוב", "cik": 1040273, "expect": "THIRD POINT"},
+  {"he": "Duquesne", "who": "סטנלי דרוקנמילר", "cik": 1536411, "expect": "DUQUESNE"},
+  {"he": "ARK", "who": "קתי ווד", "cik": 1697748, "expect": "ARK"},
+  {"he": "Altimeter", "who": "בראד גרסטנר", "cik": 1541617, "expect": "ALTIMETER"},
+  {"he": "Pershing Square", "who": "ביל אקמן", "cik": 1336528, "expect": "PERSHING"},
+  {"he": "Tiger Global", "who": "צ׳ייס קולמן", "cik": 1167483, "expect": "TIGER"},
+  {"he": "Coatue", "who": "פיליפ לפונט", "cik": 1135730, "expect": "COATUE"},
+  {"he": "Soros Fund Management", "who": "", "cik": 1029160, "expect": "SOROS"},
+  {"he": "Scion", "who": "מייקל ברי", "cik": 1649339, "expect": "SCION"}
+ ],
+ "names": {
+  "MSFT": "^MICROSOFT CORP", "NVDA": "^NVIDIA CORP", "AVGO": "^BROADCOM INC", "TSM": "^TAIWAN SEMICONDUCTOR",
+  "VRT": "^VERTIV HOLDINGS", "CEG": "^CONSTELLATION ENERGY", "QCOM": "^QUALCOMM", "SOFI": "^SOFI TECHNOLOGIES",
+  "HOOD": "^ROBINHOOD MKTS", "BE": "^BLOOM ENERGY", "CRWV": "^COREWEAVE", "NBIS": "^NEBIUS", "SNDK": "^SANDISK",
+  "MU": "^MICRON TECHNOLOGY", "GOOG": "^ALPHABET INC", "AMZN": "^AMAZON COM", "PLTR": "^PALANTIR",
+  "MRVL": "^MARVELL TECHNOLOGY", "IBM": "^INTERNATIONAL BUSINESS MACH", "ONDS": "^ONDAS HOLDINGS", "ANT": "^ANTHROPIC"
+ }
+}

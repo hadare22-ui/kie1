@@ -104,6 +104,55 @@ def top10(items):
                     **({} if he else {"tr": "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(L["link"], safe="")})})
     return res
 
+def translate_titles(items, keep):
+    """כותרות באנגלית → עברית (מודל קטן). כל קישור מתורגם פעם אחת: תרגומים קודמים נשמרים מהקובץ הקיים.
+    בדיקה: כל מספר בעברית חייב להופיע בכותרת המקורית. בלי מפתח API — בלי תרגום (הקישור לתרגום נשאר)."""
+    prev = {it["link"]: it["title_he"] for lst in keep.values() for it in lst if it.get("title_he")}
+    todo = []
+    for it in items:
+        if it.get("he") or it.get("title_he"):
+            continue
+        if it["link"] in prev:
+            it["title_he"] = prev[it["link"]]
+        else:
+            todo.append(it)
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not todo or not key:
+        return
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN
+    seen, uniq = set(), []
+    for it in todo:
+        if it["link"] not in seen:
+            seen.add(it["link"]); uniq.append(it)
+    for i in range(0, len(uniq), 30):
+        batch = uniq[i:i + 30]
+        prompt = ("תרגם לעברית עיתונאית תקינה את כותרות החדשות הפיננסיות הבאות. נאמן למקור, בלי להוסיף פרטים ובלי לשנות מספרים. "
+                  "שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה, אמזון...), סימולי מניות ושמות מוצרים — כמו במקור. "
+                  "בקיצורים עבריים השתמש בגרשיים ״ ולא במירכאות \". "
+                  "החזר JSON בלבד: רשימה של {\"i\": מספר, \"he\": \"...\"}.\n\n"
+                  + json.dumps([{"i": k, "t": it["title"]} for k, it in enumerate(batch)], ensure_ascii=False))
+        try:
+            res = ask({"model": os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5", "max_tokens": 4000,
+                       "messages": [{"role": "user", "content": prompt}]}, key)
+            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+        except Exception as e:  # noqa: BLE001
+            print("translate failed:", e, file=sys.stderr)
+            continue
+        for o in out if isinstance(out, list) else []:
+            try:
+                it = batch[int(o.get("i"))]
+            except (TypeError, ValueError, IndexError):
+                continue
+            he = str(o.get("he", "")).strip()
+            ok_nums = {norm(x) for x in NUM.findall(it["title"])}
+            if (re.search(r"[\u0590-\u05FF]", he) and all(norm(n) in ok_nums for n in NUM.findall(he))
+                    and not any(f in he.lower() for f in FORBIDDEN)):
+                for x in items:
+                    if x["link"] == it["link"]:
+                        x["title_he"] = he
+
+
 def main(out="data/hotnews.json"):
     today = dt.datetime.now(TZ).date()
     days = [today - dt.timedelta(days=i) for i in range(10)]
@@ -134,6 +183,7 @@ def main(out="data/hotnews.json"):
         if d in fetch_days:
             return top10(by_day[d]) or keep.get(k, [])
         return keep.get(k) or top10(by_day[d])
+    translate_titles([it for d in days for it in day_items(d)], keep)
     result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
               "days": [{"date": d.strftime("%d.%m.%Y"), "items": it} for d in days for it in [day_items(d)] if it]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
