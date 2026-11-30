@@ -1,17 +1,42 @@
 {
- "_note": "הגדרות איסוף המחקר (scripts/collect_research.py). המניות עצמן — ב-config/tickers.json. news_query: שם החברה לחיפוש חדשות (ברירת מחדל: name מעמוד החברה). sec: false למניות שאינן מדווחות ל-SEC.",
+ "_note": "הגדרות איסוף המחקר (scripts/collect_research.py). המניות עצמן — ב-config/tickers.json. news_query: שם החברה לחיפוש חדשות (ברירת מחדל: name מעמוד החברה). sec: false למניות שאינן מדווחות ל-SEC. earnings: false — כשנתוני הרווח למניה של יאהו לא אמינים (למשל מניות בסיאול).",
  "news_days": 10,
  "news_per_ticker": 6,
  "sec_days": 45,
- "sec_forms": ["8-K", "6-K", "10-Q", "10-K", "20-F", "SC 13D", "S-1", "424B4"],
+ "sec_forms": [
+  "8-K",
+  "6-K",
+  "10-Q",
+  "10-K",
+  "20-F",
+  "SC 13D",
+  "S-1",
+  "424B4"
+ ],
  "earnings_history": 8,
  "overrides": {
-  "TSM": {"news_query": "TSMC"},
-  "000660": {"news_query": "SK hynix", "sec": false},
-  "GOOG": {"news_query": "Alphabet Google"},
-  "ANT": {"news_query": "Anthropic"},
-  "NBIS": {"news_query": "Nebius"},
-  "ONDS": {"news_query": "Ondas Holdings"},
-  "SNDK": {"news_query": "Sandisk"}
+  "TSM": {
+   "news_query": "TSMC"
+  },
+  "000660": {
+   "news_query": "SK hynix",
+   "sec": false,
+   "earnings": false
+  },
+  "GOOG": {
+   "news_query": "Alphabet Google"
+  },
+  "ANT": {
+   "news_query": "Anthropic"
+  },
+  "NBIS": {
+   "news_query": "Nebius"
+  },
+  "ONDS": {
+   "news_query": "Ondas Holdings"
+  },
+  "SNDK": {
+   "news_query": "Sandisk"
+  }
  }
 }

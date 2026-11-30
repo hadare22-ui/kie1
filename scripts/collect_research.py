@@ -192,7 +192,8 @@ def news_block(name_en, name_he, days, n, ok):
             items += gnews(q, days, he)
         except Exception:  # noqa: BLE001
             pass
-    items = [i for i in items if ok(i["src"])]
+    junk = re.compile(r"stock price, news, quote|quote & history|stock quote|price today|\| (?:stock|share) price", re.I)
+    items = [i for i in items if ok(i["src"]) and not junk.search(i["title"])]
     items.sort(key=lambda i: i["t"], reverse=True)
     picked = []
     for it in items:
@@ -230,6 +231,8 @@ def main():
             comp = {}
         block = {}
         y, errs = yf_block(sym, cfg.get("earnings_history", 8))
+        if o.get("earnings", True) is False:
+            y.pop("earnings", None)
         block.update(y)
         errors += [f"{t} {e}" for e in errs]
         if o.get("sec", True) and t.upper() in ciks:
