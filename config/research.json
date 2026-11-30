@@ -1,5 +1,5 @@
 {
- "_note": "הגדרות איסוף המחקר (scripts/collect_research.py). המניות עצמן — ב-config/tickers.json. news_query: שם החברה לחיפוש חדשות (ברירת מחדל: name מעמוד החברה). sec: false למניות שאינן מדווחות ל-SEC. earnings: false — כשנתוני הרווח למניה של יאהו לא אמינים (למשל מניות בסיאול).",
+ "_note": "הגדרות איסוף המחקר (scripts/collect_research.py). המניות עצמן — ב-config/tickers.json. news_query: שם החברה לחיפוש חדשות (ברירת מחדל: name מעמוד החברה). sec: false למניות שאינן מדווחות ל-SEC. us_symbol — הסימול בנאסד״ק של מניה זרה (ADR): ממנו נלקחים דוחות ה-SEC (6-K, 20-F) ושדרוגי האנליסטים האמריקאים. earnings: false — בלי נתוני דוחות; \"next\" — רק מועד הדוח הבא (כשנתוני הרווח למניה של יאהו לא אמינים, למשל מניות בסיאול).",
  "news_days": 10,
  "news_per_ticker": 6,
  "sec_days": 45,
@@ -20,8 +20,8 @@
   },
   "000660": {
    "news_query": "SK hynix",
-   "sec": false,
-   "earnings": false
+   "us_symbol": "SKHY",
+   "earnings": "next"
   },
   "GOOG": {
    "news_query": "Alphabet Google"

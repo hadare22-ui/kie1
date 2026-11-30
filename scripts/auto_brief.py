@@ -31,6 +31,7 @@ IDX_HE = {
     "SPX": "אס-אנד-פי 500", "NDX": "נאסד״ק 100", "COMP": "נאסד״ק", "DJI": "דאו", "RUT": "ראסל 2000",
     "SOX": "מדד השבבים", "VIX": "מדד הפחד", "TA35": "ת״א 35", "N225": "ניקיי", "KOSPI": "קוספי",
     "TWII": "טייווקס", "STOXX50": "יורו סטוקס 50", "DAX": "דאקס", "FTSE": "פוטסי",
+    "CAC": "קאק 40", "WIG20": "WIG20 פולין", "SSE": "שנגחאי", "HSI": "האנג סנג", "NIFTY": "ניפטי 50", "TA125": "ת״א 125",
 }
 FORBIDDEN = [
     "מומלץ לקנות", "מומלץ למכור", "כדאי לקנות", "כדאי למכור", "המלצתנו", "אנו ממליצים", "אני ממליץ",
@@ -73,8 +74,10 @@ def build_facts(now):
     meta = load("content/site/meta.json")
     portfolio = meta.get("portfolio") or list(stocks)
 
+    us_open = market_open_us(now)
     F = {"today": now.strftime("%d.%m.%Y"), "weekday": DAYS[now.weekday()],
-         "session": "morning" if now.hour < 15 else "closing"}
+         "session": "morning" if now.hour < 15 else "closing",
+         "us_market_open_now": us_open}
 
     F["indices"] = []
     for k, v in idx.items():
@@ -187,8 +190,8 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 1. כל מספר שאתה כותב (מחיר, אחוז, תאריך, סכום) חייב להופיע בעובדות בדיוק כפי שהוא כתוב שם. אל תעגל, אל תחשב ואל תמציא מספרים.
 2. אל תוסיף עובדות, אירועים או הסברים שאינם בעובדות, גם אם אתה "יודע" אותם. אם אין מידע — אל תכתוב.
 3. בכל נקודה ציין בסוגריים את המקור: לחדשות — שם האתר (שדה source); למחירים ומדדים — (נתוני שוק).
-4. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
-5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
+4. אם us_market_open_now הוא true — המסחר בוול סטריט עדיין פתוח: המחירים של ארה״ב הם תוך-יומיים; כתוב "במסחר" ולא "נסגר", ואל תכתוב שהשבוע הסתיים. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
+5. כשכל העובדות בנקודה מאותו מקור — ציין אותו פעם אחת בסוף הנקודה. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
 6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
 
 בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב) ולא במירכאות ".
@@ -204,6 +207,15 @@ def _post(payload, key):
             return json.loads(r.read())
     except urllib.error.HTTPError as e:  # שומרים את גוף השגיאה — בלעדיו אי אפשר לדעת מה נכשל
         raise RuntimeError(f"API {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
+
+
+def signed(v, d=2):
+    """שינוי באחוזים כמחרוזת עם סימן מפורש — כדי שהמודל לא יטעה בכיוון."""
+    return None if v is None else f"{v:+.{d}f}%"
+
+
+def market_open_us(now):
+    return now.weekday() < 5 and (now.hour, now.minute) >= (16, 30) and now.hour < 23
 
 
 def ask(payload, key):
@@ -256,11 +268,30 @@ def norm(n):
     return n
 
 
+def numbers_ok_set(text):
+    """כל המספרים בטקסט העובדות + חלקי תאריכים + עיגולים שלהם (16.94 → 16.9, 17). מספר שלא קיים בכלל — עדיין לא עובר."""
+    ok = set()
+    for x in NUM.findall(text):
+        n = norm(x)
+        ok.add(n)
+        ok.update(norm(p) for p in n.split("."))
+        try:
+            v = float(n)
+            if "." in n:
+                ok.add(norm(f"{round(v, 1)}"))
+                ok.add(norm(f"{round(v)}"))
+            if v >= 1000:  # 2,957,152 → 2.96 מיליון / 3 מיליון; 1,320,000,000 → 1.32 מיליארד
+                for div in (1e3, 1e6, 1e9, 1e12):
+                    if v >= div:
+                        ok.add(norm(f"{round(v / div, 1)}")); ok.add(norm(f"{round(v / div, 2)}")); ok.add(norm(f"{round(v / div)}"))
+        except ValueError:
+            pass
+    return ok
+
+
 def allowed_numbers(F):
     s = json.dumps(F, ensure_ascii=False)
-    ok = {norm(x) for x in NUM.findall(s)}
-    for x in list(ok):  # תאריכים: 27.11.2026 -> גם 27.11, 27, 11
-        ok.update(norm(p) for p in x.split("."))
+    ok = numbers_ok_set(s)
     ok.update(str(i) for i in range(0, 13))  # מספור וכמויות קטנות
     ok.update({"500", "100", "35", "50", "2000", "10", "2026", "2027"})  # שמות מדדים ושנים
     return ok
@@ -270,20 +301,54 @@ UP = re.compile(r"(עלה|עלתה|עלו|זינק|זינקה|זינקו|טיפ�
 DOWN = re.compile(r"(ירד|ירדה|ירדו|צנח|צנחה|נפל|נפלה|איבד|איבדה|נסוג|נסוגה|נחלש|נחלשה|בירידה)")
 
 
-def direction_errors(text, facts_json):
-    """מספר עם % שמופיע בעובדות רק כחיובי (או רק כשלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
-    (מספרים הנכונים לא מספיקים: "ירד 0.81%" כשהמדד עלה 0.81% עובר את בדיקת המספרים.)"""
+def _change_signs(facts_json):
+    """מספר → סימנים, רק לשינויים: ערכים תחת מפתחות של שינוי (change/d1/pct/week/surprise/chg) או מחרוזות עם +/− מפורש."""
     signs = {}
-    for m in re.finditer(r"(?<![\d.])([+-−]?)(\d+(?:\.\d+)?)%?", facts_json):
-        v = norm(m.group(2))
-        signs.setdefault(v, set()).add("-" if m.group(1) in "-−" and m.group(1) else "+")
+
+    def add(v, sg):
+        n = norm(v)
+        keys = {n}
+        try:  # גם בעיגול: 16.94 → 16.9, 17
+            f = float(n)
+            keys |= {norm(f"{round(f, 1)}"), norm(f"{round(f)}")}
+        except ValueError:
+            pass
+        for k in keys:
+            signs.setdefault(k, set()).add(sg)
+
+    def walk(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, str(k).lower())
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key)
+        elif isinstance(o, (int, float)) and not isinstance(o, bool):
+            if any(w in key for w in ("change", "d1", "pct", "week", "surprise", "chg", "upside", "from_52w")) and o != 0:
+                add(f"{abs(o)}", "+" if o > 0 else "-")
+        elif isinstance(o, str):
+            for m in re.finditer(r"([+\-−])(\d+(?:\.\d+)?)%", o):
+                add(m.group(2), "-" if m.group(1) in "-−" else "+")
+    try:
+        walk(json.loads(facts_json))
+    except Exception:  # noqa: BLE001
+        for m in re.finditer(r"([+\-−])(\d+(?:\.\d+)?)%", facts_json):
+            add(m.group(2), "-" if m.group(1) in "-−" else "+")
+    return signs
+
+
+def direction_errors(text, facts_json):
+    """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
+    "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
+    signs = _change_signs(facts_json)
     errs = []
     for m in re.finditer(r"(\d+(?:\.\d+)?)%", text):
-        v = norm(m.group(1))
-        sg = signs.get(v)
+        sg = signs.get(norm(m.group(1)))
         if not sg or len(sg) != 1:
             continue
         ctx = text[max(0, m.start() - 22):m.start()]
+        if re.search(r"(^|\s)ל-?\s*[+\-−]?$|לרמה של\s*$|עומד(ת)? על\s*$", ctx):
+            continue  # רמה, לא שינוי
         up, down = UP.findall(ctx), DOWN.findall(ctx)
         if not up and not down:
             continue

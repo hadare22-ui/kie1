@@ -230,6 +230,24 @@ def collect_simple(mapping, label):
                       "spark": [r2(r[4]) for r in rows[-66:]]}
         except Exception as e:  # noqa: BLE001
             missing.append(f"{k}: {e}")
+    # סדרה יומית שנעצרה (כך הקוספי ב-30.11: היומי עצר ב-27.11 אף שהמסחר התקיים) — השלמה מנרות שעתיים
+    dates = {k: dt.datetime.strptime(v["date"], "%d.%m.%Y").date() for k, v in out.items()}
+    if dates:
+        newest = max(dates.values())
+        for k, d in dates.items():
+            if d >= newest:
+                continue
+            try:
+                rows = history(mapping[k], period="2y")
+                extra = [r for r in hourly_days(mapping[k]) if r[0] > rows[-1][0]]
+                if extra:
+                    rows += extra
+                    b = price_block(rows, 0)
+                    out[k] = {"symbol": mapping[k], "px": b["px"], "w52": b["w52"], "date": b["pxDate"],
+                              "spark": [r2(r[4]) for r in rows[-66:]]}
+                    print(f"[{label}] {k}: הושלם משעתי עד {b['pxDate']}", file=sys.stderr)
+            except Exception as e:  # noqa: BLE001
+                missing.append(f"{k}: השלמה משעתי נכשלה ({e})")
     if missing:
         print(f"[{label}] חסרים: " + "; ".join(missing), file=sys.stderr)
     return out, missing
@@ -415,6 +433,22 @@ def main():
     except Exception as e:  # noqa: BLE001
         miss_f.append(f"BOI: {e}")
     rates, miss_r = collect_rates(cfg, today)
+    # תשואות אג"ח ארה"ב בזמן אמת מיאהו (^IRX ^FVX ^TNX ^TYX) — עקום האוצר מתפרסם רק בסוף היום, בפיגור של יום
+    ylds, miss_y = collect_simple(cfg.get("yields", {}), "yields")
+    us_live = {}
+    for k, v in ylds.items():
+        px = v.get("px") or {}
+        if ok_num(px.get("last")):
+            o = {"v": r2(px["last"]), "date": v.get("date"), "src": "Yahoo Finance"}
+            if ok_num(px.get("w")):
+                o["chg_w_bp"] = round((px["last"] - px["w"]) * 100)
+            sp = v.get("spark") or []
+            if len(sp) >= 2 and ok_num(sp[-2]):
+                o["chg_d_bp"] = round((px["last"] - sp[-2]) * 100)
+            us_live[k] = o
+    if us_live:
+        rates["us_live"] = us_live
+    miss_r += miss_y
 
     stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}
     files = {

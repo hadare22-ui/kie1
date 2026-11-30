@@ -1247,8 +1247,8 @@ function autoMarket(c) {
   if (X.ud && X.ud.length) {
     var AC = {up: 'שדרוג', down: 'הורדה', main: 'שמירה', reit: 'חזרה', init: 'פתיחת סיקור'};
     out.push('<h3>שינויי דירוג ויעד (60 יום)</h3><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>בית השקעות</th><th>פעולה</th><th>דירוג</th><th>יעד</th></tr></thead><tbody>' + X.ud.slice(0, 8).map(function (u) {
-      return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) : '—') + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס)</p>');
+      return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) + (X.ud_src ? '$' : '') : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="note">(' + (X.ud_src ? esc(X.ud_src) + '; יעדים בדולר לתעודת ADR' : 'יאהו פייננס') + ')</p>');
   }
   var SU = ((window.SUPER || {}).by_ticker || {})[t];
   if (SU && SU.length) {
@@ -1262,7 +1262,7 @@ function autoMarket(c) {
     var I = X.ins;
     out.push('<h3>בעלי עניין (' + I.days + ' יום)</h3><p>' + (I.nb ? I.nb + ' קניות בכ-' + M(I.buy) + ' $' : 'אין קניות') + ' · ' + (I.ns ? I.ns + ' מכירות בכ-' + M(I.sell) + ' $' : 'אין מכירות') + '.</p><ul>' + I.rows.slice(0, 4).map(function (r) {
       return '<li>' + r[0].slice(0, 5) + ' · ' + esc(r[1]) + ' (' + esc(r[2]) + ') — ' + (r[3] === 'buy' ? 'קנייה' : 'מכירה') + ' של ' + r[4].toLocaleString('en-US') + ' מניות' + (r[5] ? ', כ-' + M(r[5]) + ' $' : '') + '</li>';
-    }).join('') + '</ul><p class="note">(יאהו פייננס, לפי טופסי 4 ל-SEC. מכירות של בעלי עניין הן לרוב מתוכננות מראש.)</p>');
+    }).join('') + '</ul><p class="note">(' + (I.src ? 'טופסי 4 שהוגשו ל-SEC' : 'יאהו פייננס, לפי טופסי 4 ל-SEC') + '. מכירות של בעלי עניין הן לרוב מתוכננות מראש.)</p>');
   }
   if (X.fin && X.fin.length) {
     out.push('<h3>הרבעונים האחרונים</h3><div class="tbl-wrap"><table><thead><tr><th>רבעון שהסתיים</th><th>הכנסות</th><th>רווח גולמי</th><th>רווח תפעולי</th></tr></thead><tbody>' + X.fin.map(function (q) {

@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, direction_errors  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, signed, market_open_us  # noqa: E402
 import collect_research as cr  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,6 +43,9 @@ def load(p, d=None):
         return json.loads((ROOT / p).read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return {} if d is None else d
+
+
+MW = load("data/macro_world.json")  # scripts/collect_macro.py
 
 
 def dmy(s):
@@ -84,16 +87,16 @@ def update_events(ev, research, names, cfg, bonds):
         kept.append({"d": nx, "h": "מועד משוער", "k": "דוח", "note": "דוח רבעוני (מועד לפי יאהו פייננס).",
                      "t": [t], "title": f"{names.get(t, t)} — דוח רבעוני", "auto": True})
         added += 1
-    fixed = list(cfg.get("calendar", []))
+    fixed = list(cfg.get("calendar", [])) + list(MW.get("calendar", []))
     boi = (bonds.get("il") or {}).get("boi") or {}
     if dmy(boi.get("next", "")):
         fixed.append({"d": boi["next"], "title": "החלטת הריבית של בנק ישראל", "k": "מאקרו", "t": ["ONDS"]})
     for f in fixed:
         d = dmy(f["d"])
-        key = "בנק ישראל" if "בנק ישראל" in f["title"] else "הפד" if "הפד" in f["title"] else f["title"]
+        key = next((k for k in ("בנק ישראל", "הפד", "האירופי", "BEA") if k in f["title"]), f["title"])
         dup = any(e.get("d") == f["d"] and key in e.get("title", "") for e in kept)
         if d and TODAY <= d <= TODAY + dt.timedelta(days=45) and not dup:
-            kept.append({"d": f["d"], "h": "", "k": f["k"], "note": "", "t": f["t"], "title": f["title"], "auto": True})
+            kept.append({"d": f["d"], "h": "", "k": f.get("k", "מאקרו"), "note": "", "t": f.get("t", []), "title": f["title"], "auto": True})
             added += 1
     kept.sort(key=lambda e: (dmy(e.get("d", "")) or TODAY))
     LOG["written"].append(f"events: {len(lst)}→{len(kept)} (+{added} אוטומטי)")
@@ -142,6 +145,76 @@ def update_credit(bonds, rates):
     return bonds
 
 
+def bp_txt(x):
+    return f"{'+' if x > 0 else ''}{x} נ״ב" if x else "ללא שינוי"
+
+
+def update_yields(bonds, rates):
+    """טבלת 'אג״ח ממשלתיות בעולם' ועקום ישראל — בקוד, ממקורות רשמיים (data/macro_world.json + אוצר ארה״ב/יאהו)."""
+    C = MW.get("countries", {})
+    rows = []
+    live = (rates.get("us_live") or {}).get("UST10Y") or {}
+    us_curve = {c.get("col"): c for c in (rates.get("us") or {}).get("curve", [])}
+    if live.get("v") is not None:
+        rows.append(["ארה״ב", live["v"], None, f"{live.get('date', '')} (יאהו פייננס, בזמן אמת)"
+                     + (f": {bp_txt(live['chg_w_bp'])} בשבוע" if live.get("chg_w_bp") is not None else "")])
+    elif us_curve.get("10 Yr"):
+        u = us_curve["10 Yr"]
+        rows.append(["ארה״ב", u["y"], None, f"{(rates.get('us') or {}).get('date', '')} (משרד האוצר האמריקאי)"
+                     + (f": {bp_txt(u['w_bp'])} בשבוע" if u.get("w_bp") is not None else "")])
+    old = {r[0]: r for r in bonds.get("global", [])}
+
+    def row_date(r):
+        """תאריך הנתון בשורה קיימת: 'dd.mm' / 'dd.mm.yyyy' או 'ממוצע mm.yyyy' (סוף החודש)."""
+        note = str(r[3] if len(r) > 3 else "")
+        m = re.search(r"ממוצע (\d{1,2})\.(\d{4})", note)
+        if m:
+            mm, yy = int(m.group(1)), int(m.group(2))
+            return dt.date(yy + mm // 12, mm % 12 + 1, 1) - dt.timedelta(days=1)
+        m = re.search(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?", note)
+        if m:
+            yy = int(m.group(3)) if m.group(3) else TODAY.year - (1 if int(m.group(2)) > TODAY.month else 0)
+            try:
+                return dt.date(yy, int(m.group(2)), int(m.group(1)))
+            except ValueError:
+                return None
+        return None
+
+    for k, he in (("uk", "בריטניה"), ("france", "צרפת"), ("italy", "איטליה"), ("il", "ישראל"), ("eu", "גרמניה"),
+                  ("japan", "יפן"), ("south-korea", "דרום קוריאה"), ("india", "הודו"), ("poland", "פולין"), ("china", "סין")):
+        y = (C.get(k) or {}).get("y10")
+        if not y or y.get("v") is None:
+            continue
+        when = y.get("date") or f"ממוצע {y.get('period', '')}"
+        ch = y.get("chg_m_bp")
+        new = [he, round(y["v"], 2), None, f"{when} ({y.get('src', '')})" + (f": {bp_txt(ch)} בחודש" if ch is not None else "")]
+        o = old.get(he)
+        # שורה קיימת עם נתון עדכני יותר (למשל סגירה יומית) נשארת עד שהמקור הרשמי מתעדכן
+        if o and row_date(o) and row_date(new) and row_date(o) > row_date(new):
+            rows.append(o)
+        else:
+            rows.append(new)
+    if len(rows) >= 4:
+        rows.sort(key=lambda r: -r[1])
+        bonds["global"] = rows
+        LOG["written"].append(f"bonds.global ({len(rows)})")
+    # ישראל: עקום בנק ישראל (חודשי) — רק אם הוא חדש מהנתונים שכבר בעמוד
+    ilc = MW.get("il_curve") or {}
+    I = bonds.get("il") or {}
+    if ilc.get("nominal") and ilc.get("period"):
+        mm, yy = ilc["period"].split(".")
+        per_end = (dt.date(int(yy) + int(mm) // 12, int(mm) % 12 + 1, 1) - dt.timedelta(days=1))
+        cur = [dt.date(TODAY.year - (1 if int(m2) > TODAY.month else 0), int(m2), int(d2))
+               for d2, m2 in re.findall(r"(\d{1,2})\.(\d{1,2})(?!\.\d)", I.get("asof", ""))]
+        if not cur or per_end >= max(cur):
+            I["curve"] = [[r[0], r[1], r[2]] for r in ilc["nominal"]]
+            I["cpi"] = [[f"צמוד {r[0]} (אפס-קופון)", r[1]] for r in ilc.get("real", [])]
+            I["asof"] = f"ממוצע {ilc['period']} ({ilc.get('src', 'בנק ישראל')})"
+            bonds["il"] = I
+            LOG["written"].append("bonds.il.curve (בנק ישראל)")
+    return bonds
+
+
 # ---------------------------------------------------------------- חלק ב: מודל
 KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 MODEL = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
@@ -168,11 +241,20 @@ def news(qs, days=4, n=6):
     return res[:n]
 
 
+def clean(o):
+    """בלי שדות ריקים: מה שלא נשלח למודל — הוא לא יסביר למה הוא חסר."""
+    if isinstance(o, dict):
+        o = {k: clean(v) for k, v in o.items()}
+        return {k: v for k, v in o.items() if v not in (None, "", [], {})}
+    if isinstance(o, list):
+        return [x for x in (clean(v) for v in o) if x not in (None, "", [], {})]
+    return o
+
+
 def check(text, facts, old=""):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
-    ok = {norm(x) for x in NUM.findall(fj)} | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)}
-    for x in list(ok):
-        ok.update(norm(p) for p in x.split("."))
+    ok = numbers_ok_set(fj) | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)} \
+        | {"500", "100", "35", "125", "50", "40", "20", "225", "2000", "30"}  # שמות מדדים (S&P 500, ת״א 35, CAC 40...)
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in NUM.findall(plain) if norm(n) not in ok]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
@@ -180,6 +262,9 @@ def check(text, facts, old=""):
         errs.append("תגית HTML אסורה")
     if any(f in plain.lower() for f in FORBIDDEN):
         errs.append("ביטוי אסור")
+    meta = re.search(r"שנמסר|שסופק|נמסרו לי|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
+    if meta:
+        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
     return errs
@@ -189,21 +274,27 @@ def write(name, instructions, facts, old="", maxlen=1400):
     """מחזיר טקסט HTML מאומת, או None (והעמוד נשאר עם הטקסט הקודם)."""
     if not KEY:
         return None
+    facts = clean(dict(facts, us_market_open_now=market_open_us(NOW)))
     prompt = (f"אתה כותב בעמוד מחקר שוק בעברית, באתר שמוצג לציבור. {instructions}\n"
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
-              "בלי הערות על העבודה עצמה. מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "האתר מוצג לציבור: אסור להזכיר את 'הנתונים', 'העובדות', מה חסר או מה לא נמסר — אם אין נתון, פשוט אל תכתוב עליו. "
+              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
+              "שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אם us_market_open_now הוא true, המסחר בוול סטריט עדיין פתוח — כתוב 'במסחר', לא 'נסגר'. "
               f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n"
-              'החזר JSON בלבד: {"text": "..."}\n\n'
+              "החזר רק את הטקסט עצמו (HTML), בלי שום דבר לפניו או אחריו.\n\n"
               f"<facts>\n{json.dumps(facts, ensure_ascii=False)}\n</facts>\n" + (f"<existing>\n{old}\n</existing>\n" if old else ""))
     errs = []
     for _ in range(2):
         try:
             res = ask({"model": MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
-            text = str(parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")).get("text", "")).strip()
+            text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
+            text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text).strip()
         except Exception as e:  # noqa: BLE001
             LOG["errors"].append(f"{name}: {e}")
             return None
+        text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
         errs = check(text, facts, old)
@@ -220,8 +311,26 @@ def idx_facts(I, k):
     if not v:
         return None
     px = v["px"]
-    return {"name": k, "last": px["last"], "change_day_pct": px.get("d1"), "change_week_pct": pct(px["last"], px.get("w")),
-            "change_month_pct": pct(px["last"], px.get("m")), "change_ytd_pct": pct(px["last"], px.get("ytd")), "date": v.get("date")}
+    return {"name": k, "last": px["last"], "change_day": signed(px.get("d1")), "change_week": signed(pct(px["last"], px.get("w"))),
+            "change_month": signed(pct(px["last"], px.get("m"))), "change_ytd": signed(pct(px["last"], px.get("ytd"))), "date": v.get("date")}
+
+
+def mw_country(cid):
+    """ריבית, אינפלציה ותשואת 10 שנים רשמיות של מדינה — כעובדות למודל (בלי שדות ריקים).
+    שמות המפתחות בלי 'pct'/'chg' בכוונה: אלה רמות, לא שינויים — בדיקת הכיוון לא חלה עליהן."""
+    c = (MW.get("countries") or {}).get(cid) or {}
+    o = {}
+    if c.get("policy"):
+        o["policy_rate_percent"] = c["policy"]["v"]
+        o["policy_rate_source"] = c["policy"].get("src")
+    if c.get("cpi"):
+        o["inflation_yoy_percent"] = c["cpi"]["v"]
+        o["inflation_month"] = c["cpi"].get("period")
+        o["inflation_source"] = c["cpi"].get("src")
+    if c.get("y10"):
+        o["gov_bond_10y_percent"] = c["y10"]["v"]
+        o["gov_bond_10y_asof"] = c["y10"].get("date") or c["y10"].get("period")
+    return o
 
 
 def fred_macro(cfg):
@@ -238,7 +347,7 @@ def fred_macro(cfg):
                     continue  # ערך חסר ('.' או ריק)
             d, v = pts[-1]
             if k.endswith("_yoy") and len(pts) > 12:
-                out[k] = {"value_pct": round((v / pts[-13][1] - 1) * 100, 1), "month": d[:7]}
+                out[k] = {"yoy_percent": round((v / pts[-13][1] - 1) * 100, 1), "month": d[:7]}
             elif k == "payrolls" and len(pts) > 1:
                 out[k] = {"change_thousands": round(v - pts[-2][1]), "month": d[:7]}
             else:
@@ -271,6 +380,7 @@ def main():
     S["events"] = update_events(S["events"], research, names, cfg, S["bonds"])
     S["reports"] = update_reports(S["reports"], research, names, stocks)
     S["bonds"] = update_credit(S["bonds"], rates)
+    S["bonds"] = update_yields(S["bonds"], rates)
 
     # ב. מודל — משימות במקביל
     jobs = []
@@ -293,7 +403,9 @@ def main():
                 for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
                     jobs.append((f"regions.{reg}.{c['id']}.{fld}", ("country", reg, c["id"], fld),
                                  f"עדכן את פסקת {what} של {c['name']}: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף את מה שחדש בחדשות.",
-                                 lambda cc=cc: {"news": news(cc["q"], days=8, n=8)}, c.get(fld, ""), 1200))
+                                 lambda cc=cc, cid=c["id"], fld=fld: {"news": news(cc["q"], days=8, n=8),
+                                                                      **({"official_data": mw_country(cid)} if fld == "macro" and mw_country(cid) else {})},
+                                 c.get(fld, ""), 1200))
     for sec in S["sectors"].get("list", []):
         ov = sec.get("overview", "")
         if "השקלול כעת" not in ov:
@@ -305,9 +417,9 @@ def main():
             for t in mem:
                 s = stocks.get(t, {}).get("px", {})
                 if s.get("last"):
-                    rows.append({"ticker": t, "name": names.get(t, t), "price": s["last"], "change_day_pct": s.get("d1"),
-                                 "change_week_pct": pct(s["last"], s.get("w")), "change_month_pct": pct(s["last"], s.get("m")),
-                                 "from_52w_high_pct": pct(s["last"], (stocks[t].get("w52") or [0, 0])[1])})
+                    rows.append({"ticker": t, "name": names.get(t, t), "price": s["last"], "change_day": signed(s.get("d1")),
+                                 "change_week": signed(pct(s["last"], s.get("w"))), "change_month": signed(pct(s["last"], s.get("m"))),
+                                 "from_52w_high": signed(pct(s["last"], (stocks[t].get("w52") or [0, 0])[1]))})
             hd = [{"ticker": t, "title": x[1], "source": x[5], "date": x[0]} for t in mem for x in (cnews.get(t, {}).get("direct") or [])[:2]]
             al = [x["text"] for x in alerts if x.get("t") in mem][:6]
             return {"members": rows, "alerts": al, "headlines": hd[:12], "date": TODAY.strftime("%d.%m.%Y")}
@@ -329,7 +441,8 @@ def main():
                 if fld in M:
                     jobs.append((f"macro.{k}.{fld}", ("macro", k, fld),
                                  "עדכן את הפסקה הקיימת: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף נתונים וחדשות עדכניים.",
-                                 lambda mc=mc, k=k: {"news": news(mc["q"], days=8, n=8), **({"us_macro_fred": fm} if k == "us" else {})},
+                                 lambda mc=mc, k=k: {"news": news(mc["q"], days=8, n=8), **({"us_macro_fred": fm} if k == "us" else {}),
+                                                     **({"official_data": mw_country(mc.get("mw", k))} if mw_country(mc.get("mw", k)) else {})},
                                  M.get(fld, ""), 2200))
 
     def run(j):

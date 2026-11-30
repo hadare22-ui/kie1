@@ -62,7 +62,15 @@ if nd:
     info["news_items"], info["news_main"], info["news_rejected"] = lg.get("items"), lg.get("main_items"), lg.get("rejected")
     if lg.get("errors"):
         issues.append("חדשות אוטומטיות: " + "; ".join(lg["errors"])[:300])
+mw = load("data/macro_world.json")
+if mw.get("errors"):
+    issues.append("מאקרו עולמי: " + "; ".join(mw["errors"])[:300])
+if mw.get("generated") and (age_h(mw["generated"]) or 0) > 30:
+    issues.append(f"מאקרו עולמי לא התעדכן {age_h(mw['generated']):.0f} שעות")
 si = load("data/superinvestors.json")
+for f in si.get("funds", []):
+    if f.get("stale"):
+        issues.append(f"משקיעי-על: הדוח האחרון של {f.get('he')} ישן ({f.get('quarter')}) — לבדוק אם הקרן עברה לדווח תחת ישות אחרת")
 if si.get("errors"):
     issues.append("משקיעי-על (13F): " + "; ".join(si["errors"])[:300])
 cw = load("data/company_weekly.json")
@@ -80,6 +88,8 @@ if bd:
 # תאריכים ב-content/site: התאריך החדש ביותר בכל קובץ
 old = {}
 for p in sorted((ROOT / "content/site").glob("*.json")):
+    if p.stem in ("home", "meta", "newsmeta"):
+        continue  # נבנים מנתונים חיים — תאריכים בטקסט לא מעידים על עדכניות
     ds = []
     for d, m, y in DATE.findall(p.read_text(encoding="utf-8")):
         try:

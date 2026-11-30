@@ -1,5 +1,5 @@
 {
- "_doc": "עמודי הרקע האוטומטיים (scripts/auto_pages.py): לכל מדינה — המדד שלה ב-data/indices.json (אם יש) ושאילתות חדשות (רק מהאתרים המותרים). calendar — מועדים קבועים שאינם במקורות הנתונים (החלטות ריבית).",
+ "_doc": "עמודי הרקע האוטומטיים (scripts/auto_pages.py): לכל מדינה — המדד שלה ב-data/indices.json (אם יש) ושאילתות חדשות (רק מהאתרים המותרים). calendar — מועדים ידניים נוספים (אם יש). החלטות ריבית (הפד, ה-ECB, בנק ישראל) ופרסומי BEA נאספים אוטומטית ב-scripts/collect_macro.py.",
  "countries": {
   "taiwan": {
    "index": "TWII",
@@ -16,14 +16,14 @@
    ]
   },
   "india": {
-   "index": null,
+   "index": "NIFTY",
    "q": [
     "India economy RBI",
     "Sensex Nifty"
    ]
   },
   "china": {
-   "index": null,
+   "index": "SSE",
    "q": [
     "China economy PBOC",
     "China stocks Shanghai"
@@ -43,7 +43,7 @@
    ]
   },
   "poland": {
-   "index": null,
+   "index": "WIG20",
    "q": [
     "Poland economy",
     "Warsaw stocks WIG20"
@@ -57,7 +57,7 @@
    ]
   },
   "france": {
-   "index": null,
+   "index": "CAC",
    "q": [
     "France economy",
     "CAC 40"
@@ -69,7 +69,11 @@
    "indices": [
     "N225",
     "KOSPI",
-    "TWII"
+    "TWII",
+    "SSE",
+    "HSI",
+    "NIFTY",
+    "TA35"
    ],
    "q": [
     "Asian markets stocks"
@@ -79,7 +83,9 @@
    "indices": [
     "STOXX50",
     "DAX",
-    "FTSE"
+    "FTSE",
+    "CAC",
+    "WIG20"
    ],
    "q": [
     "European stocks ECB"
@@ -107,7 +113,8 @@
   "tw": {
    "q": [
     "Taiwan economy exports chips"
-   ]
+   ],
+   "mw": "taiwan"
   }
  },
  "fred_macro": {
@@ -117,15 +124,5 @@
   "gdp_growth_q": "A191RL1Q225SBEA",
   "payrolls": "PAYEMS"
  },
- "calendar": [
-  {
-   "d": "09.12.2026",
-   "title": "החלטת הריבית של הפד",
-   "k": "מאקרו",
-   "t": [
-    "SOFI",
-    "HOOD"
-   ]
-  }
- ]
+ "calendar": []
 }

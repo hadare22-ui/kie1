@@ -134,6 +134,57 @@ def _pct(v, n=1):
     return round(v * 100, n) if v is not None else None
 
 
+def _ttm(df, names):
+    """סכום 4 הרבעונים האחרונים של השורה הראשונה שקיימת מתוך names (None אם חסר רבעון)."""
+    if df is None or df.empty:
+        return None
+    for n in names:
+        if n in df.index:
+            vals = [num(df.at[n, c], 4) for c in list(df.columns)[:4]]
+            if len(vals) == 4 and all(v is not None for v in vals):
+                return sum(vals)
+    return None
+
+
+def complete_val(t, i, val, fcur, pcur, mixed):
+    """מכפילים שיאהו לא מחזירה — מחושבים מהדוחות הרבעוניים (4 רבעונים אחרונים), עם המרת מטבע כשצריך.
+    מכפיל רווח רק כשהרווח חיובי; מכפיל EBITDA רק כשה-EBITDA חיובי."""
+    import yfinance as yf
+    out = {}
+    mcap = num(i.get("marketCap"), 0)
+    price = num(i.get("currentPrice") or i.get("regularMarketPrice"), 4)
+    fx = 1.0
+    if mixed:
+        h = yf.Ticker(f"{fcur}{pcur}=X").history(period="5d")
+        fx = float(h["Close"].dropna().iloc[-1]) if h is not None and not h.empty else None
+        if not fx:
+            return out
+    q = t.quarterly_income_stmt
+    rev = _ttm(q, ["Total Revenue"])
+    if mcap and rev and val.get("ps") is None:
+        out["ps"] = round(mcap / (rev * fx), 1)
+    if val.get("pe") is None and price and not mixed:
+        eps = _ttm(q, ["Diluted EPS", "Basic EPS"])
+        if eps and eps > 0:
+            out["pe"] = round(price / eps, 1)
+    if val.get("pe") is None and "pe" not in out and mcap:
+        ni = _ttm(q, ["Net Income Common Stockholders", "Net Income"])
+        if ni and ni > 0:
+            out["pe"] = round(mcap / (ni * fx), 1)
+    if val.get("ev_ebitda") is None and mcap and i.get("sector") != "Financial Services":  # בבנקים וברוקרים המכפיל לא משמעותי
+        ebitda = _ttm(q, ["EBITDA", "Normalized EBITDA"])
+        b = t.quarterly_balance_sheet
+        if ebitda and ebitda > 0 and b is not None and not b.empty:
+            c0 = b.columns[0]
+            g = lambda n: num(b.at[n, c0], 0) if n in b.index else None  # noqa: E731
+            debt = g("Total Debt") or 0
+            cash = g("Cash Cash Equivalents And Short Term Investments") or g("Cash And Cash Equivalents") or 0
+            ev = mcap + (debt - cash) * fx
+            if ev > 0:
+                out["ev_ebitda"] = round(ev / (ebitda * fx), 1)
+    return out
+
+
 def fund_block(symbol, ud_days=60, ins_days=90):
     import yfinance as yf
     t = yf.Ticker(symbol)
@@ -143,9 +194,15 @@ def fund_block(symbol, ud_days=60, ins_days=90):
         val = {"pe": num(i.get("trailingPE"), 1), "fpe": num(i.get("forwardPE"), 1),
                "ps": num(i.get("priceToSalesTrailing12Months"), 1), "ev_ebitda": num(i.get("enterpriseToEbitda"), 1),
                "peg": num(i.get("trailingPegRatio") or i.get("pegRatio"), 2), "mcap": num(i.get("marketCap"), 0)}
-        if i.get("financialCurrency") and i.get("currency") and i["financialCurrency"] != i["currency"]:
-            val.pop("ps", None)  # יאהו מערבבת מטבעות (למשל TSM: מחיר בדולר, הכנסות בדולר טייוואני)
+        fcur, pcur = i.get("financialCurrency"), i.get("currency")
+        mixed = bool(fcur and pcur and fcur != pcur)
+        if mixed:
+            val.pop("ps", None)  # יאהו מערבבת מטבעות (למשל TSM: מחיר בדולר, הכנסות בדולר טייוואני) — מחושב מחדש למטה
             val.pop("ev_ebitda", None)
+        try:
+            val.update({k: v for k, v in complete_val(t, i, val, fcur, pcur, mixed).items() if val.get(k) is None})
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"val-calc: {e}")
         val = {k: v for k, v in val.items() if v is not None and v > 0}
         if val:
             out["val"] = val
@@ -289,6 +346,56 @@ def sec_cik_map():
     return {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
 
 
+def sec_form4(cik, days=90, max_filings=30):
+    """בעלי עניין ישירות מטופסי 4 ב-SEC — כשיאהו לא מחזירה (מניה חדשה כמו ANT, או פיגור בעדכון)."""
+    import xml.etree.ElementTree as ET  # noqa: N817
+    sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", SEC_UA))
+    r = sub.get("filings", {}).get("recent", {})
+    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    rows, buy, sell, nb, ns, n = [], 0.0, 0.0, 0, 0, 0
+    seen = {}
+    for i, form in enumerate(r.get("form", [])):
+        if r["filingDate"][i] < since:
+            break
+        if form != "4" or n >= max_filings:
+            continue
+        n += 1
+        acc, doc = r["accessionNumber"][i].replace("-", ""), r["primaryDocument"][i].split("/")[-1]
+        try:
+            x = ET.fromstring(get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}", SEC_UA))
+        except Exception:  # noqa: BLE001
+            continue
+        time.sleep(0.12)
+        who = (x.findtext(".//reportingOwner/reportingOwnerId/rptOwnerName") or "").title()
+        rel = x.find(".//reportingOwner/reportingOwnerRelationship")
+        pos = ""
+        if rel is not None:
+            pos = rel.findtext("officerTitle") or ("Director" if (rel.findtext("isDirector") or "") in ("1", "true") else
+                                                   "10% Owner" if (rel.findtext("isTenPercentOwner") or "") in ("1", "true") else "")
+        for t in x.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
+            code = t.findtext("transactionCoding/transactionCode") or ""
+            if code not in ("P", "S"):
+                continue
+            sh = num(t.findtext("transactionAmounts/transactionShares/value"), 0) or 0
+            px = num(t.findtext("transactionAmounts/transactionPricePerShare/value"), 4) or 0
+            d = t.findtext("transactionDate/value") or r["filingDate"][i]
+            v = round(sh * px)
+            kind = "buy" if code == "P" else "sell"
+            key = (d[:10], who, kind, int(sh), v, num(px, 4))
+            if key in seen and seen[key] != acc:  # אותה עסקה בשני טפסים נפרדים (מגישים משותפים) — נספרת פעם אחת
+                continue
+            seen[key] = acc
+            if kind == "buy":
+                buy += v; nb += 1
+            else:
+                sell += v; ns += 1
+            rows.append([dmy(dt.date.fromisoformat(d[:10])), who, pos, kind, int(sh), v])
+    if not n:
+        return None
+    rows.sort(key=lambda z: dt.datetime.strptime(z[0], "%d.%m.%Y"), reverse=True)
+    return {"days": days, "buy": buy, "sell": sell, "nb": nb, "ns": ns, "rows": rows[:8], "src": "SEC — טופסי 4"}
+
+
 def sec_block(cik, days, forms):
     sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", SEC_UA))
     r = sub.get("filings", {}).get("recent", {})
@@ -400,6 +507,12 @@ def main():
         y, errs = yf_block(sym, cfg.get("earnings_history", 8))
         if o.get("earnings", True) is False:
             y.pop("earnings", None)
+        elif o.get("earnings") == "next" and y.get("earnings"):
+            # מניות בסיאול: נתוני הרווח למניה של יאהו לא אמינים, אבל מועד הדוח הבא כן
+            nx = y["earnings"].get("next")
+            y["earnings"] = {"history": [], "next": nx} if nx else None
+            if not nx:
+                y.pop("earnings", None)
         block.update(y)
         errors += [f"{t} {e}" for e in errs]
         try:
@@ -408,13 +521,32 @@ def main():
             errors += [f"{t} {e}" for e in ferrs]
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t} fundamentals: {e}")
-        if o.get("sec", True) and t.upper() in ciks:
+        us = (o.get("us_symbol") or "").upper()  # מניה זרה שנסחרת גם בנאסד״ק (ADR), למשל SK hynix → SKHY
+        if us:
             try:
-                s = sec_block(ciks[t.upper()], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
+                ub, uerrs = fund_block(us)
+                if ub.get("ud") and not block.get("ud"):
+                    # יעדי המחיר כאן בדולר לתעודת ADR (לא בוון) — האתר מציג אותם עם $ ו"לתעודה"
+                    block["ud"] = ub["ud"]
+                    block["ud_src"] = f"Yahoo Finance ({us}, נאסד״ק)"
+                errors += [f"{t}/{us} {e}" for e in uerrs if "upgrades" in e]
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{t}/{us} fundamentals: {e}")
+        sec_t = us or t.upper()
+        if (o.get("sec", True) or us) and sec_t in ciks:
+            try:
+                s = sec_block(ciks[sec_t], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
                 if s:
                     block["sec"] = s
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{t} sec: {e}")
+            if "ins" not in block and not us:  # למנפיק זר (ADR) אין חובת טופס 4
+                try:
+                    f4 = sec_form4(ciks[sec_t])
+                    if f4:
+                        block["ins"] = f4
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"{t} form4: {e}")
         try:
             name_en = o.get("news_query") or re.sub(r"\s*\(.*?\)", "", comp.get("name", t))
             nb = news_block(name_en, comp.get("he"), cfg.get("news_days", 10), cfg.get("news_per_ticker", 6), ok)
