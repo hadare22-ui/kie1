@@ -1,4 +1,4 @@
-// kie1-cron — מפעיל את איסוף הנתונים (collect-data) בשעה מדויקת לפי שעון ישראל.
+// kie1-cron — מפעיל את איסוף הנתונים (collect-data) בשעה מדויקת לפי שעון ישראל, ואת איסוף החדשות (news) כל שעה.
 // הסיבה: ריצות מתוזמנות של GitHub מתעכבות בשעות (נמדד 24–26.11.2026). ל-Cloudflare יש תזמון מדויק.
 // ה-cron של Cloudflare הוא ב-UTC, לכן כל מועד מתוזמן פעמיים (שעון חורף וקיץ) והקוד בודק את השעה בישראל.
 
@@ -16,8 +16,8 @@ function israelNow(date) {
   return { hhmm: `${p.hour}:${p.minute}`, wd };
 }
 
-async function dispatch(env, reason) {
-  const r = await fetch(`https://api.github.com/repos/${env.REPO}/actions/workflows/collect-data.yml/dispatches`, {
+async function dispatch(env, reason, wf = 'collect-data.yml') {
+  const r = await fetch(`https://api.github.com/repos/${env.REPO}/actions/workflows/${wf}/dispatches`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.GH_TOKEN}`,
@@ -28,11 +28,16 @@ async function dispatch(env, reason) {
     body: JSON.stringify({ ref: 'main' }),
   });
   if (!r.ok) throw new Error(`GitHub dispatch ${r.status}: ${await r.text()}`);
-  console.log('collect-data dispatched:', reason);
+  console.log(wf, 'dispatched:', reason);
 }
 
 export default {
   async scheduled(event, env) {
+    // כל שעה (דקה 23): 10 החדשות החמות
+    if (event.cron === '23 * * * *') {
+      await dispatch(env, 'hourly news', 'news.yml');
+      return;
+    }
     const now = israelNow(new Date(event.scheduledTime));
     const slot = SLOTS.find((s) => s.hhmm === now.hhmm && s.days.includes(now.wd));
     if (!slot) {
