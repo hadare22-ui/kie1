@@ -58,9 +58,14 @@ def nums_ok(text, allowed_text):
     return not bad, bad
 
 
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|שבידי|בנתונים שבידי|אין בידי|לפי הנתונים ש|לא נמצאו נתוני|לא נכלל בנתונים|"
+                  r"אינו מופיע בנתונים|העובדות שקיבלתי|\bnull\b|\bfacts\b", re.I)
+
+
 def clean_bad(t):
+    """ביטויים אסורים + הערות של המודל על הנתונים עצמם ('לפי הנתונים שברשותי') — אסור באתר ציבורי."""
     low = t.lower()
-    return not any(f in low for f in FORBIDDEN)
+    return not any(f in low for f in FORBIDDEN) and not META.search(t)
 
 
 # ---------------------------------------------------------------- 1. איסוף

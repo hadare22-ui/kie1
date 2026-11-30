@@ -114,11 +114,14 @@ def main():
     a = ap.parse_args()
     now = dt.datetime.now(IL)
     prev = load("data/company_weekly.json")
+    only = None  # השבוע כבר נכתב — מנסים שוב רק חברות שנפסלו (בלי זה הן נשארות בלי סיכום שבוע שלם)
     if not a.force and prev.get("generated"):
         age = now - dt.datetime.fromisoformat(prev["generated"])
         if age < dt.timedelta(days=6):
-            print(f"company_weekly: fresh ({age.days}d) — skip")
-            return 0
+            only = {e.split(":")[0] for e in prev.get("errors", [])}
+            if not only:
+                print(f"company_weekly: fresh ({age.days}d) — skip")
+                return 0
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         print("company_weekly: no API key — skip")
@@ -130,13 +133,21 @@ def main():
     alerts = load("data/alerts.json").get("items", [])
     portfolio = load("content/site/meta.json").get("portfolio", list(stocks))
     names = {t: load(f"content/companies/{t}.json").get("he", t) for t in portfolio}
-    jobs = [(t, facts_for(t, now, stocks, research, cnews, alerts, names[t])) for t in portfolio if t in stocks]
+    jobs = [(t, facts_for(t, now, stocks, research, cnews, alerts, names[t])) for t in portfolio
+            if t in stocks and (only is None or t in only)]
     with ThreadPoolExecutor(4) as ex:
         results = list(ex.map(lambda j: write_one(j[0], j[1], key, model), jobs))
     texts = {t: x for t, x, _ in results if x}
     errs = [e for _, _, e in results if e]
-    # חברה שנכשלה — שומרת את הסיכום הקודם רק אם הוא מהשבוע שעבר (לא יותר)
-    out = {"generated": now.isoformat(timespec="minutes"), "date": now.strftime("%d.%m.%Y"), "texts": texts, "errors": errs}
+    if only is not None:  # ניסיון חוזר: מצרפים לסיכומים הקיימים, התאריך נשאר של הכתיבה השבועית
+        texts = {**prev.get("texts", {}), **texts}
+        out = {**prev, "texts": texts, "errors": errs, "retried": now.isoformat(timespec="minutes")}
+    else:
+        # חברה שנכשלה — נשאר הסיכום הקודם שלה (מהשבוע שעבר), עד הניסיון החוזר בהרצה הבאה
+        for t, x in prev.get("texts", {}).items():
+            if t not in texts and any(e.startswith(f"{t}:") for e in errs):
+                texts[t] = x
+        out = {"generated": now.isoformat(timespec="minutes"), "date": now.strftime("%d.%m.%Y"), "texts": texts, "errors": errs}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"company_weekly: {len(texts)} written, {len(errs)} errors", errs[:5])
     return 0

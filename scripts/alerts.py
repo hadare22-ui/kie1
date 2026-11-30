@@ -87,12 +87,17 @@ def main():
         e = (r.get("est") or {}).get("eps_y1") or {}
         if e.get("cur") is not None and e.get("d30") and abs(e["d30"]) >= 0.25:
             ch = (e["cur"] - e["d30"]) / abs(e["d30"]) * 100  # ערך מוחלט במכנה — נכון גם להפסד (צפי שלילי)
-            if 5 <= abs(ch) <= 200:
+            if 5 <= abs(ch) <= 200 or (e["d30"] < 0) != (e["cur"] < 0):
                 wk = today.isocalendar()
-                what = (f"צפי הרווח של {n} לשנה הבאה {'עלה' if ch > 0 else 'ירד'}" if e["d30"] > 0 else
-                        f"ההפסד הצפוי של {n} בשנה הבאה {'הצטמצם' if ch > 0 else 'גדל'}")
-                add(f"rev:{t}:{'u' if ch > 0 else 'd'}:{wk[0]}-{wk[1]}", t, "revision",
-                    f"{what} {abs(ch):.1f}% ב-30 יום (למניה: {e['d30']:g} ← {e['cur']:g})")
+                if (e["d30"] < 0) != (e["cur"] < 0):  # מעבר מהפסד צפוי לרווח צפוי (או להפך) — אחוז לא משמעותי
+                    txt = (f"האנליסטים צופים ל{n} רווח בשנה הבאה במקום הפסד" if e["cur"] > 0 else
+                           f"האנליסטים צופים ל{n} הפסד בשנה הבאה במקום רווח")
+                    txt += f" (למניה, לפני 30 יום ← היום: {e['d30']:g} ← {e['cur']:g})"
+                else:
+                    what = (f"צפי הרווח של {n} לשנה הבאה {'עלה' if ch > 0 else 'ירד'}" if e["d30"] > 0 else
+                            f"ההפסד הצפוי של {n} בשנה הבאה {'הצטמצם' if ch > 0 else 'גדל'}")
+                    txt = f"{what} {abs(ch):.1f}% ב-30 יום (למניה: {e['d30']:g} ← {e['cur']:g})"
+                add(f"rev:{t}:{'u' if ch > 0 else 'd'}:{wk[0]}-{wk[1]}", t, "revision", txt)
 
     for a in found:
         seen[a["key"]] = a["date"]
