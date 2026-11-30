@@ -80,20 +80,28 @@ PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד �
 
 
 def write_one(t, F, key, model):
-    try:
-        res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": PROMPT.format(
-            facts=json.dumps(F, ensure_ascii=False))}]}, key)
-        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-        text = str(out.get("text", "")).strip()
-    except Exception as e:  # noqa: BLE001
-        return t, None, f"{t}: {e}"
     ok = {norm(x) for x in NUM.findall(json.dumps(F, ensure_ascii=False))} | {str(i) for i in range(13)}
     for x in list(ok):
         ok.update(norm(p) for p in x.split("."))
-    bad = [n for n in NUM.findall(text) if norm(n) not in ok]
-    if bad or len(text) < 60 or any(f in text.lower() for f in FORBIDDEN):
-        return t, None, f"{t}: rejected {bad[:5]}"
-    return t, text, None
+    msgs = [{"role": "user", "content": PROMPT.format(facts=json.dumps(F, ensure_ascii=False))}]
+    err = None
+    for _ in range(2):  # ניסיון תיקון אחד: מספר שלא מופיע בעובדות (למשל עיגול) — המודל מקבל את הרשימה וכותב מחדש
+        try:
+            res = ask({"model": model, "max_tokens": 1500, "messages": msgs}, key)
+            raw = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+            text = str(parse_json(raw).get("text", "")).strip()
+        except Exception as e:  # noqa: BLE001
+            return t, None, f"{t}: {e}"
+        bad = [n for n in NUM.findall(text) if norm(n) not in ok]
+        forb = [f for f in FORBIDDEN if f in text.lower()]
+        if not bad and len(text) >= 60 and not forb:
+            return t, text, None
+        err = f"{t}: rejected {bad[:5]}"
+        msgs = msgs + [{"role": "assistant", "content": raw},
+                       {"role": "user", "content": "המספרים האלה לא מופיעים בעובדות כפי שהם: " + ", ".join(bad[:10])
+                        + (" ; מילים אסורות: " + ", ".join(forb) if forb else "")
+                        + ". כתוב מחדש — רק מספרים שמופיעים בעובדות בדיוק (בלי עיגול), 3–5 משפטים. JSON בלבד."}]
+    return t, None, err
 
 
 def main():
