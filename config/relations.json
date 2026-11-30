@@ -1,0 +1,37 @@
+{
+ "_doc": "מפת השפעות: לכל מניה — חברות ונושאים שחדשות עליהם משפיעות עליה. scripts/news_ai.py מחפש חדשות על כל 'q' (Google News, רק אתרים מ-config/sources.json) ומקשר אותן למניה עם 'why'. themes — נושאי מאקרו שמשפיעים על כמה מניות. לעריכה ידנית בלבד; כל השאר אוטומטי.",
+ "per_query": 3,
+ "days": 3,
+ "related": {
+  "MSFT": [{"q": "OpenAI", "why": "שותפה ולקוחה מרכזית של Azure"}, {"q": "Azure cloud growth", "why": "מנוע הצמיחה של מיקרוסופט"}, {"q": "Amazon AWS", "why": "המתחרה הגדולה בענן"}],
+  "NVDA": [{"q": "TSMC", "why": "מייצרת את השבבים של אנבידיה"}, {"q": "hyperscaler capex AI", "why": "ההשקעות של ספקי הענן הן ההכנסות של אנבידיה"}, {"q": "chip export controls China", "why": "מגבלות ייצוא משפיעות ישירות על המכירות"}],
+  "AVGO": [{"q": "Google TPU", "why": "גוגל היא הלקוחה הגדולה של שבבי ה-AI של ברודקום"}, {"q": "custom AI chips ASIC", "why": "השוק המרכזי של ברודקום"}, {"q": "Nvidia", "why": "המתחרה המרכזית בשבבי AI"}],
+  "TSM": [{"q": "Nvidia", "why": "הלקוחה הגדולה ביותר של TSMC בשבבי AI"}, {"q": "Apple iPhone demand", "why": "אפל היא לקוחה מרכזית"}, {"q": "Taiwan China tensions", "why": "סיכון גיאופוליטי ישיר"}],
+  "MU": [{"q": "Samsung memory", "why": "המתחרה הגדולה בזיכרון"}, {"q": "SK hynix HBM", "why": "המתחרה בזיכרון ל-AI"}, {"q": "DRAM prices", "why": "מחירי הזיכרון קובעים את הרווחיות"}],
+  "000660": [{"q": "Samsung memory", "why": "המתחרה הישירה"}, {"q": "Nvidia HBM", "why": "אנבידיה היא הלקוחה הגדולה של זיכרון HBM"}, {"q": "KOSPI", "why": "המניה הכבדה בבורסה הקוריאנית"}],
+  "SNDK": [{"q": "NAND flash prices", "why": "מחירי הפלאש קובעים את ההכנסות"}, {"q": "Kioxia", "why": "שותפה בייצור ומתחרה"}, {"q": "Western Digital", "why": "חברת האם לשעבר"}],
+  "QCOM": [{"q": "Apple modem", "why": "אפל עוברת למודם עצמי"}, {"q": "smartphone demand", "why": "רוב ההכנסות מטלפונים"}, {"q": "Arm Holdings", "why": "ספקית ארכיטקטורה ומתחרה"}],
+  "MRVL": [{"q": "Amazon Trainium", "why": "אמזון היא לקוחה מרכזית של שבבים מותאמים"}, {"q": "custom AI chips ASIC", "why": "השוק המרכזי של מרוול"}, {"q": "Broadcom", "why": "המתחרה הישירה"}],
+  "CRWV": [{"q": "Nvidia", "why": "הספקית והמשקיעה של קורוויב"}, {"q": "Microsoft AI cloud", "why": "הלקוחה הגדולה"}, {"q": "AI data center financing", "why": "קורוויב ממומנת בחוב"}],
+  "NBIS": [{"q": "Nvidia", "why": "הספקית של כל השבבים"}, {"q": "AI cloud neocloud", "why": "המגזר של נביוס"}, {"q": "CoreWeave", "why": "המתחרה הישירה"}],
+  "VRT": [{"q": "data center construction", "why": "ורטיב מספקת חשמל וקירור למרכזי נתונים"}, {"q": "liquid cooling", "why": "תחום הצמיחה המרכזי"}, {"q": "hyperscaler capex AI", "why": "ההשקעות של ספקי הענן מניעות את ההזמנות"}],
+  "CEG": [{"q": "nuclear power data centers", "why": "חוזי חשמל גרעיני לספקי ענן"}, {"q": "PJM power prices", "why": "מחירי החשמל בשוק המרכזי"}, {"q": "FERC", "why": "הרגולטור של חיבור מרכזי נתונים לתחנות"}],
+  "BE": [{"q": "fuel cells data centers", "why": "השוק המרכזי של בלום"}, {"q": "Oracle data center power", "why": "לקוחה מרכזית"}, {"q": "natural gas prices", "why": "תאי הדלק פועלים על גז"}],
+  "SOFI": [{"q": "Federal Reserve rates", "why": "הריבית משפיעה על ההלוואות והפיקדונות"}, {"q": "student loans", "why": "קו מוצר מרכזי"}, {"q": "consumer credit", "why": "איכות האשראי של הלקוחות"}],
+  "HOOD": [{"q": "bitcoin", "why": "מסחר בקריפטו הוא חלק גדול מההכנסות"}, {"q": "retail trading volumes", "why": "נפחי המסחר קובעים את העמלות"}, {"q": "Coinbase", "why": "המתחרה בקריפטו"}],
+  "ONDS": [{"q": "drone defense", "why": "התחום של אונדס"}, {"q": "Israel defense drones", "why": "פעילות ישראלית משמעותית"}, {"q": "Pentagon drones", "why": "לקוח פוטנציאלי מרכזי"}],
+  "GOOG": [{"q": "Google Gemini", "why": "מוצר ה-AI המרכזי"}, {"q": "Google antitrust", "why": "סיכון רגולטורי"}, {"q": "OpenAI", "why": "המתחרה בחיפוש וב-AI"}],
+  "AMZN": [{"q": "AWS cloud", "why": "מנוע הרווח של אמזון"}, {"q": "Anthropic", "why": "אמזון משקיעה מרכזית"}, {"q": "consumer spending holiday", "why": "המסחר הקמעונאי"}],
+  "PLTR": [{"q": "Pentagon AI contracts", "why": "הלקוח הממשלתי הגדול"}, {"q": "enterprise AI software", "why": "הצמיחה המסחרית"}, {"q": "defense budget", "why": "תקציב הביטחון קובע את ההכנסות הממשלתיות"}],
+  "IBM": [{"q": "Red Hat", "why": "יחידת התוכנה המרכזית"}, {"q": "quantum computing", "why": "תחום השקעה ארוך טווח"}, {"q": "enterprise IT spending", "why": "ההוצאה של לקוחות עסקיים"}],
+  "ANT": [{"q": "Amazon Anthropic", "why": "אמזון משקיעה ושותפה בענן"}, {"q": "Google Anthropic", "why": "גוגל משקיעה וספקית שבבים"}, {"q": "OpenAI", "why": "המתחרה הישירה"}]
+ },
+ "themes": [
+  {"id": "fed", "he": "הפד והריבית", "q": "Federal Reserve rate decision", "t": ["SOFI", "HOOD", "CRWV", "NBIS", "PLTR"]},
+  {"id": "export", "he": "מגבלות ייצוא שבבים", "q": "chip export controls", "t": ["NVDA", "AVGO", "TSM", "MU", "000660", "QCOM", "MRVL"]},
+  {"id": "capex", "he": "השקעות בתשתית AI", "q": "AI capex data centers", "t": ["NVDA", "AVGO", "MRVL", "VRT", "CEG", "BE", "CRWV", "NBIS", "MU", "000660", "SNDK"]},
+  {"id": "tariffs", "he": "מכסים", "q": "semiconductor tariffs", "t": ["TSM", "QCOM", "NVDA", "AVGO", "MU"]},
+  {"id": "power", "he": "חשמל למרכזי נתונים", "q": "data center power grid", "t": ["CEG", "BE", "VRT"]},
+  {"id": "boi", "he": "בנק ישראל", "q": "Bank of Israel", "t": ["ONDS"]}
+ ]
+}

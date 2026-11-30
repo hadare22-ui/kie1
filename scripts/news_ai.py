@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""חדשות אוטומטיות (שלב 4): חדשות לכל חברה + חדשות שמשפיעות עליה, בעברית, ועמוד חדשות ראשי אוטומטי.
+
+1. איסוף (בלי מודל): חדשות ישירות לכל מניה (data/research.json → news) + חדשות על חברות ונושאים
+   שמשפיעים עליה (config/relations.json), רק מהאתרים ב-config/sources.json.
+2. עיבוד (מודל קטן דרך ה-API): כותרת בעברית, משפט "מה זה אומר לחברה", טון (חיובי/שלילי/ניטרלי) ועוצמה 1–3.
+   בדיקה בקוד: כל מספר בעברית קיים בכותרת המקורית; בלי המלצות. ידיעה שנכשלה — מוצגת באנגלית בלי פרשנות.
+   מטמון (data/news_ai_cache.json) — ידיעה מעובדת פעם אחת בלבד.
+3. עמוד החדשות הראשי: המודל בוחר עד 6 ידיעות מהותיות לתיק וכותב אותן במבנה של content/news.
+   --news-mode draft (ברירת מחדל): רק data/news_draft.json. live: כותב content/news/a<k>.json, מוחק חדשות מעל 10 ימים
+   (חוץ מדוחות), ומעדכן את content/site/newsmeta.json → updated.
+פלט תמיד: data/company_news.json.
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import collect_research as cr  # noqa: E402
+from auto_brief import _post, NUM, norm, FORBIDDEN  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IL = ZoneInfo("Asia/Jerusalem")
+HEB = re.compile(r"[֐-׿]")
+
+
+def load(p, default=None):
+    try:
+        return json.loads((ROOT / p).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {} if default is None else default
+
+
+def hid(*parts):
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12]
+
+
+def ask_json(prompt, key, model, max_tokens=8000):
+    res = _post({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, key)
+    text = "".join(c.get("text", "") for c in res.get("content", []))
+    m = re.search(r"[\[{][\s\S]*[\]}]", text)
+    if not m:
+        raise ValueError("no JSON in model output")
+    return json.loads(m.group(0)), res.get("usage", {})
+
+
+def nums_ok(text, allowed_text):
+    ok = {norm(x) for x in NUM.findall(allowed_text)} | {str(i) for i in range(0, 13)}
+    for x in list(ok):
+        ok.update(norm(p) for p in x.split("."))
+    bad = [n for n in NUM.findall(text) if norm(n) not in ok]
+    return not bad, bad
+
+
+def clean_bad(t):
+    low = t.lower()
+    return not any(f in low for f in FORBIDDEN)
+
+
+# ---------------------------------------------------------------- 1. איסוף
+def collect(now):
+    rel = load("config/relations.json")
+    research = load("data/research.json").get("tickers", {})
+    ok = cr.allowed_fn()
+    days = rel.get("days", 3)
+    per_q = rel.get("per_query", 3)
+    junk = re.compile(r"stock price, news, quote|quote & history|stock quote|price today", re.I)
+    cutoff = now - dt.timedelta(days=days + 1)
+    items = {}  # id -> item
+
+    def add(t, kind, via, why_rel, date, title, src, link):
+        i = hid(t, link)
+        if i not in items:
+            items[i] = {"id": i, "t": t, "kind": kind, "via": via, "rel": why_rel, "date": date,
+                        "title": title, "src": src, "link": link}
+
+    for t, r in research.items():
+        for n in (r.get("news") or [])[:6]:
+            try:
+                d = dt.datetime.strptime(n[0] + " " + n[1], "%d.%m.%Y %H:%M").replace(tzinfo=IL)
+            except (ValueError, IndexError):
+                continue
+            if d >= now - dt.timedelta(days=10):
+                add(t, "direct", "", "", n[0], n[2], n[3], n[4])
+
+    q_cache = {}
+
+    def search(q):
+        if q not in q_cache:
+            try:
+                res = cr.gnews(q, days, False)
+            except Exception:  # noqa: BLE001
+                res = []
+            res = [x for x in res if ok(x["src"]) and not junk.search(x["title"]) and x["t"] >= cutoff]
+            res.sort(key=lambda x: x["t"], reverse=True)
+            picked = []
+            for x in res:
+                w = cr.words(x["title"])
+                if any(len(w & cr.words(p["title"])) / max(1, min(len(w), len(cr.words(p["title"])))) >= 0.5 for p in picked):
+                    continue
+                picked.append(x)
+                if len(picked) >= per_q:
+                    break
+            q_cache[q] = picked
+            time.sleep(0.3)
+        return q_cache[q]
+
+    for t, lst in rel.get("related", {}).items():
+        for r in lst:
+            for x in search(r["q"]):
+                add(t, "related", r["q"], r["why"], x["t"].strftime("%d.%m.%Y"), x["title"], x["src"], x["link"])
+    for th in rel.get("themes", []):
+        for x in search(th["q"]):
+            for t in th["t"]:
+                add(t, "related", th["he"], f"נושא: {th['he']}", x["t"].strftime("%d.%m.%Y"), x["title"], x["src"], x["link"])
+    return items
+
+
+# ---------------------------------------------------------------- 2. עיבוד לכל חברה
+PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לאתר מחקר מניות. לכל ידיעה ברשימה (JSON) כתוב:
+- "he": תרגום של הכותרת לעברית תקינה, נאמן למקור. בלי להוסיף פרטים.
+- "why": משפט אחד קצר — מה הידיעה אומרת לחברה שבשדה company (בהקשר של השדה relation, אם יש). בלי מספרים שאינם בכותרת, בלי המלצות, בלי תחזיות מחיר.
+- "tone": "pos" אם הידיעה חיובית לחברה, "neg" אם שלילית, "neu" אם ניטרלית או לא ברורה.
+- "impact": 1 (שולי), 2 (רלוונטי), 3 (מהותי לחברה).
+אם הידיעה לא באמת קשורה לחברה — impact 0.
+החזר JSON בלבד: רשימה של אובייקטים {{"id": "...", "he": "...", "why": "...", "tone": "...", "impact": 0}}.
+
+<items>
+{items}
+</items>"""
+
+
+def process(items, names, key, model, log):
+    cache = load("data/news_ai_cache.json", {})
+    todo = [x for x in items.values() if x["id"] not in cache]
+    for i in range(0, len(todo), 40):
+        batch = todo[i:i + 40]
+        payload = [{"id": x["id"], "company": names.get(x["t"], x["t"]), "relation": x["rel"], "title": x["title"], "source": x["src"]}
+                   for x in batch]
+        try:
+            out, usage = ask_json(PROMPT_ITEMS.format(items=json.dumps(payload, ensure_ascii=False)), key, model)
+            log["usage"].append(usage)
+        except Exception as e:  # noqa: BLE001
+            log["errors"].append(f"items batch {i}: {e}")
+            continue
+        by = {x["id"]: x for x in batch}
+        for o in out if isinstance(out, list) else []:
+            x = by.get(str(o.get("id")))
+            if not x:
+                continue
+            he, why = str(o.get("he", "")).strip(), str(o.get("why", "")).strip()
+            good = bool(HEB.search(he)) and nums_ok(he + " " + why, x["title"])[0] and clean_bad(he + why)
+            cache[x["id"]] = {"he": he if good else "", "why": why if good else "",
+                              "tone": o.get("tone") if o.get("tone") in ("pos", "neg", "neu") else "neu",
+                              "impact": int(o.get("impact") or 0) if str(o.get("impact", "0")).isdigit() else 1,
+                              "ts": dt.date.today().isoformat()}
+            if not good:
+                log["rejected"] += 1
+    # מטמון: 14 יום
+    lim = (dt.date.today() - dt.timedelta(days=14)).isoformat()
+    cache = {k: v for k, v in cache.items() if v.get("ts", "") >= lim}
+    (ROOT / "data/news_ai_cache.json").write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return cache
+
+
+def company_news(items, cache, now):
+    out = {}
+    for x in sorted(items.values(), key=lambda x: dt.datetime.strptime(x["date"], "%d.%m.%Y"), reverse=True):
+        c = cache.get(x["id"], {})
+        if c and c.get("impact", 1) == 0:
+            continue  # המודל קבע שלא קשור
+        row = [x["date"], c.get("he") or x["title"], c.get("why", ""), c.get("tone", ""), c.get("impact", 0),
+               x["src"], x["link"], x["via"], x["title"], x["rel"]]
+        o = out.setdefault(x["t"], {"direct": [], "related": []})
+        lst = o[x["kind"]]
+        if len(lst) < 6:
+            lst.append(row)
+    for o in out.values():  # הקשורות: קודם המהותיות
+        o["related"].sort(key=lambda r: (-(r[4] or 0), -dt.datetime.strptime(r[0], "%d.%m.%Y").toordinal()))
+    return out
+
+
+# ---------------------------------------------------------------- 3. עמוד החדשות הראשי
+PROMPT_MAIN = """אתה עורך ראשי של עמוד החדשות באתר מחקר מניות בעברית. התאריך: {today}.
+התיק: {portfolio}
+מועמדות (JSON) — ידיעות מהיומיים האחרונים, עם עיבוד ראשוני. ידיעות שכבר פורסמו באתר (אל תחזור עליהן): {existing}
+
+<candidates>
+{cands}
+</candidates>
+
+<prices>
+{prices}
+</prices>
+
+בחר עד {n} ידיעות — המהותיות ביותר לתיק (אירועים, לא ניתוחי דעה), בלי כפילויות (אותו סיפור ממקורות שונים = ידיעה אחת).
+לכל ידיעה כתוב:
+- "id": מזהה המועמדת העיקרית.
+- "title": כותרת בעברית, עניינית.
+- "sum": 1–2 משפטים — מה קרה, רק לפי הכותרות של המועמדות. מותר לציין תנועת מניה מ-prices.
+- "impact": משפט אחד — אילו מניות בתיק מושפעות ולמה (שמות בעברית).
+- "macro": משפט אחד — ההקשר הרחב. בלי מספרים חדשים.
+- "t": רשימת טיקרים מהתיק שמושפעים (רק מהרשימה).
+- "eff": לכל טיקר ב-t — "+" חיובי, "-" שלילי, "±" לא ברור.
+- "tone": "pos" / "neg" / "warn" (סיכון) / "acc" (ניטרלי).
+- "cat": קטגוריה קצרה (שבבים, ענן, אנרגיה, מאקרו, פינטק, ביטחון, זיכרון, תוכנה...).
+כללים: כל מספר חייב להופיע בכותרות המועמדות או ב-prices. בלי המלצות קנייה/מכירה ובלי תחזיות מחיר.
+החזר JSON בלבד: רשימה של אובייקטים."""
+
+
+def main_news(items, cache, names, now, key, model, mode, log):
+    portfolio = load("content/site/meta.json").get("portfolio", [])
+    stocks = load("data/stocks.json").get("tickers", {})
+    hot = load("data/hotnews.json").get("days", [])
+    recent = {now.strftime("%d.%m.%Y"), (now - dt.timedelta(days=1)).strftime("%d.%m.%Y")}
+    cands = {}
+    for x in items.values():
+        c = cache.get(x["id"], {})
+        if x["date"] in recent and c.get("impact", 0) >= 2:
+            k = hid(x["link"])
+            cands.setdefault(k, {"id": k, "title": x["title"], "he": c.get("he", ""), "source": x["src"], "link": x["link"], "date": x["date"], "tickers": []})
+            cands[k]["tickers"].append(x["t"])
+    for d in hot[:2]:
+        for it in d.get("items", [])[:10]:
+            k = hid(it.get("link", ""))
+            cands.setdefault(k, {"id": k, "title": it.get("title"), "he": "", "source": it.get("src"), "link": it.get("link"),
+                                 "date": d.get("date"), "tickers": []})
+    if not cands:
+        log["main"] = "no candidates"
+        return []
+    news_dir = ROOT / "content/news"
+    existing, existing_urls = [], set()
+    for p in news_dir.glob("*.json"):
+        try:
+            n = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        existing_urls.add(n.get("url", ""))
+        if n.get("d") in recent or n.get("d") == (now - dt.timedelta(days=2)).strftime("%d.%m.%Y"):
+            existing.append(n.get("title", ""))
+    cands = {k: v for k, v in cands.items() if v["link"] not in existing_urls}
+    prices = {t: {"price": s["px"]["last"], "d1": f"{s['px'].get('d1', 0):+.2f}%", "date": s.get("pxDate", "")[:5]}
+              for t, s in stocks.items() if t in portfolio and s.get("px", {}).get("last")}
+    prompt = PROMPT_MAIN.format(today=now.strftime("%d.%m.%Y"),
+                                portfolio=", ".join(f"{t} ({names.get(t, t)})" for t in portfolio),
+                                existing=json.dumps(existing, ensure_ascii=False),
+                                cands=json.dumps(list(cands.values())[:45], ensure_ascii=False),
+                                prices=json.dumps(prices, ensure_ascii=False), n=6)
+    try:
+        out, usage = ask_json(prompt, key, model)
+        log["usage"].append(usage)
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"main: {e}")
+        return []
+    allowed_base = json.dumps(prices)
+    res = []
+    for i, o in enumerate(out if isinstance(out, list) else []):
+        c = cands.get(str(o.get("id")))
+        if not c:
+            continue
+        txt = " ".join(str(o.get(k, "")) for k in ("title", "sum", "impact", "macro"))
+        allowed = allowed_base + " " + " ".join(x["title"] for x in cands.values()) + " " + now.strftime("%d.%m.%Y")
+        good, bad = nums_ok(txt, allowed)
+        ts = [t for t in (o.get("t") or []) if t in portfolio]
+        if not good or not clean_bad(txt) or not HEB.search(str(o.get("title", ""))) or not ts:
+            log["errors"].append(f"main item rejected: {o.get('title', '')[:60]} {bad[:5]}")
+            continue
+        k = int(now.strftime("%Y%m%d")) * 100 + 50 + i
+        res.append({"cat": str(o.get("cat", ""))[:20], "d": now.strftime("%d.%m.%Y"),
+                    "eff": {t: (o.get("eff") or {}).get(t, "±") for t in ts},
+                    "impact": str(o.get("impact", "")), "k": k, "macro": str(o.get("macro", "")),
+                    "src": c["source"], "sum": str(o.get("sum", "")), "t": ts, "title": str(o["title"]),
+                    "tone": o.get("tone") if o.get("tone") in ("pos", "neg", "warn", "acc") else "acc",
+                    "url": c["link"], "auto": True})
+    if mode == "live" and res:
+        # מספור ייחודי מול קבצים קיימים מאותו יום
+        taken = {p.stem for p in news_dir.glob("*.json")}
+        for n in res:
+            while f"a{n['k']}" in taken:
+                n["k"] += 1
+            taken.add(f"a{n['k']}")
+            (news_dir / f"a{n['k']}.json").write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
+def prune_old(now):
+    """חדשות מעל 10 ימים — נמחקות (חוץ מדוחות). המשתמש, 30.11."""
+    lim = now.date() - dt.timedelta(days=10)
+    gone = []
+    for p in (ROOT / "content/news").glob("*.json"):
+        try:
+            n = json.loads(p.read_text(encoding="utf-8"))
+            d = dt.datetime.strptime(n.get("d", ""), "%d.%m.%Y").date()
+        except Exception:  # noqa: BLE001
+            continue
+        if d < lim and "דוח" not in n.get("cat", ""):
+            p.unlink()
+            gone.append(p.name)
+    return gone
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--news-mode", type=str.lower, choices=["draft", "live"], default="draft")
+    ap.add_argument("--model", default=os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")
+    ap.add_argument("--no-fetch", action="store_true", help="לבדיקה: בלי חיפוש חדשות קשורות")
+    a = ap.parse_args()
+    now = dt.datetime.now(IL)
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    names = {p.stem: (load(f"content/companies/{p.stem}.json").get("he") or p.stem) for p in (ROOT / "content/companies").glob("*.json")}
+    log = {"generated": now.isoformat(timespec="minutes"), "model": a.model, "usage": [], "errors": [], "rejected": 0}
+
+    if a.no_fetch:
+        rel = load("config/relations.json")
+        rel["related"], rel["themes"] = {}, []
+    items = collect(now) if not a.no_fetch else {}
+    if a.no_fetch:
+        research = load("data/research.json").get("tickers", {})
+        for t, r in research.items():
+            for n in (r.get("news") or [])[:6]:
+                i = hid(t, n[4])
+                items[i] = {"id": i, "t": t, "kind": "direct", "via": "", "rel": "", "date": n[0], "title": n[2], "src": n[3], "link": n[4]}
+    log["items"] = len(items)
+    cache = process(items, names, key, a.model, log) if key else load("data/news_ai_cache.json", {})
+    if not key:
+        log["errors"].append("אין ANTHROPIC_API_KEY — חדשות בלי תרגום ובלי עיבוד")
+    cn = company_news(items, cache, now)
+    (ROOT / "data/company_news.json").write_text(json.dumps(
+        {"generated": now.isoformat(timespec="minutes"), "tickers": cn}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    main_items = main_news(items, cache, names, now, key, a.model, a.news_mode, log) if key else []
+    log["main_items"] = len(main_items)
+    if a.news_mode == "live":
+        log["pruned"] = prune_old(now)
+        nm = load("content/site/newsmeta.json")
+        if nm and main_items:
+            nm["updated"] = now.strftime("%d.%m.%Y")
+            (ROOT / "content/site/newsmeta.json").write_text(json.dumps(nm, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "data/news_draft.json").write_text(json.dumps({"log": log, "main": main_items}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in log.items() if k != "usage"}, ensure_ascii=False)[:1500])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

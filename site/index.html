@@ -1125,7 +1125,8 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json')]);
+  window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
   return Promise.all(['site', 'companies', 'stocks', 'news'].map(async function (c) {
@@ -1232,7 +1233,17 @@ function autoMarket(c) {
     }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס; במטבע הדיווח של החברה)</p>');
   }
   if (X.sec && X.sec.length) out.push('<h3>דיווחים רשמיים אחרונים (SEC)</h3><ul>' + X.sec.slice(0, 4).map(function (f) { return '<li>' + f[0] + ' · ' + esc(f[1]) + ' — ' + esc(f[2]) + ' · <a href="' + esc(f[3]) + '" target="_blank" rel="noopener">לדיווח</a></li>'; }).join('') + '</ul>');
-  if (X.news && X.news.length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');
+  var CN = (window.CO_NEWS || {})[t];
+  var TN = {pos: ['ok', 'חיובי'], neg: ['up', 'שלילי'], neu: ['', '']};
+  var nli = function (r, rel) {
+    var tn = TN[r[3]] || TN.neu;
+    return '<li>' + r[0].slice(0, 5) + ' · <a href="' + esc(r[6]) + '" target="_blank" rel="noopener">' + esc(r[1]) + '</a> · <span class="note">' + esc(r[5]) + '</span>' +
+      (tn[1] ? ' <em class="num ' + tn[0] + '">' + tn[1] + (r[4] >= 3 ? ', מהותי' : '') + '</em>' : '') +
+      (rel && r[9] ? '<br><span class="note"><b>' + esc(r[9]) + '</b>' + (r[2] ? ' — ' + esc(r[2]) : '') + '</span>' : (r[2] ? '<br><span class="note">' + esc(r[2]) + '</span>' : '')) + '</li>';
+  };
+  if (CN && CN.direct && CN.direct.length) out.push('<h3>חדשות על ' + c.he + '</h3><ul>' + CN.direct.slice(0, 6).map(function (r) { return nli(r, false); }).join('') + '</ul>');
+  else if (X.news && X.news.length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');
+  if (CN && CN.related && CN.related.length) out.push('<h3>חדשות שמשפיעות על ' + c.he + '</h3><ul>' + CN.related.slice(0, 6).map(function (r) { return nli(r, true); }).join('') + '</ul><p class="note">נאסף ומתורגם אוטומטית מהאתרים המוגדרים; ההסבר והטון נכתבו בעיבוד אוטומטי ונבדקו בקוד. זהו ניתוח ולא המלצה.</p>');
   return out.length ? out.join('') : '';
 }
 function overlayBonds(B, R) {
