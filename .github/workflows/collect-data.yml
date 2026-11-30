@@ -48,6 +48,10 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/collect_research.py --out data/research.json || echo "::warning::collect_research failed — keeping the previous data/research.json"
+      - name: Super-investors (SEC 13F, quarterly) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python3 scripts/collect_13f.py || echo "::warning::collect_13f failed — keeping previous data/superinvestors.json"
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,6 +65,11 @@ jobs:
         run: |
           python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}" || echo "::warning::news_ai failed — keeping previous news"
           python3 scripts/make_manifest.py
+      - name: Company weekly summaries (once a week) — non-blocking
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: python3 scripts/company_weekly.py || echo "::warning::company_weekly failed"
       # תדריך אוטומטי (שלב 3). vars.AUTO_BRIEF: draft (ברירת מחדל — רק data/brief_draft.json) או live (גם content/site).
       - name: Auto brief — non-blocking
         env:

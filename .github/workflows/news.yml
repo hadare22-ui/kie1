@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/collect_news.py data/hotnews.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
       - name: Commit
         id: commit
         run: |

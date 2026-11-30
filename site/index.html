@@ -874,13 +874,28 @@ function instBlock(c, skipTake) {
 }
 function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
 /* home: big houses outlook */
+function superAuto() {
+  var S = window.SUPER; if (!S || !S.funds || !S.funds.length) return '';
+  var tk = function (t) { return '<a class="mono" href="#co-' + t.toLowerCase() + '">' + t + '</a>'; };
+  var rows = S.funds.map(function (f) {
+    var H = f.holdings || {}, g = {added: [], new: [], cut: [], exited: []};
+    Object.keys(H).forEach(function (t) { var x = H[t]; if (g[x.status]) g[x.status].push(x.status === 'added' || x.status === 'cut' ? tk(t) + ' <span class="num">' + (x.change_pct > 0 ? '+' : '') + x.change_pct + '%</span>' : tk(t)); });
+    var parts = [['קנו לראשונה', g.new], ['הגדילו', g.added], ['קיצצו', g.cut], ['מכרו הכול', g.exited]].filter(function (p) { return p[1].length; });
+    if (!parts.length) return '';
+    return '<tr><td><b>' + esc(f.he) + '</b>' + (f.who ? '<br><small>' + esc(f.who) + '</small>' : '') + '</td><td>' + esc(f.quarter) + '</td><td>' + parts.map(function (p) { return '<b>' + p[0] + ':</b> ' + p[1].join(', '); }).join('<br>') + '</td></tr>';
+  }).join('');
+  if (!rows) return '';
+  return '<h3>מה קנו ומכרו משקיעי-העל במניות התיק</h3><div class="tbl-wrap"><table><thead><tr><th>משקיע</th><th>דוח</th><th>שינויים במניות התיק</th></tr></thead><tbody>' + rows +
+    '</tbody></table></div><p class="note">לפי דוחות 13F שהקרנות מגישות ל-SEC פעם ברבעון (עד 45 יום אחרי סוף הרבעון). הדוח מציג את האחזקות בסוף הרבעון, לא את מועד הקנייה או המכירה.</p>';
+}
 window.HOUSES_HTML = function () {
   var H = CH.houses; if (!H || !H.rows) return '';
   return '<section class="block" id="houses"><div class="sec-h"><h2>מה חושבים הבתים הגדולים — התחזיות לשנה הקרובה</h2><span class="note">' + (H.asof || '') + '</span></div>' + (H.consensus ? '<div class="callout take">' + H.consensus + '</div>' : '') +
     '<div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th class="num">יעד S&amp;P 500 (אופק)</th><th>ריבית ותשואות</th><th>בינה מלאכותית ושבבים</th><th>אנרגיה / פינטק</th><th>תאריך</th></tr></thead><tbody>' +
     H.rows.map(function (r) { return '<tr><td><b>' + (r[6] ? '<a href="' + r[6] + '" target="_blank" rel="noopener">' + r[0] + '</a>' : r[0]) + '</b></td><td class="num">' + (r[1] == null ? '—' : typeof r[1] === 'string' ? r[1] : f2(r[1], 0)) + '</td><td>' + (r[2] || '—') + '</td><td>' + (r[3] || '—') + '</td><td>' + (r[4] || '—') + '</td><td class="num">' + (r[5] || '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
     (H.israel ? '<p class="prose"><b>בתי ההשקעות בישראל.</b> ' + H.israel + '</p>' : '') +
-    (H.superInvestors && H.superInvestors.length ? '<h3>מהלכי משקיעי-העל</h3><div class="holders">' + H.superInvestors.map(function (s) { return '<div class="hold"><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>' : '') + '</section>';
+    superAuto() +
+    (H.superInvestors && H.superInvestors.length ? '<h3>מהלכי משקיעי-העל — בקצרה</h3><div class="holders">' + H.superInvestors.map(function (s) { return '<div class="hold"><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>' : '') + '</section>';
 };
 /* company scorecard strip under the hero */
 function scoreStrip(c) {
@@ -1135,8 +1150,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json')]);
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
+  window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
   return Promise.all(['site', 'companies', 'stocks', 'news'].map(async function (c) {
@@ -1200,6 +1216,8 @@ function autoMarket(c) {
     if (E.next) s3 += 'הדוח הבא: ' + E.next + ' (מועד משוער).';
     if (s3) out.push('<p>' + s3 + ' <span class="note">(יאהו פייננס)</span></p>');
   }
+  var WK = window.CO_WEEK || {}, wt = (WK.texts || {})[t];
+  if (wt) out.unshift('<h3>השבוע ב' + c.he + '</h3><p>' + esc(wt) + ' <span class="note">(סיכום שבועי, ' + esc((WK.date || '').slice(0, 5)) + ')</span></p>');
   var M = function (v) { return v >= 1e12 ? (v / 1e12).toFixed(2) + ' טריליון' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' מיליארד' : (v / 1e6).toFixed(0) + ' מיליון'; };
   if (X.quant) {
     var FQ = {value: 'שווי', growth: 'צמיחה', profit: 'רווחיות', momentum: 'מומנטום', revisions: 'שינויי תחזיות'};
@@ -1230,6 +1248,14 @@ function autoMarket(c) {
     out.push('<h3>שינויי דירוג ויעד (60 יום)</h3><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>בית השקעות</th><th>פעולה</th><th>דירוג</th><th>יעד</th></tr></thead><tbody>' + X.ud.slice(0, 8).map(function (u) {
       return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) : '—') + '</td></tr>';
     }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס)</p>');
+  }
+  var SU = ((window.SUPER || {}).by_ticker || {})[t];
+  if (SU && SU.length) {
+    var SW = {new: 'קנתה לראשונה', added: 'הגדילה', cut: 'קיצצה', exited: 'מכרה את כל האחזקה', same: 'החזיקה בלי שינוי'};
+    var su = SU.filter(function (x) { return x.status !== 'same'; }).concat(SU.filter(function (x) { return x.status === 'same'; })).slice(0, 8);
+    out.push('<h3>משקיעי-העל (' + esc(su[0].quarter) + ')</h3><ul>' + su.map(function (x) {
+      return '<li><b>' + esc(x.fund) + '</b>' + (x.who ? ' (' + esc(x.who) + ')' : '') + ' — ' + SW[x.status] + (x.status === 'added' || x.status === 'cut' ? ' ' + Math.abs(x.change_pct) + '%' : '') + (x.shares ? ', ' + x.shares.toLocaleString('en-US') + ' מניות' : '') + '</li>';
+    }).join('') + '</ul><p class="note">(דוחות 13F ל-SEC)</p>');
   }
   if (X.ins && (X.ins.nb || X.ins.ns)) {
     var I = X.ins;
@@ -1404,7 +1430,7 @@ function overlayBonds(B, R) {
       var d = await (await fetch('data/hotnews.json', {cache: 'no-store'})).json(); if (!d.days || !d.days.length) return;
       var D = d.days, k = Math.min(HOTDAY, D.length - 1);
       var tabs = D.map(function (x, i) { return '<button class="lv-day' + (i === k ? ' on' : '') + '" data-hd="' + i + '">' + (i === 0 ? 'היום' : x.date.slice(0, 5)) + '</button>'; }).join('');
-      var li = D[k].items.map(function (i) { return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (i.he ? '' : ' dir="ltr" lang="en"') + '>' + esc(i.title) + '</a>' + (i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small></li>'; }).join('');
+      var li = D[k].items.map(function (i) { return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (i.he || i.title_he ? '' : ' dir="ltr" lang="en"') + (i.title_he ? ' title="' + esc(i.title) + '"' : '') + '>' + esc(i.title_he || i.title) + '</a>' + (i.tr && !i.title_he ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small></li>'; }).join('');
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>10 החדשות הכלכליות החמות</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
         '<div class="lv-days">' + tabs + '</div><div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
       [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { HOTDAY = +bt.getAttribute('data-hd'); hot(el); }; });

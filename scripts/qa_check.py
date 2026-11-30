@@ -62,6 +62,12 @@ if nd:
     info["news_items"], info["news_main"], info["news_rejected"] = lg.get("items"), lg.get("main_items"), lg.get("rejected")
     if lg.get("errors"):
         issues.append("חדשות אוטומטיות: " + "; ".join(lg["errors"])[:300])
+si = load("data/superinvestors.json")
+if si.get("errors"):
+    issues.append("משקיעי-על (13F): " + "; ".join(si["errors"])[:300])
+cw = load("data/company_weekly.json")
+if cw.get("errors"):
+    issues.append("סיכומים שבועיים: " + "; ".join(cw["errors"])[:300])
 bd = load("data/brief_draft.json")
 if bd:
     info["brief_source"] = bd.get("log", {}).get("source")
