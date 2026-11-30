@@ -1,7 +1,7 @@
 {
- "name": "תיק מניות 1 · חדר מחקר",
- "short_name": "תיק מניות 1",
- "description": "מסוף מחקר לתיק המניות — נתונים, תדריך וחדשות שמתעדכנים אוטומטית",
+ "name": "F4U · Finance for You",
+ "short_name": "F4U",
+ "description": "F4U — Finance for You: מסוף מחקר לתיק המניות, עם נתונים, תדריך וחדשות שמתעדכנים אוטומטית",
  "lang": "he",
  "dir": "rtl",
  "start_url": "./?app=1",
@@ -11,8 +11,23 @@
  "background_color": "#101A2B",
  "theme_color": "#101A2B",
  "icons": [
-  {"src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ]
 }

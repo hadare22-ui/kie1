@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>תיק מניות 1 · חדר מחקר</title>
+<title>F4U · Finance for You</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101A2B">
 <link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="תיק מניות 1">
+<meta name="apple-mobile-web-app-title" content="F4U">
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@ b{color:#fff;font-weight:600}
 .status .up{color:var(--neg)} .status .ok{color:var(--pos)}
 .mast-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#101A2B;font:700 .85rem var(--f-body);flex:none;box-shadow:0 0 18px rgba(63,224,255,.35)}
+.logo{width:34px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#101A2B;font:800 .72rem var(--f-body);letter-spacing:-.02em;flex:none;box-shadow:0 0 18px rgba(63,224,255,.35)}
 .brand b{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
 .brand small{display:block;font:500 .72rem var(--f-body);color:var(--muted)}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 .7rem var(--f-mono);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -349,7 +349,7 @@ details.deep .prose{padding:0 18px 18px}
   <div class="status"><div class="wrap" id="status"></div></div>
   <div class="wrap">
     <div class="mast-top">
-      <div class="brand"><div class="logo">ת1</div><div><b>תיק מניות 1</b><small>מסוף מחקר · עידן הבינה המלאכותית</small></div></div>
+      <div class="brand"><div class="logo" dir="ltr">F4U</div><div><b dir="ltr">F4U · Finance for You</b><small>מסוף מחקר · עידן הבינה המלאכותית</small></div></div>
       <span class="live"><i></i>עודכן <span class="num" id="upd"></span></span>
     </div>
     <nav class="tabs" id="tabs" aria-label="ניווט ראשי"></nav>
@@ -1011,7 +1011,7 @@ function vPresent() {
   var up = E.filter(function (e) { var d = d2date(e.d); return d && d >= t0; }).slice(0, 6);
   var cards = PORTFOLIO.map(function (t) { var c = byT[t.toLowerCase()], p = CH.px[t], u = upside(t), sym = CUR(t); if (!c || !p) return ''; return '<a class="pc" href="#co-' + t.toLowerCase() + '">' + ring(c.verdict, true) + '<div><b class="mono">' + t + '</b><span>' + c.he + '</span><em class="num">' + (sym === '$' ? '$' : '') + f2(p.last) + (sym === '₩' ? '₩' : '') + ' <i class="' + cls(p.d1) + '">' + fmtP(p.d1) + '</i></em><small>עד יעד ממוצע: <span class="num ' + cls(u) + '">' + fmtP(u) + '</span></small></div></a>'; }).join('');
   var fr = [['מחירי מניות (סגירה)', CH.lastDate], ['נרות יומיים', (CH.cdAsof || '').split(' ')[0]], ['חדשות', W.updated], ['תדריך', B.date], ['יעדי אנליסטים', ((CH.tg.MSFT || {}).asof || '').split(',')[0]], ['תרחישים', CH.scen ? CH.scen.asof : '']].filter(function (x) { return x[1]; });
-  return '<div class="present"><div class="pr-top"><div><div class="eyebrow">מצב הצגה · ' + (B.date || '') + '</div><h1>תיק מניות 1 — <span class="hl">תמונת מצב</span></h1></div><button type="button" class="fs-btn" data-fs="1">מסך מלא ⛶</button></div>' +
+  return '<div class="present"><div class="pr-top"><div><div class="eyebrow">מצב הצגה · ' + (B.date || '') + '</div><h1>F4U — <span class="hl">תמונת מצב</span></h1></div><button type="button" class="fs-btn" data-fs="1">מסך מלא ⛶</button></div>' +
     '<div class="pr-fresh">' + fr.map(function (x) { return fresh(x[1], x[0]); }).join('') + '</div>' +
     '<div class="pr-grid"><section class="panel"><h3>חמשת המסרים של היום</h3><ol class="pr-msg">' + (W.insights || []).slice(0, 5).map(function (s) { return '<li><b>' + s.h + '</b><span>' + s.p + '</span></li>'; }).join('') + '</ol></section>' +
     '<section class="panel"><h3>מפת חום</h3><div id="hm">' + heatInner() + '</div></section></div>' +
