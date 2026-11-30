@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """10 החדשות הכלכליות החמות לכל יום ב-10 הימים האחרונים -> data/hotnews.json.
-מקור: Google News RSS (מאגד את אתרי הכלכלה בעברית ובאנגלית; שאילתות לפי יום) + פידים ישירים.
+מקור: Google News RSS (שאילתות לפי יום) + פידים ישירים — ונשארות רק ידיעות מהאתרים המוגדרים (ALLOWED).
 "חם" = מספר האתרים השונים שמדווחים על אותו נושא באותו יום (+ בונוס למניות התיק). רץ כל שעה ב-GitHub Actions."""
 import datetime as dt, email.utils, html, json, pathlib, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -8,9 +8,22 @@ from concurrent.futures import ThreadPoolExecutor
 Q_HE = ["בורסה", "כלכלה", "וול סטריט", "ריבית", "מניות", "שוק ההון"]
 Q_EN = ["stock market", "Wall Street", "Federal Reserve", "earnings", "Nvidia OR Microsoft OR Amazon OR Alphabet", "oil prices OR treasury yields"]
 DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
-          ("ynet כלכלה", "https://www.ynet.co.il/Integration/StoryRss6.xml"),
-          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),  # Finance
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),  # Economy
           ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")]
+# רק האתרים שהוגדרו (claude/stock-research-site.md, כלל 4): סוכנויות ידיעות, אתרי כלכלה מובילים, אתרים רשמיים, ואתרי הכלכלה בעברית.
+ALLOWED_EXACT = {"ice", "ice.co.il", "ft", "wsj", "sec", "tase", "maya", "פאנדר", "funder", "ספונסר", "sponser", "מעריב", "maariv"}
+ALLOWED_SUB = ["reuters", "רויטרס", "bloomberg", "בלומברג", "cnbc", "yahoo", "marketwatch", "wall street journal", "financial times",
+               "barron", "investing.com", "trading economics", "tradingeconomics", "finviz", "macrotrends", "stock analysis", "stockanalysis",
+               "tradingview", "tipranks", "seeking alpha", "seekingalpha", "motley fool", "fool.com", "tikr", "whale wisdom", "whalewisdom",
+               "globes", "גלובס", "calcalist", "כלכליסט", "themarker", "the marker", "דה מרקר", "דה-מרקר", "bizportal", "ביזפורטל",
+               "maariv", "מעריב", "walla", "וואלה", "sponser", "ספונסר", "funder", "פאנדר", "ice.co.il",
+               "sec.gov", "federal reserve", "bank of israel", "בנק ישראל", "בורסה לניירות ערך", "tase", "maya.tase"]
+
+def allowed(src):
+    s = (src or "").strip().lower()
+    return s in ALLOWED_EXACT or any(a in s for a in ALLOWED_SUB)
+
 PORT = ["מיקרוסופט","אנבידיה","ברודקום","TSMC","קוואלקום","ורטיב","רובינהוד","סנדיסק","הייניקס","מיקרון","אלפבית","גוגל","אמזון","פלנטיר","מרוול","IBM","אנתרופיק","קורוויב","נביוס",
         "Microsoft","Nvidia","Broadcom","Qualcomm","Constellation","Bloom Energy","Vertiv","SoFi","Robinhood","Ondas","SanDisk","Hynix","Micron","Alphabet","Google","Amazon","Palantir","Marvell","Anthropic","CoreWeave","Nebius"]
 STOP = set("של את על עם זה זו גם כי לא אם או הוא היא הם כל עוד אחרי לפני בין יותר מה מי איך כך רק כבר היום אך אבל the a an of to in on for and or with as at by from is are be after its new says".split())
@@ -52,6 +65,7 @@ def words(s):
 
 def top10(items):
     clusters = []
+    items = [i for i in items if allowed(i["src"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
