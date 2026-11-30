@@ -39,10 +39,10 @@ jobs:
       - name: Health report (data/health.json)
         run: python3 scripts/qa_check.py || true
       - uses: actions/setup-node@v4
-        if: vars.AUTO_BRIEF == 'live'
+        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF)
         with: {node-version: "22"}
       - name: Verify render before publishing the brief (live only)
-        if: vars.AUTO_BRIEF == 'live'
+        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF)
         run: |
           python3 scripts/make_manifest.py
           npm i --no-save playwright@1 && npx playwright install --with-deps chromium
