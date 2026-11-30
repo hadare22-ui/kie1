@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "30.11.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) עלולה לספוג סיכון תדמיתי ורגולטורי בשל חשש לאבטחת מידע בלקוחות ממשלתיים.",
+ "k": 2026113051,
+ "macro": "אבטחת סייבר בענן הממשלתי נותרת נושא רגיש לחברות הטכנולוגיה הגדולות.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרוסופט מעורבת בשאלות שנפתחו סביב פריצה למערכת Cloud One של חיל האוויר האמריקאי. פרטים נוספים על היקף הפריצה לא נמסרו בכותרות.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "שאלות סביב מעורבות מיקרוסופט בפריצה ל-Cloud One של חיל האוויר האמריקאי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNemdNSjlnZzNrLVBDNXZ0M190eXl1TXB1akpmYkRRUWwyS3lQb2NzTlNrZG5yNlA2aXpWVkVKdC1hOFZhY1RXSHBHVjFaTmREV2JxbnhVQWc2T1JwcWQyTEpxem11S3lka1Y2VFIwbC1XSXpqZDFxZ3lwZXJWQkZXNjk5Z1lmZjctU3pvMFZiRU11Zw?oc=5",
+ "auto": true
+}

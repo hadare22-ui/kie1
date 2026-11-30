@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "30.11.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "±"
+ },
+ "impact": "נביוס (NBIS) וCoreWeave (CRWV) נמצאות תחת לחץ כפול: מומנטום עלייה מחד ואי-ודאות לגבי הרכב המדד מאידך.",
+ "k": 2026113053,
+ "macro": "הגישה לשוק ההון של חברות הניאו-ענן נותרת סלקטיבית, כפי שעולה גם מהירידות החודשיות בסקטור.",
+ "src": "Yahoo Finance",
+ "sum": "מניות נביוס וCoreWeave עלו בכ-6% למרות חשש להסרה ממדד נאסד״ק-100. במקביל זינקה IREN ב-9%. הכותרות מציינות שהסיכון להסרה עדיין קיים.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס וCoreWeave עלו ב-6% למרות סיכון להסרה ממדד נאסד״ק-100",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcXZTTXA5akN2ZmRteGVUbWtTZWJPb1FjWHZuYi1SNDFDeXJGSTRKNGwwVlJhSzJmLUNxXzJJZTJPVXZyT0JEVVh3NE9MeVAyMWlrSjBnQVhmTTA5Ylpjek93dXVQaDdTZFhVSWtpZWUxQzd2ZlZMdXV0WGhXVGllNlpCdnhnOGk0T2NuMkZWNDM5bGpoWXZzNDVqQ0c?oc=5",
+ "auto": true
+}

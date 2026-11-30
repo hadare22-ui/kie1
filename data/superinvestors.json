@@ -1,0 +1,1553 @@
+{
+ "generated": "2026-11-30T16:41+00:00",
+ "src": "SEC EDGAR — דוחות 13F-HR",
+ "funds": [
+  {
+   "he": "ברקשייר האת׳וויי",
+   "who": "גרג אייבל",
+   "cik": 1067983,
+   "acc": "0001193125-26-463399",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "GOOG": {
+     "shares": 105979600,
+     "prev_shares": 105979600,
+     "value": 36374651401,
+     "change_pct": 0.0,
+     "status": "same"
+    }
+   }
+  },
+  {
+   "he": "ברידג׳ווטר",
+   "who": "",
+   "cik": 1350694,
+   "acc": "0001350694-26-000004",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 970756,
+     "prev_shares": 2025481,
+     "value": 241863857,
+     "change_pct": -52.1,
+     "status": "cut"
+    },
+    "AVGO": {
+     "shares": 1314746,
+     "prev_shares": 1317923,
+     "value": 461725648,
+     "change_pct": -0.2,
+     "status": "same"
+    },
+    "BE": {
+     "shares": 3318,
+     "prev_shares": 28147,
+     "value": 919020,
+     "change_pct": -88.2,
+     "status": "cut"
+    },
+    "CEG": {
+     "shares": 1279,
+     "prev_shares": 23123,
+     "value": 324892,
+     "change_pct": -94.5,
+     "status": "cut"
+    },
+    "GOOG": {
+     "shares": 482259,
+     "prev_shares": 1396383,
+     "value": 165862110,
+     "change_pct": -65.5,
+     "status": "cut"
+    },
+    "MRVL": {
+     "shares": 161700,
+     "prev_shares": 181176,
+     "value": 42722757,
+     "change_pct": -10.7,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 221261,
+     "prev_shares": 711896,
+     "value": 113484767,
+     "change_pct": -68.9,
+     "status": "cut"
+    },
+    "MU": {
+     "shares": 237119,
+     "prev_shares": 116666,
+     "value": 252557818,
+     "change_pct": 103.2,
+     "status": "added"
+    },
+    "NVDA": {
+     "shares": 2688221,
+     "prev_shares": 3866195,
+     "value": 613935912,
+     "change_pct": -30.5,
+     "status": "cut"
+    },
+    "QCOM": {
+     "shares": 878115,
+     "prev_shares": 162466,
+     "value": 161608285,
+     "change_pct": 440.5,
+     "status": "added"
+    },
+    "SNDK": {
+     "shares": 66756,
+     "prev_shares": 317,
+     "value": 116148097,
+     "change_pct": 20958.7,
+     "status": "added"
+    },
+    "TSM": {
+     "shares": 78386,
+     "prev_shares": 34525,
+     "value": 35758909,
+     "change_pct": 127.0,
+     "status": "added"
+    },
+    "VRT": {
+     "shares": 57341,
+     "prev_shares": 71078,
+     "value": 13836957,
+     "change_pct": -19.3,
+     "status": "cut"
+    }
+   }
+  },
+  {
+   "he": "Appaloosa",
+   "who": "דייוויד טפר",
+   "cik": 1656456,
+   "acc": "0001656456-26-000004",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 4475000,
+     "prev_shares": 5000000,
+     "value": 1114946250,
+     "change_pct": -10.5,
+     "status": "cut"
+    },
+    "AVGO": {
+     "shares": 0,
+     "prev_shares": 150000,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "CRWV": {
+     "shares": 1215000,
+     "prev_shares": 1078248,
+     "value": 105850800,
+     "change_pct": 12.7,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 1000000,
+     "prev_shares": 1850000,
+     "value": 340740000,
+     "change_pct": -45.9,
+     "status": "cut"
+    },
+    "MU": {
+     "shares": 1250000,
+     "prev_shares": 975000,
+     "value": 1331387500,
+     "change_pct": 28.2,
+     "status": "added"
+    },
+    "NVDA": {
+     "shares": 2000000,
+     "prev_shares": 1525000,
+     "value": 456760000,
+     "change_pct": 31.1,
+     "status": "added"
+    },
+    "QCOM": {
+     "shares": 0,
+     "prev_shares": 250000,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "TSM": {
+     "shares": 1575000,
+     "prev_shares": 1650000,
+     "value": 718499250,
+     "change_pct": -4.5,
+     "status": "same"
+    }
+   }
+  },
+  {
+   "he": "Third Point",
+   "who": "דניאל לוב",
+   "cik": 1040273,
+   "acc": "0001040273-26-000004",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 0,
+     "prev_shares": 1750000,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "GOOG": {
+     "shares": 1475000,
+     "prev_shares": 2525000,
+     "value": 123900000,
+     "change_pct": -41.6,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 450000,
+     "prev_shares": 0,
+     "value": 230805000,
+     "change_pct": null,
+     "status": "new"
+    },
+    "NVDA": {
+     "shares": 1500000,
+     "prev_shares": 0,
+     "value": 342570000,
+     "change_pct": null,
+     "status": "new"
+    },
+    "TSM": {
+     "shares": 400000,
+     "prev_shares": 460000,
+     "value": 182476000,
+     "change_pct": -13.0,
+     "status": "cut"
+    }
+   }
+  },
+  {
+   "he": "Duquesne",
+   "who": "סטנלי דרוקנמילר",
+   "cik": 1536411,
+   "acc": "0001536411-26-000011",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 772600,
+     "prev_shares": 541600,
+     "value": 192493,
+     "change_pct": 42.7,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 0,
+     "prev_shares": 336300,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "PLTR": {
+     "shares": 80100,
+     "prev_shares": 0,
+     "value": 14983,
+     "change_pct": null,
+     "status": "new"
+    },
+    "SNDK": {
+     "shares": 0,
+     "prev_shares": 34900,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "TSM": {
+     "shares": 32700,
+     "prev_shares": 589680,
+     "value": 14917,
+     "change_pct": -94.5,
+     "status": "cut"
+    }
+   }
+  },
+  {
+   "he": "ARK",
+   "who": "קתי ווד",
+   "cik": 1697748,
+   "acc": "0001104659-26-126785",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-13",
+   "holdings": {
+    "AVGO": {
+     "shares": 782119,
+     "prev_shares": 407202,
+     "value": 274672400,
+     "change_pct": 92.1,
+     "status": "added"
+    },
+    "CRWV": {
+     "shares": 4210433,
+     "prev_shares": 2657192,
+     "value": 366812897,
+     "change_pct": 58.5,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 1023024,
+     "prev_shares": 1183456,
+     "value": 348585617,
+     "change_pct": -13.6,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 5693,
+     "prev_shares": 6177,
+     "value": 2919940,
+     "change_pct": -7.8,
+     "status": "cut"
+    },
+    "NVDA": {
+     "shares": 2561223,
+     "prev_shares": 1381247,
+     "value": 584932116,
+     "change_pct": 85.4,
+     "status": "added"
+    },
+    "PLTR": {
+     "shares": 2607717,
+     "prev_shares": 3212286,
+     "value": 487773444,
+     "change_pct": -18.8,
+     "status": "cut"
+    },
+    "SOFI": {
+     "shares": 4130258,
+     "prev_shares": 3742479,
+     "value": 64927656,
+     "change_pct": 10.4,
+     "status": "added"
+    },
+    "TSM": {
+     "shares": 532668,
+     "prev_shares": 482286,
+     "value": 242997815,
+     "change_pct": 10.4,
+     "status": "added"
+    }
+   }
+  },
+  {
+   "he": "Altimeter",
+   "who": "בראד גרסטנר",
+   "cik": 1541617,
+   "acc": "0001541617-26-000010",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 2452360,
+     "prev_shares": 2425351,
+     "value": 611005494,
+     "change_pct": 1.1,
+     "status": "same"
+    },
+    "CRWV": {
+     "shares": 4776662,
+     "prev_shares": 6073695,
+     "value": 416142793,
+     "change_pct": -21.4,
+     "status": "cut"
+    },
+    "GOOG": {
+     "shares": 0,
+     "prev_shares": 175180,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "HOOD": {
+     "shares": 899691,
+     "prev_shares": 899691,
+     "value": 101215238,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "MSFT": {
+     "shares": 1183632,
+     "prev_shares": 1268082,
+     "value": 607084853,
+     "change_pct": -6.7,
+     "status": "cut"
+    },
+    "MU": {
+     "shares": 260140,
+     "prev_shares": 209520,
+     "value": 277077715,
+     "change_pct": 24.2,
+     "status": "added"
+    },
+    "NVDA": {
+     "shares": 10006069,
+     "prev_shares": 9413589,
+     "value": 2285186039,
+     "change_pct": 6.3,
+     "status": "added"
+    },
+    "QCOM": {
+     "shares": 0,
+     "prev_shares": 1882490,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "SNDK": {
+     "shares": 25170,
+     "prev_shares": 0,
+     "value": 43793031,
+     "change_pct": null,
+     "status": "new"
+    },
+    "TSM": {
+     "shares": 1433525,
+     "prev_shares": 1429355,
+     "value": 653959770,
+     "change_pct": 0.3,
+     "status": "same"
+    }
+   }
+  },
+  {
+   "he": "Pershing Square",
+   "who": "ביל אקמן",
+   "cik": 1336528,
+   "acc": "0001172661-26-002336",
+   "period": "2026-03-31",
+   "quarter": "רבעון 1 2026",
+   "filed": "2026-05-15",
+   "holdings": {
+    "AMZN": {
+     "shares": 11451981,
+     "prev_shares": 9607824,
+     "value": 2385104083,
+     "change_pct": 19.2,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 344102,
+     "prev_shares": 6842168,
+     "value": 98731763,
+     "change_pct": -95.0,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 5654078,
+     "prev_shares": 0,
+     "value": 2092970053,
+     "change_pct": null,
+     "status": "new"
+    }
+   }
+  },
+  {
+   "he": "Tiger Global",
+   "who": "צ׳ייס קולמן",
+   "cik": 1167483,
+   "acc": "0000919574-26-008062",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 9279060,
+     "prev_shares": 9683558,
+     "value": 2311877799,
+     "change_pct": -4.2,
+     "status": "same"
+    },
+    "AVGO": {
+     "shares": 1754062,
+     "prev_shares": 1754062,
+     "value": 616009034,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "GOOG": {
+     "shares": 3349218,
+     "prev_shares": 5805687,
+     "value": 1152398929,
+     "change_pct": -42.3,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 2266913,
+     "prev_shares": 2266913,
+     "value": 1162699678,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "NVDA": {
+     "shares": 12000000,
+     "prev_shares": 11198773,
+     "value": 2740560000,
+     "change_pct": 7.2,
+     "status": "added"
+    },
+    "TSM": {
+     "shares": 3133924,
+     "prev_shares": 4881008,
+     "value": 1429664790,
+     "change_pct": -35.8,
+     "status": "cut"
+    }
+   }
+  },
+  {
+   "he": "Coatue",
+   "who": "פיליפ לפונט",
+   "cik": 1135730,
+   "acc": "0000919574-26-007862",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 11618033,
+     "prev_shares": 11834799,
+     "value": 2894632923,
+     "change_pct": -1.8,
+     "status": "same"
+    },
+    "AVGO": {
+     "shares": 6666450,
+     "prev_shares": 5846831,
+     "value": 2341190574,
+     "change_pct": 14.0,
+     "status": "added"
+    },
+    "CEG": {
+     "shares": 4632475,
+     "prev_shares": 4632475,
+     "value": 1176741299,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "GOOG": {
+     "shares": 5073468,
+     "prev_shares": 5764646,
+     "value": 1743054329,
+     "change_pct": -12.0,
+     "status": "cut"
+    },
+    "MSFT": {
+     "shares": 6458119,
+     "prev_shares": 2936409,
+     "value": 3312369235,
+     "change_pct": 119.9,
+     "status": "added"
+    },
+    "MU": {
+     "shares": 3274831,
+     "prev_shares": 3142269,
+     "value": 3488055247,
+     "change_pct": 4.2,
+     "status": "same"
+    },
+    "NVDA": {
+     "shares": 6252100,
+     "prev_shares": 6055197,
+     "value": 1427854597,
+     "change_pct": 3.3,
+     "status": "same"
+    },
+    "QCOM": {
+     "shares": 1387312,
+     "prev_shares": 1387312,
+     "value": 255320900,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "TSM": {
+     "shares": 9437369,
+     "prev_shares": 8914995,
+     "value": 4305233363,
+     "change_pct": 5.9,
+     "status": "added"
+    },
+    "VRT": {
+     "shares": 806594,
+     "prev_shares": 806594,
+     "value": 194639198,
+     "change_pct": 0.0,
+     "status": "same"
+    }
+   }
+  },
+  {
+   "he": "Soros Fund Management",
+   "who": "",
+   "cik": 1029160,
+   "acc": "0000902664-26-004530",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-13",
+   "holdings": {
+    "AMZN": {
+     "shares": 1055346,
+     "prev_shares": 1182529,
+     "value": 262939456,
+     "change_pct": -10.8,
+     "status": "cut"
+    },
+    "AVGO": {
+     "shares": 163343,
+     "prev_shares": 165246,
+     "value": 57364428,
+     "change_pct": -1.2,
+     "status": "same"
+    },
+    "CEG": {
+     "shares": 905,
+     "prev_shares": 3259,
+     "value": 229888,
+     "change_pct": -72.2,
+     "status": "cut"
+    },
+    "CRWV": {
+     "shares": 611700,
+     "prev_shares": 300000,
+     "value": 53291304,
+     "change_pct": 103.9,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 601105,
+     "prev_shares": 1796286,
+     "value": 206827140,
+     "change_pct": -66.5,
+     "status": "cut"
+    },
+    "MRVL": {
+     "shares": 53962,
+     "prev_shares": 53962,
+     "value": 14257300,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "MSFT": {
+     "shares": 122166,
+     "prev_shares": 189971,
+     "value": 62658941,
+     "change_pct": -35.7,
+     "status": "cut"
+    },
+    "MU": {
+     "shares": 35618,
+     "prev_shares": 22422,
+     "value": 37937088,
+     "change_pct": 58.9,
+     "status": "added"
+    },
+    "NBIS": {
+     "shares": 0,
+     "prev_shares": 310000,
+     "value": 0,
+     "change_pct": -100.0,
+     "status": "exited"
+    },
+    "NVDA": {
+     "shares": 858822,
+     "prev_shares": 1064635,
+     "value": 196137768,
+     "change_pct": -19.3,
+     "status": "cut"
+    },
+    "QCOM": {
+     "shares": 11385,
+     "prev_shares": 0,
+     "value": 2095295,
+     "change_pct": null,
+     "status": "new"
+    },
+    "TSM": {
+     "shares": 548915,
+     "prev_shares": 522158,
+     "value": 250409534,
+     "change_pct": 5.1,
+     "status": "added"
+    }
+   }
+  },
+  {
+   "he": "Scion",
+   "who": "מייקל ברי",
+   "cik": 1649339,
+   "acc": "0001649339-25-000007",
+   "period": "2025-09-30",
+   "quarter": "רבעון 3 2025",
+   "filed": "2025-11-03",
+   "holdings": {}
+  }
+ ],
+ "by_ticker": {
+  "GOOG": [
+   {
+    "fund": "ברקשייר האת׳וויי",
+    "who": "גרג אייבל",
+    "quarter": "רבעון 3 2026",
+    "shares": 105979600,
+    "prev_shares": 105979600,
+    "value": 36374651401,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 482259,
+    "prev_shares": 1396383,
+    "value": 165862110,
+    "change_pct": -65.5,
+    "status": "cut"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1000000,
+    "prev_shares": 1850000,
+    "value": 340740000,
+    "change_pct": -45.9,
+    "status": "cut"
+   },
+   {
+    "fund": "Third Point",
+    "who": "דניאל לוב",
+    "quarter": "רבעון 3 2026",
+    "shares": 1475000,
+    "prev_shares": 2525000,
+    "value": 123900000,
+    "change_pct": -41.6,
+    "status": "cut"
+   },
+   {
+    "fund": "Duquesne",
+    "who": "סטנלי דרוקנמילר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 336300,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 1023024,
+    "prev_shares": 1183456,
+    "value": 348585617,
+    "change_pct": -13.6,
+    "status": "cut"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 175180,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "Pershing Square",
+    "who": "ביל אקמן",
+    "quarter": "רבעון 1 2026",
+    "shares": 344102,
+    "prev_shares": 6842168,
+    "value": 98731763,
+    "change_pct": -95.0,
+    "status": "cut"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 3349218,
+    "prev_shares": 5805687,
+    "value": 1152398929,
+    "change_pct": -42.3,
+    "status": "cut"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 5073468,
+    "prev_shares": 5764646,
+    "value": 1743054329,
+    "change_pct": -12.0,
+    "status": "cut"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 601105,
+    "prev_shares": 1796286,
+    "value": 206827140,
+    "change_pct": -66.5,
+    "status": "cut"
+   }
+  ],
+  "AMZN": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 970756,
+    "prev_shares": 2025481,
+    "value": 241863857,
+    "change_pct": -52.1,
+    "status": "cut"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 4475000,
+    "prev_shares": 5000000,
+    "value": 1114946250,
+    "change_pct": -10.5,
+    "status": "cut"
+   },
+   {
+    "fund": "Third Point",
+    "who": "דניאל לוב",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 1750000,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "Duquesne",
+    "who": "סטנלי דרוקנמילר",
+    "quarter": "רבעון 3 2026",
+    "shares": 772600,
+    "prev_shares": 541600,
+    "value": 192493,
+    "change_pct": 42.7,
+    "status": "added"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 2452360,
+    "prev_shares": 2425351,
+    "value": 611005494,
+    "change_pct": 1.1,
+    "status": "same"
+   },
+   {
+    "fund": "Pershing Square",
+    "who": "ביל אקמן",
+    "quarter": "רבעון 1 2026",
+    "shares": 11451981,
+    "prev_shares": 9607824,
+    "value": 2385104083,
+    "change_pct": 19.2,
+    "status": "added"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 9279060,
+    "prev_shares": 9683558,
+    "value": 2311877799,
+    "change_pct": -4.2,
+    "status": "same"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 11618033,
+    "prev_shares": 11834799,
+    "value": 2894632923,
+    "change_pct": -1.8,
+    "status": "same"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 1055346,
+    "prev_shares": 1182529,
+    "value": 262939456,
+    "change_pct": -10.8,
+    "status": "cut"
+   }
+  ],
+  "AVGO": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 1314746,
+    "prev_shares": 1317923,
+    "value": 461725648,
+    "change_pct": -0.2,
+    "status": "same"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 150000,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 782119,
+    "prev_shares": 407202,
+    "value": 274672400,
+    "change_pct": 92.1,
+    "status": "added"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 1754062,
+    "prev_shares": 1754062,
+    "value": 616009034,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 6666450,
+    "prev_shares": 5846831,
+    "value": 2341190574,
+    "change_pct": 14.0,
+    "status": "added"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 163343,
+    "prev_shares": 165246,
+    "value": 57364428,
+    "change_pct": -1.2,
+    "status": "same"
+   }
+  ],
+  "BE": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 3318,
+    "prev_shares": 28147,
+    "value": 919020,
+    "change_pct": -88.2,
+    "status": "cut"
+   }
+  ],
+  "CEG": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 1279,
+    "prev_shares": 23123,
+    "value": 324892,
+    "change_pct": -94.5,
+    "status": "cut"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 4632475,
+    "prev_shares": 4632475,
+    "value": 1176741299,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 905,
+    "prev_shares": 3259,
+    "value": 229888,
+    "change_pct": -72.2,
+    "status": "cut"
+   }
+  ],
+  "MRVL": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 161700,
+    "prev_shares": 181176,
+    "value": 42722757,
+    "change_pct": -10.7,
+    "status": "cut"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 53962,
+    "prev_shares": 53962,
+    "value": 14257300,
+    "change_pct": 0.0,
+    "status": "same"
+   }
+  ],
+  "MSFT": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 221261,
+    "prev_shares": 711896,
+    "value": 113484767,
+    "change_pct": -68.9,
+    "status": "cut"
+   },
+   {
+    "fund": "Third Point",
+    "who": "דניאל לוב",
+    "quarter": "רבעון 3 2026",
+    "shares": 450000,
+    "prev_shares": 0,
+    "value": 230805000,
+    "change_pct": null,
+    "status": "new"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 5693,
+    "prev_shares": 6177,
+    "value": 2919940,
+    "change_pct": -7.8,
+    "status": "cut"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1183632,
+    "prev_shares": 1268082,
+    "value": 607084853,
+    "change_pct": -6.7,
+    "status": "cut"
+   },
+   {
+    "fund": "Pershing Square",
+    "who": "ביל אקמן",
+    "quarter": "רבעון 1 2026",
+    "shares": 5654078,
+    "prev_shares": 0,
+    "value": 2092970053,
+    "change_pct": null,
+    "status": "new"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 2266913,
+    "prev_shares": 2266913,
+    "value": 1162699678,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 6458119,
+    "prev_shares": 2936409,
+    "value": 3312369235,
+    "change_pct": 119.9,
+    "status": "added"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 122166,
+    "prev_shares": 189971,
+    "value": 62658941,
+    "change_pct": -35.7,
+    "status": "cut"
+   }
+  ],
+  "MU": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 237119,
+    "prev_shares": 116666,
+    "value": 252557818,
+    "change_pct": 103.2,
+    "status": "added"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1250000,
+    "prev_shares": 975000,
+    "value": 1331387500,
+    "change_pct": 28.2,
+    "status": "added"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 260140,
+    "prev_shares": 209520,
+    "value": 277077715,
+    "change_pct": 24.2,
+    "status": "added"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 3274831,
+    "prev_shares": 3142269,
+    "value": 3488055247,
+    "change_pct": 4.2,
+    "status": "same"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 35618,
+    "prev_shares": 22422,
+    "value": 37937088,
+    "change_pct": 58.9,
+    "status": "added"
+   }
+  ],
+  "NVDA": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 2688221,
+    "prev_shares": 3866195,
+    "value": 613935912,
+    "change_pct": -30.5,
+    "status": "cut"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 2000000,
+    "prev_shares": 1525000,
+    "value": 456760000,
+    "change_pct": 31.1,
+    "status": "added"
+   },
+   {
+    "fund": "Third Point",
+    "who": "דניאל לוב",
+    "quarter": "רבעון 3 2026",
+    "shares": 1500000,
+    "prev_shares": 0,
+    "value": 342570000,
+    "change_pct": null,
+    "status": "new"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 2561223,
+    "prev_shares": 1381247,
+    "value": 584932116,
+    "change_pct": 85.4,
+    "status": "added"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 10006069,
+    "prev_shares": 9413589,
+    "value": 2285186039,
+    "change_pct": 6.3,
+    "status": "added"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 12000000,
+    "prev_shares": 11198773,
+    "value": 2740560000,
+    "change_pct": 7.2,
+    "status": "added"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 6252100,
+    "prev_shares": 6055197,
+    "value": 1427854597,
+    "change_pct": 3.3,
+    "status": "same"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 858822,
+    "prev_shares": 1064635,
+    "value": 196137768,
+    "change_pct": -19.3,
+    "status": "cut"
+   }
+  ],
+  "QCOM": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 878115,
+    "prev_shares": 162466,
+    "value": 161608285,
+    "change_pct": 440.5,
+    "status": "added"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 250000,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 1882490,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 1387312,
+    "prev_shares": 1387312,
+    "value": 255320900,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 11385,
+    "prev_shares": 0,
+    "value": 2095295,
+    "change_pct": null,
+    "status": "new"
+   }
+  ],
+  "SNDK": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 66756,
+    "prev_shares": 317,
+    "value": 116148097,
+    "change_pct": 20958.7,
+    "status": "added"
+   },
+   {
+    "fund": "Duquesne",
+    "who": "סטנלי דרוקנמילר",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 34900,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 25170,
+    "prev_shares": 0,
+    "value": 43793031,
+    "change_pct": null,
+    "status": "new"
+   }
+  ],
+  "TSM": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 78386,
+    "prev_shares": 34525,
+    "value": 35758909,
+    "change_pct": 127.0,
+    "status": "added"
+   },
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1575000,
+    "prev_shares": 1650000,
+    "value": 718499250,
+    "change_pct": -4.5,
+    "status": "same"
+   },
+   {
+    "fund": "Third Point",
+    "who": "דניאל לוב",
+    "quarter": "רבעון 3 2026",
+    "shares": 400000,
+    "prev_shares": 460000,
+    "value": 182476000,
+    "change_pct": -13.0,
+    "status": "cut"
+   },
+   {
+    "fund": "Duquesne",
+    "who": "סטנלי דרוקנמילר",
+    "quarter": "רבעון 3 2026",
+    "shares": 32700,
+    "prev_shares": 589680,
+    "value": 14917,
+    "change_pct": -94.5,
+    "status": "cut"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 532668,
+    "prev_shares": 482286,
+    "value": 242997815,
+    "change_pct": 10.4,
+    "status": "added"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1433525,
+    "prev_shares": 1429355,
+    "value": 653959770,
+    "change_pct": 0.3,
+    "status": "same"
+   },
+   {
+    "fund": "Tiger Global",
+    "who": "צ׳ייס קולמן",
+    "quarter": "רבעון 3 2026",
+    "shares": 3133924,
+    "prev_shares": 4881008,
+    "value": 1429664790,
+    "change_pct": -35.8,
+    "status": "cut"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 9437369,
+    "prev_shares": 8914995,
+    "value": 4305233363,
+    "change_pct": 5.9,
+    "status": "added"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 548915,
+    "prev_shares": 522158,
+    "value": 250409534,
+    "change_pct": 5.1,
+    "status": "added"
+   }
+  ],
+  "VRT": [
+   {
+    "fund": "ברידג׳ווטר",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 57341,
+    "prev_shares": 71078,
+    "value": 13836957,
+    "change_pct": -19.3,
+    "status": "cut"
+   },
+   {
+    "fund": "Coatue",
+    "who": "פיליפ לפונט",
+    "quarter": "רבעון 3 2026",
+    "shares": 806594,
+    "prev_shares": 806594,
+    "value": 194639198,
+    "change_pct": 0.0,
+    "status": "same"
+   }
+  ],
+  "CRWV": [
+   {
+    "fund": "Appaloosa",
+    "who": "דייוויד טפר",
+    "quarter": "רבעון 3 2026",
+    "shares": 1215000,
+    "prev_shares": 1078248,
+    "value": 105850800,
+    "change_pct": 12.7,
+    "status": "added"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 4210433,
+    "prev_shares": 2657192,
+    "value": 366812897,
+    "change_pct": 58.5,
+    "status": "added"
+   },
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 4776662,
+    "prev_shares": 6073695,
+    "value": 416142793,
+    "change_pct": -21.4,
+    "status": "cut"
+   },
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 611700,
+    "prev_shares": 300000,
+    "value": 53291304,
+    "change_pct": 103.9,
+    "status": "added"
+   }
+  ],
+  "PLTR": [
+   {
+    "fund": "Duquesne",
+    "who": "סטנלי דרוקנמילר",
+    "quarter": "רבעון 3 2026",
+    "shares": 80100,
+    "prev_shares": 0,
+    "value": 14983,
+    "change_pct": null,
+    "status": "new"
+   },
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 2607717,
+    "prev_shares": 3212286,
+    "value": 487773444,
+    "change_pct": -18.8,
+    "status": "cut"
+   }
+  ],
+  "SOFI": [
+   {
+    "fund": "ARK",
+    "who": "קתי ווד",
+    "quarter": "רבעון 3 2026",
+    "shares": 4130258,
+    "prev_shares": 3742479,
+    "value": 64927656,
+    "change_pct": 10.4,
+    "status": "added"
+   }
+  ],
+  "HOOD": [
+   {
+    "fund": "Altimeter",
+    "who": "בראד גרסטנר",
+    "quarter": "רבעון 3 2026",
+    "shares": 899691,
+    "prev_shares": 899691,
+    "value": 101215238,
+    "change_pct": 0.0,
+    "status": "same"
+   }
+  ],
+  "NBIS": [
+   {
+    "fund": "Soros Fund Management",
+    "who": "",
+    "quarter": "רבעון 3 2026",
+    "shares": 0,
+    "prev_shares": 310000,
+    "value": 0,
+    "change_pct": -100.0,
+    "status": "exited"
+   }
+  ]
+ },
+ "errors": []
+}

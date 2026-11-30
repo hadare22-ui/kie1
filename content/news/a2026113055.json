@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "30.11.2026",
+ "eff": {
+  "000660": "+",
+  "MU": "±"
+ },
+ "impact": "SK hynix (000660) נהנית מתוכנית ההחזר לבעלי המניות ומהרחבת הייצור בארה״ב, וגם מיקרון (MU) ושאר שחקני הזיכרון עשויים להיות מושפעים מהתחרות.",
+ "k": 2026113055,
+ "macro": "שחקני הזיכרון מרחיבים קיבולת בארה״ב בעקבות ביקוש חזק לזיכרון AI.",
+ "src": "Yahoo! Finance Canada",
+ "sum": "מניית SK hynix זינקה ב-7% לאחר שהחברה הכפילה את רכישות המניות העצמיות והתגבשה תוכנית להקמת מפעל באוהיו. במקביל דווח כי המפעל עשוי לנצל את הקמפוס המעוכב של אינטל.",
+ "t": [
+  "000660",
+  "MU"
+ ],
+ "title": "מניית SK hynix זינקה ב-7% לאחר הכפלת רכישות מניות עצמיות",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oc3YtbmhfQTVIMFdtVGdEWDR3ejNBVFZDM242VkJfZlpMQmNydkFpV1ZBTjNUZjhwcms0a0tDZllCRnRldWtEYmdoc25PYjdfdllOMFV0ZWkya2otTlpRZF8xcE9EeWoyaDJ3T1E3VzNCZ1NrcUYtZ05EYw?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "30.11.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+",
+  "NVDA": "+"
+ },
+ "impact": "CoreWeave (CRWV) ונביוס (NBIS) נהנות מהמשך הבנייה של תשתיות ענן ל-AI, ואנבידיה (NVDA) נהנית מהביקוש לכרטיסי GPU.",
+ "k": 2026113052,
+ "macro": "מימון חוב גדול להרחבת תשתיות AI ממשיך להתרחב בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווחים, CoreWeave השיקה הלוואה בהיקף של 4.3 מיליארד דולר למימון רכישת כרטיסי GPU של אנבידיה, בליווי מורגן סטנלי ו-MUFG. מניית CoreWeave עלתה ב-7.83% ביום המסחר.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "CoreWeave מדווחת על הלוואה של 4.3 מיליארד דולר לרכישת כרטיסי GPU של אנבידיה",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbERGRmR2LVFUNkhiT0I0ZUo5ZUxrbEJJU0VBTTQ1UnFLTXRlY25Bck84dTBYMXoyWU1zREp3ZW82bkNMQmVPZW1EWE9DOU5RVm9TNV84MXhkbmRKYTI0WEhaTDBneEZXMUV4cEtvcWpyRkpXRmFmRUZna3N4TWE1SlRLM0RZMk8xT2RGYWNYMmtYb2ttYUtMM1EyRG9LZzdY?oc=5",
+ "auto": true
+}
