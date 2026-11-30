@@ -459,16 +459,28 @@ def main():
             errors += [f"{t} {e}" for e in ferrs]
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t} fundamentals: {e}")
-        if o.get("sec", True) and t.upper() in ciks:
+        us = (o.get("us_symbol") or "").upper()  # מניה זרה שנסחרת גם בנאסד״ק (ADR), למשל SK hynix → SKHY
+        if us:
             try:
-                s = sec_block(ciks[t.upper()], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
+                ub, uerrs = fund_block(us)
+                if ub.get("ud") and not block.get("ud"):
+                    # יעדי המחיר כאן בדולר לתעודת ADR (לא בוון) — האתר מציג אותם עם $ ו"לתעודה"
+                    block["ud"] = ub["ud"]
+                    block["ud_src"] = f"Yahoo Finance ({us}, נאסד״ק)"
+                errors += [f"{t}/{us} {e}" for e in uerrs if "upgrades" in e]
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{t}/{us} fundamentals: {e}")
+        sec_t = us or t.upper()
+        if (o.get("sec", True) or us) and sec_t in ciks:
+            try:
+                s = sec_block(ciks[sec_t], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
                 if s:
                     block["sec"] = s
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{t} sec: {e}")
-            if "ins" not in block:
+            if "ins" not in block and not us:  # למנפיק זר (ADR) אין חובת טופס 4
                 try:
-                    f4 = sec_form4(ciks[t.upper()])
+                    f4 = sec_form4(ciks[sec_t])
                     if f4:
                         block["ins"] = f4
                 except Exception as e:  # noqa: BLE001

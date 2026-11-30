@@ -72,7 +72,7 @@ def main():
                 add(f"sec:{t}:{f[3]}", t, "sec", f"{n} דיווחה ל-SEC ({f[0][:5]}, {f[1]}): {f[2]}", f[3])
         for u in r.get("ud") or []:
             if u[4] in ("up", "down") and (today - d(u[0])).days <= 3:
-                tg = f", יעד {u[6]:g}" if u[6] else ""
+                tg = (f", יעד {u[6]:g}$ לתעודה" if r.get("ud_src") else f", יעד {u[6]:g}") if u[6] else ""
                 add(f"ud:{t}:{u[0]}:{u[1]}", t, "rating",
                     f"{u[1]} {'שדרג' if u[4] == 'up' else 'הוריד'} את {n} מ-{u[2]} ל-{u[3]}{tg} ({u[0][:5]})")
         for row in (r.get("ins") or {}).get("rows") or []:

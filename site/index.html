@@ -1247,8 +1247,8 @@ function autoMarket(c) {
   if (X.ud && X.ud.length) {
     var AC = {up: 'שדרוג', down: 'הורדה', main: 'שמירה', reit: 'חזרה', init: 'פתיחת סיקור'};
     out.push('<h3>שינויי דירוג ויעד (60 יום)</h3><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>בית השקעות</th><th>פעולה</th><th>דירוג</th><th>יעד</th></tr></thead><tbody>' + X.ud.slice(0, 8).map(function (u) {
-      return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) : '—') + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס)</p>');
+      return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) + (X.ud_src ? '$' : '') : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="note">(' + (X.ud_src ? esc(X.ud_src) + '; יעדים בדולר לתעודת ADR' : 'יאהו פייננס') + ')</p>');
   }
   var SU = ((window.SUPER || {}).by_ticker || {})[t];
   if (SU && SU.length) {
