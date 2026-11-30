@@ -347,7 +347,7 @@ def fred_macro(cfg):
                     continue  # ערך חסר ('.' או ריק)
             d, v = pts[-1]
             if k.endswith("_yoy") and len(pts) > 12:
-                out[k] = {"value_pct": round((v / pts[-13][1] - 1) * 100, 1), "month": d[:7]}
+                out[k] = {"yoy_percent": round((v / pts[-13][1] - 1) * 100, 1), "month": d[:7]}
             elif k == "payrolls" and len(pts) > 1:
                 out[k] = {"change_thousands": round(v - pts[-2][1]), "month": d[:7]}
             else:
