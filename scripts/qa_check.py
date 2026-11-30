@@ -68,6 +68,9 @@ if si.get("errors"):
 cw = load("data/company_weekly.json")
 if cw.get("errors"):
     issues.append("סיכומים שבועיים: " + "; ".join(cw["errors"])[:300])
+pd_ = load("data/pages_draft.json")
+if pd_.get("log", {}).get("rejected"):
+    issues.append("עמודי רקע — נפסלו: " + "; ".join(pd_["log"]["rejected"])[:300])
 bd = load("data/brief_draft.json")
 if bd:
     info["brief_source"] = bd.get("log", {}).get("source")

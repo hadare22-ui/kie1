@@ -1,0 +1,131 @@
+{
+ "_doc": "עמודי הרקע האוטומטיים (scripts/auto_pages.py): לכל מדינה — המדד שלה ב-data/indices.json (אם יש) ושאילתות חדשות (רק מהאתרים המותרים). calendar — מועדים קבועים שאינם במקורות הנתונים (החלטות ריבית).",
+ "countries": {
+  "taiwan": {
+   "index": "TWII",
+   "q": [
+    "Taiwan economy",
+    "Taiex stocks"
+   ]
+  },
+  "japan": {
+   "index": "N225",
+   "q": [
+    "Bank of Japan",
+    "Nikkei stocks"
+   ]
+  },
+  "india": {
+   "index": null,
+   "q": [
+    "India economy RBI",
+    "Sensex Nifty"
+   ]
+  },
+  "china": {
+   "index": null,
+   "q": [
+    "China economy PBOC",
+    "China stocks Shanghai"
+   ]
+  },
+  "south-korea": {
+   "index": "KOSPI",
+   "q": [
+    "Bank of Korea",
+    "KOSPI stocks"
+   ]
+  },
+  "north-korea": {
+   "index": null,
+   "q": [
+    "North Korea"
+   ]
+  },
+  "poland": {
+   "index": null,
+   "q": [
+    "Poland economy",
+    "Warsaw stocks WIG20"
+   ]
+  },
+  "uk": {
+   "index": "FTSE",
+   "q": [
+    "Bank of England",
+    "FTSE 100"
+   ]
+  },
+  "france": {
+   "index": null,
+   "q": [
+    "France economy",
+    "CAC 40"
+   ]
+  }
+ },
+ "regions": {
+  "asia": {
+   "indices": [
+    "N225",
+    "KOSPI",
+    "TWII"
+   ],
+   "q": [
+    "Asian markets stocks"
+   ]
+  },
+  "europe": {
+   "indices": [
+    "STOXX50",
+    "DAX",
+    "FTSE"
+   ],
+   "q": [
+    "European stocks ECB"
+   ]
+  }
+ },
+ "macro": {
+  "us": {
+   "q": [
+    "US economy inflation jobs",
+    "Federal Reserve outlook"
+   ]
+  },
+  "eu": {
+   "q": [
+    "euro zone economy ECB"
+   ]
+  },
+  "il": {
+   "q": [
+    "Israel economy Bank of Israel",
+    "בנק ישראל ריבית"
+   ]
+  },
+  "tw": {
+   "q": [
+    "Taiwan economy exports chips"
+   ]
+  }
+ },
+ "fred_macro": {
+  "cpi_yoy": "CPIAUCSL",
+  "core_cpi_yoy": "CPILFESL",
+  "unemployment": "UNRATE",
+  "gdp_growth_q": "A191RL1Q225SBEA",
+  "payrolls": "PAYEMS"
+ },
+ "calendar": [
+  {
+   "d": "09.12.2026",
+   "title": "החלטת הריבית של הפד",
+   "k": "מאקרו",
+   "t": [
+    "SOFI",
+    "HOOD"
+   ]
+  }
+ ]
+}

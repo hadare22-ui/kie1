@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN  # noqa: E402
+from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, direction_errors  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -79,21 +79,35 @@ PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד �
 </facts>"""
 
 
-def write_one(t, F, key, model):
-    try:
-        res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": PROMPT.format(
-            facts=json.dumps(F, ensure_ascii=False))}]}, key)
-        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-        text = str(out.get("text", "")).strip()
-    except Exception as e:  # noqa: BLE001
-        return t, None, f"{t}: {e}"
-    ok = {norm(x) for x in NUM.findall(json.dumps(F, ensure_ascii=False))} | {str(i) for i in range(13)}
+def check(text, F):
+    fj = json.dumps(F, ensure_ascii=False)
+    ok = {norm(x) for x in NUM.findall(fj)} | {str(i) for i in range(13)}
     for x in list(ok):
         ok.update(norm(p) for p in x.split("."))
-    bad = [n for n in NUM.findall(text) if norm(n) not in ok]
-    if bad or len(text) < 60 or any(f in text.lower() for f in FORBIDDEN):
-        return t, None, f"{t}: rejected {bad[:5]}"
-    return t, text, None
+    errs = [f"מספר שאינו בעובדות: {n}" for n in NUM.findall(text) if norm(n) not in ok]
+    errs += direction_errors(text, fj)
+    if len(text) < 60:
+        errs.append("קצר מדי")
+    if any(f in text.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    return errs
+
+
+def write_one(t, F, key, model):
+    prompt = PROMPT.format(facts=json.dumps(F, ensure_ascii=False))
+    errs = []
+    for _ in range(2):  # ניסיון תיקון אחד עם סיבות הפסילה
+        try:
+            res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
+            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+            text = str(out.get("text", "")).strip()
+        except Exception as e:  # noqa: BLE001
+            return t, None, f"{t}: {e}"
+        errs = check(text, F)
+        if not errs:
+            return t, text, None
+        prompt += "\n\nהטקסט הקודם נפסל: " + "; ".join(errs) + ". כתוב מחדש — רק מספרים שמופיעים בעובדות כפי שהם, ובכיוון הנכון (חיובי = עלה, שלילי = ירד)."
+    return t, None, f"{t}: rejected {errs[:3]}"
 
 
 def main():

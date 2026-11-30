@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""עמודי הרקע — אוטומטית (שלב 5).
+
+בקוד, בלי מודל (כל ריצה):
+  site/events   — אירועים שעברו יורדים; מועדי דוחות של חברות התיק (21 יום קדימה) והחלטות ריבית נוספים.
+  site/reports  — דוחות של חברות התיק מ-14 הימים האחרונים (רווח מול צפי) והקרובים; שורות מעל 14 יום יורדות.
+  site/bonds    — מרווחי האשראי (FRED מ-data/rates.json).
+במודל הקטן, עם בדיקת מספרים וכיוון (כל ריצה):
+  site/regions  — "מצב השוק" לכל מדינה והתמונה האזורית.
+  site/sectors  — פסקת "השקלול כעת" בכל סקטור.
+  site/bonds    — takeaways.
+במודל, פעם בשבוע (data/pages_state.json):
+  site/regions  — macro ו-geo לכל מדינה; site/macro — macro ו-geo לכל אזור (עם נתוני מאקרו של ארה״ב מ-FRED).
+בעדכון שבועי המודל מקבל את הטקסט הקיים ומעדכן אותו: משאיר ניתוח שעדיין נכון, מחליף עובדות ישנות.
+
+--mode draft (ברירת מחדל): רק data/pages_draft.json. live: כותב ל-content/site.
+"""
+import argparse
+import datetime as dt
+import html as H
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, direction_errors  # noqa: E402
+import collect_research as cr  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IL = ZoneInfo("Asia/Jerusalem")
+NOW = dt.datetime.now(IL)
+TODAY = NOW.date()
+LOG = {"generated": NOW.isoformat(timespec="minutes"), "written": [], "rejected": [], "errors": []}
+
+
+def load(p, d=None):
+    try:
+        return json.loads((ROOT / p).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {} if d is None else d
+
+
+def dmy(s):
+    try:
+        return dt.datetime.strptime(s[:10], "%d.%m.%Y").date()
+    except (ValueError, TypeError):
+        return None
+
+
+def pct(a, b):
+    return round((a / b - 1) * 100, 2) if a and b else None
+
+
+# ---------------------------------------------------------------- חלק א: בקוד
+def update_events(ev, research, names, cfg, bonds):
+    lst = ev.get("list", [])
+
+    def end_date(e):
+        d = dmy(e.get("d", ""))
+        m = re.search(r"[–-]\s*(\d{1,2})\.(\d{1,2})", e.get("h", "") or "")
+        if d and m:
+            try:
+                e2 = dt.date(d.year + (1 if int(m.group(2)) < d.month else 0), int(m.group(2)), int(m.group(1)))
+                return max(d, e2)
+            except ValueError:
+                pass
+        return d
+    kept = [e for e in lst if (end_date(e) or TODAY) >= TODAY]
+    have = {(e.get("d"), tuple(sorted(e.get("t", [])))) for e in kept}
+    have_titles = " ".join(e.get("title", "") for e in kept)
+    added = 0
+    for t, r in research.items():
+        nx = (r.get("earnings") or {}).get("next")
+        d = dmy(nx or "")
+        if not d or not (TODAY <= d <= TODAY + dt.timedelta(days=21)):
+            continue
+        if (nx, (t,)) in have or (names.get(t, t) in have_titles and nx in json.dumps(kept, ensure_ascii=False)):
+            continue
+        kept.append({"d": nx, "h": "מועד משוער", "k": "דוח", "note": "דוח רבעוני (מועד לפי יאהו פייננס).",
+                     "t": [t], "title": f"{names.get(t, t)} — דוח רבעוני", "auto": True})
+        added += 1
+    fixed = list(cfg.get("calendar", []))
+    boi = (bonds.get("il") or {}).get("boi") or {}
+    if dmy(boi.get("next", "")):
+        fixed.append({"d": boi["next"], "title": "החלטת הריבית של בנק ישראל", "k": "מאקרו", "t": ["ONDS"]})
+    for f in fixed:
+        d = dmy(f["d"])
+        key = "בנק ישראל" if "בנק ישראל" in f["title"] else "הפד" if "הפד" in f["title"] else f["title"]
+        dup = any(e.get("d") == f["d"] and key in e.get("title", "") for e in kept)
+        if d and TODAY <= d <= TODAY + dt.timedelta(days=45) and not dup:
+            kept.append({"d": f["d"], "h": "", "k": f["k"], "note": "", "t": f["t"], "title": f["title"], "auto": True})
+            added += 1
+    kept.sort(key=lambda e: (dmy(e.get("d", "")) or TODAY))
+    LOG["written"].append(f"events: {len(lst)}→{len(kept)} (+{added} אוטומטי)")
+    ev["list"] = kept
+    return ev
+
+
+def update_reports(rp, research, names, stocks):
+    rows = rp.get("rows", [])
+
+    def first_date(s):
+        m = re.match(r"(\d{1,2})(?:[–-]\d{1,2})?\.(\d{1,2})\.(\d{4})", s)
+        try:
+            return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+        except ValueError:
+            return None
+    lim = TODAY - dt.timedelta(days=14)
+    kept = [r for r in rows if (first_date(r[0]) or TODAY) >= lim]
+    text = json.dumps(kept, ensure_ascii=False)
+    for t, r in research.items():
+        e = r.get("earnings") or {}
+        h = (e.get("history") or [None])[0]
+        n = names.get(t, t)
+        if h and h[2] is not None and (dmy(h[0]) or dt.date(2000, 1, 1)) >= lim and n not in text:
+            sur = f" (הפתעה של {h[3]:+.1f}%)" if h[3] is not None else ""
+            kept.append([h[0], "done", f"{n} · דוח רבעוני", f"רווח למניה {h[2]} מול צפי של {h[1]}{sur} (יאהו פייננס)"])
+        nx = dmy(e.get("next") or "")
+        if nx and TODAY <= nx <= TODAY + dt.timedelta(days=21) and n not in text:
+            kept.append([e["next"], "next", f"{n} · דוח רבעוני", "מועד משוער (יאהו פייננס)"])
+    kept.sort(key=lambda r: first_date(r[0]) or dt.date.max)  # "אמצע ינו׳" וכדומה — בסוף
+    LOG["written"].append(f"reports: {len(rows)}→{len(kept)}")
+    rp["rows"] = kept
+    return rp
+
+
+def update_credit(bonds, rates):
+    F = rates.get("fred") or {}
+    ig, hy = F.get("ig_oas"), F.get("hy_oas")
+    if not (ig and hy):
+        return bonds
+    c = bonds.setdefault("credit", {})
+    c.update({"ig_oas_bp": round(ig["v"] * 100), "hy_oas_bp": round(hy["v"] * 100),
+              "ig_chg1m": round((ig.get("chg1m") or 0) * 100), "hy_chg1m": round((hy.get("chg1m") or 0) * 100),
+              "asof": hy.get("date", "")})
+    LOG["written"].append("bonds.credit")
+    return bonds
+
+
+# ---------------------------------------------------------------- חלק ב: מודל
+KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+MODEL = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
+TAGS = re.compile(r"</?(p|b|br)\s*/?>", re.I)
+
+
+def news(qs, days=4, n=6):
+    ok = cr.allowed_fn()
+    out = []
+    for q in qs:
+        try:
+            for x in cr.gnews(q, days, bool(re.search(r"[֐-׿]", q))):
+                if ok(x["src"]):
+                    out.append({"date": x["t"].strftime("%d.%m"), "title": x["title"], "source": x["src"]})
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.2)
+    seen, res = set(), []
+    for x in sorted(out, key=lambda x: x["date"], reverse=True):
+        k = x["title"][:60]
+        if k not in seen:
+            seen.add(k)
+            res.append(x)
+    return res[:n]
+
+
+def check(text, facts, old=""):
+    fj = json.dumps(facts, ensure_ascii=False) + " " + old
+    ok = {norm(x) for x in NUM.findall(fj)} | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)}
+    for x in list(ok):
+        ok.update(norm(p) for p in x.split("."))
+    plain = TAGS.sub(" ", text)
+    errs = [f"מספר שאינו במקורות: {n}" for n in NUM.findall(plain) if norm(n) not in ok]
+    errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
+    if re.search(r"<(?!/?(p|b|br)\b)[a-z]", text, re.I):
+        errs.append("תגית HTML אסורה")
+    if any(f in plain.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    if len(plain.strip()) < 80:
+        errs.append("קצר מדי")
+    return errs
+
+
+def write(name, instructions, facts, old="", maxlen=1400):
+    """מחזיר טקסט HTML מאומת, או None (והעמוד נשאר עם הטקסט הקודם)."""
+    if not KEY:
+        return None
+    prompt = (f"אתה כותב בעמוד מחקר שוק בעברית, באתר שמוצג לציבור. {instructions}\n"
+              "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
+              "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
+              "בלי הערות על העבודה עצמה. מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n"
+              'החזר JSON בלבד: {"text": "..."}\n\n'
+              f"<facts>\n{json.dumps(facts, ensure_ascii=False)}\n</facts>\n" + (f"<existing>\n{old}\n</existing>\n" if old else ""))
+    errs = []
+    for _ in range(2):
+        try:
+            res = ask({"model": MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
+            text = str(parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")).get("text", "")).strip()
+        except Exception as e:  # noqa: BLE001
+            LOG["errors"].append(f"{name}: {e}")
+            return None
+        if text and not text.startswith("<p>"):
+            text = "<p>" + text + "</p>"
+        errs = check(text, facts, old)
+        if not errs:
+            LOG["written"].append(name)
+            return text
+        prompt += "\n\nהטקסט הקודם נפסל: " + "; ".join(errs[:6]) + ". כתוב מחדש."
+    LOG["rejected"].append(f"{name}: {errs[:3]}")
+    return None
+
+
+def idx_facts(I, k):
+    v = I.get(k)
+    if not v:
+        return None
+    px = v["px"]
+    return {"name": k, "last": px["last"], "change_day_pct": px.get("d1"), "change_week_pct": pct(px["last"], px.get("w")),
+            "change_month_pct": pct(px["last"], px.get("m")), "change_ytd_pct": pct(px["last"], px.get("ytd")), "date": v.get("date")}
+
+
+def fred_macro(cfg):
+    out = {}
+    for k, sid in cfg.get("fred_macro", {}).items():
+        try:
+            txt = cr.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", cr.WEB_UA, timeout=45)
+            pts = []
+            for r in txt.strip().splitlines()[1:]:
+                parts = r.split(",")
+                try:
+                    pts.append((parts[0], float(parts[1])))
+                except (ValueError, IndexError):
+                    continue  # ערך חסר ('.' או ריק)
+            d, v = pts[-1]
+            if k.endswith("_yoy") and len(pts) > 12:
+                out[k] = {"value_pct": round((v / pts[-13][1] - 1) * 100, 1), "month": d[:7]}
+            elif k == "payrolls" and len(pts) > 1:
+                out[k] = {"change_thousands": round(v - pts[-2][1]), "month": d[:7]}
+            else:
+                out[k] = {"value": v, "period": d[:7]}
+        except Exception as e:  # noqa: BLE001
+            LOG["errors"].append(f"FRED {sid}: {e}")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
+    ap.add_argument("--weekly", action="store_true", help="לכפות את העדכון השבועי")
+    a = ap.parse_args()
+    cfg = load("config/pages.json")
+    stocks = load("data/stocks.json").get("tickers", {})
+    I = load("data/indices.json").get("items", {})
+    research = load("data/research.json").get("tickers", {})
+    rates = load("data/rates.json")
+    cnews = load("data/company_news.json").get("tickers", {})
+    alerts = load("data/alerts.json").get("items", [])
+    portfolio = load("content/site/meta.json").get("portfolio", [])
+    names = {t: load(f"content/companies/{t}.json").get("he", t) for t in portfolio}
+    S = {k: load(f"content/site/{k}.json") for k in ("events", "reports", "bonds", "regions", "sectors", "macro")}
+    state = load("data/pages_state.json")
+    last_weekly = dt.datetime.fromisoformat(state["weekly"]) if state.get("weekly") else None
+    weekly = a.weekly or not last_weekly or NOW - last_weekly >= dt.timedelta(days=6)
+
+    # א. בקוד
+    S["events"] = update_events(S["events"], research, names, cfg, S["bonds"])
+    S["reports"] = update_reports(S["reports"], research, names, stocks)
+    S["bonds"] = update_credit(S["bonds"], rates)
+
+    # ב. מודל — משימות במקביל
+    jobs = []
+    for reg in ("asia", "europe"):
+        R = S["regions"].get(reg) or {}
+        rc = cfg["regions"][reg]
+        jobs.append((f"regions.{reg}.summary", ("regions", reg, "summary"),
+                     "כתוב את 'התמונה האזורית': 2–3 פסקאות קצרות — מה קורה בשווקים באזור ולמה, ומה זה אומר לתיק מניות טכנולוגיה ובינה מלאכותית. פתח ב-<p><b>התמונה האזורית.</b>",
+                     lambda rc=rc: {"indices": [x for x in (idx_facts(I, k) for k in rc["indices"]) if x], "news": news(rc["q"])},
+                     R.get("summary", "") if weekly else "", 1600))
+        for c in R.get("countries", []):
+            cc = cfg["countries"].get(c["id"])
+            if not cc:
+                continue
+            jobs.append((f"regions.{reg}.{c['id']}.market", ("country", reg, c["id"], "market"),
+                         f"כתוב את פסקת 'מצב השוק' של {c['name']}: מה עשה שוק המניות לאחרונה ולמה, לפי המדד והחדשות. פסקה אחת או שתיים.",
+                         lambda cc=cc: {"index": idx_facts(I, cc["index"]) if cc.get("index") else None, "news": news(cc["q"])},
+                         "", 900))
+            if weekly:
+                for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
+                    jobs.append((f"regions.{reg}.{c['id']}.{fld}", ("country", reg, c["id"], fld),
+                                 f"עדכן את פסקת {what} של {c['name']}: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף את מה שחדש בחדשות.",
+                                 lambda cc=cc: {"news": news(cc["q"], days=8, n=8)}, c.get(fld, ""), 1200))
+    for sec in S["sectors"].get("list", []):
+        ov = sec.get("overview", "")
+        if "השקלול כעת" not in ov:
+            continue
+        mem = sec.get("members", [])
+
+        def sf(mem=mem):
+            rows = []
+            for t in mem:
+                s = stocks.get(t, {}).get("px", {})
+                if s.get("last"):
+                    rows.append({"ticker": t, "name": names.get(t, t), "price": s["last"], "change_day_pct": s.get("d1"),
+                                 "change_week_pct": pct(s["last"], s.get("w")), "change_month_pct": pct(s["last"], s.get("m")),
+                                 "from_52w_high_pct": pct(s["last"], (stocks[t].get("w52") or [0, 0])[1])})
+            hd = [{"ticker": t, "title": x[1], "source": x[5], "date": x[0]} for t in mem for x in (cnews.get(t, {}).get("direct") or [])[:2]]
+            al = [x["text"] for x in alerts if x.get("t") in mem][:6]
+            return {"members": rows, "alerts": al, "headlines": hd[:12], "date": TODAY.strftime("%d.%m.%Y")}
+        jobs.append((f"sectors.{sec['id']}.now", ("sector", sec["id"]),
+                     f"כתוב את פסקת 'השקלול כעת' של סקטור {sec.get('short') or sec['name']}: איך נסחרו החברות בסקטור בשבוע ובחודש האחרונים, מה הזיז אותן, ומה העמדה כעת. פתח ב-<p><b>השקלול כעת.</b> ושמור על פסקה אחת.",
+                     sf, "", 1300))
+    jobs.append(("bonds.credit.note", ("credit_note",),
+                 "כתוב 2–3 משפטים על מרווחי האשראי בארה״ב: היכן הם עומדים בדירוג השקעה ובתשואה גבוהה, איך השתנו בחודש, ומה זה אומר לחברות ממונפות כמו הניאו-קלאוד. נ״ב = נקודות בסיס. מקור: (פרד).",
+                 lambda: {"credit": {k: S["bonds"]["credit"].get(k) for k in ("ig_oas_bp", "hy_oas_bp", "ig_chg1m", "hy_chg1m", "asof")}}, "", 600))
+    jobs.append(("bonds.takeaways", ("takeaways",),
+                 "כתוב 3 נקודות קצרות (כל אחת בפסקה <p> נפרדת) — מה אומר שוק האג״ח והאשראי לתיק מניות צמיחה: עקום התשואות האמריקאי, התשואה הריאלית והאינפלציה הגלומה, מרווחי האשראי. מקור: (משרד האוצר האמריקאי) לעקום, (פרד) לשאר.",
+                 lambda: {"us_curve": rates.get("us"), "fred": rates.get("fred"),
+                          "credit_bp": {k: S["bonds"]["credit"].get(k) for k in ("ig_oas_bp", "hy_oas_bp", "ig_chg1m", "hy_chg1m", "asof")}}, "", 1500))
+    if weekly:
+        fm = fred_macro(cfg)
+        for k, mc in cfg.get("macro", {}).items():
+            M = S["macro"].get(k) or {}
+            for fld in ("macro", "geo"):
+                if fld in M:
+                    jobs.append((f"macro.{k}.{fld}", ("macro", k, fld),
+                                 "עדכן את הפסקה הקיימת: השאר ניתוח שעדיין נכון, הסר או החלף עובדות ותאריכים שהתיישנו, והוסף נתונים וחדשות עדכניים.",
+                                 lambda mc=mc, k=k: {"news": news(mc["q"], days=8, n=8), **({"us_macro_fred": fm} if k == "us" else {})},
+                                 M.get(fld, ""), 2200))
+
+    def run(j):
+        name, target, instr, factsf, old, mx = j
+        try:
+            facts = factsf()
+        except Exception as e:  # noqa: BLE001
+            LOG["errors"].append(f"{name}: facts {e}")
+            return j, None
+        return j, write(name, instr, facts, old, mx)
+    with ThreadPoolExecutor(4) as ex:
+        results = list(ex.map(run, jobs))
+
+    changed = {"events", "reports", "bonds"}
+    for (name, target, *_), text in results:
+        if not text:
+            continue
+        kind = target[0]
+        if kind == "regions":
+            S["regions"][target[1]]["summary"] = text
+            changed.add("regions")
+        elif kind == "country":
+            for c in S["regions"][target[1]]["countries"]:
+                if c["id"] == target[2]:
+                    c[target[3]] = text
+            changed.add("regions")
+        elif kind == "sector":
+            for sec in S["sectors"]["list"]:
+                if sec["id"] == target[1]:
+                    sec["overview"] = re.sub(r"<p><b>השקלול כעת\.?</b>[\s\S]*?</p>", text.replace("\\", "\\\\"), sec["overview"], count=1)
+            changed.add("sectors")
+        elif kind == "credit_note":
+            S["bonds"]["credit"]["note"] = H.unescape(re.sub(r"</?p>", "", text)).strip()
+        elif kind == "takeaways":
+            S["bonds"]["takeaways"] = [H.unescape(re.sub(r"</?p>", "", p)).strip() for p in re.findall(r"<p>[\s\S]*?</p>", text)] or S["bonds"]["takeaways"]
+        elif kind == "macro":
+            S["macro"][target[1]][target[2]] = text
+            changed.add("macro")
+
+    (ROOT / "data/pages_draft.json").write_text(json.dumps({"log": LOG, "weekly": weekly, **{k: S[k] for k in changed}},
+                                                           ensure_ascii=False, indent=1), encoding="utf-8")
+    if a.mode == "live":
+        for k in changed:
+            (ROOT / f"content/site/{k}.json").write_text(json.dumps(S[k], ensure_ascii=False, indent=1), encoding="utf-8")
+        if weekly and KEY:
+            (ROOT / "data/pages_state.json").write_text(json.dumps({"weekly": NOW.isoformat(timespec="minutes")}), encoding="utf-8")
+    print(json.dumps({"weekly": weekly, "written": len(LOG["written"]), "rejected": LOG["rejected"][:6], "errors": LOG["errors"][:6]}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

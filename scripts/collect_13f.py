@@ -115,8 +115,13 @@ def main():
     if not funds:
         print("13F: nothing collected", errors, file=sys.stderr)
         return 0
-    by_t = {}
+    # קרן שהדוח האחרון שלה ישן ביותר מ-120 יום מהדוח העדכני ביותר (הפסיקה לדווח / דוח מאוחר) — לא מוצגת
+    latest = max(f["period"] for f in funds)
+    lim = (dt.date.fromisoformat(latest) - dt.timedelta(days=120)).isoformat()
     for f in funds:
+        f["stale"] = f["period"] < lim
+    by_t = {}
+    for f in [f for f in funds if not f["stale"]]:
         for t, x in f["holdings"].items():
             if x["status"] != "same" or x["shares"]:
                 by_t.setdefault(t, []).append({"fund": f["he"], "who": f["who"], "quarter": f["quarter"], **x})
