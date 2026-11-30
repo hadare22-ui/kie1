@@ -1,0 +1,30 @@
+{
+ "generated": "2026-11-30T14:02+02:00",
+ "ok": false,
+ "issues": [
+  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"HTTPError: HTTP Error 400: Bad Request\"]}]",
+  "עמודים שלא עודכנו מעל 8 ימים: macro (13)"
+ ],
+ "info": {
+  "age_h_stocks": 0.0,
+  "age_h_indices": 0.0,
+  "age_h_fx": 0.0,
+  "age_h_rates": 0.0,
+  "age_h_research": 0.0,
+  "age_h_hotnews": 0.8,
+  "news_days": 10,
+  "brief_source": "template",
+  "content_bonds_days": 0,
+  "content_brief_days": 0,
+  "content_events_days": 0,
+  "content_home_days": 0,
+  "content_houses_days": 0,
+  "content_macro_days": 13,
+  "content_meta_days": 0,
+  "content_newsmeta_days": 0,
+  "content_regions_days": 0,
+  "content_reports_days": 6,
+  "content_scen_days": 1,
+  "content_sectors_days": 4
+ }
+}
