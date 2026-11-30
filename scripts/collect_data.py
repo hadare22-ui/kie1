@@ -136,6 +136,41 @@ def collect_stocks(cfg):
     return out
 
 
+def hourly_days(symbol):
+    """גיבוי כשהסדרה היומית של יאהו נעצרת (כך SNDK אחרי הפיצול: ימים חסרים או סגירה ריקה).
+    בונה ימים מנרות שעתיים; את הסגירה של היום האחרון לוקחים מהמחיר האחרון בציטוט (fast_info)."""
+    import yfinance as yf
+
+    tk = yf.Ticker(symbol)
+    h = tk.history(period="1mo", interval="1h", auto_adjust=False, actions=False)
+    if h is None or h.empty:
+        return []
+    h = h.dropna(subset=["Close"])
+    days = {}
+    for idx, r in h.iterrows():
+        d = idx.date()
+        o, hi, lo, c = float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])
+        vol = r.get("Volume", 0)
+        vol = 0 if vol is None or (isinstance(vol, float) and not math.isfinite(vol)) else int(vol)
+        if d not in days:
+            days[d] = [d, o if math.isfinite(o) else c, hi if math.isfinite(hi) else c, lo if math.isfinite(lo) else c, c, vol]
+        else:
+            x = days[d]
+            x[2] = max(x[2], hi if math.isfinite(hi) else c)
+            x[3] = min(x[3], lo if math.isfinite(lo) else c)
+            x[4] = c
+            x[5] += vol
+    rows = [tuple(days[d]) for d in sorted(days)]
+    try:
+        lp = float(tk.fast_info["lastPrice"])
+        if rows and math.isfinite(lp) and lp > 0:
+            d, o, hi, lo, _, v = rows[-1]
+            rows[-1] = (d, o, max(hi, lp), min(lo, lp), lp, v)
+    except Exception:  # noqa: BLE001
+        pass
+    return rows
+
+
 def fix_stale(cfg, stocks):
     """מניה שהסדרה שלה נעצרה (למשל אחרי פיצול) — ניסיון נוסף בטווח קצר ומיזוג. מחזיר רשימת אזהרות."""
     def last(t):
@@ -151,9 +186,13 @@ def fix_stale(cfg, stocks):
         sym = cfg["portfolio"][t].get("symbol", t)
         try:
             full = history(sym)
-            short = history(sym, period="1mo")
             merged = {r[0]: r for r in full}
-            merged.update({r[0]: r for r in short})
+            try:
+                merged.update({r[0]: r for r in history(sym, period="1mo")})
+            except CollectError:
+                pass
+            if (newest - max(merged)).days >= 2:  # הסדרה היומית עדיין תקועה — בונים את הימים החסרים משעתי
+                merged.update({r[0]: r for r in hourly_days(sym) if r[0] > max(merged)})
             rows = [merged[d] for d in sorted(merged)]
             stocks[t] = price_block(rows, cfg.get("candles_days", 66))
         except Exception as e:  # noqa: BLE001

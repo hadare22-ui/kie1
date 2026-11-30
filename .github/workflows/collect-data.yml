@@ -27,6 +27,8 @@ jobs:
       - name: Collect (all stocks or nothing)
         run: python3 scripts/collect_data.py --out data
       - name: Research (targets, ratings, earnings, SEC, news per stock) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/collect_research.py --out data/research.json || echo "::warning::collect_research failed — keeping the previous data/research.json"
       # תדריך אוטומטי (שלב 3). vars.AUTO_BRIEF: draft (ברירת מחדל — רק data/brief_draft.json) או live (גם content/site).
       - name: Auto brief — non-blocking

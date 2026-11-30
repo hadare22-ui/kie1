@@ -23,10 +23,15 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import gzip
+import os
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TZ = dt.timezone(dt.timedelta(hours=2))  # שעון ישראל (חורף) — לתצוגה בלבד
-SEC_UA = {"User-Agent": "kie1 research collector hadare22-ui@users.noreply.github.com", "Accept-Encoding": "identity"}
+# SEC חוסמת (403) בקשות בלי "שם + כתובת מייל אמיתית" ב-User-Agent, ומבקשת gzip. המייל נלקח ממשתנה המאגר SEC_CONTACT.
+SEC_UA = {"User-Agent": f"kie1 personal research {os.environ.get('SEC_CONTACT') or 'hadare22-ui@users.noreply.github.com'}",
+          "Accept-Encoding": "gzip, deflate"}
 WEB_UA = {"User-Agent": "Mozilla/5.0 (kie1 research collector)"}
 
 ITEMS_HE = {
@@ -51,7 +56,12 @@ def get(url, headers, timeout=30, tries=2):
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+                elif r.headers.get("Content-Encoding") == "deflate":
+                    raw = zlib.decompress(raw)
+                return raw.decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 * (i + 1))
