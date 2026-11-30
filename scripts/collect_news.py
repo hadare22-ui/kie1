@@ -2,6 +2,7 @@
 """10 החדשות הכלכליות החמות לכל יום ב-10 הימים האחרונים -> data/hotnews.json.
 מקור: Google News RSS (שאילתות לפי יום) + פידים ישירים — ונשארות רק ידיעות מהאתרים המוגדרים (ALLOWED).
 "חם" = מספר האתרים השונים שמדווחים על אותו נושא באותו יום (+ בונוס למניות התיק). רץ כל שעה ב-GitHub Actions."""
+import os
 import datetime as dt, email.utils, html, json, pathlib, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -106,7 +107,17 @@ def top10(items):
 def main(out="data/hotnews.json"):
     today = dt.datetime.now(TZ).date()
     days = [today - dt.timedelta(days=i) for i in range(10)]
-    jobs = [(q, d, True) for d in days for q in Q_HE] + [(q, d, False) for d in days for q in Q_EN]
+    # ימים קודמים לא משתנים: נאספים מחדש רק היום ואתמול; השאר נשמרים מהקובץ הקיים (חוסך ~80% מהבקשות ומזמן הריצה).
+    # ריצה מלאה: אם אין קובץ, או ב-07:xx (פעם ביום).
+    keep = {}
+    try:
+        old = json.loads(pathlib.Path(out).read_text(encoding="utf-8"))
+        keep = {r["date"]: r["items"] for r in old.get("days", [])}
+    except Exception:  # noqa: BLE001
+        pass
+    full = not keep or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
+    fetch_days = days if full else days[:2]
+    jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
     by_day = {d: [] for d in days}; fails = 0
     with ThreadPoolExecutor(8) as ex:
         for (q, d, he), res in zip(jobs, ex.map(lambda j: (lambda: gnews(*j)), jobs)):
@@ -118,8 +129,13 @@ def main(out="data/hotnews.json"):
             for i in parse(get(url), src):
                 if i["t"].date() in by_day: by_day[i["t"].date()].append(i)
         except Exception: fails += 1
+    def day_items(d):
+        k = d.strftime("%d.%m.%Y")
+        if d in fetch_days:
+            return top10(by_day[d]) or keep.get(k, [])
+        return keep.get(k) or top10(by_day[d])
     result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
-              "days": [{"date": d.strftime("%d.%m.%Y"), "items": top10(by_day[d])} for d in days if by_day[d]]}
+              "days": [{"date": d.strftime("%d.%m.%Y"), "items": it} for d in days for it in [day_items(d)] if it]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
         print("FAIL: no news collected", fails, file=sys.stderr); return 1
     pathlib.Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

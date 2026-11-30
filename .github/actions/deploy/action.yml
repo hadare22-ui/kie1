@@ -7,6 +7,11 @@ inputs:
 runs:
   using: composite
   steps:
+    # מטמון ל-wrangler: בלי זה כל פרסום מוריד אותו מחדש (~20 שניות, דקות חיוב)
+    - uses: actions/cache@v4
+      with:
+        path: ~/.npm
+        key: npm-wrangler3-v1
     - shell: bash
       run: bash scripts/build_dist.sh
     - shell: bash
