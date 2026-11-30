@@ -526,10 +526,19 @@ function vBrief() {
   var B = window.BRIEF;
   return '<div class="hero"><div class="eyebrow">תדריך יומי · ' + B.date + '</div><h1>' + B.headline + '</h1><p class="lede">תמונת המצב של התיק: מה קורה בשווקים, מה זה אומר לתיק, ומה צפוי בימים הקרובים.</p></div>' +
   '<div class="grid g2">' + B.points.map(function (p) { return '<div class="panel"><h3>' + p[0] + '</h3><p class="prose">' + p[1] + '</p></div>'; }).join('') + '</div>' +
+  alertsBlock() +
   '<section class="block"><div class="sec-h"><span class="idx">01</span><h2>מחירים ותמחור — כל החברות בתיק</h2></div>' +
-  '<div class="tbl-wrap"><table><thead><tr><th>מניה</th><th>מחיר</th><th>נכון ל-</th><th>מכפיל רווח</th><th>מכפיל צפוי</th><th>יעד אנליסטים</th><th>מרחק משיא 52 שבועות</th><th>כדאיות</th></tr></thead><tbody>' +
-  B.prices.map(function (r) { var c = byT[r[0].toLowerCase()]; return '<tr><td><a class="mono" href="#co-' + r[0].toLowerCase() + '">' + r[0] + '</a>' + (c ? ' · ' + c.he : '') + '</td><td>' + N(r[1]) + '</td><td>' + N(r[2]) + '</td><td>' + N(r[3]) + '</td><td>' + N(r[4]) + '</td><td>' + N(r[5]) + '</td><td>' + N(r[6]) + '</td><td>' + (c ? '<span class="pill ' + toneOf(c.verdict) + '">' + c.verdict.label + '</span>' : '') + '</td></tr>'; }).join('') +
-  '</tbody></table></div><p class="note">מקורות: סיקינג אלפא, מוטלי פול, טריידינגוויו, סטוק-אנליסיס, טיפראנקס והודעות החברות. סימן ~ = מכפיל שחושב לפי מחיר הסגירה המוצג. לנתון חי — הקישורים בעמוד כל חברה.</p></section>';
+  '<div class="tbl-wrap"><table><thead><tr><th>מניה</th><th>מחיר</th><th>נכון ל-</th><th>מכפיל רווח</th><th>מכפיל צפוי</th><th>יעד אנליסטים</th><th>מרחק משיא 52 שבועות</th><th>ציון כמותי</th><th>כדאיות</th></tr></thead><tbody>' +
+  B.prices.map(function (r) { var c = byT[r[0].toLowerCase()], q = ((window.RESEARCH || {})[r[0]] || {}).quant; return '<tr><td><a class="mono" href="#co-' + r[0].toLowerCase() + '">' + r[0] + '</a>' + (c ? ' · ' + c.he : '') + '</td><td>' + N(r[1]) + '</td><td>' + N(r[2]) + '</td><td>' + N(r[3]) + '</td><td>' + N(r[4]) + '</td><td>' + N(r[5]) + '</td><td>' + N(r[6]) + '</td><td>' + (q ? '<span class="pill ' + qTone(q.grade) + '">' + q.grade + ' · ' + q.total + '</span>' : '—') + '</td><td>' + (c ? '<span class="pill ' + toneOf(c.verdict) + '">' + c.verdict.label + '</span>' : '') + '</td></tr>'; }).join('') +
+  '</tbody></table></div><p class="note">מחירים, מכפילים ויעד ממוצע: יאהו פייננס, מתעדכנים אוטומטית. ציון כמותי: חישוב בקוד — אחוזון בתוך התיק לפי שווי, צמיחה, רווחיות, מומנטום ושינויי תחזיות (A הכי טוב). כדאיות: הניתוח של חדר המחקר. זהו ניתוח ולא המלצה.</p></section>';
+}
+function qTone(g) { return g === 'A' || g === 'B' ? 'pos' : g === 'C' ? 'warn' : 'neg'; }
+function alertsBlock() {
+  var A = window.ALERTS || []; if (!A.length) return '';
+  var K = {move: 'תנועה', earnings: 'דוח', sec: 'SEC', rating: 'דירוג', insider: 'בעלי עניין', revision: 'תחזיות'};
+  return '<section class="block"><div class="sec-h"><h2>התראות אחרונות</h2></div><ul class="src">' + A.slice(0, 12).map(function (a) {
+    return '<li><span class="flag">' + (K[a.kind] || a.kind) + '</span> ' + esc(a.text) + (a.link ? ' · <a href="' + esc(a.link) + '" target="_blank" rel="noopener">לדיווח</a>' : '') + ' <span class="note">' + esc((a.date || '').slice(0, 5)) + '</span></li>';
+  }).join('') + '</ul><p class="note">התראות אוטומטיות: תנועה של 5% ומעלה, דוחות, דיווחים מהותיים ל-SEC, שדרוגים והורדות, קניות של בעלי עניין ושינויים חדים בצפי הרווח.</p></section>';
 }
 function vRegion(key) {
   var R = window.REGIONS[key]; if (!R) return vHome();
@@ -1116,8 +1125,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json')]);
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
+  window.ALERTS = (market[3] && market[3].items) || [];
   return Promise.all(['site', 'companies', 'stocks', 'news'].map(async function (c) {
     var docs = await Promise.all((man[c] || []).map(async function (id) {
       var d = await (await fetch(base + c + '/' + id + '.json', { cache: 'no-store' })).json();
@@ -1178,6 +1188,48 @@ function autoMarket(c) {
     if (h && okN(h[2])) s3 += 'בדוח האחרון (' + h[0] + ') הרווח למניה היה ' + F(h[2]) + (okN(h[1]) ? ' מול צפי של ' + F(h[1]) : '') + (okN(h[3]) ? ' (הפתעה של ' + P(h[3]) + ')' : '') + '. ';
     if (E.next) s3 += 'הדוח הבא: ' + E.next + ' (מועד משוער).';
     if (s3) out.push('<p>' + s3 + ' <span class="note">(יאהו פייננס)</span></p>');
+  }
+  var M = function (v) { return v >= 1e12 ? (v / 1e12).toFixed(2) + ' טריליון' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' מיליארד' : (v / 1e6).toFixed(0) + ' מיליון'; };
+  if (X.quant) {
+    var FQ = {value: 'שווי', growth: 'צמיחה', profit: 'רווחיות', momentum: 'מומנטום', revisions: 'שינויי תחזיות'};
+    out.push('<h3>ציון כמותי: ' + X.quant.grade + ' (' + X.quant.total + ' מתוך 100)</h3><p>' + Object.keys(FQ).filter(function (k) { return X.quant.f[k]; }).map(function (k) { return FQ[k] + ' <b>' + X.quant.f[k][1] + '</b>'; }).join(' · ') + ' <span class="note">(חישוב בקוד — אחוזון בתוך התיק, A הכי טוב)</span></p>');
+  }
+  var V = X.val, PR = X.prof;
+  if (V || PR) {
+    var vs = [];
+    if (V && V.pe) vs.push('מכפיל רווח ' + V.pe); if (V && V.fpe) vs.push('מכפיל רווח צפוי ' + V.fpe);
+    if (V && V.ps) vs.push('מכפיל מכירות ' + V.ps); if (V && V.ev_ebitda) vs.push('EV/EBITDA ‏' + V.ev_ebitda); if (V && V.peg) vs.push('PEG ‏' + V.peg);
+    if (PR && okN(PR.gm)) vs.push('שולי רווח גולמי ' + PR.gm + '%'); if (PR && okN(PR.om)) vs.push('שולי רווח תפעולי ' + PR.om + '%');
+    if (PR && okN(PR.rev_g)) vs.push('צמיחה בהכנסות ברבעון האחרון ' + P(PR.rev_g));
+    if (V && V.mcap) vs.push('שווי שוק ' + M(V.mcap) + (sym === '$' ? ' $' : ' ' + sym));
+    if (vs.length) out.push('<h3>תמחור ורווחיות</h3><p>' + vs.join(' · ') + ' <span class="note">(יאהו פייננס)</span></p>');
+  }
+  var ES = X.est;
+  if (ES) {
+    var es = [], y1 = ES.eps_y1, ry = ES.rev_y1;
+    if (y1 && okN(y1.cur)) {
+      var dlt = okN(y1.d90) && Math.abs(y1.d90) >= 0.25 ? (y1.cur - y1.d90) / Math.abs(y1.d90) * 100 : null;
+      es.push('צפי הרווח למניה לשנה הבאה ' + F(y1.cur) + (dlt != null ? ' (' + P(dlt) + ' ב-90 יום)' : '') + (okN(y1.up30) ? '; ב-30 יום ' + y1.up30 + ' אנליסטים העלו ו-' + (y1.dn30 || 0) + ' הורידו' : ''));
+    }
+    if (ry && okN(ry.avg)) es.push('צפי ההכנסות לשנה הבאה ' + M(ry.avg) + (okN(ry.g) ? ' (צמיחה של ' + P(ry.g) + ')' : '') + (ry.n ? ', לפי ' + ry.n + ' אנליסטים' : ''));
+    if (es.length) out.push('<h3>תחזיות האנליסטים</h3><p>' + es.join('. ') + '. <span class="note">(יאהו פייננס)</span></p>');
+  }
+  if (X.ud && X.ud.length) {
+    var AC = {up: 'שדרוג', down: 'הורדה', main: 'שמירה', reit: 'חזרה', init: 'פתיחת סיקור'};
+    out.push('<h3>שינויי דירוג ויעד (60 יום)</h3><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>בית השקעות</th><th>פעולה</th><th>דירוג</th><th>יעד</th></tr></thead><tbody>' + X.ud.slice(0, 8).map(function (u) {
+      return '<tr><td>' + u[0].slice(0, 5) + '</td><td>' + esc(u[1]) + '</td><td>' + (AC[u[4]] || esc(u[4])) + '</td><td>' + (u[2] && u[2] !== u[3] ? esc(u[2]) + ' ← ' : '') + esc(u[3]) + '</td><td>' + (u[5] ? F(u[5]) + ' ← ' : '') + (u[6] ? F(u[6]) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס)</p>');
+  }
+  if (X.ins && (X.ins.nb || X.ins.ns)) {
+    var I = X.ins;
+    out.push('<h3>בעלי עניין (' + I.days + ' יום)</h3><p>' + (I.nb ? I.nb + ' קניות בכ-' + M(I.buy) + ' $' : 'אין קניות') + ' · ' + (I.ns ? I.ns + ' מכירות בכ-' + M(I.sell) + ' $' : 'אין מכירות') + '.</p><ul>' + I.rows.slice(0, 4).map(function (r) {
+      return '<li>' + r[0].slice(0, 5) + ' · ' + esc(r[1]) + ' (' + esc(r[2]) + ') — ' + (r[3] === 'buy' ? 'קנייה' : 'מכירה') + ' של ' + r[4].toLocaleString('en-US') + ' מניות' + (r[5] ? ', כ-' + M(r[5]) + ' $' : '') + '</li>';
+    }).join('') + '</ul><p class="note">(יאהו פייננס, לפי טופסי 4 ל-SEC. מכירות של בעלי עניין הן לרוב מתוכננות מראש.)</p>');
+  }
+  if (X.fin && X.fin.length) {
+    out.push('<h3>הרבעונים האחרונים</h3><div class="tbl-wrap"><table><thead><tr><th>רבעון שהסתיים</th><th>הכנסות</th><th>רווח גולמי</th><th>רווח תפעולי</th></tr></thead><tbody>' + X.fin.map(function (q) {
+      return '<tr><td>' + q[0] + '</td><td>' + M(q[1]) + '</td><td>' + (okN(q[2]) ? q[2] + '%' : '—') + '</td><td>' + (okN(q[3]) ? q[3] + '%' : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="note">(יאהו פייננס; במטבע הדיווח של החברה)</p>');
   }
   if (X.sec && X.sec.length) out.push('<h3>דיווחים רשמיים אחרונים (SEC)</h3><ul>' + X.sec.slice(0, 4).map(function (f) { return '<li>' + f[0] + ' · ' + esc(f[1]) + ' — ' + esc(f[2]) + ' · <a href="' + esc(f[3]) + '" target="_blank" rel="noopener">לדיווח</a></li>'; }).join('') + '</ul>');
   if (X.news && X.news.length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');

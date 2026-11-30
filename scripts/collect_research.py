@@ -127,6 +127,161 @@ def yf_block(symbol, n_hist):
     return out, errs
 
 
+# ---------- yfinance: מכפילים, תחזיות, שדרוגים/הורדות, בעלי עניין, דוחות כספיים ----------
+
+def _pct(v, n=1):
+    v = num(v, 6)
+    return round(v * 100, n) if v is not None else None
+
+
+def fund_block(symbol, ud_days=60, ins_days=90):
+    import yfinance as yf
+    t = yf.Ticker(symbol)
+    out, errs = {}, []
+    try:
+        i = t.info or {}
+        val = {"pe": num(i.get("trailingPE"), 1), "fpe": num(i.get("forwardPE"), 1),
+               "ps": num(i.get("priceToSalesTrailing12Months"), 1), "ev_ebitda": num(i.get("enterpriseToEbitda"), 1),
+               "peg": num(i.get("trailingPegRatio") or i.get("pegRatio"), 2), "mcap": num(i.get("marketCap"), 0)}
+        if i.get("financialCurrency") and i.get("currency") and i["financialCurrency"] != i["currency"]:
+            val.pop("ps", None)  # יאהו מערבבת מטבעות (למשל TSM: מחיר בדולר, הכנסות בדולר טייוואני)
+            val.pop("ev_ebitda", None)
+        val = {k: v for k, v in val.items() if v is not None and v > 0}
+        if val:
+            out["val"] = val
+        prof = {"gm": _pct(i.get("grossMargins")), "om": _pct(i.get("operatingMargins")), "nm": _pct(i.get("profitMargins")),
+                "rev_g": _pct(i.get("revenueGrowth")), "roe": _pct(i.get("returnOnEquity")), "fcf": num(i.get("freeCashflow"), 0)}
+        prof = {k: v for k, v in prof.items() if v is not None}
+        if prof:
+            out["prof"] = prof
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"info: {e}")
+    try:
+        est = {}
+        tr, rv = t.eps_trend, t.eps_revisions
+        for per in ("0y", "+1y"):
+            e = {}
+            if tr is not None and not tr.empty and per in tr.index:
+                r = tr.loc[per]
+                e.update({"cur": num(r.get("current")), "d7": num(r.get("7daysAgo")), "d30": num(r.get("30daysAgo")), "d90": num(r.get("90daysAgo"))})
+            if rv is not None and not rv.empty and per in rv.index:
+                r = rv.loc[per]
+                e.update({"up30": int(r.get("upLast30days") or 0), "dn30": int(r.get("downLast30days") or 0)})
+            e = {k: v for k, v in e.items() if v is not None}
+            if e:
+                est["eps_" + ("y0" if per == "0y" else "y1")] = e
+        re_ = t.revenue_estimate
+        if re_ is not None and not re_.empty:
+            for per in ("0y", "+1y"):
+                if per in re_.index:
+                    r = re_.loc[per]
+                    v = {"avg": num(r.get("avg"), 0), "g": _pct(r.get("growth")), "n": int(r.get("numberOfAnalysts") or 0)}
+                    if v["avg"]:
+                        est["rev_" + ("y0" if per == "0y" else "y1")] = v
+        if est:
+            out["est"] = est
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"estimates: {e}")
+    try:
+        ud = t.upgrades_downgrades
+        if ud is not None and not ud.empty:
+            since = dt.datetime.now() - dt.timedelta(days=ud_days)
+            rows = []
+            for idx, r in ud.sort_index(ascending=False).iterrows():
+                d = idx.to_pydatetime().replace(tzinfo=None)
+                if d < since:
+                    break
+                rows.append([dmy(d), str(r.get("Firm", "")), str(r.get("FromGrade", "") or ""), str(r.get("ToGrade", "") or ""),
+                             str(r.get("Action", "") or ""), num(r.get("priorPriceTarget")), num(r.get("currentPriceTarget"))])
+            if rows:
+                out["ud"] = rows[:12]
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"upgrades: {e}")
+    try:
+        it = t.insider_transactions
+        if it is not None and not it.empty:
+            since = dt.datetime.now() - dt.timedelta(days=ins_days)
+            rows, buy, sell, nb, ns = [], 0.0, 0.0, 0, 0
+            for _, r in it.iterrows():
+                d = r.get("Start Date")
+                if d is None or d.to_pydatetime().replace(tzinfo=None) < since:
+                    continue
+                txt = str(r.get("Text", "") or "")
+                kind = "buy" if txt.startswith("Purchase") else "sell" if txt.startswith("Sale") else "other"
+                v = num(r.get("Value"), 0) or 0
+                if kind == "buy":
+                    buy += v; nb += 1
+                elif kind == "sell":
+                    sell += v; ns += 1
+                if kind != "other":
+                    rows.append([dmy(d), str(r.get("Insider", "")).title(), str(r.get("Position", "")), kind, int(r.get("Shares") or 0), v])
+            out["ins"] = {"days": ins_days, "buy": buy, "sell": sell, "nb": nb, "ns": ns, "rows": rows[:8]}
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"insiders: {e}")
+    try:
+        q = t.quarterly_income_stmt
+        if q is not None and not q.empty and "Total Revenue" in q.index:
+            rows = []
+            for col in list(q.columns)[:6]:
+                rev = num(q.at["Total Revenue", col], 0)
+                if not rev:
+                    continue
+                gp = num(q.at["Gross Profit", col], 0) if "Gross Profit" in q.index else None
+                op = num(q.at["Operating Income", col], 0) if "Operating Income" in q.index else None
+                rows.append([dmy(col), rev, round(gp / rev * 100, 1) if gp else None, round(op / rev * 100, 1) if op else None])
+            if rows:
+                out["fin"] = rows[:5]
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"financials: {e}")
+    return out, errs
+
+
+# ---------- ציון כמותי (יחסית לתיק) ----------
+
+def quant_scores(res, stocks):
+    """לכל גורם — אחוזון בתוך התיק (0–100). שווי: מכפיל עתידי נמוך = טוב; צמיחה: צפי הכנסות;
+    רווחיות: שולי רווח תפעולי; מומנטום: תשואה 3 חודשים ומרחק מהשיא; תחזיות: שינוי צפי הרווח ל-90 יום ויחס העלאות/הורדות."""
+    def mom(t):
+        s = stocks.get(t) or {}
+        cd, px, w = s.get("cd") or [], (s.get("px") or {}).get("last"), s.get("w52")
+        if not px or len(cd) < 40:
+            return None
+        r3 = px / cd[-63 if len(cd) >= 63 else 0][4] - 1
+        hi = (px / w[1] - 1) if w and w[1] else 0
+        return r3 * 0.6 + hi * 0.4
+
+    def rev(t):
+        e = (res[t].get("est") or {}).get("eps_y1") or {}
+        parts = []
+        if e.get("cur") is not None and e.get("d90") and abs(e["d90"]) >= 0.25:
+            parts.append(max(-0.5, min(0.5, (e["cur"] - e["d90"]) / abs(e["d90"]))))
+        if (e.get("up30", 0) + e.get("dn30", 0)) > 0:
+            parts.append((e["up30"] - e["dn30"]) / (e["up30"] + e["dn30"]) * 0.2)
+        return sum(parts) if parts else None
+
+    raw = {
+        "value": {t: -(r.get("val") or {}).get("fpe") for t, r in res.items() if 0 < ((r.get("val") or {}).get("fpe") or 0) < 300},
+        "growth": {t: g for t, r in res.items() for g in [((r.get("est") or {}).get("rev_y1") or {}).get("g") or (r.get("prof") or {}).get("rev_g")] if g is not None},
+        "profit": {t: (r.get("prof") or {}).get("om") for t, r in res.items() if (r.get("prof") or {}).get("om") is not None},
+        "momentum": {t: m for t in res for m in [mom(t)] if m is not None},
+        "revisions": {t: v for t in res for v in [rev(t)] if v is not None},
+    }
+    pct = {}
+    for f, d in raw.items():
+        ks = sorted(d, key=d.get)
+        n = len(ks)
+        for i, t in enumerate(ks):
+            pct.setdefault(t, {})[f] = round(i / (n - 1) * 100) if n > 1 else 50
+
+    def grade(v):
+        return "A" if v >= 80 else "B" if v >= 60 else "C" if v >= 40 else "D" if v >= 20 else "F"
+    for t, f in pct.items():
+        if len(f) < 3:
+            continue
+        tot = round(sum(f.values()) / len(f))
+        res[t]["quant"] = {"total": tot, "grade": grade(tot), "f": {k: [v, grade(v)] for k, v in f.items()}}
+
+
 # ---------- SEC ----------
 
 def sec_cik_map():
@@ -245,6 +400,12 @@ def main():
             y.pop("earnings", None)
         block.update(y)
         errors += [f"{t} {e}" for e in errs]
+        try:
+            fb, ferrs = fund_block(sym)
+            block.update(fb)
+            errors += [f"{t} {e}" for e in ferrs]
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{t} fundamentals: {e}")
         if o.get("sec", True) and t.upper() in ciks:
             try:
                 s = sec_block(ciks[t.upper()], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
@@ -261,13 +422,18 @@ def main():
             errors.append(f"{t} news: {e}")
         if block:
             res[t] = block
+    try:
+        quant_scores(res, load("data/stocks.json").get("tickers", {}))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"quant: {e}")
     if len(res) < len(tickers) / 2:
         print("FAIL: too little collected", len(res), errors[:10], file=sys.stderr)
         return 1
     out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "by": "GitHub Actions — scripts/collect_research.py",
            "src": {"targets": "Yahoo Finance (yfinance)", "ratings": "Yahoo Finance (yfinance)", "earnings": "Yahoo Finance (yfinance)",
-                   "sec": "SEC EDGAR", "news": "Google News — רק אתרים מ-config/sources.json"},
+                   "sec": "SEC EDGAR", "val/est/ud/ins/fin": "Yahoo Finance (yfinance)",
+                   "quant": "חישוב בקוד — אחוזון בתוך התיק", "news": "Google News — רק אתרים מ-config/sources.json"},
            "tickers": res, "errors": errors[:60]}
     p = ROOT / a.out
     p.parent.mkdir(parents=True, exist_ok=True)
