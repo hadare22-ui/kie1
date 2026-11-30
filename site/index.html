@@ -503,7 +503,7 @@ function vCompany(t) {
   var content = {
     macro: (M.macro || '') + '<h3>ההשלכה על ' + c.he + '</h3>' + S.macro,
     geo: (M.geo || '') + '<h3>ההשלכה על ' + c.he + '</h3>' + S.geo,
-    market: window.MARKET_NOTE + '<h3>ההשפעה על ' + c.he + '</h3>' + S.market,
+    market: window.MARKET_NOTE + '<h3>' + c.he + ' עכשיו</h3>' + (autoMarket(c) || S.market),
     what: S.what, model: S.model, suppliers: S.suppliers, customers: S.customers,
     growth: bars(c.rev.data, {label: c.rev.label}) + '<p class="note">' + c.rev.label + '. עמודה מקווקוות = תחזית/הנחיית החברה.</p>' + S.growth,
     fin: S.fin, invest: S.invest, vision: S.vision, mgmt: S.mgmt, comp: S.comp, sector: S.sector, essence: S.essence, verdict: verdictHTML(c)
@@ -903,7 +903,7 @@ function vCompany(t) {
   var content = {
     macro: (M.macro || '') + '<h3>ההשלכה על ' + c.he + '</h3>' + S.macro,
     geo: (M.geo || '') + '<h3>ההשלכה על ' + c.he + '</h3>' + S.geo,
-    market: window.MARKET_NOTE + '<h3>ההשפעה על ' + c.he + '</h3>' + S.market,
+    market: window.MARKET_NOTE + '<h3>' + c.he + ' עכשיו</h3>' + (autoMarket(c) || S.market),
     what: S.what, model: S.model, suppliers: S.suppliers, customers: S.customers,
     growth: bars(c.rev.data, {label: c.rev.label}) + '<p class="note">' + c.rev.label + '. עמודה מקווקוות = תחזית/הנחיית החברה.</p>' + S.growth,
     fin: S.fin, invest: S.invest, vision: S.vision, mgmt: S.mgmt, comp: S.comp, sector: S.sector, essence: S.essence
@@ -1116,11 +1116,13 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json')]);
+  window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   return Promise.all(['site', 'companies', 'stocks', 'news'].map(async function (c) {
     var docs = await Promise.all((man[c] || []).map(async function (id) {
       var d = await (await fetch(base + c + '/' + id + '.json', { cache: 'no-store' })).json();
-      if (c === 'stocks') overlayStock(id, d, market[0]);
+      if (c === 'stocks') { overlayStock(id, d, market[0]); overlayResearch(id, d, market[2]); }
+      if (c === 'companies') overlayCompany(id, d, market[2]);
       if (c === 'site' && id === 'bonds') overlayBonds(d, market[1]);
       return { id: id, data: function () { return JSON.parse(JSON.stringify(d)); } };
     }));
@@ -1135,6 +1137,51 @@ function overlayStock(t, d, M) {
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
   if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
   if (x.pxDate) d.pxDate = String(x.pxDate).slice(0, 5); /* dd.mm — התאריך של המחיר שנאסף, לא של התוכן */
+}
+/* שכבת המחקר: data/research.json (יעדים, המלצות, דוחות, SEC, חדשות — נאסף אוטומטית) גובר על content/. */
+var HE_MONTH = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function rDate(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) : ''; }
+function overlayResearch(t, d, R) {
+  var x = R && R.tickers && R.tickers[t]; if (!x) return;
+  var g = x.targets, r = x.ratings, at = rDate(R.generated);
+  if (g && okN(g.mean) && okN(g.high) && okN(g.low)) d.tg = Object.assign({}, d.tg || {}, {asof: at, avg: g.mean, high: g.high, low: g.low, n: (r && r.n) || (d.tg || {}).n, src: 'יאהו פייננס'});
+  if (r && r.n) d.rt = {month: HE_MONTH[new Date(R.generated).getMonth()] || '', sb: r.sb, b: r.b, h: r.h, s: r.s, ss: r.ss, src: 'יאהו פייננס'};
+}
+function overlayCompany(t, d, R) {
+  var x = R && R.tickers && R.tickers[t], e = x && x.earnings; if (!e || !d.report) return;
+  if (e.next) d.report = Object.assign({}, d.report, {next: e.next + ' (מועד משוער, יאהו פייננס)'});
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+/* "מצב המניה" — נבנה כולו מנתונים שנאספו, ולכן לא מתיישן. */
+function autoMarket(c) {
+  var t = c.t, C = window.CHARTS || {}, px = (C.px || {})[t], w = (C.w52 || {})[t], g = (C.tg || {})[t], rt = (C.rt || {})[t];
+  var X = (window.RESEARCH || {})[t] || {}, sym = (typeof CUR === 'function' ? CUR(t) : '$'), out = [];
+  var P = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; };
+  var F = function (v) { var a = Math.abs(v), dg = a >= 10000 ? 0 : a >= 100 ? 1 : 2; return v.toLocaleString('en-US', {minimumFractionDigits: dg, maximumFractionDigits: dg}); };
+  var Q = function (v) { return sym === '$' ? F(v) + '$' : F(v) + ' ' + sym; };
+  if (px && okN(px.last)) {
+    var ch = function (k) { return okN(px[k]) && px[k] ? (px.last / px[k] - 1) * 100 : null; };
+    var parts = [['בשבוע', ch('w')], ['בחודש', ch('m')], ['מתחילת השנה', ch('ytd')], ['ב-12 חודשים', ch('y1')]].filter(function (p) { return p[1] != null; });
+    var s = c.he + ' נסגרה ב-' + ((C.pxDate || {})[t] || '') + ' ב-' + Q(px.last) + (okN(px.d1) ? ' (' + P(px.d1) + ' ביום)' : '') + '. ' +
+      (parts.length ? 'שינוי ' + parts.map(function (p) { return p[0] + ' ' + P(p[1]); }).join(', ') + '. ' : '');
+    if (w && okN(w[1])) s += 'המחיר ' + P((px.last / w[1] - 1) * 100) + ' מהשיא של 52 השבועות (' + Q(w[1]) + ') ו-' + P((px.last / w[0] - 1) * 100) + ' מהשפל (' + Q(w[0]) + ').';
+    out.push('<p>' + s + ' <span class="note">(יאהו פייננס)</span></p>');
+  }
+  if (g && okN(g.avg) && px) {
+    var s2 = 'יעד האנליסטים הממוצע ' + Q(g.avg) + ' — פוטנציאל של ' + P((g.avg / px.last - 1) * 100) + ', בטווח ' + Q(g.low) + '–' + Q(g.high);
+    if (rt) { var n = rt.sb + rt.b + rt.h + rt.s + rt.ss; if (n) s2 += '; ' + Math.round((rt.sb + rt.b) / n * 100) + '% מ-' + n + ' האנליסטים ממליצים על קנייה'; }
+    out.push('<p>' + s2 + ' <span class="note">(' + (g.src || '') + (g.asof ? ', ' + g.asof : '') + ')</span></p>');
+  }
+  var E = X.earnings;
+  if (E) {
+    var h = (E.history || [])[0], s3 = '';
+    if (h && okN(h[2])) s3 += 'בדוח האחרון (' + h[0] + ') הרווח למניה היה ' + F(h[2]) + (okN(h[1]) ? ' מול צפי של ' + F(h[1]) : '') + (okN(h[3]) ? ' (הפתעה של ' + P(h[3]) + ')' : '') + '. ';
+    if (E.next) s3 += 'הדוח הבא: ' + E.next + ' (מועד משוער).';
+    if (s3) out.push('<p>' + s3 + ' <span class="note">(יאהו פייננס)</span></p>');
+  }
+  if (X.sec && X.sec.length) out.push('<h3>דיווחים רשמיים אחרונים (SEC)</h3><ul>' + X.sec.slice(0, 4).map(function (f) { return '<li>' + f[0] + ' · ' + esc(f[1]) + ' — ' + esc(f[2]) + ' · <a href="' + esc(f[3]) + '" target="_blank" rel="noopener">לדיווח</a></li>'; }).join('') + '</ul>');
+  if (X.news && X.news.length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');
+  return out.length ? out.join('') : '';
 }
 function overlayBonds(B, R) {
   if (!B || !R) return;

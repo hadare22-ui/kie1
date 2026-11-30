@@ -11,14 +11,10 @@ DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),  # Finance
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),  # Economy
           ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")]
-# רק האתרים שהוגדרו (claude/stock-research-site.md, כלל 4): סוכנויות ידיעות, אתרי כלכלה מובילים, אתרים רשמיים, ואתרי הכלכלה בעברית.
-ALLOWED_EXACT = {"ice", "ice.co.il", "ft", "wsj", "sec", "tase", "maya", "פאנדר", "funder", "ספונסר", "sponser", "מעריב", "maariv"}
-ALLOWED_SUB = ["reuters", "רויטרס", "bloomberg", "בלומברג", "cnbc", "yahoo", "marketwatch", "wall street journal", "financial times",
-               "barron", "investing.com", "trading economics", "tradingeconomics", "finviz", "macrotrends", "stock analysis", "stockanalysis",
-               "tradingview", "tipranks", "seeking alpha", "seekingalpha", "motley fool", "fool.com", "tikr", "whale wisdom", "whalewisdom",
-               "globes", "גלובס", "calcalist", "כלכליסט", "themarker", "the marker", "דה מרקר", "דה-מרקר", "bizportal", "ביזפורטל",
-               "maariv", "מעריב", "walla", "וואלה", "sponser", "ספונסר", "funder", "פאנדר", "ice.co.il",
-               "sec.gov", "federal reserve", "bank of israel", "בנק ישראל", "בורסה לניירות ערך", "tase", "maya.tase"]
+# רק האתרים שהוגדרו — מקור אחד לכל האתר: config/sources.json (כדי להוסיף אתר — משנים שם, לא כאן).
+_SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "sources.json").read_text(encoding="utf-8"))
+ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
+ALLOWED_SUB = [x.lower() for x in _SRC["contains"]]
 
 def allowed(src):
     s = (src or "").strip().lower()

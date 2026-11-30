@@ -26,6 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Collect (all stocks or nothing)
         run: python3 scripts/collect_data.py --out data
+      - name: Research (targets, ratings, earnings, SEC, news per stock) — non-blocking
+        run: python3 scripts/collect_research.py --out data/research.json || echo "::warning::collect_research failed — keeping the previous data/research.json"
       - name: Commit data/
         run: |
           git config user.name "kie1-data-bot"
