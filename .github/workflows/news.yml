@@ -3,7 +3,7 @@ name: news
 on:
   push:
     branches: [main]
-    paths: ["scripts/collect_news.py"]
+    paths: ["scripts/collect_news.py", ".github/workflows/news.yml"]
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch: {}
