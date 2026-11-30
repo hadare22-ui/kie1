@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T16:41+00:00",
+ "generated": "2026-11-30T16:59+00:00",
  "src": "SEC EDGAR — דוחות 13F-HR",
  "funds": [
   {
@@ -18,7 +18,8 @@
      "change_pct": 0.0,
      "status": "same"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "ברידג׳ווטר",
@@ -120,7 +121,8 @@
      "change_pct": -19.3,
      "status": "cut"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Appaloosa",
@@ -187,7 +189,8 @@
      "change_pct": -4.5,
      "status": "same"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Third Point",
@@ -233,7 +236,8 @@
      "change_pct": -13.0,
      "status": "cut"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Duquesne",
@@ -279,7 +283,8 @@
      "change_pct": -94.5,
      "status": "cut"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "ARK",
@@ -346,7 +351,8 @@
      "change_pct": 10.4,
      "status": "added"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Altimeter",
@@ -427,7 +433,8 @@
      "change_pct": 0.3,
      "status": "same"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Pershing Square",
@@ -459,7 +466,8 @@
      "change_pct": null,
      "status": "new"
     }
-   }
+   },
+   "stale": true
   },
   {
    "he": "Tiger Global",
@@ -512,7 +520,8 @@
      "change_pct": -35.8,
      "status": "cut"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Coatue",
@@ -593,7 +602,8 @@
      "change_pct": 0.0,
      "status": "same"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Soros Fund Management",
@@ -688,7 +698,8 @@
      "change_pct": 5.1,
      "status": "added"
     }
-   }
+   },
+   "stale": false
   },
   {
    "he": "Scion",
@@ -698,7 +709,8 @@
    "period": "2025-09-30",
    "quarter": "רבעון 3 2025",
    "filed": "2025-11-03",
-   "holdings": {}
+   "holdings": {},
+   "stale": true
   }
  ],
  "by_ticker": {
@@ -772,16 +784,6 @@
     "value": 0,
     "change_pct": -100.0,
     "status": "exited"
-   },
-   {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 1 2026",
-    "shares": 344102,
-    "prev_shares": 6842168,
-    "value": 98731763,
-    "change_pct": -95.0,
-    "status": "cut"
    },
    {
     "fund": "Tiger Global",
@@ -864,16 +866,6 @@
     "value": 611005494,
     "change_pct": 1.1,
     "status": "same"
-   },
-   {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 1 2026",
-    "shares": 11451981,
-    "prev_shares": 9607824,
-    "value": 2385104083,
-    "change_pct": 19.2,
-    "status": "added"
    },
    {
     "fund": "Tiger Global",
@@ -1074,16 +1066,6 @@
     "value": 607084853,
     "change_pct": -6.7,
     "status": "cut"
-   },
-   {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 1 2026",
-    "shares": 5654078,
-    "prev_shares": 0,
-    "value": 2092970053,
-    "change_pct": null,
-    "status": "new"
    },
    {
     "fund": "Tiger Global",

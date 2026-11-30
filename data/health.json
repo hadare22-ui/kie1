@@ -1,8 +1,9 @@
 {
- "generated": "2026-11-30T18:43+02:00",
+ "generated": "2026-11-30T19:01+02:00",
  "ok": false,
  "issues": [
   "סיכומים שבועיים: BE: rejected ['17']; AVGO: rejected ['47']; TSM: rejected ['20']; GOOG: rejected ['54']",
+  "עמודי רקע — נפסלו: regions.asia.taiwan.market: [\"כיוון שגוי: 'ייוואני נחלש ב- 4.8%' — בנתונים עלייה\"]; regions.asia.taiwan.macro: [\"כיוון שגוי: 'ב-26.11 צנחה ב- 4.8%' — בנתונים עלייה\"]; regions.asia.india.macro: ['מספר שאינו במקורות: 4.12']; regions.europe.poland.macro: [\"כיוון שגוי: 'ינפלציה ירדה ל- 3.1%' — בנתונים ע",
   "עמודים שלא עודכנו מעל 8 ימים: home (32), macro (13)"
  ],
  "info": {
@@ -12,7 +13,7 @@
   "age_h_rates": 0.1,
   "age_h_research": 0.0,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.3,
+  "age_h_hotnews": 0.4,
   "news_days": 10,
   "news_items": 350,
   "news_main": 6,
