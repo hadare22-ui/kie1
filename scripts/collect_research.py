@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""איסוף מחקר אוטומטי (בלי טוקנים) -> data/research.json.
+
+לכל מניה בתיק (config/tickers.json → portfolio):
+- targets  — יעדי אנליסטים (ממוצע/חציון/גבוה/נמוך) — yfinance (יאהו פייננס)
+- ratings  — התפלגות המלצות לחודש הנוכחי (קנייה חזקה … מכירה חזקה) — yfinance
+- earnings — מועד הדוח הבא ו-8 הדוחות האחרונים (צפי מול בפועל) — yfinance
+- sec      — דיווחים ל-SEC מהימים האחרונים (8-K / 6-K / 10-Q …) עם סוג האירוע — data.sec.gov (רשמי, חינמי)
+- news     — חדשות על החברה מ-10 הימים האחרונים, רק מהאתרים ב-config/sources.json — Google News RSS
+
+שונה מ-collect_data.py: כאן כישלון במניה אחת לא מפיל את כל הריצה — כל שדה שנכשל פשוט לא נכתב ונרשם ב-errors.
+שימוש: python3 scripts/collect_research.py [--out data/research.json]
+"""
+import argparse
+import datetime as dt
+import email.utils
+import html
+import json
+import math
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TZ = dt.timezone(dt.timedelta(hours=2))  # שעון ישראל (חורף) — לתצוגה בלבד
+SEC_UA = {"User-Agent": "kie1 research collector hadare22-ui@users.noreply.github.com", "Accept-Encoding": "identity"}
+WEB_UA = {"User-Agent": "Mozilla/5.0 (kie1 research collector)"}
+
+ITEMS_HE = {
+    "1.01": "הסכם מהותי", "1.02": "סיום הסכם מהותי", "1.05": "אירוע סייבר", "2.01": "השלמת רכישה/מכירה",
+    "2.02": "תוצאות כספיות", "2.03": "התחייבות פיננסית / חוב", "2.05": "עלויות ארגון מחדש", "2.06": "ירידת ערך",
+    "3.01": "מחיקה / אי-עמידה בכללי רישום", "3.02": "מכירת מניות לא רשומה", "3.03": "שינוי בזכויות בעלי מניות",
+    "4.01": "החלפת רואה חשבון", "4.02": "אי-הסתמכות על דוחות קודמים", "5.01": "שינוי שליטה",
+    "5.02": "שינוי בהנהלה / בדירקטוריון", "5.03": "שינוי בתקנון", "5.07": "הצבעת בעלי מניות",
+    "7.01": "גילוי נאות (Reg FD)", "8.01": "אירוע אחר", "9.01": "דוחות ונספחים",
+}
+FORMS_HE = {"10-Q": "דוח רבעוני", "10-K": "דוח שנתי", "20-F": "דוח שנתי (חברה זרה)", "6-K": "דיווח שוטף (חברה זרה)",
+            "SC 13D": "החזקה מהותית (13D)", "S-1": "תשקיף", "424B4": "תשקיף סופי"}
+
+
+def load(p):
+    return json.loads((ROOT / p).read_text(encoding="utf-8"))
+
+
+def get(url, headers, timeout=30, tries=2):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (i + 1))
+    raise last
+
+
+def num(x, n=2):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return round(v, n) if math.isfinite(v) else None
+
+
+def dmy(d):
+    return d.strftime("%d.%m.%Y")
+
+
+# ---------- yfinance: יעדים, המלצות, דוחות ----------
+
+def yf_block(symbol, n_hist):
+    import yfinance as yf
+    t = yf.Ticker(symbol)
+    out, errs = {}, []
+    try:
+        pt = t.analyst_price_targets or {}
+        tg = {k: num(pt.get(k)) for k in ("mean", "median", "high", "low", "current")}
+        tg = {k: v for k, v in tg.items() if v is not None}
+        if tg.get("mean"):
+            out["targets"] = tg
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"targets: {e}")
+    try:
+        rs = t.recommendations_summary
+        if rs is not None and not rs.empty:
+            row = rs[rs["period"] == "0m"].iloc[0] if "period" in rs and (rs["period"] == "0m").any() else rs.iloc[0]
+            r = {k: int(row.get(c, 0) or 0) for k, c in (("sb", "strongBuy"), ("b", "buy"), ("h", "hold"), ("s", "sell"), ("ss", "strongSell"))}
+            if sum(r.values()):
+                r["n"] = sum(r.values())
+                out["ratings"] = r
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"ratings: {e}")
+    try:
+        ed = t.get_earnings_dates(limit=n_hist + 4)
+        if ed is not None and not ed.empty:
+            now = dt.datetime.now(dt.timezone.utc)
+            hist, nxt = [], None
+            for idx, row in ed.sort_index().iterrows():
+                d = idx.to_pydatetime()
+                est, rep = num(row.get("EPS Estimate")), num(row.get("Reported EPS"))
+                sur = num(row.get("Surprise(%)"), 1)
+                if d > now and rep is None:
+                    nxt = nxt or d
+                elif rep is not None:
+                    hist.append([dmy(d), est, rep, sur])
+            e = {"history": hist[-n_hist:][::-1]}
+            if nxt:
+                e["next"] = dmy(nxt)
+            if e["history"] or nxt:
+                out["earnings"] = e
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"earnings: {e}")
+    return out, errs
+
+
+# ---------- SEC ----------
+
+def sec_cik_map():
+    data = json.loads(get("https://www.sec.gov/files/company_tickers.json", SEC_UA))
+    return {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
+
+
+def sec_block(cik, days, forms):
+    sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", SEC_UA))
+    r = sub.get("filings", {}).get("recent", {})
+    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    out = []
+    for i, form in enumerate(r.get("form", [])):
+        fd = r["filingDate"][i]
+        if fd < since:
+            break
+        if form not in forms:
+            continue
+        acc = r["accessionNumber"][i].replace("-", "")
+        doc = r["primaryDocument"][i]
+        items = [x.strip() for x in (r.get("items", [""] * (i + 1))[i] or "").split(",") if x.strip()]
+        what = "; ".join(ITEMS_HE.get(x, x) for x in items if x != "9.01") or FORMS_HE.get(form, form)
+        y, m, d = fd.split("-")
+        out.append([f"{d}.{m}.{y}", form, what, f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"])
+        time.sleep(0.12)  # SEC: עד 10 בקשות בשנייה
+    return out[:15]
+
+
+# ---------- חדשות לכל מניה ----------
+
+def allowed_fn():
+    s = load("config/sources.json")
+    exact = {x.lower() for x in s["exact"]}
+    contains = [x.lower() for x in s["contains"]]
+    return lambda src: (src or "").strip().lower() in exact or any(a in (src or "").lower() for a in contains)
+
+
+def tag(block, t):
+    m = re.search(rf"<{t}[^>]*>([\s\S]*?)</{t}>", block)
+    if not m:
+        return ""
+    s = re.sub(r"<!\[CDATA\[([\s\S]*?)\]\]>", r"\1", m.group(1))
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(s))).strip()
+
+
+def gnews(q, days, he):
+    loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
+    xml = get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:{days}d&{loc}", WEB_UA)
+    out = []
+    for b in re.findall(r"<item[\s>][\s\S]*?</item>", xml):
+        title, link, src = tag(b, "title"), tag(b, "link"), tag(b, "source")
+        if src and title.endswith(" - " + src):
+            title = title[: -len(src) - 3]
+        try:
+            t = email.utils.parsedate_to_datetime(tag(b, "pubDate")).astimezone(TZ)
+        except Exception:  # noqa: BLE001
+            continue
+        if title and link.startswith("http"):
+            out.append({"title": title, "link": link, "src": src, "t": t, "he": he})
+    return out
+
+
+def words(s):
+    return {w for w in re.sub(r"[^֐-׿A-Za-z0-9 ]", " ", s).lower().split() if len(w) > 2}
+
+
+def news_block(name_en, name_he, days, n, ok):
+    items = []
+    for q, he in ((f'"{name_en}"', False), (name_he, True)):
+        if not q:
+            continue
+        try:
+            items += gnews(q, days, he)
+        except Exception:  # noqa: BLE001
+            pass
+    items = [i for i in items if ok(i["src"])]
+    items.sort(key=lambda i: i["t"], reverse=True)
+    picked = []
+    for it in items:
+        w = words(it["title"])
+        if any(len(w & words(p["title"])) / max(1, min(len(w), len(words(p["title"])))) >= 0.5 for p in picked):
+            continue
+        picked.append(it)
+        if len(picked) >= n:
+            break
+    return [[p["t"].strftime("%d.%m.%Y"), p["t"].strftime("%H:%M"), p["title"], p["src"], p["link"], p["he"]] for p in picked]
+
+
+# ---------- main ----------
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/research.json")
+    a = ap.parse_args()
+    tickers = load("config/tickers.json")["portfolio"]
+    cfg = load("config/research.json")
+    ov = cfg.get("overrides", {})
+    ok = allowed_fn()
+    errors, res = [], {}
+    try:
+        ciks = sec_cik_map()
+    except Exception as e:  # noqa: BLE001
+        ciks = {}
+        errors.append(f"SEC ticker map: {e}")
+    for t, spec in tickers.items():
+        sym = spec.get("symbol", t)
+        o = ov.get(t, {})
+        try:
+            comp = load(f"content/companies/{t}.json")
+        except Exception:  # noqa: BLE001
+            comp = {}
+        block = {}
+        y, errs = yf_block(sym, cfg.get("earnings_history", 8))
+        block.update(y)
+        errors += [f"{t} {e}" for e in errs]
+        if o.get("sec", True) and t.upper() in ciks:
+            try:
+                s = sec_block(ciks[t.upper()], cfg.get("sec_days", 45), set(cfg.get("sec_forms", [])))
+                if s:
+                    block["sec"] = s
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{t} sec: {e}")
+        try:
+            name_en = o.get("news_query") or re.sub(r"\s*\(.*?\)", "", comp.get("name", t))
+            nb = news_block(name_en, comp.get("he"), cfg.get("news_days", 10), cfg.get("news_per_ticker", 6), ok)
+            if nb:
+                block["news"] = nb
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{t} news: {e}")
+        if block:
+            res[t] = block
+    if len(res) < len(tickers) / 2:
+        print("FAIL: too little collected", len(res), errors[:10], file=sys.stderr)
+        return 1
+    out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+           "by": "GitHub Actions — scripts/collect_research.py",
+           "src": {"targets": "Yahoo Finance (yfinance)", "ratings": "Yahoo Finance (yfinance)", "earnings": "Yahoo Finance (yfinance)",
+                   "sec": "SEC EDGAR", "news": "Google News — רק אתרים מ-config/sources.json"},
+           "tickers": res, "errors": errors[:60]}
+    p = ROOT / a.out
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(p)
+    print({t: sorted(v) for t, v in res.items()}, "errors:", len(errors))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
