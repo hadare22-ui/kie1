@@ -133,6 +133,33 @@ def collect_stocks(cfg):
     return out
 
 
+def fix_stale(cfg, stocks):
+    """מניה שהסדרה שלה נעצרה (למשל אחרי פיצול) — ניסיון נוסף בטווח קצר ומיזוג. מחזיר רשימת אזהרות."""
+    def last(t):
+        return dt.datetime.strptime(stocks[t]["pxDate"], "%d.%m.%Y").date()
+    us = [t for t, sp in cfg["portfolio"].items() if "." not in sp.get("symbol", t) and t in stocks]
+    if not us:
+        return []
+    newest = max(last(t) for t in us)
+    warn = []
+    for t in us:
+        if (newest - last(t)).days < 2:
+            continue
+        sym = cfg["portfolio"][t].get("symbol", t)
+        try:
+            full = history(sym)
+            short = history(sym, period="1mo")
+            merged = {r[0]: r for r in full}
+            merged.update({r[0]: r for r in short})
+            rows = [merged[d] for d in sorted(merged)]
+            stocks[t] = price_block(rows, cfg.get("candles_days", 66))
+        except Exception as e:  # noqa: BLE001
+            warn.append(f"{t}: ניסיון חוזר נכשל ({e})")
+        if (newest - last(t)).days >= 2:
+            warn.append(f"{t}: הנתונים נעצרו ב-{stocks[t]['pxDate']} (שאר המניות: {dmy(newest)})")
+    return warn
+
+
 def collect_simple(mapping, label):
     """מדדים ומט"ח: מה שנכשל נרשם ב-missing ולא נכתב (לא מכשיל את הריצה)."""
     out, missing = {}, []
@@ -152,7 +179,7 @@ def collect_simple(mapping, label):
 # ---------- ריביות ----------
 
 def fred_series(sid):
-    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=20, tries=1)
+    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=45, tries=2)
     pts = []
     for row in csv.reader(io.StringIO(txt)):
         if len(row) < 2 or row[0].lower().startswith("observation") or row[0] == "DATE":
@@ -258,7 +285,8 @@ def collect_rates(cfg, today):
             fred[k] = item
         except Exception as e:  # noqa: BLE001
             missing.append(f"FRED {sid}: {e}")
-            fred_down = True
+            fails = sum(1 for m in missing if m.startswith("FRED"))
+            fred_down = fails >= 2  # שני כישלונות ברצף — השרת כנראה למטה
     # גיבוי ממשרד האוצר: ריבית ריאלית 10 שנים (TIPS) ואינפלציה גלומה = נומינלית פחות ריאלית
     if "real10y" not in fred or "breakeven10y" not in fred:
         try:
@@ -319,6 +347,7 @@ def main():
     except CollectError as e:
         print("FAIL:", e, file=sys.stderr)
         return 1
+    stale = fix_stale(cfg, stocks)
     indices, miss_i = collect_simple(cfg.get("indices", {}), "indices")
     fx, miss_f = collect_simple(cfg.get("fx", {}), "fx")
     try:
@@ -335,7 +364,7 @@ def main():
         "fx.json": dict(stamp, items=fx),
         "rates.json": dict(stamp, **rates),
         "status.json": dict(stamp, ok=True, stocks=len(stocks), indices=len(indices), fx=len(fx),
-                            missing=miss_i + miss_f + miss_r),
+                            missing=stale + miss_i + miss_f + miss_r),
     }
     try:
         for name, obj in files.items():
