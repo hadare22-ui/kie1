@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, direction_errors  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, signed  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -38,9 +38,9 @@ def facts_for(t, now, stocks, research, cnews, alerts, name):
     px = s.get("px", {})
     F = {"company": name, "ticker": t, "date": now.strftime("%d.%m.%Y")}
     if px.get("last"):
-        F["price"] = {"last": px["last"], "date": s.get("pxDate"), "change_week_pct": pct(px["last"], px.get("w")),
-                      "change_month_pct": pct(px["last"], px.get("m")),
-                      "from_52w_high_pct": pct(px["last"], (s.get("w52") or [0, 0])[1])}
+        F["price"] = {"last": px["last"], "date": s.get("pxDate"), "change_week": signed(pct(px["last"], px.get("w"))),
+                      "change_month": signed(pct(px["last"], px.get("m"))),
+                      "from_52w_high": signed(pct(px["last"], (s.get("w52") or [0, 0])[1]))}
     if r.get("targets"):
         F["analyst_target_mean"] = r["targets"].get("mean")
     if r.get("ratings"):
@@ -72,7 +72,8 @@ def facts_for(t, now, stocks, research, cnews, alerts, name):
 PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד מחקר מניות בעברית.
 כתוב 3–5 משפטים: מה קרה השבוע לחברה ולמניה, מה החדשות המרכזיות אומרות עליה, ומה הדבר הבא שכדאי לעקוב אחריו (למשל דוח קרוב).
 כללים: רק מתוך העובדות שלמטה; כל מספר חייב להופיע בעובדות כפי שהוא; בלי המלצות קנייה/מכירה ובלי תחזיות מחיר; ציין מקור בסוגריים כשמביאים ידיעה (שם האתר). בקיצורים השתמש ב-״.
-החזר JSON בלבד: {{"text": "..."}}
+שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אל תזכיר את "העובדות" או מה חסר בהן.
+החזר רק את הטקסט עצמו, בלי שום דבר לפניו או אחריו.
 
 <facts>
 {facts}
@@ -81,9 +82,7 @@ PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד �
 
 def check(text, F):
     fj = json.dumps(F, ensure_ascii=False)
-    ok = {norm(x) for x in NUM.findall(fj)} | {str(i) for i in range(13)}
-    for x in list(ok):
-        ok.update(norm(p) for p in x.split("."))
+    ok = numbers_ok_set(fj) | {str(i) for i in range(13)}
     errs = [f"מספר שאינו בעובדות: {n}" for n in NUM.findall(text) if norm(n) not in ok]
     errs += direction_errors(text, fj)
     if len(text) < 60:
@@ -99,8 +98,7 @@ def write_one(t, F, key, model):
     for _ in range(2):  # ניסיון תיקון אחד עם סיבות הפסילה
         try:
             res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
-            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-            text = str(out.get("text", "")).strip()
+            text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
         except Exception as e:  # noqa: BLE001
             return t, None, f"{t}: {e}"
         errs = check(text, F)

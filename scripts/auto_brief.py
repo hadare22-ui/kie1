@@ -73,7 +73,7 @@ def build_facts(now):
     meta = load("content/site/meta.json")
     portfolio = meta.get("portfolio") or list(stocks)
 
-    us_open = now.weekday() < 5 and (now.hour, now.minute) >= (16, 30) and now.hour < 23
+    us_open = market_open_us(now)
     F = {"today": now.strftime("%d.%m.%Y"), "weekday": DAYS[now.weekday()],
          "session": "morning" if now.hour < 15 else "closing",
          "us_market_open_now": us_open}
@@ -208,6 +208,15 @@ def _post(payload, key):
         raise RuntimeError(f"API {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
 
 
+def signed(v, d=2):
+    """שינוי באחוזים כמחרוזת עם סימן מפורש — כדי שהמודל לא יטעה בכיוון."""
+    return None if v is None else f"{v:+.{d}f}%"
+
+
+def market_open_us(now):
+    return now.weekday() < 5 and (now.hour, now.minute) >= (16, 30) and now.hour < 23
+
+
 def ask(payload, key):
     """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
     payload = dict(payload, thinking={"type": "disabled"})
@@ -258,11 +267,30 @@ def norm(n):
     return n
 
 
+def numbers_ok_set(text):
+    """כל המספרים בטקסט העובדות + חלקי תאריכים + עיגולים שלהם (16.94 → 16.9, 17). מספר שלא קיים בכלל — עדיין לא עובר."""
+    ok = set()
+    for x in NUM.findall(text):
+        n = norm(x)
+        ok.add(n)
+        ok.update(norm(p) for p in n.split("."))
+        try:
+            v = float(n)
+            if "." in n:
+                ok.add(norm(f"{round(v, 1)}"))
+                ok.add(norm(f"{round(v)}"))
+            if v >= 1000:  # 2,957,152 → 2.96 מיליון / 3 מיליון; 1,320,000,000 → 1.32 מיליארד
+                for div in (1e3, 1e6, 1e9, 1e12):
+                    if v >= div:
+                        ok.add(norm(f"{round(v / div, 1)}")); ok.add(norm(f"{round(v / div, 2)}")); ok.add(norm(f"{round(v / div)}"))
+        except ValueError:
+            pass
+    return ok
+
+
 def allowed_numbers(F):
     s = json.dumps(F, ensure_ascii=False)
-    ok = {norm(x) for x in NUM.findall(s)}
-    for x in list(ok):  # תאריכים: 27.11.2026 -> גם 27.11, 27, 11
-        ok.update(norm(p) for p in x.split("."))
+    ok = numbers_ok_set(s)
     ok.update(str(i) for i in range(0, 13))  # מספור וכמויות קטנות
     ok.update({"500", "100", "35", "50", "2000", "10", "2026", "2027"})  # שמות מדדים ושנים
     return ok
@@ -277,7 +305,15 @@ def _change_signs(facts_json):
     signs = {}
 
     def add(v, sg):
-        signs.setdefault(norm(v), set()).add(sg)
+        n = norm(v)
+        keys = {n}
+        try:  # גם בעיגול: 16.94 → 16.9, 17
+            f = float(n)
+            keys |= {norm(f"{round(f, 1)}"), norm(f"{round(f)}")}
+        except ValueError:
+            pass
+        for k in keys:
+            signs.setdefault(k, set()).add(sg)
 
     def walk(o, key=""):
         if isinstance(o, dict):

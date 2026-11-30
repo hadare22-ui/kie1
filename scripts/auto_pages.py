@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, direction_errors  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, signed, market_open_us  # noqa: E402
 import collect_research as cr  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -168,11 +168,19 @@ def news(qs, days=4, n=6):
     return res[:n]
 
 
+def clean(o):
+    """בלי שדות ריקים: מה שלא נשלח למודל — הוא לא יסביר למה הוא חסר."""
+    if isinstance(o, dict):
+        o = {k: clean(v) for k, v in o.items()}
+        return {k: v for k, v in o.items() if v not in (None, "", [], {})}
+    if isinstance(o, list):
+        return [x for x in (clean(v) for v in o) if x not in (None, "", [], {})]
+    return o
+
+
 def check(text, facts, old=""):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
-    ok = {norm(x) for x in NUM.findall(fj)} | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)}
-    for x in list(ok):
-        ok.update(norm(p) for p in x.split("."))
+    ok = numbers_ok_set(fj) | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)}
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in NUM.findall(plain) if norm(n) not in ok]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
@@ -192,20 +200,23 @@ def write(name, instructions, facts, old="", maxlen=1400):
     """מחזיר טקסט HTML מאומת, או None (והעמוד נשאר עם הטקסט הקודם)."""
     if not KEY:
         return None
+    facts = clean(dict(facts, us_market_open_now=market_open_us(NOW)))
     prompt = (f"אתה כותב בעמוד מחקר שוק בעברית, באתר שמוצג לציבור. {instructions}\n"
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
               "האתר מוצג לציבור: אסור להזכיר את 'הנתונים', 'העובדות', מה חסר או מה לא נמסר — אם אין נתון, פשוט אל תכתוב עליו. "
               "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
               "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
+              "שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אם us_market_open_now הוא true, המסחר בוול סטריט עדיין פתוח — כתוב 'במסחר', לא 'נסגר'. "
               f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n"
-              'החזר JSON בלבד: {"text": "..."}\n\n'
+              "החזר רק את הטקסט עצמו (HTML), בלי שום דבר לפניו או אחריו.\n\n"
               f"<facts>\n{json.dumps(facts, ensure_ascii=False)}\n</facts>\n" + (f"<existing>\n{old}\n</existing>\n" if old else ""))
     errs = []
     for _ in range(2):
         try:
             res = ask({"model": MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
-            text = str(parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")).get("text", "")).strip()
+            text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
+            text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text).strip()
         except Exception as e:  # noqa: BLE001
             LOG["errors"].append(f"{name}: {e}")
             return None
@@ -226,8 +237,8 @@ def idx_facts(I, k):
     if not v:
         return None
     px = v["px"]
-    return {"name": k, "last": px["last"], "change_day_pct": px.get("d1"), "change_week_pct": pct(px["last"], px.get("w")),
-            "change_month_pct": pct(px["last"], px.get("m")), "change_ytd_pct": pct(px["last"], px.get("ytd")), "date": v.get("date")}
+    return {"name": k, "last": px["last"], "change_day": signed(px.get("d1")), "change_week": signed(pct(px["last"], px.get("w"))),
+            "change_month": signed(pct(px["last"], px.get("m"))), "change_ytd": signed(pct(px["last"], px.get("ytd"))), "date": v.get("date")}
 
 
 def fred_macro(cfg):
@@ -311,9 +322,9 @@ def main():
             for t in mem:
                 s = stocks.get(t, {}).get("px", {})
                 if s.get("last"):
-                    rows.append({"ticker": t, "name": names.get(t, t), "price": s["last"], "change_day_pct": s.get("d1"),
-                                 "change_week_pct": pct(s["last"], s.get("w")), "change_month_pct": pct(s["last"], s.get("m")),
-                                 "from_52w_high_pct": pct(s["last"], (stocks[t].get("w52") or [0, 0])[1])})
+                    rows.append({"ticker": t, "name": names.get(t, t), "price": s["last"], "change_day": signed(s.get("d1")),
+                                 "change_week": signed(pct(s["last"], s.get("w"))), "change_month": signed(pct(s["last"], s.get("m"))),
+                                 "from_52w_high": signed(pct(s["last"], (stocks[t].get("w52") or [0, 0])[1]))})
             hd = [{"ticker": t, "title": x[1], "source": x[5], "date": x[0]} for t in mem for x in (cnews.get(t, {}).get("direct") or [])[:2]]
             al = [x["text"] for x in alerts if x.get("t") in mem][:6]
             return {"members": rows, "alerts": al, "headlines": hd[:12], "date": TODAY.strftime("%d.%m.%Y")}
