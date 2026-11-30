@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""תדריך יומי אוטומטי: נתונים מ-data/ -> תדריך בעברית (brief + MARKET_NOTE + statusNote).
+
+הזרימה:
+1. בונה "חבילת עובדות" מ-data/ בלבד (מחירים, מדדים, יעדים, דוחות, חדשות מהאתרים המותרים).
+2. אם יש ANTHROPIC_API_KEY: מבקש ממודל קטן לנסח כותרת, נקודות ו"מילה על השוק", רק מתוך העובדות.
+3. בודק בקוד (validate): כל מספר בטקסט קיים בעובדות, יש מקור בכל נקודה, אין ביטויים אסורים, האורך סביר.
+   אם הבדיקה נכשלת: ניסיון תיקון אחד; אם גם הוא נכשל, או שאין מפתח, נוצר תדריך מתבנית (בלי מודל).
+4. טבלת המחירים בתדריך תמיד מחושבת בקוד מהנתונים (לא מהמודל).
+
+מצבים:
+  --mode draft  (ברירת מחדל): כותב רק data/brief_draft.json. האתר לא משתנה.
+  --mode live:  כותב גם content/site/brief.json ו-content/site/meta.json (MARKET_NOTE, statusNote, updated).
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+from zoneinfo import ZoneInfo
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IL = ZoneInfo("Asia/Jerusalem")
+DAYS = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
+IDX_HE = {
+    "SPX": "אס-אנד-פי 500", "NDX": "נאסד״ק 100", "COMP": "נאסד״ק", "DJI": "דאו", "RUT": "ראסל 2000",
+    "SOX": "מדד השבבים", "VIX": "מדד הפחד", "TA35": "ת״א 35", "N225": "ניקיי", "KOSPI": "קוספי",
+    "TWII": "טייווקס", "STOXX50": "יורו סטוקס 50", "DAX": "דאקס", "FTSE": "פוטסי",
+}
+FORBIDDEN = [
+    "מומלץ לקנות", "מומלץ למכור", "כדאי לקנות", "כדאי למכור", "המלצתנו", "אנו ממליצים", "אני ממליץ",
+    "קנו את", "מכרו את", "בטוח יעלה", "בטוח ירד", "כמודל שפה", "as an ai", "i cannot", "lorem",
+]
+
+
+def load(name):
+    p = ROOT / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def pct(a, b):
+    try:
+        return (a / b - 1) * 100 if a and b else None
+    except Exception:
+        return None
+
+
+def f2(x):
+    return f"{x:,.2f}"
+
+
+def sp(x):
+    return f"{x:+.2f}%"
+
+
+def ddmm(s):  # '27.11.2026' -> '27.11'
+    return ".".join(str(s).split(".")[:2]) if s else ""
+
+
+# ---------------------------------------------------------------- עובדות
+def build_facts(now):
+    stocks = load("data/stocks.json").get("tickers", {})
+    idx = load("data/indices.json").get("items", {})
+    fx = load("data/fx.json").get("items", {})
+    rates = load("data/rates.json")
+    research = load("data/research.json").get("tickers", {})
+    hot = load("data/hotnews.json").get("days", [])
+    meta = load("content/site/meta.json")
+    portfolio = meta.get("portfolio") or list(stocks)
+
+    F = {"today": now.strftime("%d.%m.%Y"), "weekday": DAYS[now.weekday()],
+         "session": "morning" if now.hour < 15 else "closing"}
+
+    F["indices"] = []
+    for k, v in idx.items():
+        px = v.get("px", {})
+        if not px.get("last"):
+            continue
+        F["indices"].append({
+            "id": k, "name": IDX_HE.get(k, k), "last": f2(px["last"]),
+            "d1": sp(px.get("d1") or 0), "week": sp(pct(px["last"], px.get("w")) or 0),
+            "ytd": sp(pct(px["last"], px.get("ytd")) or 0), "date": ddmm(v.get("date")),
+        })
+
+    F["stocks"] = []
+    for t in portfolio:
+        s = stocks.get(t)
+        if not s or not s.get("px", {}).get("last"):
+            continue
+        px = s["px"]
+        cur = "₩" if t == "000660" else "$"
+        hi = (s.get("w52") or [None, None])[1]
+        r = research.get(t, {})
+        tg = (r.get("targets") or {}).get("mean")
+        e = r.get("earnings") or {}
+        row = {
+            "ticker": t, "price": f"{cur}{f2(px['last'])}" if cur == "₩" else f"{f2(px['last'])}$",
+            "d1": sp(px.get("d1") or 0), "week": sp(pct(px["last"], px.get("w")) or 0),
+            "date": ddmm(s.get("pxDate")), "from_52w_high": sp(pct(px["last"], hi) or 0),
+        }
+        if tg:
+            row["target_mean"] = f2(tg)
+            row["upside_to_target"] = sp(pct(tg, px["last"]) or 0)
+        if e.get("next"):
+            row["next_earnings"] = e["next"]
+        if e.get("history"):
+            h = e["history"][0]
+            row["last_earnings"] = {"date": h[0], "eps_est": h[1], "eps_rep": h[2], "surprise_pct": h[3]}
+        F["stocks"].append(row)
+
+    def d1v(r):
+        return float(r["d1"].rstrip("%"))
+    srt = sorted(F["stocks"], key=d1v)
+    F["top_gainers"] = [r["ticker"] for r in srt[::-1][:4]]
+    F["top_losers"] = [r["ticker"] for r in srt[:4]]
+
+    # דוחות קרובים (7 ימים) ודוחות שפורסמו לאחרונה (4 ימים)
+    up, rec = [], []
+    for r in F["stocks"]:
+        try:
+            if r.get("next_earnings"):
+                d = dt.datetime.strptime(r["next_earnings"], "%d.%m.%Y").date()
+                if 0 <= (d - now.date()).days <= 7:
+                    up.append({"ticker": r["ticker"], "date": r["next_earnings"]})
+            le = r.get("last_earnings")
+            if le:
+                d = dt.datetime.strptime(le["date"], "%d.%m.%Y").date()
+                if 0 <= (now.date() - d).days <= 4:
+                    rec.append({"ticker": r["ticker"], **le})
+        except ValueError:
+            pass
+    F["earnings_next_7d"] = up
+    F["earnings_recent"] = rec
+
+    usd = fx.get("USDILS", {}).get("px", {})
+    if usd.get("last"):
+        F["usd_ils"] = {"last": f"{usd['last']:.2f}", "d1": sp(usd.get("d1") or 0)}
+    try:
+        ten = [c for c in rates["us"]["curve"] if c["col"] == "10 Yr"][0]
+        F["us10y"] = {"yield": f"{ten['y']:.2f}%", "week_bp": ten.get("w_bp"), "date": ddmm(rates["us"]["date"])}
+    except Exception:
+        pass
+
+    # חדשות: היומיים האחרונים מהאתרים המותרים, ועוד חדשות לפי מניה
+    news = []
+    for d in hot[:2]:
+        for it in d.get("items", [])[:10]:
+            news.append({"date": ddmm(d.get("date")), "title": it.get("he") or it.get("title"),
+                         "title_en": it.get("title"), "source": it.get("src"), "link": it.get("link")})
+    F["news"] = news
+    tn = []
+    cutoff = now.date() - dt.timedelta(days=2)
+    for t, r in research.items():
+        for n in (r.get("news") or [])[:2]:
+            try:
+                if dt.datetime.strptime(n[0], "%d.%m.%Y").date() >= cutoff:
+                    tn.append({"ticker": t, "date": ddmm(n[0]), "title": n[2], "source": n[3]})
+            except (ValueError, IndexError):
+                pass
+    F["ticker_news"] = tn[:30]
+    return F
+
+
+# ---------------------------------------------------------------- מודל
+PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מחקר מניות פרטי. התאריך היום: {today} (יום {weekday}); סוג התדריך: {session_he}.
+להלן חבילת העובדות (JSON). זה המקור היחיד שמותר להשתמש בו.
+
+<facts>
+{facts}
+</facts>
+
+כללים מחייבים:
+1. כל מספר שאתה כותב (מחיר, אחוז, תאריך, סכום) חייב להופיע בעובדות בדיוק כפי שהוא כתוב שם. אל תעגל, אל תחשב ואל תמציא מספרים.
+2. אל תוסיף עובדות, אירועים או הסברים שאינם בעובדות, גם אם אתה "יודע" אותם. אם אין מידע — אל תכתוב.
+3. בכל נקודה ציין בסוגריים את המקור: לחדשות — שם האתר (שדה source); למחירים ומדדים — (נתוני שוק).
+4. בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
+5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק.
+6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
+
+החזר JSON בלבד, בלי טקסט נוסף, במבנה:
+{{"headline": "...", "points": [["כותרת נקודה", "טקסט"], ...], "market_note": "..."}}"""
+
+
+def call_model(prompt, key, model):
+    body = json.dumps({"model": model, "max_tokens": 3000, "temperature": 0.2,
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        res = json.loads(r.read())
+    text = "".join(c.get("text", "") for c in res.get("content", []))
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("no JSON in model output")
+    return json.loads(m.group(0)), res.get("usage", {})
+
+
+# ---------------------------------------------------------------- בדיקה
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def norm(n):
+    n = n.replace(",", "")
+    if "." in n:
+        n = n.rstrip("0").rstrip(".")
+    return n
+
+
+def allowed_numbers(F):
+    s = json.dumps(F, ensure_ascii=False)
+    ok = {norm(x) for x in NUM.findall(s)}
+    for x in list(ok):  # תאריכים: 27.11.2026 -> גם 27.11, 27, 11
+        ok.update(norm(p) for p in x.split("."))
+    ok.update(str(i) for i in range(0, 13))  # מספור וכמויות קטנות
+    ok.update({"500", "100", "35", "50", "2000", "10", "2026", "2027"})  # שמות מדדים ושנים
+    return ok
+
+
+def validate(out, F):
+    errs = []
+    if not isinstance(out, dict) or not out.get("headline") or not isinstance(out.get("points"), list):
+        return ["מבנה JSON שגוי"]
+    pts = out["points"]
+    if not 3 <= len(pts) <= 8:
+        errs.append(f"מספר נקודות {len(pts)} (צריך 3–8)")
+    if len(out["headline"]) > 400:
+        errs.append("כותרת ארוכה מדי")
+    ok = allowed_numbers(F)
+    texts = [("כותרת", out["headline"]), ("מילה על השוק", out.get("market_note", ""))]
+    for i, p in enumerate(pts):
+        if not (isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p)):
+            errs.append(f"נקודה {i+1} במבנה שגוי")
+            continue
+        texts.append((f"נקודה {i+1}", p[0] + " " + p[1]))
+        if "(" not in p[1]:
+            errs.append(f"נקודה {i+1} בלי מקור בסוגריים")
+    for where, t in texts:
+        bad = sorted({n for n in NUM.findall(t) if norm(n) not in ok})
+        if bad:
+            errs.append(f"{where}: מספרים שאינם בעובדות: {', '.join(bad)}")
+        low = t.lower()
+        for f in FORBIDDEN:
+            if f in low:
+                errs.append(f"{where}: ביטוי אסור '{f}'")
+        if re.search(r"[A-Za-z]{25,}", t):
+            errs.append(f"{where}: קטע ארוך באנגלית")
+    if not (60 <= len(out.get("market_note", "")) <= 1200):
+        errs.append("אורך 'מילה על השוק' לא סביר")
+    return errs
+
+
+# ---------------------------------------------------------------- תבנית (בלי מודל)
+def template(F):
+    I = {i["id"]: i for i in F["indices"]}
+    us = [I[k] for k in ("SPX", "COMP", "DJI", "SOX") if k in I]
+    asia = [I[k] for k in ("KOSPI", "TWII", "N225", "TA35") if k in I]
+    S = {r["ticker"]: r for r in F["stocks"]}
+    head = f"{F['weekday']} {ddmm(F['today'])} — " + ", ".join(f"{i['name']} {i['d1']}" for i in us[:3])
+    if asia:
+        head += "; " + ", ".join(f"{i['name']} {i['d1']}" for i in asia[:2])
+    head += "."
+    pts = []
+    if us:
+        pts.append([f"הסגירה בארה״ב — {us[0]['date']}",
+                    "; ".join(f"{i['name']} {i['last']} ({i['d1']}, בשבוע {i['week']})" for i in us) + " (נתוני שוק)."])
+    if asia:
+        pts.append(["אסיה וישראל", "; ".join(f"{i['name']} {i['last']} ({i['d1']}, {i['date']})" for i in asia) + " (נתוני שוק)."])
+    g = [S[t] for t in F["top_gainers"]]
+    l = [S[t] for t in F["top_losers"]]
+    l = [r for r in l if r["d1"].startswith("-")]
+    txt = "החזקות: " + ", ".join(f"{r['ticker']} {r['d1']}" for r in g)
+    txt += (". החלשות: " + ", ".join(f"{r['ticker']} {r['d1']}" for r in l)) if l else ". אין מניות בירידה"
+    pts.append(["הבולטות בתיק", txt + " (נתוני שוק)."])
+    if F["earnings_recent"]:
+        pts.append(["דוחות שפורסמו", "; ".join(
+            f"{e['ticker']} ({e['date']}): רווח למניה {e['eps_rep']} מול צפי {e['eps_est']}" for e in F["earnings_recent"])
+            + " (יאהו פייננס)."])
+    if F["earnings_next_7d"]:
+        pts.append(["דוחות בשבוע הקרוב", ", ".join(f"{e['ticker']} — {ddmm(e['date'])}" for e in F["earnings_next_7d"])
+                    + " (יאהו פייננס)."])
+    for n in F["news"][:3]:
+        pts.append([f"חדשות — {n['source']}", f"{n['title']} ({n['source']}, {n['date']})."])
+    note = (f"נכון ל-{F['today']}: " + ", ".join(f"{i['name']} {i['d1']}" for i in us[:2])
+            + ". המניות הבולטות בתיק: " + ", ".join(f"{r['ticker']} {r['d1']}" for r in g[:2])
+            + (("; בצד השני " + ", ".join(f"{r['ticker']} {r['d1']}" for r in l[:2])) if l else "") + ".")
+    if F["earnings_next_7d"]:
+        note += " השבוע מתפרסמים דוחות של " + ", ".join(e["ticker"] for e in F["earnings_next_7d"]) + "."
+    return {"headline": head, "points": pts[:8], "market_note": note}
+
+
+# ---------------------------------------------------------------- טבלת מחירים
+def prices_table(old_rows, F):
+    S = {r["ticker"]: r for r in F["stocks"]}
+    rows = []
+    for old in old_rows:
+        t = old[0]
+        r = S.get(t)
+        if not r:
+            rows.append(old)
+            continue
+        new = list(old)
+        new[1] = f"{r['price']} ({r['d1']})"
+        new[2] = r["date"] + (" (תעודת מניה אמריקאית)" if t == "TSM" else "")
+        if r.get("target_mean"):
+            new[5] = (f"₩{r['target_mean']}" if t == "000660" else f"{r['target_mean']}$") + " (קונצנזוס יאהו)"
+        new[6] = f"{float(r['from_52w_high'].rstrip('%')):.1f}%"
+        rows.append(new)
+    return rows
+
+
+# ---------------------------------------------------------------- ראשי
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["draft", "live"], default="draft")
+    ap.add_argument("--model", default=os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")
+    ap.add_argument("--fake-output", help="לבדיקה: קובץ JSON במקום קריאה למודל")
+    a = ap.parse_args()
+
+    now = dt.datetime.now(IL)
+    F = build_facts(now)
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    log = {"generated": now.isoformat(timespec="minutes"), "model": a.model, "attempts": []}
+    out = None
+    if key or a.fake_output:
+        prompt = PROMPT.format(today=F["today"], weekday=F["weekday"],
+                               session_he="בוקר" if F["session"] == "morning" else "סגירה",
+                               facts=json.dumps(F, ensure_ascii=False, indent=0))
+        for attempt in range(2):
+            try:
+                if a.fake_output:
+                    cand, usage = json.loads(pathlib.Path(a.fake_output).read_text(encoding="utf-8")), {}
+                else:
+                    cand, usage = call_model(prompt, key, a.model)
+                errs = validate(cand, F)
+                log["attempts"].append({"errors": errs, "usage": usage})
+                if not errs:
+                    out = cand
+                    break
+                prompt += ("\n\nהטיוטה הקודמת נפסלה בבדיקה האוטומטית מהסיבות הבאות. תקן והחזר JSON מלא:\n- "
+                           + "\n- ".join(errs) + "\n\nהטיוטה:\n" + json.dumps(cand, ensure_ascii=False))
+            except Exception as e:  # רשת, מפתח, JSON
+                log["attempts"].append({"errors": [f"{type(e).__name__}: {e}"]})
+                if "HTTP Error 4" in str(e):
+                    break
+    else:
+        log["attempts"].append({"errors": ["אין ANTHROPIC_API_KEY — תבנית"]})
+    log["source"] = "model" if out else "template"
+    if not out:
+        out = template(F)
+        log["template_errors"] = validate(out, F)
+
+    old = load("content/site/brief.json")
+    brief = {"date": F["today"], "headline": out["headline"], "points": out["points"],
+             "prices": prices_table(old.get("prices", []), F), "auto": log["source"]}
+    I = {i["id"]: i for i in F["indices"]}
+    status = " · ".join(x for x in [
+        f"מדדי ארה״ב: סגירה {I['SPX']['date']}" if "SPX" in I else "",
+        f"אסיה: {I['KOSPI']['date']}" if "KOSPI" in I else "",
+        f"חדשות: {F['news'][0]['date']}" if F["news"] else ""] if x)
+    note = f"<p><b>מילה על השוק — {F['today']}.</b> {html.escape(out['market_note'])}</p>"
+
+    draft = {"log": log, "brief": brief, "MARKET_NOTE": note, "statusNote": status}
+    (ROOT / "data/brief_draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"source": log["source"], "attempts": log["attempts"]}, ensure_ascii=False))
+
+    if a.mode == "live":
+        (ROOT / "content/site/brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
+        meta = load("content/site/meta.json")
+        meta.update({"MARKET_NOTE": note, "statusNote": status, "updated": F["today"]})
+        (ROOT / "content/site/meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("live: content/site/brief.json + meta.json עודכנו")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
