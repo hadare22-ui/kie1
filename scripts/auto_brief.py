@@ -20,6 +20,7 @@ import os
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -185,13 +186,27 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 {{"headline": "...", "points": [["כותרת נקודה", "טקסט"], ...], "market_note": "..."}}"""
 
 
-def call_model(prompt, key, model):
-    body = json.dumps({"model": model, "max_tokens": 3000, "temperature": 0.2,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+def _post(payload, key):
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode(), headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        res = json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:  # שומרים את גוף השגיאה — בלעדיו אי אפשר לדעת מה נכשל
+        raise RuntimeError(f"API {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
+
+
+def call_model(prompt, key, model):
+    payload = {"model": model, "max_tokens": 3000, "temperature": 0.2,
+               "messages": [{"role": "user", "content": prompt}]}
+    try:
+        res = _post(payload, key)
+    except RuntimeError as e:
+        if "API 400" not in str(e):
+            raise
+        payload.pop("temperature")  # חלק מהמודלים החדשים לא מקבלים temperature
+        print(f"retry without temperature after: {e}", file=sys.stderr)
+        res = _post(payload, key)
     text = "".join(c.get("text", "") for c in res.get("content", []))
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
@@ -344,7 +359,7 @@ def main():
                            + "\n- ".join(errs) + "\n\nהטיוטה:\n" + json.dumps(cand, ensure_ascii=False))
             except Exception as e:  # רשת, מפתח, JSON
                 log["attempts"].append({"errors": [f"{type(e).__name__}: {e}"]})
-                if "HTTP Error 4" in str(e):
+                if "API 4" in str(e):
                     break
     else:
         log["attempts"].append({"errors": ["אין ANTHROPIC_API_KEY — תבנית"]})
