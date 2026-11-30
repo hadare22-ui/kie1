@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["scripts/collect_news.py", ".github/workflows/news.yml"]
-  schedule:
-    - cron: "23 * * * *"
+  # התזמון מגיע מ-kie1-cron (Cloudflare). אין תזמון גיבוי של GitHub — הוא כפל ריצות ודקות חיוב.
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -17,9 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 scripts/collect_news.py data/hotnews.json
       - name: Commit
+        id: commit
         run: |
           git config user.name "kie1-data-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -28,7 +28,9 @@ jobs:
           git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -X theirs origin main  # בהתנגשות ב-data/ החדשות של הריצה הזו גוברות
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/deploy
+        if: steps.commit.outputs.changed == 'true'
         with:
           cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLODEFLARE }}
           cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLODEFLAREID }}

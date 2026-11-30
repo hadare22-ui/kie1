@@ -108,9 +108,12 @@ def collect(now):
                 if len(picked) >= per_q:
                     break
             q_cache[q] = picked
-            time.sleep(0.3)
         return q_cache[q]
 
+    from concurrent.futures import ThreadPoolExecutor
+    qs = sorted({r["q"] for lst in rel.get("related", {}).values() for r in lst} | {th["q"] for th in rel.get("themes", [])})
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(search, qs))
     for t, lst in rel.get("related", {}).items():
         for r in lst:
             for x in search(r["q"]):
@@ -140,16 +143,23 @@ PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לא�
 def process(items, names, key, model, log):
     cache = load("data/news_ai_cache.json", {})
     todo = [x for x in items.values() if x["id"] not in cache]
-    for i in range(0, len(todo), 25):
-        batch = todo[i:i + 25]
+    batches = [todo[i:i + 25] for i in range(0, len(todo), 25)]
+
+    def run(batch):
         payload = [{"id": x["id"], "company": names.get(x["t"], x["t"]), "relation": x["rel"], "title": x["title"], "source": x["src"]}
                    for x in batch]
         try:
-            out, usage = ask_json(PROMPT_ITEMS.format(items=json.dumps(payload, ensure_ascii=False)), key, model)
-            log["usage"].append(usage)
+            return batch, ask_json(PROMPT_ITEMS.format(items=json.dumps(payload, ensure_ascii=False)), key, model), None
         except Exception as e:  # noqa: BLE001
-            log["errors"].append(f"items batch {i}: {e}")
+            return batch, (None, None), e
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        results = list(ex.map(run, batches))
+    for bi, (batch, (out, usage), err) in enumerate(results):
+        if err:
+            log["errors"].append(f"items batch {bi}: {err}")
             continue
+        log["usage"].append(usage)
         by = {x["id"]: x for x in batch}
         for o in out if isinstance(out, list) else []:
             x = by.get(str(o.get("id")))

@@ -2,6 +2,7 @@
 """10 החדשות הכלכליות החמות לכל יום ב-10 הימים האחרונים -> data/hotnews.json.
 מקור: Google News RSS (שאילתות לפי יום) + פידים ישירים — ונשארות רק ידיעות מהאתרים המוגדרים (ALLOWED).
 "חם" = מספר האתרים השונים שמדווחים על אותו נושא באותו יום (+ בונוס למניות התיק). רץ כל שעה ב-GitHub Actions."""
+import os
 import datetime as dt, email.utils, html, json, pathlib, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -16,9 +17,23 @@ _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "
 ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
 ALLOWED_SUB = [x.lower() for x in _SRC["contains"]]
 
+def _sub(a, s):
+    # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest" (אתר אחר)
+    return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
+
+
 def allowed(src):
     s = (src or "").strip().lower()
-    return s in ALLOWED_EXACT or any(a in s for a in ALLOWED_SUB)
+    return s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)
+
+
+def family(src):
+    """אותו בית מדיה בגרסאות שונות (Yahoo Finance UK / Yahoo! Finance Canada) — משפחה אחת."""
+    w = [x for x in re.sub(r"[^a-z\u0590-\u05ff ]", "", (src or "").lower()).split() if x not in ("the", "bnn")]
+    return w[0] if w else ""
+
+
+MAX_PER_SOURCE = 3  # ביום — כדי שמקור אחד לא ישלוט ב-10 החדשות
 
 PORT = ["מיקרוסופט","אנבידיה","ברודקום","TSMC","קוואלקום","ורטיב","רובינהוד","סנדיסק","הייניקס","מיקרון","אלפבית","גוגל","אמזון","פלנטיר","מרוול","IBM","אנתרופיק","קורוויב","נביוס",
         "Microsoft","Nvidia","Broadcom","Qualcomm","Constellation","Bloom Energy","Vertiv","SoFi","Robinhood","Ondas","SanDisk","Hynix","Micron","Alphabet","Google","Amazon","Palantir","Marvell","Anthropic","CoreWeave","Nebius"]
@@ -72,7 +87,15 @@ def top10(items):
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
         return len(c["srcs"]) * 2 + c["n"] * 0.3 + (1.5 if port else 0)
-    best = sorted(clusters, key=score, reverse=True)[:10]
+    best, per = [], {}
+    for c in sorted(clusters, key=score, reverse=True):
+        f = family(c["lead"]["src"])
+        if per.get(f, 0) >= MAX_PER_SOURCE:
+            continue
+        per[f] = per.get(f, 0) + 1
+        best.append(c)
+        if len(best) == 10:
+            break
     res = []
     for c in best:
         L = c["lead"]; he = bool(re.search(r"[֐-׿]", L["title"]))
@@ -84,7 +107,17 @@ def top10(items):
 def main(out="data/hotnews.json"):
     today = dt.datetime.now(TZ).date()
     days = [today - dt.timedelta(days=i) for i in range(10)]
-    jobs = [(q, d, True) for d in days for q in Q_HE] + [(q, d, False) for d in days for q in Q_EN]
+    # ימים קודמים לא משתנים: נאספים מחדש רק היום ואתמול; השאר נשמרים מהקובץ הקיים (חוסך ~80% מהבקשות ומזמן הריצה).
+    # ריצה מלאה: אם אין קובץ, או ב-07:xx (פעם ביום).
+    keep = {}
+    try:
+        old = json.loads(pathlib.Path(out).read_text(encoding="utf-8"))
+        keep = {r["date"]: r["items"] for r in old.get("days", [])}
+    except Exception:  # noqa: BLE001
+        pass
+    full = not keep or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
+    fetch_days = days if full else days[:2]
+    jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
     by_day = {d: [] for d in days}; fails = 0
     with ThreadPoolExecutor(8) as ex:
         for (q, d, he), res in zip(jobs, ex.map(lambda j: (lambda: gnews(*j)), jobs)):
@@ -96,8 +129,13 @@ def main(out="data/hotnews.json"):
             for i in parse(get(url), src):
                 if i["t"].date() in by_day: by_day[i["t"].date()].append(i)
         except Exception: fails += 1
+    def day_items(d):
+        k = d.strftime("%d.%m.%Y")
+        if d in fetch_days:
+            return top10(by_day[d]) or keep.get(k, [])
+        return keep.get(k) or top10(by_day[d])
     result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
-              "days": [{"date": d.strftime("%d.%m.%Y"), "items": top10(by_day[d])} for d in days if by_day[d]]}
+              "days": [{"date": d.strftime("%d.%m.%Y"), "items": it} for d in days for it in [day_items(d)] if it]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
         print("FAIL: no news collected", fails, file=sys.stderr); return 1
     pathlib.Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

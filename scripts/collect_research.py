@@ -316,7 +316,9 @@ def allowed_fn():
     s = load("config/sources.json")
     exact = {x.lower() for x in s["exact"]}
     contains = [x.lower() for x in s["contains"]]
-    return lambda src: (src or "").strip().lower() in exact or any(a in (src or "").lower() for a in contains)
+    def sub(a, s):  # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest"
+        return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
+    return lambda src: (src or "").strip().lower() in exact or any(sub(a, (src or "").lower()) for a in contains)
 
 
 def tag(block, t):

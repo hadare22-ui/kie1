@@ -39,6 +39,9 @@ export default {
   async scheduled(event, env) {
     // כל שעה (דקה 23): 10 החדשות החמות
     if (event.cron === '23 * * * *') {
+      // 07:23–23:23 שעון ישראל בלבד. בלילה אין צורך — הריצה של 07:23 אוספת גם את הלילה (חוסך ~7 ריצות ביום).
+      const h = Number(israelNow(new Date(event.scheduledTime)).hhmm.slice(0, 2));
+      if (h < 7) { console.log('skip night news', h); return; }
       await dispatch(env, 'hourly news', 'news.yml');
       return;
     }
