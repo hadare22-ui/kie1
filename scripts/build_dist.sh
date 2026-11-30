@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 python3 scripts/make_manifest.py
 rm -rf dist && mkdir -p dist
 cp site/index.html dist/index.html
+cp site/manifest.webmanifest site/sw.js dist/
+cp -r site/app dist/app
 cp -r content dist/content
 cp -r data dist/data
 find dist -name .gitkeep -delete
