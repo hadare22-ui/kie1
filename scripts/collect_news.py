@@ -16,9 +16,23 @@ _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "
 ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
 ALLOWED_SUB = [x.lower() for x in _SRC["contains"]]
 
+def _sub(a, s):
+    # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest" (אתר אחר)
+    return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
+
+
 def allowed(src):
     s = (src or "").strip().lower()
-    return s in ALLOWED_EXACT or any(a in s for a in ALLOWED_SUB)
+    return s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)
+
+
+def family(src):
+    """אותו בית מדיה בגרסאות שונות (Yahoo Finance UK / Yahoo! Finance Canada) — משפחה אחת."""
+    w = [x for x in re.sub(r"[^a-z\u0590-\u05ff ]", "", (src or "").lower()).split() if x not in ("the", "bnn")]
+    return w[0] if w else ""
+
+
+MAX_PER_SOURCE = 3  # ביום — כדי שמקור אחד לא ישלוט ב-10 החדשות
 
 PORT = ["מיקרוסופט","אנבידיה","ברודקום","TSMC","קוואלקום","ורטיב","רובינהוד","סנדיסק","הייניקס","מיקרון","אלפבית","גוגל","אמזון","פלנטיר","מרוול","IBM","אנתרופיק","קורוויב","נביוס",
         "Microsoft","Nvidia","Broadcom","Qualcomm","Constellation","Bloom Energy","Vertiv","SoFi","Robinhood","Ondas","SanDisk","Hynix","Micron","Alphabet","Google","Amazon","Palantir","Marvell","Anthropic","CoreWeave","Nebius"]
@@ -72,7 +86,15 @@ def top10(items):
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
         return len(c["srcs"]) * 2 + c["n"] * 0.3 + (1.5 if port else 0)
-    best = sorted(clusters, key=score, reverse=True)[:10]
+    best, per = [], {}
+    for c in sorted(clusters, key=score, reverse=True):
+        f = family(c["lead"]["src"])
+        if per.get(f, 0) >= MAX_PER_SOURCE:
+            continue
+        per[f] = per.get(f, 0) + 1
+        best.append(c)
+        if len(best) == 10:
+            break
     res = []
     for c in best:
         L = c["lead"]; he = bool(re.search(r"[֐-׿]", L["title"]))

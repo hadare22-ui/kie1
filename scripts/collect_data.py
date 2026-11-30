@@ -69,9 +69,26 @@ def dmy(d):
 def history(symbol, period="2y"):
     import yfinance as yf
 
-    h = yf.Ticker(symbol).history(period=period, interval="1d", auto_adjust=False, actions=False)
+    tk = yf.Ticker(symbol)
+    h = tk.history(period=period, interval="1d", auto_adjust=False, actions=False)
     if h is None or h.empty:
         raise CollectError(f"{symbol}: אין נתונים")
+    # יאהו מחזירה לפעמים את יום המסחר האחרון עם פתיחה אבל בלי סגירה (נמדד 30.11: קוספי, ניקיי, הייניקס; וכך SNDK).
+    # במקרה כזה — הסגירה מהמחיר האחרון בציטוט (fast_info), כדי שהיום לא ייעלם.
+    last_close = None
+    if len(h) and not math.isfinite(float(h["Close"].iloc[-1] if h["Close"].iloc[-1] is not None else float("nan"))) \
+            and math.isfinite(float(h["Open"].iloc[-1] if h["Open"].iloc[-1] is not None else float("nan"))):
+        try:
+            lp = float(tk.fast_info["lastPrice"])
+            if math.isfinite(lp) and lp > 0:
+                last_close = (h.index[-1], lp)
+        except Exception:  # noqa: BLE001
+            pass
+    if last_close:
+        h.loc[last_close[0], "Close"] = last_close[1]
+        h.loc[last_close[0], "High"] = max(float(h.loc[last_close[0], "High"] or 0), last_close[1])
+        lo = h.loc[last_close[0], "Low"]
+        h.loc[last_close[0], "Low"] = min(float(lo), last_close[1]) if lo is not None and math.isfinite(float(lo)) else last_close[1]
     # אחרי פיצול יאהו מחזירה לפעמים ימים עם סגירה אבל בלי פתיחה/גבוה/נמוך — לא לזרוק אותם (כך SNDK נתקעה ב-19.11)
     h = h.dropna(subset=["Close"])
     for col in ("Open", "High", "Low"):

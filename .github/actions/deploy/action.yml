@@ -22,5 +22,5 @@ runs:
           exit 0
         fi
         # יוצר את הפרויקט בפעם הראשונה (אם כבר קיים — ממשיכים)
-        npx --yes wrangler@3 pages project create "${{ inputs.cf_project }}" --production-branch main || true
+        npx --yes wrangler@3 pages project create "${{ inputs.cf_project }}" --production-branch main >/dev/null 2>&1 || true  # קיים כבר — שקט
         npx --yes wrangler@3 pages deploy dist --project-name "${{ inputs.cf_project }}" --branch main --commit-dirty=true
