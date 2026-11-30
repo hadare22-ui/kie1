@@ -1,8 +1,7 @@
 {
- "generated": "2026-11-30T14:02+02:00",
+ "generated": "2026-11-30T14:06+02:00",
  "ok": false,
  "issues": [
-  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"HTTPError: HTTP Error 400: Bad Request\"]}]",
   "עמודים שלא עודכנו מעל 8 ימים: macro (13)"
  ],
  "info": {
@@ -11,9 +10,9 @@
   "age_h_fx": 0.0,
   "age_h_rates": 0.0,
   "age_h_research": 0.0,
-  "age_h_hotnews": 0.8,
+  "age_h_hotnews": 0.1,
   "news_days": 10,
-  "brief_source": "template",
+  "brief_source": "model",
   "content_bonds_days": 0,
   "content_brief_days": 0,
   "content_events_days": 0,
