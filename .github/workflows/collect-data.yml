@@ -36,6 +36,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ALERT_MENTION: ${{ vars.ALERT_MENTION || '@hadare22-ui' }}
         run: python3 scripts/alerts.py || echo "::warning::alerts failed"
+      # חדשות אוטומטיות (שלב 4): לכל חברה (data/company_news.json) ועמוד החדשות (vars.AUTO_NEWS: draft / live).
+      - name: News — per company + main page — non-blocking
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: |
+          python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}" || echo "::warning::news_ai failed — keeping previous news"
+          python3 scripts/make_manifest.py
       # תדריך אוטומטי (שלב 3). vars.AUTO_BRIEF: draft (ברירת מחדל — רק data/brief_draft.json) או live (גם content/site).
       - name: Auto brief — non-blocking
         env:
@@ -45,10 +53,10 @@ jobs:
       - name: Health report (data/health.json)
         run: python3 scripts/qa_check.py || true
       - uses: actions/setup-node@v4
-        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF)
+        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF) || contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_NEWS)
         with: {node-version: "22"}
-      - name: Verify render before publishing the brief (live only)
-        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF)
+      - name: Verify render before publishing the brief / news (live only)
+        if: contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_BRIEF) || contains(fromJSON('["live","Live","LIVE"]'), vars.AUTO_NEWS)
         run: |
           python3 scripts/make_manifest.py
           npm i --no-save playwright@1 && npx playwright install --with-deps chromium
@@ -62,7 +70,7 @@ jobs:
         run: |
           git config user.name "kie1-data-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ content/site/brief.json content/site/meta.json
+          git add -A data/ content/site/brief.json content/site/meta.json content/site/newsmeta.json content/news/ content/manifest.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"  # התנגשות ב-data/ (שתי ריצות חופפות): הנתונים של הריצה הזו, החדשים, גוברים

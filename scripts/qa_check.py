@@ -31,7 +31,7 @@ def age_h(iso):
 
 
 # טריות data/ (בסופ"ש אין איסוף ערב, לכן סף 40 שעות; חדשות כל שעה)
-for f, lim in [("stocks", 40), ("indices", 40), ("fx", 40), ("rates", 40), ("research", 40), ("hotnews", 3)]:
+for f, lim in [("stocks", 40), ("indices", 40), ("fx", 40), ("rates", 40), ("research", 40), ("company_news", 40), ("hotnews", 3)]:
     d = load(f"data/{f}.json")
     a = age_h(d.get("generated", ""))
     info[f"age_h_{f}"] = a
@@ -56,6 +56,12 @@ for d in hot[:3]:
     if len(d.get("items", [])) < 10:
         issues.append(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
 
+nd = load("data/news_draft.json")
+if nd:
+    lg = nd.get("log", {})
+    info["news_items"], info["news_main"], info["news_rejected"] = lg.get("items"), lg.get("main_items"), lg.get("rejected")
+    if lg.get("errors"):
+        issues.append("חדשות אוטומטיות: " + "; ".join(lg["errors"])[:300])
 bd = load("data/brief_draft.json")
 if bd:
     info["brief_source"] = bd.get("log", {}).get("source")
