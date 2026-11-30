@@ -191,6 +191,7 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 5. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
 6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
 
+בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב) ולא במירכאות ".
 החזר JSON בלבד, בלי טקסט נוסף, במבנה:
 {{"headline": "...", "points": [["כותרת נקודה", "טקסט"], ...], "market_note": "..."}}"""
 
@@ -205,22 +206,43 @@ def _post(payload, key):
         raise RuntimeError(f"API {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
 
 
-def call_model(prompt, key, model):
-    payload = {"model": model, "max_tokens": 3000, "temperature": 0.2,
-               "messages": [{"role": "user", "content": prompt}]}
-    try:
-        res = _post(payload, key)
-    except RuntimeError as e:
-        if "API 400" not in str(e):
-            raise
-        payload.pop("temperature")  # חלק מהמודלים החדשים לא מקבלים temperature
-        print(f"retry without temperature after: {e}", file=sys.stderr)
-        res = _post(payload, key)
-    text = "".join(c.get("text", "") for c in res.get("content", []))
-    m = re.search(r"\{.*\}", text, re.S)
+def ask(payload, key):
+    """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
+    payload = dict(payload, thinking={"type": "disabled"})
+    for _ in range(3):
+        try:
+            return _post(payload, key)
+        except RuntimeError as e:
+            msg = str(e)
+            if "API 400" not in msg:
+                raise
+            dropped = [k for k in ("thinking", "temperature") if k in payload and k in msg]
+            dropped = dropped or [k for k in ("thinking", "temperature") if k in payload][:1]
+            if not dropped:
+                raise
+            for k in dropped:
+                payload.pop(k)
+            print(f"retry without {dropped} after: {msg[:200]}", file=sys.stderr)
+    return _post(payload, key)
+
+
+def parse_json(text):
+    """JSON מתוך תשובת המודל; מתקן מירכאות בקיצורים עבריים (מנכ"ל → מנכ״ל) ששוברות את הפורמט."""
+    m = re.search(r"[\[{][\s\S]*[\]}]", text)
     if not m:
         raise ValueError("no JSON in model output")
-    return json.loads(m.group(0)), res.get("usage", {})
+    s = m.group(0)
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        return json.loads(re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", s))
+
+
+def call_model(prompt, key, model):
+    res = ask({"model": model, "max_tokens": 6000, "temperature": 0.2,
+               "messages": [{"role": "user", "content": prompt}]}, key)
+    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    return parse_json(text), res.get("usage", {})
 
 
 # ---------------------------------------------------------------- בדיקה
