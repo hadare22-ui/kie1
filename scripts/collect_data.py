@@ -196,9 +196,18 @@ def fix_stale(cfg, stocks):
     if not us:
         return []
     newest = max(last(t) for t in us)
+    # ימים שחסרים באמצע הסדרה (כך SNDK 20–27.11: היום האחרון קיים, הימים שלפניו לא) — מול מניית ייחוס
+    ref = max((t for t in us if last(t) == newest), key=lambda t: len(stocks[t].get("cd") or []))
+    recent = [c[0] for c in (stocks[ref].get("cd") or [])[-10:]]
+
+    def missing(t):
+        own = [c[0] for c in (stocks[t].get("cd") or [])]
+        rr = recent[recent.index(own[0]):] if own and own[0] in recent else recent  # מניה חדשה (הנפקה) — רק מהיום הראשון שלה
+        return [d for d in rr if d not in set(own)]
     warn = []
     for t in us:
-        if (newest - last(t)).days < 2:
+        gap = missing(t)
+        if (newest - last(t)).days < 2 and not gap:
             continue
         sym = cfg["portfolio"][t].get("symbol", t)
         try:
@@ -208,14 +217,17 @@ def fix_stale(cfg, stocks):
                 merged.update({r[0]: r for r in history(sym, period="1mo")})
             except CollectError:
                 pass
-            if (newest - max(merged)).days >= 2:  # הסדרה היומית עדיין תקועה — בונים את הימים החסרים משעתי
-                merged.update({r[0]: r for r in hourly_days(sym) if r[0] > max(merged)})
+            if gap or (newest - max(merged)).days >= 2:  # הסדרה היומית תקועה או חסרה — משלימים ימים משעתי
+                merged.update({r[0]: r for r in hourly_days(sym) if r[0] not in merged})
             rows = [merged[d] for d in sorted(merged)]
             stocks[t] = price_block(rows, cfg.get("candles_days", 66))
         except Exception as e:  # noqa: BLE001
             warn.append(f"{t}: ניסיון חוזר נכשל ({e})")
         if (newest - last(t)).days >= 2:
             warn.append(f"{t}: הנתונים נעצרו ב-{stocks[t]['pxDate']} (שאר המניות: {dmy(newest)})")
+        still = missing(t)
+        if still:
+            warn.append(f"{t}: חסרים ימים בסדרה: {', '.join(still)}")
     return warn
 
 
