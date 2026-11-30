@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "30.11.2026",
+ "eff": {
+  "MSFT": "-",
+  "AMZN": "-"
+ },
+ "impact": "מיקרוסופט ואמזון – רגולציה על יחידות הענן עלולה להגביל את פעילותן ולהכביד על מודל העסקי שלהן.",
+ "k": 2026113056,
+ "macro": "הרגולציה על ענקיות הטכנולוגיה מתהדקת, והשאלה אם שירותי הענן ייחשבו לשומרי סף ממשיכה להשפיע על התמחור בסקטור.",
+ "src": "Reuters",
+ "sum": "לפי מקורות שמסר Reuters, יחידות הענן של אמזון ומיקרוסופט עלולות להיכלל תחת כללי שומרי הסף החדשים והמחמירים על ענקיות הטכנולוגיה. מניית מיקרוסופט ירדה ב-1.15% ביום המסחר האחרון.",
+ "t": [
+  "MSFT",
+  "AMZN"
+ ],
+ "title": "יחידות הענן של אמזון ומיקרוסופט עשויות לכפוף לכללי שומרי הסף החדשים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeVRoZmNMcVJQSkF3VE1jcVRiRTVjQ2Q5NGhFQTBfVktLeU5iTWJ4WEk3d1d2aS01UXBqbzBKOEZFTExTOTktNmR0amhZR1NfRGFnSndWM3dKVFFZMXFfQVRzZlVOOEMzdGlqVUVUOGdPazlzRXF1a0JhUXJ0TEdVUzdvNEhEQzZEWUZlNDJQVTM5eEV6ak5Yd0ZMMFlmbmRaX1JHc3pwWmktSEdQMzdsX0xDODc5eTBuNlZfdjlZd2NQZUZ2bHFDNE93?oc=5",
+ "auto": true
+}
