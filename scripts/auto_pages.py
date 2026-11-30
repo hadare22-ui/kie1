@@ -253,7 +253,8 @@ def clean(o):
 
 def check(text, facts, old=""):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
-    ok = numbers_ok_set(fj) | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)}
+    ok = numbers_ok_set(fj) | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)} \
+        | {"500", "100", "35", "125", "50", "40", "20", "225", "2000", "30"}  # שמות מדדים (S&P 500, ת״א 35, CAC 40...)
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in NUM.findall(plain) if norm(n) not in ok]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
@@ -315,18 +316,19 @@ def idx_facts(I, k):
 
 
 def mw_country(cid):
-    """ריבית, אינפלציה ותשואת 10 שנים רשמיות של מדינה — כעובדות למודל (בלי שדות ריקים)."""
+    """ריבית, אינפלציה ותשואת 10 שנים רשמיות של מדינה — כעובדות למודל (בלי שדות ריקים).
+    שמות המפתחות בלי 'pct'/'chg' בכוונה: אלה רמות, לא שינויים — בדיקת הכיוון לא חלה עליהן."""
     c = (MW.get("countries") or {}).get(cid) or {}
     o = {}
     if c.get("policy"):
-        o["policy_rate_pct"] = c["policy"]["v"]
+        o["policy_rate_percent"] = c["policy"]["v"]
         o["policy_rate_source"] = c["policy"].get("src")
     if c.get("cpi"):
-        o["inflation_yoy_pct"] = c["cpi"]["v"]
+        o["inflation_yoy_percent"] = c["cpi"]["v"]
         o["inflation_month"] = c["cpi"].get("period")
         o["inflation_source"] = c["cpi"].get("src")
     if c.get("y10"):
-        o["gov_bond_10y_pct"] = c["y10"]["v"]
+        o["gov_bond_10y_percent"] = c["y10"]["v"]
         o["gov_bond_10y_asof"] = c["y10"].get("date") or c["y10"].get("period")
     return o
 

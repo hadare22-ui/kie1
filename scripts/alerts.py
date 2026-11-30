@@ -75,10 +75,15 @@ def main():
                 tg = (f", יעד {u[6]:g}$ לתעודה" if r.get("ud_src") else f", יעד {u[6]:g}") if u[6] else ""
                 add(f"ud:{t}:{u[0]}:{u[1]}", t, "rating",
                     f"{u[1]} {'שדרג' if u[4] == 'up' else 'הוריד'} את {n} מ-{u[2]} ל-{u[3]}{tg} ({u[0][:5]})")
+        buys = {}  # כמה קניות של אותו אדם באותו יום — התראה אחת עם הסכום
         for row in (r.get("ins") or {}).get("rows") or []:
-            if row[3] == "buy" and row[5] >= 1_000_000 and (today - d(row[0])).days <= 14:
-                add(f"ins:{t}:{row[0]}:{row[1]}", t, "insider",
-                    f"{row[1]} ({row[2]}) קנה מניות {n} בכ-{row[5] / 1e6:.1f} מיליון $ ({row[0][:5]})")
+            if row[3] == "buy" and (today - d(row[0])).days <= 14:
+                b = buys.setdefault((row[0], row[1]), [row[2], 0])
+                b[1] += row[5] or 0
+        for (day, who), (pos, tot) in buys.items():
+            if tot >= 1_000_000:
+                add(f"ins:{t}:{day}:{who}", t, "insider",
+                    f"{who} ({pos}) קנה מניות {n} בכ-{tot / 1e6:.1f} מיליון $ ({day[:5]})")
         e = (r.get("est") or {}).get("eps_y1") or {}
         if e.get("cur") is not None and e.get("d30") and abs(e["d30"]) >= 0.25:
             ch = (e["cur"] - e["d30"]) / abs(e["d30"]) * 100  # ערך מוחלט במכנה — נכון גם להפסד (צפי שלילי)
