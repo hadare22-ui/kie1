@@ -9,3 +9,7 @@ REPO = "hadare22-ui/kie1"
 # 23:05 ישראל → 21:05 / 20:05 UTC, ב'–ו'.   08:35 ישראל → 06:35 / 05:35 UTC, א'–ו'.
 [triggers]
 crons = ["5 20,21 * * MON-FRI", "35 5,6 * * SUN-FRI", "23 * * * *"]
+
+# לוגים נשמרים בלוח הבקרה של Cloudflare (Workers → kie1-cron → Logs)
+[observability]
+enabled = true

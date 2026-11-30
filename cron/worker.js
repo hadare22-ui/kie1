@@ -27,9 +27,13 @@ async function dispatch(env, reason, wf = 'collect-data.yml') {
     },
     body: JSON.stringify({ ref: 'main' }),
   });
-  if (!r.ok) throw new Error(`GitHub dispatch ${r.status}: ${await r.text()}`);
+  const body = await r.text();
+  LAST = { at: new Date().toISOString(), wf, reason, status: r.status, ok: r.ok, body: body.slice(0, 300) };
+  if (!r.ok) throw new Error(`GitHub dispatch ${r.status}: ${body}`);
   console.log(wf, 'dispatched:', reason);
+  return LAST;
 }
+let LAST = null; // תוצאת ההפעלה האחרונה (בזיכרון של המופע; לאבחון בלבד)
 
 export default {
   async scheduled(event, env) {
@@ -46,10 +50,18 @@ export default {
     }
     await dispatch(env, `${slot.hhmm} ${slot.why}`);
   },
-  // בדיקת חיים: GET מחזיר את השעה בישראל ואת המועדים
-  async fetch() {
+  // בדיקת חיים: GET מחזיר את השעה בישראל, המועדים ותוצאת ההפעלה האחרונה.
+  // /test — מפעיל עכשיו את איסוף החדשות (פעולה לא מזיקה) ומחזיר את קוד התשובה של GitHub, כדי לראות שגיאות.
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === '/test') {
+      let res;
+      try { res = await dispatch(env, 'manual test', 'news.yml'); } catch (e) { res = { error: String(e) }; }
+      res.token_present = Boolean(env.GH_TOKEN);
+      return new Response(JSON.stringify(res, null, 1), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+    }
     const now = israelNow(new Date());
-    return new Response(JSON.stringify({ ok: true, israel: now, slots: SLOTS }, null, 1), {
+    return new Response(JSON.stringify({ ok: true, israel: now, slots: SLOTS, last: LAST }, null, 1), {
       headers: { 'content-type': 'application/json; charset=utf-8' },
     });
   },
