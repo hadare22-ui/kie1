@@ -1,0 +1,48 @@
+name: branch-test
+# בדיקה זמנית של ענף claude/data-sources על שרתי GitHub (שם SEC ויאהו פתוחים). לא שומר, לא מפרסם, בלי מודל. יימחק לפני המיזוג.
+on:
+  push:
+    branches: ["claude/data-sources"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Seed live data from main
+        run: git checkout origin/main -- data content
+      - name: collect_data
+        run: python3 scripts/collect_data.py --out data
+      - name: collect_research
+        run: python3 scripts/collect_research.py --out data/research.json
+      - name: collect_13f (force refresh)
+        run: |
+          python3 - <<'EOF'
+          import json
+          p = "data/superinvestors.json"
+          d = json.load(open(p))
+          for f in d.get("funds", []):
+              f["acc"] = "force"
+          json.dump(d, open(p, "w"))
+          EOF
+          python3 scripts/collect_13f.py
+      - name: collect_macro
+        run: python3 scripts/collect_macro.py
+      - name: alerts
+        run: python3 scripts/alerts.py || true
+      - name: auto_pages (draft, no model)
+        run: python3 scripts/auto_pages.py --mode draft
+      - name: qa_check
+        run: python3 scripts/qa_check.py || true
+      - name: Report
+        run: python3 scripts/branch_report.py
