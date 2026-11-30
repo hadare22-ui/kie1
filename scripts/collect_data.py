@@ -72,7 +72,10 @@ def history(symbol, period="2y"):
     h = yf.Ticker(symbol).history(period=period, interval="1d", auto_adjust=False, actions=False)
     if h is None or h.empty:
         raise CollectError(f"{symbol}: אין נתונים")
-    h = h.dropna(subset=["Open", "High", "Low", "Close"])
+    # אחרי פיצול יאהו מחזירה לפעמים ימים עם סגירה אבל בלי פתיחה/גבוה/נמוך — לא לזרוק אותם (כך SNDK נתקעה ב-19.11)
+    h = h.dropna(subset=["Close"])
+    for col in ("Open", "High", "Low"):
+        h[col] = h[col].fillna(h["Close"])
     if h.empty:
         raise CollectError(f"{symbol}: אין שורות שלמות")
     rows = []
