@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "01.12.2026",
+ "eff": {
+  "MSFT": "+",
+  "CRWV": "+"
+ },
+ "impact": "מיקרוסופט וקורוויב עשויות להיות מושפעות ישירות מהגידול בהוצאות על תשתיות AI.",
+ "k": 2026120150,
+ "macro": "ההשקעות הענקיות בתשתיות AI ממשיכות להוות את אחד המנועים המרכזיים לשוק ההון.",
+ "src": "ביזפורטל",
+ "sum": "מודי׳ס צופה כי שענקיות הענן יוציאו כטריליון דולר על תשתיות AI בשנת 2027. הערכה זו מדגישה את היקף ההשקעות הצפוי בתחום בשנים הקרובות.",
+ "t": [
+  "MSFT",
+  "CRWV"
+ ],
+ "title": "מודי׳ס צופה שענקיות הענן יוציאו טריליון דולר על AI ב-2027",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9yMFdraG1helM3SThtNXgwQ3d5UDRBTHNwTWhmemFmcEJKRkZzbTBraGJQSkxtNXZtTlFxY3kyNnIxdHBfU0FIczZwbmNpMWdqeFhWQ0k1c2pLRHc5Q3pjVHMyVGtoYTBLeEgxa21lb1E?oc=5",
+ "auto": true
+}

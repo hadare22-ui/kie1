@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-01T08:38+02:00",
+ "generated": "2026-12-01T11:55+02:00",
  "ok": false,
  "issues": [
-  "חדשות 01.12.2026: רק 8 מתוך 10",
+  "חדשות אוטומטיות: main item rejected: רצף עסקאות לאנבידיה בישראל: 200 אלף מעבדים בהיקף של 30 מיליא ['2030,']",
   "סיכומים שבועיים: BE: rejected ['17']; AVGO: rejected ['47']; TSM: rejected ['20']; GOOG: rejected ['54']",
   "עמודי רקע — נפסלו: regions.asia.india.market: ['מספר שאינו במקורות: 04.12']"
  ],
@@ -13,20 +13,20 @@
   "age_h_rates": 0.0,
   "age_h_research": 0.0,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.2,
+  "age_h_hotnews": 0.5,
   "news_days": 10,
-  "news_items": 365,
-  "news_main": 6,
-  "news_rejected": 2,
+  "news_items": 348,
+  "news_main": 5,
+  "news_rejected": 0,
   "brief_source": "model",
   "content_bonds_days": 1,
   "content_brief_days": 0,
   "content_events_days": 0,
   "content_houses_days": 1,
   "content_macro_days": 1,
-  "content_regions_days": 1,
+  "content_regions_days": 0,
   "content_reports_days": 0,
   "content_scen_days": 1,
-  "content_sectors_days": 0
+  "content_sectors_days": 5
  }
 }
