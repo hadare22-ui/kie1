@@ -1,31 +1,32 @@
 {
- "generated": "2026-11-30T23:08+02:00",
+ "generated": "2026-12-01T11:55+02:00",
  "ok": false,
  "issues": [
+  "חדשות אוטומטיות: main item rejected: רצף עסקאות לאנבידיה בישראל: 200 אלף מעבדים בהיקף של 30 מיליא ['2030,']",
   "סיכומים שבועיים: BE: rejected ['17']; AVGO: rejected ['47']; TSM: rejected ['20']; GOOG: rejected ['54']",
-  "עמודי רקע — נפסלו: regions.asia.india.market: ['מספר שאינו במקורות: 4.12']; regions.asia.india.geo: ['מספר שאינו במקורות: 04.12']; regions.asia.south-korea.market: [\"כיוון שגוי: 'ynix זינקו בכ-+ 9%' — בנתונים ירידה\"]; regions.europe.uk.macro: ['מספר שאינו במקורות: 5.12']; sectors.semis.now: [\"כיוון שגוי: 'ניות TSMC זי"
+  "עמודי רקע — נפסלו: regions.asia.india.market: ['מספר שאינו במקורות: 04.12']"
  ],
  "info": {
-  "age_h_stocks": 0.1,
-  "age_h_indices": 0.1,
-  "age_h_fx": 0.1,
-  "age_h_rates": 0.1,
+  "age_h_stocks": 0.0,
+  "age_h_indices": 0.0,
+  "age_h_fx": 0.0,
+  "age_h_rates": 0.0,
   "age_h_research": 0.0,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.8,
+  "age_h_hotnews": 0.5,
   "news_days": 10,
-  "news_items": 365,
-  "news_main": 6,
-  "news_rejected": 2,
+  "news_items": 348,
+  "news_main": 5,
+  "news_rejected": 0,
   "brief_source": "model",
-  "content_bonds_days": 0,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
   "content_events_days": 0,
-  "content_houses_days": 0,
-  "content_macro_days": 0,
+  "content_houses_days": 1,
+  "content_macro_days": 1,
   "content_regions_days": 0,
-  "content_reports_days": 6,
-  "content_scen_days": 0,
-  "content_sectors_days": 4
+  "content_reports_days": 0,
+  "content_scen_days": 1,
+  "content_sectors_days": 5
  }
 }
