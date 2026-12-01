@@ -51,16 +51,21 @@ def ask_json(prompt, key, model, max_tokens=12000):
 
 
 def nums_ok(text, allowed_text):
-    ok = {norm(x) for x in NUM.findall(allowed_text)} | {str(i) for i in range(0, 13)}
+    ok = {norm(x) for x in NUM.findall(allowed_text)} | {str(i) for i in range(0, 13)} | {str(y) for y in range(2020, 2041)}
     for x in list(ok):
         ok.update(norm(p) for p in x.split("."))
     bad = [n for n in NUM.findall(text) if norm(n) not in ok]
     return not bad, bad
 
 
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|שבידי|בנתונים שבידי|אין בידי|לפי הנתונים ש|לא נמצאו נתוני|לא נכלל בנתונים|"
+                  r"אינו מופיע בנתונים|העובדות שקיבלתי|\bnull\b|\bfacts\b", re.I)
+
+
 def clean_bad(t):
+    """ביטויים אסורים + הערות של המודל על הנתונים עצמם ('לפי הנתונים שברשותי') — אסור באתר ציבורי."""
     low = t.lower()
-    return not any(f in low for f in FORBIDDEN)
+    return not any(f in low for f in FORBIDDEN) and not META.search(t)
 
 
 # ---------------------------------------------------------------- 1. איסוף

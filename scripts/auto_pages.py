@@ -262,7 +262,7 @@ def check(text, facts, old=""):
         errs.append("תגית HTML אסורה")
     if any(f in plain.lower() for f in FORBIDDEN):
         errs.append("ביטוי אסור")
-    meta = re.search(r"שנמסר|שסופק|נמסרו לי|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
+    meta = re.search(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
     if meta:
         errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:

@@ -1317,7 +1317,7 @@ function overlayBonds(B, R) {
     cols[0].docs.forEach(function (d) { S[d.id] = d.data(); });
     var M = S.meta || {};
     W.META = M; W.PORTFOLIO_LIST = M.portfolio || [];
-    W.MACRO = S.macro || {}; W.MARKET_NOTE = M.MARKET_NOTE || ''; W.METHOD_HTML = M.METHOD_HTML || '';
+    W.MACRO = S.macro || {}; W.MARKET_NOTE = M.MARKET_NOTE || '';
     W.SECTORS = (S.sectors || {}).list || []; W.REGIONS = S.regions || {}; W.BRIEF = S.brief || {};
     W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds;
     var items = cols[3].docs.map(function (d) { return d.data(); }).sort(function (a, b) { return b.k - a.k; });
