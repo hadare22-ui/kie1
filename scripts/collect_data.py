@@ -188,8 +188,26 @@ def hourly_days(symbol):
     return rows
 
 
+def has_gap(dates, days=30):
+    """חור של יותר מ-4 ימים קלנדריים בחודש האחרון (סוף שבוע ארוך עם חג = 4 לכל היותר)."""
+    ds = sorted(dates)
+    ds = [d for d in ds if d >= ds[-1] - dt.timedelta(days=days)] if ds else []
+    return any((b - a).days > 4 for a, b in zip(ds, ds[1:]))
+
+
+def cd_dates(st):
+    """תאריכי הנרות היומיים של מניה (dd.mm, השנה לפי תאריך המחיר)."""
+    end = dt.datetime.strptime(st["pxDate"], "%d.%m.%Y").date()
+    out = []
+    for c in st.get("cd") or []:
+        d, m = (int(x) for x in c[0].split("."))
+        y = end.year - (1 if m > end.month else 0)
+        out.append(dt.date(y, m, d))
+    return out
+
+
 def fix_stale(cfg, stocks):
-    """מניה שהסדרה שלה נעצרה (למשל אחרי פיצול) — ניסיון נוסף בטווח קצר ומיזוג. מחזיר רשימת אזהרות."""
+    """מניה שהסדרה שלה נעצרה או שיש בה חור (למשל אחרי פיצול) — ניסיון נוסף ומיזוג עם נרות שעתיים. מחזיר רשימת אזהרות."""
     def last(t):
         return dt.datetime.strptime(stocks[t]["pxDate"], "%d.%m.%Y").date()
     us = [t for t, sp in cfg["portfolio"].items() if "." not in sp.get("symbol", t) and t in stocks]
@@ -198,7 +216,7 @@ def fix_stale(cfg, stocks):
     newest = max(last(t) for t in us)
     warn = []
     for t in us:
-        if (newest - last(t)).days < 2:
+        if (newest - last(t)).days < 2 and not has_gap(cd_dates(stocks[t])):
             continue
         sym = cfg["portfolio"][t].get("symbol", t)
         try:
@@ -208,14 +226,29 @@ def fix_stale(cfg, stocks):
                 merged.update({r[0]: r for r in history(sym, period="1mo")})
             except CollectError:
                 pass
-            if (newest - max(merged)).days >= 2:  # הסדרה היומית עדיין תקועה — בונים את הימים החסרים משעתי
-                merged.update({r[0]: r for r in hourly_days(sym) if r[0] > max(merged)})
+            if (newest - max(merged)).days >= 2 or has_gap(list(merged)):  # תקועה או עם חור — בונים משעתי את כל הימים החסרים
+                # (גם חורים באמצע: אחרי הפיצול של SNDK ב-20.11 חסרו 20–27.11, והשינוי היומי חושב מול 19.11)
+                hd = [r for r in hourly_days(sym) if r[0] not in merged]
+                merged.update({r[0]: r for r in hd})
+                # סגירה רשמית של יום המסחר הקודם מהציטוט (בנר השעתי האחרון של יום מקוצר היא לא מדויקת)
+                try:
+                    import yfinance as yf
+                    pc = yf.Ticker(sym).fast_info.get("previousClose")
+                    ds = sorted(merged)
+                    if pc and len(ds) >= 2 and any(r[0] == ds[-2] for r in hd) and math.isfinite(float(pc)):
+                        r = list(merged[ds[-2]])
+                        r[4] = float(pc)
+                        merged[ds[-2]] = tuple(r)
+                except Exception:  # noqa: BLE001
+                    pass
             rows = [merged[d] for d in sorted(merged)]
             stocks[t] = price_block(rows, cfg.get("candles_days", 66))
         except Exception as e:  # noqa: BLE001
             warn.append(f"{t}: ניסיון חוזר נכשל ({e})")
         if (newest - last(t)).days >= 2:
             warn.append(f"{t}: הנתונים נעצרו ב-{stocks[t]['pxDate']} (שאר המניות: {dmy(newest)})")
+        elif has_gap(cd_dates(stocks[t])):
+            warn.append(f"{t}: חסרים ימי מסחר בסדרה היומית גם אחרי ההשלמה משעתי")
     return warn
 
 
