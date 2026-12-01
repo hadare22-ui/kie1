@@ -258,9 +258,16 @@ def collect_simple(mapping, label):
     for k, sym in mapping.items():
         try:
             rows = history(sym, period="2y")
+            if len(rows) < 30:
+                # יאהו מחזירה למדדים בוורשה (WIG20) רק את היום האחרון — בונים חודש מנרות שעתיים.
+                # טווח 52 שבועות לא מוצג (גם הציטוט של יאהו מחושב מאותו יום אחד ושגוי)
+                have = {r[0] for r in rows}
+                rows = sorted(list(rows) + [r for r in hourly_days(sym) if r[0] not in have])
             b = price_block(rows, 0)
-            out[k] = {"symbol": sym, "px": b["px"], "w52": b["w52"], "date": b["pxDate"],
+            out[k] = {"symbol": sym, "px": b["px"], "w52": None if len(rows) < 200 else b["w52"], "date": b["pxDate"],
                       "spark": [r2(r[4]) for r in rows[-66:]]}
+            if len(rows) < 30:
+                out[k]["short_history"] = True
         except Exception as e:  # noqa: BLE001
             missing.append(f"{k}: {e}")
     # סדרה יומית שנעצרה (כך הקוספי ב-30.11: היומי עצר ב-27.11 אף שהמסחר התקיים) — השלמה מנרות שעתיים
