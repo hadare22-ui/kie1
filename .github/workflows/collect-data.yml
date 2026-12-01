@@ -17,7 +17,7 @@ concurrency:
   group: collect-data
   cancel-in-progress: false
 jobs:
-  # התזמון של GitHub הוא גיבוי בלבד: אם kie1-cron כבר הריץ איסוף מוצלח ב-3 השעות האחרונות — מדלגים (חוסך כפל ריצה ודקות).
+  # התזמון של GitHub הוא גיבוי בלבד: אם kie1-cron כבר הריץ איסוף מוצלח ב-8 השעות האחרונות (GitHub מעכב את הגיבוי בשעות) — מדלגים (חוסך כפל ריצה ודקות).
   guard:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d '8 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/collect-data.yml/runs?status=success&created=>$since" -q '.total_count' || echo 0)
           if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Worker already collected — skipping"; fi
   collect:
