@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>F4U · Finance for You</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="#101A2B">
 <link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
@@ -1148,7 +1149,20 @@ route();
 window.EXTERNAL_SITE = (typeof claude === 'undefined');
 async function loadFromFiles() {
   var base = new URL('content/', document.baseURI).href;
-  var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
+  // האתר פרטי (Cloudflare Access): כשתוקף הכניסה פג, הבקשה מופנית לדף הכניסה ונכשלת — טוענים מחדש כדי להתחבר שוב,
+  // במקום להציג בשקט את העותק הישן מהזיכרון
+  var man;
+  try {
+    var mr = await fetch(base + 'manifest.json', { cache: 'no-store', credentials: 'same-origin' });
+    if (mr.redirected || !mr.ok) throw new Error('auth');
+    man = await mr.json();
+  } catch (err) {
+    if (navigator.onLine && !sessionStorage.getItem('f4u-relogin')) { sessionStorage.setItem('f4u-relogin', '1'); location.reload(); return new Promise(function () {}); }
+    var cm = await caches.match(base + 'manifest.json', { ignoreSearch: true }); // בלי רשת — העותק האחרון
+    if (!cm) throw err;
+    man = await cm.json();
+  }
+  sessionStorage.removeItem('f4u-relogin');
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
   var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json')]);
