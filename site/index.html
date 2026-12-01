@@ -483,7 +483,39 @@ function chrome(route) {
   $('#tape').innerHTML = '<div class="tape-in">' + one + one + '</div>';
 }
 (function(){var M=window.META||{},B=window.BRIEF||{},u=M.updated||B.date||'';var e=document.getElementById('upd');if(e)e.textContent=u;var f=document.getElementById('footdates');if(f)f.textContent=(u?'עודכן לאחרונה: '+u+'.':'');})();
-$('#status').innerHTML = (window.CHARTS ? window.CHARTS.bar : []).map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + s[0] + ' <em class="num">' + s[1] + '</em>' + (ch ? ' <em class="num ' + c + '">' + ch + '</em>' : '') + '</span>'; }).join('') + '<span class="note">' + ((window.META && window.META.statusNote) || '') + '</span>';
+/* פס המצב: נבנה מהנתונים שנאספו (לא מטקסט ידני), והשכבה החיה מעדכנת אותו כל דקה — אותו מספר בכל מקום באתר */
+function nf(v, dg) { return v == null ? '' : v.toLocaleString('en-US', {minimumFractionDigits: dg, maximumFractionDigits: dg}); }
+function sp(v) { return v == null ? '' : (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(2) + '%'; }
+function fedRange() {
+  var f = (window.RATES && RATES.fred) || {}, u = f.fedfunds_upper, l = f.fedfunds_lower;
+  return u && okN(u.v) ? (l && okN(l.v) ? nf(l.v, 2) + '–' : '') + nf(u.v, 2) + '%' : null;
+}
+function nextFed() {
+  var c = (window.MW && MW.calendar) || [], now = new Date(); now.setHours(0, 0, 0, 0);
+  var n = c.filter(function (e) { return e.title.indexOf('הפד') >= 0; }).map(function (e) { var p = e.d.split('.'); return new Date(+p[2], +p[1] - 1, +p[0]); }).filter(function (d) { return d >= now; }).sort(function (a, b) { return a - b; })[0];
+  return n ? 'החלטה ב-' + ('0' + n.getDate()).slice(-2) + '.' + ('0' + (n.getMonth() + 1)).slice(-2) : '';
+}
+var BAR = [['אס-אנד-פי 500', 'SPX', '^GSPC', 2], ['נאסד״ק', 'COMP', '^IXIC', 2], ['דאו', 'DJI', '^DJI', 2], ['אג״ח 10 שנים', null, '^TNX', 2],
+  ['מדד הפחד', 'VIX', '^VIX', 2], ['ביטקוין', 'BTC', 'BTC-USD', 0], ['ריבית הפד', null, null, 0], ['ניקיי', 'N225', '^N225', 0], ['קוספי', 'KOSPI', '^KS11', 2], ['מדד השבבים', 'SOX', '^SOX', 2]];
+function statusBar(live) {
+  var L = {}; ((live && live.indices) || []).forEach(function (q) { L[q.s] = q; });
+  var rows = BAR.map(function (b) {
+    if (!b[1] && !b[2]) { var fr = fedRange(); return fr ? [b[0], fr, nextFed()] : null; }
+    var q = L[b[2]];
+    if (b[2] === '^TNX') {
+      if (q) return [b[0], nf(q.last, 2) + '%', sp(q.chg)];
+      var y = ((window.RATES || {}).us_live || {}).UST10Y; return y ? [b[0], nf(y.v, 2) + '%', (y.date || '').slice(0, 5)] : null;
+    }
+    if (q) return [b[0], (b[2] === 'BTC-USD' ? '$' : '') + nf(q.last, b[3]), sp(q.chg)];
+    var x = (window.IDX || {})[b[1]]; if (!x || !x.px) return null;
+    return [b[0], (b[1] === 'BTC' ? '$' : '') + nf(x.px.last, b[3]), sp(x.px.d1)];
+  }).filter(Boolean);
+  if (!rows.length && window.CHARTS) rows = CHARTS.bar || [];
+  var note = live ? 'מחירים חיים · ' + new Date(live.at * 1000).toLocaleTimeString('he-IL', {hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}) + ' · יאהו פייננס' : ((window.META && window.META.statusNote) || '');
+  $('#status').innerHTML = rows.map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + s[0] + ' <em class="num">' + s[1] + '</em>' + (ch ? ' <em class="num ' + c + '">' + ch + '</em>' : '') + '</span>'; }).join('') + '<span class="note">' + note + '</span>';
+}
+statusBar(window.LIVE || null);
+if (false) $('#status').innerHTML = (window.CHARTS ? window.CHARTS.bar : []).map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + s[0] + ' <em class="num">' + s[1] + '</em>' + (ch ? ' <em class="num ' + c + '">' + ch + '</em>' : '') + '</span>'; }).join('') + '<span class="note">' + ((window.META && window.META.statusNote) || '') + '</span>';
 
 /* ---------- views ---------- */
 function vHome() { return window.HOME_HTML(bars); }
@@ -663,7 +695,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('#
 var CH = window.CHARTS || {px:{}};
 var HM_P = 'd';
 var PER = [['d','יום'],['w','שבוע'],['m','חודש'],['y','מתחילת השנה'],['a','12 חודשים']];
-function pct(a, b) { return (a / b - 1) * 100; }
+function pct(a, b) { return a == null || b == null || !b ? null : (a / b - 1) * 100; }
 function fmtP(v, dg) { if (v == null || isNaN(v)) return '—'; dg = dg == null ? 1 : dg; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dg) + '%'; }
 function cls(v) { return v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : ''; }
 function retOf(t) { var c = CH.px[t]; return {d: c.d1, w: pct(c.last, c.w), m: pct(c.last, c.m), y: pct(c.last, c.ytd), a: pct(c.last, c.y1)}; }
@@ -919,7 +951,7 @@ function scoreStrip(c) {
 function priceBox(c) {
   var t = c.t, px = CH.px[t]; if (!px) return '';
   var sym = CUR(t);
-  return '<div class="pbox"><small>' + fresh(CH.pxDate && CH.pxDate[t] || CH.lastDate, 'סגירה') + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span></div>';
+  return '<div class="pbox"><small>' + fresh(CH.pxDate && CH.pxDate[t] || CH.lastDate, (window.LIVE && LIVE.stocks && LIVE.stocks[t] && LIVE.stocks[t].session === 'מסחר') ? 'במסחר' : 'סגירה') + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span></div>';
 }
 /* panels split out of QUICK_HTML for the v27 company layout */
 function P_quick(c) { var v = c.verdict; return '<div class="panel quick"><h3>השורה התחתונה</h3><p class="qh"><b>' + v.label + ' · ' + N(v.score + '/10') + '</b> — ' + v.headline + '</p><ul>' + v.bull.slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
@@ -1165,7 +1197,8 @@ async function loadFromFiles() {
   sessionStorage.removeItem('f4u-relogin');
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('indices.json'), opt('macro_world.json')]);
+  window.IDX = (market[7] && market[7].items) || {}; window.RATES = market[1] || {}; window.MW = market[8] || {};
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
@@ -1185,7 +1218,8 @@ async function loadFromFiles() {
 function okN(v) { return typeof v === 'number' && isFinite(v); }
 function overlayStock(t, d, M) {
   var x = M && M.tickers && M.tickers[t]; if (!x) return;
-  if (x.px && okN(x.px.last)) { var px = Object.assign({}, d.px || {}); Object.keys(x.px).forEach(function (k) { if (okN(x.px[k])) px[k] = x.px[k]; }); if (['last', 'd1', 'w', 'm', 'ytd', 'y1'].every(function (k) { return okN(px[k]); })) d.px = px; }
+  /* כל שדה שנאסף גובר. מחיר וזמן תמיד מהנתונים; נקודת ייחוס שחסרה (מניה חדשה כמו ANT — אין "לפני חודש") נשארת ריקה, לא ישנה מהתוכן */
+  if (x.px && okN(x.px.last)) { var px = {}; ['last', 'd1', 'w', 'm', 'ytd', 'y1'].forEach(function (k) { px[k] = okN(x.px[k]) ? x.px[k] : null; }); d.px = px; }
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
   if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
   if (x.pxDate) d.pxDate = String(x.pxDate).slice(0, 5); /* dd.mm — התאריך של המחיר שנאסף, לא של התוכן */
@@ -1337,8 +1371,14 @@ function overlayBonds(B, R) {
     var items = cols[3].docs.map(function (d) { return d.data(); }).sort(function (a, b) { return b.k - a.k; });
     W.NEWS = Object.assign({}, S.newsmeta || {}, {items: items, count: items.length});
     var H = S.home || {html: '', parts: []};
+    /* כרטיס "ריבית הפד" בדף הבית: הריבית מ-FRED וההסתברות מחוזי הריבית העתידיים (נאסף אוטומטית), לא טקסט ידני */
+    function fedKpi(html) {
+      var fo = (window.MW || {}).fed_odds, fr = fedRange(); if (!fr) return html;
+      var n = fo ? 'הסיכוי ל' + fo.direction + ' של 0.25 ב-' + fo.meeting + ': כ-' + fo.prob + '% (חוזי ריבית עתידיים, ' + fo.date.slice(0, 5) + ')' : nextFed();
+      return html.replace(/<div class="kpi"><span class="k">ריבית הפד<\/span>[\s\S]*?<\/div>/, '<div class="kpi"><span class="k">ריבית הפד</span><span class="v">' + fr + '</span><span class="n">' + n + '</span></div>');
+    }
     W.HOME_HTML = function (bars) {
-      return H.html.replace(/\{\{(P\d+|PF|HOUSES|SNAP)\}\}/g, function (m, k) {
+      return fedKpi(H.html).replace(/\{\{(P\d+|PF|HOUSES|SNAP)\}\}/g, function (m, k) {
         if (k === 'PF') return W.PF_HTML ? W.PF_HTML() : '';
         if (k === 'SNAP') { var B = W.BRIEF || {}; if (!B.points) return '';
           return '<div class="callout warn"><b>תמונת מצב — ' + (B.date || '') + '</b><p style="margin:6px 0">' + B.headline + '</p><ul>' +
@@ -1439,6 +1479,28 @@ function overlayBonds(B, R) {
         '<div class="panel"><h3>מדדים מרכזיים</h3><table class="lv-t">' + HEAD + '<tbody>' + ix + '</tbody></table></div></div>';
     } catch (e) {}
   }
+  /* מחירים חיים בכל האתר (פס המצב, רצועת המניות, כרטיסים ועמודי חברה) — אותו מקור כמו טבלת "שוק חי". כל דקה. */
+  var LIVE_AT = 0;
+  async function liveAll() {
+    try {
+      var list = (window.META && META.portfolio) || [];
+      var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
+      if (!d || !d.at) return;
+      if (!window.CHARTS || !CHARTS.px) { setTimeout(liveAll, 2000); return; } /* הנתונים עוד בטעינה */
+      var CHp = CHARTS.px, ch = false;
+      Object.keys(d.stocks || {}).forEach(function (t) {
+        var q = d.stocks[t], p = CHp[t]; if (!p || !(q.last > 0)) return;
+        if (p.last !== q.last || p.d1 !== q.chg) { CHp[t] = Object.assign({}, p, {last: q.last, d1: q.chg}); ch = true; }
+        if (window.CHARTS && CHARTS.pxDate) CHARTS.pxDate[t] = new Date(q.t * 1000).toLocaleDateString('he-IL', {day: '2-digit', month: '2-digit', timeZone: 'Asia/Jerusalem'}).replace(/\//g, '.');
+      });
+      LIVE_AT = d.at; window.LIVE = d;
+      if (window.CHARTS && ch) { var hm = new Date(d.at * 1000).toLocaleTimeString('he-IL', {hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'});
+        CHARTS.asof = 'מחירים חיים ' + hm + ' · יאהו פייננס' + (CHARTS.asof && CHARTS.asof.indexOf('יעדים') >= 0 ? ' · ' + CHARTS.asof.split(' · ').filter(function (x) { return x.indexOf('יעדים') === 0; })[0] : ''); }
+      statusBar(d);
+      if (ch && typeof chrome === 'function') { var r = (location.hash || '#home').slice(1); var tp = document.getElementById('tape'); if (tp) chrome(r); }
+    } catch (e) {}
+  }
+  liveAll(); setInterval(liveAll, 60000);
   var HOTDAY = 0;
   async function hot(el) {
     try {

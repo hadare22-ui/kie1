@@ -62,6 +62,21 @@ if nd:
     info["news_items"], info["news_main"], info["news_rejected"] = lg.get("items"), lg.get("main_items"), lg.get("rejected")
     if lg.get("errors"):
         issues.append("חדשות אוטומטיות: " + "; ".join(lg["errors"])[:300])
+# עקביות מחירים: השינוי היומי מול שני הנרות האחרונים, וחורים בסדרה (כך נתפס הפיצול של SNDK)
+st = load("data/stocks.json").get("tickers", {})
+for t, x in st.items():
+    cd, px = x.get("cd") or [], x.get("px") or {}
+    if len(cd) >= 2 and px.get("d1") is not None and cd[-2][4]:
+        calc = (cd[-1][4] / cd[-2][4] - 1) * 100
+        if abs(calc - px["d1"]) > 0.3:
+            issues.append(f"מחירים: {t} — שינוי יומי {px['d1']:+.2f}% אבל לפי הנרות {calc:+.2f}% ({cd[-2][0]}→{cd[-1][0]})")
+    try:
+        ds = [dt.datetime.strptime(c[0] + "." + x["pxDate"][-4:], "%d.%m.%Y") for c in cd[-22:]]
+        gaps = [f"{a:%d.%m}→{b:%d.%m}" for a, b in zip(ds, ds[1:]) if 4 < (b - a).days < 300]
+        if gaps:
+            issues.append(f"מחירים: {t} — חסרים ימי מסחר ({', '.join(gaps)})")
+    except Exception:  # noqa: BLE001
+        pass
 mw = load("data/macro_world.json")
 if mw.get("errors"):
     issues.append("מאקרו עולמי: " + "; ".join(mw["errors"])[:300])

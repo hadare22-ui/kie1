@@ -46,7 +46,8 @@
   "SSE": "000001.SS",
   "HSI": "^HSI",
   "NIFTY": "^NSEI",
-  "TA125": "^TA125.TA"
+  "TA125": "^TA125.TA",
+  "BTC": "BTC-USD"
  },
  "fx": {
   "USDILS": "ILS=X",
@@ -60,7 +61,9 @@
   "real10y": "DFII10",
   "ig_oas": "BAMLC0A0CM",
   "hy_oas": "BAMLH0A0HYM2",
-  "fedfunds_upper": "DFEDTARU"
+  "fedfunds_upper": "DFEDTARU",
+  "fedfunds_lower": "DFEDTARL",
+  "effr": "EFFR"
  },
  "candles_days": 66,
  "yields": {

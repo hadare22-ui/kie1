@@ -415,6 +415,47 @@ def bea_events():
     return out
 
 
+# ---------- הסתברות להחלטת הפד (כמו FedWatch) מחוזי הריבית העתידיים ----------
+
+MCODE = "FGHJKMNQUVXZ"
+
+
+def fed_odds(meetings):
+    """לפי חוזה ריבית הפד העתידי (30 יום, CBOT) של חודש הפגישה הבאה: הריבית הממוצעת הגלומה בחודש,
+    ומכאן הריבית הגלומה אחרי הפגישה; השינוי מול הריבית האפקטיבית (EFFR, FRED) מתורגם להסתברות לצעד של 0.25.
+    זו אותה שיטה של FedWatch (CME), בקירוב — בלי הנחות על פגישות מאוחרות יותר."""
+    import calendar
+    import yfinance as yf
+    rates = json.loads((ROOT / "data/rates.json").read_text(encoding="utf-8"))
+    effr = ((rates.get("fred") or {}).get("effr") or {}).get("v")
+    if effr is None:
+        raise ValueError("אין EFFR ב-data/rates.json")
+    nxt = next((d for d in meetings if d >= TODAY), None)
+    if not nxt:
+        raise ValueError("אין פגישה עתידית בלוח הפד")
+    sym = f"ZQ{MCODE[nxt.month - 1]}{nxt.year % 100:02d}.CBT"
+    h = yf.Ticker(sym).history(period="5d")
+    px = float(h["Close"].dropna().iloc[-1]) if h is not None and not h.empty else None
+    if not px:
+        raise ValueError(f"אין מחיר ל-{sym}")
+    avg = 100 - px
+    nd = calendar.monthrange(nxt.year, nxt.month)[1]
+    before = nxt.day  # הריבית החדשה נכנסת לתוקף ביום שאחרי ההחלטה
+    after = nd - before
+    if after < 5:  # פגישה בסוף החודש — לפי החוזה של החודש הבא
+        nm = nxt.replace(day=1) + dt.timedelta(days=32)
+        sym = f"ZQ{MCODE[nm.month - 1]}{nm.year % 100:02d}.CBT"
+        h = yf.Ticker(sym).history(period="5d")
+        post = 100 - float(h["Close"].dropna().iloc[-1])
+    else:
+        post = (avg * nd - effr * before) / after
+    move = post - effr
+    p = max(0.0, min(1.0, abs(move) / 0.25))
+    return {"meeting": dmy(nxt), "effr": effr, "implied_after": round(post, 3), "move_bp": round(move * 100),
+            "direction": "העלאה" if move > 0 else "הורדה", "prob": round(p * 100), "contract": sym,
+            "date": dmy(h.index[-1].date()), "src": "חוזי ריבית הפד העתידיים (CBOT, יאהו פייננס); ריבית אפקטיבית: FRED"}
+
+
 # ---------- ראשי ----------
 
 def main():
@@ -485,6 +526,9 @@ def main():
     if ecb_c.get("IT"):
         countries["italy"] = {"he": "איטליה", "y10": ecb_c["IT"]}
 
+    fed_meetings = safe("Fed calendar (odds)", fed_dates) or []
+    fo = safe("Fed odds", fed_odds, fed_meetings) if fed_meetings else None
+
     cal = []
     for label, fn, title, tick in (("Fed", fed_dates, "החלטת הריבית של הפד", ["SOFI", "HOOD"]),
                                    ("ECB", ecb_dates, "החלטת הריבית של הבנק המרכזי האירופי", []),
@@ -503,7 +547,7 @@ def main():
     out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
            "countries": countries, "il_curve": il or prev.get("il_curve"),
            "de10": de or prev.get("de10"), "ea10": ea or prev.get("ea10"),
-           "calendar": cal, "errors": ERR}
+           "calendar": cal, "fed_odds": fo or prev.get("fed_odds"), "errors": ERR}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"macro: {len(countries)} countries, {len(cal)} calendar, errors: {ERR}")
     return 0
