@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "02.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "AVGO": "+",
+  "TSM": "+"
+ },
+ "impact": "אנבידיה (NVDA) וברודקום (AVGO) — מובילות את העלייה; המגמה משפיעה גם על טי-אס-אם-סי (TSM) ועל מניות הזיכרון.",
+ "k": 2026120255,
+ "macro": "הסנטימנט החיובי בשבבים משקף אופטימיות סביב הביקוש ל-AI לקראת סוף השנה.",
+ "src": "Yahoo Finance",
+ "sum": "השבבים רשמו את תחילת דצמבר החזקה ביותר מזה כמעט 30 שנה, עם עלייה של כ-500 מיליארד דולר בשווי השוק, בהובלת אנבידיה וברודקום.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "אנבידיה וברודקום מובילות עלייה של 500 מיליארד דולר בשבבים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQY3JWTktrMzBiNjdodUVwbm5WTkloUzUzVjk2RUNKQmRidHFGX3VWMUxXaGhzV1J4RXNWWFhtYXE0UklUc1BrWllGSExULVpvckkxVmdKUHFMUDhjX2lua2EwVEN0VjVOLU1OWDVzcEc0VEROZFVIMVVLeVlkUTBfYTV4Y2huMlE5N0RJbVhpYWlOdDJqYTh1cUhjREI0RXhpVHo3aHZiTjhBMzRqYlNCaXBtekNyYzE4NmVGTHNXWllFWEVlUnpxcHVuNnlBVE55TWxwM2tOZDdXWEZEaDVpVmt1MA?oc=5",
+ "auto": true
+}

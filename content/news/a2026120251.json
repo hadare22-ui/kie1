@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "02.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+",
+  "NVDA": "+"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) — חברות תשתית ענן ה-AI שנהנות מהמסר החיובי; אנבידיה (NVDA) כספקית הרכיבים המרכזית.",
+ "k": 2026120251,
+ "macro": "תשתיות ה-AI נותרות בעדיפות מצד השוק, אך הרגישות לשמועות על האטה נשארת גבוהה.",
+ "src": "ביזפורטל",
+ "sum": "מניות קורוויב ונביוס זינקו בעקבות התבטאויות של אנבידיה שהרגיעו את החששות מהאטה בביקושים. קורוויב עלתה ב-6.40% ונביוס ב-8.72% ביום האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "קורוויב ונביוס זינקו עד 10%, אנבידיה מרגיעה חששות מהאטה בביקושים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1LR0JSRHJhc2RmM3FaNk5lTVZNREFqMGZhdU04eUV4UWZtNExkamx3bFNyNnlwNVZLWVAtZEU1YnRabGhuS1JXNE1CN1ZuZFRHd1d6UEZDeEVPdFA1eVNPaW9SUW5TbXl0OHEwWDZDbFg?oc=5",
+ "auto": true
+}

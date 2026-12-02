@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "02.12.2026",
+ "eff": {
+  "MU": "+",
+  "000660": "+",
+  "SNDK": "+"
+ },
+ "impact": "מיקרון (MU) ו-SK hynix (000660) — הביקוש הגבוה לזיכרון AI תומך בהכנסות ובשוליים; סנדיסק (SNDK) נהנית מאותו מגמה.",
+ "k": 2026120254,
+ "macro": "מחסור ארוך טווח בזיכרון עשוי להחזיק את המחירים גבוהים, אך גם מעורר שאלות על המשך הרחבת הייצור.",
+ "src": "Seeking Alpha",
+ "sum": "מיקרון זינקה ב-5.96% ביום האחרון, והמנכ״ל צופה שמחסור באספקת זיכרון יימשך עד 2028. SK hynix עלתה ב-2.46%.",
+ "t": [
+  "MU",
+  "000660",
+  "SNDK"
+ ],
+ "title": "מניות שבבי הזיכרון זינקו, והשוק מתמקד בביקוש הזיכרון ל-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPN3BpVE1qSmVQTjRhdWI3QkRDQnhUcTlqeFRmYzJDUzVTZDNGTXdMQk5vMnhkRnpZTG13ell5SHVveVVaUTJrNHdabDZRakwyWVRXVmo4b3hyUWpOd3VlQnk4amJFYkhkWVJXYkpHS0lRNzVfeURkckhOQzcxb19yX3dnenpVME56azROblJCZlQ?oc=5",
+ "auto": true
+}
