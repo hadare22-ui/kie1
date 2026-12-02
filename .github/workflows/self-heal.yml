@@ -1,0 +1,223 @@
+# תיקון אוטומטי (self-heal): כל כשל באיסוף או בחדשות מטופל כאן, בלי שבעל האתר צריך לעשות משהו.
+#   1. סיווג (scripts/selfheal.py): account / transient / code.
+#   2. transient — המתנה של 10 דקות וריצה חוזרת (עד שלוש פעמים).
+#   3. code — סוכן Claude מתקן את הקוד ומוסיף בדיקה; הבדיקה המלאה (pr-check) רצה על התיקון; ירוקה — התיקון נכנס ל-main והאיסוף רץ שוב.
+#   4. התראה (issue → מייל וטלפון) רק על מה שאי אפשר לתקן אוטומטית: בעיה בחשבון (יתרה, הרשאה), תקלה חולפת שלא חלפה,
+#      או תיקון שלא עבר את הבדיקה. האתר בינתיים נשאר על הנתונים התקינים האחרונים.
+# תרגיל (drill): הפעלה ידנית עם drill=true — מכניס באג ידוע לעותק, ובודק שהסוכן מתקן ושהבדיקה עוברת. לא נכנס ל-main.
+name: self-heal
+on:
+  workflow_run:
+    workflows: [collect-data, news]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "מזהה ריצה לטיפול (ריק = לא רלוונטי בתרגיל)", required: false, default: ""}
+      drill: {description: "תרגיל: באג ידוע בעותק, בלי מיזוג", type: boolean, default: false}
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency:
+  group: self-heal
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  MENTION: ${{ vars.ALERT_MENTION || '@hadare22-ui' }}
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # חדשות (כל שעה): רק בכשל. איסוף (פעמיים ביום): גם בהצלחה — לבדוק בעיות שנרשמו בשלבים משניים.
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'collect-data')
+    outputs:
+      kind: ${{ steps.c.outputs.kind }}
+      run_id: ${{ steps.c.outputs.run_id }}
+      wf: ${{ steps.c.outputs.wf }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect the failure log and the recorded problems
+        id: c
+        run: |
+          set -u
+          if [ "${{ inputs.drill }}" = "true" ]; then
+            echo "kind=code" >> "$GITHUB_OUTPUT"; echo "run_id=drill-${{ github.run_id }}" >> "$GITHUB_OUTPUT"; echo "wf=drill" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          RUN="${{ inputs.run_id || github.event.workflow_run.id }}"
+          WF=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.name')
+          CONC=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.conclusion')
+          ATT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.run_attempt')
+          : > /tmp/log.txt
+          if [ "$CONC" = "failure" ]; then gh run view "$RUN" -R "$GITHUB_REPOSITORY" --log-failed > /tmp/log.txt 2>&1 || true; fi
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n run-problems -D /tmp/rp 2>/dev/null && cat /tmp/rp/.run_problems.json >> /tmp/log.txt || true
+          if [ ! -s /tmp/log.txt ]; then echo "kind=none" >> "$GITHUB_OUTPUT"; echo "אין כשל ואין בעיות — אין מה לתקן"; exit 0; fi
+          KIND=$(python3 scripts/selfheal.py /tmp/log.txt)
+          # תקלה חולפת שלא חלפה אחרי 3 ריצות — כבר לא חולפת: מתריעים
+          if [ "$KIND" = "transient" ] && [ "${ATT:-1}" -ge 3 ]; then KIND=stuck; fi
+          # שלב משני נכשל בתקלה חולפת בריצה שהצליחה — האיסוף הקבוע הבא ירענן אותו (בלי לולאת ריצות)
+          if [ "$KIND" = "transient" ] && [ "$CONC" = "success" ]; then KIND=none; fi
+          # בלם: לכל היותר 2 תיקוני קוד אוטומטיים ביום — אחרת התראה (מונע לולאה)
+          if [ "$KIND" = "code" ]; then
+            N=$(git ls-remote --heads origin "claude/autofix-$(date -u +%Y%m%d)-*" | wc -l)
+            if [ "$N" -ge 2 ]; then KIND=limit; fi
+          fi
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "run_id=$RUN" >> "$GITHUB_OUTPUT"; echo "wf=$WF" >> "$GITHUB_OUTPUT"
+          echo "סוג: $KIND · ריצה $RUN ($WF, ניסיון $ATT, $CONC)"
+      - uses: actions/upload-artifact@v4
+        with: {name: failure-log, path: /tmp/log.txt, if-no-files-found: ignore, retention-days: 7}
+
+  rerun:
+    needs: triage
+    if: needs.triage.outputs.kind == 'transient'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait 10 minutes, then run again
+        run: |
+          sleep 600
+          RUN="${{ needs.triage.outputs.run_id }}"
+          CONC=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.conclusion')
+          if [ "$CONC" = "failure" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/rerun-failed-jobs"
+          else
+            # הריצה עצמה הצליחה ושלב משני נכשל בתקלה חולפת — ריצה חדשה של אותו תהליך
+            WFF=$( [ "${{ needs.triage.outputs.wf }}" = "news" ] && echo news.yml || echo collect-data.yml )
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WFF/dispatches" -f ref=main
+          fi
+
+  fix:
+    needs: triage
+    if: needs.triage.outputs.kind == 'code'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      branch: ${{ steps.push.outputs.branch }}
+      changed: ${{ steps.push.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: failure-log, path: /tmp/fl}
+        continue-on-error: true
+      - name: "Drill: inject a known bug into this copy only"
+        if: inputs.drill == true
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("scripts/auto_brief.py"); s = p.read_text(encoding="utf-8")
+          s = s.replace('bar.append([name, f2(px["last"])', 'bar.append([name, f2(px["lst"])', 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+          git -c user.name=kie1-self-heal -c user.email=actions@users.noreply.github.com commit -qam "drill: known bug"
+          mkdir -p /tmp/fl
+          python3 -m unittest discover -s tests > /tmp/fl/log.txt 2>&1 || true
+          tail -60 /tmp/fl/log.txt
+      - name: Claude fixes the code
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          LOG=$(tail -c 12000 /tmp/fl/log.txt 2>/dev/null || echo "אין לוג")
+          cat > /tmp/prompt.txt <<EOF
+          You are the automatic repair agent of the kie1 stock-research site (Hebrew site, Python collectors in scripts/, tests in tests/).
+          A scheduled run failed. Find the root cause in the code and fix it with the smallest correct change.
+          Rules:
+          - Change only files under scripts/, tests/ or config/. Never touch .github/, site/, functions/, lib/, content/ or data/.
+          - Never delete, skip or weaken an existing test. Add one new test in tests/test_pipeline.py that reproduces this failure.
+          - Do not invent data or numbers. If the root cause is outside the code (an external source changed its format,
+            an account/credential problem), make the code degrade gracefully (skip that item, keep the last good value, log it) — do not fake values.
+          - Comments in code are written in Hebrew, matching the existing style.
+          - Run: python3 -m unittest discover -s tests   — it must pass before you finish.
+          - Finish with one line in Hebrew that starts with "תיקון:" describing the root cause and the fix.
+          Failure log:
+          $LOG
+          EOF
+          npx --yes @anthropic-ai/claude-code@latest -p "$(cat /tmp/prompt.txt)" \
+            --model "${{ vars.FIX_MODEL || 'claude-sonnet-5-5' }}" --max-turns 40 --permission-mode acceptEdits \
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(git diff:*),Bash(git status:*)" | tee /tmp/agent.txt
+      - name: Guard — only allowed files, no test removed, tests pass
+        run: |
+          git add -A
+          git diff --cached --name-only > /tmp/files.txt; cat /tmp/files.txt
+          if grep -vE '^(scripts|tests|config)/' /tmp/files.txt; then echo "::error::הסוכן שינה קבצים מחוץ לתחום"; exit 1; fi
+          if git diff --cached -U0 -- tests/ | grep -E '^-[^-]' ; then echo "::error::הסוכן מחק שורות מבדיקות"; exit 1; fi
+          python3 -m unittest discover -s tests
+      - name: Push the fix branch
+        id: push
+        run: |
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "הסוכן לא שינה קוד"; exit 0; fi
+          B="claude/autofix-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "kie1-self-heal"; git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$B"
+          git commit -qm "תיקון אוטומטי: $(grep -m1 '^תיקון:' /tmp/agent.txt | cut -c1-150 || echo 'כשל בריצה ${{ needs.triage.outputs.run_id }}')"
+          git push -q origin "$B"
+          echo "branch=$B" >> "$GITHUB_OUTPUT"; echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: fix
+    if: needs.fix.outputs.changed == 'true'
+    uses: ./.github/workflows/pr-check.yml
+    with:
+      ref: ${{ needs.fix.outputs.branch }}
+    secrets: inherit
+
+  merge:
+    needs: [triage, fix, check]
+    if: needs.check.result == 'success' && inputs.drill != true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - name: Merge the verified fix and run again
+        run: |
+          B="${{ needs.fix.outputs.branch }}"
+          git config user.name "kie1-self-heal"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin main "$B"; git checkout -q -B m origin/main
+          git merge -q --no-edit "origin/$B"
+          git push -q origin m:main
+          git push -q origin --delete "$B" || true
+          WFF=$( [ "${{ needs.triage.outputs.wf }}" = "news" ] && echo news.yml || echo collect-data.yml )
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WFF/dispatches" -f ref=main
+          echo "### תוקן אוטומטית ונכנס: $B" >> "$GITHUB_STEP_SUMMARY"
+
+  drill-cleanup:
+    needs: [fix, check]
+    if: always() && inputs.drill == true && needs.fix.outputs.branch != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git push -q origin --delete "${{ needs.fix.outputs.branch }}" || true
+          echo "### תרגיל: התיקון ${{ needs.check.result == 'success' && 'עבר' || 'לא עבר' }} את הבדיקה המלאה" >> "$GITHUB_STEP_SUMMARY"
+
+  # התראה — רק על מה שאי אפשר לתקן אוטומטית
+  alert:
+    needs: [triage, fix, check]
+    if: >-
+      always() && (
+        needs.triage.outputs.kind == 'account' || needs.triage.outputs.kind == 'stuck' || needs.triage.outputs.kind == 'limit' ||
+        needs.triage.result == 'failure' ||
+        (needs.triage.outputs.kind == 'code' && (needs.fix.result != 'success' || needs.fix.outputs.changed != 'true' || needs.check.result != 'success'))
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue (mail and phone)
+        run: |
+          K="${{ needs.triage.outputs.kind }}"
+          case "$K" in
+            account) WHY="בעיה בחשבון שדורשת פעולה שלך (יתרה במפתח של Anthropic, הרשאה של גיטהאב או טוקן של קלאודפלר). הפרטים בלוג.";;
+            stuck)   WHY="תקלה חיצונית שלא חלפה אחרי שלוש ריצות (כנראה המקור חוסם או לא זמין לאורך זמן).";;
+            limit)   WHY="כבר היו היום שני תיקונים אוטומטיים — הבלם עצר תיקון שלישי, כדי לא להיכנס ללולאה.";;
+            *)       WHY="הסוכן לא הצליח לתקן אוטומטית, או שהתיקון לא עבר את הבדיקה המלאה — ולכן לא נכנס.";;
+          esac
+          [ "${{ inputs.drill }}" = "true" ] && WHY="(תרגיל) $WHY"
+          gh issue create -R "$GITHUB_REPOSITORY" --title "נדרשת פעולה: $(TZ=Asia/Jerusalem date +'%d.%m %H:%M')" \
+            --body "$MENTION $WHY
+          האתר נשאר על הנתונים התקינים האחרונים.
+          ריצה: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${{ needs.triage.outputs.run_id }} · טיפול: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" || true

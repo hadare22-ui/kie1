@@ -137,20 +137,45 @@ def price_block(rows, candles_days):
     return out
 
 
-def collect_stocks(cfg):
-    out, errors = {}, []
+RETRY_WAIT = (5, 20)  # שניות בין ניסיונות (תקלה חולפת ביאהו: 429, ניתוק)
+MAX_FALLBACK = 5      # יותר מניות שנכשלו מזה = תקלה כללית (לא חולפת) — הריצה נכשלת ומתוקנת אוטומטית
+
+
+def with_retry(fn, *a):
+    """שלושה ניסיונות עם המתנה — תקלות רשת וחסימה רגעית מתוקנות כאן, בלי שמישהו יראה אותן."""
+    import time
+    err = None
+    for i in range(len(RETRY_WAIT) + 1):
+        try:
+            return fn(*a)
+        except Exception as e:  # noqa: BLE001
+            err = e
+            if i < len(RETRY_WAIT):
+                time.sleep(RETRY_WAIT[i])
+    raise err
+
+
+def collect_stocks(cfg, previous=None):
+    """כל מניה: שלושה ניסיונות. מניה שעדיין נכשלה — נשאר הערך התקין האחרון שלה (עם התאריך שלו), ונרשם ב-missing.
+    יותר מ-MAX_FALLBACK מניות שנכשלו — CollectError (הריצה נכשלת ומתוקנת אוטומטית)."""
+    out, errors, kept = {}, [], []
+    previous = previous or {}
     for t, spec in cfg["portfolio"].items():
         sym = spec.get("symbol", t)
         try:
-            rows = history(sym)
+            rows = with_retry(history, sym)
             if len(rows) < 2:
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
             out[t] = price_block(rows, cfg.get("candles_days", 66))
-        except Exception as e:  # noqa: BLE001 — כל כישלון נאסף ומכשיל את כל הריצה
+        except Exception as e:  # noqa: BLE001
             errors.append(f"{t} ({sym}): {e}")
-    if errors:
+            if previous.get(t):
+                out[t] = previous[t]
+                kept.append(f"{t}: נשאר הערך מ-{previous[t].get('pxDate', '?')} ({e})")
+    missing_now = [t for t in cfg["portfolio"] if t not in out]
+    if missing_now or len(errors) > MAX_FALLBACK:
         raise CollectError("מניות שנכשלו — שום דבר לא נשמר:\n  " + "\n  ".join(errors))
-    return out
+    return out, kept
 
 
 def hourly_days(symbol):
@@ -257,7 +282,7 @@ def collect_simple(mapping, label):
     out, missing = {}, []
     for k, sym in mapping.items():
         try:
-            rows = history(sym, period="2y")
+            rows = with_retry(history, sym, "2y")
             if len(rows) < 30:
                 # יאהו מחזירה למדדים בוורשה (WIG20) רק את היום האחרון — בונים חודש מנרות שעתיים.
                 # טווח 52 שבועות לא מוצג (גם הציטוט של יאהו מחושב מאותו יום אחד ושגוי)
@@ -516,12 +541,17 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
 
+    prev_path = pathlib.Path(a.out) / "stocks.json"
     try:
-        stocks = collect_stocks(cfg)
+        previous = json.loads(prev_path.read_text(encoding="utf-8")).get("tickers", {}) if prev_path.exists() else {}
+    except Exception:  # noqa: BLE001
+        previous = {}
+    try:
+        stocks, kept = collect_stocks(cfg, previous)
     except CollectError as e:
         print("FAIL:", e, file=sys.stderr)
         return 1
-    stale = fix_stale(cfg, stocks)
+    stale = kept + fix_stale(cfg, stocks)
     indices, miss_i = collect_simple(cfg.get("indices", {}), "indices")
     fx, miss_f = collect_simple(cfg.get("fx", {}), "fx")
     try:

@@ -22,6 +22,7 @@ def load_module(name):
 
 
 cd = load_module("collect_data")
+cd.RETRY_WAIT = (0, 0)  # בלי המתנה אמיתית בבדיקות
 
 
 def days(n, start=dt.date(2026, 1, 2), px=100.0):
@@ -94,7 +95,7 @@ class MainEndToEnd(unittest.TestCase):
         tmp = pathlib.Path(tempfile.mkdtemp())
         cfg = tmp / "tickers.json"
         cfg.write_text(json.dumps({"portfolio": {"NVDA": {}}, "indices": {"SPX": "^GSPC"}, "fx": {}, "yields": {}}))
-        with mock.patch.object(cd, "collect_stocks", return_value=stocks), \
+        with mock.patch.object(cd, "collect_stocks", return_value=(stocks, [])), \
              mock.patch.object(cd, "fix_stale", return_value=[]), \
              mock.patch.object(cd, "collect_simple", side_effect=lambda m, label: (indices if label == "indices" else {}, [])), \
              mock.patch.object(cd, "boi_usd_ils", return_value=(dt.date(2026, 12, 1), 3.25)), \
@@ -162,6 +163,120 @@ class AsofDates(unittest.TestCase):
         self.assertEqual(ap.asof_dates("רבעון 3 2026 (30.09.2026)"), [dt.date(2026, 9, 30)])
         self.assertEqual(ap.asof_dates("תשואה 14.39% ו-2.709%"), [])
         self.assertEqual(len(ap.asof_dates("27.11")), 1)
+
+
+class StockRetryAndFallback(unittest.TestCase):
+    """תקלה חולפת מתוקנת בניסיון חוזר; מניה שעדיין נכשלה — נשאר הערך התקין האחרון; תקלה כללית — הריצה נכשלת."""
+
+    def setUp(self):
+        self.p = mock.patch.object(cd, "RETRY_WAIT", (0, 0)); self.p.start()
+        self.cfg = {"portfolio": {t: {} for t in ("A", "B", "C", "D", "E", "F", "G")}}
+        self.prev = {t: cd.price_block(days(260), 66) for t in self.cfg["portfolio"]}
+
+    def tearDown(self):
+        self.p.stop()
+
+    def test_transient_error_is_retried(self):
+        calls = {"n": 0}
+        def hist(sym, period="2y"):
+            if sym == "A" and calls["n"] < 2:
+                calls["n"] += 1
+                raise RuntimeError("429 Too Many Requests")
+            return days(260)
+        with mock.patch.object(cd, "history", side_effect=hist):
+            out, kept = cd.collect_stocks(self.cfg, self.prev)
+        self.assertEqual(kept, [])
+        self.assertEqual(len(out), 7)
+
+    def test_one_failed_stock_keeps_last_good_value(self):
+        def hist(sym, period="2y"):
+            if sym == "B":
+                raise RuntimeError("no data")
+            return days(261)
+        with mock.patch.object(cd, "history", side_effect=hist):
+            out, kept = cd.collect_stocks(self.cfg, self.prev)
+        self.assertEqual(out["B"], self.prev["B"])
+        self.assertTrue(kept and kept[0].startswith("B:"))
+
+    def test_failed_stock_without_previous_value_fails_the_run(self):
+        with mock.patch.object(cd, "history", side_effect=lambda s, period="2y": (_ for _ in ()).throw(RuntimeError("x")) if s == "C" else days(260)):
+            with self.assertRaises(cd.CollectError):
+                cd.collect_stocks(self.cfg, {})
+
+    def test_widespread_failure_fails_the_run(self):
+        with mock.patch.object(cd, "history", side_effect=RuntimeError("blocked")):
+            with self.assertRaises(cd.CollectError):
+                cd.collect_stocks(self.cfg, self.prev)
+
+
+class Audit(unittest.TestCase):
+    """בודק הנתונים: מספר שגוי לא עולה לאתר."""
+
+    def setUp(self):
+        self.au = load_module("audit")
+        self.good = cd.price_block(days(260), 66)
+
+    def test_good_stock_passes(self):
+        self.assertEqual(self.au.check_stock("X", self.good), [])
+
+    def test_wrong_daily_change_is_caught(self):
+        b = json.loads(json.dumps(self.good)); b["px"]["d1"] = 9.9
+        self.assertTrue(any("שינוי יומי" in x for x in self.au.check_stock("X", b)))
+
+    def test_price_not_matching_candles_is_caught(self):
+        b = json.loads(json.dumps(self.good)); b["px"]["last"] = b["px"]["last"] * 1.2
+        self.assertTrue(self.au.check_stock("X", b))
+
+    def test_zero_price_is_caught(self):
+        b = json.loads(json.dumps(self.good)); b["px"]["last"] = 0
+        self.assertTrue(self.au.check_stock("X", b))
+
+    def test_index_vs_fred(self):
+        fred = {"SP500": {dt.date(2026, 12, 1): 7404.2}, "DGS10": {dt.date(2026, 12, 1): 5.05}}
+        fetch = lambda sid: fred.get(sid, {})  # noqa: E731
+        ok, n = self.au.check_vs_fred({"SPX": {"px": {"last": 7404.2}, "date": "01.12.2026"}},
+                                      {"us_live": {"UST10Y": {"v": 5.05, "date": "01.12.2026"}}}, fetch)
+        self.assertEqual((ok, n), ([], 2))
+        bad, _ = self.au.check_vs_fred({"SPX": {"px": {"last": 7500.0}, "date": "01.12.2026"}},
+                                       {"us_live": {"UST10Y": {"v": 4.5, "date": "01.12.2026"}}}, fetch)
+        self.assertEqual(len(bad), 2)
+
+
+class SelfHealClassify(unittest.TestCase):
+    """סיווג כשלים: מה מתוקן לבד ועל מה נשלחת התראה."""
+
+    def setUp(self):
+        self.c = load_module("selfheal").classify
+
+    def test_real_failures_of_02_12(self):
+        self.assertEqual(self.c("Traceback (most recent call last):\n  File auto_pages.py\nValueError: month must be in 1..12"), "code")
+        self.assertEqual(self.c("FAIL: null ב-indices.json.items.WIG20.w52"), "code")
+
+    def test_transient(self):
+        self.assertEqual(self.c("urllib.error.HTTPError: HTTP Error 429: Too Many Requests"), "transient")
+        self.assertEqual(self.c("Traceback (most recent call last):\n socket.timeout: The read operation timed out in urllib"), "transient")
+        self.assertEqual(self.c("! [rejected] HEAD -> main (fetch first) failed to push some refs"), "transient")
+
+    def test_account_problems_alert(self):
+        self.assertEqual(self.c('{"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low"}}'), "account")
+        self.assertEqual(self.c("gh: Bad credentials (HTTP 401)"), "account")
+        self.assertEqual(self.c("Authentication error [code: 10000]"), "account")
+
+
+class RunStep(unittest.TestCase):
+    """אין כשל שקט: שלב שנכשל נרשם לתיקון אוטומטי; שלב קריטי מכשיל את הריצה."""
+
+    def test_failed_step_is_recorded(self):
+        rs = load_module("run_step")
+        tmp = pathlib.Path(tempfile.mkdtemp()) / "p.json"
+        with mock.patch.object(rs, "PROBLEMS", tmp), mock.patch.object(rs, "WAITS", {False: (0,), True: (0, 0)}):
+            self.assertEqual(rs.main(["עמודי רקע", "--", sys.executable, "-c", "raise ValueError('month must be in 1..12')"]), 0)
+            self.assertEqual(rs.main(["--critical", "איסוף", "--", sys.executable, "-c", "import sys; sys.exit(3)"]), 1)
+            self.assertEqual(rs.main(["תקין", "--", sys.executable, "-c", "print('ok')"]), 0)
+        items = json.loads(tmp.read_text(encoding="utf-8"))["items"]
+        self.assertEqual([i["step"] for i in items], ["עמודי רקע", "איסוף"])
+        self.assertIn("month must be in 1..12", items[0]["tail"])
+        self.assertEqual(load_module("selfheal").classify(items[0]["tail"]), "code")
 
 
 if __name__ == "__main__":

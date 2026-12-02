@@ -16,10 +16,13 @@ on:
       - ".github/**"
       - "requirements.txt"
   workflow_dispatch: {}
+  workflow_call:          # התיקון האוטומטי (self-heal) מריץ את אותה בדיקה מלאה על ענף התיקון לפני שהוא נכנס
+    inputs:
+      ref: {type: string, required: true}
 permissions:
   contents: read
 concurrency:
-  group: pr-check-${{ github.ref }}
+  group: pr-check-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 jobs:
   check:
@@ -30,6 +33,8 @@ jobs:
       SEC_CONTACT: ${{ vars.SEC_CONTACT }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || '' }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
