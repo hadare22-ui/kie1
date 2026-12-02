@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "02.12.2026",
+ "eff": {
+  "MU": "+",
+  "SNDK": "+"
+ },
+ "impact": "אס-קיי הייניקס (000660), מיקרון (MU) וסנדיסק (SNDK) מושפעות ממחירי הזיכרון ומביקוש ה-AI.",
+ "k": 2026120261,
+ "macro": "מחזור הזיכרון מתחיל להיות מונע יותר על ידי צרכי AI מאשר על ידי מחזוריות צרכנית.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסט אחד צופה עליית מחירי זיכרון משמעותית עד 2028, גם לאחר נובמבר שלילי ל-SK Hynix. מניית החברה עלתה ב-1.86% במסחר האחרון.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "צפי לעליית מחירי זיכרון עד 2028",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU0JVeGc0MDhDVTdhQU16Q3dyaFpXaUpaeHAxNVZoaFFNaGc4SVhSMmhQNTdoRUkwcm9wMUl2amptTER4SGxVMGF3UjlMTEpwcEM5dDQtTUZPYTlKQlpWUDJwSElNVml5cllQVl91MUtjWXVTRENEZHh4aXpyV3hGT0tWeld5czFaZE1KYW54aWJjRVRxUnpTMXJSZw?oc=5",
+ "auto": true
+}

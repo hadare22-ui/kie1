@@ -1,0 +1,21 @@
+{
+ "cat": "אנרגיה",
+ "d": "02.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+"
+ },
+ "impact": "Bloom Energy (BE) מוצגת כספקית פתרונות אנרגיה לאתרי AI, תחום שהופך לצוואר בקבוק משמעותי.",
+ "k": 2026120259,
+ "macro": "הביקוש לאנרגיה זמינה למרכזי נתונים הופך לגורם מרכזי בתשתיות AI.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מציין כי SpaceX בחרה ב-Bloom Energy עבור מרכז נתונים בטקסס בהיקף של 24 מיליארד דולר, והמניות זינקו בעקבות כך. מחיר המניה האחרון הוא 225.79 דולר.",
+ "t": [
+  "BE",
+  "CEG"
+ ],
+ "title": "SpaceX בוחרת ב-Bloom Energy לפרויקט מרכז נתונים בטקסס",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYllYTk91M2wtU05MSmFOamZJQllIaWQtRWZma0Q2VUloTTBYMHdzQ0ZaQk1tbFNJMDdVX21kYXVsMnJPZXRyMlc1WUtYamNhLWxXcHVqYnR2aElCRDloXzhXdmEwSGJkR19XTTZXWHpBeHEzOW1qLWpHV0I0MkFUbFY2Z1RSV3BGX0tjSXZMWE5MZw?oc=5",
+ "auto": true
+}
