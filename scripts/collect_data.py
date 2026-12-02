@@ -365,6 +365,36 @@ def treasury_curve(today):
     return out
 
 
+FRED_CURVE = [("3 חודשים", "3 Mo", "DGS3MO"), ("6 חודשים", "6 Mo", "DGS6MO"), ("1 שנה", "1 Yr", "DGS1"), ("2 שנים", "2 Yr", "DGS2"),
+              ("5 שנים", "5 Yr", "DGS5"), ("10 שנים", "10 Yr", "DGS10"), ("30 שנים", "30 Yr", "DGS30")]
+
+
+def treasury_curve_fred():
+    """גיבוי לעקום משרד האוצר: אותן תשואות (Treasury Constant Maturity) מ-FRED, בפיגור של יום.
+    ב-02.12.2026 כל עמודי הריביות באתר משרד האוצר החזירו 404."""
+    series = {col: fred_series(sid) for _, col, sid in FRED_CURVE}
+    last_d = min(pts[-1][0] for pts in series.values())  # היום האחרון שיש בו את כל העקום
+    curve = []
+    for he, col, _ in FRED_CURVE:
+        pts = series[col]
+        v = value_before(pts, last_d)
+        if v is None:
+            continue
+        item = {"tenor": he, "col": col, "y": r2(v)}
+        for k, ref in (("w_bp", last_d - dt.timedelta(days=7)), ("m_bp", last_d - dt.timedelta(days=30)),
+                       ("ytd_bp", dt.date(last_d.year - 1, 12, 31))):
+            rv = value_before(pts, ref)
+            if rv is not None:
+                item[k] = round((v - rv) * 100)
+        curve.append(item)
+    out = {"date": dmy(last_d), "curve": curve, "src": "FRED — Treasury Constant Maturity (גיבוי לאתר משרד האוצר)"}
+    y2 = next((c["y"] for c in curve if c["col"] == "2 Yr"), None)
+    y10 = next((c["y"] for c in curve if c["col"] == "10 Yr"), None)
+    if y2 is not None and y10 is not None:
+        out["spread2s10s_bp"] = round((y10 - y2) * 100)
+    return out
+
+
 def treasury_real10(today):
     rows = []
     for y in (today.year - 1, today.year):
@@ -406,6 +436,11 @@ def collect_rates(cfg, today):
             missing.append(f"FRED {sid}: {e}")
             fails = sum(1 for m in missing if m.startswith("FRED"))
             fred_down = fails >= 2  # שני כישלונות ברצף — השרת כנראה למטה
+    if "us" not in out and not fred_down:
+        try:
+            out["us"] = treasury_curve_fred()
+        except Exception as e:  # noqa: BLE001
+            missing.append(f"עקום מ-FRED: {e}")
     # גיבוי ממשרד האוצר: ריבית ריאלית 10 שנים (TIPS) ואינפלציה גלומה = נומינלית פחות ריאלית
     if "real10y" not in fred or "breakeven10y" not in fred:
         try:
