@@ -103,6 +103,20 @@ const fmt = v => v.toFixed(2);
   const inHead = await p.evaluate(() => ['link[rel=manifest]', 'link[rel=apple-touch-icon]', 'link[rel=icon]'].every(q => { const e = document.querySelector(q); return e && e.parentNode === document.head; }));
   if (!inHead) fail('קישורי האפליקציה והלוגו אינם ב-head (ספארי וכרום מתעלמים מהם)');
   await p.close();
+  // כרטיס "מחיר מניה" בסקירה: מהנתונים החיים, לא מהטקסט השבועי (02.12.2026: סאנדיסק 79.27$ מ-20.11, מיקרוסופט 490.82$ מ-30.11)
+  for (const [t, ok] of [['SNDK', true], [JUMP, false]]) {
+    if (!stocks[t]) continue;
+    ({ p, errs } = await open('#co-' + t.toLowerCase()));
+    await p.waitForFunction(() => document.documentElement.getAttribute('data-live'), null, { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(400);
+    const tile = await p.$eval('.kpi-px', e => e.innerText).catch(() => null);
+    if (tile !== null) {
+      const want = await p.evaluate(v => f2(v), ok ? +(stocks[t].px.last * 1.0123).toFixed(4) : stocks[t].px.last);
+      if (!tile.includes(want)) fail(`כרטיס מחיר המניה של ${t} אינו המחיר ${ok ? 'החי' : 'האחרון התקין'} (${want}): ${tile.replace(/\s+/g, ' ')}`);
+    } else if (t === 'SNDK') fail('אין כרטיס מחיר מניה בעמוד של סאנדיסק');
+    if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
+    await p.close();
+  }
   // 3. השאיבה נכשלה — הכול נשאר על הסגירה, בלי שגיאות
   MODE = 'down';
   ({ p, errs } = await open('#home'));
