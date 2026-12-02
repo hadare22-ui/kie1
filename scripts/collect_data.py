@@ -452,6 +452,26 @@ def check_clean(obj, path="$"):
         raise CollectError(f"NaN/inf ב-{path}")
 
 
+def prune_bad(obj, path):
+    """מוחק במקום ערכי null/NaN/inf מתוך מילונים ורשימות; מחזיר את הנתיבים שנמחקו."""
+    gone = []
+    bad = lambda v: v is None or (isinstance(v, float) and not math.isfinite(v))  # noqa: E731
+    if isinstance(obj, dict):
+        for k in list(obj):
+            if bad(obj[k]):
+                del obj[k]
+                gone.append(f"{path}.{k}")
+            else:
+                gone += prune_bad(obj[k], f"{path}.{k}")
+    elif isinstance(obj, list):
+        if any(bad(v) for v in obj):
+            obj[:] = [v for v in obj if not bad(v)]
+            gone.append(f"{path}[]")
+        for i, v in enumerate(obj):
+            gone += prune_bad(v, f"{path}[{i}]")
+    return gone
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data")
@@ -491,6 +511,11 @@ def main():
     if us_live:
         rates["us_live"] = us_live
     miss_r += miss_y
+
+    # מדדים, מט"ח וריביות הם משניים: ערך חסר (null/NaN) נמחק ונרשם ב-missing — לא מפיל את כל האיסוף.
+    # מניות נשארות "הכול או כלום" (check_clean למטה).
+    for label, obj in (("indices", indices), ("fx", fx), ("rates", rates)):
+        miss_i.extend(f"{label}: {m}" for m in prune_bad(obj, label))
 
     stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}
     files = {
