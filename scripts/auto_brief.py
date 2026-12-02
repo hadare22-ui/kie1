@@ -66,6 +66,37 @@ def ddmm(s):  # '27.11.2026' -> '27.11'
     return ".".join(str(s).split(".")[:2]) if s else ""
 
 
+# ---------------------------------------------------------------- פס המדדים בראש האתר
+BAR_IDX = [("SPX", "אס-אנד-פי 500"), ("COMP", "נאסד״ק"), ("DJI", "דאו"), ("SOX", "מדד השבבים"), ("VIX", "מדד הפחד"),
+           ("N225", "ניקיי"), ("KOSPI", "קוספי"), ("TA35", "ת״א 35")]
+
+
+def status_bar(old_bar, today):
+    """meta.charts.bar מתוך data/ בלבד (היה נכתב ביד ונתקע). רשומה שאין לה נתון — לא מוצגת."""
+    idx = load("data/indices.json").get("items", {})
+    rates = load("data/rates.json")
+    bar = []
+    for k, name in BAR_IDX:
+        px = (idx.get(k) or {}).get("px") or {}
+        if isinstance(px.get("last"), (int, float)):
+            d1 = px.get("d1")
+            bar.append([name, f2(px["last"]), sp(d1) if isinstance(d1, (int, float)) else ddmm(idx[k].get("date"))])
+        if k == "VIX":
+            y = (rates.get("us_live") or {}).get("UST10Y") or {}
+            if isinstance(y.get("v"), (int, float)):
+                ch = y.get("chg_d_bp")
+                bar.append(["אג״ח 10 שנים", f"{y['v']:.2f}%", f"{ch:+d} נ״ב" if isinstance(ch, int) else ddmm(y.get("date"))])
+    fed = ((rates.get("fred") or {}).get("fedfunds_upper") or {}).get("v")
+    if isinstance(fed, (int, float)):
+        third = ""
+        for r in old_bar or []:  # מועד ההחלטה הבאה — נשמר מהפס הקודם כל עוד לא עבר
+            m = re.search(r"(\d{1,2})\.(\d{1,2})", str(r[2]) if len(r) > 2 else "") if r and r[0] == "ריבית הפד" else None
+            if m and (int(m.group(2)), int(m.group(1))) >= (today.month, today.day):
+                third = r[2]
+        bar.append(["ריבית הפד", f"{fed - 0.25:.2f}–{fed:.2f}%", third])
+    return bar
+
+
 # ---------------------------------------------------------------- עובדות
 def build_facts(now):
     stocks = load("data/stocks.json").get("tickers", {})
@@ -519,6 +550,9 @@ def main():
         (ROOT / "content/site/brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
         meta = load("content/site/meta.json")
         meta.update({"MARKET_NOTE": note, "statusNote": status, "updated": F["today"]})
+        bar = status_bar((meta.get("charts") or {}).get("bar"), now.date())
+        if len(bar) >= 5:
+            meta.setdefault("charts", {})["bar"] = bar
         (ROOT / "content/site/meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         print("live: content/site/brief.json + meta.json עודכנו")
 
