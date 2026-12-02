@@ -1502,7 +1502,12 @@ function overlayBonds(B, R) {
     if (window.LIVE_DATA && Date.now() - LIVE_AT < 25000) return window.LIVE_DATA;
     var list = (window.META && META.portfolio) || [];
     var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
-    window.LIVE_DATA = d; LIVE_AT = Date.now(); return d;
+    window.LIVE_DATA = d; LIVE_AT = Date.now();
+    applyAll(d); /* כל שאיבה מעדכנת את כל העמוד — אחרת טבלת "שוק חי" הקדימה את שאר העמוד בעד 30 שניות (02.12.2026) */
+    return d;
+  }
+  function applyAll(d) {
+    try { var ch = applyStocks(d); paintBar(d); if (ch) { paintTape(); paintView(); } } catch (e) {}
   }
   function okLive(q, base) {
     if (!q || typeof q.reg !== 'number' || !isFinite(q.reg) || q.reg <= 0 || !(q.prev > 0)) return false;
@@ -1584,8 +1589,7 @@ function overlayBonds(B, R) {
     if (document.hidden || !window.CHARTS || !window.META) return;
     try {
       var d = await liveData();
-      var ch = applyStocks(d); paintBar(d);
-      if (ch) { paintTape(); paintView(); }
+      applyAll(d);
       document.documentElement.setAttribute('data-live', String(LIVE_AT));
     } catch (e) {}
   }

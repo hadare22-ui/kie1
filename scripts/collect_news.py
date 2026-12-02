@@ -76,9 +76,29 @@ def words(s):
         if len(w) > 2 and w not in STOP: ws.add(w)
     return ws
 
+# רלוונטיות (02.12.2026, לבקשת המשתמש): רבע מ-100 החדשות לא היו חדשות — כתבות דעה ותחזית, פריטי שירות וכתבות מילוי.
+# דעה/תחזית/שיווק — לא נכנסות לעולם. פריטי שירות (לוח דוחות, שעות מסחר, תמליל שיחה) — רק אם הם על חברה בתיק.
+OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|put)\b|\bi want the\b|\bshould you buy\b|\bis (it|now)? ?(time|worth)|"
+                     r"\bis [\w .&'-]{1,40} a buy\b|\bi'?d buy the dip\b|\bhistory says\b|\bbullish or bearish\b|\bgenerational buying\b|"
+                     r"\bstocks? to buy\b|\bwhere i'?d put\b|\bwill be worth this much\b|\bthis will be [\w' ]{1,30} stock price\b|\bmillionaire\b|"
+                     r"\bforget the\b|\bincredible ai stock\b|\bhint:", re.I)
+SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
+                     r"\bcall (highlights|summary|transcript)\b|transcript:|said on its .{0,20}earnings call|since last earnings report|"
+                     r"\bnewsletter\b", re.I)
+
+
+def relevant(title):
+    """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
+    if OPINION.search(title):
+        return False
+    if SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
+        return False
+    return True
+
+
 def top10(items):
     clusters = []
-    items = [i for i in items if allowed(i["src"])]
+    items = [i for i in items if allowed(i["src"]) and relevant(i["title"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
@@ -290,7 +310,8 @@ def main(out="data/hotnews.json"):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    full = not keep or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
+    dirty = any(not relevant(i["title"]) for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
+    full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
     by_day = {d: [] for d in days}; fails = 0

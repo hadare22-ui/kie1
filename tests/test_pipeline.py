@@ -379,6 +379,18 @@ class NewsExplain(unittest.TestCase):
             self.cn.explain_news(later, {"d": [dict(items[0], xt=3)]})  # אחרי 3 ניסיונות — לא מנסים שוב
             self.assertEqual((later[0].get("title_he"), ab.ask.call_count), (bad["title_he"], 2))
 
+    def test_relevance_filter(self):
+        """רק חדשות: דעה/תחזית/שיווק ופריטי שירות של חברות מחוץ לתיק — יוצאים (02.12.2026: 30 מ-100)."""
+        out = ["Prediction: This Will Be Nvidia's Stock Price by the End of 2028", "Alphabet Stock Is Near a 52-Week Low. Here's Why I'd Buy the Dip.",
+               "Is SoFi Stock a Buy in This Nasdaq Stock Market Correction? Here's My Honest Take.", "Earnings calendar for:",
+               "Is the Stock Market Open Today? Here Are the Trading Hours for Black Friday.", "Why Is Boeing (BA) Down 1.6% Since Last Earnings Report?",
+               "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?"]
+        keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
+                "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
+                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next."]
+        self.assertEqual([t for t in out if self.cn.relevant(t)], [])
+        self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
+
     def test_no_key_is_logged_not_silent(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             log = self.cn.explain_news([dict(self.it)], {})
