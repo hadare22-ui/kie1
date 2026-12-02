@@ -87,7 +87,10 @@ def check_vs_fred(indices, rates, fetch=fred_last):
         spark = it.get("spark") or []
         d = pdate(it["date"])
         # בודקים את הסגירה של היום הקודם מהסדרה (spark[-2]) מול FRED, ואת היום האחרון אם כבר קיים ב-FRED
-        for day, val in ((d, it["px"]["last"]),):
+        pairs = [(d, it["px"]["last"])]
+        if it.get("prevDate") and len(spark) >= 2:  # FRED מתעדכן באיחור — בריצת הלילה רק היום הקודם כבר קיים בו
+            pairs.append((pdate(it["prevDate"]), spark[-2]))
+        for day, val in pairs:
             if day in ser and val:
                 checked += 1
                 if abs(val / ser[day] - 1) > tol:

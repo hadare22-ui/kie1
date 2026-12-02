@@ -199,6 +199,15 @@ class StockRetryAndFallback(unittest.TestCase):
         self.assertEqual(out["B"], self.prev["B"])
         self.assertTrue(kept and kept[0].startswith("B:"))
 
+    def test_source_going_back_a_day_keeps_newer_value(self):
+        # 000660 בלילה של 02.12: יאהו החזירה סדרה שנגמרת ב-01.12 אף שב-02.12 כבר נשמרה סגירה — לא חוזרים אחורה
+        prev = dict(self.prev, B=cd.price_block(days(261), 66))
+        with mock.patch.object(cd, "history", side_effect=lambda s, period="2y": days(260)):
+            out, kept = cd.collect_stocks(self.cfg, prev)
+        self.assertEqual(out["B"], prev["B"])
+        self.assertTrue(any(k.startswith("B:") for k in kept))
+        self.assertEqual(out["A"]["pxDate"], prev["A"]["pxDate"])  # אותו תאריך — מתעדכן כרגיל
+
     def test_failed_stock_without_previous_value_fails_the_run(self):
         with mock.patch.object(cd, "history", side_effect=lambda s, period="2y": (_ for _ in ()).throw(RuntimeError("x")) if s == "C" else days(260)):
             with self.assertRaises(cd.CollectError):
@@ -241,6 +250,16 @@ class Audit(unittest.TestCase):
         bad, _ = self.au.check_vs_fred({"SPX": {"px": {"last": 7500.0}, "date": "01.12.2026"}},
                                        {"us_live": {"UST10Y": {"v": 4.5, "date": "01.12.2026"}}}, fetch)
         self.assertEqual(len(bad), 2)
+
+    def test_index_vs_fred_previous_day(self):
+        # בריצת הלילה ב-FRED יש רק את היום הקודם — משווים את הסגירה הקודמת (spark[-2])
+        fred = {"SP500": {dt.date(2026, 12, 1): 7404.2}}
+        fetch = lambda sid: fred.get(sid, {})  # noqa: E731
+        it = {"px": {"last": 7450.0}, "date": "02.12.2026", "prevDate": "01.12.2026", "spark": [7380.0, 7404.2, 7450.0]}
+        self.assertEqual(self.au.check_vs_fred({"SPX": it}, {}, fetch), ([], 1))
+        it["spark"][-2] = 7600.0
+        bad, n = self.au.check_vs_fred({"SPX": it}, {}, fetch)
+        self.assertEqual((len(bad), n), (1, 1))
 
 
 class SelfHealClassify(unittest.TestCase):
