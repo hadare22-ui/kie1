@@ -55,6 +55,10 @@ jobs:
 
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
+      - name: 6א. תחביר הסקריפטים באתר ובדיקת עיבוד הנתונים מיאהו (בלי רשת)
+        run: |
+          python3 tests/js_syntax.py
+          node tests/yahoo_test.mjs
       - name: 7. בדיקת רינדור — כל העמודים, מחשב ונייד, עם הנתונים הטריים
         run: |
           python3 scripts/make_manifest.py

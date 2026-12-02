@@ -45,6 +45,11 @@ b{color:#fff;font-weight:600}
 .status{border-bottom:1px solid var(--line);font:500 .74rem var(--f-body);color:var(--muted);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .status::-webkit-scrollbar{display:none}
 .status .wrap{display:flex;gap:18px;padding-block:6px;direction:rtl}
+.status{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.status .wrap{max-width:none;padding-left:0;padding-right:0}
+.st-in{display:flex;gap:22px;width:max-content;animation:tape 80s linear infinite;padding-inline-end:22px}
+.status:hover .st-in{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.st-in{animation:none}.status{overflow-x:auto}}
 .status span{display:inline-flex;gap:6px;align-items:center}
 .status em{font-style:normal;color:var(--ink)}
 .status .up{color:var(--neg)} .status .ok{color:var(--pos)}
@@ -482,7 +487,11 @@ function chrome(route) {
   $('#tape').innerHTML = '<div class="tape-in">' + one + one + '</div>';
 }
 (function(){var M=window.META||{},B=window.BRIEF||{},u=M.updated||B.date||'';var e=document.getElementById('upd');if(e)e.textContent=u;var f=document.getElementById('footdates');if(f)f.textContent=(u?'עודכן לאחרונה: '+u+'.':'');})();
-$('#status').innerHTML = (window.CHARTS ? window.CHARTS.bar : []).map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + s[0] + ' <em class="num">' + s[1] + '</em>' + (ch ? ' <em class="num ' + c + '">' + ch + '</em>' : '') + '</span>'; }).join('') + '<span class="note">' + ((window.META && window.META.statusNote) || '') + '</span>';
+window.BAR_HTML = function (rows, note) { /* פס עליון נע: כל פריט פעמיים כדי שהגלילה תהיה רציפה; data-k לעדכון במקום */
+  var one = rows.map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span data-k="' + esc(s[0]) + '">' + esc(s[0]) + ' <em class="num v">' + esc(s[1]) + '</em> <em class="num c ' + c + '">' + esc(ch) + '</em></span>'; }).join('') + (note ? '<span class="note">' + esc(note) + '</span>' : '');
+  return '<div class="st-in">' + one + one + '</div>';
+};
+$('#status').innerHTML = BAR_HTML(window.CHARTS ? window.CHARTS.bar : [], (window.META && window.META.statusNote) || '');
 
 /* ---------- views ---------- */
 function vHome() { return window.HOME_HTML(bars); }
@@ -1405,10 +1414,15 @@ function overlayBonds(B, R) {
   function cur(c) { return c === 'USD' ? '$' : c === 'KRW' ? '₩' : c === 'ILS' || c === 'ILA' ? '₪' : ''; }
   function hm(t) { var d = new Date(t * 1000); return d.toLocaleTimeString('he-IL', {hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}); }
   function clear() { timers.forEach(clearInterval); timers = []; }
+  function extNote(q, noCur) { /* טרום/אחרי מסחר — מחיר ושינוי מול סגירת המסחר הרגיל, בנפרד מהמחיר הראשי */
+    if (q.ext) return ' <small class="lv-note">' + q.ext.session + ': ' + (noCur ? '' : cur(q.cur)) + num(q.ext.last) + ' <span class="' + (q.ext.chg >= 0 ? 'lv-up' : 'lv-dn') + '" style="direction:ltr;display:inline-block">' + pct(q.ext.chg) + '</span></small>';
+    return q.session && q.session !== 'מסחר' ? ' <small class="lv-note">' + q.session + '</small>' : '';
+  }
   function row(id, name, q, noCur) {
-    var p = LAST[id], fl = p == null || p === q.last ? '' : (q.last > p ? ' lv-fu' : ' lv-fd'); LAST[id] = q.last;
-    var c = q.chg >= 0 ? 'lv-up' : 'lv-dn';
-    return '<tr class="' + fl + '"><td>' + name + (q.session && q.session !== 'מסחר' ? ' <small class="lv-note">' + q.session + '</small>' : '') + '</td><td class="n">' + (noCur ? '' : cur(q.cur)) + num(q.last) + '</td><td class="n ' + c + '">' + pct(q.chg) + '</td><td class="n lv-note">' + hm(q.t) + '</td></tr>';
+    var R = typeof q.reg === 'number', P = R ? q.reg : q.last, C = R ? q.rchg : q.chg, T = R ? (q.rt || q.t) : q.t; /* reg של מדד = האזור (מחרוזת), לא מחיר */
+    var p = LAST[id], fl = p == null || p === P ? '' : (P > p ? ' lv-fu' : ' lv-fd'); LAST[id] = P;
+    var c = C >= 0 ? 'lv-up' : 'lv-dn';
+    return '<tr class="' + fl + '"><td>' + name + extNote(q, noCur) + '</td><td class="n">' + (noCur ? '' : cur(q.cur)) + num(P) + '</td><td class="n ' + c + '">' + pct(C) + '</td><td class="n lv-note">' + hm(T) + '</td></tr>';
   }
   var HEAD = '<thead><tr><th>שם</th><th style="text-align:end">מחיר</th><th style="text-align:end">שינוי יומי</th><th style="text-align:end">עדכון</th></tr></thead>';
   async function board(el) {
@@ -1457,9 +1471,10 @@ function overlayBonds(B, R) {
     try {
       var q = await (await fetch('api/chart?s=' + encodeURIComponent(t), {cache: 'no-store'})).json();
       if (!q || q.error || !q.pts) return;
-      var c = q.chg >= 0 ? 'lv-up' : 'lv-dn';
-      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>מחיר חי · ' + esc(t) + '</h2><span class="lv-note">' + esc(q.session) + ' · עדכון ' + hm(q.t) + ' שעון ישראל · מתעדכן כל 30 שניות</span></div>' +
-        '<span class="big">' + cur(q.cur) + num(q.last) + '</span> <b class="' + c + '" style="direction:ltr;display:inline-block">' + pct(q.chg) + '</b> <span class="lv-note">מול סגירה קודמת ' + cur(q.cur) + num(q.prev) + ' (קו מקווקו)</span>' + svg(q);
+      var R = typeof q.reg === 'number', P = R ? q.reg : q.last, C = R ? q.rchg : q.chg, c = C >= 0 ? 'lv-up' : 'lv-dn';
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>מחיר חי · ' + esc(t) + '</h2><span class="lv-note">' + esc(q.session) + ' · עדכון ' + hm(q.ext ? q.ext.t : q.t) + ' שעון ישראל · מתעדכן כל 30 שניות</span></div>' +
+        '<span class="big">' + cur(q.cur) + num(P) + '</span> <b class="' + c + '" style="direction:ltr;display:inline-block">' + pct(C) + '</b>' + extNote(q) + ' <span class="lv-note">' + (q.ext && R ? 'קו מקווקו: סגירת המסחר הרגיל ' + cur(q.cur) + num(q.reg) : 'מול סגירה קודמת ' + cur(q.cur) + num(q.prev) + ' (קו מקווקו)') + '</span>' +
+        svg(q.ext && R ? Object.assign({}, q, {prev: q.reg, last: q.ext.last}) : q); /* בטרום/אחרי מסחר הגרף נמדד מול סגירת המסחר הרגיל */
     } catch (e) {}
   }
   /* ---- מחירים חיים לכל האתר (כל 30 שניות) ----
@@ -1496,11 +1511,9 @@ function overlayBonds(B, R) {
     C.asof = newest ? 'מחירים: מסחר רגיל, עדכון ' + hm(newest) + ' שעון ישראל · ' + (ASOF0 || '').replace(/^סגירות [^·]*· ?/, '') : ASOF0;
     return changed;
   }
-  var BAR_MAP = [['^GSPC', 'אס-אנד-פי 500'], ['^IXIC', 'נאסד״ק'], ['^DJI', 'דאו'], ['^SOX', 'מדד השבבים'], ['^VIX', 'מדד הפחד'], ['^TNX', 'אג״ח 10 שנים', 'y'],
-    ['^N225', 'ניקיי'], ['^KS11', 'קוספי'], ['TA35.TA', 'ת״א 35'], ['ILS=X', 'דולר-שקל', 'fx'], ['BZ=F', 'נפט ברנט', 'usd'], ['GC=F', 'זהב', 'usd'], ['BTC-USD', 'ביטקוין', 'int']];
-  function barHtml(rows) {
-    return rows.map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + esc(s[0]) + ' <em class="num">' + esc(s[1]) + '</em>' + (ch ? ' <em class="num ' + c + '">' + esc(ch) + '</em>' : '') + '</span>'; }).join('');
-  }
+  var BAR_MAP = [['^GSPC', 'אס-אנד-פי 500'], ['^IXIC', 'נאסד״ק'], ['^DJI', 'דאו'], ['ES=F', 'חוזי S&P 500'], ['NQ=F', 'חוזי נאסד״ק 100'], ['^SOX', 'מדד השבבים'], ['^VIX', 'מדד הפחד'], ['^TNX', 'אג״ח 10 שנים', 'y'],
+    ['^GDAXI', 'דאקס'], ['^FTSE', 'פוטסי 100'], ['^STOXX50E', 'יורו סטוקס 50'], ['^N225', 'ניקיי'], ['^KS11', 'קוספי'], ['^TWII', 'טייווקס'], ['TA35.TA', 'ת״א 35'],
+    ['ILS=X', 'דולר-שקל', 'fx'], ['BZ=F', 'נפט ברנט', 'usd'], ['GC=F', 'זהב', 'usd'], ['BTC-USD', 'ביטקוין', 'int']];
   function paintBar(d) {
     var el = document.getElementById('status'); if (!el || !window.CHARTS) return;
     if (!BAR0) BAR0 = (window.CHARTS.bar || []).slice();
@@ -1515,8 +1528,13 @@ function overlayBonds(B, R) {
     });
     BAR0.forEach(function (r) { if (!BAR_MAP.some(function (m) { return m[1] === r[0]; })) rows.push(r); }); // ריבית הפד וכל מה שאין לו מחיר חי
     window.CHARTS.bar = rows;
-    var note = el.querySelector('.note');
-    el.innerHTML = barHtml(rows) + (note ? note.outerHTML : '');
+    var spans = el.querySelectorAll('.st-in > span[data-k]'), same = spans.length === rows.length * 2 && rows.every(function (r, i) { return spans[i].getAttribute('data-k') === r[0]; });
+    if (!same) { el.innerHTML = BAR_HTML(rows, (window.META && META.statusNote) || ''); return; }
+    Array.prototype.forEach.call(spans, function (sp, i) { /* עדכון במקום — הגלילה לא מתחילה מחדש */
+      var r = rows[i % rows.length], v = sp.querySelector('.v'), c = sp.querySelector('.c'), ch = r[2] || '';
+      if (v && v.textContent !== r[1]) v.textContent = r[1];
+      if (c && c.textContent !== ch) { c.textContent = ch; c.className = 'num c ' + (ch.charAt(0) === '+' ? 'ok' : ch.charAt(0) === '-' ? 'up' : ''); }
+    });
   }
   function paintTape() {
     var C = window.CHARTS;
