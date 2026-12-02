@@ -366,6 +366,19 @@ class NewsExplain(unittest.TestCase):
         self.assertEqual((log["cached"], log["pending"]), (0, 1))
         self.assertNotIn("what", cur[0])
 
+    def test_rejected_explanation_still_gets_hebrew_title_and_gives_up_after_3(self):
+        bad = self.good(what="לפי הכותרת, המניה ירדה אחרי העדות של המנכ״ל.")  # נפסל על "כותרת"
+        fake = {"content": [{"type": "text", "text": json.dumps([bad], ensure_ascii=False)}]}
+        ab = load_module("auto_brief")
+        items = [dict(self.it)]
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", return_value=fake):
+            self.cn.explain_news(items, {})
+            self.assertEqual((items[0].get("title_he"), items[0].get("level"), items[0].get("xt")), (bad["title_he"], None, 1))
+            later = [dict(self.it)]
+            self.cn.explain_news(later, {"d": [dict(items[0], xt=3)]})  # אחרי 3 ניסיונות — לא מנסים שוב
+            self.assertEqual((later[0].get("title_he"), ab.ask.call_count), (bad["title_he"], 2))
+
     def test_no_key_is_logged_not_silent(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             log = self.cn.explain_news([dict(self.it)], {})
