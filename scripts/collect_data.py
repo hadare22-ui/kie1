@@ -264,8 +264,10 @@ def collect_simple(mapping, label):
                 have = {r[0] for r in rows}
                 rows = sorted(list(rows) + [r for r in hourly_days(sym) if r[0] not in have])
             b = price_block(rows, 0)
-            out[k] = {"symbol": sym, "px": b["px"], "w52": None if len(rows) < 200 else b["w52"], "date": b["pxDate"],
+            out[k] = {"symbol": sym, "px": b["px"], "date": b["pxDate"],
                       "spark": [r2(r[4]) for r in rows[-66:]]}
+            if len(rows) >= 200:  # בלי מפתח (ולא null) — check_clean מכשיל את כל האיסוף על null
+                out[k]["w52"] = b["w52"]
             if len(rows) < 30:
                 out[k]["short_history"] = True
         except Exception as e:  # noqa: BLE001
