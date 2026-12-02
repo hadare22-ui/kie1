@@ -61,3 +61,7 @@ jobs:
           npm i --no-save playwright@1 && npx playwright install --with-deps chromium
           node scripts/verify.js site/index.html content | tee /tmp/verify.txt
           tail -1 /tmp/verify.txt | grep -q "VERIFY OK"
+      - name: 8. השכבה החיה — מחיר תקין, קפיצה חריגה, מניה חסרה, שאיבה שנכשלה (האתר המלא מול שרת מקומי)
+        run: |
+          bash scripts/build_dist.sh
+          node tests/live_test.js dist

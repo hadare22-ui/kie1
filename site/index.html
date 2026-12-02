@@ -679,7 +679,7 @@ function retTable() {
       ['d','w','m','y','a'].map(function (k) { return '<td class="rc ' + cls(r[k]) + '">' + N(fmtP(r[k])) + '</td>'; }).join('') +
       '<td class="rc ' + cls(fh) + '">' + N(fmtP(fh)) + '</td><td class="rc ' + cls(u) + '">' + N(fmtP(u)) + '</td><td>' + N(c.verdict.score) + '</td></tr>';
   }).join('');
-  return '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>סגירה</th><th>יום</th><th>שבוע</th><th>חודש</th><th>מתחילת השנה</th><th>12 חודשים</th><th>מהשיא (52ש׳)</th><th>עד יעד ממוצע</th><th>ציון</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  return '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>' + (CH.pxLive && Object.keys(CH.pxLive).length ? 'מחיר' : 'סגירה') + '</th><th>יום</th><th>שבוע</th><th>חודש</th><th>מתחילת השנה</th><th>12 חודשים</th><th>מהשיא (52ש׳)</th><th>עד יעד ממוצע</th><th>ציון</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 window.PF_HTML = function () {
   return '<section class="block" id="pf" style="border-top:0;padding-top:0"><div class="sec-h"><span class="idx">★</span><h2>התיק במבט אחד</h2><span class="note">' + CH.asof + '</span></div>' +
@@ -918,7 +918,8 @@ function scoreStrip(c) {
 function priceBox(c) {
   var t = c.t, px = CH.px[t]; if (!px) return '';
   var sym = CUR(t);
-  return '<div class="pbox"><small>' + fresh(CH.pxDate && CH.pxDate[t] || CH.lastDate, 'סגירה') + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span></div>';
+  var L = CH.pxLive && CH.pxLive[t], lab = L ? '<span class="fresh f-ok"><i></i>' + (Date.now() / 1000 - L.t < 1200 ? 'מסחר · ' : 'סגירה · ') + new Date(L.t * 1000).toLocaleString('he-IL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}) + '</span>' : fresh(CH.pxDate && CH.pxDate[t] || CH.lastDate, 'סגירה');
+  return '<div class="pbox"><small>' + lab + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span></div>';
 }
 /* panels split out of QUICK_HTML for the v27 company layout */
 function P_quick(c) { var v = c.verdict; return '<div class="panel quick"><h3>השורה התחתונה</h3><p class="qh"><b>' + v.label + ' · ' + N(v.score + '/10') + '</b> — ' + v.headline + '</p><ul>' + v.bull.slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
@@ -1413,7 +1414,7 @@ function overlayBonds(B, R) {
   async function board(el) {
     try {
       var list = (window.META && META.portfolio) || [];
-      var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
+      var d = await liveData();
       var st = list.filter(function (t) { return d.stocks[t]; }).map(function (t) {
         var co = (window.COMPANIES || []).filter(function (c) { return c.t === t; })[0];
         return row('s' + t, '<a href="#co-' + t.toLowerCase() + '"><b>' + esc(t) + '</b></a>' + (co ? ' <span class="lv-note">' + esc(co.he) + '</span>' : ''), d.stocks[t]);
@@ -1461,6 +1462,103 @@ function overlayBonds(B, R) {
         '<span class="big">' + cur(q.cur) + num(q.last) + '</span> <b class="' + c + '" style="direction:ltr;display:inline-block">' + pct(q.chg) + '</b> <span class="lv-note">מול סגירה קודמת ' + cur(q.cur) + num(q.prev) + ' (קו מקווקו)</span>' + svg(q);
     } catch (e) {}
   }
+  /* ---- מחירים חיים לכל האתר (כל 30 שניות) ----
+     מחיר המסחר הרגיל מוזן ל-CHARTS.px, ומשם לכל מה שמחושב ממנו: שינוי יומי, תשואות, עד היעד, מהשיא, טווחים.
+     הגנות: מחיר חסר/שלילי, קפיצה של יותר מ-25% מול הסגירה הקודמת, או סטייה של יותר מ-40% מהסגירה שנאספה — לא מוצג,
+     ונשארת הסגירה שנאספה עם התאריך שלה. שאיבה שנכשלה — אותו דבר. */
+  var CLOSE = null, BAR0 = null, ASOF0 = null, LIVE_AT = 0;
+  async function liveData() {
+    if (window.LIVE_DATA && Date.now() - LIVE_AT < 25000) return window.LIVE_DATA;
+    var list = (window.META && META.portfolio) || [];
+    var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
+    window.LIVE_DATA = d; LIVE_AT = Date.now(); return d;
+  }
+  function okLive(q, base) {
+    if (!q || typeof q.reg !== 'number' || !isFinite(q.reg) || q.reg <= 0 || !(q.prev > 0)) return false;
+    if (Math.abs(q.reg / q.prev - 1) > 0.25) return false;
+    if (base && base.last > 0 && Math.abs(q.reg / base.last - 1) > 0.40) return false;
+    return true;
+  }
+  window.LIVE_OK = okLive;
+  function applyStocks(d) {
+    var C = window.CHARTS; if (!C || !C.px) return false;
+    if (!CLOSE) { CLOSE = JSON.parse(JSON.stringify(C.px)); ASOF0 = C.asof; }
+    C.pxLive = C.pxLive || {};
+    var changed = false, newest = 0;
+    Object.keys(CLOSE).forEach(function (t) {
+      var q = d && d.stocks && d.stocks[t], base = CLOSE[t];
+      if (okLive(q, base)) {
+        var nx = Object.assign({}, base, {last: q.reg, d1: q.rchg});
+        if (!C.px[t] || C.px[t].last !== nx.last || C.px[t].d1 !== nx.d1) changed = true;
+        C.px[t] = nx; C.pxLive[t] = {t: q.rt || q.t}; newest = Math.max(newest, q.rt || q.t || 0);
+      } else if (C.pxLive[t]) { C.px[t] = base; delete C.pxLive[t]; changed = true; }
+    });
+    C.asof = newest ? 'מחירים: מסחר רגיל, עדכון ' + hm(newest) + ' שעון ישראל · ' + (ASOF0 || '').replace(/^סגירות [^·]*· ?/, '') : ASOF0;
+    return changed;
+  }
+  var BAR_MAP = [['^GSPC', 'אס-אנד-פי 500'], ['^IXIC', 'נאסד״ק'], ['^DJI', 'דאו'], ['^SOX', 'מדד השבבים'], ['^VIX', 'מדד הפחד'], ['^TNX', 'אג״ח 10 שנים', 'y'],
+    ['^N225', 'ניקיי'], ['^KS11', 'קוספי'], ['TA35.TA', 'ת״א 35'], ['ILS=X', 'דולר-שקל', 'fx'], ['BZ=F', 'נפט ברנט', 'usd'], ['GC=F', 'זהב', 'usd'], ['BTC-USD', 'ביטקוין', 'int']];
+  function barHtml(rows) {
+    return rows.map(function (s) { var ch = s[2] || '', c = ch.charAt(0) === '+' ? 'ok' : (ch.charAt(0) === '-' ? 'up' : ''); return '<span>' + esc(s[0]) + ' <em class="num">' + esc(s[1]) + '</em>' + (ch ? ' <em class="num ' + c + '">' + esc(ch) + '</em>' : '') + '</span>'; }).join('');
+  }
+  function paintBar(d) {
+    var el = document.getElementById('status'); if (!el || !window.CHARTS) return;
+    if (!BAR0) BAR0 = (window.CHARTS.bar || []).slice();
+    var all = {}; (d.indices || []).forEach(function (q) { all[q.s] = q; }); Object.keys(d.extra || {}).forEach(function (k) { all[k] = d.extra[k]; });
+    var rows = [];
+    BAR_MAP.forEach(function (m) {
+      var q = all[m[0]];
+      if (!q || !(q.last > 0) || !(q.prev > 0) || Math.abs(q.last / q.prev - 1) > 0.25) { var old = BAR0.filter(function (r) { return r[0] === m[1]; })[0]; if (old) rows.push(old); return; }
+      var v = m[2] === 'y' ? q.last.toFixed(2) + '%' : m[2] === 'fx' ? q.last.toFixed(3) + ' ₪' : m[2] === 'usd' ? q.last.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '$' : m[2] === 'int' ? Math.round(q.last).toLocaleString('en-US') + '$' : q.last.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      var bp = Math.round((q.last - q.prev) * 100);
+      rows.push([m[1], v, m[2] === 'y' ? (bp > 0 ? '+' : '') + bp + ' נ״ב' : pct(q.chg)]);
+    });
+    BAR0.forEach(function (r) { if (!BAR_MAP.some(function (m) { return m[1] === r[0]; })) rows.push(r); }); // ריבית הפד וכל מה שאין לו מחיר חי
+    window.CHARTS.bar = rows;
+    var note = el.querySelector('.note');
+    el.innerHTML = barHtml(rows) + (note ? note.outerHTML : '');
+  }
+  function paintTape() {
+    var C = window.CHARTS;
+    document.querySelectorAll('#tape a.tk').forEach(function (a) {
+      var t = (a.getAttribute('href') || '').replace('#co-', '').toUpperCase(), P = C.px[t], sp = a.querySelectorAll('span');
+      if (!P || sp.length < 2) return;
+      var sym = CUR(t); sp[0].textContent = (sym === '$' ? '$' : '') + f2(P.last) + (sym === '₩' ? '₩' : '');
+      sp[1].textContent = fmtP(P.d1, 2); sp[1].className = 'g' + (P.d1 < 0 ? ' dn' : '');
+    });
+  }
+  function swapLike(html) { /* מחליף רכיב קיים ברכיב החדש לפי סוג, מחלקה וכותרת — בלי לרנדר את כל העמוד ובלי לקפוץ */
+    if (!html || !V) return;
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    Array.prototype.forEach.call(tmp.children, function (n) {
+      var h = n.querySelector('h3'), key = h ? h.textContent : null, cls = (n.className || '').split(' ')[0];
+      if (!cls) return;
+      var cand = Array.prototype.filter.call(V.querySelectorAll(n.tagName + '.' + cls), function (e) { var h2 = e.querySelector('h3'); return (h2 ? h2.textContent : null) === key; });
+      if (cand.length === 1) cand[0].replaceWith(n.cloneNode(true));
+    });
+  }
+  function paintView() {
+    var pf = document.getElementById('pf');
+    if (pf && window.PF_HTML) { var tmp = document.createElement('div'); tmp.innerHTML = PF_HTML(); if (tmp.firstElementChild) pf.replaceWith(tmp.firstElementChild); }
+    var h = (location.hash || '').replace('#', '');
+    if (h.indexOf('co-') === 0 && typeof byT !== 'undefined' && byT[h.slice(3)]) {
+      var c = byT[h.slice(3)];
+      [priceBox(c), P_strip(c), P_tgt(c), P_w52(c), scoreStrip(c)].forEach(swapLike);
+    }
+  }
+  async function pullLive() {
+    if (document.hidden || !window.CHARTS || !window.META) return;
+    try {
+      var d = await liveData();
+      var ch = applyStocks(d); paintBar(d);
+      if (ch) { paintTape(); paintView(); }
+      document.documentElement.setAttribute('data-live', String(LIVE_AT));
+    } catch (e) {}
+  }
+  window.LIVE_PULL = pullLive;
+  (function start() { if (!window.CHARTS || !document.getElementById('tape')) return setTimeout(start, 400); pullLive(); setInterval(pullLive, 30000); })();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pullLive(); });
+
   function mount() {
     if (!V || !window.META) return;
     var h = location.hash.replace('#', '') || 'home';
