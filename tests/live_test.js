@@ -90,6 +90,17 @@ const fmt = v => v.toFixed(2);
   if ((await p.$$('.pbox')).length !== 1) fail('כפילות בראש עמוד החברה');
   if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
   await p.close();
+  // אפליקציה: כרום מוצא את קובץ האפליקציה ואת הלוגו (02.12.2026: הקישורים היו ב-body — האפליקציה הותקנה עם "F" במקום הלוגו)
+  ({ p, errs } = await open('#home'));
+  const cdp = await p.context().newCDPSession(p);
+  const man = await cdp.send('Page.getAppManifest');
+  const icons = (JSON.parse(man.data || '{}').icons || []).map(i => i.src);
+  if (!man.url) fail('כרום לא מוצא את קובץ האפליקציה (manifest)');
+  if (!icons.some(s => /512/.test(s)) || !icons.some(s => /maskable/.test(s))) fail('אין לוגו 512 / maskable בקובץ האפליקציה: ' + icons.join(','));
+  for (const s of icons) { const st = await p.evaluate(u => fetch(u).then(r => r.status + ' ' + r.headers.get('content-type')), new URL(s, man.url).href); if (!st.startsWith('200 image/png')) fail('לוגו לא נטען: ' + s + ' ' + st); }
+  const inHead = await p.evaluate(() => ['link[rel=manifest]', 'link[rel=apple-touch-icon]', 'link[rel=icon]'].every(q => { const e = document.querySelector(q); return e && e.parentNode === document.head; }));
+  if (!inHead) fail('קישורי האפליקציה והלוגו אינם ב-head (ספארי וכרום מתעלמים מהם)');
+  await p.close();
   // 3. השאיבה נכשלה — הכול נשאר על הסגירה, בלי שגיאות
   MODE = 'down';
   ({ p, errs } = await open('#home'));
