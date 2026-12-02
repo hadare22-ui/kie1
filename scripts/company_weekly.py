@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, signed  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -82,8 +82,7 @@ PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד �
 
 def check(text, F):
     fj = json.dumps(F, ensure_ascii=False)
-    ok = numbers_ok_set(fj) | {str(i) for i in range(13)}
-    errs = [f"מספר שאינו בעובדות: {n}" for n in NUM.findall(text) if norm(n) not in ok]
+    errs = [f"מספר שאינו בעובדות: {n}" for n in unknown_numbers(text, fj)]
     errs += direction_errors(text, fj)
     if len(text) < 60:
         errs.append("קצר מדי")

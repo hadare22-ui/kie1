@@ -12,14 +12,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
 now = dt.datetime.now(IL)
 DATE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b")
-issues, info = [], {}
+# שתי רמות (02.12.2026, לבקשת המשתמש): "חשוב" — משפיע על מה שהגולש רואה (מחיר ישן, נתון חסר, חדשות בלי הסבר, תדריך מתבנית);
+# "משני" — המערכת כבר טיפלה (מקור גיבוי, טקסט שנפסל ונשאר הקודם, עמוד שבועי). issues = שתיהן, עם תווית, לתאימות לאחור.
+critical, minor, info = [], [], {}
+issues = minor  # load() רושם קובץ שלא נקרא — מטופל למטה כחשוב
+
+
+def crit(msg):
+    critical.append(msg)
+
+
+def low(msg):
+    minor.append(msg)
 
 
 def load(p):
     try:
         return json.loads((ROOT / p).read_text(encoding="utf-8"))
     except Exception as e:
-        issues.append(f"{p}: לא נקרא ({e})")
+        critical.append(f"{p}: לא נקרא ({e})")
         return {}
 
 
@@ -36,54 +47,70 @@ for f, lim in [("stocks", 40), ("indices", 40), ("fx", 40), ("rates", 40), ("res
     a = age_h(d.get("generated", ""))
     info[f"age_h_{f}"] = a
     if a is None or a > lim:
-        issues.append(f"data/{f}.json ישן ({a} שעות, סף {lim})")
+        crit(f"נתונים ישנים: data/{f}.json ({a} שעות, סף {lim})")
 
 st = load("data/status.json")
-if st.get("missing"):
-    issues.append("מניות חסרות באיסוף: " + ", ".join(map(str, st["missing"])))
+kept = [m for m in st.get("missing", []) if "נשאר הערך" in str(m)]
+other = [m for m in st.get("missing", []) if m not in kept]
+if kept:
+    crit("מניות שלא נאספו — מוצג הערך התקין הקודם: " + ", ".join(map(str, kept)))
+curve_src = (load("data/rates.json").get("us") or {}).get("src", "")
+for m in other:
+    m = str(m)
+    if m.startswith("treasury") and "FRED" in curve_src:
+        low("אתר משרד האוצר האמריקאי לא זמין — עקום האג״ח נלקח מהגיבוי (FRED)")
+    elif m.startswith(("indices", "fx", "rates", "treasury", "BOI", "FRED")) or ":" in m:
+        low("מקור משני לא זמין (מוצג הערך הקודם): " + m)
+    else:
+        crit("חסר באיסוף: " + m)
 rs = load("data/research.json")
 if rs.get("errors"):
-    issues.append("שגיאות מחקר: " + "; ".join(map(str, rs["errors"]))[:400])
+    crit("שגיאות מחקר: " + "; ".join(map(str, rs["errors"]))[:400])
 stocks = load("data/stocks.json").get("tickers", {})
 stale = [t for t, v in stocks.items() if v.get("pxDate") and
          (now.date() - dt.datetime.strptime(v["pxDate"], "%d.%m.%Y").date()).days > 5]
 if stale:
-    issues.append("מחיר ישן (מעל 5 ימים): " + ", ".join(stale))
+    crit("מחיר ישן (מעל 5 ימים): " + ", ".join(stale))
 
 hot = load("data/hotnews.json").get("days", [])
 info["news_days"] = len(hot)
 for d in hot[:3]:
     if len(d.get("items", [])) < 10:
-        issues.append(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
+        low(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
+xl = load("data/hotnews.json").get("log") or {}
+if xl.get("pending"):
+    (crit if xl.get("errors") else low)(f"10 החדשות החמות: {xl['pending']} ידיעות בלי הסבר בעברית" + (" — " + "; ".join(xl.get("errors", []))[:200] if xl.get("errors") else ""))
+if xl.get("rejected"):
+    low(f"10 החדשות החמות: {len(xl['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 
 nd = load("data/news_draft.json")
 if nd:
     lg = nd.get("log", {})
     info["news_items"], info["news_main"], info["news_rejected"] = lg.get("items"), lg.get("main_items"), lg.get("rejected")
     if lg.get("errors"):
-        issues.append("חדשות אוטומטיות: " + "; ".join(lg["errors"])[:300])
+        low("חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: " + "; ".join(lg["errors"])[:300])
 mw = load("data/macro_world.json")
 if mw.get("errors"):
-    issues.append("מאקרו עולמי: " + "; ".join(mw["errors"])[:300])
+    low("מאקרו עולמי: " + "; ".join(mw["errors"])[:300])
 if mw.get("generated") and (age_h(mw["generated"]) or 0) > 30:
-    issues.append(f"מאקרו עולמי לא התעדכן {age_h(mw['generated']):.0f} שעות")
+    low(f"מאקרו עולמי לא התעדכן {age_h(mw['generated']):.0f} שעות")
 si = load("data/superinvestors.json")
 for f in si.get("funds", []):
     if f.get("stale"):
-        issues.append(f"משקיעי-על: הדוח האחרון של {f.get('he')} ישן ({f.get('quarter')}) — לבדוק אם הקרן עברה לדווח תחת ישות אחרת")
+        low(f"משקיעי-על: הדוח האחרון של {f.get('he')} ישן ({f.get('quarter')}) — לבדוק אם הקרן עברה לדווח תחת ישות אחרת")
 if si.get("errors"):
-    issues.append("משקיעי-על (13F): " + "; ".join(si["errors"])[:300])
+    low("משקיעי-על (13F): " + "; ".join(si["errors"])[:300])
 cw = load("data/company_weekly.json")
 if cw.get("errors"):
-    issues.append("סיכומים שבועיים: " + "; ".join(cw["errors"])[:300])
+    low("סיכומים שבועיים — נפסלו, נשאר הסיכום הקודם: " + "; ".join(cw["errors"])[:300])
 pd_ = load("data/pages_draft.json")
 if pd_.get("log", {}).get("rejected"):
-    issues.append("עמודי רקע — נפסלו: " + "; ".join(pd_["log"]["rejected"])[:300])
+    low("עמודי רקע — טקסט שנפסל, נשאר הקודם: " + "; ".join(pd_["log"]["rejected"])[:300])
 bd = load("data/brief_draft.json")
 if bd:
     info["brief_source"] = bd.get("log", {}).get("source")
     if info["brief_source"] != "model":
-        issues.append("התדריך האחרון נוצר מתבנית: " + json.dumps(bd.get("log", {}).get("attempts", []), ensure_ascii=False)[:300])
+        crit("התדריך האחרון נוצר מתבנית: " + json.dumps(bd.get("log", {}).get("attempts", []), ensure_ascii=False)[:300])
 
 # תאריכים ב-content/site: התאריך החדש ביותר בכל קובץ
 old = {}
@@ -104,9 +131,10 @@ for p in sorted((ROOT / "content/site").glob("*.json")):
         if days > 8:
             old[p.stem] = days
 if old:
-    issues.append("עמודים שלא עודכנו מעל 8 ימים: " + ", ".join(f"{k} ({v})" for k, v in old.items()))
+    low("עמודים שלא עודכנו מעל 8 ימים: " + ", ".join(f"{k} ({v})" for k, v in old.items()))
 
-rep = {"generated": now.isoformat(timespec="minutes"), "ok": not issues, "issues": issues, "info": info}
+issues = [f"חשוב: {x}" for x in critical] + [f"משני: {x}" for x in minor]
+rep = {"generated": now.isoformat(timespec="minutes"), "ok": not critical, "critical": critical, "minor": minor, "issues": issues, "info": info}
 (ROOT / "data/health.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(rep, ensure_ascii=False, indent=1))
 for i in issues:

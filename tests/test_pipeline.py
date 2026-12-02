@@ -5,6 +5,7 @@
 import datetime as dt
 import importlib.util
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -277,6 +278,74 @@ class RunStep(unittest.TestCase):
         self.assertEqual([i["step"] for i in items], ["עמודי רקע", "איסוף"])
         self.assertIn("month must be in 1..12", items[0]["tail"])
         self.assertEqual(load_module("selfheal").classify(items[0]["tail"]), "code")
+
+
+class NumberCheck(unittest.TestCase):
+    """בודק המספרים בטקסט אוטומטי: תאריך אינו נתון; עיגול מותר; מספר שלא במקורות — פסול."""
+
+    def setUp(self):
+        self.u = load_module("auto_brief").unknown_numbers
+
+    def test_dates_times_years_are_not_facts(self):
+        # 02.12.2026: "ב-04.12" פסל כל יום את הטקסט על הודו
+        self.assertEqual(self.u("הבחירות ב-04.12 ובמהלך 2027, נכון ל-02.12.2026, בשעה 16:30", "{}"), [])
+
+    def test_rounding_is_allowed(self):
+        # 02.12.2026: "רובינהוד עולה ב-6.5%" נפסל כשבמקור 6.52
+        self.assertEqual(self.u("עלתה ב-6.5% וכמעט 7%", '{"d1": 6.52}'), [])
+
+    def test_real_unknown_number_is_rejected(self):
+        self.assertEqual(self.u("המניה עלתה ב-9.4%", '{"d1": 6.52}'), ["9.4"])
+        self.assertEqual(self.u("תשואה של 5.05% ולא 4.12%", '{"y": 5.05}'), ["4.12"])  # מספר עשרוני רגיל אינו "תאריך"
+        self.assertEqual(self.u("יעד של 12.11$", "{}"), ["12.11"])
+
+
+class NewsExplain(unittest.TestCase):
+    """10 החדשות החמות: הסבר בעברית — מה דווח, ההשלכות, המניות בתיק, ורמת חשיבות. נבדק בקוד לפני שעולה."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cn = load_module("collect_news")
+        self.port = {"NVDA": "אנבידיה", "MSFT": "מיקרוסופט"}
+        self.it = {"title": "Nvidia shares fall 3% after Huang testimony", "link": "L1", "he": False, "sources": ["CNBC"],
+                   "ctx": {"alts": ["Nvidia slides as lawmakers press Huang (Reuters)"], "descs": []}}
+
+    def good(self, **kw):
+        o = {"i": 0, "title_he": "מניית אנבידיה יורדת ב-3% אחרי עדות הואנג", "what": "מניית אנבידיה ירדה אחרי שהמנכ״ל העיד בקונגרס.",
+             "why": "לחץ רגולטורי עלול להכביד על המכירות לסין ועל מניות השבבים.", "tickers": [{"t": "NVDA", "how": "ישירות"}], "level": "עיקרי"}
+        o.update(kw); return o
+
+    def test_valid_explanation_passes(self):
+        errs, v = self.cn.check_explained(self.good(), self.it, self.port)
+        self.assertEqual(errs, []); self.assertEqual(v["tickers"][0]["t"], "NVDA")
+
+    def test_invented_number_is_rejected(self):
+        errs, _ = self.cn.check_explained(self.good(what="המניה ירדה ב-7% אחרי העדות בקונגרס של המנכ״ל."), self.it, self.port)
+        self.assertTrue(any("מספרים" in e for e in errs))
+
+    def test_ticker_outside_portfolio_is_dropped_and_main_needs_a_ticker(self):
+        errs, v = self.cn.check_explained(self.good(tickers=[{"t": "AAPL", "how": "x"}]), self.it, self.port)
+        self.assertEqual(v["tickers"], []); self.assertTrue(any("עיקרי" in e for e in errs))
+
+    def test_end_to_end_with_model_and_cache(self):
+        items = [dict(self.it), dict(self.it, link="L2", title="TSX futures rise", ctx={"alts": [], "descs": []})]
+        out = [self.good(), {"i": 1, "title_he": "החוזים בטורונטו עולים", "what": "החוזים על הבורסה בטורונטו עלו בבוקר.",
+                             "why": "מעיד על תיאבון סיכון בצפון אמריקה, בלי קשר ישיר לתיק.", "tickers": [], "level": "כללי"}]
+        fake = {"content": [{"type": "text", "text": json.dumps(out, ensure_ascii=False)}]}
+        ab = load_module("auto_brief")
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", return_value=fake):
+            log = self.cn.explain_news(items, {})
+        self.assertEqual((log["explained"], log["pending"], log["rejected"]), (2, 0, []))
+        self.assertEqual([i["level"] for i in items], ["עיקרי", "כללי"])
+        again = [dict(self.it)]
+        log2 = self.cn.explain_news(again, {"d": items})
+        self.assertEqual((log2["cached"], again[0]["title_he"]), (1, items[0]["title_he"]))
+
+    def test_no_key_is_logged_not_silent(self):
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
+            log = self.cn.explain_news([dict(self.it)], {})
+        self.assertEqual(log["pending"], 1); self.assertTrue(log["errors"])
 
 
 if __name__ == "__main__":
