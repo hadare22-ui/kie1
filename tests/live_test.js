@@ -87,7 +87,8 @@ const fmt = v => v.toFixed(2);
   await p.waitForFunction(() => document.documentElement.getAttribute('data-live'), null, { timeout: 15000 }).catch(() => fail('השכבה החיה לא רצה בעמוד חברה'));
   await p.waitForTimeout(300);
   const pb = await p.$eval('.pbox', e => e.innerText).catch(() => '');
-  if (!pb.includes(fmt(live).replace(/\.?0+$/, '').slice(0, 5)) || !pb.includes('מסחר')) fail('ראש עמוד החברה לא מציג מחיר חי: ' + pb);
+  const pbShown = await p.evaluate(v => f2(v), live); // אותה פונקציית עיצוב של האתר
+  if (!pb.includes(pbShown) || !pb.includes('מסחר')) fail('ראש עמוד החברה לא מציג מחיר חי: ' + pb);
   if ((await p.$$('.pbox')).length !== 1) fail('כפילות בראש עמוד החברה');
   if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
   await p.close();

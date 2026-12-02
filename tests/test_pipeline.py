@@ -348,6 +348,12 @@ class NewsExplain(unittest.TestCase):
             errs, _ = self.cn.check_explained(self.good(what=bad), self.it, self.port)
             self.assertTrue(any("הערה על המקורות" in e for e in errs), bad)
 
+    def test_missing_details_and_advice_are_rejected(self):
+        # 02.12.2026, גרסה 2: "לידיעה אין פרטים מהותיים" ו"כדאי לבחון ... לפני קבלת החלטות"
+        for bad in ("דברי ההנהלה חשובים, אך לידיעה אין פרטים מהותיים על התוכן.", "העלייה חדה; כדאי לבחון את הגורמים לפני קבלת החלטות."):
+            errs, _ = self.cn.check_explained(self.good(why=bad), self.it, self.port)
+            self.assertTrue(any("הערה על המקורות" in e for e in errs), bad)
+
     def test_question_title_from_source_is_allowed(self):
         errs, _ = self.cn.check_explained(self.good(title_he="האם כדאי לקנות את אנבידיה אחרי הירידה?"), self.it, self.port)
         self.assertEqual(errs, [])
