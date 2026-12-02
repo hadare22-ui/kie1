@@ -342,6 +342,24 @@ class NewsExplain(unittest.TestCase):
         log2 = self.cn.explain_news(again, {"d": items})
         self.assertEqual((log2["cached"], again[0]["title_he"]), (1, items[0]["title_he"]))
 
+    def test_talk_about_sources_or_guessing_is_rejected(self):
+        # 02.12.2026: "אין פירוט נוסף בכותרות" ו"כנראה" עלו לאתר
+        for bad in ("מניית אנבידיה ירדה. אין פירוט נוסף בכותרות או בתקצירים.", "קולט קרס, כנראה סמנכ״לית הכספים, מסרה חדשות."):
+            errs, _ = self.cn.check_explained(self.good(what=bad), self.it, self.port)
+            self.assertTrue(any("הערה על המקורות" in e for e in errs), bad)
+
+    def test_question_title_from_source_is_allowed(self):
+        errs, _ = self.cn.check_explained(self.good(title_he="האם כדאי לקנות את אנבידיה אחרי הירידה?"), self.it, self.port)
+        self.assertEqual(errs, [])
+
+    def test_old_version_explanation_is_redone_not_shown(self):
+        old = dict(self.it, title_he="ישן", what="ישן", why="ישן", tickers=[], level="כללי")  # בלי xv — גרסה 1
+        cur = [dict(self.it)]
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
+            log = self.cn.explain_news(cur, {"d": [old]})
+        self.assertEqual((log["cached"], log["pending"]), (0, 1))
+        self.assertNotIn("what", cur[0])
+
     def test_no_key_is_logged_not_silent(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             log = self.cn.explain_news([dict(self.it)], {})

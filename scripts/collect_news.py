@@ -84,7 +84,9 @@ def top10(items):
         for c in clusters:
             if len(w & c["w"]) / max(1, min(len(w), len(c["w"]))) >= 0.5:
                 c["srcs"].add(it["src"]); c["n"] += 1
-                if it["title"] != c["lead"]["title"] and len(c["alts"]) < 5: c["alts"].append(f'{it["title"]} ({it["src"]})')
+                # הקשר להסבר — רק כותרת שהיא בבירור אותו סיפור (חפיפה גבוהה), כדי שפרטים מסיפור אחר לא ייכנסו להסבר
+                if it["title"] != c["lead"]["title"] and len(c["alts"]) < 5 and len(w & c["w"]) / max(1, len(c["w"])) >= 0.6:
+                    c["alts"].append(f'{it["title"]} ({it["src"]})')
                 if it.get("desc") and len(c["descs"]) < 3: c["descs"].append(it["desc"])
                 break
         else:
@@ -110,7 +112,10 @@ def top10(items):
     return res
 
 LEVELS = ("עיקרי", "משני", "כללי")
-EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level")
+EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level", "xv")
+XV = 2  # גרסת ההסבר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
+# הערות על המקורות או ניחושים — אסורים באתר (מראה רשמי): הגולש לא צריך לדעת מאיפה ההסבר נבנה
+META_RX = re.compile(r"כותר(?:ת|ות)|תקציר|אין פירוט|לא פורט|אין מידע|לא צוין|לא ברור|כנראה|ככל הנראה|מקורות|דיווחים שנאספו|לפי הכותר|headline", re.I)
 
 
 def portfolio_info():
@@ -140,8 +145,11 @@ def check_explained(o, it, port):
     bad = unknown_numbers(" ".join([title_he, what, why]), src)
     if bad:
         errs.append(f"מספרים שלא במקור: {bad[:4]}")
-    if any(f in (title_he + what + why).lower() for f in FORBIDDEN):
-        errs.append("ביטוי אסור")
+    if any(f in (what + why).lower() for f in FORBIDDEN) or (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he):
+        errs.append("ביטוי אסור")  # בכותרת מותר כשהיא שאלה של המקור ("האם כדאי לקנות...?")
+    m = META_RX.search(what + " " + why)
+    if m:
+        errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
     level = o.get("level") if o.get("level") in LEVELS else None
     if not level:
         errs.append("רמה לא תקינה")
@@ -153,7 +161,7 @@ def check_explained(o, it, port):
             tickers.append({"t": t, "how": how})
     if level == "עיקרי" and not tickers:
         errs.append("עיקרי בלי מניה מהתיק")
-    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level}
+    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV}
 
 
 def explain_news(items, keep):
@@ -161,9 +169,12 @@ def explain_news(items, keep):
     רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
     מחזיר רישום: כמה הוסברו, כמה נפסלו ולמה — כדי שכשל לא יהיה שקט (qa_check ו-self-heal קוראים אותו)."""
     log = {"explained": 0, "cached": 0, "rejected": [], "errors": [], "pending": 0}
-    prev = {x["link"]: x for lst in keep.values() for x in lst if x.get("level")}
+    prev = {x["link"]: x for lst in keep.values() for x in lst if x.get("level") and x.get("xv") == XV}
     todo, seen = [], set()
     for it in items:
+        for f in EXPLAIN_FIELDS:  # הסבר מגרסה ישנה — לא מוצג עד שיוסבר מחדש
+            if not prev.get(it["link"]):
+                it.pop(f, None)
         if it["link"] in prev:
             for f in EXPLAIN_FIELDS:
                 it[f] = prev[it["link"]].get(f)
@@ -191,6 +202,8 @@ def explain_news(items, keep):
                 "כתוב לכל ידיעה:\n"
                 "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו).\n"
                 "- what: מה דווח — משפט או שניים, רק ממה שמופיע בכותרות ובתקצירים. בלי פרטים, שמות או מספרים שלא מופיעים בהם.\n"
+                "  כתוב כמו כתב: על האירוע עצמו. אסור להזכיר כותרות, תקצירים, מקורות או חוסר בפרטים, ואסור לנחש (\"כנראה\").\n"
+                "  ביטוי עמום (למשל \"11 for 11\") — אל תפרש; כתוב רק מה שוודאי. כותרות נוספות שאינן בבירור אותו אירוע — התעלם מהן.\n"
                 "- why: ההשלכות — למה זה חשוב למשקיעים ולשוק, משפט או שניים. זה ניתוח: בלי מספרים חדשים ובלי המלצות קנייה/מכירה.\n"
                 "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
                 "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n"
