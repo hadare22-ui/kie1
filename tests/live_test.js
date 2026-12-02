@@ -56,7 +56,8 @@ const fmt = v => v.toFixed(2);
   if (!st.includes('7,512.34')) fail('הפס העליון לא מציג את ה-S&P החי: ' + st.slice(0, 120));
   if (!st.includes('5.10%') || !st.includes('+5 נ״ב')) fail('תשואת 10 שנים חיה חסרה בפס');
   const tape = await p.$eval(`#tape a.tk[href="#co-${OK_T.toLowerCase()}"]`, e => e.innerText).catch(() => '');
-  if (!tape.includes(String(+live.toFixed(2)))) fail(`פס המניות לא מציג מחיר חי ל-${OK_T}: ${tape}`);
+  const shown = await p.evaluate(v => f2(v), live); // אותה פונקציית עיצוב של האתר (מעל 100$ — ספרה עשרונית אחת)
+  if (!tape.includes(shown)) fail(`פס המניות לא מציג מחיר חי ל-${OK_T}: ${tape}`);
   const row = t => p.$$eval('#pf table.rt tbody tr', (rs, t) => (rs.find(r => r.innerText.startsWith(t)) || {}).innerText || '', t);
   if (!(await row(OK_T)).includes(fmt(live))) fail(`טבלת התיק לא מציגה מחיר חי ל-${OK_T}`);
   const rj = await row(JUMP);
