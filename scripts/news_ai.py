@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN  # noqa: E402
+from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -51,10 +51,8 @@ def ask_json(prompt, key, model, max_tokens=12000):
 
 
 def nums_ok(text, allowed_text):
-    ok = {norm(x) for x in NUM.findall(allowed_text)} | {str(i) for i in range(0, 13)} | {str(y) for y in range(2020, 2041)}
-    for x in list(ok):
-        ok.update(norm(p) for p in x.split("."))
-    bad = [n for n in NUM.findall(text) if norm(n) not in ok]
+    """מספר שלא מופיע במקורות — פסול (כולל עיגולים: 6.52 → 6.5). תאריכים, שעות ושנים — לא נבדקים."""
+    bad = unknown_numbers(text, allowed_text)
     return not bad, bad
 
 

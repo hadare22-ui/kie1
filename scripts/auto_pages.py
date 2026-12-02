@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, signed, market_open_us  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us  # noqa: E402
 import collect_research as cr  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -271,10 +271,8 @@ def clean(o):
 
 def check(text, facts, old=""):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
-    ok = numbers_ok_set(fj) | {str(i) for i in range(13)} | {str(y) for y in range(2020, 2031)} \
-        | {"500", "100", "35", "125", "50", "40", "20", "225", "2000", "30"}  # שמות מדדים (S&P 500, ת״א 35, CAC 40...)
     plain = TAGS.sub(" ", text)
-    errs = [f"מספר שאינו במקורות: {n}" for n in NUM.findall(plain) if norm(n) not in ok]
+    errs = [f"מספר שאינו במקורות: {n}" for n in unknown_numbers(plain, fj)]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
     if re.search(r"<(?!/?(p|b|br)\b)[a-z]", text, re.I):
         errs.append("תגית HTML אסורה")

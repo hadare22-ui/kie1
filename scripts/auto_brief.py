@@ -323,6 +323,37 @@ def numbers_ok_set(text):
     return ok
 
 
+# תאריכים, שעות ושנים אינם "נתון" — לא נבדקים מול המקורות (02.12.2026: "ב-04.12" נקרא כמספר ופסל את הטקסט על הודו כל יום).
+# תאריך = עם שנה (02.12.2026), או יום.חודש תקין אחרי מילת זמן (ב-04.12, עד 9.12, מאז 01.12). מספר אחר נבדק כרגיל.
+_DATE_FULL = re.compile(r"(?<![\d.,])(?:0?[1-9]|[12]\d|3[01])[./](?:0?[1-9]|1[0-2])[./](?:19|20)?\d{2}(?![\d.,]?\d)")
+_DATE_CTX = re.compile(r"(?:\b|(?<=[\s(]))(?:ב|מ|ל|עד|מאז|ביום|החל מ|נכון ל|תאריך|מיום)[-־]?\s?(?:0?[1-9]|[12]\d|3[01])[./](?:0?[1-9]|1[0-2])(?![\d.]?\d|%)")
+_TIME = re.compile(r"(?<![\d.])(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)")
+_YEAR = re.compile(r"(?<![\d.,])(?:19[5-9]\d|20[0-4]\d)(?![\d%]|[.,]\d)")
+
+
+def strip_dates(text):
+    """מוחק מהטקסט תאריכים, שעות ושנים לפני בדיקת המספרים."""
+    for rx in (_DATE_FULL, _DATE_CTX, _TIME, _YEAR):
+        text = rx.sub(" ", text)
+    return text
+
+
+SMALL_OK = {str(i) for i in range(13)} | {"500", "100", "35", "125", "50", "40", "20", "225", "2000", "30", "10"}  # מספור, שמות מדדים
+
+
+def unknown_numbers(text, sources_text):
+    """מספרים בטקסט שלא מופיעים במקורות (כולל עיגולים: 6.52 → 6.5, 7). תאריכים, שעות ושנים — מדולגים."""
+    ok = numbers_ok_set(sources_text)
+    plain, bad = strip_dates(text), []
+    for m in NUM.finditer(plain):
+        n = norm(m.group(0).rstrip(",."))
+        money = re.match(r"\s?(%|\$|₪|₩|נ״ב|נקודות|מיליון|מיליארד|טריליון)", plain[m.end():]) or re.search(r"[$₪₩]\s?$", plain[:m.start()])
+        if n in ok or (n in SMALL_OK and not money):  # מספר קטן מותר רק כספירה ("3 חברות"), לא כאחוז או סכום
+            continue
+        bad.append(m.group(0))
+    return bad
+
+
 def allowed_numbers(F):
     s = json.dumps(F, ensure_ascii=False)
     ok = numbers_ok_set(s)

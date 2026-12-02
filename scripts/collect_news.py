@@ -56,9 +56,11 @@ def parse(xml, fallback_src):
     for b in re.findall(r"<item[\s>][\s\S]*?</item>", xml):
         title, link, src = tag(b, "title"), tag(b, "link"), tag(b, "source") or fallback_src
         if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
+        desc = tag(b, "description")
+        desc = "" if (not desc or title[:40].lower() in desc.lower()) else desc[:500]
         try: t = email.utils.parsedate_to_datetime(tag(b, "pubDate")).astimezone(TZ)
         except Exception: continue
-        if title and link.startswith("http"): out.append({"title": title, "link": link, "src": src, "t": t})
+        if title and link.startswith("http"): out.append({"title": title, "link": link, "src": src, "t": t, "desc": desc})
     return out
 
 def gnews(q, day, he):
@@ -81,9 +83,12 @@ def top10(items):
         w = words(it["title"])
         for c in clusters:
             if len(w & c["w"]) / max(1, min(len(w), len(c["w"]))) >= 0.5:
-                c["srcs"].add(it["src"]); c["n"] += 1; break
+                c["srcs"].add(it["src"]); c["n"] += 1
+                if it["title"] != c["lead"]["title"] and len(c["alts"]) < 5: c["alts"].append(f'{it["title"]} ({it["src"]})')
+                if it.get("desc") and len(c["descs"]) < 3: c["descs"].append(it["desc"])
+                break
         else:
-            clusters.append({"lead": it, "w": w, "srcs": {it["src"]}, "n": 1})
+            clusters.append({"lead": it, "w": w, "srcs": {it["src"]}, "n": 1, "alts": [], "descs": [it["desc"]] if it.get("desc") else []})
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
         return len(c["srcs"]) * 2 + c["n"] * 0.3 + (1.5 if port else 0)
@@ -100,57 +105,139 @@ def top10(items):
     for c in best:
         L = c["lead"]; he = bool(re.search(r"[֐-׿]", L["title"]))
         res.append({"title": L["title"], "link": L["link"], "src": L["src"], "sources": sorted(c["srcs"])[:6], "n": len(c["srcs"]),
-                    "time": L["t"].strftime("%H:%M"), "he": he,
+                    "time": L["t"].strftime("%H:%M"), "he": he, "ctx": {"alts": c["alts"], "descs": c["descs"]},
                     **({} if he else {"tr": "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(L["link"], safe="")})})
     return res
 
-def translate_titles(items, keep):
-    """כותרות באנגלית → עברית (מודל קטן). כל קישור מתורגם פעם אחת: תרגומים קודמים נשמרים מהקובץ הקיים.
-    בדיקה: כל מספר בעברית חייב להופיע בכותרת המקורית. בלי מפתח API — בלי תרגום (הקישור לתרגום נשאר)."""
-    prev = {it["link"]: it["title_he"] for lst in keep.values() for it in lst if it.get("title_he")}
-    todo = []
-    for it in items:
-        if it.get("he") or it.get("title_he"):
-            continue
-        if it["link"] in prev:
-            it["title_he"] = prev[it["link"]]
-        else:
-            todo.append(it)
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not todo or not key:
-        return
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN
-    seen, uniq = set(), []
-    for it in todo:
-        if it["link"] not in seen:
-            seen.add(it["link"]); uniq.append(it)
-    for i in range(0, len(uniq), 30):
-        batch = uniq[i:i + 30]
-        prompt = ("תרגם לעברית עיתונאית תקינה את כותרות החדשות הפיננסיות הבאות. נאמן למקור, בלי להוסיף פרטים ובלי לשנות מספרים. "
-                  "שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה, אמזון...), סימולי מניות ושמות מוצרים — כמו במקור. "
-                  "בקיצורים עבריים השתמש בגרשיים ״ ולא במירכאות \". "
-                  "החזר JSON בלבד: רשימה של {\"i\": מספר, \"he\": \"...\"}.\n\n"
-                  + json.dumps([{"i": k, "t": it["title"]} for k, it in enumerate(batch)], ensure_ascii=False))
+LEVELS = ("עיקרי", "משני", "כללי")
+EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level")
+
+
+def portfolio_info():
+    root = pathlib.Path(__file__).resolve().parent.parent
+    meta = json.loads((root / "content/site/meta.json").read_text(encoding="utf-8"))
+    out = {}
+    for t in meta.get("portfolio", []):
         try:
-            res = ask({"model": os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5", "max_tokens": 4000,
-                       "messages": [{"role": "user", "content": prompt}]}, key)
-            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-        except Exception as e:  # noqa: BLE001
-            print("translate failed:", e, file=sys.stderr)
-            continue
-        for o in out if isinstance(out, list) else []:
+            c = json.loads((root / f"content/companies/{t}.json").read_text(encoding="utf-8"))
+            out[t] = f'{c.get("he", t)} ({c.get("name", t)}) — {c.get("role", "")}'[:140]
+        except Exception:  # noqa: BLE001
+            out[t] = t
+    return out
+
+
+def check_explained(o, it, port):
+    """בדיקה בקוד לכל הסבר: עברית; כל מספר מופיע במקורות (כותרות ותקצירים); מניות רק מהתיק; רמה תקינה; בלי ביטויים אסורים."""
+    from auto_brief import unknown_numbers, FORBIDDEN
+    src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
+    errs = []
+    title_he = it["title"] if it.get("he") else str(o.get("title_he", "")).strip()
+    what, why = str(o.get("what", "")).strip(), str(o.get("why", "")).strip()
+    if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
+        errs.append("לא בעברית")
+    if not (20 <= len(what) <= 420) or not (20 <= len(why) <= 480):
+        errs.append("אורך לא תקין")
+    bad = unknown_numbers(" ".join([title_he, what, why]), src)
+    if bad:
+        errs.append(f"מספרים שלא במקור: {bad[:4]}")
+    if any(f in (title_he + what + why).lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    level = o.get("level") if o.get("level") in LEVELS else None
+    if not level:
+        errs.append("רמה לא תקינה")
+    tickers = []
+    for x in o.get("tickers") or []:
+        t = str((x or {}).get("t", "")).upper()
+        how = str((x or {}).get("how", "")).strip()[:160]
+        if t in port and how and not unknown_numbers(how, src):
+            tickers.append({"t": t, "how": how})
+    if level == "עיקרי" and not tickers:
+        errs.append("עיקרי בלי מניה מהתיק")
+    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level}
+
+
+def explain_news(items, keep):
+    """לכל ידיעה: כותרת בעברית, מה דווח, מה ההשלכות, אילו מניות בתיק מושפעות, ורמת חשיבות (עיקרי / משני / כללי).
+    רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
+    מחזיר רישום: כמה הוסברו, כמה נפסלו ולמה — כדי שכשל לא יהיה שקט (qa_check ו-self-heal קוראים אותו)."""
+    log = {"explained": 0, "cached": 0, "rejected": [], "errors": [], "pending": 0}
+    prev = {x["link"]: x for lst in keep.values() for x in lst if x.get("level")}
+    todo, seen = [], set()
+    for it in items:
+        if it["link"] in prev:
+            for f in EXPLAIN_FIELDS:
+                it[f] = prev[it["link"]].get(f)
+            log["cached"] += 1
+        elif it["link"] not in seen:
+            seen.add(it["link"]); todo.append(it)
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not todo:
+        return log
+    if not key:
+        log["errors"].append("אין ANTHROPIC_API_KEY — הידיעות לא הוסברו"); log["pending"] = len(todo)
+        return log
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from auto_brief import ask, parse_json
+    port = portfolio_info()
+    model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
+    def run_batch(batch):
+        batch_errs = []
+        for attempt in range(2):
+            pending = [it for it in batch if not it.get("level")]
+            if not pending:
+                break
+            prompt = (
+                "אתה עורך חדשות כלכליות באתר מחקר בעברית. לכל ידיעה קיבלת את הכותרת, כותרות של אתרים נוספים שדיווחו עליה ותקצירים אם יש.\n"
+                "כתוב לכל ידיעה:\n"
+                "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו).\n"
+                "- what: מה דווח — משפט או שניים, רק ממה שמופיע בכותרות ובתקצירים. בלי פרטים, שמות או מספרים שלא מופיעים בהם.\n"
+                "- why: ההשלכות — למה זה חשוב למשקיעים ולשוק, משפט או שניים. זה ניתוח: בלי מספרים חדשים ובלי המלצות קנייה/מכירה.\n"
+                "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
+                "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n"
+                "שמות חברות בעברית כמקובל (אנבידיה, מיקרוסופט...). בקיצורים עבריים השתמש בגרשיים ״. בלי הערות על המקורות או על ההוראות.\n"
+                + ("תיקון: בניסיון הקודם נפסלו — " + "; ".join(f'{x["i"]}: {x["e"]}' for x in batch_errs) + "\n" if attempt and batch_errs else "")
+                + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"}.\n\n"
+                + "התיק: " + json.dumps(port, ensure_ascii=False) + "\n\nהידיעות:\n"
+                + json.dumps([{"i": k, "title": it["title"], "other_headlines": it.get("ctx", {}).get("alts", []),
+                               "summaries": it.get("ctx", {}).get("descs", []), "sources": it.get("sources", [])}
+                              for k, it in enumerate(batch) if not it.get("level")], ensure_ascii=False))
+            batch_errs = []
             try:
-                it = batch[int(o.get("i"))]
-            except (TypeError, ValueError, IndexError):
+                res = ask({"model": model, "max_tokens": 6000, "messages": [{"role": "user", "content": prompt}]}, key)
+                out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+                if isinstance(out, dict):  # {"items": [...]} או דומה
+                    out = next((v for v in out.values() if isinstance(v, list)), [])
+            except Exception as e:  # noqa: BLE001
+                log["errors"].append(f"מודל: {str(e)[:200]}")
                 continue
-            he = str(o.get("he", "")).strip()
-            ok_nums = {norm(x) for x in NUM.findall(it["title"])}
-            if (re.search(r"[\u0590-\u05FF]", he) and all(norm(n) in ok_nums for n in NUM.findall(he))
-                    and not any(f in he.lower() for f in FORBIDDEN)):
-                for x in items:
-                    if x["link"] == it["link"]:
-                        x["title_he"] = he
+            for o in out if isinstance(out, list) else []:
+                try:
+                    it = batch[int(o.get("i"))]
+                except (TypeError, ValueError, IndexError):
+                    continue
+                if it.get("level"):
+                    continue
+                errs, val = check_explained(o, it, port)
+                if errs:
+                    batch_errs.append({"i": o.get("i"), "e": ", ".join(errs)})
+                    if attempt:
+                        log["rejected"].append(f'{it["title"][:60]}: {", ".join(errs)}')
+                    continue
+                for f in EXPLAIN_FIELDS:
+                    it[f] = val[f]
+                log["explained"] += 1
+
+    # ארבע קבוצות במקביל — הריצה הראשונה (100 ידיעות) נגמרת בכשתי דקות, בתוך מגבלת הזמן של תהליך החדשות
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(run_batch, [todo[i:i + 8] for i in range(0, len(todo), 8)]))
+    # אותה ידיעה מופיעה בכמה ימים — מעתיקים את ההסבר לכל ההופעות
+    done = {it["link"]: it for it in todo if it.get("level")}
+    for it in items:
+        if not it.get("level") and it["link"] in done:
+            for f in EXPLAIN_FIELDS:
+                it[f] = done[it["link"]][f]
+    log["pending"] = sum(1 for it in todo if not it.get("level"))
+    return log
 
 
 def main(out="data/hotnews.json"):
@@ -183,9 +270,10 @@ def main(out="data/hotnews.json"):
         if d in fetch_days:
             return top10(by_day[d]) or keep.get(k, [])
         return keep.get(k) or top10(by_day[d])
-    translate_titles([it for d in days for it in day_items(d)], keep)
-    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"),
-              "days": [{"date": d.strftime("%d.%m.%Y"), "items": it} for d in days for it in [day_items(d)] if it]}
+    all_days = {d: day_items(d) for d in days}
+    xlog = explain_news([it for d in days for it in all_days[d]], keep)
+    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog,
+              "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d]} for d in days if all_days[d]]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
         print("FAIL: no news collected", fails, file=sys.stderr); return 1
     pathlib.Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
