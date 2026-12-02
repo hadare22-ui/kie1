@@ -1,5 +1,5 @@
 // אפליקציית תיק מניות 1: קודם רשת (תמיד נתונים עדכניים); בלי רשת — העותק האחרון שנשמר, כדי שהאפליקציה תיפתח גם בטיסה.
-const CACHE = 'kie1-v1';
+const CACHE = 'kie1-v2'; // גרסה חדשה מוחקת את העותק השמור הישן (לוגו חדש, 02.12.2026)
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
