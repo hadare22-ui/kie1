@@ -42,48 +42,51 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Collect (all stocks or nothing)
-        run: python3 scripts/collect_data.py --out data
+      # כל שלב רץ דרך run_step: ניסיון חוזר, וכשל שלא נפתר נרשם ב-.run_problems.json ועובר לתיקון אוטומטי (self-heal.yml).
+      - name: Collect prices — critical (3 attempts; a stock that still fails keeps its last good value)
+        run: python3 scripts/run_step.py --critical "איסוף מחירים" -- python3 scripts/collect_data.py --out data
+      - name: Audit — wrong numbers are not published (last good value is restored)
+        run: python3 scripts/run_step.py "בודק הנתונים" -- python3 scripts/audit.py
       - name: Research (targets, ratings, earnings, SEC, news per stock) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
-        run: python3 scripts/collect_research.py --out data/research.json || echo "::warning::collect_research failed — keeping the previous data/research.json"
+        run: python3 scripts/run_step.py "מחקר לכל מניה" -- python3 scripts/collect_research.py --out data/research.json
       - name: Super-investors (SEC 13F, quarterly) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
-        run: python3 scripts/collect_13f.py || echo "::warning::collect_13f failed — keeping previous data/superinvestors.json"
+        run: python3 scripts/run_step.py "משקיעי-על (13F)" -- python3 scripts/collect_13f.py
       - name: World macro (BIS, OECD, central banks, Bundesbank, MOF, BoE, BEA calendars) — non-blocking
-        run: python3 scripts/collect_macro.py || echo "::warning::collect_macro failed — keeping previous data/macro_world.json"
+        run: python3 scripts/run_step.py "מאקרו עולמי" -- python3 scripts/collect_macro.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}
           ALERT_MENTION: ${{ vars.ALERT_MENTION || '@hadare22-ui' }}
-        run: python3 scripts/alerts.py || echo "::warning::alerts failed"
+        run: python3 scripts/run_step.py "התראות שוק" -- python3 scripts/alerts.py
       # חדשות אוטומטיות (שלב 4): לכל חברה (data/company_news.json) ועמוד החדשות (vars.AUTO_NEWS: draft / live).
       - name: News — per company + main page — non-blocking
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: |
-          python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}" || echo "::warning::news_ai failed — keeping previous news"
+          python3 scripts/run_step.py "חדשות לכל חברה ועמוד החדשות" -- python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}"
           python3 scripts/make_manifest.py
       - name: Company weekly summaries (once a week) — non-blocking
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
-        run: python3 scripts/company_weekly.py || echo "::warning::company_weekly failed"
+        run: python3 scripts/run_step.py "סיכומים שבועיים" -- python3 scripts/company_weekly.py
       # עמודי רקע (שלב 5): vars.AUTO_PAGES — draft (ברירת מחדל, רק data/pages_draft.json) או live.
       - name: Background pages (regions, sectors, bonds, macro, calendar, reports) — non-blocking
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
-        run: python3 scripts/auto_pages.py --mode "${{ vars.AUTO_PAGES || 'draft' }}" || echo "::warning::auto_pages failed — pages keep previous text"
+        run: python3 scripts/run_step.py "עמודי רקע" -- python3 scripts/auto_pages.py --mode "${{ vars.AUTO_PAGES || 'draft' }}"
       # תדריך אוטומטי (שלב 3). vars.AUTO_BRIEF: draft (ברירת מחדל — רק data/brief_draft.json) או live (גם content/site).
       - name: Auto brief — non-blocking
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
-        run: python3 scripts/auto_brief.py --mode "${{ vars.AUTO_BRIEF || 'draft' }}" || echo "::warning::auto_brief failed — the site keeps the previous brief"
+        run: python3 scripts/run_step.py "תדריך" -- python3 scripts/auto_brief.py --mode "${{ vars.AUTO_BRIEF || 'draft' }}"
       - name: Health report (data/health.json)
         run: python3 scripts/qa_check.py || true
       - uses: actions/setup-node@v5
@@ -99,6 +102,12 @@ jobs:
           else
             echo "::warning::render check failed — reverting the auto brief"
             git checkout -- content/
+            python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path(".run_problems.json"); d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"items": []}
+          d["items"].append({"step": "בדיקת רינדור", "rc": 1, "tail": pathlib.Path("/tmp/verify.txt").read_text(encoding="utf-8")[-4000:]})
+          p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+          PY
           fi
       - name: Commit data/
         run: |
@@ -116,14 +125,12 @@ jobs:
           cf_token: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLODEFLARE }}
           cf_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLODEFLAREID }}
           cf_project: ${{ vars.CF_PAGES_PROJECT || 'kie1' }}
-      - name: Notify on failure (GitHub issue → mail and phone)
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MENTION: ${{ vars.ALERT_MENTION || '@hadare22-ui' }}
-        run: |
-          step=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs" --jq '[.jobs[].steps[]|select(.conclusion=="failure")|.name][0] // "לא ידוע"')
-          title="איסוף הנתונים נכשל — $(TZ=Asia/Jerusalem date +'%d.%m %H:%M')"
-          body="${MENTION} הריצה נכשלה בשלב: **${step}**. האתר לא התעדכן בריצה הזו (הנתונים הקודמים נשארים).
-          פרטים: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          gh issue create -R "${GITHUB_REPOSITORY}" --title "$title" --body "$body" || true
+      # כשלים לא נשלחים כהתראה מכאן: self-heal.yml מקבל אותם (workflow_run), מתקן אוטומטית, ומתריע רק על מה שדורש את בעל החשבון.
+      - name: Hand problems to self-heal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-problems
+          path: .run_problems.json
+          if-no-files-found: ignore
+          retention-days: 7

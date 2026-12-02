@@ -13,12 +13,14 @@ function feed() {
     if (t === GONE) continue;
     const c = stocks[t].px.last, reg = t === JUMP ? c * 2 : +(c * 1.0123).toFixed(4);
     s[t] = { last: reg, chg: +((reg / c - 1) * 100).toFixed(2), reg, rchg: +((reg / c - 1) * 100).toFixed(2), prev: c, t: now, rt: now, session: 'מסחר', cur: t === '000660' ? 'KRW' : 'USD' };
+    if (t === OK_T) Object.assign(s[t], { session: 'טרום מסחר', ext: { last: +(reg * 0.97).toFixed(2), chg: -3, t: now, session: 'טרום מסחר' } });
   }
   return { at: now, stocks: s,
-    indices: [{ reg: 'ארה״ב', s: '^GSPC', name: 'S&P 500', last: 7512.34, chg: 1.46, prev: 7404.2, t: now, cur: 'USD' }],
+    indices: [{ reg: 'ארה״ב', s: '^GSPC', name: 'S&P 500', last: 7512.34, chg: 1.46, prev: 7404.2, t: now, cur: 'USD' },
+      { reg: 'ארה״ב', s: 'ES=F', name: 'S&P 500 חוזים', last: TICK ? 7530 : 7520, chg: 0.5, prev: 7482.6, t: now, cur: 'USD' }],
     extra: { '^TNX': { name: 'תשואה 10 שנים', last: 5.1, chg: 0.99, prev: 5.05, t: now }, 'ILS=X': { name: 'דולר-שקל', last: 3.2611, chg: 0.1, prev: 3.258, t: now } } };
 }
-let MODE = 'ok';
+let MODE = 'ok', TICK = 0;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
@@ -63,6 +65,20 @@ const fmt = v => v.toFixed(2);
   if (!(await row(GONE)).includes(fmt(stocks[GONE].px.last))) fail(`${GONE}: חסר בשאיבה ולא נשארה הסגירה`);
   const th = await p.$eval('#pf table.rt thead', e => e.innerText);
   if (!th.includes('מחיר')) fail('כותרת העמודה לא התחלפה ל"מחיר"');
+  // פס עליון: נע (שני עותקים + אנימציה), כולל חוזים, ומתעדכן במקום בלי לבנות מחדש
+  const bar = await p.evaluate(() => { const i = document.querySelector('#status .st-in'); return i ? { n: i.querySelectorAll('span[data-k="חוזי S&P 500"]').length, anim: getComputedStyle(i).animationName } : null; });
+  if (!bar || bar.n !== 2) fail('הפס העליון אינו פס נע עם החוזים: ' + JSON.stringify(bar));
+  else if (bar.anim === 'none') fail('הפס העליון לא זז');
+  const el0 = await p.evaluateHandle(() => document.querySelector('#status .st-in'));
+  TICK = 1; await p.evaluate(() => { window.LIVE_DATA = null; return window.LIVE_PULL(); }); await p.waitForTimeout(400);
+  const upd = await p.evaluate(e => ({ same: document.querySelector('#status .st-in') === e, txt: document.getElementById('status').innerText }), el0);
+  if (!upd.txt.includes('7,530.00')) fail('הפס העליון לא התעדכן אחרי שאיבה נוספת');
+  if (!upd.same) fail('הפס העליון נבנה מחדש (הגלילה מתחילה מההתחלה)');
+  // טבלת "שוק חי": המחיר הראשי הוא המסחר הרגיל; טרום מסחר בנפרד, מול סגירת המסחר הרגיל
+  await p.waitForSelector('#lv-board table', { timeout: 10000 }).catch(() => fail('טבלת שוק חי לא נטענה'));
+  const brd = await p.$$eval('#lv-board tr', (rs, t) => (rs.find(r => r.innerText.startsWith(t)) || {}).innerText || '', OK_T);
+  if (!brd.includes(fmt(live))) fail('שוק חי: המחיר הראשי אינו מחיר המסחר הרגיל: ' + brd.replace(/\s+/g, ' '));
+  if (!brd.includes('טרום מסחר') || !brd.includes('-3.00%')) fail('שוק חי: מחיר טרום המסחר והשינוי שלו חסרים: ' + brd.replace(/\s+/g, ' '));
   if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
   await p.close();
   // 2. עמוד חברה

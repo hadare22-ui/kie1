@@ -15,7 +15,7 @@ export const EXTRA = [
   ["ILS=X", "דולר-שקל"], ["EURUSD=X", "אירו-דולר"], ["JPY=X", "דולר-ין"], ["KRW=X", "דולר-וון"], ["DX-Y.NYB", "מדד הדולר"],
   ["BTC-USD", "ביטקוין"], ["BZ=F", "נפט ברנט"], ["GC=F", "זהב"],
 ];
-const slim = q => q && { last: q.last, chg: q.chg, reg: q.reg, rchg: q.rchg, prev: q.prev, t: q.t, rt: q.rt, session: q.session, cur: q.cur };
+const slim = q => q && { ext: q.ext, last: q.last, chg: q.chg, reg: q.reg, rchg: q.rchg, prev: q.prev, t: q.t, rt: q.rt, session: q.session, cur: q.cur };
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url), cache = caches.default, key = new Request(url.origin + "/api/live?v3");
   const hit = await cache.match(key); if (hit) return hit;
