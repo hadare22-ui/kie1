@@ -152,5 +152,17 @@ class StatusBar(unittest.TestCase):
         self.assertEqual(self.bar(old, dt.date(2026, 12, 10))[-1][2], "")
 
 
+class AsofDates(unittest.TestCase):
+    """auto_pages: תוויות "נכון ל-" — 02.12.2026 "ממוצע 11.2026" הפיל את עדכון עמוד האג״ח."""
+
+    def test_formats(self):
+        ap = load_module("auto_pages")
+        self.assertEqual(ap.asof_dates("ממוצע 11.2026 (בנק ישראל)"), [dt.date(2026, 11, 30)])
+        self.assertEqual(ap.asof_dates("30.11.2026"), [dt.date(2026, 11, 30)])
+        self.assertEqual(ap.asof_dates("רבעון 3 2026 (30.09.2026)"), [dt.date(2026, 9, 30)])
+        self.assertEqual(ap.asof_dates("תשואה 14.39% ו-2.709%"), [])
+        self.assertEqual(len(ap.asof_dates("27.11")), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

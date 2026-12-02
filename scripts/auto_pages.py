@@ -149,6 +149,25 @@ def bp_txt(x):
     return f"{'+' if x > 0 else ''}{x} נ״ב" if x else "ללא שינוי"
 
 
+def asof_dates(text):
+    """תאריכים מתוך תווית "נכון ל-": DD.MM, DD.MM.YYYY, וחודש MM.YYYY (סוף החודש). מספר שאינו תאריך — מדולג.
+    02.12.2026: "ממוצע 11.2026" נקרא כיום 11 בחודש 20, והפיל את עדכון עמוד האג״ח בכל ריצה."""
+    out = []
+    for m2, y2 in re.findall(r"(?<![\d.])(\d{1,2})\.(\d{4})(?![\d.])", text):
+        if 1 <= int(m2) <= 12:
+            out.append(dt.date(int(y2) + int(m2) // 12, int(m2) % 12 + 1, 1) - dt.timedelta(days=1))
+    for d2, m2, y2 in re.findall(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?:\.(\d{2}|\d{4}))?(?![\d.])", text):
+        d2, m2 = int(d2), int(m2)
+        if not (1 <= m2 <= 12 and 1 <= d2 <= 31):
+            continue
+        y = (2000 + int(y2) if len(y2) == 2 else int(y2)) if y2 else TODAY.year - (1 if m2 > TODAY.month else 0)
+        try:
+            out.append(dt.date(y, m2, d2))
+        except ValueError:
+            continue
+    return out
+
+
 def update_yields(bonds, rates):
     """טבלת 'אג״ח ממשלתיות בעולם' ועקום ישראל — בקוד, ממקורות רשמיים (data/macro_world.json + אוצר ארה״ב/יאהו)."""
     C = MW.get("countries", {})
@@ -204,8 +223,7 @@ def update_yields(bonds, rates):
     if ilc.get("nominal") and ilc.get("period"):
         mm, yy = ilc["period"].split(".")
         per_end = (dt.date(int(yy) + int(mm) // 12, int(mm) % 12 + 1, 1) - dt.timedelta(days=1))
-        cur = [dt.date(TODAY.year - (1 if int(m2) > TODAY.month else 0), int(m2), int(d2))
-               for d2, m2 in re.findall(r"(\d{1,2})\.(\d{1,2})(?!\.\d)", I.get("asof", ""))]
+        cur = asof_dates(I.get("asof", ""))
         if not cur or per_end >= max(cur):
             I["curve"] = [[r[0], r[1], r[2]] for r in ilc["nominal"]]
             I["cpi"] = [[f"צמוד {r[0]} (אפס-קופון)", r[1]] for r in ilc.get("real", [])]
