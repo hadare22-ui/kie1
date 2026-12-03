@@ -366,6 +366,31 @@ class NewsExplain(unittest.TestCase):
         self.assertEqual((log["cached"], log["pending"]), (0, 1))
         self.assertNotIn("what", cur[0])
 
+    def test_rejected_explanation_still_gets_hebrew_title_and_gives_up_after_3(self):
+        bad = self.good(what="לפי הכותרת, המניה ירדה אחרי העדות של המנכ״ל.")  # נפסל על "כותרת"
+        fake = {"content": [{"type": "text", "text": json.dumps([bad], ensure_ascii=False)}]}
+        ab = load_module("auto_brief")
+        items = [dict(self.it)]
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", return_value=fake):
+            self.cn.explain_news(items, {})
+            self.assertEqual((items[0].get("title_he"), items[0].get("level"), items[0].get("xt")), (bad["title_he"], None, 1))
+            later = [dict(self.it)]
+            self.cn.explain_news(later, {"d": [dict(items[0], xt=3)]})  # אחרי 3 ניסיונות — לא מנסים שוב
+            self.assertEqual((later[0].get("title_he"), ab.ask.call_count), (bad["title_he"], 2))
+
+    def test_relevance_filter(self):
+        """רק חדשות: דעה/תחזית/שיווק ופריטי שירות של חברות מחוץ לתיק — יוצאים (02.12.2026: 30 מ-100)."""
+        out = ["Prediction: This Will Be Nvidia's Stock Price by the End of 2028", "Alphabet Stock Is Near a 52-Week Low. Here's Why I'd Buy the Dip.",
+               "Is SoFi Stock a Buy in This Nasdaq Stock Market Correction? Here's My Honest Take.", "Earnings calendar for:",
+               "Is the Stock Market Open Today? Here Are the Trading Hours for Black Friday.", "Why Is Boeing (BA) Down 1.6% Since Last Earnings Report?",
+               "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?"]
+        keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
+                "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
+                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next."]
+        self.assertEqual([t for t in out if self.cn.relevant(t)], [])
+        self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
+
     def test_no_key_is_logged_not_silent(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             log = self.cn.explain_news([dict(self.it)], {})

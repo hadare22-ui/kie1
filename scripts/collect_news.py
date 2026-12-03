@@ -76,9 +76,29 @@ def words(s):
         if len(w) > 2 and w not in STOP: ws.add(w)
     return ws
 
+# רלוונטיות (02.12.2026, לבקשת המשתמש): רבע מ-100 החדשות לא היו חדשות — כתבות דעה ותחזית, פריטי שירות וכתבות מילוי.
+# דעה/תחזית/שיווק — לא נכנסות לעולם. פריטי שירות (לוח דוחות, שעות מסחר, תמליל שיחה) — רק אם הם על חברה בתיק.
+OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|put)\b|\bi want the\b|\bshould you buy\b|\bis (it|now)? ?(time|worth)|"
+                     r"\bis [\w .&'-]{1,40} a buy\b|\bi'?d buy the dip\b|\bhistory says\b|\bbullish or bearish\b|\bgenerational buying\b|"
+                     r"\bstocks? to buy\b|\bwhere i'?d put\b|\bwill be worth this much\b|\bthis will be [\w' ]{1,30} stock price\b|\bmillionaire\b|"
+                     r"\bforget the\b|\bincredible ai stock\b|\bhint:", re.I)
+SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
+                     r"\bcall (highlights|summary|transcript)\b|transcript:|said on its .{0,20}earnings call|since last earnings report|"
+                     r"\bnewsletter\b", re.I)
+
+
+def relevant(title):
+    """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
+    if OPINION.search(title):
+        return False
+    if SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
+        return False
+    return True
+
+
 def top10(items):
     clusters = []
-    items = [i for i in items if allowed(i["src"])]
+    items = [i for i in items if allowed(i["src"]) and relevant(i["title"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
@@ -151,7 +171,7 @@ def check_explained(o, it, port):
     what, why = str(o.get("what", "")).strip(), str(o.get("why", "")).strip()
     if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
         errs.append("לא בעברית")
-    if not (20 <= len(what) <= 420) or not (20 <= len(why) <= 480):
+    if not (10 <= len(what) <= 420) or not (15 <= len(why) <= 480):
         errs.append("אורך לא תקין")
     bad = unknown_numbers(" ".join([title_he, what, why]), src)
     if bad:
@@ -172,7 +192,9 @@ def check_explained(o, it, port):
             tickers.append({"t": t, "how": how})
     if level == "עיקרי" and not tickers:
         errs.append("עיקרי בלי מניה מהתיק")
-    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV}
+    title_ok = bool(re.search(r"[\u0590-\u05FF]", title_he)) and not unknown_numbers(title_he, src) and len(title_he) <= 220 \
+        and not (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he)
+    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV, "title_ok": title_ok}
 
 
 def explain_news(items, keep):
@@ -180,15 +202,18 @@ def explain_news(items, keep):
     רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
     מחזיר רישום: כמה הוסברו, כמה נפסלו ולמה — כדי שכשל לא יהיה שקט (qa_check ו-self-heal קוראים אותו)."""
     log = {"explained": 0, "cached": 0, "rejected": [], "errors": [], "pending": 0}
-    prev = {x["link"]: x for lst in keep.values() for x in lst if x.get("level") and x.get("xv") == XV}
+    # הסבר מהגרסה הנוכחית — נשמר; ידיעה שנכשלה 3 פעמים — נשארת עם הכותרת בעברית בלבד, בלי ניסיון נוסף
+    prev = {x["link"]: x for lst in keep.values() for x in lst if (x.get("level") and x.get("xv") == XV) or x.get("xt", 0) >= 3}
+    tries = {x["link"]: x.get("xt", 0) for lst in keep.values() for x in lst if x.get("xt")}
     todo, seen = [], set()
     for it in items:
         for f in EXPLAIN_FIELDS:  # הסבר מגרסה ישנה — לא מוצג עד שיוסבר מחדש
             if not prev.get(it["link"]):
                 it.pop(f, None)
         if it["link"] in prev:
-            for f in EXPLAIN_FIELDS:
-                it[f] = prev[it["link"]].get(f)
+            for f in EXPLAIN_FIELDS + ("xt",):
+                if prev[it["link"]].get(f) is not None:
+                    it[f] = prev[it["link"]].get(f)
             log["cached"] += 1
         elif it["link"] not in seen:
             seen.add(it["link"]); todo.append(it)
@@ -216,7 +241,8 @@ def explain_news(items, keep):
                 "  כתוב כמו כתב: על האירוע עצמו. אסור להזכיר כותרות, תקצירים, מקורות או חוסר בפרטים, ואסור לנחש (\"כנראה\").\n"
                 "  ביטוי עמום (למשל \"11 for 11\") — אל תפרש; כתוב רק מה שוודאי. כותרות נוספות שאינן בבירור אותו אירוע — התעלם מהן.\n"
                 "  כותרת מסקרנת שמסתירה את התוכן (\"This Will Happen Next\", \"Here's Why\", \"Here's What\", \"What It Means\"): תרגם מילולית\n"
-                "  (\"וול סטריט אומרת מה יקרה עכשיו\"), ואל תנחש מה מוסתר — לא כיוון, לא תחזית. what ו-why — רק על מה שגלוי בכותרת.\n"
+                "  (\"וול סטריט אומרת מה יקרה עכשיו\"), ואל תנחש מה מוסתר — לא כיוון, לא תחזית. what ו-why — רק מה שידוע בוודאות, גם אם זה משפט קצר.\n"
+                "  אל תכתוב את המילים \"כותרת\", \"תקציר\" או \"מקור\" — כתוב על האירוע עצמו.\n"
                 "- why: ההשלכות — למה זה חשוב למשקיעים ולשוק, משפט או שניים. זה ניתוח: בלי מספרים חדשים, בלי המלצות ובלי עצות (\"כדאי לבחון\").\n"
                 "  כל המניות בתיק נסחרות בבורסה (גם אנתרופיק) — אל תתאר אף אחת מהן כחברה פרטית.\n"
                 "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
@@ -250,20 +276,25 @@ def explain_news(items, keep):
                     batch_errs.append({"i": o.get("i"), "e": ", ".join(errs)})
                     if attempt:
                         log["rejected"].append(f'{it["title"][:60]}: {", ".join(errs)}')
+                        it["xt"] = tries.get(it["link"], 0) + 1
+                        if val["title_ok"] and not it.get("he"):
+                            it["title_he"] = val["title_he"]  # לפחות כותרת בעברית, בלי הסבר
                     continue
                 for f in EXPLAIN_FIELDS:
                     it[f] = val[f]
+                it.pop("xt", None)
                 log["explained"] += 1
 
     # ארבע קבוצות במקביל — הריצה הראשונה (100 ידיעות) נגמרת בכשתי דקות, בתוך מגבלת הזמן של תהליך החדשות
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(run_batch, [todo[i:i + 8] for i in range(0, len(todo), 8)]))
     # אותה ידיעה מופיעה בכמה ימים — מעתיקים את ההסבר לכל ההופעות
-    done = {it["link"]: it for it in todo if it.get("level")}
+    done = {it["link"]: it for it in todo if it.get("level") or it.get("title_he")}
     for it in items:
-        if not it.get("level") and it["link"] in done:
-            for f in EXPLAIN_FIELDS:
-                it[f] = done[it["link"]][f]
+        if not it.get("level") and it["link"] in done and it is not done[it["link"]]:
+            for f in EXPLAIN_FIELDS + ("xt",):
+                if done[it["link"]].get(f) is not None:
+                    it[f] = done[it["link"]][f]
     log["pending"] = sum(1 for it in todo if not it.get("level"))
     return log
 
@@ -279,7 +310,8 @@ def main(out="data/hotnews.json"):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    full = not keep or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
+    dirty = any(not relevant(i["title"]) for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
+    full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
     by_day = {d: [] for d in days}; fails = 0
