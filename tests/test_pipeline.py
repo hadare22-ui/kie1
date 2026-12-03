@@ -465,11 +465,13 @@ class NewsExplain(unittest.TestCase):
                "Wall Street will remember Warren Buffett as an investing genius. I'll remember the man.",
                "If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns",
                "Not Alphabet. Not Meta. This Is the Magnificent Seven Stock I’d Buy Right Now.", "A Recession Could Be Coming in 2027. Here's Why I'm Not Worried.",
-               "The Most Shorted Stocks on Wall Street"]
+               "The Most Shorted Stocks on Wall Street", "Most shorted stocks on Wall Street",
+               "Stock Market Correction: Here's the Simple Investing Plan I'm Following Right Now"]
         keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
                 "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
                 "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.", "Why is Nvidia stock falling today?",
-                "12 S&P 500 stocks lost more than a fifth in November, the worst month since 2022"]
+                "12 S&P 500 stocks lost more than a fifth in November, the worst month since 2022",
+                'Powell says "I\'m not worried" about inflation']
         self.assertEqual([t for t in out if self.cn.relevant(t)], [])
         self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
 
