@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "03.12.2026",
+ "eff": {
+  "CEG": "+",
+  "BE": "+",
+  "VRT": "+"
+ },
+ "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) נהנות מביקוש החשמל לתשתיות AI. בלום זינקה ביותר מ-30% בשני ימי מסחר בדיווחים נפרדים.",
+ "k": 2026120373,
+ "macro": "צמא החשמל של מרכזי הנתונים הופך את תשתיות האנרגיה לאחד הנושאים החמים בשוק ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "קונסטליישן אנרג'י (CEG) ומניות חשמל אחרות זינקו בכ-11% בשבוע האחרון בשל הביקוש לחשמל ממרכזי הנתונים. מניית CEG עלתה ב-0.90% ל-263.50 דולר.",
+ "t": [
+  "CEG",
+  "BE",
+  "VRT"
+ ],
+ "title": "קונסטליישן אנרג'י חוזרת לקדמת הבמה בשל ביקוש החשמל מ-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc0xvek5MR0cyTktTZWFkeGIyd1VQZHE1Q1lCWXZIS010alFhenhjckczNWZmdFpyOHgxRTlaQ3M5dXFnSlg5Y1dRbW5hODBqYTVCV2h5ME1CVFdodDZwTlVPRlR4Ty1EbkhUTWJoczE4MERBREphZVN1X05mZ1BHVTZrZTNSNEpRVEJOOUt2dHZUaVYyWlBJbl9aUXBmeklzWEE?oc=5",
+ "auto": true
+}

@@ -5,6 +5,7 @@
 import datetime as dt
 import importlib.util
 import json
+import math
 import os
 import pathlib
 import sys
@@ -315,6 +316,115 @@ class IndexProfiles(unittest.TestCase):
         self.assertEqual((d["items"]["NDX"]["date"], sorted(d["items"])), ("01.12.2026", ["NDX", "SPX"]))
 
 
+class IndexDrivers(unittest.TestCase):
+    """מה מזיז את המדד: תרומה = משקל × תשואה, מתאם על תאריכים משותפים, מספר שגוי לא נשמר."""
+
+    def setUp(self):
+        self.dr = load_module("collect_index_drivers")
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        (self.tmp / "t.json").write_text(json.dumps({"indices": {"SPX": "^GSPC"}}))
+        (self.tmp / "il.json").write_text(json.dumps({"indices": {"TABANKS": {"symbol": "TA-BANKS.TA"}},
+            "stocks": {t: {"symbol": t + ".TA", "he": t} for t in ("LUMI", "POLI", "DSCT", "MZTF", "FIBI")}}))
+        (self.tmp / "p.json").write_text(json.dumps({"items": {"SPX": {"etf": "SPY", "date": "01.12.2026",
+            "top": [{"t": "NVDA", "name": "NVIDIA", "w": 7.5}, {"t": "BRK.B", "name": "Berkshire", "w": 2.0}],
+            "sectors": [{"k": "technology", "he": "טכנולוגיה", "w": 40.0}]}}}))
+
+    @staticmethod
+    def series(n=120, end=dt.date(2026, 12, 3), f=lambda i: 100.0 + i):
+        out, d = [], end
+        while len(out) < n:
+            if d.weekday() < 5:
+                out.append(d)
+            d -= dt.timedelta(days=1)
+        out.reverse()
+        return [(d, float(f(i))) for i, d in enumerate(out)]
+
+    def fetcher(self, over=None):
+        import random
+        rnd = random.Random(7)
+        base = {s: self.series(f=lambda i, k=rnd.random(): 100 * (1 + 0.01 * math.sin(i * (1 + k)) + 0.001 * i))
+                for s in ("^GSPC", "^TNX", "ILS=X", "BZ=F", "TA35.TA", "TA-BANKS.TA", "XLK", "BRK-B",
+                          "LUMI.TA", "POLI.TA", "DSCT.TA", "MZTF.TA", "FIBI.TA")}
+        base["NVDA"] = self.series(f=lambda i: 100.0 if i < 119 else 110.0)  # יום אחרון: +10%
+        base.update(over or {})
+        def fetch(sym):
+            if sym not in base:
+                raise RuntimeError("no data " + sym)
+            return base[sym]
+        return fetch
+
+    def run_main(self, fetch, mcap=lambda s: 1e9):
+        out = self.tmp / "d.json"
+        rc = self.dr.main(["--out", str(out), "--tickers", str(self.tmp / "t.json"), "--israel", str(self.tmp / "il.json"),
+                           "--profiles", str(self.tmp / "p.json")], fetch=fetch, mcap=mcap)
+        return rc, (json.loads(out.read_text(encoding="utf-8")) if out.exists() else None)
+
+    def test_contribution_is_weight_times_return(self):
+        rc, d = self.run_main(self.fetcher())
+        self.assertEqual(rc, 0)
+        nv = [x for x in d["items"]["SPX"]["contrib"]["rows"] if x["t"] == "NVDA"][0]
+        self.assertEqual((nv["r"]["d1"], nv["c"]["d1"]), (10.0, 0.75))  # 7.5% × 10% = 0.75 נ״א
+        self.assertIn("BRK.B", [x["t"] for x in d["items"]["SPX"]["contrib"]["rows"]])  # יאהו: BRK-B
+        self.assertEqual(d["items"]["SPX"]["sectors"]["rows"][0]["etf"], "XLK")
+
+    def test_weights_normalized_by_market_cap(self):
+        caps = {"LUMI.TA": 4e10, "POLI.TA": 3e10, "DSCT.TA": 1e10, "MZTF.TA": 1e10, "FIBI.TA": 1e10}
+        self.assertAlmostEqual(sum(self.dr.normalize({"a": 3, "b": 1}).values()), 100)
+        rc, d = self.run_main(self.fetcher(), mcap=lambda s: caps[s])
+        c = d["items"]["TABANKS"]["contrib"]
+        self.assertEqual({x["t"]: x["w"] for x in c["rows"]}, {"LUMI": 40.0, "POLI": 30.0, "DSCT": 10.0, "MZTF": 10.0, "FIBI": 10.0})
+        self.assertTrue(c["normalized"]); self.assertFalse(c["partial"])
+
+    def test_correlation_uses_common_dates_only(self):
+        a = self.series(n=10, f=lambda i: 100 + i)
+        b = [r for i, r in enumerate(self.series(n=10, f=lambda i: 50 + 2 * i)) if i != 4]  # יום חסר בסדרה השנייה
+        x, y, _ = self.dr.aligned(a, b)
+        self.assertEqual(len(x), 8)
+        self.assertAlmostEqual(x[3], (105 / 103 - 1) * 100)  # השינוי מכסה את אותו מרווח (יומיים) בשתי הסדרות
+        self.assertAlmostEqual(self.dr.corr([1, 2, 3, 4], [2, 4, 6, 8]), 1)
+        self.assertAlmostEqual(self.dr.corr([1, 2, 3], [3, 2, 1]), -1)
+        self.assertIsNone(self.dr.corr([1, 1, 1], [1, 2, 3]))
+
+    def test_short_overlap_is_omitted(self):
+        rc, d = self.run_main(self.fetcher({"BZ=F": self.series(n=30)}))
+        self.assertNotIn("BRENT", [x["k"] for x in d["items"]["SPX"]["sens"]["rows"]])
+        self.assertTrue(all(x["n"] >= 40 and -1 <= x["r"] <= 1 for x in d["items"]["SPX"]["sens"]["rows"]))
+
+    def test_bad_numbers_rejected_and_previous_kept(self):
+        item = {"ret": {"d1": 1.0}, "contrib": {"normalized": True, "rows": [{"t": "A", "w": 60.0, "r": {"d1": 1.0}, "c": {"d1": 0.6}},
+                                                                        {"t": "B", "w": 30.0, "r": {"d1": 1.0}, "c": {"d1": 0.3}}]}}
+        self.assertTrue(any("סכום" in e for e in self.dr.validate(item, dt.date(2026, 12, 3))))
+        item["contrib"]["rows"][1].update(w=40.0, c={"d1": 2.0})
+        self.assertTrue(any("תרומה" in e for e in self.dr.validate(item, dt.date(2026, 12, 3))))
+        self.assertTrue(self.dr.validate({"sens": {"rows": [{"k": "X", "r": 1.3, "n": 60}], "to": "03.12.2026"}}, dt.date(2026, 12, 3)))
+        # ריצה שבה ערך לא סופי — המדד שומר את הערך הקודם
+        out = self.tmp / "d.json"
+        out.write_text(json.dumps({"items": {"SPX": {"date": "01.12.2026", "ret": {"d1": 0.5}}}}))
+        bad = self.fetcher({"^GSPC": self.series(f=lambda i: 100.0 if i < 119 else float("inf"))})
+        rc, d = self.run_main(bad)
+        self.assertEqual(d["items"]["SPX"]["date"], "01.12.2026")
+        self.assertTrue(any(m.startswith("SPX:") for m in d["missing"]))
+
+    def test_missing_profiles_file_and_stale_constituent(self):
+        (self.tmp / "p.json").unlink()
+        rc, d = self.run_main(self.fetcher({"BRK-B": self.series(end=dt.date(2026, 11, 20))}))
+        self.assertEqual(rc, 0)
+        self.assertNotIn("contrib", d["items"]["SPX"]); self.assertIn("sens", d["items"]["SPX"])
+        (self.tmp / "p.json").write_text(json.dumps({"items": {"SPX": {"top": [{"t": "BRK.B", "w": 2.0}, {"t": "NVDA", "w": 7.5}]}}}))
+        rc, d = self.run_main(self.fetcher({"BRK-B": self.series(end=dt.date(2026, 11, 20))}))
+        self.assertEqual([x["t"] for x in d["items"]["SPX"]["contrib"]["rows"]], ["NVDA"])  # ישנה מ-5 ימים — לא נכללת
+        self.assertTrue(any("BRK.B" in m for m in d["missing"]))
+
+    def test_whole_run_failure_keeps_previous_file(self):
+        out = self.tmp / "d.json"; out.write_text('{"items":{"SPX":{"date":"x"}}}')
+        rc, _ = self.run_main(lambda s: (_ for _ in ()).throw(RuntimeError("down")))
+        self.assertEqual(rc, 0)  # הערך הקודם נשמר
+        self.assertEqual(json.loads(out.read_text())["items"]["SPX"]["date"], "x")
+        out.unlink()
+        rc, _ = self.run_main(lambda s: (_ for _ in ()).throw(RuntimeError("down")))
+        self.assertEqual(rc, 1); self.assertFalse(out.exists())
+
+
 class Audit(unittest.TestCase):
     """בודק הנתונים: מספר שגוי לא עולה לאתר."""
 
@@ -583,6 +693,136 @@ class NewsExplain(unittest.TestCase):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             log = self.cn.explain_news([dict(self.it)], {})
         self.assertEqual(log["pending"], 1); self.assertTrue(log["errors"])
+
+
+# ---------- מאקרו ישראל: תשובות אמיתיות מקוצרות (נלכדו 03.12.2026) ----------
+BOI_BR = """SERIES_CODE,FREQ,IR_FV_TYPE,DATA_SOURCE,TIME_COLLECT,CONF_STATUS,PUB_WEBSITE,UNIT_MEASURE,UNIT_MULT,TIME_PERIOD,OBS_VALUE,RELEASE_STATUS
+MNT_RIB_BOI_D,D,RIB_BOI,BOI,V,F,Y,PT,0,2026-09-02,3.5,YP
+MNT_RIB_BOI_D,D,RIB_BOI,BOI,V,F,Y,PT,0,2026-09-03,3.25,YP
+MNT_RIB_BOI_D,D,RIB_BOI,BOI,V,F,Y,PT,0,2026-12-02,3.25,YP
+MNT_RIB_BOI_D,D,RIB_BOI,BOI,V,F,Y,PT,0,2026-12-03,3.25,YP
+"""
+BOI_EXR = """SERIES_CODE,FREQ,BASE_CURRENCY,COUNTER_CURRENCY,UNIT_MEASURE,DATA_TYPE,DATA_SOURCE,TIME_COLLECT,CONF_STATUS,PUB_WEBSITE,UNIT_MULT,COMMENTS,TIME_PERIOD,OBS_VALUE,RELEASE_STATUS
+RER_USD_ILS,D,USD,ILS,ILS,OF00,BOI_MRKT,V,F,Y,0,,{d1},3.258,YP
+RER_USD_ILS,D,USD,ILS,ILS,OF00,BOI_MRKT,V,F,Y,0,,{d2},3.27,YP
+RER_EUR_ILS,D,EUR,ILS,ILS,OF00,BOI_MRKT,V,F,Y,0,,{d1},3.5407,YP
+RER_EUR_ILS,D,EUR,ILS,ILS,OF00,BOI_MRKT,V,F,Y,0,,{d2},3.5405,YP
+"""
+BOI_ZCM = """SERIES_CODE,FREQ,NOMINAL_REAL,TIME_PERIOD_TYPE,DATA_TYPE,MODEL_TYPE,TIME_TO_MATURITY,FCT_TOPIC,FCT_SOURCE,DATA_SOURCE,TIME_COLLECT,CONF_STATUS,PUB_WEBSITE,UNIT_MEASURE,UNIT_MULT,TIME_PERIOD,OBS_VALUE,RELEASE_STATUS
+ZC_TSB_ZND_02Y_MA,M,N,_Z,ZC_YTM,M_T,Y2T2,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-10,3.4453464143,YP
+ZC_TSB_ZND_02Y_MA,M,N,_Z,ZC_YTM,M_T,Y2T2,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-11,3.368920029,YP
+ZC_TSB_ZND_05Y_MA,M,N,_Z,ZC_YTM,M_T,Y5T5,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-10,3.8611,YP
+ZC_TSB_ZND_05Y_MA,M,N,_Z,ZC_YTM,M_T,Y5T5,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-11,3.8302,YP
+ZC_TSB_ZND_10Y_MA,M,N,_Z,ZC_YTM,M_T,Y10T10,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-10,4.2378932973,YP
+ZC_TSB_ZND_10Y_MA,M,N,_Z,ZC_YTM,M_T,Y10T10,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-11,4.2685143957,YP
+EXP_EXB_ZD_5Y_MA,M,_Z,_Z,EXP,_Z,Y5T5,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-10,1.8911,YP
+EXP_EXB_ZD_5Y_MA,M,_Z,_Z,EXP,_Z,Y5T5,_Z,_Z,BOI_IS,A,F,Y,PT,0,2026-11,1.8646727101,YP
+"""
+BOI_LBM = """SERIES_CODE,MAIN_SUBJECT,SUBJECT,FREQ,ADJUSTMENT,UNIT_MEASURE,DATA_SOURCE,UNIT_MULT,CONF_STATUS,TIME_PERIOD,OBS_VALUE,RELEASE_STATUS
+UE_R_M_SA,UE,UE4,M,Y,PT,CBS,0,F,2026-09,3.0102,YP
+UE_R_M_SA,UE,UE4,M,Y,PT,CBS,0,F,2026-10,3.06074276122535,YP
+"""
+CBS_CPI = {"month": [{"code": 120010, "name": "מדד המחירים לצרכן - כללי", "date": [
+    {"year": 2026, "percent": -0.1, "percentYear": 1.1, "currBase": {"baseDesc": "2024 ממוצע", "value": 105.2}, "prevBase": None, "month": 10, "monthDesc": "אוקטובר"},
+    {"year": 2026, "percent": -0.5, "percentYear": 1.6, "currBase": {"baseDesc": "2024 ממוצע", "value": 105.3}, "prevBase": None, "month": 9, "monthDesc": "ספטמבר"}]}],
+    "quarter": None, "paging": {"total_items": 2}}
+def _cbs_series(sid, time, pts):
+    return {"id": sid, "ffu_num": None, "time": time, "data": {"value": 1, "name": "מקורי"}, "unit": {"value": 9, "name": "מיליוני דולרים"},
+            "precis": 1, "update": "2026-11-16", "obs": [{"TimePeriod": p, "Value": v} for p, v in pts]}
+CBS_GDP = {"DataSet": {"Series": [_cbs_series(64043, {"value": 2, "name": "רבע"},
+           [("2026-09", 468609.4), ("2026-06", 459666.7), ("2026-03", 441803.7)])]}}
+MON = {"value": 3, "name": "חודש"}
+CBS_TRADE = {"DataSet": {"Series": [_cbs_series(19, MON, [("2026-10", 5411.2), ("2026-09", 5639.3)]),
+                                    _cbs_series(80, MON, [("2026-10", 10587.4), ("2026-09", 9755.3)]),
+                                    _cbs_series(5, MON, [("2026-10", 5176.2), ("2026-09", 4116.0)])]}}
+
+
+class IsraelMacro(unittest.TestCase):
+    """מאקרו ישראל (בנק ישראל, הלמ״ס): פענוח, טווח סביר, ערך ישן נפסל, כשל — נשאר הערך הקודם."""
+    TODAY = dt.date(2026, 12, 3)
+
+    def setUp(self):
+        self.im = load_module("collect_israel_macro")
+        self.pay = {"/BR/": BOI_BR, "/EXR/": BOI_EXR.format(d1="2026-12-02", d2="2026-12-03"), "/ZCM/": BOI_ZCM, "/LBM/": BOI_LBM,
+                    "index/data/price": json.dumps(CBS_CPI, ensure_ascii=False), "id=64043": json.dumps(CBS_GDP, ensure_ascii=False),
+                    "id=19,80,5": json.dumps(CBS_TRADE, ensure_ascii=False)}
+        self.calls = []
+
+    def get(self, url):
+        self.calls.append(url)
+        for k, v in self.pay.items():
+            if k in url:
+                if isinstance(v, Exception):
+                    raise v
+                return v
+        raise AssertionError("כתובת לא צפויה: " + url)
+
+    def run_main(self, prev=None):
+        out = pathlib.Path(tempfile.mkdtemp()) / "israel_macro.json"
+        if prev is not None:
+            out.write_text(json.dumps(prev, ensure_ascii=False), encoding="utf-8")
+        rc = self.im.main(["--out", str(out)], get=self.get, today=self.TODAY)
+        return rc, (json.loads(out.read_text(encoding="utf-8")) if out.exists() else None), out
+
+    def test_parses_real_payloads(self):
+        rc, d, _ = self.run_main()
+        self.assertEqual(rc, 0); self.assertEqual(d["missing"], [])
+        I = d["items"]
+        self.assertEqual(len(I), 14)
+        self.assertEqual((I["boi_rate"]["v"], I["boi_rate"]["prev"], I["boi_rate"]["changed"], I["boi_rate"]["chg"]), (3.25, 3.5, "03.09.2026", -0.25))
+        self.assertEqual((I["cpi_m"]["v"], I["cpi_12m"]["v"], I["cpi_12m"]["prev"], I["cpi_12m"]["date"]), (-0.1, 1.1, 1.6, "10.2026"))
+        self.assertEqual((I["gdp_q"]["v"], I["gdp_q"]["prev"], I["gdp_q"]["date"]), (8.0, 17.2, "רבעון 3 2026"))
+        self.assertEqual((I["exports"]["v"], I["imports"]["v"], I["trade_bal"]["v"], I["trade_bal"]["prev"]), (5.41, 10.59, -5.18, -4.12))
+        self.assertEqual((I["il_10y"]["v"], I["il_10y"]["chg"], I["il_2y"]["v"]), (4.27, 0.03, 3.37))
+        self.assertEqual((I["unemp"]["v"], I["usdils_boi"]["v"], I["usdils_boi"]["date"]), (3.1, 3.27, "03.12.2026"))
+        self.assertTrue(all(o["src"] and o["url"].startswith("https://") for o in I.values()))
+
+    def test_period_parsing(self):
+        self.assertEqual(self.im.period("2026-Q3"), ("Q", dt.date(2026, 7, 1)))
+        self.assertEqual(self.im.period_end("Q", dt.date(2026, 7, 1)), dt.date(2026, 9, 30))
+        self.assertEqual(self.im.parse_boi_csv(BOI_LBM)["UE_R_M_SA"][-1][:2], ("M", dt.date(2026, 10, 1)))
+        self.assertEqual(self.im.parse_cbs_series(json.dumps(CBS_GDP))[64043][-1][:2], ("Q", dt.date(2026, 7, 1)))
+
+    def test_out_of_range_rejected_and_previous_kept(self):
+        bad = json.loads(json.dumps(CBS_CPI)); bad["month"][0]["date"][0]["percent"] = 4.5
+        self.pay["index/data/price"] = json.dumps(bad)
+        rc, d, _ = self.run_main()
+        self.assertEqual(rc, 0); self.assertNotIn("cpi_m", d["items"]); self.assertIn("cpi_12m", d["items"])
+        self.assertTrue(any(m.startswith("cpi_m:") and "מחוץ לטווח" in m for m in d["missing"]))
+        prev_cpi = {"he": "x", "v": -0.5, "unit": "%", "freq": "M", "date": "09.2026", "asof": "2026-09-30", "src": "s", "url": "https://x"}
+        rc, d, _ = self.run_main({"items": {"cpi_m": prev_cpi}})
+        self.assertEqual(d["items"]["cpi_m"], prev_cpi)
+        self.assertTrue(any("נשאר הערך מ-09.2026" in m for m in d["missing"]))
+
+    def test_stale_daily_rejected(self):
+        self.pay["/EXR/"] = BOI_EXR.format(d1="2026-11-19", d2="2026-11-20")
+        rc, d, _ = self.run_main()
+        self.assertNotIn("usdils_boi", d["items"]); self.assertNotIn("eurils_boi", d["items"])
+        self.assertTrue(any("נתון ישן" in m for m in d["missing"]))
+        self.assertIn("boi_rate", d["items"])
+
+    def test_fetch_failure_keeps_previous_unless_too_old(self):
+        self.pay["index/data/price"] = TimeoutError("timed out")
+        ok = {"he": "x", "v": 1.6, "unit": "%", "freq": "M", "date": "09.2026", "asof": "2026-09-30", "src": "s", "url": "https://x"}
+        old = dict(ok, date="01.2026", asof="2026-01-31")
+        rc, d, _ = self.run_main({"items": {"cpi_12m": ok, "cpi_m": old}})
+        self.assertEqual(rc, 0)
+        self.assertEqual(d["items"]["cpi_12m"], ok); self.assertNotIn("cpi_m", d["items"])
+        self.assertTrue(any(m.startswith("cpi_m:") and "TimeoutError" in m for m in d["missing"]))
+
+    def test_trade_mismatch_rejected(self):
+        bad = json.loads(json.dumps(CBS_TRADE)); bad["DataSet"]["Series"][2]["obs"][0]["Value"] = 4000.0
+        self.pay["id=19,80,5"] = json.dumps(bad)
+        rc, d, _ = self.run_main()
+        self.assertFalse({"exports", "imports", "trade_bal"} & set(d["items"]))
+
+    def test_total_failure_keeps_file_and_exits_1(self):
+        for k in self.pay:
+            self.pay[k] = OSError("down")
+        prev = {"generated": "2026-12-01T00:00:00+00:00", "items": {}, "missing": []}
+        rc, d, _ = self.run_main(prev)
+        self.assertEqual(rc, 1); self.assertEqual(d, prev)
+        self.assertEqual(len(set(self.calls)), len(self.calls))  # כל כתובת נשאבת פעם אחת בריצה
 
 
 if __name__ == "__main__":

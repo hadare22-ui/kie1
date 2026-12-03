@@ -94,6 +94,11 @@ if mw.get("errors"):
     low("מאקרו עולמי: " + "; ".join(mw["errors"])[:300])
 if mw.get("generated") and (age_h(mw["generated"]) or 0) > 30:
     low(f"מאקרו עולמי לא התעדכן {age_h(mw['generated']):.0f} שעות")
+im = load("data/israel_macro.json") if (ROOT / "data/israel_macro.json").exists() else {"missing": ["הקובץ חסר"]}
+if im.get("missing"):
+    low("מאקרו ישראל: " + "; ".join(im["missing"])[:300])
+if im.get("generated") and (age_h(im["generated"]) or 0) > 30:
+    low(f"מאקרו ישראל לא התעדכן {age_h(im['generated']):.0f} שעות")
 si = load("data/superinvestors.json")
 for f in si.get("funds", []):
     if f.get("stale"):
