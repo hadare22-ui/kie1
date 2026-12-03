@@ -1,9 +1,9 @@
-// Usage: node scripts/verify.js <shell.html> <contentdir>   (contentdir has site/ companies/ stocks/ news/ *.json)
+// Usage: node scripts/verify.js <shell.html> <contentdir>   (contentdir has site/ companies/ stocks/ news/ il/ il-stocks/ *.json)
 // Renders every route at 1300 and 390 against a mock db built from the files. Prints problems; last line "VERIFY OK" or "VERIFY FAIL n".
 // זהה ל-claude/db-verify.js של האתר הנוכחי (מבוסס על window.claude מדומה), כך שאותה בדיקה רצה על המעטפת החדשה.
 const {chromium}=require('playwright');const fs=require('fs');
 const [shell,dir]=process.argv.slice(2);
-const S={};for(const c of ['site','companies','stocks','news']){const p=dir+'/'+c;S[c]=fs.existsSync(p)?fs.readdirSync(p).filter(f=>f.endsWith('.json')).map(f=>{let d=JSON.parse(fs.readFileSync(p+'/'+f,'utf8'));if(d&&d.data&&typeof d.data==='object'&&Object.keys(d).length<=4&&('version' in d))d=d.data;return {id:f.slice(0,-5),d};}):[];}
+const S={};for(const c of ['site','companies','stocks','news','il','il_stocks']){const p=dir+'/'+c.replace('_','-');S[c]=fs.existsSync(p)?fs.readdirSync(p).filter(f=>f.endsWith('.json')).map(f=>{let d=JSON.parse(fs.readFileSync(p+'/'+f,'utf8'));if(d&&d.data&&typeof d.data==='object'&&Object.keys(d).length<=4&&('version' in d))d=d.data;return {id:f.slice(0,-5),d};}):[];}
 const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
 const DD=require('path').join(dir,'..','data'),DJ=f=>{try{return JSON.parse(fs.readFileSync(DD+'/'+f,'utf8'));}catch(e){return null;}};
@@ -14,7 +14,7 @@ fs.writeFileSync('/tmp/dbv.html',html);
  const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','asia','europe','method','scenarios','bonds','present'];
  ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
  (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
- routes.push('israel','il-eslt','il-lumi','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
+ routes.push('israel','il-eslt','il-lumi','il-tase','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
  for(const c of S.companies) if(!(meta.portfolio||[]).includes(c.id)) {console.log('NOTE company not in portfolio:',c.id);}
  for(const t of meta.portfolio||[]){ if(!S.companies.find(c=>c.id===t)){bad++;console.log('MISSING companies/'+t);} if(!S.stocks.find(c=>c.id===t)){bad++;console.log('MISSING stocks/'+t);} }
  for(const w of [1300,390]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -24,6 +24,10 @@ fs.writeFileSync('/tmp/dbv.html',html);
   await p.goto('file:///tmp/dbv.html');await p.waitForTimeout(500);
   for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForTimeout(80);
    const o=await p.evaluate(()=>{const t=document.getElementById('view').innerText;return {len:t.length,bad:(t.match(/undefined|NaN|\bnull\b|\[object/g)||[]).slice(0,3),sw:document.documentElement.scrollWidth,err:/שגיאה בטעינת/.test(t)}});
-   if(o.len<300||o.bad.length||o.err||(w===390&&o.sw>392)){bad++;console.log('PROBLEM',w,r,JSON.stringify(o));}}
+   if(o.len<300||o.bad.length||o.err||(w===390&&o.sw>392)){bad++;console.log('PROBLEM',w,r,JSON.stringify(o));}
+   // מניות ישראל עם ניתוח (content/il) — העמוד מציג את הניתוח המלא; התיק נשאר רק מניות התיק
+   if(r.startsWith('il-')&&S.il.find(x=>x.id===r.slice(3).toUpperCase())){const ok=await p.evaluate(()=>!!document.querySelector('#c-deep details')&&!!document.querySelector('#c-verdict .verdict')&&!!document.querySelector('#il-ov .kpi'));if(!ok){bad++;console.log('PROBLEM',w,r,'IL analysis not rendered');}}
+   if(r==='companies'){const n=await p.evaluate(()=>{const P=window.PORTFOLIO_LIST||[];return {pf:P.length,il:P.filter(t=>(window.IL_CO||{})[t]&&!(window.META.portfolio||[]).includes(t)).length};});if(n.pf!==(meta.portfolio||[]).length||n.il){bad++;console.log('PROBLEM portfolio list',JSON.stringify(n));}}
+  }
   if(errs.length){bad++;console.log('JS ERRORS',w,errs.slice(0,5));}await p.close();}
  await b.close();console.log(bad?'VERIFY FAIL '+bad:'VERIFY OK');})();
