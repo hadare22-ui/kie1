@@ -49,6 +49,16 @@ class CollectSimple(unittest.TestCase):
         self.assertEqual(missing, [])
         cd.check_clean(out, "indices")  # לא זורק
 
+    def test_short_daily_series_is_filled_from_two_years_of_hourly(self):
+        """03.12.2026: לת״א בנקים 5 ולת״א ביטוח יאהו מחזירה רק 5 ימים — בלי תשואות. משעתי של שנתיים יש שנה מלאה."""
+        hd = mock.Mock(return_value=days(430, start=dt.date(2025, 1, 1)))
+        with mock.patch.object(cd, "history", return_value=days(1, start=dt.date(2026, 9, 1))), mock.patch.object(cd, "hourly_days", hd):
+            out, _ = cd.collect_simple({"TABANKS": "TA-BANKS.TA"}, "indices")
+        self.assertEqual(hd.call_args[0][1], "2y")
+        w = out["TABANKS"]
+        self.assertIn("w52", w); self.assertNotIn("short_history", w)
+        self.assertTrue(all(k in w["px"] for k in ("w", "m", "ytd", "y1")))
+
     def test_long_history_index_keeps_w52(self):
         with mock.patch.object(cd, "history", return_value=days(260)):
             out, _ = cd.collect_simple({"SPX": "^GSPC"}, "indices")
