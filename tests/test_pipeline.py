@@ -574,6 +574,56 @@ class NewsIsrael(unittest.TestCase):
         self.assertIn("Tel Aviv Stock Exchange", seen["q"])
         self.assertNotIn("Wall Street", seen["q"])
 
+    def _il_check(self, title, tickers, level, extra=None):
+        self.cn.MARKET = "il"
+        port = self.cn.portfolio_info()
+        it = {"title": title, "he": True, "ctx": {"alts": [], "descs": extra or []}}
+        o = {"title_he": "", "what": "האירוע התרחש והוא מדווח באתרי החדשות.", "why": "ההשלכות על המשקיעים והשוק הישראלי.",
+             "tickers": [{"t": t, "how": "קשר לידיעה"} for t in tickers], "level": level}
+        errs, val = self.cn.check_explained(o, it, port)
+        return errs, [x["t"] for x in val["tickers"]]
+
+    def test_il_ticker_must_appear_in_source(self):
+        errs, tk = self._il_check("מאיר שמיר ומשפחת שמלצר מנפיקים אנרגיה, כלל והפועלים גוזרים קופון נאה", ["HARL", "CLIS", "POLI"], "משני")
+        self.assertEqual((errs, tk), ([], ["CLIS", "POLI"]))
+        errs, tk = self._il_check("הדולר זינק לשיא של 21 חודש; טוקיו ווושינגטון בכוננות להתערבות במטבע", ["ICL"], "כללי")
+        self.assertEqual((errs, tk), ([], []))
+        errs, tk = self._il_check('"סיכנת את הביטחון הלאומי": מנכ"ל אנבידיה תחת מתקפה בסנאט', ["NICE"], "כללי")
+        self.assertEqual((errs, tk), ([], []))
+
+    def test_il_sector_wide_and_market_wide(self):
+        errs, tk = self._il_check("בנק ישראל הוריד את הריבית; הבנקים צפויים להרוויח פחות", ["LUMI", "POLI", "HARL"], "עיקרי")
+        self.assertEqual((errs, tk), ([], ["LUMI", "POLI"]))  # ענף הבנקים (המילה בנק) — לא מבטחים
+        errs, tk = self._il_check("ביטוח לאומי יעלה את הקצבאות", ["HARL"], "משני")
+        self.assertEqual(tk, [])  # "ביטוח לאומי" אינו ענף הביטוח
+        # ת"א 35 עולה 3.37% — עיקרי בלי מניה (מזיז את כל השוק) והמספר מופיע במקור: לא נפסל
+        errs, tk = self._il_check("Israel shares higher at close of trade; TA 35 up 3.37%", [], "עיקרי")
+        self.assertNotIn("עיקרי בלי מניה מהתיק", errs)
+
+    def test_il_not_relevant_level_only_in_il(self):
+        errs, _ = self._il_check('"בונים להראל חיים": המרוץ נגד הזמן להצלת הנער בן ה־16 מחדרה', [], "לא רלוונטי")
+        self.assertEqual(errs, [])
+        self.cn.MARKET = "us"
+        o = {"title_he": "", "what": "תיאור האירוע כפי שדווח.", "why": "ההשלכות על המשקיעים והשוק.", "tickers": [], "level": "לא רלוונטי"}
+        errs, _ = self.cn.check_explained(o, {"title": "כותרת בעברית", "he": True, "ctx": {}}, {})
+        self.assertIn("רמה לא תקינה", errs)
+
+    def test_il_queries_are_unambiguous(self):
+        q = " ".join(self.cn.il_queries())
+        for want in ["הראל השקעות", "מגדל ביטוח", "כלל ביטוח", "טבע תעשיות", "בנק לאומי", "בנק הפועלים"]:
+            self.assertIn(want, q)
+        self.assertNotIn('"הראל"', q)
+        self.assertFalse(self.cn.alias_hit("בונים להראל חיים", "הראל השקעות"))
+        self.assertTrue(self.cn.alias_hit("דוחות של הראל השקעות", "הראל השקעות"))
+
+    def test_il_top10_candidate_count(self):
+        now = dt.datetime.now(self.cn.TZ)
+        W = [f"{a} {b} {c}" for a, b, c in zip('אלפא בטא גמא דלתא הוטל זולו חלב טיול יובל כרמל לימון מנגו נחל סלע'.split(), 'ברבור גמל דג הר ורד זית חתול טוס ים כלב לב מים נר סוס'.split(), 'עץ פרח צמח קיר רכב שמש תות אבן בית גשר דלת הד וילון שולחן'.split())]
+        items = [{"title": W[i], "link": f"l{i}", "src": f"גלובס{i}", "t": now, "desc": "", "he": True} for i in range(14)]
+        with mock.patch.object(self.cn, "allowed", return_value=True), mock.patch.object(self.cn, "family", side_effect=lambda s: s):
+            self.assertEqual(len(self.cn.top10(items, 14)), 14)
+            self.assertEqual(len(self.cn.top10(items)), 10)
+
     def test_global_behavior_unchanged(self):
         self.assertEqual(self.cn.MARKET, "us")
         self.assertNotIn("LUMI", self.cn.portfolio_info())
