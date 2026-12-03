@@ -1,0 +1,21 @@
+{
+ "cat": "ביטחון",
+ "d": "03.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "PLTR": "-"
+ },
+ "impact": "אנבידיה (NVDA) עשויה להיות מושפעת מסיכוני מוניטין ורגולציה, ופלנטיר (PLTR) נמצאת בין המניות שנמכרו על ידי ARK.",
+ "k": 2026120371,
+ "macro": "הרגולציה האמריקאית על ייצוא ועל הברחת שבבים לסין מתהדקת, והמתח הגיאופוליטי סביב שבבי AI ממשיך להתעצם.",
+ "src": "Reuters",
+ "sum": "סנאטורים אמריקאים מבקרים את מנכ\"ל אנבידיה ג'נסן הואנג בשל רומן עם מי שנחשבת לכאורה לסוכנת סינית ובשל חקירת הברחת שבבים. ARK של קתי וודס צמצמה את החזקותיה באנבידיה.",
+ "t": [
+  "NVDA",
+  "PLTR"
+ ],
+ "title": "סנאטורים לוחצים על מנכ\"ל אנבידיה בשל חשדות ביטחוניים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNemt6ZDhvUldremRUUEd2bXp5NTFGRkhvdW42Wk5BeExLV2N2bjktVUxtY0IwbTVQN3JmcFI5QWh4V3d3bHI2Z1hDSGZBOU5oaFV3djNxV2ZIdmt0ZVlFSG1kWFc1RldqaWExUHlOOGVsWmtqWkJoR3JvU3E3MVpMMEFqMUMwZktEbFNNZFF3MWRmT21kR0RkNFZ4RjBvUEVqUlRHMEhqUG10TjRSemNfcHZxOUxhWkQwNVJLY3VB?oc=5",
+ "auto": true
+}

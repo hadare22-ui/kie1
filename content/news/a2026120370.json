@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "03.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "AVGO": "±",
+  "GOOG": "+"
+ },
+ "impact": "אנבידיה (NVDA) נהנית מהערכה שהפער לגיגוואט אינו גדול, ואילו ברודקום (AVGO) ושאר שותפי ה-ASIC בתיק נמצאות בסביבת תחרות מוגברת.",
+ "k": 2026120370,
+ "macro": "התחרות בשבבי AI בין מעבדים כלליים למעבדים ייעודיים לענן מעצבת את חלוקת הרווחים בשוק הסמיקונדקטור.",
+ "src": "TIKR.com",
+ "sum": "לפי ברנשטיין, עלות מערכת ה-TPU של גוגל נמוכה ב-64% ממערכת ה-Rack של אנבידיה, אך לגיגוואט כמעט אין פער. מניית אנבידיה נסחרת ב-150.57 דולר (-0.76%).",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "GOOG"
+ ],
+ "title": "ה-TPU של גוגל זול ב-64% ממערכת ה-Rack של אנבידיה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPaFJIcExUNzliZ2ZGVjRpNGpTSW5fZnFjOFdvOE56Q3R3UVhDM2c4SGFVeWRzbWN5VWg1aF9nVjN6Um1nRVRNWkR4aDhKaEkzVFBybDhiTWVmdllEQWh2bUFCTkJubzZPajZFNEJhaXI1RXBScVNuUlJyOU1sXzVEalYxS05mczkwY01xaDh2d3EtZHJpQXQyTk5vNS1BbUx5cnZSNGh6YXVFTkNocndaOS0xcXljVlJQVlE3eTFUWnloXzZIQ3Y1YkdwR3poaFhZeGdR?oc=5",
+ "auto": true
+}
