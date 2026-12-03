@@ -349,6 +349,17 @@ details.deep .prose{padding:0 18px 18px}
 .px-fresh{margin-top:6px}
 :fullscreen body,:fullscreen{background:var(--bg,#0B1220)}
 @media (max-width:760px){.pr-grid{grid-template-columns:1fr}.sc-row{grid-template-columns:1fr;gap:4px}.sc-prob{width:100%}}
+/* ישראל ומדדים */
+.lq.up,b.lq.up{color:var(--pos)}.lq.dn,b.lq.dn{color:var(--neg)}
+table.rt td{white-space:nowrap}
+tr.grp td{font:600 .78rem var(--f-body);color:var(--cyan);background:var(--bg2);padding-top:7px;padding-bottom:7px}
+.sp-mini{display:inline-block;vertical-align:middle;overflow:visible}.sp-mini svg{width:110px;height:30px}
+.idx-card .idx-c-v{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.idx-card .idx-c-v b{font:700 1.15rem var(--f-mono);color:#fff}
+.wbars{display:flex;flex-direction:column;gap:7px}
+.wbar{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:.86rem}
+.wbar i{display:block;height:10px;border-radius:5px;background:var(--line)}.wbar s{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.wbar b{text-align:left;color:#fff}
+.pbox .lq{font:inherit}.pbox small .fresh .lq{font:600 .74rem var(--f-body);color:inherit}
 </style>
 
 <header class="mast">
@@ -483,9 +494,9 @@ function kpiPx(t) { /* כרטיס "מחיר מניה" — מהנתונים (ומ
 function kpiTiles(list, t) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? kpiPx(t) : null; if (live) k = [k[0], live[0], live[1]]; return '<div class="kpi' + (live ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
 /* ---------- chrome: status, tabs, tape ---------- */
-var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
+var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
 function chrome(route) {
-  var top = route.indexOf('sector-') === 0 ? 'sectors' : route.indexOf('co-') === 0 ? 'companies' : route;
+  var top = route.indexOf('sector-') === 0 ? 'sectors' : route.indexOf('co-') === 0 ? 'companies' : route.indexOf('il-') === 0 || (route.indexOf('idx-') === 0 && IDX_IL.indexOf(route.slice(4).toUpperCase()) > -1) ? 'israel' : route.indexOf('idx-') === 0 ? 'home' : route;
   $('#tabs').innerHTML = TABS.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === top ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
   var one = CO.map(function (c) {
     var P = (window.CHARTS && CHARTS.px || {})[c.t], sym = CUR(c.t), d = P ? P.d1 : null;
@@ -1109,6 +1120,159 @@ function vBonds() {
     '<section class="block" id="b-imp"><div class="sec-h"><span class="idx">07</span><h2>ההשפעה על התיק</h2></div><div class="grid g2">' + D.impact.map(function (x) { return '<div class="panel"><h3><span class="pill ' + x[2] + '" style="white-space:normal;line-height:1.5">' + x[0] + '</span></h3><p class="prose">' + x[1] + '</p></div>'; }).join('') + '</div><p class="note">ניתוח ולא המלצה. מחירי אג״ח קונצרניות מוצגים רק כשהם מופיעים במקור מותר.</p></section>';
 }
 
+/* ---------- ישראל ומדדים: עמוד ישראל, עמודי מניות ישראליות (#il-) ועמודי מדדים (#idx-) — מספרים בלבד ----------
+   נתונים: data/israel.json, data/indices.json, data/fx.json, data/index_profiles.json (קובץ חסר — העמוד מציג מה שיש).
+   מחיר חי: window.LIVE_Q (השכבה החיה, אחרי בדיקת LIVE_OK) גובר על הסגירה; תאים עם data-lq מתעדכנים במקום. */
+var IL_SECT = ['בנקים', 'ביטוח', 'שוק ההון', 'ביטחון', 'טכנולוגיה', 'פארמה', 'כימיקלים', 'נדל״ן', 'אנרגיה'];
+var IDXM = {TA35: 'ת״א 35', TA125: 'ת״א 125', TA90: 'ת״א 90', TABANKS: 'ת״א בנקים 5', TAINS: 'ת״א ביטוח',
+  SPX: 'S&amp;P 500', NDX: 'נאסד״ק 100', COMP: 'נאסד״ק המורכב', DJI: 'דאו ג׳ונס', RUT: 'ראסל 2000', SOX: 'מדד השבבים', VIX: 'מדד הפחד (VIX)'};
+var IDX_IL = ['TA35', 'TA125', 'TA90', 'TABANKS', 'TAINS'], IDX_US = ['SPX', 'NDX', 'COMP', 'DJI', 'RUT', 'SOX', 'VIX'];
+function ilT() { return (window.IL_DATA && IL_DATA.tickers) || {}; }
+function idxI() { return (window.IDX_DATA && IDX_DATA.items) || {}; }
+function fxI() { return (window.FX_DATA && FX_DATA.items) || {}; }
+function lqBase(kind, k) { var b = kind === 'il' ? ilT()[k] : kind === 'fx' ? fxI()[k] : idxI()[k]; return b && b.px && okN(b.px.last) ? b : null; }
+function lqQ(kind, k) { /* סגירה שנאספה + מחיר חי (אם עבר את הבדיקה) */
+  var b = lqBase(kind, k); if (!b) return null;
+  var L = window.LIVE_Q && LIVE_Q[kind] && LIVE_Q[kind][k], px = Object.assign({}, b.px);
+  if (L) { px.last = L.last; px.d1 = L.chg; }
+  return {b: b, px: px, live: L || null};
+}
+function lqR(px, f) { return okN(px[f]) && px[f] ? pct(px.last, px[f]) : null; }
+function lqWhen(q) {
+  if (q.live) return (Date.now() / 1000 - q.live.t < 1200 ? 'מסחר · ' : 'סגירה · ') + new Date(q.live.t * 1000).toLocaleString('he-IL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'});
+  return 'סגירה ' + String(q.b.pxDate || q.b.date || '').slice(0, 5);
+}
+function lqPx(kind, v) { return f2(v) + (kind === 'il' ? ' ₪' : kind === 'fx' ? ' ₪' : ''); }
+function lqCell(kind, k, f) { /* [טקסט, מחלקת צבע] */
+  var q = lqQ(kind, k); if (!q) return ['—', ''];
+  var px = q.px, w = q.b.w52;
+  if (f === 'px') return [lqPx(kind, px.last), ''];
+  if (f === 'when') return [lqWhen(q), q.live ? 'live' : ''];
+  if (f === 'd1') return [fmtP(px.d1, 2), cls(px.d1)];
+  if (f === 'fh') { var fh = w && okN(w[1]) ? pct(px.last, w[1]) : null; return [fmtP(fh), cls(fh)]; }
+  var r = lqR(px, f); return [fmtP(r), cls(r)];
+}
+function LQ(kind, k, f, tag) { var c = lqCell(kind, k, f); return '<' + (tag || 'span') + ' class="num lq ' + c[1] + '" data-lq="' + kind + ':' + k + ':' + f + '">' + c[0] + '</' + (tag || 'span') + '>'; }
+function lqTd(kind, k, f) { return '<td class="rc">' + LQ(kind, k, f) + '</td>'; }
+window.LQ_PAINT = function () { /* נקרא מהשכבה החיה אחרי כל שאיבה */
+  var V = document.getElementById('view'); if (!V) return;
+  Array.prototype.forEach.call(V.querySelectorAll('[data-lq]'), function (el) {
+    var a = el.getAttribute('data-lq').split(':'), c = lqCell(a[0], a[1], a[2]);
+    if (el.textContent !== c[0]) el.textContent = c[0];
+    var nc = 'num lq ' + c[1]; if (el.className.trim() !== nc.trim()) el.className = nc;
+  });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-lqw]'), function (el) { var a = el.getAttribute('data-lqw').split(':'), h = w52Inner(a[0], a[1]); if (h) el.innerHTML = h; });
+};
+function sparkMini(a) {
+  if (!a || a.length < 2) return '';
+  var W = 110, H = 30, lo = Math.min.apply(null, a), hi = Math.max.apply(null, a);
+  var pts = a.map(function (v, i) { return (i / (a.length - 1) * W).toFixed(1) + ',' + (H - 2 - (v - lo) / ((hi - lo) || 1) * (H - 4)).toFixed(1); }).join(' ');
+  return '<span class="chart sp-mini"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + (a[a.length - 1] >= a[0] ? '#2FE6A0' : '#FF5D7D') + '" stroke-width="1.6"/></svg></span>';
+}
+function lineSVG(a) { /* מהלך סגירות יומיות — באותו סגנון של גרף הנרות */
+  var W = 760, H = 250, L = 8, R = W - 64, T = 14, B = 226;
+  var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a), pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  var x = function (i) { return L + i / (a.length - 1) * (R - L); }, y = function (v) { return B - (v - lo) / (hi - lo) * (B - T); };
+  var s = '', col = a[a.length - 1] >= a[0] ? '#2FE6A0' : '#FF5D7D';
+  for (var g = 0; g <= 4; g++) { var gv = lo + (hi - lo) * g / 4; s += '<line x1="' + L + '" x2="' + R + '" y1="' + y(gv).toFixed(1) + '" y2="' + y(gv).toFixed(1) + '" stroke="#2C3D5E" stroke-dasharray="2 4"/><text x="' + (R + 6) + '" y="' + (y(gv) + 4).toFixed(1) + '">' + f2(gv) + '</text>'; }
+  var d = a.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join('');
+  s += '<path d="' + d + 'L' + x(a.length - 1).toFixed(1) + ' ' + B + 'L' + L + ' ' + B + 'Z" fill="' + col + '" opacity=".08"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
+    '<circle cx="' + x(a.length - 1).toFixed(1) + '" cy="' + y(a[a.length - 1]).toFixed(1) + '" r="4" fill="' + col + '"/>';
+  return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + s + '</svg></div>';
+}
+function w52Inner(kind, k) {
+  var q = lqQ(kind, k), w = q && q.b.w52; if (!w || !okN(w[0]) || !okN(w[1])) return '';
+  return rangeSVG(w[0], w[1], q.px.last, {color: '#8C7BFF', sym: kind === 'il' ? ' ₪' : ''}) + '<div class="rleg"><span><i style="background:#fff"></i>מחיר</span><span><i style="background:#8C7BFF;opacity:.6"></i>שפל–שיא</span></div><p class="note">' + N(fmtP(pct(q.px.last, w[1]))) + ' מהשיא · ' + N(fmtP(pct(q.px.last, w[0]))) + ' מהשפל</p>';
+}
+function w52Panel(kind, k) { var h = w52Inner(kind, k); return h ? '<div class="panel"><h3>טווח 52 שבועות</h3><div data-lqw="' + kind + ':' + k + '">' + h + '</div></div>' : ''; }
+function rngTxt(kind, w) { return w && okN(w[0]) && okN(w[1]) ? N(f2(w[0]) + '–' + f2(w[1])) : '—'; }
+function retStrip(kind, k) { var P = [['d1', 'יום'], ['w', 'שבוע'], ['m', 'חודש'], ['ytd', 'מתחילת השנה'], ['y1', '12 חודשים']];
+  return '<div class="rstrip">' + P.map(function (p) { return '<span><small>' + p[1] + '</small>' + LQ(kind, k, p[0], 'b') + '</span>'; }).join('') + '</div>'; }
+function pxBox(kind, k) { if (!lqBase(kind, k)) return '';
+  return '<div class="pbox"><small><span class="fresh f-ok">' + LQ(kind, k, 'when') + '</span></small><b>' + LQ(kind, k, 'px') + '</b>' + LQ(kind, k, 'd1') + '</div>'; }
+var RET_TH = '<th>יום</th><th>שבוע</th><th>חודש</th><th>מתחילת השנה</th><th>12 חודשים</th>';
+function retTds(kind, k) { return ['d1', 'w', 'm', 'ytd', 'y1'].map(function (f) { return lqTd(kind, k, f); }).join(''); }
+function idxRows(keys) {
+  return keys.filter(function (k) { return lqBase('idx', k); }).map(function (k) { var b = idxI()[k];
+    return '<tr><td><a href="#idx-' + k.toLowerCase() + '"><b>' + IDXM[k] + '</b></a></td><td>' + LQ('idx', k, 'px') + '</td>' + retTds('idx', k) + '<td>' + rngTxt('idx', b.w52) + '</td><td>' + sparkMini(b.spark) + '</td></tr>'; }).join('');
+}
+function idxTable(keys) { var r = idxRows(keys); return r ? '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מדד</th><th>אחרון</th>' + RET_TH + '<th>טווח 52 שבועות</th><th>3 חודשים</th></tr></thead><tbody>' + r + '</tbody></table></div>' : ''; }
+function fxTiles() {
+  var F = fxI(), out = [];
+  if (lqBase('fx', 'USDILS')) out.push('<div class="kpi"><span class="k">דולר-שקל</span><span class="v">' + LQ('fx', 'USDILS', 'px') + '</span><span class="n">' + LQ('fx', 'USDILS', 'd1') + ' ביום · ' + LQ('fx', 'USDILS', 'when') + '</span></div>');
+  var B = F.USDILS_BOI; if (B && okN(B.rate)) out.push('<div class="kpi"><span class="k">שער יציג — בנק ישראל</span><span class="v">' + N(B.rate.toFixed(3) + ' ₪') + '</span><span class="n">' + esc(B.date || '') + '</span></div>');
+  ['m', 'ytd'].forEach(function (f, i) { if (lqBase('fx', 'USDILS') && lqR(F.USDILS.px, f) != null) out.push('<div class="kpi"><span class="k">דולר-שקל — ' + (i ? 'מתחילת השנה' : 'חודש') + '</span><span class="v">' + LQ('fx', 'USDILS', f) + '</span><span class="n">שינוי בשער</span></div>'); });
+  return out.length ? '<div class="grid g4">' + out.join('') + '</div>' : '';
+}
+function ilStockTable() {
+  var T = ilT(), keys = Object.keys(T); if (!keys.length) return '';
+  var sec = IL_SECT.concat(keys.map(function (t) { return T[t].sector; }).filter(function (s, i, a) { return s && IL_SECT.indexOf(s) < 0 && a.indexOf(s) === i; }));
+  var body = sec.map(function (s) {
+    var m = keys.filter(function (t) { return T[t].sector === s && lqBase('il', t); }); if (!m.length) return '';
+    return '<tr class="grp"><td colspan="10">' + esc(s) + '</td></tr>' + m.map(function (t) {
+      return '<tr><td><a class="mono" href="#il-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(T[t].he || '') + '</td><td>' + LQ('il', t, 'px') + '</td>' + retTds('il', t) + lqTd('il', t, 'fh') + '<td>' + rngTxt('il', T[t].w52) + '</td></tr>';
+    }).join('');
+  }).join('');
+  return '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>מחיר</th>' + RET_TH + '<th>מהשיא (52ש׳)</th><th>טווח 52 שבועות</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+function idxCards(keys) {
+  return keys.filter(function (k) { return lqBase('idx', k); }).map(function (k) {
+    return '<a class="panel idx-card" href="#idx-' + k.toLowerCase() + '"><div class="mono" style="color:var(--cyan);font-weight:700">' + k + '</div><h3>' + IDXM[k] + '</h3><div class="idx-c-v"><b>' + LQ('idx', k, 'px') + '</b>' + LQ('idx', k, 'd1') + '</div>' + sparkMini(idxI()[k].spark) + '</a>';
+  }).join('');
+}
+function noData(t) { return '<div class="panel"><h3>' + t + '</h3><p class="note">הנתונים אינם זמינים כרגע.</p></div>'; }
+function srcNote(gen) { return '<p class="note">יאהו פייננס' + (gen ? ' · נאסף ' + rDate(gen) : '') + ' · מחירים חיים בזמן המסחר מתעדכנים כל 30 שניות</p>'; }
+function vIsrael() {
+  var nav = [['il-ov', 'סקירה'], ['il-st', 'מניות'], ['il-ix', 'מדדים']];
+  var ixT = idxTable(IDX_IL), st = ilStockTable(), cards = idxCards(IDX_IL), cardsUS = idxCards(IDX_US);
+  return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
+    '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
+    '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + '</section>' +
+    '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' +
+    '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
+    (cards ? '<h3>ישראל</h3><div class="grid g4">' + cards + '</div>' : '') + (cardsUS ? '<h3>ארה״ב</h3><div class="grid g4">' + cardsUS + '</div>' : '') + (cards || cardsUS ? '' : noData('מדדים')) + '</section>';
+}
+function cdBlock(key, cd, note) {
+  if (!cd || cd.length < 5) return '';
+  (CH.cd = CH.cd || {})[key] = cd;
+  return '<div class="panel cd-panel"><div class="cd-head"><h3>גרף נרות יומי</h3><div class="seg" data-cdt="' + key + '"><a href="#" data-cd="22"' + (CD_N === 22 ? ' class="on"' : '') + '>חודש</a><a href="#" data-cd="63"' + (CD_N === 63 ? ' class="on"' : '') + '>3 חודשים</a></div></div><div class="cd-body">' + candleSVG(cd, CD_N) + '</div>' +
+    '<div class="rleg"><span><i style="background:#2FE6A0"></i>יום עולה</span><span><i style="background:#FF5D7D"></i>יום יורד</span><span><i style="background:#8C7BFF"></i>ממוצע נע 20 יום</span><span><i style="background:#A8B6CB;opacity:.4"></i>מחזור מסחר</span></div><p class="note">' + note + '</p></div>';
+}
+function vIl(t) {
+  var T = ilT(), k = t.toUpperCase(), s = T[k];
+  if (!s || !lqBase('il', k)) return vIsrael();
+  var cd = s.cd || [];
+  return '<div class="co-hero"><div class="ghost">' + esc(k) + '</div><div class="co-id"><div class="co-tags"><span class="mono">' + esc(k) + '</span><span>בורסת תל אביב</span><a href="#israel" >' + esc(s.sector || '') + '</a></div><h1>' + esc(s.he || k) + ' <small>' + esc(s.symbol || k) + '</small></h1>' +
+      '<div class="links"><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(s.symbol || k + '.TA') + '/" target="_blank" rel="noopener">יאהו פייננס</a><a href="https://www.tradingview.com/symbols/TASE-' + encodeURIComponent(k) + '/" target="_blank" rel="noopener">טריידינגוויו</a></div></div>' + pxBox('il', k) + '</div>' +
+    '<section class="block cs" id="il-px" style="border-top:0"><div class="sec-h"><span class="idx">01</span><h2>גרף ומחיר</h2><span class="note">מחירים בשקלים</span></div>' + retStrip('il', k) +
+    '<div class="px-grid">' + (cdBlock('IL-' + k, cd, 'יאהו פייננס · נרות יומיים' + (cd.length ? ' עד ' + esc(cd[cd.length - 1][0]) : '') + ' · בשקלים') || '<div></div>') + '<div class="stack">' + w52Panel('il', k) + '</div></div></section>' +
+    '<p><a href="#israel">לכל המניות בישראל ←</a></p>';
+}
+function profBlock(k) {
+  var P = window.IDX_PROF && IDX_PROF.items && IDX_PROF.items[k]; if (!P || !P.top || !P.top.length) return '';
+  var tiles = [];
+  if (okN(P.pe)) tiles.push('<div class="kpi"><span class="k">מכפיל רווח (קרן הסל ' + esc(P.etf) + ')</span><span class="v">' + N(P.pe.toFixed(1)) + '</span><span class="n">לפי הרכב הקרן</span></div>');
+  if (okN(P.top10_w)) tiles.push('<div class="kpi"><span class="k">משקל 10 הגדולות</span><span class="v">' + N(P.top10_w.toFixed(1) + '%') + '</span><span class="n">מתוך הקרן ' + esc(P.etf) + '</span></div>');
+  var top = '<div class="panel"><h3>10 ההחזקות הגדולות</h3><div class="tbl-wrap"><table><thead><tr><th>#</th><th>סימול</th><th>שם</th><th class="num">משקל</th></tr></thead><tbody>' + P.top.slice(0, 10).map(function (h, i) {
+    var tl = String(h.t).toLowerCase(), tk = byT[tl] ? '<a class="mono" href="#co-' + esc(tl) + '">' + esc(h.t) + '</a>' : '<span class="mono">' + esc(h.t) + '</span>';
+    return '<tr><td class="num">' + (i + 1) + '</td><td>' + tk + '</td><td dir="ltr" style="text-align:right">' + esc(h.name) + '</td><td class="num">' + (okN(h.w) ? h.w.toFixed(2) + '%' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  var S = P.sectors || [], mx = Math.max.apply(null, S.map(function (x) { return x.w; }).concat([1]));
+  var sec = S.length ? '<div class="panel"><h3>חלוקה לסקטורים</h3><div class="wbars">' + S.map(function (x) {
+    return '<div class="wbar"><span>' + esc(x.he || x.k) + '</span><i><s style="width:' + (x.w / mx * 100).toFixed(1) + '%"></s></i><b class="num">' + x.w.toFixed(1) + '%</b></div>'; }).join('') + '</div></div>' : '';
+  return '<section class="block cs" id="idx-prof"><div class="sec-h"><span class="idx">02</span><h2>הרכב המדד</h2><span class="note">לפי קרן הסל ' + esc(P.etf) + '</span></div>' +
+    (tiles.length ? '<div class="grid g4">' + tiles.join('') + '</div>' : '') + '<div class="grid g2">' + top + sec + '</div>' +
+    '<p class="note">מקור: קרן הסל ' + esc(P.etf) + ' שעוקבת אחרי המדד — יאהו פייננס' + (P.date ? ' · ' + esc(String(P.date)) : IDX_PROF.generated ? ' · ' + rDate(IDX_PROF.generated) : '') + '</p></section>';
+}
+function vIdx(key) {
+  var k = key.toUpperCase(), b = lqBase('idx', k), il = IDX_IL.indexOf(k) > -1;
+  if (!IDXM[k]) return vIsrael();
+  if (!b) return '<div class="hero"><div class="eyebrow">מדד</div><h1>' + IDXM[k] + '</h1></div>' + noData(IDXM[k]) + '<p><a href="#israel">לכל המדדים ←</a></p>';
+  var sp = b.spark || [];
+  return '<div class="co-hero"><div class="ghost">' + k + '</div><div class="co-id"><div class="co-tags"><span class="mono">' + esc(b.symbol || k) + '</span><span>' + (il ? 'ישראל' : 'ארה״ב') + '</span><span>מדד</span></div><h1>' + IDXM[k] + '</h1></div>' + pxBox('idx', k) + '</div>' +
+    '<section class="block cs" id="idx-px" style="border-top:0"><div class="sec-h"><span class="idx">01</span><h2>מחיר ותשואות</h2>' + (b.short_history ? '<span class="note">היסטוריה קצרה — חלק מהתשואות חסרות</span>' : '') + '</div>' + retStrip('idx', k) +
+    '<div class="px-grid">' + (sp.length > 1 ? '<div class="panel cd-panel"><h3>מהלך המדד</h3>' + lineSVG(sp) + '<p class="note">יאהו פייננס · ' + sp.length + ' סגירות יומיות אחרונות, עד ' + esc(String(b.date || '').slice(0, 5)) + '</p></div>' : '<div></div>') + '<div class="stack">' + w52Panel('idx', k) + '</div></div></section>' +
+    profBlock(k) + (function () { var c = idxCards((il ? IDX_IL : IDX_US).filter(function (x) { return x !== k; })); return c ? '<section class="block"><div class="sec-h"><h2>מדדים נוספים ב' + (il ? 'ישראל' : 'ארה״ב') + '</h2></div><div class="grid g4">' + c + '</div></section>' : ''; })() + '<p><a href="#israel">לכל המדדים ←</a></p>';
+}
 /* ---------- v41: bidi isolation for numbers ---------- */
 var NUMRX = /[\u200e\u200f]?(?:[+\-\u2212]\s?)?[$₩]?\d[\d,]*(?:\.\d+)?(?:%|\$|₩)?(?:[\u2013\-](?:[+\-\u2212])?[$₩]?\d[\d,]*(?:\.\d+)?(?:%|\$|₩)?)?/g;
 function isoNums(root) {
@@ -1150,6 +1314,9 @@ function route() {
   else if (h === 'scenarios') html = vScenarios();
   else if (h === 'bonds') html = vBonds();
   else if (h === 'present') html = vPresent();
+  else if (h === 'israel') html = vIsrael();
+  else if (h.indexOf('il-') === 0) html = vIl(h.slice(3));
+  else if (h.indexOf('idx-') === 0) html = vIdx(h.slice(4));
   else html = vHome();
   chrome(h || 'home');
   var v = $('#view'); v.innerHTML = html; $('#pop').hidden = true;
@@ -1168,7 +1335,8 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json')]);
+  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
@@ -1448,7 +1616,7 @@ function overlayBonds(B, R) {
         var co = (window.COMPANIES || []).filter(function (c) { return c.t === t; })[0];
         return row('s' + t, '<a href="#co-' + t.toLowerCase() + '"><b>' + esc(t) + '</b></a>' + (co ? ' <span class="lv-note">' + esc(co.he) + '</span>' : ''), d.stocks[t]);
       }).join('');
-      var reg = '', ix = d.indices.map(function (q) { var h = q.reg !== reg ? '<tr class="rg"><td colspan="4">' + esc(q.reg) + '</td></tr>' : ''; reg = q.reg; return h + row('i' + q.s, esc(q.name), q, true); }).join('');
+      var reg = '', ix = d.indices.map(function (q) { var h = q.reg !== reg ? '<tr class="rg"><td colspan="4">' + esc(q.reg) + '</td></tr>' : ''; reg = q.reg; var k = idxKey(q.s); return h + row('i' + q.s, k ? '<a href="#idx-' + k.toLowerCase() + '">' + esc(q.name) + '</a>' : esc(q.name), q, true); }).join('');
       if (!st && !ix) return;
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>שוק חי</h2><span class="lv-note">מתעדכן כל 30 שניות · שעון ישראל · מקור: יאהו פייננס</span></div>' +
         '<div class="lv-grid"><div class="panel"><h3>מניות התיק</h3><table class="lv-t">' + HEAD + '<tbody>' + st + '</tbody></table></div>' +
@@ -1518,7 +1686,18 @@ function overlayBonds(B, R) {
   }
   function applyAll(d) {
     try { var ch = applyStocks(d); paintBar(d); if (ch) { paintTape(); paintView(); } } catch (e) {}
+    try { applyIL(d); } catch (e) {}
   }
+  /* עמוד ישראל ועמודי המדדים: מניות ישראל (d.il, בשקלים), מדדים (d.indices לפי סימול) ודולר-שקל — אותה בדיקת שפיות (okLive) מול הסגירה שנאספה */
+  function applyIL(d) {
+    var Q = {il: {}, idx: {}, fx: {}}, IT = (window.IL_DATA || {}).tickers || {}, IX = (window.IDX_DATA || {}).items || {}, FX = (window.FX_DATA || {}).items || {};
+    function put(kind, k, q, base) { if (q && base && base.px && typeof q.chg === 'number' && isFinite(q.chg) && okLive({reg: q.last, prev: q.prev}, base.px)) Q[kind][k] = {last: q.last, chg: q.chg, t: q.t}; }
+    Object.keys(d.il || {}).forEach(function (t) { put('il', t, d.il[t], IT[t]); });
+    (d.indices || []).forEach(function (q) { var k = idxKey(q.s); if (k) put('idx', k, q, IX[k]); });
+    if (d.extra && d.extra['ILS=X']) put('fx', 'USDILS', d.extra['ILS=X'], FX.USDILS);
+    window.LIVE_Q = Q; if (window.LQ_PAINT) window.LQ_PAINT();
+  }
+  function idxKey(s) { var IX = (window.IDX_DATA || {}).items || {}; return Object.keys(IX).filter(function (k) { return IX[k].symbol === s && window.IDXM && IDXM[k]; })[0] || null; }
   function okLive(q, base) {
     if (!q || typeof q.reg !== 'number' || !isFinite(q.reg) || q.reg <= 0 || !(q.prev > 0)) return false;
     if (Math.abs(q.reg / q.prev - 1) > 0.25) return false;
