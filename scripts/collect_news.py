@@ -115,9 +115,13 @@ HE_OPINION = re.compile(r"^(טור|דעה|פודקאסט|וידאו|צפו)\s*[:
 HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
 
 
+# גרף ניתוח טכני של ספונסר ("אלביט מערכות/eslt,נסדק,יומי.אם") — לא ידיעה
+TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)")
+
+
 def relevant(title):
     """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
-    if HE_OPINION.search(title):
+    if HE_OPINION.search(title) or TA_STUB.search(title):
         return False
     if HE_SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
         return False

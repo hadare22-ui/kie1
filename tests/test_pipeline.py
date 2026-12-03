@@ -723,7 +723,7 @@ class NewsExplain(unittest.TestCase):
                "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?",
                "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?",
                "This Chip Stock Is Beating Nvidia in 2026 and Could Soar Further in 2027", "3 AI Healthcare Stocks With Up To 24% Earnings Growth",
-               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History",
+               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History", "אלביט מערכות/eslt,נסדק,יומי.אם",
                "Wall Street will remember Warren Buffett as an investing genius. I'll remember the man.",
                "If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns",
                "Not Alphabet. Not Meta. This Is the Magnificent Seven Stock I’d Buy Right Now.", "A Recession Could Be Coming in 2027. Here's Why I'm Not Worried.",
