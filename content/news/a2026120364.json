@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "03.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "AMZN": "+"
+ },
+ "impact": "CoreWeave (CRWV) נושאת עלויות מימון גבוהות בהרבה מאמזון (AMZN), מה שמעלה את רמת הסיכון בתיק שלה.",
+ "k": 2026120364,
+ "macro": "עלויות המימון של תשתיות ה-AI נכנסות לדיון רחב על בריאות האשראי בענף.",
+ "src": "Yahoo Finance",
+ "sum": "מניתוח של Yahoo Finance עולה פער של 5 נקודות אחוז בריבית ההלוואות בין CoreWeave לאמזון, בעוד חוב הבינה המלאכותית צפוי להיפרע בין 2027 ל-2029. המניה זינקה ב-6.22% ל-55.35 דולר.",
+ "t": [
+  "CRWV",
+  "AMZN"
+ ],
+ "title": "פער של 5 נקודות אחוז בריביות בין CoreWeave לאמזון בתוך חוב ה-AI שנפרע ב-2027–2029",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdmVLOHIyajlZT0h6TXdFSGljWmJQUmdoNlpVbG8tSHlQS1dRX0ZwNE5oZ1NsMVZraW9oelJJRmFBQ2ZQbHJsQkFWSWpQU2lDb1lveEZTN3ZFdU56VlRQZ2pKd29sOGc3SzhLYU9heGh0Q2ZKTTVmWmJ1eTcwNUVyeEtzZE1aazl4d1FlN2lDY3E4Tk5OT2ZzemRoME8?oc=5",
+ "auto": true
+}

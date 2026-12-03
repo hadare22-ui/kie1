@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "03.12.2026",
+ "eff": {
+  "TSM": "-",
+  "NVDA": "-"
+ },
+ "impact": "TSMC (TSM) ואנבידיה (NVDA) נמצאות במוקד הלחץ הרגולטורי והגיאופוליטי על שרשרת השבבים.",
+ "k": 2026120366,
+ "macro": "מתיחות בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה והייצור של שבבי AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניות השבבים נחלשו לאחר הגבלות שהטילה סין וחקירה שנפתחה סביב אנבידיה. מניית TSMC עלתה בפועל ב-1.23% ל-375.17 דולר, בעוד הכותרת מציינת ירידה ביום קודם.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "מניות TSMC ירדו ב-2.62% בעקבות הגבלות סיניות וחקירת Nvidia",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNUM3NkE1d3hxRE9TREdoN19XakxtMi1ZOU1MdjMxV091eEhtbTJGeGFwMmRtYlpDZ05IaUtJZmxKSm1Va3ZGV2FTUDhueXRYeF9LWXlZUlNIQm16WmxJN0YtZGFzdE1UWTdqWDMzNU9WU010N1o4RDUxMWJhTjNFYlcwcEtPOW52alNTSWtsQXQ?oc=5",
+ "auto": true
+}
