@@ -1,9 +1,9 @@
 // מחירים חיים לכל האתר: מניות התיק, מדדים, מטבעות, תשואות אג"ח וסחורות. מטמון 30 שניות — ליאהו מגיעה לכל היותר בקשה אחת ל-30 שניות.
 // מניות: גרף תוך-יומי לכל מניה (22 בקשות; כולל טרום/אחרי מסחר). מדדים ושאר הסימולים: בקשה מרוכזת אחת או שתיים.
-// מגבלת Cloudflare: 50 בקשות. גם במקרה הגרוע (הבקשות המרוכזות נכשלות וחוזרים לבקשה לכל מדד) — 22 + 3 + 24 = 49.
+// מגבלת Cloudflare: עד 50 בקשות יוצאות לכל קריאה. בקשה לכל מניה (22) + בקשות מרוכזות (3); הגיבוי (בקשה לכל מדד שלא חזר) — רק בתקציב שנשאר.
 import { SYM, chart, spark, json } from "../../lib/yahoo.js";
 export const INDICES = [
-  ["ארה״ב", "^GSPC", "S&P 500"], ["ארה״ב", "^IXIC", "נאסד״ק"], ["ארה״ב", "^DJI", "דאו ג׳ונס"], ["ארה״ב", "^RUT", "ראסל 2000"],
+  ["ארה״ב", "^GSPC", "S&P 500"], ["ארה״ב", "^NDX", "נאסד״ק 100"], ["ארה״ב", "^IXIC", "נאסד״ק"], ["ארה״ב", "^DJI", "דאו ג׳ונס"], ["ארה״ב", "^RUT", "ראסל 2000"],
   ["ארה״ב", "^SOX", "מדד השבבים"], ["ארה״ב", "^VIX", "מדד הפחד"], ["ארה״ב", "ES=F", "S&P 500 חוזים"], ["ארה״ב", "NQ=F", "נאסד״ק 100 חוזים"],
   ["ישראל", "TA35.TA", "ת״א 35"], ["ישראל", "^TA125.TA", "ת״א 125"], ["ישראל", "TA90.TA", "ת״א 90"], ["ישראל", "TA-BANKS.TA", "ת״א בנקים 5"], ["ישראל", "330.TA", "ת״א ביטוח"],
   ["אירופה", "^STOXX50E", "יורו סטוקס 50"], ["אירופה", "^GDAXI", "דאקס (גרמניה)"], ["אירופה", "^FCHI", "קאק 40 (צרפת)"], ["אירופה", "^FTSE", "פוטסי 100 (בריטניה)"], ["אירופה", "WIG20.WA", "WIG20 (פולין)"],
@@ -31,7 +31,8 @@ export async function onRequest(ctx) {
     (async () => { try { sp = await spark(syms); } catch (e) {} })(),
   ]);
   // גיבוי: מדד שלא חזר בבקשה המרוכזת — בקשה נפרדת (רק מדדים, כדי להישאר מתחת ל-50 בקשות)
-  await Promise.all(INDICES.filter(x => !sp[x[1]]).map(async ([, s]) => { try { const q = slim(await chart(s)); if (q) sp[s] = q; } catch (e) {} }));
+  const budget = Math.max(0, 50 - tick.length - Math.ceil(syms.length / 20));
+  await Promise.all(INDICES.filter(x => !sp[x[1]]).slice(0, budget).map(async ([, s]) => { try { const q = slim(await chart(s)); if (q) sp[s] = q; } catch (e) {} }));
   INDICES.forEach(([reg, s, name]) => { if (sp[s]) out.indices.push(Object.assign({ reg, s, name }, sp[s])); });
   EXTRA.forEach(([s, name]) => { if (sp[s]) out.extra[s] = Object.assign({ name }, sp[s]); });
   IL.forEach(t => { const q = ils(sp[t + ".TA"]); if (q) out.il[t] = q; });

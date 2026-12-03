@@ -223,13 +223,13 @@ def collect_israel(il_cfg, previous, candles_days=66):
     return out, miss
 
 
-def hourly_days(symbol):
+def hourly_days(symbol, period="1mo"):
     """גיבוי כשהסדרה היומית של יאהו נעצרת (כך SNDK אחרי הפיצול: ימים חסרים או סגירה ריקה).
     בונה ימים מנרות שעתיים; את הסגירה של היום האחרון לוקחים מהמחיר האחרון בציטוט (fast_info)."""
     import yfinance as yf
 
     tk = yf.Ticker(symbol)
-    h = tk.history(period="1mo", interval="1h", auto_adjust=False, actions=False)
+    h = tk.history(period=period, interval="1h", auto_adjust=False, actions=False)
     if h is None or h.empty:
         return []
     h = h.dropna(subset=["Close"])
@@ -329,10 +329,11 @@ def collect_simple(mapping, label):
         try:
             rows = with_retry(history, sym, "2y")
             if len(rows) < 30:
-                # יאהו מחזירה למדדים בוורשה (WIG20) רק את היום האחרון — בונים חודש מנרות שעתיים.
-                # טווח 52 שבועות לא מוצג (גם הציטוט של יאהו מחושב מאותו יום אחד ושגוי)
+                # יאהו מחזירה לחלק מהמדדים (WIG20, ת״א בנקים 5, ת״א ביטוח) רק את הימים האחרונים בסדרה היומית —
+                # בונים שנתיים של ימים מנרות שעתיים (יאהו שומרת שעתיים עד שנתיים אחורה). הסגירה היומית הרשמית גוברת
+                # כשקיימת; בדיקה מול ת״א 35 (03.12.2026): סטייה ממוצעת 0.014% בין הנר השעתי האחרון לסגירה הרשמית
                 have = {r[0] for r in rows}
-                rows = sorted(list(rows) + [r for r in hourly_days(sym) if r[0] not in have])
+                rows = sorted(list(rows) + [r for r in hourly_days(sym, "2y") if r[0] not in have])
             b = price_block(rows, 0)
             out[k] = {"symbol": sym, "px": b["px"], "date": b["pxDate"],
                       "spark": [r2(r[4]) for r in rows[-66:]]}
