@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-03T23:34+02:00",
+  "generated": "2026-12-04T01:54+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2503,
+    "input_tokens": 2599,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3501,
+    "output_tokens": 3372,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2984,
+    "input_tokens": 2819,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3284,
+    "output_tokens": 3729,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2823,
+    "input_tokens": 2899,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3695,
+    "output_tokens": 4297,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2979,
+    "input_tokens": 1590,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4007,
+    "output_tokens": 2015,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,30 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1998,
+    "input_tokens": 21232,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2398,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 20981,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2853,
+    "output_tokens": 2427,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -101,140 +85,126 @@
    }
   ],
   "errors": [
-   "main item rejected: מניית סנדיסק זינקה בכ-15% במסחר היום ['40']"
+   "main item rejected: נטישת משקיעים גלובלית של מניות TSMC בעקבות ההשלכות של אנבידי ['2.62']"
   ],
   "rejected": 0,
-  "items": 378,
-  "main_items": 6,
-  "pruned": []
+  "items": 377,
+  "main_items": 5,
+  "pruned": [
+   "n2026112397.json",
+   "n2026112396.json",
+   "n2026112398.json",
+   "n2026112399.json"
+  ]
  },
  "main": [
   {
-   "cat": "תוכנה",
-   "d": "03.12.2026",
+   "cat": "ענן",
+   "d": "04.12.2026",
    "eff": {
-    "MSFT": "-"
+    "CRWV": "+",
+    "NBIS": "+",
+    "AMZN": "±"
    },
-   "impact": "מיקרוסופט (MSFT) נמצאת בלב הירידה, ומניות תוכנה אחרות בתיק עשויות להיות מושפעות מאותו נרטיב.",
-   "k": 2026120368,
-   "macro": "השוק עדיין מתמודד עם החשש שבינה מלאכותית תשנה את מודל העסקי של חברות התוכנה המסורתיות.",
-   "src": "Investing.com",
-   "sum": "מניית מיקרוסופט נסחרת בירידה של 1.98% ל-467.11 דולר. מועמדות נוספות מדווחות על לחץ מחודש על תוכנות המשרד המבוססות בינה מלאכותית.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות ישירות, בעוד שאמזון (AMZN) נמצאת בהקשר של חוב ה-AI בהשוואת הריביות.",
+   "k": 2026120450,
+   "macro": "מימון תשתיות ה-AI זז מעבר לאג״ח רגילה לעסקאות מובנות, וכך נוצר פער בין עלויות המימון של חברות הענן החדשות לענקיות הגדולות.",
+   "src": "Bloomberg",
+   "sum": "קורוויב הקטינה את עלות הלוואה בסך 4.3 מיליארד דולר, כשההזמנות עברו 10 מיליארד דולר. מניית קורוויב עלתה ב-4.82% ביום המסחר האחרון.",
    "t": [
-    "MSFT"
+    "CRWV",
+    "NBIS",
+    "AMZN"
    ],
-   "title": "מניית מיקרוסופט יורדת היום",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcTJKbnFNU1JTYWc0Z1BvR3BsQ3ZWcldtWkVvNTc1X1V3TGxyUVZLamFjZGVWbkNjLVRJYkl4N3g5UWlCWTNWdnQ2WHo2aGNoUEdlRldibDhmUHV0eTdDVjdJNm5XaVhsc1ZTUDNtOXVNWkJ6cUo1T01OMHhadXpRRUhNOXljRWY2MUQ2NGVNb2I3UkJKeE1DT2Rqa1FZOEk?oc=5",
+   "title": "קורוויב מקטינה את עלות ההלוואה של 4.3 מיליארד דולר בעקבות ביקוש חזק",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMGdqbFFaa0JKd181aTdicWVqUHlNNFFhRWswUmZ3QktPVDdHRHhoQ0tVWVhQeXByclVVQ2o1REYyZk5KcFR5RmUyT2ZpTDBUbUlLVHZBMnJnalREazhtNXNXOVh4dkVtcDgxX0pUdmFsdFhRZldDV05lWDd1MmNqR1FtR2tHcWZNcE16NlByWEt3aW5lUU93U0xHeGJTcGl0S3ZlUTg2cmR0T2NFd29zWDln?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
-   "d": "03.12.2026",
+   "cat": "AI",
+   "d": "04.12.2026",
    "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
+    "ANT": "+",
+    "NVDA": "±",
+    "MSFT": "±"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) נהנות מביקוש חזק למימון תשתיות ה-AI, ומניות נביוס זינקה ב-12.25% ל-114.85 דולר.",
-   "k": 2026120369,
-   "macro": "הביקוש למימון מרכזי נתונים ולתשתיות AI נשאר חזק, וזה מחזק את הנרטיב של הוצאות ההון של ענקיות הענן.",
-   "src": "TradingView",
-   "sum": "קורוויב (CRWV) מגייסת הלוואה בהיקף של כ-4.3 מיליארד דולר ומקטינה את עלות הריבית בשל ביקוש חזק, עם הזמנות שעולות על 10 מיליארד דולר. מניית קורוויב עלתה ב-4.82% ל-54.62 דולר.",
+   "impact": "אנתרופיק (ANT) נסחרת כנכס AI עצמאי; השפעתה על מניות התיק היא בעיקר דרך נרטיב ביקוש ה-AI הכללי ותחרות בהכנסות.",
+   "k": 2026120451,
+   "macro": "הביקוש לחברות מודלי AI ממשיך לשאוב תשומת לב משקיעים, בעוד שחברות התשתית והשבבים נהנות מאותו מחזור השקעות.",
+   "src": "Yahoo Finance",
+   "sum": "שווי השוק של אנתרופיק זינק מעל 500 מיליארד דולר לשיא חדש. המניה עלתה ב-8.28% ביום המסחר האחרון, וננעלה מעל מחיר הפתיחה של 111.50 דולר.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "ANT",
+    "NVDA",
+    "MSFT"
    ],
-   "title": "קורוויב מקטינה את הריבית על הלוואה של 4.3 מיליארד דולר",
+   "title": "מניית אנתרופיק זינקה מעל 500 מיליארד דולר לשיא חדש",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQmdqeFRlZ0NGZnE5ZHhUQTdpbm9xbTdMakt3SmlTdER3Z3dQeDhmREVnNF9ZazctZ3FOdjcwZURhRkZ1aGNKWG0zWFlQUnRsZU1TNzhjTEtvS2FqNHMtU0N0c0hobHRRaEZpeF81NW15UGQ4ZWRLTGJRTl9KbUFrZkM5LWMtSFFaQ3h4bm10cnBrc2VXZzBycG1FbllmMFZkd21KYy1ybkFkZ3lzcmFvcFFROVhGT1Y0M21JWXBTZ1lYTGoxWHJmN21ZQ2hhekpUSEVUekZVLWRaSEQzRkZrYVJtZjl4Zk93bE5yZHp3bXlGZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "04.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "+",
+    "000660": "+"
+   },
+   "impact": "סנדיסק (SNDK), מיקרון (MU) ואס-קיי הייניקס (000660) מושפעות מהביקוש לזיכרון לבינה מלאכותית ומאספקה הדוקה.",
+   "k": 2026120453,
+   "macro": "צפי לעליית מחירי הזיכרון עד 2028 ותיאור של מחזור על בזיכרון ל-AI מחזקים את המגמה בענף כולו.",
+   "src": "Yahoo Finance",
+   "sum": "מניות שבבי הזיכרון זינקו, כשסנדיסק עלתה ב-15.34% ל-101.12 דולר ומיקרון ב-5.78% ל-761.10 דולר. אס-קיי הייניקס עלתה ב-6.88%.",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "מניות שבבי הזיכרון זינקו, וסנדיסק עלתה ב-15% ביום המסחר האחרון",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQN2Q2d3VycklnM2J4NEhUSmtpdXZQZVE4X09SVEpNdlBGR0RXSGNETWd3ZEJFMXNnejlqV3BVeHVOVDMwOUVYRzRzWWNqY2lHb1NOemZvZ0FLcFI5NnRheElrUkYtNzQ3Y0NwR1h6NkoxTlM5akV6VGVpU3NmOTdZdUd4eFZKLURfMnVuTlBzbUVTWDNsb21sXy1iUm1YN3hXNXlReEdCbE5ZaDV4aUFmMy1TcHJWX0I0d0JtMlJIMERUQXRBOUdVNldLY3ZwZVdTUUpudmRB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNXzhlOUNVeVNsNzNocjBjTjVwZ2ZIVkVGUW5NbXVKbjQtS2NiMmtRNDljbXBZcHRveEdUM2lpeUVqN0V0TjRWOHQ0TzNQa3ZnN082SGVCT3hwc2FFYTgydFJUTzZvaVk1ajdxdV9wRXVtdzc0OVFhVEtWZjB2SUlOUXh3alRRUXNPaHNvT3BFVTU3N1RVX3pOOQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "03.12.2026",
+   "d": "04.12.2026",
    "eff": {
-    "NVDA": "+",
     "AVGO": "±",
-    "GOOG": "+"
+    "NVDA": "±"
    },
-   "impact": "אנבידיה (NVDA) נהנית מהערכה שהפער לגיגוואט אינו גדול, ואילו ברודקום (AVGO) ושאר שותפי ה-ASIC בתיק נמצאות בסביבת תחרות מוגברת.",
-   "k": 2026120370,
-   "macro": "התחרות בשבבי AI בין מעבדים כלליים למעבדים ייעודיים לענן מעצבת את חלוקת הרווחים בשוק הסמיקונדקטור.",
-   "src": "TIKR.com",
-   "sum": "לפי ברנשטיין, עלות מערכת ה-TPU של גוגל נמוכה ב-64% ממערכת ה-Rack של אנבידיה, אך לגיגוואט כמעט אין פער. מניית אנבידיה נסחרת ב-150.57 דולר (-0.76%).",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "GOOG"
-   ],
-   "title": "ה-TPU של גוגל זול ב-64% ממערכת ה-Rack של אנבידיה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPaFJIcExUNzliZ2ZGVjRpNGpTSW5fZnFjOFdvOE56Q3R3UVhDM2c4SGFVeWRzbWN5VWg1aF9nVjN6Um1nRVRNWkR4aDhKaEkzVFBybDhiTWVmdllEQWh2bUFCTkJubzZPajZFNEJhaXI1RXBScVNuUlJyOU1sXzVEalYxS05mczkwY01xaDh2d3EtZHJpQXQyTk5vNS1BbUx5cnZSNGh6YXVFTkNocndaOS0xcXljVlJQVlE3eTFUWnloXzZIQ3Y1YkdwR3poaFhZeGdR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "03.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "PLTR": "-"
-   },
-   "impact": "אנבידיה (NVDA) עשויה להיות מושפעת מסיכוני מוניטין ורגולציה, ופלנטיר (PLTR) נמצאת בין המניות שנמכרו על ידי ARK.",
-   "k": 2026120371,
-   "macro": "הרגולציה האמריקאית על ייצוא ועל הברחת שבבים לסין מתהדקת, והמתח הגיאופוליטי סביב שבבי AI ממשיך להתעצם.",
-   "src": "Reuters",
-   "sum": "סנאטורים אמריקאים מבקרים את מנכ\"ל אנבידיה ג'נסן הואנג בשל רומן עם מי שנחשבת לכאורה לסוכנת סינית ובשל חקירת הברחת שבבים. ARK של קתי וודס צמצמה את החזקותיה באנבידיה.",
-   "t": [
-    "NVDA",
-    "PLTR"
-   ],
-   "title": "סנאטורים לוחצים על מנכ\"ל אנבידיה בשל חשדות ביטחוניים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNemt6ZDhvUldremRUUEd2bXp5NTFGRkhvdW42Wk5BeExLV2N2bjktVUxtY0IwbTVQN3JmcFI5QWh4V3d3bHI2Z1hDSGZBOU5oaFV3djNxV2ZIdmt0ZVlFSG1kWFc1RldqaWExUHlOOGVsWmtqWkJoR3JvU3E3MVpMMEFqMUMwZktEbFNNZFF3MWRmT21kR0RkNFZ4RjBvUEVqUlRHMEhqUG10TjRSemNfcHZxOUxhWkQwNVJLY3VB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "03.12.2026",
-   "eff": {
-    "PLTR": "+",
-    "ONDS": "+"
-   },
-   "impact": "פלנטיר (PLTR) נהנית משותפות טכנולוגית עם חברה ביטחונית, ו-ONDS היא המניה הישירה שנמצאת בחזית הדיווח.",
-   "k": 2026120372,
-   "macro": "ההוצאות הביטחוניות על בינה מלאכותית ממשיכות לגדול ותורמות לביקוש לתוכנות ניתוח נתונים.",
-   "src": "TradingView",
-   "sum": "Ondas (ONDS) מרחיבה את דחיפתה לבינה מלאכותית ביטחונית באמצעות Regna AI המבוססת על טכנולוגיית פלנטיר. מניית ONDS עלתה ב-2.06% ל-4.45 דולר.",
-   "t": [
-    "PLTR",
-    "ONDS"
-   ],
-   "title": "Ondas מעמיקה את פעילות הבינה המלאכותית הביטחונית עם Regna AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxPeVpYODVhT3NieTdBSzR0VU1HQUl6ejY0dTFLenhyUDB4ZW9MQVJUWVp5X1hFX3lFQXV2UG55b29EQmhRczh0clc1T2FPOU1td1lvZWdvMy10LWVEU0FNTGRVRU5lczROcnJ0aFJoc3hPbVFkdTBPb1FMN0xXWTMzb2stQ1FXU0FqX2dBSmJ2a1hhUXhZMEg5aGthY3hUMi05Z0VPNnlxZTNjczhYcW0zQUxLSmNQTXRmTzZreHBIQWJEekhrUjFkb3pTVG5xYWZiT1AteTEtUVpQYmFNY3hLOFFpajl3VjFNOUU3U3FUd0F6ZktyWFZ4QmpoSXVzUXBBbFNJNUFSV0dBYmktQnhnTkRBZk85bF9JM2R6RS1n?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "03.12.2026",
-   "eff": {
-    "CEG": "+",
-    "BE": "+",
-    "VRT": "+"
-   },
-   "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) נהנות מביקוש החשמל לתשתיות AI. בלום זינקה ביותר מ-30% בשני ימי מסחר בדיווחים נפרדים.",
-   "k": 2026120373,
-   "macro": "צמא החשמל של מרכזי הנתונים הופך את תשתיות האנרגיה לאחד הנושאים החמים בשוק ה-AI.",
+   "impact": "ברודקום (AVGO) במוקד, וגם אנבידיה (NVDA) מושפעת מההשוואה בין שתי החברות כמובילות בשבבי AI.",
+   "k": 2026120454,
+   "macro": "הביקוש לתשתיות מרכזי נתונים ולשבבי מותאמים ממשיך להיות המנוע המרכזי של מגזר הסמיקונדקטור.",
    "src": "Yahoo Finance",
-   "sum": "קונסטליישן אנרג'י (CEG) ומניות חשמל אחרות זינקו בכ-11% בשבוע האחרון בשל הביקוש לחשמל ממרכזי הנתונים. מניית CEG עלתה ב-0.90% ל-263.50 דולר.",
+   "sum": "ברודקום צופה מכירות שבבי AI רבעוניות של 21.7 מיליארד דולר ותפרסם דוחות ב-9 בדצמבר. אופציות מאותתות על תנודה של כ-7%, והמניה עלתה ב-1.09% ביום המסחר האחרון.",
    "t": [
-    "CEG",
-    "BE",
-    "VRT"
+    "AVGO",
+    "NVDA"
    ],
-   "title": "קונסטליישן אנרג'י חוזרת לקדמת הבמה בשל ביקוש החשמל מ-AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc0xvek5MR0cyTktTZWFkeGIyd1VQZHE1Q1lCWXZIS010alFhenhjckczNWZmdFpyOHgxRTlaQ3M5dXFnSlg5Y1dRbW5hODBqYTVCV2h5ME1CVFdodDZwTlVPRlR4Ty1EbkhUTWJoczE4MERBREphZVN1X05mZ1BHVTZrZTNSNEpRVEJOOUt2dHZUaVYyWlBJbl9aUXBmeklzWEE?oc=5",
+   "title": "ברודקום לקראת דוחות ה-9 בדצמבר; הביקוש לשבבי AI במוקד",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQS1Q2TzM0RWZ0RzFwRWl2SUpWUEgxY0k4RjVTV3JYZHFEeTFKMmdvNkxQb0hzZkZQRnNhbERial9rQXZPdXNqamExUGdHNFl5MHpCRDdEY3IzSW9GU1Z1TXI2TzdUMmE0eG9YUU1lQ1ctTkUzUmY4clNBYkFnd292NU9iWUUtV3FPR0tPc0dCOE03NGp3NVl5MHRB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "04.12.2026",
+   "eff": {
+    "QCOM": "±"
+   },
+   "impact": "קוואלקום (QCOM) מושפעת מהנרטיב של מרכזי נתונים ו-AI, וגם מדיווחים על בעיה בשבב Snapdragon X הבא.",
+   "k": 2026120455,
+   "macro": "הביקוש למרכזי נתונים עולה על ההיצע, אך חברות שבבי הקצה נדרשות להוכיח תרומה לגל ה-AI בפועל.",
+   "src": "Yahoo Finance",
+   "sum": "מניית קוואלקום נראית קרובה לשווי הוגן בעקבות אופטימיות חדשה לגל עליות בתחום ה-AI. המניה עלתה ב-1.46% ל-169.03 דולר ביום המסחר האחרון.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "מניית קוואלקום נראית קרובה לשווי הוגן בעקבות אופטימיות ל-AI",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSC0tWUxlT1VvMXVGYVM3UVBPUHZhUUdDVHM1d05ENk91Qk9oMUxMZDBhX3hzcTliM1FUU0FXSGtXM09CWnFXRWpFOGhNcU5uU0lEOXF1WjdEbVBQUERqT1NBZTF3NVQwdUZfWl9RX3ZWRUgyalpyLUhGSnIyMkdNTm5ZckF2MmZfUFdJdEpXSklJbm14bUYwcTZGMA?oc=5",
    "auto": true
   }
  ]

@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "04.12.2026",
+ "eff": {
+  "ANT": "+",
+  "NVDA": "±",
+  "MSFT": "±"
+ },
+ "impact": "אנתרופיק (ANT) נסחרת כנכס AI עצמאי; השפעתה על מניות התיק היא בעיקר דרך נרטיב ביקוש ה-AI הכללי ותחרות בהכנסות.",
+ "k": 2026120451,
+ "macro": "הביקוש לחברות מודלי AI ממשיך לשאוב תשומת לב משקיעים, בעוד שחברות התשתית והשבבים נהנות מאותו מחזור השקעות.",
+ "src": "Yahoo Finance",
+ "sum": "שווי השוק של אנתרופיק זינק מעל 500 מיליארד דולר לשיא חדש. המניה עלתה ב-8.28% ביום המסחר האחרון, וננעלה מעל מחיר הפתיחה של 111.50 דולר.",
+ "t": [
+  "ANT",
+  "NVDA",
+  "MSFT"
+ ],
+ "title": "מניית אנתרופיק זינקה מעל 500 מיליארד דולר לשיא חדש",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQmdqeFRlZ0NGZnE5ZHhUQTdpbm9xbTdMakt3SmlTdER3Z3dQeDhmREVnNF9ZazctZ3FOdjcwZURhRkZ1aGNKWG0zWFlQUnRsZU1TNzhjTEtvS2FqNHMtU0N0c0hobHRRaEZpeF81NW15UGQ4ZWRLTGJRTl9KbUFrZkM5LWMtSFFaQ3h4bm10cnBrc2VXZzBycG1FbllmMFZkd21KYy1ybkFkZ3lzcmFvcFFROVhGT1Y0M21JWXBTZ1lYTGoxWHJmN21ZQ2hhekpUSEVUekZVLWRaSEQzRkZrYVJtZjl4Zk93bE5yZHp3bXlGZw?oc=5",
+ "auto": true
+}
