@@ -184,11 +184,17 @@ def build_facts(now):
     usd = fx.get("USDILS", {}).get("px", {})
     if usd.get("last"):
         F["usd_ils"] = {"last": f"{usd['last']:.2f}", "d1": sp(usd.get("d1") or 0)}
-    try:
-        ten = [c for c in rates["us"]["curve"] if c["col"] == "10 Yr"][0]
-        F["us10y"] = {"yield": f"{ten['y']:.2f}%", "week_bp": ten.get("w_bp"), "date": ddmm(rates["us"]["date"])}
-    except Exception:
-        pass
+    # תשואת 10 שנים: סגירת השוק (יאהו) — כמו הפס העליון. העקום של האוצר/FRED מתפרסם ביום-יומיים איחור
+    # (02.12.2026: "מילה על השוק" כתבה 4.93% מ-30.11, בזמן שהפס העליון הראה 5.07%)
+    live10 = (rates.get("us_live") or {}).get("UST10Y") or {}
+    if isinstance(live10.get("v"), (int, float)):
+        F["us10y"] = {"yield": f"{live10['v']:.2f}%", "week_bp": live10.get("chg_w_bp"), "date": ddmm(live10.get("date"))}
+    else:
+        try:
+            ten = [c for c in rates["us"]["curve"] if c["col"] == "10 Yr"][0]
+            F["us10y"] = {"yield": f"{ten['y']:.2f}%", "week_bp": ten.get("w_bp"), "date": ddmm(rates["us"]["date"])}
+        except Exception:
+            pass
 
     # חדשות: היומיים האחרונים מהאתרים המותרים, ועוד חדשות לפי מניה
     news = []
