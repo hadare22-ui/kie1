@@ -1263,12 +1263,23 @@ function macroTiles() {
 }
 function noData(t) { return '<div class="panel"><h3>' + t + '</h3><p class="note">הנתונים אינם זמינים כרגע.</p></div>'; }
 function srcNote(gen) { return '<p class="note">יאהו פייננס' + (gen ? ' · נאסף ' + rDate(gen) : '') + ' · מחירים חיים בזמן המסחר מתעדכנים כל 30 שניות</p>'; }
+/* סקירת השוק הישראלי — data/israel_review.json (scripts/auto_israel.py; כל מספר נבדק מול הנתונים). קובץ חסר או ריק — הפרק לא מוצג. */
+function ilReview() {
+  var R = window.IL_REV; if (!R || !R.headline || !R.sections || !R.sections.length) return '';
+  var d = R.generated ? new Date(R.generated) : null, p2 = function (n) { return ('0' + n).slice(-2); };
+  var when = d && !isNaN(d) ? p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) : '';
+  return '<section class="block cs" id="il-rev"><div class="sec-h"><span class="idx">★</span><h2>סקירת השוק</h2>' + (when ? '<span class="note">עודכן ' + when + '</span>' : '') + '</div>' +
+    '<p class="prose"><b>' + esc(R.headline) + '</b></p>' +
+    '<div class="grid g2">' + R.sections.map(function (x) { return '<div class="panel"><h3>' + esc(x.title) + '</h3><div class="prose">' + x.html + '</div></div>'; }).join('') + '</div>' +
+    (R.src ? '<p class="note">' + esc(R.src) + '</p>' : '') + '</section>';
+}
 function vIsrael() {
-  var nav = [['il-ov', 'סקירה'], ['il-news', 'חדשות חמות'], ['il-st', 'מניות'], ['il-ix', 'מדדים']];
+  var rev = ilReview(), nav = [['il-ov', 'סקירה']].concat(rev ? [['il-rev', 'סקירת השוק']] : []).concat([['il-news', 'חדשות חמות'], ['il-st', 'מניות'], ['il-ix', 'מדדים']]);
   var ixT = idxTable(IDX_IL), st = ilStockTable(), cards = idxCards(IDX_IL), cardsUS = idxCards(IDX_US);
   return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
     '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + macroTiles() + '</section>' +
+    rev +
     '<section class="block cs" id="il-news"><div id="il-hot" class="lv-wrap"></div></section>' +
     '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' +
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
@@ -1459,8 +1470,8 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json')]);
-  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json')]);
+  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;

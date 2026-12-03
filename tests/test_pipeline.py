@@ -931,5 +931,86 @@ class IsraelMacro(unittest.TestCase):
         self.assertEqual(len(set(self.calls)), len(self.calls))  # כל כתובת נשאבת פעם אחת בריצה
 
 
+class AutoIsrael(unittest.TestCase):
+    """סקירת השוק הישראלי: עובדות, בדיקת מספרים, פרק חסר, ניסיון חוזר ושמירת הסקירה הקודמת, בלי מפתח."""
+    NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        self.ai = load_module("auto_israel")
+        self.F = {"macro": {"boi_rate": {"he": "ריבית", "v": 4.25, "unit": "%", "date": "11.2026"}},
+                  "indices": {"TA35": {"he": "ת״א 35", "date": "03.12.2026", "last": 3500.5, "d1_pct": 3.37, "week_pct": 8.03}},
+                  "fx": {}, "stocks": [], "news": [], "today": "04.12.2026", "weekday": "שישי"}
+        self.good = {"headline": "מדד ת״א 35 עלה בחדות ביום המסחר האחרון ושבוע חזק לשוק המקומי",
+                     "sections": [{"id": i, "title": "x", "html": "<p>" + "הריבית עומדת על 4.25% והמדד עלה 3.37% ביום האחרון. " * 2 + "</p>"}
+                                  for i in self.ai.IDS]}
+
+    def tmp_root(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "data").mkdir()
+        return d
+
+    def test_facts_build_from_empty_data(self):
+        with mock.patch.object(self.ai.B, "ROOT", self.tmp_root()):
+            F = self.ai.build_facts(self.NOW)
+        self.assertEqual((F["macro"], F["indices"], F["stocks"], F["news"]), ({}, {}, [], []))
+
+    def test_facts_keep_only_explained_recent_news(self):
+        d = self.tmp_root()
+        hot = {"days": [{"date": "01.12.2026", "items": [{"title_he": "ישן", "what": "w", "why": "y", "level": "עיקרי"}]},
+                        {"date": "03.12.2026", "items": [{"title_he": "משני", "what": "w", "why": "y", "level": "משני"},
+                                                         {"title_he": "בלי הסבר", "level": "עיקרי"},
+                                                         {"title_he": "ראשי", "what": "w", "why": "y", "level": "עיקרי"}]}]}
+        (d / "data/hotnews_il.json").write_text(json.dumps(hot, ensure_ascii=False), encoding="utf-8")
+        with mock.patch.object(self.ai.B, "ROOT", d):
+            F = self.ai.build_facts(self.NOW)
+        self.assertEqual([n["title"] for n in F["news"]], ["ראשי", "ישן", "משני"])
+
+    def test_valid_passes_invented_number_fails(self):
+        self.assertEqual(self.ai.validate(self.good, self.F), [])
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["sections"][0]["html"] = bad["sections"][0]["html"].replace("4.25%", "7.77%")
+        self.assertTrue(any("7.77" in e for e in self.ai.validate(bad, self.F)))
+
+    def test_missing_section_and_bad_link_rejected(self):
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["sections"].pop()
+        self.assertTrue(any("חסר פרק watch" in e for e in self.ai.validate(bad, self.F)))
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["sections"][1]["html"] = bad["sections"][1]["html"].replace("<p>", '<p><a href="http://x.com">x</a> ', 1)
+        self.assertTrue(any("קישור" in e for e in self.ai.validate(bad, self.F)))
+
+    def test_wrong_direction_rejected(self):
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["sections"][2]["html"] = "<p>" + "המדד ירד 3.37% ביום האחרון בשוק המקומי והמסחר היה עשיר. " * 2 + "</p>"
+        self.assertTrue(any("כיוון שגוי" in e for e in self.ai.validate(bad, self.F)))
+
+    def test_retry_then_ok(self):
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["sections"].pop()
+        seq = iter([(bad, {}), (self.good, {})])
+        res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: next(seq))
+        self.assertEqual(log["source"], "model")
+        self.assertEqual(len(log["attempts"]), 2)
+        self.assertEqual([x["title"] for x in res["sections"]], [t for _, t in self.ai.SECTIONS])
+
+    def test_failure_keeps_previous(self):
+        d = self.tmp_root()
+        old = {"generated": "2026-12-03T09:00", "asof": "02.12.2026", "headline": "ישנה", "sections": [{"id": "macro", "title": "t", "html": "<p>a</p>"}], "src": "s"}
+        (d / "data/israel_review.json").write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        bad["headline"] = "קצר"
+        with mock.patch.object(self.ai.B, "ROOT", d):
+            res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
+        self.assertEqual((res["headline"], res["generated"], log["source"]), ("ישנה", "2026-12-03T09:00", "kept-previous"))
+        self.assertIn("כותרת", res["log"]["rejected"])
+
+    def test_no_key_writes_nothing(self):
+        d = self.tmp_root()
+        with mock.patch.object(self.ai, "ROOT", d), mock.patch.object(self.ai.B, "ROOT", d), \
+             mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
+            self.assertEqual(self.ai.main(["--mode", "live"]), 0)
+        self.assertEqual(list((d / "data").iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()
