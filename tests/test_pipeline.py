@@ -935,6 +935,13 @@ class AutoIsrael(unittest.TestCase):
     """סקירת השוק הישראלי: עובדות, בדיקת מספרים, פרק חסר, ניסיון חוזר ושמירת הסקירה הקודמת, בלי מפתח."""
     NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
 
+    def test_shekel_direction_and_week_wording(self):
+        ai = load_module("auto_israel")
+        F = {"fx": {"USDILS": {"d1_pct": 0.37}}}
+        self.assertTrue(ai.shekel_errors("הריבית יורדת והשקל מתחזק", F))
+        self.assertEqual(ai.shekel_errors("השקל נחלש מעט מול הדולר", F), [])
+        self.assertEqual(ai.shekel_errors("השקל מתחזק", {"fx": {"USDILS": {"d1_pct": -0.2}}}), [])
+
     def setUp(self):
         self.ai = load_module("auto_israel")
         self.F = {"macro": {"boi_rate": {"he": "ריבית", "v": 4.25, "unit": "%", "date": "11.2026"}},
