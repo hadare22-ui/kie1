@@ -284,10 +284,29 @@ def parse_json(text):
     if not m:
         raise ValueError("no JSON in model output")
     s = m.group(0)
-    try:
-        return json.loads(s)
-    except json.JSONDecodeError:
-        return json.loads(re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", s))
+    for cand in (s, re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", s)):
+        try:
+            return json.loads(cand)
+        except json.JSONDecodeError:
+            pass
+    # 03.12.2026: המודל החזיר אובייקט בכל שורה, או JSON ואחריו הערה ("Extra data") — לוקחים את ה-JSON עצמו
+    s = re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", s)
+    dec, out, i = json.JSONDecoder(), [], 0
+    while True:
+        while i < len(s) and s[i] in " \t\r\n,":
+            i += 1
+        if i >= len(s) or s[i] not in "[{":
+            break
+        try:
+            val, i = dec.raw_decode(s, i)
+        except json.JSONDecodeError:
+            break
+        out.append(val)
+    if not out:
+        raise ValueError("no valid JSON in model output")
+    if len(out) == 1 or not all(isinstance(v, dict) for v in out):
+        return out[0]
+    return out  # אובייקט בכל שורה — רשימה
 
 
 def call_model(prompt, key, model):

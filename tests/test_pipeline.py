@@ -381,10 +381,34 @@ class NewsExplain(unittest.TestCase):
     def test_number_from_title_must_survive_translation(self):
         # 03.12.2026: "2 Words From Fed Chair Kevin Warsh..." תורגם "שני משפטים מהנגיד..."
         it = dict(self.it, title="2 Words From Fed Chair Kevin Warsh May Have Turned the AI Bull Market on Its Head")
-        errs, v = self.cn.check_explained(self.good(title_he="שני משפטים מהנגיד קווין וורש עשויים להפוך את שוק השוורים"), it, self.port)
+        errs, v = self.cn.check_explained(self.good(title_he="דברי הנגיד קווין וורש עשויים להפוך את שוק השוורים"), it, self.port)  # המספר נעלם
         self.assertTrue(any("מספר מהכותרת" in e for e in errs)); self.assertFalse(v["title_ok"])
         errs, v = self.cn.check_explained(self.good(title_he="2 מילים מיו״ר הפד קווין וורש עשויות להפוך את שוק השוורים"), it, self.port)
         self.assertEqual(errs, []); self.assertTrue(v["title_ok"])
+
+    def test_number_in_words_or_glued_to_letters_is_fine(self):
+        # 03.12.2026: "שתי מילים" ו"רבעון רביעי" נפסלו בטעות כשנדרשו ספרות בלבד
+        for title, he in (("2 Words From Fed Chair Kevin Warsh", "שתי מילים מיו״ר הפד קווין וורש"),
+                          ("Deere (DE) Q4 Earnings Miss Estimates", "דיר מפספסת את התחזיות ברבעון הרביעי")):
+            errs, v = self.cn.check_explained(self.good(title_he=he), dict(self.it, title=title), self.port)
+            self.assertTrue(v["title_ok"], title)
+
+    def test_model_json_with_extra_text_or_one_object_per_line(self):
+        # 03.12.2026: הבדיקה השנייה נכשלה 6 פעמים על "Extra data"
+        ab = load_module("auto_brief")
+        self.assertEqual(ab.parse_json('[]\nאין טעויות [כלל]'), [])
+        self.assertEqual(ab.parse_json('{"i": 1, "problem": "x"}\n{"i": 2, "problem": "y"}'), [{"i": 1, "problem": "x"}, {"i": 2, "problem": "y"}])
+        self.assertEqual(ab.parse_json('{"a": [1, 2]}'), {"a": [1, 2]})
+
+    def test_unfinished_second_check_does_not_publish(self):
+        ab = load_module("auto_brief")
+        explain = {"content": [{"type": "text", "text": json.dumps([self.good()], ensure_ascii=False)}]}
+        items = [dict(self.it)]
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), \
+             mock.patch.object(ab, "ask", side_effect=[explain, RuntimeError("timeout"), explain, RuntimeError("timeout")]):
+            log = self.cn.explain_news(items, {})
+        self.assertEqual((items[0].get("level"), items[0].get("xt"), log["explained"], log["pending"]), (None, None, 0, 1))
 
     def test_ticker_marked_as_unrelated_is_dropped(self):
         # 03.12.2026: אמזון סומנה עם "אין בכותרות קשר ישיר לאמזון"
@@ -435,10 +459,13 @@ class NewsExplain(unittest.TestCase):
                "Is SoFi Stock a Buy in This Nasdaq Stock Market Correction? Here's My Honest Take.", "Earnings calendar for:",
                "Is the Stock Market Open Today? Here Are the Trading Hours for Black Friday.", "Why Is Boeing (BA) Down 1.6% Since Last Earnings Report?",
                "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?",
-               "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?"]
+               "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?",
+               "This Chip Stock Is Beating Nvidia in 2026 and Could Soar Further in 2027", "3 AI Healthcare Stocks With Up To 24% Earnings Growth",
+               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History"]
         keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
                 "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
-                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.", "Why is Nvidia stock falling today?"]
+                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.", "Why is Nvidia stock falling today?",
+                "12 S&P 500 stocks lost more than a fifth in November, the worst month since 2022"]
         self.assertEqual([t for t in out if self.cn.relevant(t)], [])
         self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
 
