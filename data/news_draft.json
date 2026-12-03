@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-02T23:33+02:00",
+  "generated": "2026-12-03T08:39+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2611,
+    "input_tokens": 619,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3478,
+    "output_tokens": 369,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,174 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2581,
+    "input_tokens": 19893,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3483,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2622,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3902,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2728,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4049,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3188,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4315,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2924,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4567,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2982,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4208,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2784,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3923,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2664,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4270,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3086,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4530,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2478,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3402,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 19900,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2486,
+    "output_tokens": 2742,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -197,151 +37,153 @@
    }
   ],
   "errors": [],
-  "rejected": 7,
-  "items": 380,
+  "rejected": 0,
+  "items": 375,
   "main_items": 7,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
-   "d": "02.12.2026",
+   "cat": "תוכנה",
+   "d": "03.12.2026",
    "eff": {
-    "CRWV": "+",
-    "NBIS": "±"
+    "MSFT": "+"
    },
-   "impact": "קורוויב (CRWV) וגם נביוס (NBIS) מושפעות מהצורך במימון ממשי לתשתיות AI.",
-   "k": 2026120256,
-   "macro": "מימון תשתיות AI זז מעבר לאג״ח רגילה למבנים פיננסיים חדשים ולביקוש מוסדי גבוה.",
-   "src": "Bloomberg.com",
-   "sum": "קורוויב מזרזת מכירה של הלוואה בסך 4.3 מיליארד דולר, לאחר שההזמנות חצו 8 מיליארד דולר. נתוני השוק מראים שהמניה עלתה ב-2.12% ביום האחרון.",
+   "impact": "מיקרוסופט (MSFT) עשויה ליהנות משיתוף פעולה מורחב עם Snowflake בתחום הענן והנתונים.",
+   "k": 2026120350,
+   "macro": "ביקוש ארגוני לפתרונות נתונים ו-AI בענן ממשיך להתרחב, וחברות תוכנה מעמיקות שותפויות עם ענקיות הענן.",
+   "src": "Reuters",
+   "sum": "Snowflake העלתה את תחזית ההכנסות השנתית ממוצרים והודיעה על העמקת השותפות עם מיקרוסופט. ידיעה זו מתייחסת לחברה נוספת ולא ישירות למיקרוסופט עצמה.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "MSFT"
    ],
-   "title": "קורוויב מגייסת הלוואה של כ-4.3 מיליארד דולר בביקוש חזק",
+   "title": "Snowflake מעלה את תחזית ההכנסות ומעמיקה את השותפות עם מיקרוסופט",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOWRybzV0QWl2ZldCZFBTWUtKTG90MGJOUjI1TklwbHNZb2NCeHhxd1BvTWUyQThucTRrLU1FV3ExVExuLWNHQ3BTT0hFXzlEZ2ZqaUg0Z1BPTnNKVlAxSVFKTS02V05wd01RMXJPdXpIaUpsQllPSEhPek04eHdUVlNfZndNWlZrU2dLQ25TOGctMFFPT29kaGV6X0d6ZzJCUXBrVnJXME5MWDRjWTgzUzlOVQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONUQ2WThUUG0zblZMX2ZlT0k4WWFPWHpqMWVWQUNlZXpIVWs3bXZIUW5Mb0NkMF9PYjRPcVV2aENJUGFfV2NXTGljZ0MyZ1NBTThYUnVXVFZTWHdONW1Bc1VVNUpwSGFaem1pakRHbm96TmFFd0pzYnZkczhVYjdjMFJlaGRVLW5DMzIwRkREMHRRR2FkdEw2THBEN0oxMTBL?oc=5",
    "auto": true
   },
   {
    "cat": "תוכנה",
-   "d": "02.12.2026",
+   "d": "03.12.2026",
    "eff": {
-    "MSFT": "-"
+    "MSFT": "-",
+    "CRWV": "±"
    },
-   "impact": "מיקרוסופט (MSFT) חשופה להשפעה ישירה על ההכנסות מתוכנות המשרד והאמון בשירותי הענן.",
-   "k": 2026120257,
-   "macro": "תקלות תשתית בענן מדגישות את הסיכון התפעולי של ספקי התוכנה הגדולים.",
-   "src": "CNBC",
-   "sum": "בכיר במיקרוסופט העריך שתקלת Outlook עלולה לעלות לחברה כמעט 500 מיליון דולר בהכנסות שאבדו. המניה נסחרת כעת ב-476.54 דולר, עם שינוי יומי של 0.23%.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "תקלת Outlook במיקרוסופט עלולה לעלות כמעט 500 מיליון דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcm8tTjk0dm96cmh0bDZjd05fRGRCLTJmQmlCc2FRMFVlaEN5dGIyVWNmZUpTSWdyMlFPQWIzUXlwWkdXbFRIOW1LcEZjTWFPbllScWtPOUF2YkYyLThLUDJESU85bWFvRlh0bmd0YVJvR0xhTC1qZm96Q0NzVkdOdDZn0gGHAUFVX3lxTE90d1h1clM0bGp1UzM5djZjRXRaYVB2WGlJMU1fbHh4NnVzNS1VQXU5TnRwenBrMWFLVkJQbTRqbDR0Vm5fWURKQWRXaUhsNlpKaVJtY3RmajNkRmRydkRkUG44dm1La29CVThDZFIzd014WG55ZWtEdlRLV1J4Y1Y5ajlkdGpUaw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "02.12.2026",
-   "eff": {
-    "AVGO": "±"
-   },
-   "impact": "ברודקום (AVGO) נחשבת לשחקנית מרכזית בשבבי AI מותאמים אישית, ולכן הרגישות לאיכות הלקוחות בולטת.",
-   "k": 2026120258,
-   "macro": "הביקוש לשבבי AI נשען על מספר קטן של לקוחות מובילים, מה שמגביר את הסיכון לריכוזיות.",
+   "impact": "מיקרוסופט (MSFT) נמצאת בלחץ תחרותי בתוכנות המשרד שלה, ובמקביל קורוויב (CRWV) מוזכרת בהקשר של השוק.",
+   "k": 2026120351,
+   "macro": "המתח בין ענקיות התוכנה המסורתיות לבין כלי AI חדשים הופך לנושא מרכזי בשוק הטכנולוגיה.",
    "src": "Yahoo Finance",
-   "sum": "דיווח מציין שמימון שבבי OpenAI שמפתחת ברודקום נע סביב שנות ה-teens הגבוהות, כלומר תלות משמעותית בהכנסות צפויות מהלקוח הזה. המניה נסחרת ב-340.36 דולר עם שינוי יומי של -0.44%.",
+   "sum": "על פי דיווח, מיקרוסופט מתמודדת עם לחץ מחודש בתחום תוכנות המשרד מבוססות הבינה המלאכותית. מניית מיקרוסופט נסגרה ב-476.54 דולר ב-02.12 עם שינוי של 0.23%.",
    "t": [
-    "AVGO"
+    "MSFT",
+    "CRWV"
    ],
-   "title": "שבבי OpenAI של ברודקום ממומנים בשיעור של שנות ה-teens הגבוהות",
+   "title": "מיקרוסופט חווה לחץ מחודש בתוכנות המשרד המבוססות בינה מלאכותית",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaTdMeTN2N0RLR2ZkV2FqWFlkZEdEaWdGNXVTYklnZFBRTzlhNHlUYW1lOThsM3F0VVJvSW4zTUExX0gzU0VKNzM4UGxNUkFoZ2ZqS0huSE9PT25pQnl0Zl9wQUlkNmRVaGN4LVFNWGR6Z0pkUmZkaXBxZ3hHRm5FSWpoSlJDVXgtMzNFYzJrVVhlWTlmMWpWRTBwMkIwQlVrcUE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEF2V1R2ZEI3cWc2TUxFTFpPRnVzUkVnR3haSzhwNkxGb1VBZWVhSmxTcEpLLWhKSFZjSXJWaGloU1ZmdFNiV3JHZmVSS1l0Y2hBV3NPVGl1S19YNkpDYWxGbFotZ2F2LUcxQ1dsNlJXNkxnWWlsenRsM1U2dUtqc2RpTnBUbXpJR2ZuWC05WW1MLUF0TngtaVo4WU9PMzg4?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
-   "d": "02.12.2026",
+   "cat": "ענן",
+   "d": "03.12.2026",
    "eff": {
-    "BE": "+",
-    "CEG": "+"
+    "NBIS": "+",
+    "CRWV": "±"
    },
-   "impact": "Bloom Energy (BE) מוצגת כספקית פתרונות אנרגיה לאתרי AI, תחום שהופך לצוואר בקבוק משמעותי.",
-   "k": 2026120259,
-   "macro": "הביקוש לאנרגיה זמינה למרכזי נתונים הופך לגורם מרכזי בתשתיות AI.",
+   "impact": "Nebius (NBIS) מושפעת ישירות מהרחבת הרשת; קורוויב (CRWV) נחשבת לחברה דומה בשוק תשתיות ה-AI בענן.",
+   "k": 2026120352,
+   "macro": "שוק תשתיות הענן לאימון ולהרצת מודלי AI ממשיך לגייס שחקנים חדשים ומשותפים.",
    "src": "Yahoo Finance",
-   "sum": "דיווח מציין כי SpaceX בחרה ב-Bloom Energy עבור מרכז נתונים בטקסס בהיקף של 24 מיליארד דולר, והמניות זינקו בעקבות כך. מחיר המניה האחרון הוא 225.79 דולר.",
+   "sum": "Nebius Group מרחיבה את רשת השותפים שלה, ומאמרים בשוק בוחנים האם הדבר ישנה את הנרטיב סביב החברה. מניית NBIS נסגרה ב-102.32 דולר ב-02.12 עם ירידה של 1.27%.",
    "t": [
-    "BE",
-    "CEG"
+    "NBIS",
+    "CRWV"
    ],
-   "title": "SpaceX בוחרת ב-Bloom Energy לפרויקט מרכז נתונים בטקסס",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYllYTk91M2wtU05MSmFOamZJQllIaWQtRWZma0Q2VUloTTBYMHdzQ0ZaQk1tbFNJMDdVX21kYXVsMnJPZXRyMlc1WUtYamNhLWxXcHVqYnR2aElCRDloXzhXdmEwSGJkR19XTTZXWHpBeHEzOW1qLWpHV0I0MkFUbFY2Z1RSV3BGX0tjSXZMWE5MZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "02.12.2026",
-   "eff": {
-    "QCOM": "±",
-    "TSM": "±"
-   },
-   "impact": "קוואלקום (QCOM) חשופה להתפתחויות בביקוש לשבבים למרכזי נתונים ולפלטפורמות AI.",
-   "k": 2026120260,
-   "macro": "שוק השבבים נע בין ציפיות חיוביות לביקוש AI לבין חשש מהאטה בהיקפי ההשקעות.",
-   "src": "The Motley Fool",
-   "sum": "דיווחים שונים מעלים שאלות על איזון הביקוש והיצע בשבבי AI, בזמן שקוואלקום שומרת על תחזית 2027 לאור ביקוש למרכזי נתונים. המניה נסחרת ב-166.60 דולר עם שינוי יומי של -2.38%.",
-   "t": [
-    "QCOM",
-    "TSM"
-   ],
-   "title": "שאלות לגבי הביקוש לשבבי AI בתוך שוק הסמיקונדקטור",
+   "title": "הרחבת רשת השותפים של Nebius עשויה לשנות את הנרטיב סביב המניה",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdDlrdnlQRXMwMENMU1JIR18tZFB6b1JoX25ZUERScHZ6SkZxMDhOdnNMa0NzZUJfY3FlWWZpRWhab1hJaC1TUlRZdHczaHR0Y0NQZ0prNXplcUJXZzVsM21qcmNJUGNPVnRQRmRmV3hOallLRmR4c1l4WUd1NTZ5SGxsUnpMb3BRc19qUHpXTnVwU0J2Rk41X21yNUxrc0YxZzlNamRqZTh1WW5FTmRGU29CODZVSmhLVFRzMl90LWRyR3RzTE1pTTFBb2dsUzhTSlFYWmdTZjI?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "02.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+"
-   },
-   "impact": "אס-קיי הייניקס (000660), מיקרון (MU) וסנדיסק (SNDK) מושפעות ממחירי הזיכרון ומביקוש ה-AI.",
-   "k": 2026120261,
-   "macro": "מחזור הזיכרון מתחיל להיות מונע יותר על ידי צרכי AI מאשר על ידי מחזוריות צרכנית.",
-   "src": "Yahoo Finance",
-   "sum": "אנליסט אחד צופה עליית מחירי זיכרון משמעותית עד 2028, גם לאחר נובמבר שלילי ל-SK Hynix. מניית החברה עלתה ב-1.86% במסחר האחרון.",
-   "t": [
-    "MU",
-    "SNDK"
-   ],
-   "title": "צפי לעליית מחירי זיכרון עד 2028",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU0JVeGc0MDhDVTdhQU16Q3dyaFpXaUpaeHAxNVZoaFFNaGc4SVhSMmhQNTdoRUkwcm9wMUl2amptTER4SGxVMGF3UjlMTEpwcEM5dDQtTUZPYTlKQlpWUDJwSElNVml5cllQVl91MUtjWXVTRENEZHh4aXpyV3hGT0tWeld5czFaZE1KYW54aWJjRVRxUnpTMXJSZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRG53N04wbEZoOUhDVjBCWHo5bnk4Y1ROVm9UaElFQ1ZmbWZMcW1QMUU1WV8tOHFyWlE0RHJOdXZHa3lnX2tUVjBtb0NRV0NFQUJRc01Pd1VoMjFPZ0JqUjBSLUVvSXFjMmk5Q2NvbkhVQmY5dWRkQXRPVWo0a05NMWtkVjlmd1VSV0dEQVpfZ0FreWdmNDh4VFhBZUNQRWM3cGJxc3ZRQQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "02.12.2026",
+   "d": "03.12.2026",
    "eff": {
-    "QCOM": "-"
+    "AVGO": "±",
+    "MRVL": "±"
    },
-   "impact": "קוואלקום (QCOM) עשויה לחוות עיכוב קל במוצרי המחשבים הניידים שלה.",
-   "k": 2026120262,
-   "macro": "השקות שבבים חדשים נמדדות ביכולת ביצוע, לא רק במהלך הטכנולוגי.",
-   "src": "Yahoo Tech",
-   "sum": "דיווח מציין כי השבב הבא מסדרת Snapdragon X נתקל בבעיה, אם כי מדובר לפי הכתבה בעניין לא מהותי. המניה נסחרה ב-166.60 דולר, עם שינוי יומי של -2.38%.",
+   "impact": "ברודקום (AVGO) נמצאת בפוקוס לקראת הדוח; מרוול (MRVL) מוזכרת כחברה דומה בתחום השבבים לבינה מלאכותית.",
+   "k": 2026120353,
+   "macro": "הציפיות מדוחות חברות השבבים לבינה מלאכותית גבוהות, והשוק מתמקד בביקוש לשבבי AI.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום צפויה לפרסם את דוחותיה הרבעוניים ב-9 בדצמבר, ושוק האופציות מאותת על תנודה צפויה של כ-7% סביב הדוח. מניית ברודקום נסגרה ב-340.36 דולר ב-02.12 עם ירידה של 0.44%.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "ברודקום תפרסם דוחות ב-9 בדצמבר; אופציות מאותתות על תנודה של 7%",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPV0U0N281WFJUa2tUTjNOTVAybVJNSWVOSHZzcW0wOU43WXJmOGhJMUZ3ZE9QVU00LVRQYWVqM1pBeC13M1hadDZSeV9oYjByeEpvWUQtMEhfOVBBSGFRbzdla0VCMmdzc2VoeGpTSVg2WGFRN1lMQk16MEt5TDRrdmFsTUViWGE5UUlOdVhnNTVSXzUxUXJJSQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "03.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "MRVL": "±",
+    "NVDA": "-"
+   },
+   "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מהפוקוס הרגולטורי על שוק השבבים לבינה מלאכותית; אנבידיה (NVDA) עצמה במרכז הבדיקה.",
+   "k": 2026120354,
+   "macro": "בדיקה רגולטורית על שחקני ה-AI המרכזיים משפיעה על כל שרשרת האספקה של שבבי הבינה המלאכותית.",
+   "src": "Barron's",
+   "sum": "לקראת דוח ברודקום, הבדיקה שאנבידיה עומדת בה בוושינגטון מעלה את הרף של הדוח. הידיעה מציינת את ההקשר הרגולטורי סביב ענקית השבבים.",
+   "t": [
+    "AVGO",
+    "MRVL",
+    "NVDA"
+   ],
+   "title": "דוח ברודקום הופך למשמעותי יותר כשאנבידיה נמצאת במרכז הבדיקה בוושינגטון",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNG91OWZOak5kdWwtZm45eHJoMmNhNzlBQmkteTFBaDZLelBPalc1MGtGQ1pkV1F1MTJtOWZ6d2EyakJQVkhidEFFSkZuM3ZENnZtZmhPeHpuZ2NXQ3I0QlJEQm5PalVDdjV6UHlzc0I4WVhibkhJakJsbHF4bGVaVw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "03.12.2026",
+   "eff": {
+    "QCOM": "+"
+   },
+   "impact": "קוואלקום (QCOM) נהנית מהביקוש למרכזי נתונים, למרות ירידת המניה ביום המסחר האחרון.",
+   "k": 2026120355,
+   "macro": "הביקוש למרכזי נתונים ולתשתיות AI ממשיך להצביע על צמיחה בתחום השבבים, אף שקיימים תנודות במניות.",
+   "src": "Yahoo Finance",
+   "sum": "קוואלקום שמרה על תחזיתה לשנת 2027, ודיווחים מציינים כי הביקוש למרכזי נתונים עולה על ההיצע. מניית קוואלקום נסגרה ב-166.60 דולר ב-02.12 עם ירידה של 2.38%.",
    "t": [
     "QCOM"
    ],
-   "title": "בעיה בשבב Snapdragon X הבא של קוואלקום",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZkoyNFlVSFJPb2NzTjVTMF9zOVJuaE5WY3lNbGdlRXVpLU4ta0pscVc2TFE1amZteDlBbmdKSDR4b01KVlNSWm1qYkNsZHFIMmhwUWo5c2V2Q1AxRDVtc2oxa3JFZEF4VlFoa21rczVmUElMOVdqbWFISDUtNDlUWnZIcUJpTjlIaU1sZ3F2dTdVSWc?oc=5",
+   "title": "קוואלקום שומרת על תחזית 2027 בעוד הביקוש למרכזי נתונים עולה על ההיצע",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcUxDSFVWWHFYU05oRk85aTR1MVQtSlFKMGNRa1dVRmJvYV92WTdEUnNRdzVjTW5rOTdSMFZXcks2c3c3RTlaS1REYzB1bzNRSEZ6OWhtaGlQRFhWbUtrd1dFOGZhbVJMMVRCNVhHeU5BN2REM1dqRDdCNHROVk5nUDE0aTJDZk9ybXJpT1RYTFFPSWt0U1FUMUxR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "משפט",
+   "d": "03.12.2026",
+   "eff": {
+    "QCOM": "±"
+   },
+   "impact": "קוואלקום (QCOM) עשויה להיות מושפעת מהחלטות בתחום פטנטי התקשורת הסלולרית, בהיותה בעלת פטנטים מרכזיים בתחום.",
+   "k": 2026120356,
+   "macro": "מחלוקות פטנטים בתחום הסלולר נשארות גורם רגולטורי ומשפטי משמעותי לחברות השבבים והמכשירים.",
+   "src": "ביזפורטל",
+   "sum": "בית המשפט העליון בבריטניה ביטל חיוב של 502 מיליון דולר שהוטל על אפל בגין פטנטי 4G. הידיעה נוגעת לאפל ולא לחברות בתיק.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "בית המשפט העליון בבריטניה ביטל לאפל חיוב של 502 מיליון דולר בגין פטנטי 4G",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QN0dlTWlaMWpka2w4eURPZUhpZmlMcVN0Z2IzZ2RLTUlHSlpHV1NOVnpzRmx2NkNSS05iRDB5VXNkVGQyaWlZY3oxejEzUUJQQmNTWF8ySFNOVnJScmljMTNUX1kxVVpRaE5Jdg?oc=5",
    "auto": true
   }
  ]

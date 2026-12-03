@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "03.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "CRWV": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) נמצאת בלחץ תחרותי בתוכנות המשרד שלה, ובמקביל קורוויב (CRWV) מוזכרת בהקשר של השוק.",
+ "k": 2026120351,
+ "macro": "המתח בין ענקיות התוכנה המסורתיות לבין כלי AI חדשים הופך לנושא מרכזי בשוק הטכנולוגיה.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווח, מיקרוסופט מתמודדת עם לחץ מחודש בתחום תוכנות המשרד מבוססות הבינה המלאכותית. מניית מיקרוסופט נסגרה ב-476.54 דולר ב-02.12 עם שינוי של 0.23%.",
+ "t": [
+  "MSFT",
+  "CRWV"
+ ],
+ "title": "מיקרוסופט חווה לחץ מחודש בתוכנות המשרד המבוססות בינה מלאכותית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEF2V1R2ZEI3cWc2TUxFTFpPRnVzUkVnR3haSzhwNkxGb1VBZWVhSmxTcEpLLWhKSFZjSXJWaGloU1ZmdFNiV3JHZmVSS1l0Y2hBV3NPVGl1S19YNkpDYWxGbFotZ2F2LUcxQ1dsNlJXNkxnWWlsenRsM1U2dUtqc2RpTnBUbXpJR2ZuWC05WW1MLUF0TngtaVo4WU9PMzg4?oc=5",
+ "auto": true
+}

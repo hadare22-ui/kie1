@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "03.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "MRVL": "±",
+  "NVDA": "-"
+ },
+ "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מהפוקוס הרגולטורי על שוק השבבים לבינה מלאכותית; אנבידיה (NVDA) עצמה במרכז הבדיקה.",
+ "k": 2026120354,
+ "macro": "בדיקה רגולטורית על שחקני ה-AI המרכזיים משפיעה על כל שרשרת האספקה של שבבי הבינה המלאכותית.",
+ "src": "Barron's",
+ "sum": "לקראת דוח ברודקום, הבדיקה שאנבידיה עומדת בה בוושינגטון מעלה את הרף של הדוח. הידיעה מציינת את ההקשר הרגולטורי סביב ענקית השבבים.",
+ "t": [
+  "AVGO",
+  "MRVL",
+  "NVDA"
+ ],
+ "title": "דוח ברודקום הופך למשמעותי יותר כשאנבידיה נמצאת במרכז הבדיקה בוושינגטון",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNG91OWZOak5kdWwtZm45eHJoMmNhNzlBQmkteTFBaDZLelBPalc1MGtGQ1pkV1F1MTJtOWZ6d2EyakJQVkhidEFFSkZuM3ZENnZtZmhPeHpuZ2NXQ3I0QlJEQm5PalVDdjV6UHlzc0I4WVhibkhJakJsbHF4bGVaVw?oc=5",
+ "auto": true
+}
