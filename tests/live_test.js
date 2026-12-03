@@ -12,7 +12,7 @@ function feed() {
   for (const t of T) {
     if (t === GONE) continue;
     const c = stocks[t].px.last, reg = t === JUMP ? c * 2 : +(c * 1.0123).toFixed(4);
-    s[t] = { last: reg, chg: +((reg / c - 1) * 100).toFixed(2), reg, rchg: +((reg / c - 1) * 100).toFixed(2), prev: c, t: now, rt: now, session: 'מסחר', cur: t === '000660' ? 'KRW' : 'USD' };
+    s[t] = { last: reg, chg: +((reg / c - 1) * 100).toFixed(2), reg, rchg: +((reg / c - 1) * 100).toFixed(2), prev: c, t: now, rt: now, session: 'מסחר', cur: 'USD' };
     if (t === OK_T) Object.assign(s[t], { session: 'טרום מסחר', ext: { last: +(reg * 0.97).toFixed(2), chg: -3, t: now, session: 'טרום מסחר' } });
   }
   return { at: now, stocks: s,
