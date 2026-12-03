@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-03T08:39+02:00",
+  "generated": "2026-12-03T20:30+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 619,
+    "input_tokens": 2773,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 369,
+    "output_tokens": 4127,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,174 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 19893,
+    "input_tokens": 2617,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2742,
+    "output_tokens": 3261,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2623,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3892,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2963,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3683,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3114,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3803,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3022,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4083,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3644,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2732,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3805,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2996,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3615,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3073,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3860,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 829,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 766,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 20511,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2280,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,93 +196,99 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 0,
-  "items": 375,
-  "main_items": 7,
+  "errors": [
+   "main item rejected: ורטיב ירדה ב-14% בחודש: האם מומלץ לקנות בירידה? []"
+  ],
+  "rejected": 1,
+  "items": 373,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "שבבים",
    "d": "03.12.2026",
    "eff": {
-    "MSFT": "+"
+    "NBIS": "±"
    },
-   "impact": "מיקרוסופט (MSFT) עשויה ליהנות משיתוף פעולה מורחב עם Snowflake בתחום הענן והנתונים.",
-   "k": 2026120350,
-   "macro": "ביקוש ארגוני לפתרונות נתונים ו-AI בענן ממשיך להתרחב, וחברות תוכנה מעמיקות שותפויות עם ענקיות הענן.",
-   "src": "Reuters",
-   "sum": "Snowflake העלתה את תחזית ההכנסות השנתית ממוצרים והודיעה על העמקת השותפות עם מיקרוסופט. ידיעה זו מתייחסת לחברה נוספת ולא ישירות למיקרוסופט עצמה.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "Snowflake מעלה את תחזית ההכנסות ומעמיקה את השותפות עם מיקרוסופט",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONUQ2WThUUG0zblZMX2ZlT0k4WWFPWHpqMWVWQUNlZXpIVWs3bXZIUW5Mb0NkMF9PYjRPcVV2aENJUGFfV2NXTGljZ0MyZ1NBTThYUnVXVFZTWHdONW1Bc1VVNUpwSGFaem1pakRHbm96TmFFd0pzYnZkczhVYjdjMFJlaGRVLW5DMzIwRkREMHRRR2FkdEw2THBEN0oxMTBL?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "03.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "CRWV": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) נמצאת בלחץ תחרותי בתוכנות המשרד שלה, ובמקביל קורוויב (CRWV) מוזכרת בהקשר של השוק.",
-   "k": 2026120351,
-   "macro": "המתח בין ענקיות התוכנה המסורתיות לבין כלי AI חדשים הופך לנושא מרכזי בשוק הטכנולוגיה.",
+   "impact": "נביוס (NBIS) נמצאת במרכז ההשלכות האפשריות של האיסור; שאר המניות בתיק פחות מעורבות בדיווח זה.",
+   "k": 2026120357,
+   "macro": "מתיחות רגולטורית סביב שבבי AI ממשיכה להשפיע על ענף התשתיות לבינה מלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "על פי דיווח, מיקרוסופט מתמודדת עם לחץ מחודש בתחום תוכנות המשרד מבוססות הבינה המלאכותית. מניית מיקרוסופט נסגרה ב-476.54 דולר ב-02.12 עם שינוי של 0.23%.",
+   "sum": "דיווח מ-02.12 בוחן האם איסור של הממשל האמריקאי על מעבדי GPU עלול לפגוע בחברות כמו נביוס. נביוס זינקה ב-11.78% ביום המסחר האחרון, לפי נתוני prices.",
    "t": [
-    "MSFT",
-    "CRWV"
+    "NBIS"
    ],
-   "title": "מיקרוסופט חווה לחץ מחודש בתוכנות המשרד המבוססות בינה מלאכותית",
+   "title": "שאלה: האם איסור על מעבדי GPU ייפגע מ-IREN ונביוס?",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEF2V1R2ZEI3cWc2TUxFTFpPRnVzUkVnR3haSzhwNkxGb1VBZWVhSmxTcEpLLWhKSFZjSXJWaGloU1ZmdFNiV3JHZmVSS1l0Y2hBV3NPVGl1S19YNkpDYWxGbFotZ2F2LUcxQ1dsNlJXNkxnWWlsenRsM1U2dUtqc2RpTnBUbXpJR2ZuWC05WW1MLUF0TngtaVo4WU9PMzg4?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbzZOU1JDUXRPYlNJZEVIMzBzUkt2aDM5TlpKamVDS2NFUWFoT2R2X29NMW15bklUMmVHXzdpSUlpazc1b2dLT3FUX3kwemFDeXp5dmFpNXpHV2pJNFluQVNpUjdHU0FDdzNDa0NUQ2FmWVBvSWo2UDJnTmlIMHpxcTE5UXQ1c2ctZlE?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "03.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "Nebius (NBIS) מושפעת ישירות מהרחבת הרשת; קורוויב (CRWV) נחשבת לחברה דומה בשוק תשתיות ה-AI בענן.",
-   "k": 2026120352,
-   "macro": "שוק תשתיות הענן לאימון ולהרצת מודלי AI ממשיך לגייס שחקנים חדשים ומשותפים.",
-   "src": "Yahoo Finance",
-   "sum": "Nebius Group מרחיבה את רשת השותפים שלה, ומאמרים בשוק בוחנים האם הדבר ישנה את הנרטיב סביב החברה. מניית NBIS נסגרה ב-102.32 דולר ב-02.12 עם ירידה של 1.27%.",
+   "impact": "קורוויב (CRWV) נמצאת במוקד ההלוואה; נביוס (NBIS) נחשבת לחברה דומה בענף התשתיות לבינה מלאכותית ומושפעת מאותו נרטיב.",
+   "k": 2026120358,
+   "macro": "חוב הקשור לתשתיות AI הופך לנושא מרכזי בשוק, עם שאלות לגבי מחיר המימון לאורך זמן.",
+   "src": "TradingView",
+   "sum": "קורוויב גייסה הלוואה גדולה בהיקף של כ-4.3 מיליארד דולר, ודיווחים מציינים כי ההלוואה מעלה שאלות לגבי מניות ה-AI בכלל. המניה עלתה ב-6.95% ביום המסחר האחרון.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "הרחבת רשת השותפים של Nebius עשויה לשנות את הנרטיב סביב המניה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRG53N04wbEZoOUhDVjBCWHo5bnk4Y1ROVm9UaElFQ1ZmbWZMcW1QMUU1WV8tOHFyWlE0RHJOdXZHa3lnX2tUVjBtb0NRV0NFQUJRc01Pd1VoMjFPZ0JqUjBSLUVvSXFjMmk5Q2NvbkhVQmY5dWRkQXRPVWo0a05NMWtkVjlmd1VSV0dEQVpfZ0FreWdmNDh4VFhBZUNQRWM3cGJxc3ZRQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "03.12.2026",
-   "eff": {
-    "AVGO": "±",
-    "MRVL": "±"
-   },
-   "impact": "ברודקום (AVGO) נמצאת בפוקוס לקראת הדוח; מרוול (MRVL) מוזכרת כחברה דומה בתחום השבבים לבינה מלאכותית.",
-   "k": 2026120353,
-   "macro": "הציפיות מדוחות חברות השבבים לבינה מלאכותית גבוהות, והשוק מתמקד בביקוש לשבבי AI.",
-   "src": "Yahoo Finance",
-   "sum": "ברודקום צפויה לפרסם את דוחותיה הרבעוניים ב-9 בדצמבר, ושוק האופציות מאותת על תנודה צפויה של כ-7% סביב הדוח. מניית ברודקום נסגרה ב-340.36 דולר ב-02.12 עם ירידה של 0.44%.",
-   "t": [
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "ברודקום תפרסם דוחות ב-9 בדצמבר; אופציות מאותתות על תנודה של 7%",
+   "title": "ההלוואה האחרונה של קורוויב מעלה שאלה רחבה יותר על מניות ה-AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPV0U0N281WFJUa2tUTjNOTVAybVJNSWVOSHZzcW0wOU43WXJmOGhJMUZ3ZE9QVU00LVRQYWVqM1pBeC13M1hadDZSeV9oYjByeEpvWUQtMEhfOVBBSGFRbzdla0VCMmdzc2VoeGpTSVg2WGFRN1lMQk16MEt5TDRrdmFsTUViWGE5UUlOdVhnNTVSXzUxUXJJSQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQcWEya3E0VmVXQ0ZFbXB4dlpRT2xWWkRIdC1KY2NINTI4WjA4Q0F5UURyR2ptZ0w2UXBPMzUzajdTckd2Z0dZS0Njdm5jZVQ3VjJTc3FvY05EekxzanFpU3dpa3NlVHczRElhV2VwQ3FjY1ZNN2NOeWliYURkN3RTVFc1XzB3bXlNQkR0R1JrcnBpOTk0Qm1zV1NLR3pvY3ZCMnowMTJwY2pONjJQQVc1NmVHNVpsVGdDTE11Vw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "03.12.2026",
+   "eff": {
+    "CEG": "+",
+    "BE": "+",
+    "VRT": "+"
+   },
+   "impact": "קונסטליישן (CEG) נהנית מהביקוש לחשמל; ורטיב (VRT) ובלום אנרג'י (BE) נמצאות באותו נרטיב של תשתיות AI.",
+   "k": 2026120359,
+   "macro": "הביקוש לחשמל ממרכזי נתונים הופך לגורם מרכזי בשוק האנרגיה האמריקאי.",
+   "src": "Yahoo Finance",
+   "sum": "דיווח מ-03.12 מציין כי קונסטליישן אנרג'י חזרה לתשומת הלב של המשקיעים בשל הביקוש לחשמל מתעשיית הבינה המלאכותית. המניה עלתה ב-2.45% ביום המסחר האחרון.",
+   "t": [
+    "CEG",
+    "BE",
+    "VRT"
+   ],
+   "title": "קונסטליישן אנרג'י חוזרת לקדמת הבמה בשל ביקוש החשמל מ-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSk5wVXF6b3NPWG1PMDFpdUI3NDdpSkpyNXFtRDM1bkhmRV9YSU5KaGZ3MUZTUC01MHVTeUN3SnpKc1pKeU8tWkdoZ0YyR1hjQlJBLTFORENzZXRDdXdxWXVBb0FPVkkxRjFqbzRtLVU1Nm5iVkhOOHlVRHJZVDNsMFA0NEY1bTd6cC1ZYXhjNzNjbEJX?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "03.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "+",
+    "000660": "+"
+   },
+   "impact": "סנדיסק (SNDK) נהנית מגל הזיכרון ל-AI; מיקרון (MU) ו-SK הייניקס (000660) באותו גל עליות.",
+   "k": 2026120360,
+   "macro": "ביקוש הזיכרון לבינה מלאכותית ממשיך להניע את מניות שבבי הזיכרון.",
+   "src": "Yahoo Finance",
+   "sum": "דיווח מ-03.12 מציין עלייה של 9% במניית סנדיסק עם מחיר היעד של 100 דולר באופק. לפי נתוני prices המניה עלתה בסך של 16.14% ביום המסחר האחרון.",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "סנדיסק זינקה ב-9% כשהמניה מתקרבת ל-100 דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOGlnVWtjM2RKM1E5dkFmVVFqSkg4QmRYdFNka1lGVHh6VGFTTjNwbURLMEVMRnFVNVg5SlFHYUk2R1pUdE5FZjRvM3ZkYzdHTmxKaDRFLW4waEJCUGJxNW43WmpOWHpvNzhKWE16QmlpU2FmTjZpLV9EMHNfei1TZkpuSWJRQUFwVVlKQ1FLOEFxS25pSzAw?oc=5",
    "auto": true
   },
   {
@@ -130,60 +296,20 @@
    "d": "03.12.2026",
    "eff": {
     "AVGO": "±",
-    "MRVL": "±",
-    "NVDA": "-"
+    "NVDA": "±"
    },
-   "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מהפוקוס הרגולטורי על שוק השבבים לבינה מלאכותית; אנבידיה (NVDA) עצמה במרכז הבדיקה.",
-   "k": 2026120354,
-   "macro": "בדיקה רגולטורית על שחקני ה-AI המרכזיים משפיעה על כל שרשרת האספקה של שבבי הבינה המלאכותית.",
-   "src": "Barron's",
-   "sum": "לקראת דוח ברודקום, הבדיקה שאנבידיה עומדת בה בוושינגטון מעלה את הרף של הדוח. הידיעה מציינת את ההקשר הרגולטורי סביב ענקית השבבים.",
+   "impact": "ברודקום (AVGO) ואנבידיה (NVDA) הן שתי המניות המרכזיות בענף שבבי ה-AI בתיק; הדיווח מציג השוואה ביניהן.",
+   "k": 2026120361,
+   "macro": "השוואה בין מובילי שבבי ה-AI משקפת דיון רחב על איזו חברה תיהנה מהביקוש בשנים הקרובות.",
+   "src": "The Motley Fool",
+   "sum": "דיווח של The Motley Fool משווה בין ברודקום לאנבידיה ובוחן איזו מהן מציעה הזדמנות טובה יותר לקראת 2027. ברודקום עלתה ב-0.54% ואנבידיה ירדה ב-1.34% ביום המסחר האחרון.",
    "t": [
     "AVGO",
-    "MRVL",
     "NVDA"
    ],
-   "title": "דוח ברודקום הופך למשמעותי יותר כשאנבידיה נמצאת במרכז הבדיקה בוושינגטון",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNG91OWZOak5kdWwtZm45eHJoMmNhNzlBQmkteTFBaDZLelBPalc1MGtGQ1pkV1F1MTJtOWZ6d2EyakJQVkhidEFFSkZuM3ZENnZtZmhPeHpuZ2NXQ3I0QlJEQm5PalVDdjV6UHlzc0I4WVhibkhJakJsbHF4bGVaVw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "03.12.2026",
-   "eff": {
-    "QCOM": "+"
-   },
-   "impact": "קוואלקום (QCOM) נהנית מהביקוש למרכזי נתונים, למרות ירידת המניה ביום המסחר האחרון.",
-   "k": 2026120355,
-   "macro": "הביקוש למרכזי נתונים ולתשתיות AI ממשיך להצביע על צמיחה בתחום השבבים, אף שקיימים תנודות במניות.",
-   "src": "Yahoo Finance",
-   "sum": "קוואלקום שמרה על תחזיתה לשנת 2027, ודיווחים מציינים כי הביקוש למרכזי נתונים עולה על ההיצע. מניית קוואלקום נסגרה ב-166.60 דולר ב-02.12 עם ירידה של 2.38%.",
-   "t": [
-    "QCOM"
-   ],
-   "title": "קוואלקום שומרת על תחזית 2027 בעוד הביקוש למרכזי נתונים עולה על ההיצע",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcUxDSFVWWHFYU05oRk85aTR1MVQtSlFKMGNRa1dVRmJvYV92WTdEUnNRdzVjTW5rOTdSMFZXcks2c3c3RTlaS1REYzB1bzNRSEZ6OWhtaGlQRFhWbUtrd1dFOGZhbVJMMVRCNVhHeU5BN2REM1dqRDdCNHROVk5nUDE0aTJDZk9ybXJpT1RYTFFPSWt0U1FUMUxR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "משפט",
-   "d": "03.12.2026",
-   "eff": {
-    "QCOM": "±"
-   },
-   "impact": "קוואלקום (QCOM) עשויה להיות מושפעת מהחלטות בתחום פטנטי התקשורת הסלולרית, בהיותה בעלת פטנטים מרכזיים בתחום.",
-   "k": 2026120356,
-   "macro": "מחלוקות פטנטים בתחום הסלולר נשארות גורם רגולטורי ומשפטי משמעותי לחברות השבבים והמכשירים.",
-   "src": "ביזפורטל",
-   "sum": "בית המשפט העליון בבריטניה ביטל חיוב של 502 מיליון דולר שהוטל על אפל בגין פטנטי 4G. הידיעה נוגעת לאפל ולא לחברות בתיק.",
-   "t": [
-    "QCOM"
-   ],
-   "title": "בית המשפט העליון בבריטניה ביטל לאפל חיוב של 502 מיליון דולר בגין פטנטי 4G",
+   "title": "ברודקום מול אנבידיה: איזו הזדמנות טובה יותר לקראת 2027",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QN0dlTWlaMWpka2w4eURPZUhpZmlMcVN0Z2IzZ2RLTUlHSlpHV1NOVnpzRmx2NkNSS05iRDB5VXNkVGQyaWlZY3oxejEzUUJQQmNTWF8ySFNOVnJScmljMTNUX1kxVVpRaE5Jdg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZDVGaWw2N0M4ejdZbFRzbHhaamVUNlpwS2o0bml5WTBfc3Itd19NTkZtYWFmNTJ6VDJIMF9Va0UyWDhBZ0ZnZlA5Snl1V2RQc3pfczQ3UFVJTFRGaWhJSTJWSS0zcVBPTWZpLVJ3V1ktb3RmRHBKekZFMVlQMUhNVm52WmIzTVhSNlRISEQ0ZlVGRk1LLVdxcTlpNkZtazBLeWtERmY2UU9kMGp6OWM4Z1FsQVhUVC1uTjFmSTZKM1VFMHNpSUlia3ZGWTdCNzNuVnB4T0c1MmljcjA?oc=5",
    "auto": true
   }
  ]

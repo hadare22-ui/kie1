@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "03.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "MU": "+",
+  "000660": "+"
+ },
+ "impact": "סנדיסק (SNDK) נהנית מגל הזיכרון ל-AI; מיקרון (MU) ו-SK הייניקס (000660) באותו גל עליות.",
+ "k": 2026120360,
+ "macro": "ביקוש הזיכרון לבינה מלאכותית ממשיך להניע את מניות שבבי הזיכרון.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מ-03.12 מציין עלייה של 9% במניית סנדיסק עם מחיר היעד של 100 דולר באופק. לפי נתוני prices המניה עלתה בסך של 16.14% ביום המסחר האחרון.",
+ "t": [
+  "SNDK",
+  "MU",
+  "000660"
+ ],
+ "title": "סנדיסק זינקה ב-9% כשהמניה מתקרבת ל-100 דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOGlnVWtjM2RKM1E5dkFmVVFqSkg4QmRYdFNka1lGVHh6VGFTTjNwbURLMEVMRnFVNVg5SlFHYUk2R1pUdE5FZjRvM3ZkYzdHTmxKaDRFLW4waEJCUGJxNW43WmpOWHpvNzhKWE16QmlpU2FmTjZpLV9EMHNfei1TZkpuSWJRQUFwVVlKQ1FLOEFxS25pSzAw?oc=5",
+ "auto": true
+}

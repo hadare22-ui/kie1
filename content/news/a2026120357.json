@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "03.12.2026",
+ "eff": {
+  "NBIS": "±"
+ },
+ "impact": "נביוס (NBIS) נמצאת במרכז ההשלכות האפשריות של האיסור; שאר המניות בתיק פחות מעורבות בדיווח זה.",
+ "k": 2026120357,
+ "macro": "מתיחות רגולטורית סביב שבבי AI ממשיכה להשפיע על ענף התשתיות לבינה מלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מ-02.12 בוחן האם איסור של הממשל האמריקאי על מעבדי GPU עלול לפגוע בחברות כמו נביוס. נביוס זינקה ב-11.78% ביום המסחר האחרון, לפי נתוני prices.",
+ "t": [
+  "NBIS"
+ ],
+ "title": "שאלה: האם איסור על מעבדי GPU ייפגע מ-IREN ונביוס?",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbzZOU1JDUXRPYlNJZEVIMzBzUkt2aDM5TlpKamVDS2NFUWFoT2R2X29NMW15bklUMmVHXzdpSUlpazc1b2dLT3FUX3kwemFDeXp5dmFpNXpHV2pJNFluQVNpUjdHU0FDdzNDa0NUQ2FmWVBvSWo2UDJnTmlIMHpxcTE5UXQ1c2ctZlE?oc=5",
+ "auto": true
+}
