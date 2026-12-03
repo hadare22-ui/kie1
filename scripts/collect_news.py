@@ -81,12 +81,13 @@ def words(s):
 OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|put)\b|\bi want the\b|\bshould you buy\b|\bis (it|now)? ?(time|worth)|"
                      r"\bis [\w .&'-]{1,40} a buy\b|\bi'?d buy the dip\b|\bhistory says\b|\bbullish or bearish\b|\bgenerational buying\b|"
                      r"\bstocks? to buy\b|\bwhere i'?d put\b|\bwill be worth this much\b|\bthis will be [\w' ]{1,30} stock price\b|\bmillionaire\b|"
-                     r"\bforget the\b|\bincredible ai stock\b|\bhint:|\bcould be worth\b|\bif you(?:'d)? invested\b|\$[\d,.]+ invested in\b", re.I)
+                     r"\bforget the\b|\bincredible ai stock\b|\bhint:|\bcould be worth\b|\bif you(?:'d)? invested\b|\$[\d,.]+ invested in\b|"
+                     r"^this [\w -]{0,25}stocks? (is|are|could|has|have|will|just)\b|^\d+ [\w &-]{0,30}stocks (with|to|that could|for)\b", re.I)
 # 03.12.2026: "Why is Future stock sliding today?" — תנועה של מניה מחוץ לתיק, בלי תוכן; נכנסת רק אם היא על חברה בתיק
 MOVER = re.compile(r"^why (is|are|did|does) [\w .&'-]{1,40} (stock|shares)\b", re.I)
 SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
                      r"\bcall (highlights|summary|transcript)\b|transcript:|said on its .{0,20}earnings call|since last earnings report|"
-                     r"\bnewsletter\b", re.I)
+                     r"\bnewsletter\b|\bstock price,? news,? quote|\bquote (&|and) history\b", re.I)
 
 
 def relevant(title):
@@ -135,7 +136,7 @@ def top10(items):
 
 LEVELS = ("עיקרי", "משני", "כללי")
 EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level", "xv")
-XV = 5  # 5 (03.12.2026): בדיקה שנייה של תרגום הכותרת (שם "אליס" תורגם "אלכס", "2 Words" תורגם "שני משפטים"); מניה בלי קשר לא מסומנת. גרסת ההסבר. 3: מחזיקים גדולים, כל מניות התיק נסחרות, בלי עצות. 4: כותרות מסקרנות — בלי לנחש את התוכן המוסתר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
+XV = 6  # 6 (03.12.2026): בגרסה 5 הבדיקה השנייה נכשלה בפענוח ו-48 הסברים עלו בלי בדיקה — נבדקים מחדש. 5 (03.12.2026): בדיקה שנייה של תרגום הכותרת (שם "אליס" תורגם "אלכס", "2 Words" תורגם "שני משפטים"); מניה בלי קשר לא מסומנת. גרסת ההסבר. 3: מחזיקים גדולים, כל מניות התיק נסחרות, בלי עצות. 4: כותרות מסקרנות — בלי לנחש את התוכן המוסתר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
 # הערות על המקורות או ניחושים — אסורים באתר (מראה רשמי): הגולש לא צריך לדעת מאיפה ההסבר נבנה
 META_RX = re.compile(r"כותר(?:ת|ות)|תקציר|אין פירוט|אין פרטים|לא פורט|אין מידע|לא צוין|לא ברור|כנראה|ככל הנראה|מקורות|דיווחים שנאספו|לפי הכותר|headline|"
                      r"כדאי לבחון|כדאי לשקול|לפני קבלת החלטות|מומלץ ל", re.I)  # הערות על המקורות, ניחושים ועצות
@@ -168,9 +169,21 @@ def portfolio_info():
 NOLINK = re.compile(r"אין[^.]{0,25}קשר|ללא קשר|לא קשור|אינ[הו] קשור|לא נוגע|אינ[הו] נוגע|אין[^.]{0,15}השפעה")
 
 
+HE_NUM = {"אחד": "1", "אחת": "1", "שניים": "2", "שתיים": "2", "שני": "2", "שתי": "2", "שלושה": "3", "שלוש": "3", "שלושת": "3",
+          "ארבעה": "4", "ארבע": "4", "ארבעת": "4", "רביעי": "4", "חמישה": "5", "חמש": "5", "חמשת": "5", "שישה": "6", "שש": "6",
+          "שבעה": "7", "שבע": "7", "שמונה": "8", "תשעה": "9", "תשע": "9", "עשרה": "10", "עשר": "10",
+          "ראשון": "1", "שלישי": "3", "חמישי": "5"}
+
+
 def title_numbers(title):
-    """המספרים בכותרת באנגלית (בלי פסיקים) — כולם חייבים להופיע בספרות גם בכותרת בעברית."""
-    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", title)}
+    """המספרים בכותרת (בלי פסיקים) — כולם חייבים להופיע גם בתרגום. מספר שצמוד לאותיות (Q4, H2, 5G) — לא נספר;
+    בעברית גם מספר במילים נחשב ("2 Words" → "שתי מילים"; 03.12.2026: הדרישה לספרות בלבד פסלה תרגומים נכונים)."""
+    nums = {n.replace(",", "") for n in re.findall(r"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?![A-Za-z\d])", title)}
+    for w in re.findall(r"[\u0590-\u05FF]+", title):
+        w = re.sub(r"^[ובלהמש](?=[\u0590-\u05FF]{2})", "", w) if w not in HE_NUM else w
+        if w in HE_NUM:
+            nums.add(HE_NUM[w])
+    return nums
 
 
 def check_explained(o, it, port):
@@ -227,7 +240,7 @@ def verify_titles(pairs, model, key, ask, parse_json, log):
             out = next((v for v in out.values() if isinstance(v, list)), [])
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"בדיקת תרגום: {str(e)[:200]}")
-        return {}
+        return None  # הבדיקה לא הושלמה — ההסברים לא עולים (נשארים ממתינים לריצה הבאה)
     ids = {k for k, _ in pairs}
     bad = {}
     for o in out if isinstance(out, list) else []:
@@ -280,7 +293,7 @@ def explain_news(items, keep):
             prompt = (
                 "אתה עורך חדשות כלכליות באתר מחקר בעברית. לכל ידיעה קיבלת את הכותרת, כותרות של אתרים נוספים שדיווחו עליה ותקצירים אם יש.\n"
                 "כתוב לכל ידיעה:\n"
-                "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו). מספרים — בספרות, כמו במקור (\"2 Words\" → \"2 מילים\").\n"
+                "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו). כל מספר בכותרת המקור — גם בתרגום.\n"
                 "  שמות אנשים — תעתיק מדויק של השם במקור (Alice → אליס), באותו מגדר, וזהה בכותרת ובהסבר.\n"
                 "- what: מה דווח — משפט או שניים, רק ממה שמופיע בכותרות ובתקצירים. בלי פרטים, שמות או מספרים שלא מופיעים בהם.\n"
                 "  כתוב כמו כתב: על האירוע עצמו. אסור להזכיר כותרות, תקצירים, מקורות או חוסר בפרטים, ואסור לנחש (\"כנראה\").\n"
@@ -332,7 +345,14 @@ def explain_news(items, keep):
                 it.pop("xt", None)
                 accepted.append(int(o.get("i")))
             # בדיקה שנייה (עורך נוסף): הכותרת בעברית נאמנה לכותרת באנגלית ותואמת להסבר — שם, מגדר, מספר, משמעות
-            for k, why in verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he")], model, key, ask, parse_json, log).items():
+            verdict = verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he")], model, key, ask, parse_json, log)
+            if verdict is None:  # בלי בדיקה שנייה — לא מפרסמים; הידיעות נשארות ממתינות (בלי לספור ניסיון)
+                for k in [k for k in accepted if not batch[k].get("he")]:
+                    for f in EXPLAIN_FIELDS:
+                        batch[k].pop(f, None)
+                    accepted.remove(k)
+                verdict = {}
+            for k, why in verdict.items():
                 it = batch[k]
                 batch_errs.append({"i": k, "e": f"תרגום הכותרת לא נאמן: {why}"})
                 for f in EXPLAIN_FIELDS:
