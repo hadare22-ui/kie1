@@ -525,6 +525,62 @@ class NumberCheck(unittest.TestCase):
         self.assertEqual(self.u("יעד של 12.11$", "{}"), ["12.11"])
 
 
+class NewsIsrael(unittest.TestCase):
+    """חדשות בורסת תל אביב (--market il): אותו צינור, "התיק" = 16 מניות עמוד ישראל."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cn = load_module("collect_news")
+
+    def test_il_portfolio_is_the_16_stocks(self):
+        st = json.loads((ROOT / "config/israel.json").read_text(encoding="utf-8"))["stocks"]
+        self.cn.MARKET = "il"
+        info = self.cn.portfolio_info()
+        self.assertEqual(set(info), set(st))
+        self.assertEqual(len(info), 16)
+        self.assertIn("לאומי", info["LUMI"])
+        self.assertEqual(self.cn.il_names(), [v["he"] for v in st.values()])
+        self.assertEqual(len(self.cn.il_queries()), 4)
+        self.assertIn("אלביט מערכות", " ".join(self.cn.il_queries()))
+
+    def test_il_tagging_accepts_il_tickers_only(self):
+        self.cn.MARKET = "il"
+        port = self.cn.portfolio_info()
+        it = {"title": "בנק לאומי הכריז על דיבידנד", "he": True, "ctx": {}}
+        o = {"title_he": "", "what": "בנק לאומי הכריז על דיבידנד לבעלי המניות.", "why": "הדיבידנד משפיע על תשואת המשקיעים בבנק.",
+             "tickers": [{"t": "LUMI", "how": "הבנק עצמו"}, {"t": "NVDA", "how": "לא קשור"}], "level": "עיקרי"}
+        errs, val = self.cn.check_explained(o, it, port)
+        self.assertEqual(errs, [])
+        self.assertEqual([x["t"] for x in val["tickers"]], ["LUMI"])
+
+    def test_il_relevance_patterns(self):
+        for t in ["טור: למה כדאי לקנות מניות בנקים", "המלצות השבוע: חמש מניות לקנייה", "פודקאסט: שיחה על הבורסה", "וידאו: סיכום יום המסחר"]:
+            self.assertFalse(self.cn.relevant(t), t)
+        for t in ["ת״א 35 ננעל בעלייה של 0.8%", "בנק ישראל הותיר את הריבית ללא שינוי", "לאומי מדווח על רווח של 2.1 מיליארד שקל"]:
+            self.assertTrue(self.cn.relevant(t), t)
+        self.assertFalse(self.cn.relevant("לוח דוחות רבעוניים לשבוע הקרוב"))
+        self.cn.PORT = self.cn.il_names()
+        self.assertTrue(self.cn.relevant("לוח דוחות: טבע מדווחת מחר"))
+
+    def test_cli_flag_selects_il_and_output_path(self):
+        seen = {}
+        def fake_gnews(q, d, he):
+            seen.setdefault("q", set()).add(q); return []
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")):
+            out = os.path.join(td, "hotnews_il.json")
+            self.assertEqual(self.cn.main(out, "--market", "il"), 1)  # בלי חדשות — כשל, אבל השאילתות הן של ישראל
+        self.assertEqual(self.cn.MARKET, "il")
+        self.assertIn("בורסת תל אביב", seen["q"])
+        self.assertIn("Tel Aviv Stock Exchange", seen["q"])
+        self.assertNotIn("Wall Street", seen["q"])
+
+    def test_global_behavior_unchanged(self):
+        self.assertEqual(self.cn.MARKET, "us")
+        self.assertNotIn("LUMI", self.cn.portfolio_info())
+        self.assertIn("NVDA", self.cn.portfolio_info())
+        self.assertIn("אנבידיה", self.cn.PORT)
+
+
 class NewsExplain(unittest.TestCase):
     """10 החדשות החמות: הסבר בעברית — מה דווח, ההשלכות, המניות בתיק, ורמת חשיבות. נבדק בקוד לפני שעולה."""
 
@@ -667,7 +723,7 @@ class NewsExplain(unittest.TestCase):
                "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?",
                "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?",
                "This Chip Stock Is Beating Nvidia in 2026 and Could Soar Further in 2027", "3 AI Healthcare Stocks With Up To 24% Earnings Growth",
-               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History",
+               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History", "אלביט מערכות/eslt,נסדק,יומי.אם",
                "Wall Street will remember Warren Buffett as an investing genius. I'll remember the man.",
                "If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns",
                "Not Alphabet. Not Meta. This Is the Magnificent Seven Stock I’d Buy Right Now.", "A Recession Could Be Coming in 2027. Here's Why I'm Not Worried.",

@@ -21,12 +21,18 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+      - name: חדשות ישראל (בורסת תל אביב) — לא חוסם
+        run: python3 scripts/run_step.py "חדשות ישראל" -- python3 scripts/collect_news.py data/hotnews_il.json --market il
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
       - name: Commit
         id: commit
         run: |
           git config user.name "kie1-data-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/hotnews.json
+          git add data/hotnews_il.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -X theirs origin main  # בהתנגשות ב-data/ החדשות של הריצה הזו גוברות
