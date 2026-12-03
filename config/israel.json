@@ -1,0 +1,36 @@
+{
+ "_note": "השוק הישראלי (עמוד ישראל): מדדים ומניות. symbol = הסימול ביאהו. מניות בתל אביב מצוטטות באגורות — האיסוף והשכבה החיה ממירים לשקלים. רשימת המניות כפולה ב-functions/api/live.js (IL) — בדיקה ב-tests מוודאת שהן זהות.",
+ "indices": {
+  "TA35": {"symbol": "TA35.TA", "he": "ת״א 35"},
+  "TA125": {"symbol": "^TA125.TA", "he": "ת״א 125"},
+  "TA90": {"symbol": "TA90.TA", "he": "ת״א 90"},
+  "TABANKS": {"symbol": "TA-BANKS.TA", "he": "ת״א בנקים 5"},
+  "TAINS": {"symbol": "330.TA", "he": "ת״א ביטוח"}
+ },
+ "stocks": {
+  "LUMI": {"symbol": "LUMI.TA", "he": "לאומי", "sector": "בנקים"},
+  "POLI": {"symbol": "POLI.TA", "he": "הפועלים", "sector": "בנקים"},
+  "DSCT": {"symbol": "DSCT.TA", "he": "דיסקונט", "sector": "בנקים"},
+  "MZTF": {"symbol": "MZTF.TA", "he": "מזרחי טפחות", "sector": "בנקים"},
+  "FIBI": {"symbol": "FIBI.TA", "he": "הבינלאומי", "sector": "בנקים"},
+  "HARL": {"symbol": "HARL.TA", "he": "הראל", "sector": "ביטוח"},
+  "PHOE": {"symbol": "PHOE.TA", "he": "הפניקס", "sector": "ביטוח"},
+  "CLIS": {"symbol": "CLIS.TA", "he": "כלל ביטוח", "sector": "ביטוח"},
+  "MGDL": {"symbol": "MGDL.TA", "he": "מגדל", "sector": "ביטוח"},
+  "TASE": {"symbol": "TASE.TA", "he": "הבורסה לניירות ערך", "sector": "שוק ההון"},
+  "ESLT": {"symbol": "ESLT.TA", "he": "אלביט מערכות", "sector": "ביטחון"},
+  "NICE": {"symbol": "NICE.TA", "he": "נייס", "sector": "טכנולוגיה"},
+  "TEVA": {"symbol": "TEVA.TA", "he": "טבע", "sector": "פארמה"},
+  "ICL": {"symbol": "ICL.TA", "he": "כי״ל", "sector": "כימיקלים"},
+  "AZRG": {"symbol": "AZRG.TA", "he": "עזריאלי", "sector": "נדל״ן"},
+  "NWMD": {"symbol": "NWMD.TA", "he": "ניו-מד אנרג׳י", "sector": "אנרגיה"}
+ },
+ "index_etf": {
+  "_note": "הרכב, משקלות, סקטורים ומכפיל של מדדי ארה״ב — מקרן הסל שעוקבת אחרי המדד (יאהו פייננס).",
+  "SPX": "SPY",
+  "NDX": "QQQ",
+  "DJI": "DIA",
+  "RUT": "IWM",
+  "SOX": "SOXX"
+ }
+}

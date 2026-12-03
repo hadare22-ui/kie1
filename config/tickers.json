@@ -46,7 +46,10 @@
   "SSE": "000001.SS",
   "HSI": "^HSI",
   "NIFTY": "^NSEI",
-  "TA125": "^TA125.TA"
+  "TA125": "^TA125.TA",
+  "TA90": "TA90.TA",
+  "TABANKS": "TA-BANKS.TA",
+  "TAINS": "330.TA"
  },
  "fx": {
   "USDILS": "ILS=X",
