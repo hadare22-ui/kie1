@@ -46,13 +46,15 @@ jobs:
       - name: 2. איסוף אמיתי — מניות, מדדים, מט"ח, ריביות (חייב לעבור)
         run: python3 scripts/collect_data.py --out data
 
-      - name: 2א. בודק הנתונים, הרכב מדדי ארה״ב ומה מזיז את המדד (חייב לעבור)
+      - name: 2א. בודק הנתונים, הרכב מדדי ארה״ב, מה מזיז את המדד ומאקרו ישראל (חייב לעבור)
         run: |
           python3 scripts/audit.py --no-fred
           python3 scripts/collect_index_profiles.py
           python3 scripts/collect_index_drivers.py
           python3 -c "import json; d=json.load(open('data/index_drivers.json'))['items']; assert d['SPX'].get('contrib') and d['SPX'].get('sens'), sorted(d); print('drivers', len(d))"
           python3 -c "import json; d=json.load(open('data/israel.json')); assert len(d['tickers']) >= 12, len(d['tickers']); print('israel', len(d['tickers']))"
+          python3 scripts/collect_israel_macro.py
+          python3 -c "import json; d=json.load(open('data/israel_macro.json')); assert len(d['items']) >= 4, d.get('missing'); print('israel_macro', len(d['items']), d['missing'])"
 
       - name: 3. מחקר לכל מניה (חייב לעבור)
         run: python3 scripts/collect_research.py --out data/research.json

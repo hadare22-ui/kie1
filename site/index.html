@@ -110,6 +110,9 @@ a.panel:hover{text-decoration:none;border-color:var(--cyan);transform:translateY
 .kpi .k{font-size:.76rem;color:var(--muted)}
 .kpi .v{font:700 1.18rem var(--f-mono);font-variant-numeric:tabular-nums;color:#fff;direction:rtl;text-align:right;text-shadow:0 0 18px rgba(63,224,255,.25);overflow-wrap:anywhere}
 .kpi .n{font-size:.76rem;color:var(--muted)}
+.mac-h{margin:22px 0 10px}
+.grid.mac{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.grid.mac{grid-template-columns:1fr 1fr}}
 section.block{display:flex;flex-direction:column;gap:14px;padding-block:24px;border-top:1px solid var(--line);scroll-margin-top:200px}
 section.block:first-of-type{border-top:0}
 .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -1128,7 +1131,7 @@ function vBonds() {
 }
 
 /* ---------- ישראל ומדדים: עמוד ישראל, עמודי מניות ישראליות (#il-) ועמודי מדדים (#idx-) — מספרים בלבד ----------
-   נתונים: data/israel.json, data/indices.json, data/fx.json, data/index_profiles.json (קובץ חסר — העמוד מציג מה שיש).
+   נתונים: data/israel.json, data/indices.json, data/fx.json, data/index_profiles.json, data/israel_macro.json (קובץ חסר — העמוד מציג מה שיש).
    מחיר חי: window.LIVE_Q (השכבה החיה, אחרי בדיקת LIVE_OK) גובר על הסגירה; תאים עם data-lq מתעדכנים במקום. */
 var IL_SECT = ['בנקים', 'ביטוח', 'שוק ההון', 'ביטחון', 'טכנולוגיה', 'פארמה', 'כימיקלים', 'נדל״ן', 'אנרגיה'];
 var IDXM = {TA35: 'ת״א 35', TA125: 'ת״א 125', TA90: 'ת״א 90', TABANKS: 'ת״א בנקים 5', TAINS: 'ת״א ביטוח',
@@ -1227,6 +1230,29 @@ function idxCards(keys) {
     return '<a class="panel idx-card" href="#idx-' + k.toLowerCase() + '"><div class="mono" style="color:var(--cyan);font-weight:700">' + k + '</div><h3>' + IDXM[k] + '</h3><div class="idx-c-v"><b>' + LQ('idx', k, 'px') + '</b>' + LQ('idx', k, 'd1') + '</div>' + sparkMini(idxI()[k].spark) + '</a>';
   }).join('');
 }
+/* מאקרו ישראל — data/israel_macro.json (בנק ישראל, הלמ״ס). קובץ חסר — הבלוק לא מוצג. מספרים בלבד. */
+function mSgn(v, dg) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dg); }
+function mVal(o, dg) { return o.unit === '%' ? mSgn(o.v, dg).replace(/^\+/, '') + '%' : mSgn(o.v, dg).replace(/^\+/, '') + ' ' + o.unit; }
+function mChg(o, dg, bp) { /* שינוי מול הפרסום הקודם */
+  if (!okN(o.chg) || !okN(o.prev)) return '';
+  if (bp) return N(mSgn(Math.round(o.chg * 100), 0)) + ' נ״ב בחודש';
+  return (o.chg ? mSgn(o.chg, dg) + (o.unit === '%' ? ' נק׳ אחוז' : '') : 'ללא שינוי') + ' · קודם ' + mVal({v: o.prev, unit: o.unit}, dg);
+}
+function macroTiles() {
+  var M = window.IL_MACRO && IL_MACRO.items; if (!M) return '';
+  var ok = function (k) { return M[k] && okN(M[k].v); }, out = [];
+  var tile = function (k, v, n) { out.push('<div class="kpi"><span class="k">' + k + '</span><span class="v">' + N(v) + '</span><span class="n">' + n + '</span></div>'); };
+  if (ok('boi_rate')) { var r = M.boi_rate; tile('ריבית בנק ישראל', mVal(r, 2), (r.changed ? 'בתוקף מ-' + esc(r.changed) : esc(r.date)) + (okN(r.chg) ? ' · קודם ' + N(mVal({v: r.prev, unit: '%'}, 2)) : '')); }
+  if (ok('cpi_12m')) { var c = M.cpi_12m, cm = ok('cpi_m') ? M.cpi_m : null; tile('אינפלציה — 12 חודשים', mVal(c, 1), esc(c.date) + (cm ? ' · מדד החודש ' + N(mSgn(cm.v, 1) + '%') : '') + (okN(c.prev) ? ' · קודם ' + N(mVal({v: c.prev, unit: '%'}, 1)) : '')); }
+  if (ok('unemp')) { var u = M.unemp; tile('שיעור אבטלה', mVal(u, 1), esc(u.date) + ' · מנוכה עונתיות' + (okN(u.prev) ? ' · קודם ' + N(mVal({v: u.prev, unit: '%'}, 1)) : '')); }
+  if (ok('gdp_q')) { var g = M.gdp_q; tile('צמיחה — רבעון', mSgn(g.v, 1) + '%', esc(g.date) + ' · שיעור שנתי' + (okN(g.prev) ? ' · קודם ' + N(mSgn(g.prev, 1) + '%') : '')); }
+  if (ok('il_10y')) { var y = M.il_10y; tile('אג״ח ממשלתי — 10 שנים', mVal(y, 2), 'ממוצע ' + esc(y.date) + (mChg(y, 2, 1) ? ' · ' + mChg(y, 2, 1) : '')); }
+  if (ok('il_2y')) { var y2 = M.il_2y; tile('אג״ח ממשלתי — 2 שנים', mVal(y2, 2), 'ממוצע ' + esc(y2.date) + (mChg(y2, 2, 1) ? ' · ' + mChg(y2, 2, 1) : '')); }
+  if (ok('trade_bal')) { var t = M.trade_bal; tile('מאזן סחר — מיליארד $', mSgn(t.v, 2), esc(t.date) + (ok('exports') && ok('imports') ? ' · יצוא ' + N(M.exports.v.toFixed(2)) + ' · יבוא ' + N(M.imports.v.toFixed(2)) : '') + (okN(t.prev) ? ' · קודם ' + N(mSgn(t.prev, 2)) : '')); }
+  if (ok('be_5y')) { var b = M.be_5y; tile('ציפיות אינפלציה — 5 שנים', mVal(b, 2), 'גלומות · ממוצע ' + esc(b.date) + (mChg(b, 2, 1) ? ' · ' + mChg(b, 2, 1) : '')); }
+  if (!out.length) return '';
+  return '<h3 class="mac-h">מאקרו — הנתונים הרשמיים</h3><div class="grid g4 mac">' + out.join('') + '</div><p class="note">בנק ישראל · הלשכה המרכזית לסטטיסטיקה' + (IL_MACRO.generated ? ' · נאסף ' + rDate(IL_MACRO.generated) : '') + '</p>';
+}
 function noData(t) { return '<div class="panel"><h3>' + t + '</h3><p class="note">הנתונים אינם זמינים כרגע.</p></div>'; }
 function srcNote(gen) { return '<p class="note">יאהו פייננס' + (gen ? ' · נאסף ' + rDate(gen) : '') + ' · מחירים חיים בזמן המסחר מתעדכנים כל 30 שניות</p>'; }
 function vIsrael() {
@@ -1234,7 +1260,7 @@ function vIsrael() {
   var ixT = idxTable(IDX_IL), st = ilStockTable(), cards = idxCards(IDX_IL), cardsUS = idxCards(IDX_US);
   return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
-    '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + '</section>' +
+    '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + macroTiles() + '</section>' +
     '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' +
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
     (cards ? '<h3>ישראל</h3><div class="grid g4">' + cards + '</div>' : '') + (cardsUS ? '<h3>ארה״ב</h3><div class="grid g4">' + cardsUS + '</div>' : '') + (cards || cardsUS ? '' : noData('מדדים')) + '</section>';
@@ -1395,8 +1421,8 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json')]);
-  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json')]);
+  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
