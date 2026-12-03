@@ -461,13 +461,25 @@ class NewsExplain(unittest.TestCase):
                "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?",
                "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?",
                "This Chip Stock Is Beating Nvidia in 2026 and Could Soar Further in 2027", "3 AI Healthcare Stocks With Up To 24% Earnings Growth",
-               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History"]
+               "La-Z-Boy Incorporated (LZB) Stock Price, News, Quote & History",
+               "Wall Street will remember Warren Buffett as an investing genius. I'll remember the man.",
+               "If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns",
+               "Not Alphabet. Not Meta. This Is the Magnificent Seven Stock I’d Buy Right Now.", "A Recession Could Be Coming in 2027. Here's Why I'm Not Worried.",
+               "The Most Shorted Stocks on Wall Street"]
         keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
                 "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
                 "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.", "Why is Nvidia stock falling today?",
                 "12 S&P 500 stocks lost more than a fifth in November, the worst month since 2022"]
         self.assertEqual([t for t in out if self.cn.relevant(t)], [])
         self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
+
+    def test_source_name_is_not_part_of_the_title(self):
+        # 03.12.2026: "... - שוק ההון - TheMarker" ו"... מאת Investing.com" הוצגו ככותרת
+        self.assertEqual(self.cn.clean_title("אחרי פיטורים של 150 עובדים, הוכרז סכסוך עבודה בטבע בכפר סבא - שוק ההון - TheMarker"),
+                         "אחרי פיטורים של 150 עובדים, הוכרז סכסוך עבודה בטבע בכפר סבא")
+        self.assertEqual(self.cn.clean_title("FuboTV COO sells $509,524 in stock to cover taxes by Investing.com"), "FuboTV COO sells $509,524 in stock to cover taxes")
+        keep = "רונן אגסי הוא לא ג'נסן הואנג - מניית מגדל לא תיפול בגלל פרישת אגסי"
+        self.assertEqual(self.cn.clean_title(keep), keep)
 
     def test_no_key_is_logged_not_silent(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):

@@ -51,11 +51,20 @@ def tag(block, t):
     s = re.sub(r"<!\[CDATA\[([\s\S]*?)\]\]>", r"\1", m.group(1))
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(s))).strip()
 
+# שם המקור והמדור שנשארים בסוף הכותרת (03.12.2026: "... - שוק ההון - TheMarker", "... מאת Investing.com") — לא חלק מהכותרת
+SRC_TAIL = re.compile(r"(?:\s+-\s+[^-]{1,30})?\s+-\s+(?:TheMarker|דה מרקר|Globes|גלובס|כלכליסט|Calcalist|ynet|Bizportal|ביזפורטל)\s*$|\s+(?:by|מאת)\s+Investing\.com\s*$", re.I)
+
+
+def clean_title(title):
+    return SRC_TAIL.sub("", title).strip()
+
+
 def parse(xml, fallback_src):
     out = []
     for b in re.findall(r"<item[\s>][\s\S]*?</item>", xml):
         title, link, src = tag(b, "title"), tag(b, "link"), tag(b, "source") or fallback_src
         if src and title.endswith(" - " + src): title = title[: -len(src) - 3]
+        title = clean_title(title)
         desc = tag(b, "description")
         desc = "" if (not desc or title[:40].lower() in desc.lower()) else desc[:500]
         try: t = email.utils.parsedate_to_datetime(tag(b, "pubDate")).astimezone(TZ)
@@ -82,7 +91,10 @@ OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|
                      r"\bis [\w .&'-]{1,40} a buy\b|\bi'?d buy the dip\b|\bhistory says\b|\bbullish or bearish\b|\bgenerational buying\b|"
                      r"\bstocks? to buy\b|\bwhere i'?d put\b|\bwill be worth this much\b|\bthis will be [\w' ]{1,30} stock price\b|\bmillionaire\b|"
                      r"\bforget the\b|\bincredible ai stock\b|\bhint:|\bcould be worth\b|\bif you(?:'d)? invested\b|\$[\d,.]+ invested in\b|"
-                     r"^this [\w -]{0,25}stocks? (is|are|could|has|have|will|just)\b|^\d+ [\w &-]{0,30}stocks (with|to|that could|for)\b", re.I)
+                     r"^this [\w -]{0,25}stocks? (is|are|could|has|have|will|just)\b|^\d+ [\w &-]{0,30}stocks (with|to|that could|for)\b|"
+                     # טור אישי ("I'll remember the man", "Here's Why I'm Not Worried") ועצות לקראת קריסה
+                     r"^if an? (stock[- ]market )?(crash|correction|recession)\b|"
+                     r"^the most[\w -]{0,20} stocks\b", re.I)
 # 03.12.2026: "Why is Future stock sliding today?" — תנועה של מניה מחוץ לתיק, בלי תוכן; נכנסת רק אם היא על חברה בתיק
 MOVER = re.compile(r"^why (is|are|did|does) [\w .&'-]{1,40} (stock|shares)\b", re.I)
 SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
@@ -90,9 +102,13 @@ SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hou
                      r"\bnewsletter\b|\bstock price,? news,? quote|\bquote (&|and) history\b", re.I)
 
 
+# גוף ראשון של הכותב — טור דעה; ציטוט של מישהו אחר (במירכאות או אחרי נקודתיים) — חדשות
+FIRST_PERSON = re.compile(r"\bI['’](ll|d|m|ve)\b|\bI (will|would|am|think|bought|sold)\b")
+
+
 def relevant(title):
     """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
-    if OPINION.search(title):
+    if OPINION.search(title) or (FIRST_PERSON.search(title) and not re.search(r"[\"“”:]", title)):
         return False
     if (SERVICE.search(title) or MOVER.search(title)) and not any(p.lower() in title.lower() for p in PORT):
         return False
@@ -388,7 +404,7 @@ def main(out="data/hotnews.json"):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    dirty = any(not relevant(i["title"]) for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
+    dirty = any(not relevant(i["title"]) or clean_title(i["title"]) != i["title"] for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
