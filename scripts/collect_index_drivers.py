@@ -91,7 +91,7 @@ def normalize(caps):
     return {t: v / tot * 100 for t, v in caps.items()}
 
 
-def contributions(members, index_ret, d, win, fetch, missing, label):
+def contributions(members, index_ret, d, win, fetch, missing, label, share=True):
     """members: [(t, name, weight%, yahoo symbol)] -> בלוק תרומה. מניה שנכשלה או ישנה — לא נכללת ונרשמת."""
     rows_out = []
     for t, name, w, sym in members:
@@ -116,8 +116,9 @@ def contributions(members, index_ret, d, win, fetch, missing, label):
             continue
         blk["sum"][p] = round(sum(cs), 2)
         ir = index_ret.get(p)
-        # חלק מוסבר — רק כשהמדד זז (0.1% ומעלה), באותו כיוון כמו סכום התרומות ועד 200%; אחרת האחוז חסר משמעות
-        if finite(ir) and abs(ir) >= 0.1 and blk["sum"][p] * ir > 0 and blk["sum"][p] / ir <= 2:
+        # חלק מוסבר — רק כשהמדד זז (0.1% ומעלה), באותו כיוון כמו סכום התרומות ועד 100% (10 הגדולות לא יכולות להסביר יותר מהכול).
+        # במדדים בתל אביב לא מוצג: מחירי המניות לא מתואמים לדיבידנד והמשקלים משוערים, כך שהסכום לא אמור להתאים למדד
+        if share and finite(ir) and abs(ir) >= 0.1 and blk["sum"][p] * ir > 0 and blk["sum"][p] / ir <= 1:
             blk["share"][p] = round(blk["sum"][p] / ir * 100)
     return blk
 
@@ -274,7 +275,7 @@ def build(key, sym, fetch, mcap, profiles, il_cfg, missing):
         if len(caps) == len(IL_GROUPS[key]):  # משקל מנורמל רק כשיש שווי לכולם — אחרת המשקלות מעוותים
             w = normalize(caps)
             mem = [(t, stocks[t].get("he", t), w[t], stocks[t]["symbol"]) for t in IL_GROUPS[key]]
-            item["contrib"] = contributions(mem, item["ret"], d, win, fetch, missing, key)
+            item["contrib"] = contributions(mem, item["ret"], d, win, fetch, missing, key, share=False)
             item["contrib"].update({"basis": "mcap", "normalized": True, "partial": key == "TAINS",
                                     "wsrc": "שווי שוק צף (אחזקות הציבור)" if adj and all(adj) else "שווי שוק", "wdate": d.strftime("%d.%m.%Y")})
             if len(item["contrib"]["rows"]) < len(mem):
