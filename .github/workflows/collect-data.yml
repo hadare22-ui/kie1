@@ -57,6 +57,8 @@ jobs:
         run: python3 scripts/run_step.py "משקיעי-על (13F)" -- python3 scripts/collect_13f.py
       - name: US index profiles (holdings, sectors, P/E from the tracking ETF) — non-blocking
         run: python3 scripts/run_step.py "הרכב מדדי ארה״ב" -- python3 scripts/collect_index_profiles.py
+      - name: What moves each index (constituent and sector contribution, sensitivity) — non-blocking
+        run: python3 scripts/run_step.py "מה מזיז את המדד" -- python3 scripts/collect_index_drivers.py
       - name: World macro (BIS, OECD, central banks, Bundesbank, MOF, BoE, BEA calendars) — non-blocking
         run: python3 scripts/run_step.py "מאקרו עולמי" -- python3 scripts/collect_macro.py
       - name: Israel macro (Bank of Israel SDMX, CBS API — rate, CPI, unemployment, GDP, trade, yields) — non-blocking

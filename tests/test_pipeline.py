@@ -5,6 +5,7 @@
 import datetime as dt
 import importlib.util
 import json
+import math
 import os
 import pathlib
 import sys
@@ -313,6 +314,115 @@ class IndexProfiles(unittest.TestCase):
         self.assertEqual(self.ip.main(["--out", str(out), "--config", str(cfg)], fetch=fetch), 0)
         d = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual((d["items"]["NDX"]["date"], sorted(d["items"])), ("01.12.2026", ["NDX", "SPX"]))
+
+
+class IndexDrivers(unittest.TestCase):
+    """מה מזיז את המדד: תרומה = משקל × תשואה, מתאם על תאריכים משותפים, מספר שגוי לא נשמר."""
+
+    def setUp(self):
+        self.dr = load_module("collect_index_drivers")
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        (self.tmp / "t.json").write_text(json.dumps({"indices": {"SPX": "^GSPC"}}))
+        (self.tmp / "il.json").write_text(json.dumps({"indices": {"TABANKS": {"symbol": "TA-BANKS.TA"}},
+            "stocks": {t: {"symbol": t + ".TA", "he": t} for t in ("LUMI", "POLI", "DSCT", "MZTF", "FIBI")}}))
+        (self.tmp / "p.json").write_text(json.dumps({"items": {"SPX": {"etf": "SPY", "date": "01.12.2026",
+            "top": [{"t": "NVDA", "name": "NVIDIA", "w": 7.5}, {"t": "BRK.B", "name": "Berkshire", "w": 2.0}],
+            "sectors": [{"k": "technology", "he": "טכנולוגיה", "w": 40.0}]}}}))
+
+    @staticmethod
+    def series(n=120, end=dt.date(2026, 12, 3), f=lambda i: 100.0 + i):
+        out, d = [], end
+        while len(out) < n:
+            if d.weekday() < 5:
+                out.append(d)
+            d -= dt.timedelta(days=1)
+        out.reverse()
+        return [(d, float(f(i))) for i, d in enumerate(out)]
+
+    def fetcher(self, over=None):
+        import random
+        rnd = random.Random(7)
+        base = {s: self.series(f=lambda i, k=rnd.random(): 100 * (1 + 0.01 * math.sin(i * (1 + k)) + 0.001 * i))
+                for s in ("^GSPC", "^TNX", "ILS=X", "BZ=F", "TA35.TA", "TA-BANKS.TA", "XLK", "BRK-B",
+                          "LUMI.TA", "POLI.TA", "DSCT.TA", "MZTF.TA", "FIBI.TA")}
+        base["NVDA"] = self.series(f=lambda i: 100.0 if i < 119 else 110.0)  # יום אחרון: +10%
+        base.update(over or {})
+        def fetch(sym):
+            if sym not in base:
+                raise RuntimeError("no data " + sym)
+            return base[sym]
+        return fetch
+
+    def run_main(self, fetch, mcap=lambda s: 1e9):
+        out = self.tmp / "d.json"
+        rc = self.dr.main(["--out", str(out), "--tickers", str(self.tmp / "t.json"), "--israel", str(self.tmp / "il.json"),
+                           "--profiles", str(self.tmp / "p.json")], fetch=fetch, mcap=mcap)
+        return rc, (json.loads(out.read_text(encoding="utf-8")) if out.exists() else None)
+
+    def test_contribution_is_weight_times_return(self):
+        rc, d = self.run_main(self.fetcher())
+        self.assertEqual(rc, 0)
+        nv = [x for x in d["items"]["SPX"]["contrib"]["rows"] if x["t"] == "NVDA"][0]
+        self.assertEqual((nv["r"]["d1"], nv["c"]["d1"]), (10.0, 0.75))  # 7.5% × 10% = 0.75 נ״א
+        self.assertIn("BRK.B", [x["t"] for x in d["items"]["SPX"]["contrib"]["rows"]])  # יאהו: BRK-B
+        self.assertEqual(d["items"]["SPX"]["sectors"]["rows"][0]["etf"], "XLK")
+
+    def test_weights_normalized_by_market_cap(self):
+        caps = {"LUMI.TA": 4e10, "POLI.TA": 3e10, "DSCT.TA": 1e10, "MZTF.TA": 1e10, "FIBI.TA": 1e10}
+        self.assertAlmostEqual(sum(self.dr.normalize({"a": 3, "b": 1}).values()), 100)
+        rc, d = self.run_main(self.fetcher(), mcap=lambda s: caps[s])
+        c = d["items"]["TABANKS"]["contrib"]
+        self.assertEqual({x["t"]: x["w"] for x in c["rows"]}, {"LUMI": 40.0, "POLI": 30.0, "DSCT": 10.0, "MZTF": 10.0, "FIBI": 10.0})
+        self.assertTrue(c["normalized"]); self.assertFalse(c["partial"])
+
+    def test_correlation_uses_common_dates_only(self):
+        a = self.series(n=10, f=lambda i: 100 + i)
+        b = [r for i, r in enumerate(self.series(n=10, f=lambda i: 50 + 2 * i)) if i != 4]  # יום חסר בסדרה השנייה
+        x, y, _ = self.dr.aligned(a, b)
+        self.assertEqual(len(x), 8)
+        self.assertAlmostEqual(x[3], (105 / 103 - 1) * 100)  # השינוי מכסה את אותו מרווח (יומיים) בשתי הסדרות
+        self.assertAlmostEqual(self.dr.corr([1, 2, 3, 4], [2, 4, 6, 8]), 1)
+        self.assertAlmostEqual(self.dr.corr([1, 2, 3], [3, 2, 1]), -1)
+        self.assertIsNone(self.dr.corr([1, 1, 1], [1, 2, 3]))
+
+    def test_short_overlap_is_omitted(self):
+        rc, d = self.run_main(self.fetcher({"BZ=F": self.series(n=30)}))
+        self.assertNotIn("BRENT", [x["k"] for x in d["items"]["SPX"]["sens"]["rows"]])
+        self.assertTrue(all(x["n"] >= 40 and -1 <= x["r"] <= 1 for x in d["items"]["SPX"]["sens"]["rows"]))
+
+    def test_bad_numbers_rejected_and_previous_kept(self):
+        item = {"ret": {"d1": 1.0}, "contrib": {"normalized": True, "rows": [{"t": "A", "w": 60.0, "r": {"d1": 1.0}, "c": {"d1": 0.6}},
+                                                                        {"t": "B", "w": 30.0, "r": {"d1": 1.0}, "c": {"d1": 0.3}}]}}
+        self.assertTrue(any("סכום" in e for e in self.dr.validate(item, dt.date(2026, 12, 3))))
+        item["contrib"]["rows"][1].update(w=40.0, c={"d1": 2.0})
+        self.assertTrue(any("תרומה" in e for e in self.dr.validate(item, dt.date(2026, 12, 3))))
+        self.assertTrue(self.dr.validate({"sens": {"rows": [{"k": "X", "r": 1.3, "n": 60}], "to": "03.12.2026"}}, dt.date(2026, 12, 3)))
+        # ריצה שבה ערך לא סופי — המדד שומר את הערך הקודם
+        out = self.tmp / "d.json"
+        out.write_text(json.dumps({"items": {"SPX": {"date": "01.12.2026", "ret": {"d1": 0.5}}}}))
+        bad = self.fetcher({"^GSPC": self.series(f=lambda i: 100.0 if i < 119 else float("inf"))})
+        rc, d = self.run_main(bad)
+        self.assertEqual(d["items"]["SPX"]["date"], "01.12.2026")
+        self.assertTrue(any(m.startswith("SPX:") for m in d["missing"]))
+
+    def test_missing_profiles_file_and_stale_constituent(self):
+        (self.tmp / "p.json").unlink()
+        rc, d = self.run_main(self.fetcher({"BRK-B": self.series(end=dt.date(2026, 11, 20))}))
+        self.assertEqual(rc, 0)
+        self.assertNotIn("contrib", d["items"]["SPX"]); self.assertIn("sens", d["items"]["SPX"])
+        (self.tmp / "p.json").write_text(json.dumps({"items": {"SPX": {"top": [{"t": "BRK.B", "w": 2.0}, {"t": "NVDA", "w": 7.5}]}}}))
+        rc, d = self.run_main(self.fetcher({"BRK-B": self.series(end=dt.date(2026, 11, 20))}))
+        self.assertEqual([x["t"] for x in d["items"]["SPX"]["contrib"]["rows"]], ["NVDA"])  # ישנה מ-5 ימים — לא נכללת
+        self.assertTrue(any("BRK.B" in m for m in d["missing"]))
+
+    def test_whole_run_failure_keeps_previous_file(self):
+        out = self.tmp / "d.json"; out.write_text('{"items":{"SPX":{"date":"x"}}}')
+        rc, _ = self.run_main(lambda s: (_ for _ in ()).throw(RuntimeError("down")))
+        self.assertEqual(rc, 0)  # הערך הקודם נשמר
+        self.assertEqual(json.loads(out.read_text())["items"]["SPX"]["date"], "x")
+        out.unlink()
+        rc, _ = self.run_main(lambda s: (_ for _ in ()).throw(RuntimeError("down")))
+        self.assertEqual(rc, 1); self.assertFalse(out.exists())
 
 
 class Audit(unittest.TestCase):
