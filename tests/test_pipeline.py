@@ -374,8 +374,39 @@ class NewsExplain(unittest.TestCase):
             self.assertTrue(any("הערה על המקורות" in e for e in errs), bad)
 
     def test_question_title_from_source_is_allowed(self):
-        errs, _ = self.cn.check_explained(self.good(title_he="האם כדאי לקנות את אנבידיה אחרי הירידה?"), self.it, self.port)
+        it = dict(self.it, title="Is It Time to Buy Nvidia After the Drop?")
+        errs, _ = self.cn.check_explained(self.good(title_he="האם כדאי לקנות את אנבידיה אחרי הירידה?"), it, self.port)
         self.assertEqual(errs, [])
+
+    def test_number_from_title_must_survive_translation(self):
+        # 03.12.2026: "2 Words From Fed Chair Kevin Warsh..." תורגם "שני משפטים מהנגיד..."
+        it = dict(self.it, title="2 Words From Fed Chair Kevin Warsh May Have Turned the AI Bull Market on Its Head")
+        errs, v = self.cn.check_explained(self.good(title_he="שני משפטים מהנגיד קווין וורש עשויים להפוך את שוק השוורים"), it, self.port)
+        self.assertTrue(any("מספר מהכותרת" in e for e in errs)); self.assertFalse(v["title_ok"])
+        errs, v = self.cn.check_explained(self.good(title_he="2 מילים מיו״ר הפד קווין וורש עשויות להפוך את שוק השוורים"), it, self.port)
+        self.assertEqual(errs, []); self.assertTrue(v["title_ok"])
+
+    def test_ticker_marked_as_unrelated_is_dropped(self):
+        # 03.12.2026: אמזון סומנה עם "אין בכותרות קשר ישיר לאמזון"
+        port = dict(self.port, AMZN="אמזון")
+        errs, v = self.cn.check_explained(self.good(tickers=[{"t": "NVDA", "how": "ישירות"},
+                                                             {"t": "AMZN", "how": "נושא רגולטורי כללי, ואין קשר ישיר לאמזון."}]), self.it, port)
+        self.assertEqual([x["t"] for x in v["tickers"]], ["NVDA"])
+
+    def test_second_check_rejects_wrong_translation(self):
+        # 03.12.2026: "Alleged Chinese Spy Alice Huang..." — "אלכס הואנג, החשוד" בכותרת, "אליס" בהסבר
+        it = dict(self.it, title="Alleged Chinese Spy Alice Huang Asked Jensen Huang for Nvidia Job")
+        good = self.good(title_he="אלכס הואנג, החשוד בריגול, ביקש מג׳נסן הואנג משרה באנבידיה",
+                         what="לפי חברת קונגרס, אליס הואנג, החשודה בריגול לטובת סין, ביקשה משרה באנבידיה.")
+        explain = {"content": [{"type": "text", "text": json.dumps([good], ensure_ascii=False)}]}
+        verdict = {"content": [{"type": "text", "text": json.dumps([{"i": 0, "problem": "השם אליס תורגם אלכס, ובלשון זכר"}], ensure_ascii=False)}]}
+        ab = load_module("auto_brief")
+        items = [it]
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=[explain, verdict, explain, verdict]):
+            log = self.cn.explain_news(items, {})
+        self.assertEqual((items[0].get("level"), items[0].get("title_he"), items[0].get("xt")), (None, None, 1))
+        self.assertTrue(log["rejected"] and "תרגום הכותרת" in log["rejected"][0])
 
     def test_old_version_explanation_is_redone_not_shown(self):
         old = dict(self.it, title_he="ישן", what="ישן", why="ישן", tickers=[], level="כללי")  # בלי xv — גרסה 1
@@ -403,10 +434,11 @@ class NewsExplain(unittest.TestCase):
         out = ["Prediction: This Will Be Nvidia's Stock Price by the End of 2028", "Alphabet Stock Is Near a 52-Week Low. Here's Why I'd Buy the Dip.",
                "Is SoFi Stock a Buy in This Nasdaq Stock Market Correction? Here's My Honest Take.", "Earnings calendar for:",
                "Is the Stock Market Open Today? Here Are the Trading Hours for Black Friday.", "Why Is Boeing (BA) Down 1.6% Since Last Earnings Report?",
-               "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?"]
+               "Mitchells & Butlers H2 2026 Earnings Call Is Live", "Corpay Stock: Is Wall Street Bullish or Bearish?",
+               "$10,000 Invested in Nvidia in December Could Be Worth This Much in 5 Years", "Why is Future stock sliding today?"]
         keep = ["Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say", "Tenth District Beige Book",
                 "Buy the stock dip? Options market signals say wait", "Marvell Q3 Earnings Call Highlights", "Wall St ends higher as bruised AI trade steadies",
-                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next."]
+                "Yikes! Anthropic Stock Is Down 28%, but Wall Street says This Will Happen Next.", "Why is Nvidia stock falling today?"]
         self.assertEqual([t for t in out if self.cn.relevant(t)], [])
         self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
 
