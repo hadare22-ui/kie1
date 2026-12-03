@@ -111,6 +111,12 @@ if im.get("missing"):
     low("מאקרו ישראל: " + "; ".join(im["missing"])[:300])
 if im.get("generated") and (age_h(im["generated"]) or 0) > 30:
     low(f"מאקרו ישראל לא התעדכן {age_h(im['generated']):.0f} שעות")
+ir = load("data/israel_review.json") if (ROOT / "data/israel_review.json").exists() else {}
+if ir:
+    if (ir.get("log") or {}).get("rejected"):
+        low("סקירת ישראל — נפסלה, נשארה הקודמת: " + str(ir["log"]["rejected"])[:300])
+    if ir.get("generated") and (age_h(ir["generated"]) or 0) > 30:
+        low(f"סקירת ישראל לא התעדכנה {age_h(ir['generated']):.0f} שעות")
 si = load("data/superinvestors.json")
 for f in si.get("funds", []):
     if f.get("stale"):
