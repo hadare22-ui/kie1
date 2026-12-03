@@ -155,6 +155,15 @@ def with_retry(fn, *a):
     raise err
 
 
+def older_than_previous(new, prev):
+    """האם הנתון החדש מסתיים בתאריך מוקדם יותר מהנתון השמור (נסיגה במקור)."""
+    try:
+        f = lambda b: dt.datetime.strptime(b["pxDate"], "%d.%m.%Y").date()  # noqa: E731
+        return bool(prev) and f(new) < f(prev)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def collect_stocks(cfg, previous=None):
     """כל מניה: שלושה ניסיונות. מניה שעדיין נכשלה — נשאר הערך התקין האחרון שלה (עם התאריך שלו), ונרשם ב-missing.
     יותר מ-MAX_FALLBACK מניות שנכשלו — CollectError (הריצה נכשלת ומתוקנת אוטומטית)."""
@@ -167,6 +176,11 @@ def collect_stocks(cfg, previous=None):
             if len(rows) < 2:
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
             out[t] = price_block(rows, cfg.get("candles_days", 66))
+            if older_than_previous(out[t], previous.get(t)):
+                # המקור החזיר סדרה שנגמרת לפני מה שכבר נשמר (כך 000660 ב-02.12 בלילה: היום האחרון נעלם ונחזר ל-01.12) —
+                # לא חוזרים אחורה: נשאר הערך השמור, שהוא חדש יותר
+                kept.append(f"{t}: המקור החזיר נתונים עד {out[t]['pxDate']} — נשאר הערך החדש יותר מ-{previous[t]['pxDate']}")
+                out[t] = previous[t]
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t} ({sym}): {e}")
             if previous.get(t):
@@ -291,6 +305,8 @@ def collect_simple(mapping, label):
             b = price_block(rows, 0)
             out[k] = {"symbol": sym, "px": b["px"], "date": b["pxDate"],
                       "spark": [r2(r[4]) for r in rows[-66:]]}
+            if len(rows) >= 2:  # תאריך הסגירה הקודמת — לבדיקה מול FRED, שמתעדכן ביום עסקים אחד באיחור
+                out[k]["prevDate"] = dmy(rows[-2][0])
             if len(rows) >= 200:  # בלי מפתח (ולא null) — check_clean מכשיל את כל האיסוף על null
                 out[k]["w52"] = b["w52"]
             if len(rows) < 30:
