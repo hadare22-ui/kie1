@@ -1188,7 +1188,11 @@ async function loadFromFiles() {
 function okN(v) { return typeof v === 'number' && isFinite(v); }
 function overlayStock(t, d, M) {
   var x = M && M.tickers && M.tickers[t]; if (!x) return;
-  if (x.px && okN(x.px.last)) { var px = Object.assign({}, d.px || {}); Object.keys(x.px).forEach(function (k) { if (okN(x.px[k])) px[k] = x.px[k]; }); if (['last', 'd1', 'w', 'm', 'ytd', 'y1'].every(function (k) { return okN(px[k]); })) d.px = px; }
+  if (x.px && okN(x.px.last)) {
+    /* מניה שנסחרת פחות משנה (x.listed — למשל SKHY מיולי 2026): רק מה שנאסף; שדה שלפני ההנפקה לא נלקח מ-content (שם הוא במטבע אחר) */
+    var px = x.listed ? {} : Object.assign({}, d.px || {}); Object.keys(x.px).forEach(function (k) { if (okN(x.px[k])) px[k] = x.px[k]; });
+    if (['last', 'd1', 'w', 'm'].concat(x.listed ? [] : ['ytd', 'y1']).every(function (k) { return okN(px[k]); })) d.px = px;
+  }
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
   if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
   if (x.pxDate) d.pxDate = String(x.pxDate).slice(0, 5); /* dd.mm — התאריך של המחיר שנאסף, לא של התוכן */
