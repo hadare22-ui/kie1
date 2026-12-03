@@ -7,6 +7,10 @@ const ROOT = path.resolve(process.argv[2] || 'dist');
 const stocks = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stocks.json'), 'utf8')).tickers;
 const T = Object.keys(stocks), OK_T = T.find(t => t === 'NVDA') || T[0], JUMP = T.find(t => t !== OK_T), GONE = T.find(t => t !== OK_T && t !== JUMP);
 const now = Math.floor(Date.now() / 1000);
+// מניות ישראל (data/israel.json, בשקלים): IL_OK מתעדכנת חי, IL_JUMP קופצת 100% — נפסלת ונשארת הסגירה
+const ilPath = path.join(ROOT, 'data/israel.json'), IL = fs.existsSync(ilPath) ? JSON.parse(fs.readFileSync(ilPath, 'utf8')).tickers : {};
+const IL_OK = IL.LUMI ? 'LUMI' : Object.keys(IL)[0], IL_JUMP = Object.keys(IL).find(t => t !== IL_OK);
+function ilFeed() { const o = {}; for (const t of [IL_OK, IL_JUMP]) { if (!t) continue; const c = IL[t].px.last, l = t === IL_JUMP ? c * 2 : +(c * 1.0123).toFixed(4); o[t] = { last: l, chg: +((l / c - 1) * 100).toFixed(2), prev: c, t: now, cur: 'ILS' }; } return o; }
 function feed() {
   const s = {};
   for (const t of T) {
@@ -15,7 +19,7 @@ function feed() {
     s[t] = { last: reg, chg: +((reg / c - 1) * 100).toFixed(2), reg, rchg: +((reg / c - 1) * 100).toFixed(2), prev: c, t: now, rt: now, session: 'מסחר', cur: t === '000660' ? 'KRW' : 'USD' };
     if (t === OK_T) Object.assign(s[t], { session: 'טרום מסחר', ext: { last: +(reg * 0.97).toFixed(2), chg: -3, t: now, session: 'טרום מסחר' } });
   }
-  return { at: now, stocks: s,
+  return { at: now, stocks: s, il: ilFeed(),
     indices: [{ reg: 'ארה״ב', s: '^GSPC', name: 'S&P 500', last: 7512.34, chg: 1.46, prev: 7404.2, t: now, cur: 'USD' },
       { reg: 'ארה״ב', s: 'ES=F', name: 'S&P 500 חוזים', last: TICK ? 7530 : 7520, chg: 0.5, prev: 7482.6, t: now, cur: 'USD' }],
     extra: { '^TNX': { name: 'תשואה 10 שנים', last: 5.1, chg: 0.99, prev: 5.05, t: now }, 'ILS=X': { name: 'דולר-שקל', last: 3.2611, chg: 0.1, prev: 3.258, t: now } } };
@@ -114,6 +118,26 @@ const fmt = v => v.toFixed(2);
       const want = await p.evaluate(v => f2(v), ok ? +(stocks[t].px.last * 1.0123).toFixed(4) : stocks[t].px.last);
       if (!tile.includes(want)) fail(`כרטיס מחיר המניה של ${t} אינו המחיר ${ok ? 'החי' : 'האחרון התקין'} (${want}): ${tile.replace(/\s+/g, ' ')}`);
     } else if (t === 'SNDK') fail('אין כרטיס מחיר מניה בעמוד של סאנדיסק');
+    if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
+    await p.close();
+  }
+  // עמוד ישראל: מחיר חי של מניה ישראלית בטבלה ובעמוד המניה (בשקלים); קפיצה של 100% נפסלת
+  if (IL_OK) {
+    ({ p, errs } = await open('#israel'));
+    await p.waitForFunction(() => document.documentElement.getAttribute('data-live'), null, { timeout: 15000 }).catch(() => fail('השכבה החיה לא רצה בעמוד ישראל'));
+    await p.waitForTimeout(400);
+    const ilRow = t => p.$$eval('#il-st tbody tr', (rs, t) => (rs.find(r => r.innerText.trim().startsWith(t)) || {}).innerText || '', t);
+    const want = await p.evaluate(v => f2(v), +(IL[IL_OK].px.last * 1.0123).toFixed(4));
+    const r1 = await ilRow(IL_OK);
+    if (!r1.includes(want + '\u00a0₪') && !r1.includes(want + ' ₪')) fail(`עמוד ישראל: ${IL_OK} לא מציגה מחיר חי בשקלים (${want}): ${r1.replace(/\s+/g, ' ')}`);
+    if (IL_JUMP) { const r2 = await ilRow(IL_JUMP), keep = await p.evaluate(v => f2(v), IL[IL_JUMP].px.last); if (!r2.includes(keep)) fail(`עמוד ישראל: ${IL_JUMP} — קפיצה של 100% לא נפסלה: ${r2.replace(/\s+/g, ' ')}`); }
+    if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
+    await p.close();
+    ({ p, errs } = await open('#il-' + IL_OK.toLowerCase()));
+    await p.waitForFunction(() => document.documentElement.getAttribute('data-live'), null, { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(400);
+    const pbI = await p.$eval('.pbox', e => e.innerText).catch(() => '');
+    if (!pbI.includes(want) || !pbI.includes('מסחר')) fail('עמוד מניה ישראלית: תיבת המחיר אינה חיה: ' + pbI.replace(/\s+/g, ' '));
     if (errs.length) fail('JS: ' + errs.slice(0, 3).join(' | '));
     await p.close();
   }
