@@ -148,6 +148,30 @@ def main():
             if prev.get(t) and not check_stock(t, prev[t]):
                 stocks[t] = prev[t]
                 restored.append(t)
+    # מניות עמוד ישראל — אותן בדיקות; מניה שנכשלה חוזרת לערך התקין האחרון, ואם אין — יוצאת מהקובץ
+    il_restored = []
+    IL = json.loads((D / "israel.json").read_text(encoding="utf-8")) if (D / "israel.json").exists() else None
+    if IL and IL.get("tickers"):
+        il = IL["tickers"]
+        il_newest = max(pdate(s["pxDate"]) for s in il.values())
+        il_prev = (previous_version(f"{a.data}/israel.json") or {}).get("tickers", {})
+        for t, s in list(il.items()):
+            bad = check_stock(t, s)
+            pp = ((il_prev.get(t) or {}).get("px") or {}).get("last")
+            if isinstance(pp, (int, float)) and pp > 0 and not 0.5 <= s["px"]["last"] / pp <= 2:  # למשל אגורות שלא הומרו (פי 100)
+                bad.append(f"{t}: המחיר {s['px']['last']} רחוק מהמחיר הקודם {pp}")
+            if (il_newest - pdate(s["pxDate"])).days > 4:
+                bad.append(f"{t}: תאריך המחיר {s['pxDate']} ישן מ-{il_newest:%d.%m.%Y}")
+            if bad:
+                problems += [f"ישראל {b}" for b in bad]
+                if il_prev.get(t) and not check_stock(t, il_prev[t]):
+                    il[t] = il_prev[t]
+                else:
+                    del il[t]
+                il_restored.append(t)
+        if il_restored:
+            (D / "israel.json").write_text(json.dumps(IL, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            restored += [f"ישראל {t}" for t in il_restored]
     fb, n = ([], 0) if a.no_fred else check_vs_fred(I.get("items", {}), R)
     if fb:
         problems += fb

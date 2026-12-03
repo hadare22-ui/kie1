@@ -55,6 +55,8 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "משקיעי-על (13F)" -- python3 scripts/collect_13f.py
+      - name: US index profiles (holdings, sectors, P/E from the tracking ETF) — non-blocking
+        run: python3 scripts/run_step.py "הרכב מדדי ארה״ב" -- python3 scripts/collect_index_profiles.py
       - name: World macro (BIS, OECD, central banks, Bundesbank, MOF, BoE, BEA calendars) — non-blocking
         run: python3 scripts/run_step.py "מאקרו עולמי" -- python3 scripts/collect_macro.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking

@@ -192,6 +192,37 @@ def collect_stocks(cfg, previous=None):
     return out, kept
 
 
+def agorot_to_ils(rows):
+    """מניות בתל אביב מצוטטות ביאהו באגורות — לשקלים (מחזור נשאר כמו שהוא)."""
+    return [(d, o / 100, h / 100, lo / 100, c / 100, v) for d, o, h, lo, c, v in rows]
+
+
+def collect_israel(il_cfg, previous, candles_days=66):
+    """מניות עמוד ישראל — משניות: מניה שנכשלה שומרת את הערך התקין האחרון, ואם אין — לא מוצגת ונרשמת ב-missing.
+    לא חוזרים לתאריך מוקדם מהשמור (כמו בתיק). מחזיר (מניות, רשימת חוסרים)."""
+    out, miss = {}, []
+    previous = previous or {}
+    for t, spec in (il_cfg.get("stocks") or {}).items():
+        try:
+            rows = with_retry(history, spec["symbol"])
+            if len(rows) < 2:
+                raise CollectError(f"רק {len(rows)} ימי מסחר")
+            b = price_block(agorot_to_ils(rows), candles_days)
+            if older_than_previous(b, previous.get(t)):
+                miss.append(f"{t}: המקור החזיר נתונים עד {b['pxDate']} — נשאר הערך החדש יותר מ-{previous[t]['pxDate']}")
+                b = previous[t]
+            else:
+                b.update({"he": spec.get("he", t), "sector": spec.get("sector", ""), "cur": "ILS", "symbol": spec["symbol"]})
+            out[t] = b
+        except Exception as e:  # noqa: BLE001
+            if previous.get(t):
+                out[t] = previous[t]
+                miss.append(f"israel {t}: נשאר הערך מ-{previous[t].get('pxDate', '?')} ({e})")
+            else:
+                miss.append(f"israel {t}: {e}")
+    return out, miss
+
+
 def hourly_days(symbol):
     """גיבוי כשהסדרה היומית של יאהו נעצרת (כך SNDK אחרי הפיצול: ימים חסרים או סגירה ריקה).
     בונה ימים מנרות שעתיים; את הסגירה של היום האחרון לוקחים מהמחיר האחרון בציטוט (fast_info)."""
@@ -598,15 +629,29 @@ def main():
     for label, obj in (("indices", indices), ("fx", fx), ("rates", rates)):
         miss_i.extend(f"{label}: {m}" for m in prune_bad(obj, label))
 
+    # עמוד ישראל: מניות מובילות (משני — לא מפיל את האיסוף)
+    il_path = pathlib.Path(a.out) / "israel.json"
+    il_cfg_path = pathlib.Path(a.config).parent / "israel.json"
+    il_stocks, miss_il = {}, []
+    if il_cfg_path.exists():
+        try:
+            il_prev = json.loads(il_path.read_text(encoding="utf-8")).get("tickers", {}) if il_path.exists() else {}
+        except Exception:  # noqa: BLE001
+            il_prev = {}
+        il_stocks, miss_il = collect_israel(json.loads(il_cfg_path.read_text(encoding="utf-8")), il_prev, cfg.get("candles_days", 66))
+        miss_il.extend(f"israel: {m}" for m in prune_bad(il_stocks, "israel"))
+
     stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}
     files = {
         "stocks.json": dict(stamp, tickers=stocks, src="Yahoo Finance (yfinance)"),
         "indices.json": dict(stamp, items=indices, src="Yahoo Finance (yfinance)"),
         "fx.json": dict(stamp, items=fx),
         "rates.json": dict(stamp, **rates),
-        "status.json": dict(stamp, ok=True, stocks=len(stocks), indices=len(indices), fx=len(fx),
-                            missing=stale + miss_i + miss_f + miss_r),
+        "status.json": dict(stamp, ok=True, stocks=len(stocks), indices=len(indices), fx=len(fx), israel=len(il_stocks),
+                            missing=stale + miss_i + miss_f + miss_r + miss_il),
     }
+    if il_stocks:
+        files["israel.json"] = dict(stamp, tickers=il_stocks, src="Yahoo Finance (yfinance) — מחירים בשקלים")
     try:
         for name, obj in files.items():
             check_clean(obj, name)

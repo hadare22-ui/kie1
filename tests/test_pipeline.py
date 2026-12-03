@@ -219,6 +219,92 @@ class StockRetryAndFallback(unittest.TestCase):
                 cd.collect_stocks(self.cfg, self.prev)
 
 
+class Israel(unittest.TestCase):
+    """עמוד ישראל: מניות בתל אביב באגורות — מומרות לשקלים; מניה שנכשלה לא מפילה את האיסוף."""
+
+    def setUp(self):
+        self.p = mock.patch.object(cd, "RETRY_WAIT", (0, 0)); self.p.start()
+        self.cfg = {"stocks": {"LUMI": {"symbol": "LUMI.TA", "he": "לאומי", "sector": "בנקים"},
+                               "ESLT": {"symbol": "ESLT.TA", "he": "אלביט", "sector": "ביטחון"}}}
+
+    def tearDown(self):
+        self.p.stop()
+
+    def test_agorot_become_shekels(self):
+        with mock.patch.object(cd, "history", return_value=days(260, px=7400.0)):
+            out, miss = cd.collect_israel(self.cfg, {})
+        self.assertEqual(miss, [])
+        self.assertAlmostEqual(out["LUMI"]["px"]["last"], (7400.0 + 259) / 100, places=2)
+        self.assertEqual((out["LUMI"]["cur"], out["LUMI"]["he"], out["LUMI"]["sector"]), ("ILS", "לאומי", "בנקים"))
+        self.assertLess(out["LUMI"]["w52"][1], 100)
+
+    def test_failed_stock_keeps_previous_or_is_left_out(self):
+        prev = {"LUMI": dict(cd.price_block(cd.agorot_to_ils(days(260, px=7400.0)), 66), he="לאומי")}
+        with mock.patch.object(cd, "history", side_effect=RuntimeError("429")):
+            out, miss = cd.collect_israel(self.cfg, prev)
+        self.assertEqual(out["LUMI"], prev["LUMI"]); self.assertNotIn("ESLT", out); self.assertEqual(len(miss), 2)
+
+    def test_live_list_matches_config(self):
+        import re
+        cfg = json.loads((ROOT / "config" / "israel.json").read_text(encoding="utf-8"))
+        js = (ROOT / "functions" / "api" / "live.js").read_text(encoding="utf-8")
+        live = re.findall(r'"([A-Z]+)"', re.search(r"export const IL = \[(.*?)\]", js).group(1))
+        self.assertEqual(live, list(cfg["stocks"]))
+        self.assertTrue(all(v["symbol"] == k + ".TA" for k, v in cfg["stocks"].items()))
+        tick = json.loads((ROOT / "config" / "tickers.json").read_text(encoding="utf-8"))["indices"]
+        for k, v in cfg["indices"].items():
+            self.assertEqual(tick.get(k), v["symbol"], k)
+            self.assertIn('"' + v["symbol"] + '"', js, k)
+
+    def test_audit_catches_price_100x_off(self):
+        au = load_module("audit")
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        good = dict(cd.price_block(cd.agorot_to_ils(days(260, px=7400.0)), 66), he="לאומי")
+        bad = dict(cd.price_block(days(260, px=7400.0), 66), he="לאומי")  # אגורות שלא הומרו
+        stocks = {"NVDA": cd.price_block(days(260), 66)}
+        (tmp / "stocks.json").write_text(json.dumps({"tickers": stocks}))
+        (tmp / "indices.json").write_text(json.dumps({"items": {}}))
+        (tmp / "israel.json").write_text(json.dumps({"tickers": {"LUMI": bad}}))
+        prev = lambda path: {"tickers": {"LUMI": good}} if path.endswith("israel.json") else None  # noqa: E731
+        with mock.patch.object(au, "previous_version", side_effect=prev), mock.patch.object(au, "record"), \
+             mock.patch.object(sys, "argv", ["audit.py", "--data", str(tmp), "--no-fred"]):
+            au.main()
+        self.assertEqual(json.loads((tmp / "israel.json").read_text())["tickers"]["LUMI"]["px"], good["px"])
+
+
+class IndexProfiles(unittest.TestCase):
+    """הרכב מדדי ארה״ב מקרן הסל: מספר לא סביר לא נשמר."""
+
+    def setUp(self):
+        self.ip = load_module("collect_index_profiles")
+        self.sec = {"technology": 0.38, "financial_services": 0.12, "healthcare": 0.10, "consumer_cyclical": 0.09, "communication_services": 0.08,
+                    "industrials": 0.08, "consumer_defensive": 0.05, "energy": 0.04, "utilities": 0.02, "realestate": 0.02, "basic_materials": 0.02}
+        self.top = {"NVDA": ("NVIDIA Corp", 0.0758), "AAPL": ("Apple Inc", 0.077), "MSFT": ("Microsoft Corp", 0.059)}
+
+    def test_good_profile_and_pe_from_earnings_yield(self):
+        errs, p = self.ip.profile("SPY", lambda e: (self.top, self.sec, {"Price/Earnings": 0.0416}))
+        self.assertEqual(errs, [])
+        self.assertEqual((p["pe"], p["top"][0]["t"], p["sectors"][0]["he"]), (24.0, "AAPL", "טכנולוגיה"))
+
+    def test_bad_numbers_are_rejected(self):
+        errs, _ = self.ip.profile("SPY", lambda e: (self.top, dict(self.sec, technology=3.8), {}))
+        self.assertTrue(errs)
+        errs, p = self.ip.profile("SPY", lambda e: (self.top, self.sec, {"Price/Earnings": 0.001}))
+        self.assertNotIn("pe", p)
+
+    def test_failed_index_keeps_previous_value(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        cfg = tmp / "israel.json"; cfg.write_text(json.dumps({"index_etf": {"SPX": "SPY", "NDX": "QQQ"}}))
+        out = tmp / "p.json"; out.write_text(json.dumps({"items": {"NDX": {"etf": "QQQ", "date": "01.12.2026", "top": []}}}))
+        def fetch(e):
+            if e == "QQQ":
+                raise RuntimeError("401")
+            return self.top, self.sec, {}
+        self.assertEqual(self.ip.main(["--out", str(out), "--config", str(cfg)], fetch=fetch), 0)
+        d = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual((d["items"]["NDX"]["date"], sorted(d["items"])), ("01.12.2026", ["NDX", "SPX"]))
+
+
 class Audit(unittest.TestCase):
     """בודק הנתונים: מספר שגוי לא עולה לאתר."""
 
