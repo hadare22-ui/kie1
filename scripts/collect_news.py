@@ -94,7 +94,7 @@ OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|
                      r"^this [\w -]{0,25}stocks? (is|are|could|has|have|will|just)\b|^\d+ [\w &-]{0,30}stocks (with|to|that could|for)\b|"
                      # טור אישי ("I'll remember the man", "Here's Why I'm Not Worried") ועצות לקראת קריסה
                      r"^if an? (stock[- ]market )?(crash|correction|recession)\b|"
-                     r"^the most[\w -]{0,20} stocks\b", re.I)
+                     r"^(the )?most[\w -]{0,20} stocks\b", re.I)
 # 03.12.2026: "Why is Future stock sliding today?" — תנועה של מניה מחוץ לתיק, בלי תוכן; נכנסת רק אם היא על חברה בתיק
 MOVER = re.compile(r"^why (is|are|did|does) [\w .&'-]{1,40} (stock|shares)\b", re.I)
 SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
@@ -102,13 +102,13 @@ SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hou
                      r"\bnewsletter\b|\bstock price,? news,? quote|\bquote (&|and) history\b", re.I)
 
 
-# גוף ראשון של הכותב — טור דעה; ציטוט של מישהו אחר (במירכאות או אחרי נקודתיים) — חדשות
+# גוף ראשון של הכותב — טור דעה; ציטוט של מישהו אחר במירכאות — חדשות (03.12.2026: נקודתיים לא פוטרות — "Correction: Here's the Plan I'm Following")
 FIRST_PERSON = re.compile(r"\bI['’](ll|d|m|ve)\b|\bI (will|would|am|think|bought|sold)\b")
 
 
 def relevant(title):
     """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
-    if OPINION.search(title) or (FIRST_PERSON.search(title) and not re.search(r"[\"“”:]", title)):
+    if OPINION.search(title) or (FIRST_PERSON.search(title) and not re.search(r"[\"“”]", title)):
         return False
     if (SERVICE.search(title) or MOVER.search(title)) and not any(p.lower() in title.lower() for p in PORT):
         return False
