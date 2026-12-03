@@ -83,6 +83,18 @@ if xl.get("pending"):
 if xl.get("rejected"):
     low(f"10 החדשות החמות: {len(xl['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 
+# חדשות בורסת תל אביב (data/hotnews_il.json) — אותן אזהרות, כולן משניות; קובץ חסר = עדיין לא נאסף
+if (ROOT / "data/hotnews_il.json").exists():
+    il = load("data/hotnews_il.json")
+    for d in il.get("days", [])[:3]:
+        if len(d.get("items", [])) < 10:
+            low(f"חדשות ישראל {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
+    xi = il.get("log") or {}
+    if xi.get("pending"):
+        low(f"חדשות ישראל: {xi['pending']} ידיעות בלי הסבר בעברית" + (" — " + "; ".join(xi.get("errors", []))[:200] if xi.get("errors") else ""))
+    if xi.get("rejected"):
+        low(f"חדשות ישראל: {len(xi['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
+
 nd = load("data/news_draft.json")
 if nd:
     lg = nd.get("log", {})

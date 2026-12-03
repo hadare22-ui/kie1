@@ -12,6 +12,10 @@ DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),  # Finance
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),  # Economy
           ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")]
+# שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
+IL_Q_HE = ["בורסת תל אביב", 'ת"א 35', 'ת"א 125', "מדד הבנקים", "בנק ישראל ריבית", "שוק ההון", "שקל דולר"]
+IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR shekel"]
+MARKET = "us"
 # רק האתרים שהוגדרו — מקור אחד לכל האתר: config/sources.json (כדי להוסיף אתר — משנים שם, לא כאן).
 _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "sources.json").read_text(encoding="utf-8"))
 ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
@@ -106,8 +110,17 @@ SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hou
 FIRST_PERSON = re.compile(r"\bI['’](ll|d|m|ve)\b|\bI (will|would|am|think|bought|sold)\b")
 
 
+# עברית (שוק ישראל): טורי דעה, שירות ותוכן שיווקי — שמרני
+HE_OPINION = re.compile(r"^(טור|דעה|פודקאסט|וידאו|צפו)\s*[:\-|]|המלצות השבוע|\bפודקאסט\b|תחזית השבוע", re.I)
+HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
+
+
 def relevant(title):
     """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
+    if HE_OPINION.search(title):
+        return False
+    if HE_SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
+        return False
     if OPINION.search(title) or (FIRST_PERSON.search(title) and not re.search(r"[\"“”]", title)):
         return False
     if (SERVICE.search(title) or MOVER.search(title)) and not any(p.lower() in title.lower() for p in PORT):
@@ -158,7 +171,27 @@ META_RX = re.compile(r"כותר(?:ת|ות)|תקציר|אין פירוט|אין �
                      r"כדאי לבחון|כדאי לשקול|לפני קבלת החלטות|מומלץ ל", re.I)  # הערות על המקורות, ניחושים ועצות
 
 
+def il_info():
+    """המניות של עמוד ישראל: סימול -> שם בעברית וסקטור (הסימול כמו בקישורי #il-<t>)."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    st = json.loads((root / "config/israel.json").read_text(encoding="utf-8"))["stocks"]
+    return {t: f'{v["he"]} ({t}, בורסת תל אביב) — {v.get("sector", "")}' for t, v in st.items()}
+
+
+def il_names():
+    root = pathlib.Path(__file__).resolve().parent.parent
+    return [v["he"] for v in json.loads((root / "config/israel.json").read_text(encoding="utf-8"))["stocks"].values()]
+
+
+def il_queries():
+    """שמות 16 החברות בשאילתות OR מקובצות (4 בכל שאילתה)."""
+    n = [f'"{x}"' if " " in x else x for x in il_names()]
+    return [" OR ".join(n[i:i + 4]) for i in range(0, len(n), 4)]
+
+
 def portfolio_info():
+    if MARKET == "il":
+        return il_info()
     root = pathlib.Path(__file__).resolve().parent.parent
     meta = json.loads((root / "content/site/meta.json").read_text(encoding="utf-8"))
     out = {}
@@ -322,7 +355,10 @@ def explain_news(items, keep):
                 "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
                 "  מניה שאין לה קשר ברור — אל תכלול אותה בכלל (לא לכתוב \"אין קשר ישיר\").\n"
                 "  ידיעה על קרן או מנהל שמופיעים ב\"מחזיקים גדולים\" של מניה (למשל ברקשייר ומייסדה) נוגעת למניה הזו.\n"
-                "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n"
+                + ("- level: \"עיקרי\" — נוגע ישירות לאחת מ-16 המניות הישראליות ברשימה או מזיז את כל השוק הישראלי (ריבית בנק ישראל, שקל, ת״א 35, מלחמה וביטחון, תקציב); \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לרשימה.\n"
+                   "הרשימה היא 16 מניות בבורסה בתל אביב (לא תיק אמריקאי). \"tickers\" — הסימולים כפי שברשימה.\n" if MARKET == "il" else
+                   "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n")
+                +
                 "שמות חברות בעברית כמקובל (אנבידיה, מיקרוסופט...). בקיצורים עבריים השתמש בגרשיים ״. בלי הערות על המקורות או על ההוראות.\n"
                 + ("תיקון: בניסיון הקודם נפסלו — " + "; ".join(f'{x["i"]}: {x["e"]}' for x in batch_errs) + "\n" if attempt and batch_errs else "")
                 + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"}.\n\n"
@@ -393,7 +429,10 @@ def explain_news(items, keep):
     return log
 
 
-def main(out="data/hotnews.json"):
+def main(out="data/hotnews.json", *flags):
+    global MARKET, PORT
+    if flags[:2] == ("--market", "il"):
+        MARKET = "il"; PORT = il_names()
     today = dt.datetime.now(TZ).date()
     days = [today - dt.timedelta(days=i) for i in range(10)]
     # ימים קודמים לא משתנים: נאספים מחדש רק היום ואתמול; השאר נשמרים מהקובץ הקיים (חוסך ~80% מהבקשות ומזמן הריצה).
@@ -407,14 +446,15 @@ def main(out="data/hotnews.json"):
     dirty = any(not relevant(i["title"]) or clean_title(i["title"]) != i["title"] for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
-    jobs = [(q, d, True) for d in fetch_days for q in Q_HE] + [(q, d, False) for d in fetch_days for q in Q_EN]
+    qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)
+    jobs = [(q, d, True) for d in fetch_days for q in qhe] + [(q, d, False) for d in fetch_days for q in qen]
     by_day = {d: [] for d in days}; fails = 0
     with ThreadPoolExecutor(8) as ex:
         for (q, d, he), res in zip(jobs, ex.map(lambda j: (lambda: gnews(*j)), jobs)):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
-    for src, url in DIRECT:
+    for src, url in (DIRECT[:1] if MARKET == "il" else DIRECT):
         try:
             for i in parse(get(url), src):
                 if i["t"].date() in by_day: by_day[i["t"].date()].append(i)
