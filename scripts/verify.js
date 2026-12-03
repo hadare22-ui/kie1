@@ -14,7 +14,7 @@ fs.writeFileSync('/tmp/dbv.html',html);
  const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','asia','europe','method','scenarios','bonds','present'];
  ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
  (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
- routes.push('israel','il-eslt','il-lumi','il-tase','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
+ routes.push('israel','il-eslt','il-lumi','il-tase','il-harl','il-teva','il-icl','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
  for(const c of S.companies) if(!(meta.portfolio||[]).includes(c.id)) {console.log('NOTE company not in portfolio:',c.id);}
  for(const t of meta.portfolio||[]){ if(!S.companies.find(c=>c.id===t)){bad++;console.log('MISSING companies/'+t);} if(!S.stocks.find(c=>c.id===t)){bad++;console.log('MISSING stocks/'+t);} }
  for(const w of [1300,390]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
