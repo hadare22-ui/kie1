@@ -81,7 +81,9 @@ def words(s):
 OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|put)\b|\bi want the\b|\bshould you buy\b|\bis (it|now)? ?(time|worth)|"
                      r"\bis [\w .&'-]{1,40} a buy\b|\bi'?d buy the dip\b|\bhistory says\b|\bbullish or bearish\b|\bgenerational buying\b|"
                      r"\bstocks? to buy\b|\bwhere i'?d put\b|\bwill be worth this much\b|\bthis will be [\w' ]{1,30} stock price\b|\bmillionaire\b|"
-                     r"\bforget the\b|\bincredible ai stock\b|\bhint:", re.I)
+                     r"\bforget the\b|\bincredible ai stock\b|\bhint:|\bcould be worth\b|\bif you(?:'d)? invested\b|\$[\d,.]+ invested in\b", re.I)
+# 03.12.2026: "Why is Future stock sliding today?" — תנועה של מניה מחוץ לתיק, בלי תוכן; נכנסת רק אם היא על חברה בתיק
+MOVER = re.compile(r"^why (is|are|did|does) [\w .&'-]{1,40} (stock|shares)\b", re.I)
 SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
                      r"\bcall (highlights|summary|transcript)\b|transcript:|said on its .{0,20}earnings call|since last earnings report|"
                      r"\bnewsletter\b", re.I)
@@ -91,7 +93,7 @@ def relevant(title):
     """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
     if OPINION.search(title):
         return False
-    if SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
+    if (SERVICE.search(title) or MOVER.search(title)) and not any(p.lower() in title.lower() for p in PORT):
         return False
     return True
 
@@ -133,7 +135,7 @@ def top10(items):
 
 LEVELS = ("עיקרי", "משני", "כללי")
 EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level", "xv")
-XV = 4  # גרסת ההסבר. 3: מחזיקים גדולים, כל מניות התיק נסחרות, בלי עצות. 4: כותרות מסקרנות — בלי לנחש את התוכן המוסתר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
+XV = 5  # 5 (03.12.2026): בדיקה שנייה של תרגום הכותרת (שם "אליס" תורגם "אלכס", "2 Words" תורגם "שני משפטים"); מניה בלי קשר לא מסומנת. גרסת ההסבר. 3: מחזיקים גדולים, כל מניות התיק נסחרות, בלי עצות. 4: כותרות מסקרנות — בלי לנחש את התוכן המוסתר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
 # הערות על המקורות או ניחושים — אסורים באתר (מראה רשמי): הגולש לא צריך לדעת מאיפה ההסבר נבנה
 META_RX = re.compile(r"כותר(?:ת|ות)|תקציר|אין פירוט|אין פרטים|לא פורט|אין מידע|לא צוין|לא ברור|כנראה|ככל הנראה|מקורות|דיווחים שנאספו|לפי הכותר|headline|"
                      r"כדאי לבחון|כדאי לשקול|לפני קבלת החלטות|מומלץ ל", re.I)  # הערות על המקורות, ניחושים ועצות
@@ -162,6 +164,15 @@ def portfolio_info():
     return out
 
 
+# מניה שההסבר עצמו אומר שאין לה קשר — לא מסומנת (03.12.2026: אמזון סומנה עם "אין בכותרות קשר ישיר לאמזון")
+NOLINK = re.compile(r"אין[^.]{0,25}קשר|ללא קשר|לא קשור|אינ[הו] קשור|לא נוגע|אינ[הו] נוגע|אין[^.]{0,15}השפעה")
+
+
+def title_numbers(title):
+    """המספרים בכותרת באנגלית (בלי פסיקים) — כולם חייבים להופיע בספרות גם בכותרת בעברית."""
+    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", title)}
+
+
 def check_explained(o, it, port):
     """בדיקה בקוד לכל הסבר: עברית; כל מספר מופיע במקורות (כותרות ותקצירים); מניות רק מהתיק; רמה תקינה; בלי ביטויים אסורים."""
     from auto_brief import unknown_numbers, FORBIDDEN
@@ -188,13 +199,46 @@ def check_explained(o, it, port):
     for x in o.get("tickers") or []:
         t = str((x or {}).get("t", "")).upper()
         how = str((x or {}).get("how", "")).strip()[:160]
-        if t in port and how and not unknown_numbers(how, src):
+        if t in port and how and not unknown_numbers(how, src) and not NOLINK.search(how):
             tickers.append({"t": t, "how": how})
     if level == "עיקרי" and not tickers:
         errs.append("עיקרי בלי מניה מהתיק")
+    lost = [] if it.get("he") else sorted(title_numbers(it["title"]) - title_numbers(title_he))
+    if lost:
+        errs.append(f"מספר מהכותרת חסר בתרגום (צריך בספרות): {lost[:3]}")
     title_ok = bool(re.search(r"[\u0590-\u05FF]", title_he)) and not unknown_numbers(title_he, src) and len(title_he) <= 220 \
-        and not (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he)
+        and not (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he) and not lost
     return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV, "title_ok": title_ok}
+
+
+def verify_titles(pairs, model, key, ask, parse_json, log):
+    """בודק שני: לכל ידיעה — האם הכותרת בעברית אומרת את מה שאומרת הכותרת באנגלית, ותואמת ל-what. מחזיר {i: סיבה} לפסולות."""
+    if not pairs:
+        return {}
+    prompt = ("אתה בודק תרגומים באתר חדשות כלכליות. לכל ידיעה: כותרת מקור באנגלית, הכותרת בעברית והתיאור בעברית.\n"
+              "סמן רק טעות ממשית: שם אדם או חברה שגוי, מגדר שגוי, מספר שגוי או חסר, משמעות שהשתנתה (מי עשה מה למי), "
+              "או סתירה בין הכותרת בעברית לתיאור. ניסוח חופשי ותרגום עיתונאי — תקינים.\n"
+              "החזר JSON בלבד: רשימה של {\"i\", \"problem\"} רק לידיעות עם טעות (רשימה ריקה אם הכול תקין).\n\n"
+              + json.dumps([{"i": k, "title": it["title"], "title_he": it.get("title_he"), "what": it.get("what")} for k, it in pairs], ensure_ascii=False))
+    try:
+        res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
+        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+        if isinstance(out, dict):
+            out = next((v for v in out.values() if isinstance(v, list)), [])
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"בדיקת תרגום: {str(e)[:200]}")
+        return {}
+    ids = {k for k, _ in pairs}
+    bad = {}
+    for o in out if isinstance(out, list) else []:
+        try:
+            k = int((o or {}).get("i"))
+        except (TypeError, ValueError):
+            continue
+        prob = str((o or {}).get("problem") or "").strip()
+        if k in ids and prob:
+            bad[k] = prob[:120]
+    return bad
 
 
 def explain_news(items, keep):
@@ -236,7 +280,8 @@ def explain_news(items, keep):
             prompt = (
                 "אתה עורך חדשות כלכליות באתר מחקר בעברית. לכל ידיעה קיבלת את הכותרת, כותרות של אתרים נוספים שדיווחו עליה ותקצירים אם יש.\n"
                 "כתוב לכל ידיעה:\n"
-                "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו).\n"
+                "- title_he: כותרת בעברית עיתונאית, נאמנה למקור (אם המקור בעברית — העתק אותו). מספרים — בספרות, כמו במקור (\"2 Words\" → \"2 מילים\").\n"
+                "  שמות אנשים — תעתיק מדויק של השם במקור (Alice → אליס), באותו מגדר, וזהה בכותרת ובהסבר.\n"
                 "- what: מה דווח — משפט או שניים, רק ממה שמופיע בכותרות ובתקצירים. בלי פרטים, שמות או מספרים שלא מופיעים בהם.\n"
                 "  כתוב כמו כתב: על האירוע עצמו. אסור להזכיר כותרות, תקצירים, מקורות או חוסר בפרטים, ואסור לנחש (\"כנראה\").\n"
                 "  ביטוי עמום (למשל \"11 for 11\") — אל תפרש; כתוב רק מה שוודאי. כותרות נוספות שאינן בבירור אותו אירוע — התעלם מהן.\n"
@@ -246,6 +291,7 @@ def explain_news(items, keep):
                 "- why: ההשלכות — למה זה חשוב למשקיעים ולשוק, משפט או שניים. זה ניתוח: בלי מספרים חדשים, בלי המלצות ובלי עצות (\"כדאי לבחון\").\n"
                 "  כל המניות בתיק נסחרות בבורסה (גם אנתרופיק) — אל תתאר אף אחת מהן כחברה פרטית.\n"
                 "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
+                "  מניה שאין לה קשר ברור — אל תכלול אותה בכלל (לא לכתוב \"אין קשר ישיר\").\n"
                 "  ידיעה על קרן או מנהל שמופיעים ב\"מחזיקים גדולים\" של מניה (למשל ברקשייר ומייסדה) נוגעת למניה הזו.\n"
                 "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n"
                 "שמות חברות בעברית כמקובל (אנבידיה, מיקרוסופט...). בקיצורים עבריים השתמש בגרשיים ״. בלי הערות על המקורות או על ההוראות.\n"
@@ -264,6 +310,7 @@ def explain_news(items, keep):
             except Exception as e:  # noqa: BLE001
                 log["errors"].append(f"מודל: {str(e)[:200]}")
                 continue
+            accepted = []
             for o in out if isinstance(out, list) else []:
                 try:
                     it = batch[int(o.get("i"))]
@@ -283,7 +330,18 @@ def explain_news(items, keep):
                 for f in EXPLAIN_FIELDS:
                     it[f] = val[f]
                 it.pop("xt", None)
-                log["explained"] += 1
+                accepted.append(int(o.get("i")))
+            # בדיקה שנייה (עורך נוסף): הכותרת בעברית נאמנה לכותרת באנגלית ותואמת להסבר — שם, מגדר, מספר, משמעות
+            for k, why in verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he")], model, key, ask, parse_json, log).items():
+                it = batch[k]
+                batch_errs.append({"i": k, "e": f"תרגום הכותרת לא נאמן: {why}"})
+                for f in EXPLAIN_FIELDS:
+                    it.pop(f, None)
+                accepted.remove(k)
+                if attempt:
+                    log["rejected"].append(f'{it["title"][:60]}: תרגום הכותרת לא נאמן ({why})')
+                    it["xt"] = tries.get(it["link"], 0) + 1
+            log["explained"] += len(accepted)
 
     # ארבע קבוצות במקביל — הריצה הראשונה (100 ידיעות) נגמרת בכשתי דקות, בתוך מגבלת הזמן של תהליך החדשות
     with ThreadPoolExecutor(4) as ex:
