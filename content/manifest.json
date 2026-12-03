@@ -140,9 +140,38 @@
   "n2026113099"
  ],
  "il": [
-  "TASE"
+  "AZRG",
+  "CLIS",
+  "DSCT",
+  "ESLT",
+  "FIBI",
+  "HARL",
+  "ICL",
+  "LUMI",
+  "MGDL",
+  "MZTF",
+  "NICE",
+  "NWMD",
+  "PHOE",
+  "POLI",
+  "TASE",
+  "TEVA"
  ],
  "il_stocks": [
-  "TASE"
+  "AZRG",
+  "CLIS",
+  "DSCT",
+  "ESLT",
+  "FIBI",
+  "HARL",
+  "LUMI",
+  "MGDL",
+  "MZTF",
+  "NICE",
+  "NWMD",
+  "PHOE",
+  "POLI",
+  "TASE",
+  "TEVA"
  ]
 }
