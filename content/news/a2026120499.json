@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "-",
+  "NVDA": "-",
+  "AVGO": "-",
+  "ANT": "±"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), מיקרוסופט (MSFT) ואלפבית (GOOG) נחשפות לחשש מהאטה בביקוש להשקעות AI.",
+ "k": 2026120499,
+ "macro": "הספקות לגבי תשואות ה-AI משפיעים על מדדי המניות הרחבים.",
+ "src": "Investing.com",
+ "sum": "חוזי נאסד״ק ירדו לאחר דיווח שלפיו קצב ההכנסות של OpenAI נעצר, מה שהחזיר חששות מהחזר ההשקעה בבינה מלאכותית.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "NVDA",
+  "AVGO",
+  "ANT"
+ ],
+ "title": "חוזי נאסד״ק יורדים לאחר דיווח על OpenAI שמעורר ספקות בתשואות ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbkdWWk5vYXpUX1JpMUpLZktmRVhrdW4wTjZrZEFDTXdnMmNVc0pnTXBjMXF6SG0yVkZoWlhUVDdtM0ZsVC1hazBRd0pXRXdKWE9IR0pXQVJ1M1BYWmZYYVZKSVpFZnN1T2J0Y2xfaVhTcGctbHd1dGNfUGVYeHhPRDFtYTcxNlAyeHJfS2owVVFsdFA0TnFMR1l4aGxYWVNuckdTR3pZTmpvN1pKelY0cHZvSVJSU0JCelFGRlNKSHd5Yi1VdVltVDB3?oc=5",
+ "auto": true
+}
