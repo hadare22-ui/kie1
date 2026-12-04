@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "±",
+  "ANT": "±",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "מיקרוסופט, אלפבית ואנתרופיק בתיק מושפעות מהדאגה לביקוש לשירותי AI; CoreWeave ו-Nebius נחשפות לחולשה בשוק הניאו-ענן.",
+ "k": 2026120488,
+ "macro": "הספק לגבי היקף הביקוש לבינה מלאכותית ולאפשרויות המימון של חברות ה-AI הגדולות מעיב על מניות התשתית.",
+ "src": "TradingView",
+ "sum": "לפי דיווחים, קצב ההכנסות של OpenAI הפסיק לצמוח, וחברות הניאו-ענן ספגו ירידות חדות בעקבות הדיווח של WSJ על חולשה ברבעון הרביעי. מניית מיקרוסופט נסחרה ב-1.98%- והמניות הקשורות לענן ב-AI נפגעו.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "דיווח: קצב ההכנסות של OpenAI הפסיק לצמוח, והלחץ לקראת ההנפקה גובר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kY19rckR5Wk80VUZDV08xWU9ZczI2eTViM24xbnNuZG9CODRWRGk4THBXOUo5MUhodmVHbDh3X1BneXJrQVo5SFFocUJTNUduSlF0WWd2VWNiSlFsMkhhMWlsWm5ENFBlQUE?oc=5",
+ "auto": true
+}
