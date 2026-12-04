@@ -7,7 +7,7 @@ const S={};for(const c of ['site','companies','stocks','news','il','il_stocks'])
 const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
 const DD=require('path').join(dir,'..','data'),DJ=f=>{try{return JSON.parse(fs.readFileSync(DD+'/'+f,'utf8'));}catch(e){return null;}};
-const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json')};
+const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{})};
 const html='<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync(shell,'utf8')+'</body></html>';
 fs.writeFileSync('/tmp/dbv.html',html);
 (async()=>{const b=await chromium.launch();let bad=0;

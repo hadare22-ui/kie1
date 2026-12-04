@@ -1078,3 +1078,76 @@ class CompanyWeeklyIL(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewsAiIL(unittest.TestCase):
+    """חדשות ישראל ל-16 המניות (data/company_news_il.json) וסיכום יומי; בלי רשת ובלי מודל."""
+    NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.na = load_module("news_ai")
+        self.na.IL = dt.timezone.utc
+
+    def _x(self, title, src="גלובס", days=1, desc="", link=None):
+        return {"title": title, "link": link or "https://e.co/" + str(abs(hash(title))), "src": src,
+                "t": self.NOW - dt.timedelta(days=days), "desc": desc}
+
+    def test_il_news_filtered_by_alias(self):
+        res = [self._x("בנק לאומי מדווח על רווח גבוה"), self._x("תחזית מזג האוויר לשבוע"),
+               self._x("דוחות הבנקים", desc="הרווח של Bank Leumi עלה"),
+               self._x("בנק לאומי בכותרת ישנה", days=20), self._x("בנק לאומי במקור לא מאושר", src="blog-xyz-unknown")]
+        items = self.na.collect_il(self.NOW, fetch=lambda q: res)
+        lumi = [x for x in items.values() if x["t"] == "LUMI"]
+        self.assertEqual(sorted(x["title"] for x in lumi), ["בנק לאומי מדווח על רווח גבוה", "דוחות הבנקים"])
+        self.assertTrue(all(x["kind"] == "direct" and x["date"] == "03.12.2026" for x in lumi))
+        self.assertFalse(any("מזג" in x["title"] for x in items.values()))
+        cn = self.na.company_news(items, {}, self.NOW)
+        self.assertEqual(len(cn["LUMI"]["direct"]), 2)
+        self.assertEqual(cn["LUMI"]["related"], [])
+
+    def test_il_failure_is_contained(self):
+        def boom(q):
+            raise RuntimeError("net")
+        self.assertEqual(self.na.collect_il(self.NOW, fetch=boom), {})
+
+    def test_portfolio_company_news_unchanged(self):
+        items = {"a": {"id": "a", "t": "AAPL", "kind": "direct", "via": "", "rel": "", "date": "03.12.2026", "title": "T", "src": "S", "link": "L"},
+                 "b": {"id": "b", "t": "AAPL", "kind": "related", "via": "q", "rel": "r", "date": "03.12.2026", "title": "U", "src": "S", "link": "M"}}
+        cache = {"a": {"he": "כותרת", "why": "למה", "tone": "pos", "impact": 3}, "b": {"impact": 0}}
+        cn = self.na.company_news(items, cache, self.NOW)
+        self.assertEqual(cn, {"AAPL": {"direct": [["03.12.2026", "כותרת", "למה", "pos", 3, "S", "L", "", "T", ""]], "related": []}})
+
+
+class CompanyWeeklyILDaily(unittest.TestCase):
+    NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        self.cw = load_module("company_weekly")
+
+    def _run(self, generated, errors=()):
+        import tempfile
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "data").mkdir()
+        (d / "data/company_weekly_il.json").write_text(json.dumps({"generated": generated.isoformat(), "texts": {}, "errors": list(errors)}), encoding="utf-8")
+        calls = []
+        with mock.patch.object(self.cw, "ROOT", d), mock.patch.object(self.cw, "OUT_IL", d / "data/company_weekly_il.json"), \
+             mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), \
+             mock.patch.object(self.cw, "write_one", side_effect=lambda t, F, key, model, tmpl=None: calls.append(t) or (t, "x" * 80, None)):
+            self.cw.load = lambda p, d_=None: ({"tickers": {"LUMI": {"px": {"last": 1.0}}}} if p == "data/israel.json" else
+                                              {"stocks": {"LUMI": {}}} if p == "config/israel.json" else
+                                              json.loads((d / p).read_text(encoding="utf-8")) if (d / p).exists() else {})
+            self.cw.main_il(mock.Mock(force=False), self.NOW)
+        return calls
+
+    def test_stale_refreshes_fresh_skips(self):
+        self.assertEqual(self._run(self.NOW - dt.timedelta(hours=9)), ["LUMI"])   # 23:30 -> 08:35
+        self.assertEqual(self._run(self.NOW - dt.timedelta(hours=15)), ["LUMI"])  # 08:35 -> 23:30
+        self.assertEqual(self._run(self.NOW - dt.timedelta(hours=2)), [])
+        self.assertEqual(self._run(self.NOW - dt.timedelta(hours=2), ["LUMI: rejected"]), ["LUMI"])  # ניסיון חוזר לפסולות
+
+    def test_il_facts_use_two_days_and_company_news(self):
+        cn = {"LUMI": {"direct": [["03.12.2026", "כותרת עסקה", "פירוט", "pos", 2, "גלובס", "L", "", "T", ""],
+                                  ["25.11.2026", "ישנה", "", "neu", 1, "גלובס", "L2", "", "T", ""]]}}
+        F = self.cw.il_facts_for("LUMI", self.NOW, {"px": {"last": 10.0, "w": 9.0}}, {"he": "לאומי"}, [], cn)
+        self.assertEqual([n["title"] for n in F["news"]], ["כותרת עסקה"])
