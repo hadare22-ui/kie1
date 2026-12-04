@@ -23,7 +23,7 @@ ROOT = HERE.parent
 import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
 from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
 
-XV = 2  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 2: בלי הערות על המקור, בדיקה שנייה מתונה (error true/false), בלי בדיקת מספרי כותרת, כלל ביניים, מניות סקטוריאליות נשארות
+XV = 3  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 2: בלי הערות על המקור, בדיקה שנייה מתונה (error true/false), בלי בדיקת מספרי כותרת, כלל ביניים, מניות סקטוריאליות נשארות
 STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
 LEVELS = ("עיקרי", "משני", "כללי")
 DATE_KINDS = {"comments": "הגשת הערות עד", "effective": "כניסה לתוקף", "decision": "מועד החלטה", "other": "מועד"}
@@ -294,7 +294,7 @@ def check_explained(o, it, roles):
     """(שגיאות, תוצאה). o = תשובת המודל לפריט. כל שגיאה פוסלת את הפריט."""
     errs, src = [], src_blob(it)
     title_he, what = str(o.get("title_he", "")).strip(), str(o.get("what", "")).strip()
-    if not re.search(r"[֐-׿]", title_he + what):
+    if not re.search(r"[֐-׿]", title_he) or not re.search(r"[֐-׿]", what):  # 04.12.2026: כותרות נשארו באנגלית
         errs.append("לא בעברית")
     if not (6 <= len(title_he) <= 240) or not (10 <= len(what) <= 600):
         errs.append("אורך לא תקין")
@@ -341,6 +341,8 @@ def check_explained(o, it, roles):
         if not date_in_text(v, src):
             continue  # תאריך שלא במקור — לא מוצג (המודל לא ניחש בהצלחה); הפריט עצמו לא נפסל
         have.add(v); dates.append({"k": k, "d": v})
+    if level == "עיקרי" and not impact and not it.get("map"):  # בלי מניה ברשימה — רקע כללי, לא "עיקרי"
+        level = "כללי"
     return errs, {"title_he": title_he, "what": what, "status": status, "dates": dates, "impact": impact, "level": level}
 
 
