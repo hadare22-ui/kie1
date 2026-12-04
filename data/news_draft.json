@@ -1,62 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-04T19:24+02:00",
+  "generated": "2026-12-04T20:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3011,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3742,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2369,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3263,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24994,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1196,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: מניית CoreWeave מזנקת בעקבות הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items": 366,
+  "items": 382,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -75,40 +24,9 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 1,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "מאקרו",
-   "d": "04.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "AVGO": "-",
-    "CRWV": "-",
-    "NBIS": "-",
-    "GOOG": "-",
-    "ANT": "-",
-    "NVDA": "-"
-   },
-   "impact": "מיקרוסופט, ברודקום, CoreWeave, נביוס, אלפבית ואנתרופיק נחשפות ללחץ המכירות בשוק הטכנולוגיה; אנבידיה במרכז החשש.",
-   "k": 2026120532,
-   "macro": "חששות לגבי תשואות ההשקעה בתשתיות AI חוזרים להשפיע על מדדי המניות הכלליים.",
-   "src": "Reuters",
-   "sum": "המניות בוול סטריט ירדו לאחר שאנבידיה ו-OpenAI עוררו חששות חדשים מהכלכלה של מודלי ה-AI. מניות ה-AI הובילו את הירידה, עם מכירות במניות ענן ושבבים.",
-   "t": [
-    "MSFT",
-    "AVGO",
-    "CRWV",
-    "NBIS",
-    "GOOG",
-    "ANT",
-    "NVDA"
-   ],
-   "title": "וול סטריט יורדת בעקבות חשש חדש מכלכלת ה-AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMFVHUFdSNmhZQVNvd1lJYjhxTGFnbVFLMmtNNWpyUjlkeEpzd2xkMjFRZERaaEs1LU44WjByYjM2cW1Ncm5WSDBSQllOZWNhbUpDRV9NcndqMHlIQmJyamQweWpCVmVkZmtWeFItemVLWmtjT1BtaDFTaERWT28yX1BuYUR5NU4tR09DbGQ1X05OelAzVXR2dkhKV0IxdEEwS3dJNEdLaw?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
