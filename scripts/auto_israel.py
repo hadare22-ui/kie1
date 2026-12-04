@@ -77,7 +77,8 @@ def build_facts(now=None):
         idx[k] = {a: b for a, b in e.items() if b is not None}
     F["indices"] = idx
     fx = (load("data/fx.json") or {}).get("items") or {}
-    F["fx"] = {k: {"date": o.get("date"), "last": r(o["px"].get("last")), "d1_pct": r(o["px"].get("d1")), "w52": o.get("w52")}
+    F["fx"] = {k: {"date": o.get("date"), "last": r(o["px"].get("last")), "d1_pct": r(o["px"].get("d1")),
+                   "week_pct": r(pct(o["px"].get("last"), o["px"].get("w"))), "month_pct": r(pct(o["px"].get("last"), o["px"].get("m"))), "w52": o.get("w52")}
                for k, o in fx.items() if k in ("USDILS", "EURUSD") and o.get("px")}
     il = (load("data/israel.json") or {}).get("tickers") or {}
     stocks = []
@@ -130,9 +131,12 @@ def plain(html):
 
 def shekel_errors(t, F):
     """'השקל מתחזק' כשהדולר-שקל עלה (או 'נחלש' כשירד) — סתירה. 03.12.2026: הכותרת אמרה 'השקל מתחזק' כשהשער עלה מ-3.258 ל-3.27."""
-    d = ((F.get("fx") or {}).get("USDILS") or {}).get("d1_pct")
-    if not isinstance(d, (int, float)) or d == 0:
+    fx = (F.get("fx") or {}).get("USDILS") or {}
+    ch = [v for v in (fx.get("d1_pct"), fx.get("week_pct"), fx.get("month_pct")) if isinstance(v, (int, float))]
+    # סתירה רק כשכל הטווחים (יום, שבוע, חודש) באותו כיוון — "השקל מתחזק" כמגמה נכון גם ביום של עלייה קטנה בשער
+    if not ch or not (all(v > 0 for v in ch) or all(v < 0 for v in ch)):
         return []
+    d = ch[0]
     strong = re.search(r"השקל\s+(מתחזק|התחזק|מתחזקת|בהתחזקות)|התחזקות\s+(של\s+)?השקל", t)
     weak = re.search(r"השקל\s+(נחלש|נחלשת|נחלשה|נחלשים)|היחלשות\s+(של\s+)?השקל", t)
     if d > 0 and strong:
@@ -233,8 +237,10 @@ def run(model, key, F, now, fake=None):
                 "src": "נכתב אוטומטית מנתוני האתר; כל המספרים נבדקו מול הנתונים", "log": log}, log
     log["source"] = "kept-previous"
     log["rejected"] = "; ".join(e for a in log["attempts"] for e in a["errors"])[:600]
-    old = load("data/israel_review.json")
-    res = dict(old) if old.get("sections") else {"generated": None, "asof": None, "headline": "", "sections": [], "src": ""}
+    old = load("data/israel_review.json") or {}
+    # הסקירה הקודמת נשארת רק אם היא עדיין עוברת את כל הבדיקות (כללים חדשים חלים גם עליה); אחרת — בלי סקירה
+    keep = old.get("sections") and not validate({"headline": old.get("headline", ""), "sections": old.get("sections")}, F)
+    res = dict(old) if keep else {"generated": None, "asof": None, "headline": "", "sections": [], "src": ""}
     res["log"] = log
     return res, log
 

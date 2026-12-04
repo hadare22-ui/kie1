@@ -937,6 +937,7 @@ class AutoIsrael(unittest.TestCase):
 
     def test_shekel_direction_and_week_wording(self):
         ai = load_module("auto_israel")
+        self.assertEqual(ai.shekel_errors("השקל מתחזק", {"fx": {"USDILS": {"d1_pct": 0.37, "week_pct": -0.5}}}), [])  # מגמה שבועית — מותר
         F = {"fx": {"USDILS": {"d1_pct": 0.37}}}
         self.assertTrue(ai.shekel_errors("הריבית יורדת והשקל מתחזק", F))
         self.assertEqual(ai.shekel_errors("השקל נחלש מעט מול הדולר", F), [])
@@ -1002,14 +1003,19 @@ class AutoIsrael(unittest.TestCase):
 
     def test_failure_keeps_previous(self):
         d = self.tmp_root()
-        old = {"generated": "2026-12-03T09:00", "asof": "02.12.2026", "headline": "ישנה", "sections": [{"id": "macro", "title": "t", "html": "<p>a</p>"}], "src": "s"}
+        old = dict(json.loads(json.dumps(self.good, ensure_ascii=False)), generated="2026-12-03T09:00", asof="02.12.2026", src="s")
         (d / "data/israel_review.json").write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
         bad = json.loads(json.dumps(self.good, ensure_ascii=False))
         bad["headline"] = "קצר"
         with mock.patch.object(self.ai.B, "ROOT", d):
             res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
-        self.assertEqual((res["headline"], res["generated"], log["source"]), ("ישנה", "2026-12-03T09:00", "kept-previous"))
+        self.assertEqual((res["headline"], res["generated"], log["source"]), (self.good["headline"], "2026-12-03T09:00", "kept-previous"))
         self.assertIn("כותרת", res["log"]["rejected"])
+        # סקירה קודמת שכבר לא עוברת את הבדיקות — לא נשארת
+        (d / "data/israel_review.json").write_text(json.dumps(dict(old, headline="ישנה"), ensure_ascii=False), encoding="utf-8")
+        with mock.patch.object(self.ai.B, "ROOT", d):
+            res, _ = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
+        self.assertEqual(res["sections"], [])
 
     def test_no_key_writes_nothing(self):
         d = self.tmp_root()
