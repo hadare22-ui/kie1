@@ -23,14 +23,17 @@ ROOT = HERE.parent
 import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
 from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
 
-XV = 1  # גרסת ההסבר — העלאה מסבירה מחדש הכול
-STATUSES = ("הצעה", "כלל סופי", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
+XV = 2  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 2: בלי הערות על המקור, בדיקה שנייה מתונה (error true/false), בלי בדיקת מספרי כותרת, כלל ביניים, מניות סקטוריאליות נשארות
+STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
 LEVELS = ("עיקרי", "משני", "כללי")
 DATE_KINDS = {"comments": "הגשת הערות עד", "effective": "כניסה לתוקף", "decision": "מועד החלטה", "other": "מועד"}
 FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_FIELDS = ["title", "type", "abstract", "publication_date", "effective_on", "comments_close_on", "html_url", "agencies", "dates", "document_number"]
 BATCH = 6
 NOLINK = cn.NOLINK
+# הערות על המקור / הסתייגויות ("המקור אינו מפרט") — אסורות בכל טקסט שעולה לאתר; בהשפעה על מניה הן מסירות את המניה
+META_REG = re.compile(r"המקור|בכותרת|לפי הכותר|כותר(?:ת|ות)\b|אינו מפרט|אינה מפרטת|לא מפרט|לא מפורט|אינו מפורט|אינה מפורטת|אינו מציין|אינה מציינת|לא מציין|לא צוין|"
+                      r"אינו מצוין|לא נאמר|אינו ברור|לא ברור|אין פירוט|אין בו|אין בה|לא ידוע|לא ניתן לדעת|לא נכתב|אין מידע|אינו כולל פרט", re.I)
 UA = {"User-Agent": f"kie1 personal research {os.environ.get('SEC_CONTACT') or 'hadare22-ui@users.noreply.github.com'}", "Accept-Encoding": "identity"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -115,7 +118,9 @@ def collect(cfg, today, fetch_fn=fetch):
         jobs.append(("fr", "us", "term:" + t, lambda u=fr_url(cfg, since_o, term=t): fetch_fn(u)))
     for m, mc in cfg["markets"].items():
         for r in mc.get("rss", []):
-            jobs.append(("rss", m, r["name"], lambda r=r: fetch_fn(r["url"])))
+            for pg in range(r.get("pages", 1)):  # פיד עם עמודים (הנציבות: 100 פריטים בעמוד ≈ 3 ימים)
+                u = r["url"] + (f"&pagenumber={pg}" if r.get("pages") else "")
+                jobs.append(("rss", m, r["name"], lambda u=u: fetch_fn(u)))
         for q in mc.get("queries", []):
             jobs.append(("news", m, q, None))
     items, errors = [], []
@@ -182,13 +187,25 @@ def excluded(it, cfg):
     return False
 
 
+_IL_ALIASES = None
+
+
+def il_aliases():
+    """כינויי מניות ישראל מ-config/israel.json (בלי השם הקצר החד-הברתי שעלול להיות מילה רגילה: "הראל", "טבע")."""
+    global _IL_ALIASES
+    if _IL_ALIASES is None:
+        st = json.loads((ROOT / "config" / "israel.json").read_text(encoding="utf-8"))["stocks"]
+        _IL_ALIASES = {t: [a for a in v.get("aliases", []) if a != v.get("he")] for t, v in st.items()}
+    return _IL_ALIASES
+
+
 def map_tickers(it, cfg):
     """{טיקר: [נושאים]} לפי כללי ה-config בלבד. אזכור שם חברה לבדו מספיק רק אם בפריט גם סימן רגולטורי (reg_signal)."""
     found = {}
     sig = _hit(cfg.get("reg_signal", "."), it["text"])
     for t, tc in cfg["tickers"].items():
         why = [tid for tid in tc.get("topics", []) if tid in cfg["topics"] and topic_hit(cfg["topics"][tid], it)]
-        if sig and any(cn.alias_hit(it["text"], n) for n in tc.get("names", [])):
+        if sig and any(cn.alias_hit(it["text"], n) for n in tc.get("names", []) + il_aliases().get(t, [])):
             why.append("name")
         if why:
             found[t] = why
@@ -204,10 +221,15 @@ def is_wide(it, cfg):
     return any(_hit(w, it["text"]) for w in mc.get("wide", []))
 
 
+INTERIM = re.compile(r"interim final rule|interim rule", re.I)
+
+
 def default_status(it, today):
     if it["kind"] == "Proposed Rule":
         return "הצעה"
     if it["kind"] == "Rule":
+        if INTERIM.search(it["text"]):
+            return "כלל ביניים"
         e = it["fr"].get("effective")
         return "בתוקף" if e and e <= today.isoformat() else "כלל סופי"
     return "הודעה"
@@ -274,34 +296,36 @@ def check_explained(o, it, roles):
     title_he, what = str(o.get("title_he", "")).strip(), str(o.get("what", "")).strip()
     if not re.search(r"[֐-׿]", title_he + what):
         errs.append("לא בעברית")
-    if not (6 <= len(title_he) <= 200) or not (10 <= len(what) <= 420):
+    if not (6 <= len(title_he) <= 240) or not (10 <= len(what) <= 600):
         errs.append("אורך לא תקין")
     imp_in = o.get("impact") if isinstance(o.get("impact"), dict) else {}
+    dropped_t = {str(x).upper() for x in (o.get("drop") or []) if isinstance(x, str)}
     impact = {}
     for t, v in imp_in.items():
         t = str(t).upper()
         v = str(v or "").strip()
         if t not in it["map"]:  # המודל לא מוסיף מניות — מניה מחוץ למיפוי הקוד נזרקת
             continue
-        if not v or NOLINK.search(v):
-            continue  # "אין קשר" — המניה מוסרת
-        impact[t] = v[:300]
+        if t in dropped_t or NOLINK.search(v) or META_REG.search(v) or cn.META_RX.search(v) or any(f in v.lower() for f in FORBIDDEN):
+            impact.pop(t, None); dropped_t.add(t)
+            continue  # "אין קשר" / הסתייגות על המקור — המניה מוסרת, לא מנוסחת בעקיפין
+        impact[t] = v[:400]
+    for t in it["map"]:  # מניה שהמודל לא הזכיר ולא הוריד — נשארת בלי משפט השפעה (מיפוי הקוד סקטוריאלי); רק "drop" מפורש מסיר
+        if t not in dropped_t and t not in impact:
+            impact[t] = ""
     alltext = " ".join([title_he, what] + list(impact.values()))
     bad = unknown_numbers(alltext, src)
     if bad:
         errs.append(f"מספרים שלא במקור: {bad[:4]}")
-    lost = sorted(cn.title_numbers(it["title"]) - cn.title_numbers(title_he))
-    if lost:
-        errs.append(f"מספר מהכותרת חסר בתרגום: {lost[:3]}")
     if any(f in alltext.lower() for f in FORBIDDEN):
         errs.append("ביטוי אסור")
-    m = cn.META_RX.search(what + " " + " ".join(impact.values()))
+    m = META_REG.search(title_he + " " + what) or cn.META_RX.search(what + " " + " ".join(impact.values()))
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
     status = o.get("status")
     if status not in STATUSES:
         errs.append("סטטוס לא תקין")
-    if it["kind"] in ("Proposed Rule", "Rule"):
+    if it["kind"] in ("Proposed Rule", "Rule") or (it["status"] == "כלל ביניים"):
         status = it["status"]  # סוג המסמך הרשמי קובע
     level = o.get("level")
     if level not in LEVELS:
@@ -315,27 +339,27 @@ def check_explained(o, it, roles):
         if v in have:
             continue
         if not date_in_text(v, src):
-            errs.append(f"תאריך שלא במקור: {v}")
-            continue
+            continue  # תאריך שלא במקור — לא מוצג (המודל לא ניחש בהצלחה); הפריט עצמו לא נפסל
         have.add(v); dates.append({"k": k, "d": v})
     return errs, {"title_he": title_he, "what": what, "status": status, "dates": dates, "impact": impact, "level": level}
 
 
 def verify_reg(pairs, model, key, log):
-    """בדיקה שנייה (קריאה נפרדת): האם הטקסט בעברית נאמן למקור. מחזיר {i: סיבה} לפסולים, או None אם הבדיקה נכשלה."""
+    """בדיקה שנייה (קריאה נפרדת): התאמה עובדתית בלבד. מחזיר {i: סיבה} רק כש-error=true, או None אם הבדיקה נכשלה."""
     if not pairs:
         return {}
-    prompt = ("אתה בודק נאמנות של הסברים בעברית על רגולציה למקור באנגלית (כותרת + תקציר/טקסט). לכל פריט: source (המקור), וההסבר בעברית: title_he, what, status, dates, impact.\n"
-              "סמן רק טעות ממשית: טענה, מספר, תאריך, שם גוף או חברה שאינם במקור או הפוכים ממנו; סטטוס שמטעה (למשל 'כלל סופי' על הצעה); "
-              "השפעה על חברה שהמקור לא תומך בה; ניחוש שמוצג כעובדה. ניסוח חופשי ותמצות — תקינים.\n"
-              "החזר JSON בלבד: רשימה של {\"i\", \"problem\"} רק לפריטים עם טעות (רשימה ריקה אם הכול תקין).\n\n"
-              + json.dumps([{"i": k, "source": it["text"][:900], "kind": it["kind"], "title_he": ex["title_he"], "what": ex["what"], "status": ex["status"],
-                             "dates": ex["dates"], "impact": ex["impact"]} for k, it, ex in pairs], ensure_ascii=False))
+    prompt = ("אתה בודק עובדות. לכל פריט: source (המקור באנגלית) והסבר בעברית: title_he, what, status, dates, impact.\n"
+              "החזר לכל פריט {\"i\", \"error\": true|false, \"problem\": \"...\"}. error=true רק אם יש אי-התאמה עובדתית ברורה למקור: "
+              "מספר, תאריך, סטטוס, גוף או חברה שגויים או הפוכים, או טענה שהמקור סותר. אם הכול נכון — error=false (problem ריק). "
+              "אל תסמן ניסוח, סגנון, תרגום חופשי, פרט שחסר, או דבר שנכון. אל תכתוב 'נכון אבל'. סטטוס ותאריכים שמוצגים כאן נקבעו מהשדות הרשמיים — הם נכונים.\n"
+              "החזר JSON בלבד: רשימה של אובייקטים, אחד לכל פריט.\n\n"
+              + json.dumps([{"i": k, "source": it["text"][:900], "kind": it["kind"], "official_dates": it["dates"], "title_he": ex["title_he"], "what": ex["what"],
+                             "status": ex["status"], "dates": ex["dates"], "impact": {t: v for t, v in ex["impact"].items() if v}} for k, it, ex in pairs], ensure_ascii=False))
     try:
-        res = ask({"model": MODEL(), "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
+        res = ask({"model": MODEL(), "max_tokens": 2500, "messages": [{"role": "user", "content": prompt}]}, key)
         out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
         if isinstance(out, dict):
-            out = next((v for v in out.values() if isinstance(v, list)), [])
+            out = next((v for v in out.values() if isinstance(v, list)), [out])
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"בדיקה שנייה: {str(e)[:200]}")
         return None
@@ -346,8 +370,9 @@ def verify_reg(pairs, model, key, log):
             k = int((o or {}).get("i"))
         except (TypeError, ValueError):
             continue
-        if k in ids and str((o or {}).get("problem") or "").strip():
-            bad[k] = str(o["problem"]).strip()[:120]
+        err = (o or {}).get("error")
+        if k in ids and (err is True or str(err).lower() == "true") and str((o or {}).get("problem") or "").strip():
+            bad[k] = str(o["problem"]).strip()[:160]
     return bad
 
 
@@ -363,15 +388,16 @@ def roles_map():
 
 
 PROMPT = """אתה עורך באתר מחקר מניות פרטי בעברית, מדור רגולציה. לכל פריט להלן (מקור רשמי או כתבה): הסבר מה הרגולציה/ההחלטה, רק ממה שכתוב בו.
-חוקים: בלי ניחושים, בלי עצות קנייה/מכירה, בלי הערות על המקור ("אין פירוט" וכד'). מספרים — רק אם הם במקור. תאריך — רק אם הוא במקור במפורש (ISO, YYYY-MM-DD).
+חוקים: בלי ניחושים, בלי עצות קנייה/מכירה. לעולם אל תזכיר את המקור, הכותרת או מה שהם לא אומרים ("המקור לא מפרט", "לפי הכותרת", "לא ברור" וכד'); כתוב רק מה שנאמר. אם הקשר לחברה לא ברור מהטקסט — אל תנסח השפעה עם הסתייגות, אלא הכנס את הטיקר ל-drop (או השמט משפט השפעה). מספרים — רק אם הם במקור. תאריך — רק אם הוא במקור במפורש (ISO, YYYY-MM-DD).
 לכל פריט החזר אובייקט:
   i — המספר שקיבלת;
   relevant — false אם זה רעש (אכיפה נגד אדם פרטי, הליך שגרתי, לא נוגע לשוק או לחברות ברשימה);
   title_he — כותרת בעברית (נאמנה לכותרת המקור, שמות כפי שהם);
   what — משפט-שניים: מה נקבע / מה הוצע / מה נחקר;
-  status — אחד מ: הצעה, כלל סופי, בתוקף, חקירה/תביעה, החלטה, הודעה;
+  status — אחד מ: הצעה, כלל סופי, כלל ביניים, בתוקף, חקירה/תביעה, החלטה, הודעה;
   dates — רשימה של {{"k": comments|effective|decision|other, "d": "YYYY-MM-DD"}} רק למועדים שמופיעים במקור (אפשר ריקה);
-  impact — אובייקט {{טיקר: משפט אחד זהיר על ההשפעה על אותה חברה}} רק לטיקרים שבשדה "tickers" של הפריט ורק אם המקור תומך בקשר; אם אין קשר — השמט את הטיקר;
+  impact — אובייקט {{טיקר: משפט אחד זהיר על ההשפעה על אותה חברה}} רק לטיקרים שבשדה "tickers" ורק כשהקשר ברור ממה שכתוב;
+  drop — רשימת טיקרים מתוך "tickers" שברור שאין להם קשר לפריט (אחרת הם נשארים; בפריט סקטוריאלי, כמו פיקוח על הבנקים, כל חברות הסקטור נשארות);
   level — עיקרי (משנה לעסק של חברה מהרשימה), משני, או כללי (רקע לשוק).
 החזר רשימת JSON בלבד.
 
