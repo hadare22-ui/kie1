@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T15:24+02:00",
+  "generated": "2026-12-04T16:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2650,
+    "input_tokens": 2873,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3681,
+    "output_tokens": 3775,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24155,
+    "input_tokens": 2724,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2408,
+    "output_tokens": 4065,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24692,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2378,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -39,8 +55,8 @@
   "errors": [
    "main item rejected: מניית CoreWeave מזנקת בעקבות הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']"
   ],
-  "rejected": 1,
-  "items": 379,
+  "rejected": 4,
+  "items": 381,
   "il_items": {
    "LUMI": 2,
    "POLI": 6,
@@ -51,129 +67,83 @@
    "PHOE": 3,
    "CLIS": 6,
    "MGDL": 6,
-   "TASE": 1,
+   "TASE": 0,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 1,
    "ICL": 0,
-   "AZRG": 2,
+   "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
-   "d": "04.12.2026",
-   "eff": {
-    "MRVL": "+",
-    "NVDA": "±",
-    "AVGO": "+"
-   },
-   "impact": "מרוול נהנית מהתוצאות, ומניות הפוטוניקה והשבבים המשיקים לה מושפעות מהעסקה.",
-   "k": 2026120516,
-   "macro": "הביקוש לשבבי תשתית AI ממשיך להתרחב, ועסקאות גדולות בתחום מעידות על תחרות ותנופת צמיחה בענף.",
-   "src": "TIKR.com",
-   "sum": "מניית מרוול עלתה ב-4.89% ביום המסחר האחרון, לאחר דוח רבעון שיא ותחזית מעודכנת כלפי מעלה. החברה מציגה גם עסקת Lumentum בשווי 80 מיליארד דולר.",
-   "t": [
-    "MRVL",
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "מרוול עולה לאחר רבעון שיא ותחזית מעודכנת כלפי מעלה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSVB1b3dNVWtZZmhSX3JYRGVJd19HTWE2MkhIZFNMRG94dVJWS28zNEEwZ2FNVkw5NW5mRm54VU9pRHo1S2JQd0ZKeEdWRkpjX1d0NlpkWWFMakl3aFE4MENHNUN6bXpCeVZaU196b05NcWVvQ1h2LTJKV01tVDIxZ3VWUThPdEFRYmJNZlJFNEQwc2xnWWk0MFVYd2ctc0Z3UXJQN2xxM0lOOUF0TkhUV2IzLURReWlKZmZsalhTVnNtVXc3?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "04.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "AVGO": "±"
-   },
-   "impact": "אנבידיה נחשפת לסיכון רגולטורי ופוליטי, ומניות שבבים אחרות בתיק, כמו TSMC וברודקום, מושפעות מאותו דיון.",
-   "k": 2026120517,
-   "macro": "הרגולציה על שבבי AI והמתח בין ארה״ב לסין נשארים גורם מרכזי בתמחור מניות הסמיקונדקטור.",
-   "src": "Barron's",
-   "sum": "מניית אנבידיה נסחרה ב-0.76% מטה, לאחר עדותו של מנכ״ל החברה בסנאט והלחץ של סנטורים בנושא בעלות טראמפ במניה והחשד להברחת שבבים לסין.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "AVGO"
-   ],
-   "title": "מניית אנבידיה יורדת על רקע בדיקה בקונגרס וחשש מבעלות טראמפ",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5IQW9ZSnJ2ZG1pZVNJdVlBdVM1SW9HLVFNXzRldGVSaTQySjJHM0V2R0ZwM09kRXJJNlRzdDVUSGtGN0IwX25FcFd3Yjl2VHl0UElvcFdIMThyTjVBeU1BUmcxeGtEOFo3bmw3VS1aX1hHdG9QdU5KZ3ZIcXpHQQ?oc=5",
-   "auto": true
-  },
-  {
    "cat": "זיכרון",
    "d": "04.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "±",
-    "000660": "+"
-   },
-   "impact": "מיקרון, SK hynix וסנדיסק מושפעות מהביקוש לזיכרון AI, ובעוד שסנדיסק עלתה ב-9% בעבר, היא נסחרה בירידה של 5.49% ביום האחרון.",
-   "k": 2026120518,
-   "macro": "זיכרון HBM ו-NAND הפך לצוואר בקבוק בתשתית ה-AI, והשוק מתמחר מחזור ביקוש ארוך טווח לענף.",
-   "src": "TradingView",
-   "sum": "מניית מיקרון עלתה ב-5.78% ומניית SK hynix ב-6.88% ביום המסחר האחרון. המנכ״ל של מיקרון מכנה זיכרון ״נכס אסטרטגי״ וצופה מחסור עד 2028.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "מיקרון ו-SK hynix מזנקות: ביקוש AI מניע את מניות הזיכרון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSklyc3ZCc3F6OFh0NWxVdVBaenU3c1RMRllnYUd6cFBNa0tlalFnSlFZTmdJTDhjWXd1endJNHZ6MlJoOUFHXzNkNHZCZTlWbmJSR1NFZXF5SkpTV0l4MnR4MWFvdzBHckF4UTBVWkhLRXlIYkF6NUdmV1RfUG9lU25GNTJzV3IwNGV6U2F5dlNJWGVIUHo1ODZGQzZBcXhGZG9FTkF1dUV0a2lWaGdETU1rN3g0Wl94NXM1bmJ1SlVFMTJ0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "04.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "AMZN": "±",
-    "GOOG": "±"
-   },
-   "impact": "מיקרוסופט נחשפת ללחץ בתחום תוכנות המשרד, וגם אלפבית ואמזון מושפעות מהתחרות הגוברת בתחום ה-AI.",
-   "k": 2026120519,
-   "macro": "השוק מטיל ספק בתשואות מהשקעות AI בתוכנה, בעקבות דיווחים על האטה ב-OpenAI.",
-   "src": "TradingView",
-   "sum": "מניית מיקרוסופט ירדה ב-1.98% ביום המסחר האחרון. הלחץ נובע ממכירות Copilot, מתחרות מבוססת AI של אמזון, ומתקלת Outlook שעלולה לעלות כ-500 מיליון דולר.",
-   "t": [
-    "MSFT",
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "מניית מיקרוסופט יורדת; לחץ על תוכנות המשרד ותקלת Outlook",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSThTUl9iQzYzbV9sdFZianVveTR4S1V2dDhXSEh6NEFwNmZjR2RFeW9BdVZvU3Zld3NnV29SWERuSGxGRmNQaG8wak5NOHBxd1VZYm84X2Qwb0xhak1WQlZQMC1pM0VrZERhbVNFNWFfQVd1N3JnS3EtUDZ6TTd3emZWYnJFVmxyZ3VvQ2Z4U2ZmeVN1NEFwRWlTdUlHdG1yVDEzZDR4V2NUWlI5ZlRTTQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "04.12.2026",
-   "eff": {
+    "000660": "+",
     "MU": "+",
     "SNDK": "±"
    },
-   "impact": "מיקרון נהנית משדרוג האנליסטים, והמניה מושפעת גם מתנועת מניות הזיכרון האחרות בתיק.",
-   "k": 2026120520,
-   "macro": "שדרוגי אנליסטים לאחר ירידות מעידים על ציפייה לתנועת התאוששות בענף השבבים בעקבות ביקוש AI.",
-   "src": "The Motley Fool",
-   "sum": "גולדמן זאקס שדרגה את המלצתה על מניית מיקרון לקנייה לאחר תקופת ירידות. מניית מיקרון עלתה ב-5.78% ביום המסחר האחרון ונסחרת סביב 761 דולר.",
+   "impact": "SK hynix (000660) ומיקרון (MU) נהנות מהביקוש לזיכרון HBM עבור מרכזי נתונים; סנדיסק (SNDK) נעה בכיוון ההפוך ביום המסחר עם ירידה של 5.49%.",
+   "k": 2026120521,
+   "macro": "ביקוש הזיכרון מונע על ידי הרחבת תשתיות ה-AI של ענקיות הענן, והשוק מתמקד בשאלה כמה זמן יימשך המחזור.",
+   "src": "Yahoo Finance",
+   "sum": "מניית SK hynix עלתה ב-6.88% ל-140.42 דולר, בעקבות תחזיות לפיהן מחסור בזיכרונות צפוי להימשך עד 2027. מיקרון זינקה ב-5.78% באותו יום.",
    "t": [
+    "000660",
     "MU",
     "SNDK"
    ],
+   "title": "SK hynix מזנקת לאחר תחזית מחסור בזיכרונות עד 2027",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdjlUeWtTMEVTY3g1UDlrSVNwS1V3RVE5ZGp3ZjVVRlhYTDhuUjczc3IzeEs4eW9WX0prbmtrYTJHM19pNFI0M0NrMF9CaDMwcjdHSkoyLWl1N0UxSmp6NzNfRVBvQl9oVzVzNTlyMV9wR0RYMmNybENnZHpzWmI0WHRjY0FWOXJYNEFGcTVyUnotZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "04.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "GOOG": "-",
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ו-Anthropic (ANT) מושפעות מהחשש לגבי כלכלת מודלי ה-AI; מניות הניאו-ענן כמו CRWV ו-NBIS נחשפות לאותו סיכון.",
+   "k": 2026120522,
+   "macro": "שוק ה-AI עובר בדיקה סביב השאלה האם ההשקעות העצומות בתשתיות יתורגמו להכנסות מספקות.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים על קשיי OpenAI לעמוד ביעדי ההכנסות הביאו לירידה במניות בינה מלאכותית, שבבים ו-neocloud. מיקרוסופט נסחרה ב-1.98% ירידה ביום הקודם.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "חששות מהכנסות OpenAI מטלטלים את מניות ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOc19mTUlibmUwZ3h4ekxtT0ZqVkx3VnJwWk9ZU0xmVi1lTHhOd1lKX1hlNE9yUzVNZVhSZGpabXhvSGVRaWVTYVBycWxqVEdnUVIwZVk5R0VOYlB0b1NjaXVmWnJUenIwa2J0S2lqRzFaUVZicmpmM2pjd215djRVcmM1RnVJQ2d0Q1B4WHc4SGctT2JYa3BCRkhpcE1Ic0lnclR6TjM4ZFBCOUM0YkU5N1NJbFltQjZRNm1qaTBaZW1ZcHB6aUFoYQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "04.12.2026",
+   "eff": {
+    "MU": "+"
+   },
+   "impact": "מיקרון (MU) נהנית משינוי ההמלצה של הבנק; המניה נעה יחד עם מניות הזיכרון האחרות בתיק.",
+   "k": 2026120523,
+   "macro": "שדרוגים של אנליסטים מגיעים בעיקר לאחר תיקון בשוק השבבים, בזמן שהשוק בוחן את עוצמת מחזור הזיכרון.",
+   "src": "TradingView",
+   "sum": "גולדמן זאקס שדרגה את המלצתה על מיקרון לקנייה לאחר ירידות המניה. המניה עלתה ב-5.78% ל-761.10 דולר ביום המסחר האחרון.",
+   "t": [
+    "MU"
+   ],
    "title": "גולדמן זאקס משדרגת את מיקרון לקנייה לאחר הירידות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcVpVc1dvQ2RhVFp0VC00Q3NzNkpmMVlPM2h5VTFvS0JvSFdoTGRqYkFvcmg0Yll6T2dOWUlQdC13cHlqX3hXZVI0UFVNejBxcHVGQldxYWpfME02N1pnT0drNG81VVp3V1pGckpaMFNYRGNZOFhEd0dhdFRDQjk1aVp5X1ZLR3diZnR3MA?oc=5",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcVJXNWFuVzA2UGNGeEtOOUNMOHNvNDZpdDhtVk1zV19Oekdhc3pVbzFVV3dDLUZiM1pjQXA2NzJ4UExxRkI0SS1CZkVlVzRPeGtTdWdISHBfdS1GS1NtVld4d2k4LXpKZk55b1J5Y3FnWURfd1hrU3FxQzhyQ1VxSFdKeG1ZaE5xYjlobmVEdlhncUNhUGNmNEQtMWtPbWxkd2Z2blp3VTJfWkVibVN2LQ?oc=5",
    "auto": true
   }
  ]
