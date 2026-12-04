@@ -638,13 +638,23 @@ function newsFor(t) { return (window.NEWS ? window.NEWS.items : []).filter(funct
 function vCalendar() {
   var E = window.EVENTS, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function P(s) { var a = s.split('.'); return new Date(+a[2], +a[1] - 1, +a[0]); }
-  var kc = {'דוח': 'acc', 'מאקרו': 'warn', 'פוליטיקה': 'neg', 'חברה': 'pos', 'שוק': 'pos'};
+  var kc = {'דוח': 'acc', 'מאקרו': 'warn', 'פוליטיקה': 'neg', 'חברה': 'pos', 'שוק': 'pos', 'רגולציה': 'neg'};
+  /* לוח מאוחד: אירועי היומן + מועדי דוחות (יאהו פייננס, data/research.json) + מועדי רגולציה (data/regulation.json) — 60 יום קדימה */
+  E = (E || []).slice(); var horizon = new Date(today.getTime() + 60 * 864e5), seen = {};
+  E.forEach(function (e) { (e.t || []).forEach(function (x) { if (e.k === 'דוח') seen[x + '|' + e.d] = 1; }); });
+  var R = window.RESEARCH || {}, PF = (typeof PORTFOLIO !== 'undefined' ? PORTFOLIO : Object.keys(R));
+  PF.forEach(function (t) { var n = R[t] && R[t].earnings && R[t].earnings.next; if (!n || !/^\d\d\.\d\d\.\d{4}$/.test(n) || seen[t + '|' + n]) return; var dd = P(n); if (dd < today || dd > horizon) return;
+    var c = (typeof byT !== 'undefined' && byT[t.toLowerCase()]) || {}; E.push({d: n, h: 'מועד משוער · יאהו פייננס', k: 'דוח', title: 'דוח רבעוני: ' + (c.he || t), note: '', t: [t]}); });
+  var RG = window.REG, rix = (typeof regIdx === 'function') ? regIdx() : {};
+  ((RG && RG.upcoming) || []).forEach(function (u) { var r = rix[u.id], m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(u.date || ''); if (!r || !m) return; var d = m[3] + '.' + m[2] + '.' + m[1], dd = P(d); if (dd < today || dd > horizon) return;
+    E.push({d: d, h: (typeof REG_DK !== 'undefined' && REG_DK[u.k]) || 'מועד', k: 'רגולציה', title: esc(r.title_he), note: esc(r.what || ''), t: (r.tickers || []).map(function (x) { return x.t; }), reg: 1}); });
+  E.sort(function (a, b) { return P(a.d) - P(b.d); });
   var last = '', out = '';
   E.forEach(function (e) {
     if (e.d !== last) { last = e.d; var days = Math.round((P(e.d) - today) / 864e5); out += '<h2 class="dayh" style="margin:22px 0 10px">' + N(e.d) + ' <span class="note">' + (days < 0 ? 'עבר' : days === 0 ? 'היום' : 'בעוד ' + days + ' ימים') + '</span></h2>'; }
-    out += '<article class="panel"><header class="nh"><span class="pill ' + (kc[e.k] || 'acc') + '">' + e.k + '</span><span class="note">' + e.h + '</span></header><h3>' + e.title + '</h3><p class="prose">' + e.note + '</p>' + (e.t.length ? '<div class="links">' + e.t.map(function (x) { return '<a href="#co-' + x.toLowerCase() + '">' + x + '</a>'; }).join('') + '</div>' : '') + '</article>';
+    out += '<article class="panel"><header class="nh"><span class="pill ' + (kc[e.k] || 'acc') + '">' + e.k + '</span><span class="note">' + e.h + '</span></header><h3>' + e.title + '</h3><p class="prose">' + e.note + '</p>' + (e.t && e.t.length ? '<div class="links">' + e.t.map(function (x) { return '<a href="' + (typeof regTkHref === 'function' ? regTkHref(x) : '#co-' + x.toLowerCase()) + '">' + x + '</a>'; }).join('') + '</div>' : '') + '</article>';
   });
-  return '<div class="hero"><div class="eyebrow">יומן · דוחות ואירועי מאקרו</div><h1>מה מגיע <span class="hl">בשבועות הקרובים</span></h1><p class="lede">דוחות של חברות התיק, נתוני מאקרו והחלטות בנקים מרכזיים — עם השפעה אפשרית על כל מניה.</p></div><div class="stack">' + out + '</div>';
+  return '<div class="hero"><div class="eyebrow">יומן · דוחות, מאקרו ורגולציה</div><h1>מה מגיע <span class="hl">בשבועות הקרובים</span></h1><p class="lede">דוחות של חברות התיק, נתוני מאקרו, החלטות בנקים מרכזיים ומועדי רגולציה — עם השפעה אפשרית על כל מניה.</p></div><div class="stack">' + out + '</div>';
 }
 function vGlossary() {
   return '<div class="hero"><div class="eyebrow">מילון</div><h1>מילון <span class="hl">מונחים</span></h1><p class="lede">כל המונחים המקצועיים שמופיעים באתר. בכל עמוד, מונח עם קו מקווקו הוא לחיץ ומציג את ההסבר.</p></div><div class="gl">' +
