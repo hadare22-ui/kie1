@@ -1346,3 +1346,62 @@ class RegulationTracking(unittest.TestCase):
         it["map"] = self.cr.map_tickers(it, self.cfg)
         errs, v = self.cr.check_explained(self.explained(impact={}), it, {})
         self.assertEqual(sorted(v["impact"]), ["DSCT", "FIBI", "LUMI", "MZTF", "POLI"])
+
+    # ---- סבב 3: מקורות רשמיים בישראל, טורי דעה, רלוונטיות, ניסיון חוזר
+    def test_isa_official_feed_maps_to_tase(self):
+        solr = {"response": {"docs": [{"title_s": "הרשות לניירות ערך מפרסמת להערות ציבור אסדרה לקרנות", "publication_date_tdt": "2026-12-01T00:00:00Z",
+                                       "link_url_s": "https://www.new.isa.gov.il/nav-index/supervised-publications/news02122026"},
+                                      {"title_s": "ישנה", "publication_date_tdt": "2025-01-01T00:00:00Z", "link_url_s": "https://www.new.isa.gov.il/x"},
+                                      {"title_s": "בלי קישור", "publication_date_tdt": "2026-12-01T00:00:00Z", "link_url_s": "https://other.example/x"}]}}
+        desc = {"response": {"docs": [{"seo_description_s": "<span>קרנות גידור בנאמנות ובורסה</span>&nbsp;"}]}}
+        fetch = lambda url: json.dumps(desc if "uri_s" in url else solr)
+        items = self.cr.isa_items("il", "רשות ניירות ערך", "isa", fetch, "2026-10-20")
+        self.assertEqual(len(items), 1); self.assertIn("קרנות גידור", items[0]["text"]); self.assertNotIn("<span", items[0]["text"])
+        self.assertEqual(self.mapped(items[0]), ["TASE"])
+
+    def test_boi_press_parse_and_bank_mapping(self):
+        page = ('<a href="/en/communication-and-publications/press-releases/x-1/" title="Banking Supervision Department publishes directive on banking corporations">'
+                '<div class="publicationBlock"><div class="date">30/11/2026</div><div class="spoiler">t</div></div></a>')
+        items = self.cr.boi_items("il", "Bank of Israel", "bank-of-israel", lambda u: page)
+        self.assertEqual(items[0]["pub"], "2026-11-30"); self.assertTrue(items[0]["url"].startswith("https://www.boi.org.il/en/"))
+        self.assertEqual(self.mapped(items[0]), ["DSCT", "FIBI", "LUMI", "MZTF", "POLI"])
+        appt = dict(items[0], title="Mr. X is appointed as Deputy Supervisor of Banks")
+        self.assertTrue(self.cr.excluded(appt, self.cfg))
+
+    def test_opinion_detection_marking_and_order(self):
+        self.assertTrue(self.cr.is_opinion("Opinion | Nvidia and Failing U.S. Export Controls", "", "WSJ"))
+        self.assertTrue(self.cr.is_opinion("Breakingviews: EU chips", "", "Reuters"))
+        self.assertFalse(self.cr.is_opinion("Opinion | x", "", "Unknown Blog"))
+        self.assertFalse(self.cr.is_opinion("Nvidia faces probe", "", "WSJ"))
+        # הסבר של טור דעה חייב להיות מוצג כדעת הכותב
+        it = dict(self.item(), kind="opinion")
+        errs, _ = self.cr.check_explained(self.explained(what="בקרות היצוא נכשלות והחברות עוקפות אותן."), it, {})
+        self.assertTrue(any("דעה" in e for e in errs))
+        errs, _ = self.cr.check_explained(self.explained(what="לדעת הכותב, בקרות היצוא נכשלות והחברות עוקפות אותן."), it, {})
+        self.assertEqual(errs, [])
+        # מיון: טור דעה אחרי פריט רשמי
+        a = dict(self.item(), state="ok", title_he="א", what="ב", level="כללי", impact={"NVDA": ""}, id="a1")
+        b = dict(self.item(), state="ok", title_he="ג", what="לדעת הכותב", level="עיקרי", impact={"NVDA": ""}, id="b1", kind="opinion", pub="2026-12-03")
+        res = self.cr.render({"us": [b, a]}, self.cfg, self.TODAY, {"rejected": []}, [])
+        self.assertEqual([r["id"] for r in res["markets"]["us"]], ["a1", "b1"])
+
+    def test_eu_asia_unrelated_competition_cases_are_not_kept(self):
+        mk = lambda title, m: {"market": m, "src": "European Commission", "agencies": ["european-commission"], "kind": "press", "url": "u" + title, "title": title, "text": title, "pub": "2026-12-01", "fr": {}}
+        out = self.cr.build([mk("Commission fines Firmenich, Givaudan and IFF for fragrance cartel", "eu"),
+                             mk("Commission opens investigation into Coca-Cola bottler conduct", "eu"),
+                             mk("Commission preliminarily finds Temu in breach of the Digital Services Act", "eu"),
+                             mk("Commission publishes guidance on the AI Act general-purpose AI", "eu")], self.cfg, self.TODAY)
+        self.assertEqual([i["title"][:20] for i in out["eu"]], ["Commission publishes"])
+
+    def test_non_hebrew_answer_is_retried_once(self):
+        calls = []
+
+        def ask(payload, key):
+            c = payload["messages"][0]["content"]
+            if "אתה עורך" in c:
+                calls.append(1)
+                o = self.explained() if len(calls) > 1 else self.explained(title_he="Additions to the Entity List", what="Commerce added entities to the list.")
+                return {"content": [{"type": "text", "text": json.dumps([o])}]}
+            return {"content": [{"type": "text", "text": "[]"}]}
+        it, log = self.run_explain("k", ask)
+        self.assertEqual(len(calls), 2); self.assertEqual(it["state"], "ok")

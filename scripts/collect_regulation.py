@@ -23,7 +23,7 @@ ROOT = HERE.parent
 import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
 from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
 
-XV = 3  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 2: בלי הערות על המקור, בדיקה שנייה מתונה (error true/false), בלי בדיקת מספרי כותרת, כלל ביניים, מניות סקטוריאליות נשארות
+XV = 4  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 4: טורי דעה מסומנים, ניסיון חוזר ל"לא בעברית", רלוונטיות אסיה/אירופה, מקורות רשמיים בישראל (רשות ניירות ערך, בנק ישראל)
 STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
 LEVELS = ("עיקרי", "משני", "כללי")
 DATE_KINDS = {"comments": "הגשת הערות עד", "effective": "כניסה לתוקף", "decision": "מועד החלטה", "other": "מועד"}
@@ -31,6 +31,7 @@ FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_FIELDS = ["title", "type", "abstract", "publication_date", "effective_on", "comments_close_on", "html_url", "agencies", "dates", "document_number"]
 BATCH = 6
 NOLINK = cn.NOLINK
+OPINION_HE = re.compile(r"לדעת|לטענת|לשיטת|הכותב|הכותבת|כותב|כותבת|טוען|טוענת|סבור|סבורה|מעריך|מעריכה|לפי הטור|בטור")
 # הערות על המקור / הסתייגויות ("המקור אינו מפרט") — אסורות בכל טקסט שעולה לאתר; בהשפעה על מניה הן מסירות את המניה
 META_REG = re.compile(r"המקור|בכותרת|לפי הכותר|כותר(?:ת|ות)\b|אינו מפרט|אינה מפרטת|לא מפרט|לא מפורט|אינו מפורט|אינה מפורטת|אינו מציין|אינה מציינת|לא מציין|לא צוין|"
                       r"אינו מצוין|לא נאמר|אינו ברור|לא ברור|אין פירוט|אין בו|אין בה|לא ידוע|לא ניתן לדעת|לא נכתב|אין מידע|אינו כולל פרט", re.I)
@@ -93,14 +94,65 @@ def rss_items(xml, name, agency, market, keep):
     return out
 
 
+# טור דעה: רק מכלי תקשורת מוכרים, ורק עם סימון מפורש בכותרת / ב-URL; תוכן שיווקי ורשימות ("5 stocks to buy") לא נכנסים כלל
+OPINION_MARK = re.compile(r"^opinion\s*[|:\-–]|\bopinion\s*[|:]|breakingviews|\bcolumn\b|^(דעה|טור)\s*[:|\-–]|\(דעה\)|טור דעה", re.I)
+OPINION_URL = re.compile(r"/opinions?/|/column", re.I)
+OPINION_OUTLETS = re.compile(r"wsj|wall street journal|financial times|\bft\b|bloomberg|reuters|barron|globes|גלובס|calcalist|כלכליסט|themarker|the marker|דה מרקר|דה-מרקר", re.I)
+
+
+def is_opinion(title, url, src):
+    return bool(OPINION_OUTLETS.search(src or "")) and bool(OPINION_MARK.search(title) or OPINION_URL.search(url or ""))
+
+
+ISA_SOLR = "https://app.new.isa.gov.il/public/solr/entity?"
+ISA_PRESS = "63a9b01b89286"  # קטגוריית "הודעות לעיתונות" באתר החדש של רשות ניירות ערך (מזוהה מבקשת העמוד עצמו; JSON פתוח לבקשה רגילה)
+BOI_PRESS = "https://www.boi.org.il/en/communication-and-publications/press-releases/"
+
+
+def _strip(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
+
+
+def isa_items(market, name, agency, fetch_fn, since):
+    q = urllib.parse.urlencode([("fq[]", "lang_code_s:he"), ("fq[]", "cp_relatedfrom_tax_news_updates_ss:tax_news_updates-" + ISA_PRESS), ("rows", 25),
+                                ("sort", "publication_date_tdt desc"), ("wt", "json"), ("fl", "title_s,publication_date_tdt,link_url_s")])
+    out = []
+    for d in json.loads(fetch_fn(ISA_SOLR + q))["response"]["docs"]:
+        link, title, pub = d.get("link_url_s") or "", _strip(d.get("title_s")), (d.get("publication_date_tdt") or "")[:10]
+        if not (link.startswith("https://www.new.isa.gov.il/") and title and pub >= since):
+            continue
+        desc = ""
+        try:  # הפתיח של ההודעה (seo_description) — מאותו API
+            uri = link.rstrip("/").rsplit("/", 1)[-1]
+            dq = urllib.parse.urlencode([("fq[]", "lang_code_s:he"), ("fq[]", "uri_s:" + uri), ("rows", 1), ("wt", "json"), ("fl", "seo_description_s")])
+            docs = json.loads(fetch_fn(ISA_SOLR + dq))["response"]["docs"]
+            desc = _strip(docs[0].get("seo_description_s"))[:500] if docs else ""
+        except Exception:  # noqa: BLE001
+            pass
+        out.append({"market": market, "src": name, "agencies": [agency], "kind": "press", "url": link, "title": title, "text": (title + " " + desc).strip(), "pub": pub, "fr": {}})
+    return out
+
+
+def boi_items(market, name, agency, fetch_fn):
+    t = fetch_fn(BOI_PRESS)
+    out = []
+    for m in re.finditer(r'<a href="(/en/communication-and-publications/press-releases/[^"]+/)" title="([^"]*)">[\s\S]*?<div class="date">(\d\d)/(\d\d)/(\d{4})</div>', t):
+        out.append({"market": market, "src": name, "agencies": [agency], "kind": "press", "url": "https://www.boi.org.il" + m.group(1), "title": _strip(m.group(2)), "text": _strip(m.group(2)),
+                    "pub": f"{m.group(5)}-{m.group(4)}-{m.group(3)}", "fr": {}})
+    return out
+
+
 def news_items(q, market, he, fetch_fn):
     loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
     url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
     out = []
     for it in cn.parse(fetch_fn(url), ""):
-        if not cn.allowed(it["src"]) or not cn.relevant(it["title"]) or it["title"].lower().startswith(("opinion", "דעה")):
-            continue  # טורי דעה ושיווק לא נכנסים (כמו בחדשות)
-        out.append({"market": market, "src": it["src"], "agencies": ["news"], "kind": "news", "url": it["link"], "title": it["title"],
+        if not cn.allowed(it["src"]):
+            continue
+        op = is_opinion(it["title"], it["link"], it["src"])
+        if (op and cn.OPINION.search(it["title"])) or (not op and not cn.relevant(it["title"])):
+            continue  # שיווק ורשימות — לעולם לא; טור דעה מסומן ממקור מוכר — כן (בדרגה שנייה); דעה לא מסומנת — לא
+        out.append({"market": market, "src": it["src"], "agencies": ["news"], "kind": "opinion" if op else "news", "url": it["link"], "title": it["title"],
                     "text": (it["title"] + " " + it["desc"]).strip(), "pub": it["t"].date().isoformat(), "fr": {}})
     return out
 
@@ -121,6 +173,8 @@ def collect(cfg, today, fetch_fn=fetch):
             for pg in range(r.get("pages", 1)):  # פיד עם עמודים (הנציבות: 100 פריטים בעמוד ≈ 3 ימים)
                 u = r["url"] + (f"&pagenumber={pg}" if r.get("pages") else "")
                 jobs.append(("rss", m, r["name"], lambda u=u: fetch_fn(u)))
+        for o in mc.get("official", []):
+            jobs.append((o["type"], m, o["name"], None))
         for q in mc.get("queries", []):
             jobs.append(("news", m, q, None))
     items, errors = [], []
@@ -130,6 +184,10 @@ def collect(cfg, today, fetch_fn=fetch):
         try:
             if kind == "news":
                 return job, news_items(name, m, m == "il", fetch_fn), None
+            if kind in ("isa", "boi"):
+                o = next(o for o in cfg["markets"][m]["official"] if o["name"] == name)
+                got = isa_items(m, name, o["agency"], fetch_fn, since_o) if kind == "isa" else boi_items(m, name, o["agency"], fetch_fn)
+                return job, got, None
             raw = fn()
             if kind == "fr":
                 return job, [x for x in (fr_item(d, m) for d in json.loads(raw).get("results", [])) if x], None
@@ -148,9 +206,9 @@ def collect(cfg, today, fetch_fn=fetch):
                     d = dt.date.fromisoformat(it["pub"])
                 except ValueError:
                     continue
-                if it["kind"] == "news" and d < since_n:
+                if it["kind"] in ("news", "opinion") and d < since_n:
                     continue
-                if it["kind"] != "news" and d < dt.date.fromisoformat(since_o):
+                if it["kind"] not in ("news", "opinion") and d < dt.date.fromisoformat(since_o):
                     continue
                 items.append(it)
     return items, errors
@@ -170,7 +228,7 @@ def topic_hit(top, it):
         return False
     ag = top.get("agencies") or []
     if ag:
-        if it["kind"] == "news" or not set(ag) & set(it["agencies"]):
+        if it["kind"] in ("news", "opinion") or not set(ag) & set(it["agencies"]):
             return False
         if top.get("types") and it["kind"] not in top["types"]:
             return False
@@ -267,7 +325,7 @@ def build(items, cfg, today):
     res = {}
     for m in cfg["markets"]:
         lst = [i for i in out if i["market"] == m]
-        lst = sorted(lst, key=lambda i: (bool(i["map"]), i["pub"]), reverse=True)[: cfg.get("max_per_market", 40)]
+        lst = sorted(lst, key=lambda i: (i["kind"] != "opinion", bool(i["map"]), i["pub"]), reverse=True)[: cfg.get("max_per_market", 40)]
         res[m] = lst
     return res
 
@@ -322,6 +380,8 @@ def check_explained(o, it, roles):
     m = META_REG.search(title_he + " " + what) or cn.META_RX.search(what + " " + " ".join(impact.values()))
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
+    if it["kind"] == "opinion" and not OPINION_HE.search(what):
+        errs.append("טור דעה שלא מוצג כדעת הכותב")
     status = o.get("status")
     if status not in STATUSES:
         errs.append("סטטוס לא תקין")
@@ -353,7 +413,8 @@ def verify_reg(pairs, model, key, log):
     prompt = ("אתה בודק עובדות. לכל פריט: source (המקור באנגלית) והסבר בעברית: title_he, what, status, dates, impact.\n"
               "החזר לכל פריט {\"i\", \"error\": true|false, \"problem\": \"...\"}. error=true רק אם יש אי-התאמה עובדתית ברורה למקור: "
               "מספר, תאריך, סטטוס, גוף או חברה שגויים או הפוכים, או טענה שהמקור סותר. אם הכול נכון — error=false (problem ריק). "
-              "אל תסמן ניסוח, סגנון, תרגום חופשי, פרט שחסר, או דבר שנכון. אל תכתוב 'נכון אבל'. סטטוס ותאריכים שמוצגים כאן נקבעו מהשדות הרשמיים — הם נכונים.\n"
+              "אל תסמן ניסוח, סגנון, תרגום חופשי, פרט שחסר, או דבר שנכון. אל תכתוב 'נכון אבל'. סטטוס ותאריכים שמוצגים כאן נקבעו מהשדות הרשמיים — הם נכונים. "
+              "פריט עם kind=opinion הוא טור דעה: error=true אם ה-what מציג את דעת הכותב כעובדה ולא כדעה שלו.\n"
               "החזר JSON בלבד: רשימה של אובייקטים, אחד לכל פריט.\n\n"
               + json.dumps([{"i": k, "source": it["text"][:900], "kind": it["kind"], "official_dates": it["dates"], "title_he": ex["title_he"], "what": ex["what"],
                              "status": ex["status"], "dates": ex["dates"], "impact": {t: v for t, v in ex["impact"].items() if v}} for k, it, ex in pairs], ensure_ascii=False))
@@ -401,6 +462,9 @@ PROMPT = """אתה עורך באתר מחקר מניות פרטי בעברית, 
   impact — אובייקט {{טיקר: משפט אחד זהיר על ההשפעה על אותה חברה}} רק לטיקרים שבשדה "tickers" ורק כשהקשר ברור ממה שכתוב;
   drop — רשימת טיקרים מתוך "tickers" שברור שאין להם קשר לפריט (אחרת הם נשארים; בפריט סקטוריאלי, כמו פיקוח על הבנקים, כל חברות הסקטור נשארות);
   level — עיקרי (משנה לעסק של חברה מהרשימה), משני, או כללי (רקע לשוק).
+title_he ו-what חייבים להיות בעברית, גם כשהמקור באנגלית.
+רלוונטיות (relevant=false כשלא מתקיים): שוק asia — רק שבבים, בקרות יצוא, אדמות נדירות, רגולציה בסין/טאיוואן/קוריאה/יפן על חברות הטכנולוגיה והשבבים ברשימה, או הגבלים עסקיים נגד חברות טכנולוגיה אמריקאיות; שוק eu — רק DMA/DSA/חוק הבינה המלאכותית/הגבלים עסקיים נגד חברות הטכנולוגיה ברשימה, חוק השבבים, חשמל/גרעין/מרכזי נתונים, כללי בנקים וביטוח (ECB/EIOPA), סנקציות וכללי יצוא. תיק הגבלים עסקיים, מיזוג או סיוע ממשלתי בחברה אחרת שאינה ברשימה ואינה בתחום — relevant=false.
+פריט עם kind=opinion הוא טור דעה: הצג אותו כדעת הכותב/ת בלבד ("לדעת הכותב/ת ...", "הכותב/ת טוען/ת ...") ולעולם לא כעובדה; status=הודעה.
 החזר רשימת JSON בלבד.
 
 החברות (טיקר: תפקיד):
@@ -434,12 +498,15 @@ def explain(markets, prev, today, log, key):
         log["pending"] = len(todo)
         return
     roles = roles_map()
-    for b in range(0, len(todo), BATCH):
-        batch = todo[b:b + BATCH]
+    retry = []
+
+    def run_batch(batch, second):
         used = {t for it in batch for t in it["map"]}
         prompt = PROMPT.format(roles="\n".join(f"{t}: {roles.get(t, t)}" for t in sorted(used)) or "—",
-                               items=json.dumps([{"i": n, "source": it["src"], "kind": it["kind"], "title": it["title"], "text": it["text"][:900],
+                               items=json.dumps([{"i": n, "source": it["src"], "kind": it["kind"], "market": it["market"], "title": it["title"], "text": it["text"][:900],
                                                   "published": it["pub"], "official_dates": it["dates"], "tickers": sorted(it["map"])} for n, it in enumerate(batch)], ensure_ascii=False))
+        if second:
+            prompt += "\n\nתשובה קודמת נפסלה: title_he ו-what חייבים להיות בעברית בלבד (גם כשהמקור באנגלית), באורך המותר."
         try:
             res = ask({"model": MODEL(), "max_tokens": 4500, "messages": [{"role": "user", "content": prompt}]}, key)
             out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
@@ -447,7 +514,7 @@ def explain(markets, prev, today, log, key):
                 out = next((v for v in out.values() if isinstance(v, list)), [out])
         except Exception as e:  # noqa: BLE001
             log["errors"].append(f"הסבר: {str(e)[:200]}")
-            continue
+            return
         got = {}
         for o in out if isinstance(out, list) else []:
             try:
@@ -464,14 +531,16 @@ def explain(markets, prev, today, log, key):
                 log["dropped"] += 1
                 continue
             errs, ex = check_explained(o, it, roles)
-            if errs:
+            if errs and not second and all(e in ("לא בעברית", "אורך לא תקין") for e in errs):
+                retry.append(it)  # טעות צורה (לא עברית / אורך) — ניסיון נוסף אחד
+            elif errs:
                 it["state"], it["xv"], it["reason"] = "rejected", XV, "; ".join(errs)[:200]
                 log["rejected"].append({"url": it["url"], "why": it["reason"]})
             else:
                 cand.append((n, it, ex))
         bad = verify_reg(cand, MODEL(), key, log)
         if bad is None:
-            continue  # הבדיקה השנייה לא הושלמה — נשארים ממתינים, לא עולים
+            return  # הבדיקה השנייה לא הושלמה — נשארים ממתינים, לא עולים
         for n, it, ex in cand:
             it["xv"] = XV
             if n in bad:
@@ -482,6 +551,15 @@ def explain(markets, prev, today, log, key):
                 it["state"] = "ok"
                 it["impact"] = ex["impact"]
                 log["explained"] += 1
+
+    for b in range(0, len(todo), BATCH):
+        run_batch(todo[b:b + BATCH], False)
+    for b in range(0, len(retry), BATCH):
+        run_batch(retry[b:b + BATCH], True)
+    for it in retry:  # נכשל גם בניסיון השני
+        if it["state"] == "pending":
+            it["state"], it["xv"], it["reason"] = "rejected", XV, "לא בעברית / אורך לא תקין (גם בניסיון חוזר)"
+            log["rejected"].append({"url": it["url"], "why": it["reason"]})
 
 
 # ------------------------------------------------------------------ פלט
@@ -508,6 +586,7 @@ def render(markets, cfg, today, log, errors):
             rows.append(row)
         rows.sort(key=lambda r: r["pub"], reverse=True)
         rows.sort(key=lambda r: LV.get(r.get("level"), 3))  # יציב: עיקרי קודם, ובכל רמה החדש קודם
+        rows.sort(key=lambda r: r["kind"] == "opinion")  # טורי דעה תמיד אחרי הידיעות והמסמכים הרשמיים
         out_m[m] = rows
         for r in rows:
             for t in r["tickers"]:
