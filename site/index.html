@@ -979,7 +979,7 @@ var REG_DK = {comments: 'הגשת הערות עד', effective: 'כניסה לת�
 function regIdx() {
   var R = window.REG; if (!R || !R.markets) return {};
   if (R._idx) return R._idx;
-  var o = {}; Object.keys(R.markets).forEach(function (m) { (R.markets[m] || []).forEach(function (r) { o[r.id] = r; }); });
+  var o = {}; Object.keys(R.markets).forEach(function (m) { (R.markets[m] || []).forEach(function (r) { if (r.state === 'ok') o[r.id] = r; }); }); /* רק פריטים שהוסברו ועברו את שתי הבדיקות */
   Object.defineProperty(R, '_idx', {value: o, enumerable: false}); return o;
 }
 function regFd(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : esc(iso || ''); }
@@ -993,7 +993,6 @@ function regItem(r, t, c) {
     '<br><span class="note">' + esc(r.src) + ' · ' + regFd(r.pub) + (dates ? ' · ' + dates : '') + '</span>';
   if (ok && r.what) line += '<br><span class="note">' + esc(r.what) + '</span>';
   if (t && ok && tk && tk.impact) line += '<br><span class="note"><b>השפעה על ' + esc(c ? c.he : t) + ':</b> ' + esc(tk.impact) + '</span>';
-  else if (t && !ok) line += '<br><span class="note">' + (r.state === 'rejected' ? 'ההסבר בעברית לא עבר בדיקה — מוצג המקור באנגלית.' : 'מקור באנגלית; ההסבר בעברית טרם הופק.') + ' הקשר לחברה לפי כללי מיפוי' + (r.topic ? ': ' + esc(r.topic) : '') + '.</span>';
   return line + '</li>';
 }
 function regBody(t, c) {
@@ -1005,7 +1004,7 @@ function regBody(t, c) {
   if (!rows.length) return '';
   var up = rows.filter(function (r) { return (r.dates || []).some(function (d) { return d.d >= (new Date().toISOString().slice(0, 10)); }); }).length;
   return '<ul>' + rows.slice(0, 6).map(function (r) { return regItem(r, t, c); }).join('') + '</ul><p class="note">' + (up ? 'יש ' + up + ' פריטים עם מועד עתידי. ' : '') +
-    'נאסף אוטומטית ממקורות רשמיים (Federal Register, SEC, הנציבות האירופית) ומאתרי החדשות המאושרים; המיפוי לחברה נעשה לפי כללים קבועים. <a href="#regulation">לכל מעקב הרגולציה ←</a></p>';
+'<a href="#regulation">לכל מעקב הרגולציה ←</a></p>';
 }
 function vRegulation() {
   var R = window.REG;
@@ -1013,9 +1012,9 @@ function vRegulation() {
     '<p class="lede">חקיקה, הצעות, החלטות וחקירות שמשפיעות על החברות ברשימה — ארה״ב, אירופה, ישראל ואסיה. כל פריט מקושר למקור וליחידות הנפגעות.</p></div>';
   if (!R || !R.markets) return head + '<p class="note">אין נתוני רגולציה כרגע.</p>';
   var tabs = Object.keys(REG_MK).map(function (m) {
-    return '<a href="#regulation" data-regm="' + m + '"' + (m === REG_TAB ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + REG_MK[m] + ' (' + ((R.markets[m] || []).length) + ')</a>';
+    return '<a href="#regulation" data-regm="' + m + '"' + (m === REG_TAB ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + REG_MK[m] + ' (' + ((R.markets[m] || []).filter(function (r) { return r.state === 'ok'; }).length) + ')</a>';
   }).join('');
-  var ix = regIdx(), today = new Date().toISOString().slice(0, 10), items = R.markets[REG_TAB] || [];
+  var ix = regIdx(), today = new Date().toISOString().slice(0, 10), items = (R.markets[REG_TAB] || []).filter(function (r) { return r.state === 'ok'; });
   var up = (R.upcoming || []).filter(function (u) { return u.market === REG_TAB && ix[u.id]; });
   var tk = function (r) { return (r.tickers || []).map(function (x) { return '<a href="' + regTkHref(x.t) + '">' + esc(x.t) + '</a>'; }).join(' '); };
   var upT = up.length ? '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>מועדים קרובים</h2></div><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>סוג</th><th>מה</th><th>מניות</th></tr></thead><tbody>' +
@@ -1030,7 +1029,7 @@ function vRegulation() {
     }).join('') + '</ul></section>' : '<p class="note">לא נמצאו פריטים בשוק הזה בתקופה האחרונה.</p>';
   var pend = items.filter(function (r) { return r.state !== 'ok'; }).length;
   return head + '<div class="links" style="margin:8px 0 16px">' + tabs + '</div>' + upT + list +
-    '<p class="note">מקורות: Federal Register ופידים רשמיים של SEC, DOJ והנציבות האירופית; ידיעות מהאתרים המאושרים בלבד. המיפוי לחברות נעשה לפי כללים קבועים; ההסברים בעברית נבדקים פעמיים ואם נפסלו — מוצג המקור באנגלית עם קישור' + (pend ? ' (' + pend + ' פריטים בלי הסבר בעברית)' : '') + '. אין כאן ייעוץ.</p>';
+    '<p class="note">מקורות: Federal Register, SEC, משרד המשפטים האמריקאי, הנציבות האירופית ואתרי חדשות כלכליים.</p>';
 }
 document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-regm]') : null; if (!f) return; e.preventDefault(); REG_TAB = f.getAttribute('data-regm'); route(); });
 function vCompany(t) {

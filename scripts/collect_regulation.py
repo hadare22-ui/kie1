@@ -95,8 +95,8 @@ def news_items(q, market, he, fetch_fn):
     url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
     out = []
     for it in cn.parse(fetch_fn(url), ""):
-        if not cn.allowed(it["src"]):
-            continue
+        if not cn.allowed(it["src"]) or not cn.relevant(it["title"]) or it["title"].lower().startswith(("opinion", "דעה")):
+            continue  # טורי דעה ושיווק לא נכנסים (כמו בחדשות)
         out.append({"market": market, "src": it["src"], "agencies": ["news"], "kind": "news", "url": it["link"], "title": it["title"],
                     "text": (it["title"] + " " + it["desc"]).strip(), "pub": it["t"].date().isoformat(), "fr": {}})
     return out
