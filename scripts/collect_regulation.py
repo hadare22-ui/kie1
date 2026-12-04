@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""מעקב רגולציה לכל מניה ולכל שוק -> data/regulation.json (config/regulation.json קובע מקורות, נושאים ומיפוי למניות).
+
+מקורות: Federal Register (API רשמי), פידי SEC / FTC / DOJ Antitrust / הנציבות האירופית, וחדשות מהאתרים המאושרים (config/sources.json) לישראל ולאסיה.
+המיפוי למניות נעשה בקוד בלבד (סוכנות + מילות מפתח + שם החברה). המודל הקטן רק מסביר בעברית (כותרת, מה נקבע, סטטוס, מועדים, השפעה) —
+ולא מוסיף מניות. כל הסבר עובר בדיקות בקוד (מספרים, תאריכים, מניות, ביטויים אסורים) ובדיקה שנייה במודל נפרד; הסבר שנפסל מוצג בכותרת האנגלית עם קישור.
+בלי ANTHROPIC_API_KEY: הפריטים נכתבים כממתינים (כותרת באנגלית, מועדים מהשדות הרשמיים), יציאה 0."""
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+ROOT = HERE.parent
+import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
+from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
+
+XV = 1  # גרסת ההסבר — העלאה מסבירה מחדש הכול
+STATUSES = ("הצעה", "כלל סופי", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
+LEVELS = ("עיקרי", "משני", "כללי")
+DATE_KINDS = {"comments": "הגשת הערות עד", "effective": "כניסה לתוקף", "decision": "מועד החלטה", "other": "מועד"}
+FR_API = "https://www.federalregister.gov/api/v1/documents.json"
+FR_FIELDS = ["title", "type", "abstract", "publication_date", "effective_on", "comments_close_on", "html_url", "agencies", "dates", "document_number"]
+BATCH = 6
+NOLINK = cn.NOLINK
+UA = {"User-Agent": f"kie1 personal research {os.environ.get('SEC_CONTACT') or 'hadare22-ui@users.noreply.github.com'}", "Accept-Encoding": "identity"}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def load_cfg():
+    return json.loads((ROOT / "config" / "regulation.json").read_text(encoding="utf-8"))
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def iid(url):
+    return hashlib.sha1(url.encode()).hexdigest()[:10]
+
+
+def ntitle(t):
+    return re.sub(r"[^a-z0-9֐-׿]+", " ", t.lower()).strip()
+
+
+# ------------------------------------------------------------------ איסוף
+def fr_url(cfg, since, agency=None, term=None, per_page=100):
+    q = [("per_page", per_page), ("order", "newest"), ("conditions[publication_date][gte]", since)]
+    if agency:
+        q.append(("conditions[agencies][]", agency))
+    if term:
+        q.append(("conditions[term]", term))
+    q += [("fields[]", f) for f in FR_FIELDS]
+    return FR_API + "?" + urllib.parse.urlencode(q)
+
+
+def fr_item(d, market):
+    url = d.get("html_url") or ""
+    title = re.sub(r"\s+", " ", d.get("title") or "").strip()
+    pub = d.get("publication_date") or ""
+    if not (url and title and re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub)):
+        return None
+    ag = [a.get("slug") for a in d.get("agencies") or [] if a.get("slug")]
+    names = [a.get("name") for a in d.get("agencies") or [] if a.get("name")]
+    abstract = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", d.get("abstract") or ""))).strip()
+    dates_txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", d.get("dates") or ""))).strip()
+    return {"market": market, "src": "Federal Register" + (" · " + names[-1] if names else ""), "agencies": ag, "kind": d.get("type") or "Notice",
+            "url": url, "title": title, "text": " ".join(x for x in (title, abstract, dates_txt) if x), "pub": pub,
+            "fr": {"effective": d.get("effective_on"), "comments": d.get("comments_close_on")}}
+
+
+def rss_items(xml, name, agency, market, keep):
+    out = []
+    for it in cn.parse(xml, name):
+        text = it["title"] + " " + it["desc"]
+        if keep and not any(re.search(k, text, re.I) for k in keep):
+            continue
+        out.append({"market": market, "src": name, "agencies": [agency], "kind": "press", "url": it["link"], "title": it["title"], "text": text.strip(),
+                    "pub": it["t"].date().isoformat(), "fr": {}})
+    return out
+
+
+def news_items(q, market, he, fetch_fn):
+    loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
+    out = []
+    for it in cn.parse(fetch_fn(url), ""):
+        if not cn.allowed(it["src"]) or not cn.relevant(it["title"]) or it["title"].lower().startswith(("opinion", "דעה")):
+            continue  # טורי דעה ושיווק לא נכנסים (כמו בחדשות)
+        out.append({"market": market, "src": it["src"], "agencies": ["news"], "kind": "news", "url": it["link"], "title": it["title"],
+                    "text": (it["title"] + " " + it["desc"]).strip(), "pub": it["t"].date().isoformat(), "fr": {}})
+    return out
+
+
+def collect(cfg, today, fetch_fn=fetch):
+    """כל הפריטים הגולמיים (לפני סינון); fetch_fn מוזרק בבדיקות. מחזיר (items, errors)."""
+    lb = cfg["lookback_days"]
+    since_o = (today - dt.timedelta(days=lb["official"])).isoformat()
+    since_n = today - dt.timedelta(days=lb["news"])
+    jobs = []
+    us = cfg["markets"]["us"]
+    for a in us.get("fr_agencies", []):
+        jobs.append(("fr", "us", a, lambda u=fr_url(cfg, since_o, agency=a): fetch_fn(u)))
+    for t in us.get("fr_terms", []):
+        jobs.append(("fr", "us", "term:" + t, lambda u=fr_url(cfg, since_o, term=t): fetch_fn(u)))
+    for m, mc in cfg["markets"].items():
+        for r in mc.get("rss", []):
+            jobs.append(("rss", m, r["name"], lambda r=r: fetch_fn(r["url"])))
+        for q in mc.get("queries", []):
+            jobs.append(("news", m, q, None))
+    items, errors = [], []
+
+    def run(job):
+        kind, m, name, fn = job
+        try:
+            if kind == "news":
+                return job, news_items(name, m, m == "il", fetch_fn), None
+            raw = fn()
+            if kind == "fr":
+                return job, [x for x in (fr_item(d, m) for d in json.loads(raw).get("results", [])) if x], None
+            r = next(r for r in cfg["markets"][m]["rss"] if r["name"] == name)
+            return job, rss_items(raw, name, r["agency"], m, r.get("keep")), None
+        except Exception as e:  # noqa: BLE001
+            return job, [], f"{name}: {str(e)[:120]}"
+
+    with ThreadPoolExecutor(6) as ex:
+        for job, got, err in ex.map(run, jobs):
+            if err:
+                errors.append(f"{job[0]} {err}")
+            for it in got:
+                # רשמי: חלון 45 יום (נקבע בשאילתה / בפידים — מסננים כאן שוב); חדשות: 14 יום
+                try:
+                    d = dt.date.fromisoformat(it["pub"])
+                except ValueError:
+                    continue
+                if it["kind"] == "news" and d < since_n:
+                    continue
+                if it["kind"] != "news" and d < dt.date.fromisoformat(since_o):
+                    continue
+                items.append(it)
+    return items, errors
+
+
+# ------------------------------------------------------------------ מיפוי למניות (קוד דטרמיניסטי)
+def _hit(rx, text):
+    try:
+        return re.search(rx, text, re.I | re.S) is not None
+    except re.error:
+        return False
+
+
+def topic_hit(top, it):
+    """הנושא חל על הפריט: שוק מתאים; נושא עם סוכנויות — רק מסמך רשמי מהסוכנות (חדשות לא); ואז מילת מפתח (או agency_only)."""
+    if top.get("markets") and it["market"] not in top["markets"]:
+        return False
+    ag = top.get("agencies") or []
+    if ag:
+        if it["kind"] == "news" or not set(ag) & set(it["agencies"]):
+            return False
+        if top.get("types") and it["kind"] not in top["types"]:
+            return False
+        if top.get("agency_only"):
+            return True
+    return any(_hit(k, it["text"]) for k in top.get("keywords", []))
+
+
+def excluded(it, cfg):
+    """מסמכי שגרה (טפסי איסוף מידע, ישיבות, ועדות) — לא רגולציה; חריג: ביטוי חזק ב-unless."""
+    for e in cfg.get("exclude", []):
+        if _hit(e["title"], it["title"]) and not (e.get("unless") and _hit(e["unless"], it["text"])):
+            return True
+    return False
+
+
+def map_tickers(it, cfg):
+    """{טיקר: [נושאים]} לפי כללי ה-config בלבד. אזכור שם חברה לבדו מספיק רק אם בפריט גם סימן רגולטורי (reg_signal)."""
+    found = {}
+    sig = _hit(cfg.get("reg_signal", "."), it["text"])
+    for t, tc in cfg["tickers"].items():
+        why = [tid for tid in tc.get("topics", []) if tid in cfg["topics"] and topic_hit(cfg["topics"][tid], it)]
+        if sig and any(cn.alias_hit(it["text"], n) for n in tc.get("names", [])):
+            why.append("name")
+        if why:
+            found[t] = why
+    return found
+
+
+def is_wide(it, cfg):
+    """פריט כלל-שוקי בלי מניה: ביטוי מ-wide; מסמך רשמי (Federal Register) — רק מסוכנויות שפעולתן שוקית (wide_agencies)."""
+    mc = cfg["markets"][it["market"]]
+    if it["kind"] in ("Rule", "Proposed Rule", "Notice", "Presidential Document") and mc.get("wide_agencies") \
+            and not set(mc["wide_agencies"]) & set(it["agencies"]) and it["kind"] != "Presidential Document":
+        return False
+    return any(_hit(w, it["text"]) for w in mc.get("wide", []))
+
+
+def default_status(it, today):
+    if it["kind"] == "Proposed Rule":
+        return "הצעה"
+    if it["kind"] == "Rule":
+        e = it["fr"].get("effective")
+        return "בתוקף" if e and e <= today.isoformat() else "כלל סופי"
+    return "הודעה"
+
+
+def field_dates(it):
+    """מועדים משדות רשמיים (קוד, לא מודל)."""
+    out = []
+    if it["fr"].get("comments"):
+        out.append({"k": "comments", "d": it["fr"]["comments"]})
+    if it["fr"].get("effective"):
+        out.append({"k": "effective", "d": it["fr"]["effective"]})
+    return out
+
+
+def build(items, cfg, today):
+    """סינון, מיפוי, כפילויות, חיתוך לפי שוק. פריט בלי מניה נשאר רק אם הוא כלל-שוקי."""
+    seen_u, seen_t, out = set(), set(), []
+    for it in sorted(items, key=lambda i: i["pub"], reverse=True):
+        if not it.get("url") or not it.get("pub") or it["url"] in seen_u or ntitle(it["title"]) in seen_t:
+            continue
+        if excluded(it, cfg):
+            continue
+        mp = map_tickers(it, cfg)
+        if not mp and not is_wide(it, cfg):
+            continue
+        seen_u.add(it["url"]); seen_t.add(ntitle(it["title"]))
+        topics = []
+        for why in mp.values():
+            for w in why:
+                if w in cfg["topics"] and cfg["topics"][w]["he"] not in topics:
+                    topics.append(cfg["topics"][w]["he"])
+        it = dict(it, id=iid(it["url"]), map=mp, topic=topics[0] if topics else "", status=default_status(it, today), dates=field_dates(it))
+        out.append(it)
+    res = {}
+    for m in cfg["markets"]:
+        lst = [i for i in out if i["market"] == m]
+        lst = sorted(lst, key=lambda i: (bool(i["map"]), i["pub"]), reverse=True)[: cfg.get("max_per_market", 40)]
+        res[m] = lst
+    return res
+
+
+# ------------------------------------------------------------------ בדיקות על ההסבר
+def date_in_text(iso, text):
+    """התאריך מופיע במקור במפורש (אחת הצורות הנפוצות)."""
+    try:
+        d = dt.date.fromisoformat(iso)
+    except (ValueError, TypeError):
+        return False
+    mn = MONTHS[d.month - 1]
+    forms = [iso, f"{mn} {d.day}, {d.year}", f"{mn} {d.day} {d.year}", f"{d.day} {mn} {d.year}", f"{d.month}/{d.day}/{d.year}",
+             f"{d.day:02d}.{d.month:02d}.{d.year}", f"{d.day}.{d.month}.{d.year}", f"{d.day}/{d.month}/{d.year}", f"{d.day:02d}/{d.month:02d}/{d.year}"]
+    low = text.lower()
+    return any(f.lower() in low for f in forms)
+
+
+def src_blob(it):
+    return it["text"] + " " + " ".join(str(v) for v in it["fr"].values() if v)
+
+
+def check_explained(o, it, roles):
+    """(שגיאות, תוצאה). o = תשובת המודל לפריט. כל שגיאה פוסלת את הפריט."""
+    errs, src = [], src_blob(it)
+    title_he, what = str(o.get("title_he", "")).strip(), str(o.get("what", "")).strip()
+    if not re.search(r"[֐-׿]", title_he + what):
+        errs.append("לא בעברית")
+    if not (6 <= len(title_he) <= 200) or not (10 <= len(what) <= 420):
+        errs.append("אורך לא תקין")
+    imp_in = o.get("impact") if isinstance(o.get("impact"), dict) else {}
+    impact = {}
+    for t, v in imp_in.items():
+        t = str(t).upper()
+        v = str(v or "").strip()
+        if t not in it["map"]:  # המודל לא מוסיף מניות — מניה מחוץ למיפוי הקוד נזרקת
+            continue
+        if not v or NOLINK.search(v):
+            continue  # "אין קשר" — המניה מוסרת
+        impact[t] = v[:300]
+    alltext = " ".join([title_he, what] + list(impact.values()))
+    bad = unknown_numbers(alltext, src)
+    if bad:
+        errs.append(f"מספרים שלא במקור: {bad[:4]}")
+    lost = sorted(cn.title_numbers(it["title"]) - cn.title_numbers(title_he))
+    if lost:
+        errs.append(f"מספר מהכותרת חסר בתרגום: {lost[:3]}")
+    if any(f in alltext.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    m = cn.META_RX.search(what + " " + " ".join(impact.values()))
+    if m:
+        errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
+    status = o.get("status")
+    if status not in STATUSES:
+        errs.append("סטטוס לא תקין")
+    if it["kind"] in ("Proposed Rule", "Rule"):
+        status = it["status"]  # סוג המסמך הרשמי קובע
+    level = o.get("level")
+    if level not in LEVELS:
+        errs.append("רמה לא תקינה")
+    dates = list(it["dates"])
+    have = {d["d"] for d in dates}
+    for d in o.get("dates") or []:
+        k, v = str((d or {}).get("k", "other")), str((d or {}).get("d", ""))
+        if k not in DATE_KINDS:
+            k = "other"
+        if v in have:
+            continue
+        if not date_in_text(v, src):
+            errs.append(f"תאריך שלא במקור: {v}")
+            continue
+        have.add(v); dates.append({"k": k, "d": v})
+    return errs, {"title_he": title_he, "what": what, "status": status, "dates": dates, "impact": impact, "level": level}
+
+
+def verify_reg(pairs, model, key, log):
+    """בדיקה שנייה (קריאה נפרדת): האם הטקסט בעברית נאמן למקור. מחזיר {i: סיבה} לפסולים, או None אם הבדיקה נכשלה."""
+    if not pairs:
+        return {}
+    prompt = ("אתה בודק נאמנות של הסברים בעברית על רגולציה למקור באנגלית (כותרת + תקציר/טקסט). לכל פריט: source (המקור), וההסבר בעברית: title_he, what, status, dates, impact.\n"
+              "סמן רק טעות ממשית: טענה, מספר, תאריך, שם גוף או חברה שאינם במקור או הפוכים ממנו; סטטוס שמטעה (למשל 'כלל סופי' על הצעה); "
+              "השפעה על חברה שהמקור לא תומך בה; ניחוש שמוצג כעובדה. ניסוח חופשי ותמצות — תקינים.\n"
+              "החזר JSON בלבד: רשימה של {\"i\", \"problem\"} רק לפריטים עם טעות (רשימה ריקה אם הכול תקין).\n\n"
+              + json.dumps([{"i": k, "source": it["text"][:900], "kind": it["kind"], "title_he": ex["title_he"], "what": ex["what"], "status": ex["status"],
+                             "dates": ex["dates"], "impact": ex["impact"]} for k, it, ex in pairs], ensure_ascii=False))
+    try:
+        res = ask({"model": MODEL(), "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
+        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+        if isinstance(out, dict):
+            out = next((v for v in out.values() if isinstance(v, list)), [])
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"בדיקה שנייה: {str(e)[:200]}")
+        return None
+    ids = {k for k, _, _ in pairs}
+    bad = {}
+    for o in out if isinstance(out, list) else []:
+        try:
+            k = int((o or {}).get("i"))
+        except (TypeError, ValueError):
+            continue
+        if k in ids and str((o or {}).get("problem") or "").strip():
+            bad[k] = str(o["problem"]).strip()[:120]
+    return bad
+
+
+def MODEL():
+    return os.environ.get("BRIEF_MODEL", "").strip() or "claude-haiku-5-5"
+
+
+def roles_map():
+    cn.MARKET = "us"
+    r = dict(cn.portfolio_info())
+    r.update(cn.il_info())
+    return r
+
+
+PROMPT = """אתה עורך באתר מחקר מניות פרטי בעברית, מדור רגולציה. לכל פריט להלן (מקור רשמי או כתבה): הסבר מה הרגולציה/ההחלטה, רק ממה שכתוב בו.
+חוקים: בלי ניחושים, בלי עצות קנייה/מכירה, בלי הערות על המקור ("אין פירוט" וכד'). מספרים — רק אם הם במקור. תאריך — רק אם הוא במקור במפורש (ISO, YYYY-MM-DD).
+לכל פריט החזר אובייקט:
+  i — המספר שקיבלת;
+  relevant — false אם זה רעש (אכיפה נגד אדם פרטי, הליך שגרתי, לא נוגע לשוק או לחברות ברשימה);
+  title_he — כותרת בעברית (נאמנה לכותרת המקור, שמות כפי שהם);
+  what — משפט-שניים: מה נקבע / מה הוצע / מה נחקר;
+  status — אחד מ: הצעה, כלל סופי, בתוקף, חקירה/תביעה, החלטה, הודעה;
+  dates — רשימה של {{"k": comments|effective|decision|other, "d": "YYYY-MM-DD"}} רק למועדים שמופיעים במקור (אפשר ריקה);
+  impact — אובייקט {{טיקר: משפט אחד זהיר על ההשפעה על אותה חברה}} רק לטיקרים שבשדה "tickers" של הפריט ורק אם המקור תומך בקשר; אם אין קשר — השמט את הטיקר;
+  level — עיקרי (משנה לעסק של חברה מהרשימה), משני, או כללי (רקע לשוק).
+החזר רשימת JSON בלבד.
+
+החברות (טיקר: תפקיד):
+{roles}
+
+הפריטים:
+{items}"""
+
+
+def explain(markets, prev, today, log, key):
+    """מסביר פריטים חדשים (פעם אחת לכל URL+גרסה). prev = {id: פריט מהקובץ הקודם}. משנה את הפריטים במקום."""
+    todo = []
+    for lst in markets.values():
+        for it in lst:
+            p = prev.get(it["id"])
+            if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped"):
+                it["state"], it["xv"] = p["state"], XV
+                for f in ("title_he", "what", "status", "dates", "level", "reason"):
+                    if p.get(f) is not None:
+                        it[f] = p[f]
+                if p["state"] == "ok":
+                    it["impact"] = {t["t"]: t.get("impact", "") for t in p.get("tickers", [])}
+                log["cached"] += 1
+            else:
+                it["state"] = "pending"
+                todo.append(it)
+    if not todo:
+        return
+    if not key:
+        log["errors"].append("אין ANTHROPIC_API_KEY — הפריטים לא הוסברו")
+        log["pending"] = len(todo)
+        return
+    roles = roles_map()
+    for b in range(0, len(todo), BATCH):
+        batch = todo[b:b + BATCH]
+        used = {t for it in batch for t in it["map"]}
+        prompt = PROMPT.format(roles="\n".join(f"{t}: {roles.get(t, t)}" for t in sorted(used)) or "—",
+                               items=json.dumps([{"i": n, "source": it["src"], "kind": it["kind"], "title": it["title"], "text": it["text"][:900],
+                                                  "published": it["pub"], "official_dates": it["dates"], "tickers": sorted(it["map"])} for n, it in enumerate(batch)], ensure_ascii=False))
+        try:
+            res = ask({"model": MODEL(), "max_tokens": 4500, "messages": [{"role": "user", "content": prompt}]}, key)
+            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+            if isinstance(out, dict):
+                out = next((v for v in out.values() if isinstance(v, list)), [out])
+        except Exception as e:  # noqa: BLE001
+            log["errors"].append(f"הסבר: {str(e)[:200]}")
+            continue
+        got = {}
+        for o in out if isinstance(out, list) else []:
+            try:
+                got[int((o or {}).get("i"))] = o
+            except (TypeError, ValueError):
+                pass
+        cand = []
+        for n, it in enumerate(batch):
+            o = got.get(n)
+            if o is None:
+                continue  # נשאר ממתין לריצה הבאה
+            if o.get("relevant") is False:
+                it["state"], it["xv"] = "dropped", XV
+                log["dropped"] += 1
+                continue
+            errs, ex = check_explained(o, it, roles)
+            if errs:
+                it["state"], it["xv"], it["reason"] = "rejected", XV, "; ".join(errs)[:200]
+                log["rejected"].append({"url": it["url"], "why": it["reason"]})
+            else:
+                cand.append((n, it, ex))
+        bad = verify_reg(cand, MODEL(), key, log)
+        if bad is None:
+            continue  # הבדיקה השנייה לא הושלמה — נשארים ממתינים, לא עולים
+        for n, it, ex in cand:
+            it["xv"] = XV
+            if n in bad:
+                it["state"], it["reason"] = "rejected", "בדיקה שנייה: " + bad[n]
+                log["rejected"].append({"url": it["url"], "why": it["reason"]})
+            else:
+                it.update(ex)
+                it["state"] = "ok"
+                it["impact"] = ex["impact"]
+                log["explained"] += 1
+
+
+# ------------------------------------------------------------------ פלט
+LV = {"עיקרי": 0, "משני": 1, "כללי": 2}
+
+
+def render(markets, cfg, today, log, errors):
+    out_m, by_t, upcoming = {}, {}, []
+    for m, lst in markets.items():
+        rows = []
+        for it in lst:
+            if it.get("state") == "dropped":
+                continue
+            ok = it.get("state") == "ok"
+            tick = [{"t": t, "impact": (it.get("impact") or {}).get(t, "")} for t in sorted(it["map"]) if not ok or t in (it.get("impact") or {})]
+            row = {"id": it["id"], "market": m, "src": it["src"], "url": it["url"], "title": it["title"], "pub": it["pub"], "kind": it["kind"],
+                   "status": it["status"], "dates": it["dates"], "tickers": tick, "topic": it["topic"], "state": it["state"]}
+            if ok:
+                row.update({"title_he": it["title_he"], "what": it["what"], "level": it["level"]})
+            if it.get("state") == "rejected":
+                row["reason"] = it.get("reason", "")
+            if it.get("xv"):
+                row["xv"] = it["xv"]
+            rows.append(row)
+        rows.sort(key=lambda r: r["pub"], reverse=True)
+        rows.sort(key=lambda r: LV.get(r.get("level"), 3))  # יציב: עיקרי קודם, ובכל רמה החדש קודם
+        out_m[m] = rows
+        for r in rows:
+            for t in r["tickers"]:
+                by_t.setdefault(t["t"], []).append(r["id"])
+            for d in r["dates"]:
+                if d["d"] >= today.isoformat():
+                    upcoming.append({"date": d["d"], "k": d["k"], "id": r["id"], "market": m, "what": r.get("title_he") or r["title"]})
+    upcoming.sort(key=lambda u: u["date"])
+    return {"generated": dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).isoformat(timespec="minutes"), "xv": XV, "markets": out_m,
+            "by_ticker": by_t, "upcoming": upcoming[:40], "log": log}
+
+
+def main(out="data/regulation.json", fetch_fn=fetch, today=None, key=None):
+    cfg = load_cfg()
+    today = today or dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date()
+    outp = pathlib.Path(out)
+    prev, old = {}, None
+    try:
+        old = json.loads(outp.read_text(encoding="utf-8"))
+        prev = {r["id"]: r for lst in old.get("markets", {}).values() for r in lst}
+        for u in old.get("irrelevant", []):
+            prev[u["id"]] = {"state": "dropped", "xv": u.get("xv")}
+    except Exception:  # noqa: BLE001
+        pass
+    items, errors = collect(cfg, today, fetch_fn)
+    markets = build(items, cfg, today)
+    log = {"collected": len(items), "explained": 0, "cached": 0, "dropped": 0, "rejected": [], "errors": errors, "pending": 0}
+    if not items and old:  # כל המקורות נכשלו — לא דורסים את הקובץ הקודם
+        print("no items collected; keeping previous file", errors[:3], file=sys.stderr)
+        return 0
+    explain(markets, prev, today, log, os.environ.get("ANTHROPIC_API_KEY", "").strip() if key is None else key)
+    dropped = [{"id": it["id"], "xv": XV} for lst in markets.values() for it in lst if it.get("state") == "dropped"]
+    result = render(markets, cfg, today, log, errors)
+    result["irrelevant"] = dropped
+    outp.parent.mkdir(parents=True, exist_ok=True)
+    outp.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print({m: len(v) for m, v in result["markets"].items()}, "pending", log["pending"], "errors", len(errors))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:2]))

@@ -95,6 +95,22 @@ if (ROOT / "data/hotnews_il.json").exists():
     if xi.get("rejected"):
         low(f"חדשות ישראל: {len(xi['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 
+# רגולציה (data/regulation.json) — אזהרות משניות בלבד; קובץ חסר = עדיין לא נאסף
+if (ROOT / "data/regulation.json").exists():
+    rg = load("data/regulation.json")
+    for m, lst in (rg.get("markets") or {}).items():
+        if not lst:
+            low(f"רגולציה: אין פריטים בשוק {m}")
+    rl = rg.get("log") or {}
+    n_all = sum(len(v) for v in (rg.get("markets") or {}).values())
+    if rl.get("pending"):
+        low(f"רגולציה: {rl['pending']} פריטים בלי הסבר בעברית" + (" — " + "; ".join(rl.get("errors", []))[:200] if rl.get("errors") else ""))
+    if n_all and len(rl.get("rejected", [])) > max(5, n_all // 4):
+        low(f"רגולציה: {len(rl['rejected'])} הסברים נפסלו מתוך {n_all} (מוצג המקור באנגלית)")
+    srcerr = [e for e in rl.get("errors", []) if "ANTHROPIC_API_KEY" not in e]
+    if srcerr:
+        low("רגולציה — מקורות שנכשלו: " + "; ".join(srcerr)[:250])
+
 nd = load("data/news_draft.json")
 if nd:
     lg = nd.get("log", {})

@@ -1166,3 +1166,148 @@ class CompanyWeeklyILDaily(unittest.TestCase):
                                   ["25.11.2026", "ישנה", "", "neu", 1, "גלובס", "L2", "", "T", ""]]}}
         F = self.cw.il_facts_for("LUMI", self.NOW, {"px": {"last": 10.0, "w": 9.0}}, {"he": "לאומי"}, [], cn)
         self.assertEqual([n["title"] for n in F["news"]], ["כותרת עסקה"])
+
+
+class RegulationTracking(unittest.TestCase):
+    """רגולציה: מיפוי למניות בקוד, תאריכים רק מהמקור, בדיקה שנייה, וללא מפתח — ממתינים ויציאה תקינה."""
+    TODAY = dt.date(2026, 12, 4)
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cr = load_module("collect_regulation")
+        self.cfg = self.cr.load_cfg()
+
+    def fr(self, title, agency, kind="Notice", abstract="", **kw):
+        d = {"title": title, "type": kind, "abstract": abstract, "publication_date": "2026-12-01", "html_url": "https://www.federalregister.gov/documents/x/" + title[:8].replace(" ", "-"),
+             "agencies": [{"slug": agency, "name": agency}], "effective_on": None, "comments_close_on": None, "dates": ""}
+        d.update(kw)
+        return self.cr.fr_item(d, "us")
+
+    def mapped(self, it):
+        return sorted(self.cr.map_tickers(it, self.cfg))
+
+    def test_config_covers_every_portfolio_and_israel_stock(self):
+        meta = json.loads((ROOT / "content/site/meta.json").read_text(encoding="utf-8"))["portfolio"]
+        il = json.loads((ROOT / "config/israel.json").read_text(encoding="utf-8"))["stocks"]
+        for t in list(meta) + list(il):
+            self.assertIn(t, self.cfg["tickers"], t)
+            self.assertTrue(self.cfg["tickers"][t]["topics"], t)
+            for tid in self.cfg["tickers"][t]["topics"]:
+                self.assertIn(tid, self.cfg["topics"])
+
+    def test_mapping_by_agency_and_keyword(self):
+        bis = self.fr("Additions to the Entity List", "industry-and-security-bureau", abstract="advanced computing integrated circuits")
+        self.assertIn("NVDA", self.mapped(bis)); self.assertIn("TSM", self.mapped(bis)); self.assertNotIn("HOOD", self.mapped(bis))
+        ferc = self.fr("Large Load Interconnection", "federal-energy-regulatory-commission", abstract="data center co-location")
+        self.assertEqual([t for t in self.mapped(ferc) if t in ("CEG", "VRT", "BE")], ["BE", "CEG", "VRT"])
+        # אותו טקסט מסוכנות אחרת לא ממופה לשבבים; חדשות לא תואמות נושא של סוכנות
+        other = self.fr("Additions to the Entity List", "state-department", abstract="advanced computing integrated circuits")
+        self.assertNotIn("NVDA", self.mapped(other))
+        news = {"market": "asia", "src": "Reuters", "agencies": ["news"], "kind": "news", "url": "u", "title": "BIS entity list semiconductor", "text": "BIS entity list semiconductor", "pub": "2026-12-01", "fr": {}}
+        self.assertNotIn("NVDA", self.mapped(dict(news, market="us")))  # export_controls_news לא חל על ארה"ב
+        self.assertIn("NVDA", self.mapped(news))
+
+    def test_company_name_needs_regulatory_signal_and_routine_docs_are_excluded(self):
+        quiet = {"market": "il", "src": "x", "agencies": ["news"], "kind": "news", "url": "u", "title": "Nvidia technical analysis", "text": "Nvidia technical analysis", "pub": "2026-12-01", "fr": {}}
+        self.assertEqual(self.mapped(quiet), [])
+        loud = dict(quiet, title="Nvidia faces antitrust probe", text="Nvidia faces antitrust probe")
+        self.assertEqual(self.mapped(loud), ["NVDA"])
+        routine = self.fr("Agency Information Collection Activities; Comment Request", "food-and-drug-administration", abstract="generic drugs")
+        self.assertTrue(self.cr.excluded(routine, self.cfg))
+
+    def test_hebrew_news_maps_banks_and_insurers(self):
+        mk = lambda title: {"market": "il", "src": "גלובס", "agencies": ["news"], "kind": "news", "url": "u" + title, "title": title, "text": title, "pub": "2026-12-01", "fr": {}}
+        self.assertEqual(self.mapped(mk("הפיקוח על הבנקים מקפיא את המעבר לדיוור דיגיטלי")), ["DSCT", "FIBI", "LUMI", "MZTF", "POLI"])
+        self.assertEqual(self.mapped(mk("רשות שוק ההון מחמירה את הדרישות")), ["CLIS", "HARL", "MGDL", "PHOE"])
+        self.assertEqual(self.mapped(mk("רשות התחרות עוצרת עסקה")), [])  # כלל-שוקי, בלי מניה
+
+    def explained(self, **kw):
+        o = {"i": 0, "relevant": True, "title_he": "הוספות לרשימת הישויות", "what": "משרד המסחר הוסיף ישויות לרשימה.", "status": "הודעה", "level": "עיקרי", "dates": [],
+             "impact": {"NVDA": "ייתכן שינוי ברישוי היצוא של מוצרי החברה."}}
+        o.update(kw); return o
+
+    def item(self):
+        it = self.fr("Additions to the Entity List", "industry-and-security-bureau", abstract="advanced computing integrated circuits. Effective December 5, 2026.", effective_on="2026-12-05")
+        mp = self.cr.map_tickers(it, self.cfg)
+        return dict(it, id=self.cr.iid(it["url"]), map=mp, topic="", status=self.cr.default_status(it, self.TODAY), dates=self.cr.field_dates(it))
+
+    def test_valid_explanation_and_tickers_cannot_be_added_by_model(self):
+        errs, v = self.cr.check_explained(self.explained(impact={"NVDA": "ייתכן שינוי ברישוי היצוא של מוצרי החברה.", "AAPL": "השפעה כלשהי על החברה."}), self.item(), {})
+        self.assertEqual(errs, []); self.assertEqual(list(v["impact"]), ["NVDA"])
+
+    def test_date_must_come_from_source(self):
+        it = self.item()
+        errs, _ = self.cr.check_explained(self.explained(dates=[{"k": "decision", "d": "2026-12-20"}]), it, {})
+        self.assertTrue(any("תאריך" in e for e in errs))
+        errs, v = self.cr.check_explained(self.explained(dates=[{"k": "effective", "d": "2026-12-05"}]), it, {})  # גם בשדה הרשמי
+        self.assertEqual(errs, [])
+        it2 = dict(it, text=it["text"] + " Comments due January 12, 2027.")
+        errs, v = self.cr.check_explained(self.explained(dates=[{"k": "comments", "d": "2027-01-12"}]), it2, {})
+        self.assertEqual(errs, []); self.assertIn("2027-01-12", [d["d"] for d in v["dates"]])
+
+    def test_invented_number_and_bad_status_rejected(self):
+        errs, _ = self.cr.check_explained(self.explained(what="נוספו 47 ישויות לרשימה."), self.item(), {})
+        self.assertTrue(any("מספרים" in e for e in errs))
+        errs, _ = self.cr.check_explained(self.explained(status="משהו"), self.item(), {})
+        self.assertTrue(any("סטטוס" in e for e in errs))
+
+    def run_explain(self, key, ask_fn):
+        markets = {"us": [self.item()]}
+        log = {"explained": 0, "cached": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+        with mock.patch.object(self.cr, "ask", ask_fn):
+            self.cr.explain(markets, {}, self.TODAY, log, key)
+        return markets["us"][0], log
+
+    def test_second_check_rejects_and_passes(self):
+        def make(second):
+            def ask(payload, key):
+                txt = json.dumps([self.explained()]) if "אתה עורך" in payload["messages"][0]["content"] else json.dumps(second)
+                return {"content": [{"type": "text", "text": txt}]}
+            return ask
+        it, log = self.run_explain("k", make([]))
+        self.assertEqual(it["state"], "ok"); self.assertEqual(log["explained"], 1)
+        it, log = self.run_explain("k", make([{"i": 0, "problem": "השפעה לא נתמכת במקור"}]))
+        self.assertEqual(it["state"], "rejected"); self.assertEqual(len(log["rejected"]), 1)
+
+    def test_second_check_failure_keeps_item_pending(self):
+        def ask(payload, key):
+            if "אתה עורך" in payload["messages"][0]["content"]:
+                return {"content": [{"type": "text", "text": json.dumps([self.explained()])}]}
+            raise RuntimeError("boom")
+        it, log = self.run_explain("k", ask)
+        self.assertEqual(it["state"], "pending")
+
+    def test_irrelevant_is_dropped_and_not_published(self):
+        ask = lambda payload, key: {"content": [{"type": "text", "text": json.dumps([{"i": 0, "relevant": False}])}]}
+        it, log = self.run_explain("k", ask)
+        self.assertEqual(it["state"], "dropped")
+        res = self.cr.render({"us": [it]}, self.cfg, self.TODAY, log, [])
+        self.assertEqual(res["markets"]["us"], [])
+
+    def test_no_key_writes_pending_items_and_exits_zero(self):
+        bis = {"results": [{"title": "Additions to the Entity List", "type": "Rule", "abstract": "advanced computing integrated circuits", "publication_date": "2026-12-01",
+                            "html_url": "https://www.federalregister.gov/documents/a", "agencies": [{"slug": "industry-and-security-bureau", "name": "BIS"}],
+                            "effective_on": "2026-12-20", "comments_close_on": None, "dates": ""}]}
+
+        def fetch(url):
+            if "federalregister" in url and "industry-and-security-bureau" in url:
+                return json.dumps(bis)
+            if "federalregister" in url:
+                return json.dumps({"results": []})
+            raise OSError("no network")
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "regulation.json"
+            rc = self.cr.main(str(out), fetch_fn=fetch, today=self.TODAY, key="")
+            self.assertEqual(rc, 0)
+            r = json.loads(out.read_text(encoding="utf-8"))
+        row = r["markets"]["us"][0]
+        self.assertEqual(row["state"], "pending"); self.assertNotIn("title_he", row); self.assertIn("NVDA", [t["t"] for t in row["tickers"]])
+        self.assertEqual(row["status"], "כלל סופי"); self.assertEqual(r["upcoming"][0]["date"], "2026-12-20")
+        self.assertIn(row["id"], r["by_ticker"]["NVDA"]); self.assertEqual(r["log"]["pending"], 1)
+
+    def test_build_dedupes_and_drops_items_without_url_or_date(self):
+        a = self.fr("Additions to the Entity List", "industry-and-security-bureau", abstract="advanced computing")
+        b = dict(a, url="https://other/url")  # אותה כותרת — כפילות
+        c = dict(a, url="", title="Other entity list advanced computing")
+        out = self.cr.build([a, b, c], self.cfg, self.TODAY)
+        self.assertEqual(len(out["us"]), 1)

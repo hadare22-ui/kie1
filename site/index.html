@@ -127,6 +127,7 @@ td.num,th.num{text-align:left}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.8rem;white-space:nowrap;border:1px solid transparent}
 .pill.pos{background:var(--pos-soft);color:var(--pos);border-color:rgba(47,230,160,.3)} .pill.neg{background:var(--neg-soft);color:var(--neg);border-color:rgba(255,93,125,.3)} .pill.warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,184,77,.3)} .pill.acc{background:var(--acc-soft);color:var(--cyan);border-color:rgba(63,224,255,.3)}
 .note{font-size:.84rem;color:var(--muted)}
+.reg-ul{list-style:none;padding:0;margin:0}.reg-ul li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
 .callout{border:1px solid rgba(63,224,255,.3);background:var(--acc-soft);padding:12px 14px;border-radius:10px;color:#D3DEEE}
 .callout.warn{border-color:rgba(255,184,77,.35);background:var(--warn-soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
@@ -504,7 +505,7 @@ function kpiPx(t) { /* כרטיס "מחיר מניה" — מהנתונים (ומ
 function kpiTiles(list, t, pxFn) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? (pxFn || kpiPx)(t) : null; if (live) k = [k[0], live[0], live[1]]; return '<div class="kpi' + (live && !pxFn ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
 /* ---------- chrome: status, tabs, tape ---------- */
-var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
+var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['regulation','רגולציה'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
 function chrome(route) {
   var top = route.indexOf('sector-') === 0 ? 'sectors' : route.indexOf('co-') === 0 ? 'companies' : route.indexOf('il-') === 0 || (route.indexOf('idx-') === 0 && IDX_IL.indexOf(route.slice(4).toUpperCase()) > -1) ? 'israel' : route.indexOf('idx-') === 0 ? 'home' : route;
   $('#tabs').innerHTML = TABS.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === top ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
@@ -971,12 +972,73 @@ function P_eps(c) { var e = CH.eps[c.t]; return e ? '<div class="panel"><h3>רו
 function P_rev(c) { var q = CH.qrev[c.t]; return q ? '<div class="panel"><h3>הכנסות רבעוניות ומרווח תפעולי</h3>' + revSVG(q.unit, q.data) + '<p class="note">סטוק-אנליסיס והודעות החברה. ' + (CH.qrevNote[c.t] || '') + '</p></div>' : ''; }
 function P_strip(c) { var r = retOf(c.t); return '<div class="rstrip">' + PER.map(function (p) { return '<span><small>' + p[1] + '</small><b class="num ' + cls(r[p[0]]) + '">' + fmtP(r[p[0]]) + '</b></span>'; }).join('') + '</div>'; }
 function SEC(id, idx, title, body, sub) { return body ? '<section class="block cs" id="' + id + '"><div class="sec-h"><span class="idx">' + idx + '</span><h2>' + title + '</h2>' + (sub ? '<span class="note">' + sub + '</span>' : '') + '</div>' + body + '</section>' : ''; }
+/* ---------- רגולציה: data/regulation.json (scripts/collect_regulation.py) — אופציונלי; קובץ חסר = אין קטע ---------- */
+var REG_TAB = 'us', REG_MK = {us: 'ארה״ב', eu: 'אירופה', il: 'ישראל', asia: 'אסיה'};
+var REG_ST = {'הצעה': 'warn', 'כלל סופי': 'acc', 'בתוקף': 'pos', 'חקירה/תביעה': 'neg', 'החלטה': 'acc', 'הודעה': ''};
+var REG_DK = {comments: 'הגשת הערות עד', effective: 'כניסה לתוקף', decision: 'מועד החלטה', other: 'מועד'};
+function regIdx() {
+  var R = window.REG; if (!R || !R.markets) return {};
+  if (R._idx) return R._idx;
+  var o = {}; Object.keys(R.markets).forEach(function (m) { (R.markets[m] || []).forEach(function (r) { if (r.state === 'ok') o[r.id] = r; }); }); /* רק פריטים שהוסברו ועברו את שתי הבדיקות */
+  Object.defineProperty(R, '_idx', {value: o, enumerable: false}); return o;
+}
+function regFd(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : esc(iso || ''); }
+function regTkHref(t) { var l = String(t).toLowerCase(); return (typeof byT !== 'undefined' && byT[l]) ? '#co-' + l : '#il-' + l; }
+function regItem(r, t, c) {
+  var ok = r.state === 'ok', tk = (r.tickers || []).filter(function (x) { return x.t === t; })[0];
+  var title = ok ? esc(r.title_he) : '<span dir="ltr" style="unicode-bidi:isolate">' + esc(r.title) + '</span>';
+  var dates = (r.dates || []).map(function (d) { return (REG_DK[d.k] || 'מועד') + ' ' + regFd(d.d); }).join(' · ');
+  var line = '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + title + '</a> <span class="pill ' + (REG_ST[r.status] || '') + '">' + esc(r.status) + '</span>' +
+    (ok && r.level ? ' <span class="pill ' + (r.level === 'עיקרי' ? 'acc' : '') + '">' + esc(r.level) + '</span>' : '') +
+    '<br><span class="note">' + esc(r.src) + ' · ' + regFd(r.pub) + (dates ? ' · ' + dates : '') + '</span>';
+  if (ok && r.what) line += '<br><span class="note">' + esc(r.what) + '</span>';
+  if (t && ok && tk && tk.impact) line += '<br><span class="note"><b>השפעה על ' + esc(c ? c.he : t) + ':</b> ' + esc(tk.impact) + '</span>';
+  return line + '</li>';
+}
+function regBody(t, c) {
+  var R = window.REG; if (!R || !R.by_ticker || !R.by_ticker[t]) return '';
+  var ix = regIdx(), LV = {'עיקרי': 0, 'משני': 1, 'כללי': 2};
+  var rows = R.by_ticker[t].map(function (id) { return ix[id]; }).filter(Boolean);
+  rows.sort(function (a, b) { return a.pub < b.pub ? 1 : a.pub > b.pub ? -1 : 0; });
+  rows.sort(function (a, b) { return (a.state === 'ok' ? (LV[a.level] == null ? 3 : LV[a.level]) : 3) - (b.state === 'ok' ? (LV[b.level] == null ? 3 : LV[b.level]) : 3); });
+  if (!rows.length) return '';
+  var up = rows.filter(function (r) { return (r.dates || []).some(function (d) { return d.d >= (new Date().toISOString().slice(0, 10)); }); }).length;
+  return '<ul>' + rows.slice(0, 6).map(function (r) { return regItem(r, t, c); }).join('') + '</ul><p class="note">' + (up ? 'יש ' + up + ' פריטים עם מועד עתידי. ' : '') +
+'<a href="#regulation">לכל מעקב הרגולציה ←</a></p>';
+}
+function vRegulation() {
+  var R = window.REG;
+  var head = '<div class="hero"><div class="eyebrow">רגולציה' + (R && R.generated ? ' · עודכן ' + esc(String(R.generated).replace('T', ' ').slice(0, 16)) : '') + '</div><h1>מעקב <span class="hl">רגולציה</span> לפי שוק</h1>' +
+    '<p class="lede">חקיקה, הצעות, החלטות וחקירות שמשפיעות על החברות ברשימה — ארה״ב, אירופה, ישראל ואסיה. כל פריט מקושר למקור וליחידות הנפגעות.</p></div>';
+  if (!R || !R.markets) return head + '<p class="note">אין נתוני רגולציה כרגע.</p>';
+  var tabs = Object.keys(REG_MK).map(function (m) {
+    return '<a href="#regulation" data-regm="' + m + '"' + (m === REG_TAB ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + REG_MK[m] + ' (' + ((R.markets[m] || []).filter(function (r) { return r.state === 'ok'; }).length) + ')</a>';
+  }).join('');
+  var ix = regIdx(), today = new Date().toISOString().slice(0, 10), items = (R.markets[REG_TAB] || []).filter(function (r) { return r.state === 'ok'; });
+  var up = (R.upcoming || []).filter(function (u) { return u.market === REG_TAB && ix[u.id]; });
+  var tk = function (r) { return (r.tickers || []).map(function (x) { return '<a href="' + regTkHref(x.t) + '">' + esc(x.t) + '</a>'; }).join(' '); };
+  var upT = up.length ? '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>מועדים קרובים</h2></div><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>סוג</th><th>מה</th><th>מניות</th></tr></thead><tbody>' +
+    up.map(function (u) { var r = ix[u.id]; return '<tr><td class="num">' + regFd(u.date) + '</td><td>' + esc(REG_DK[u.k] || 'מועד') + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + (r.state === 'ok' ? esc(r.title_he) : '<span dir="ltr" style="unicode-bidi:isolate">' + esc(r.title) + '</span>') + '</a></td><td>' + (tk(r) || '—') + '</td></tr>'; }).join('') +
+    '</tbody></table></div></section>' : '<p class="note">אין כרגע מועדים עתידיים ידועים בשוק הזה.</p>';
+  var list = items.length ? '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>פריטים אחרונים — ' + REG_MK[REG_TAB] + '</h2><span class="note">' + items.length + ' פריטים</span></div><ul class="reg-ul">' +
+    items.map(function (r) {
+      var line = regItem(r, null, null).replace(/<\/li>$/, '');
+      var tag = (r.tickers || []).length ? '<br><span class="note">מניות: ' + tk(r) + '</span>' : (r.state === 'ok' ? '<br><span class="note">רקע כלל-שוקי</span>' : '');
+      var imp = r.state === 'ok' ? (r.tickers || []).filter(function (x) { return x.impact; }).map(function (x) { return '<br><span class="note"><b>' + esc(x.t) + ':</b> ' + esc(x.impact) + '</span>'; }).join('') : '';
+      return line + imp + tag + '</li>';
+    }).join('') + '</ul></section>' : '<p class="note">לא נמצאו פריטים בשוק הזה בתקופה האחרונה.</p>';
+  var pend = items.filter(function (r) { return r.state !== 'ok'; }).length;
+  return head + '<div class="links" style="margin:8px 0 16px">' + tabs + '</div>' + upT + list +
+    '<p class="note">מקורות: Federal Register, SEC, משרד המשפטים האמריקאי, הנציבות האירופית ואתרי חדשות כלכליים.</p>';
+}
+document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-regm]') : null; if (!f) return; e.preventDefault(); REG_TAB = f.getAttribute('data-regm'); route(); });
 function vCompany(t) {
   var c = byT[t]; if (!c) return vCompanies();
   var S = c.s, has = !!CH.px[c.t];
   var content = coContent(c, window.MARKET_NOTE + '<h3>' + c.he + ' עכשיו</h3>' + (autoMarket(c) || S.market));
   var nav = [['c-ov', 'סקירה'], ['c-px', 'גרף ומחיר'], ['c-an', 'אנליסטים ומשקיעים'], ['c-est', 'דוחות ותחזיות'], ['c-val', 'תמחור ומתחרות'], ['c-bal', 'מאזן ושורט'], ['c-tl', 'ציר אירועים'], ['c-news', 'חדשות'], ['c-deep', 'ניתוח מעמיק'], ['c-verdict', 'שורה תחתונה'], ['sources', 'מקורות']];
-  var newsL = newsFor(c.t);
+  var newsL = newsFor(c.t), regB = regBody(c.t, c), regS = regB ? SEC('c-reg', '09', 'רגולציה', regB) : '';
+  if (regS) nav.splice(8, 0, ['c-reg', 'רגולציה']);
   var anBody = has ? '<div class="grid g2 an-top">' + P_tgt(c) + (instTake(c) ? '<div class="stack">' + instTake(c) + '</div>' : '') + '</div>' + instBlock(c, true) : '';
   return '<div class="co-hero sec-' + c.sector + '"><div class="ghost">' + c.t + '</div>' +
      '<div class="co-id"><div class="co-tags"><span class="mono">' + c.t + '</span><span>' + c.exch + '</span><span>' + c.country + '</span><a href="#sector-' + c.sector + '">' + ((window.SECTORS || []).filter(function (s) { return s.id === c.sector; }).map(function (s) { return s.short; })[0] || '') + '</a></div><h1>' + c.he + ' <small>' + c.name + '</small></h1><p class="lede">' + c.oneLiner + '</p>' + links(c) + '</div>' +
@@ -992,7 +1054,7 @@ function vCompany(t) {
     SEC('c-bal', '06', 'מאזן, נזילות ושורט', healthBlock(c.t)) +
     SEC('c-tl', '07', 'ציר אירועים — 12 חודשים', tlBlock(c.t)) +
     SEC('c-news', '08', 'חדשות אחרונות', newsL.length ? '<div class="stack">' + newsL.slice(0, 3).map(newsCard).join('') + '</div><p><a href="#news">' + (newsL.length > 3 ? 'עוד ' + (newsL.length - 3) + ' כתבות על ' + c.he + ' בפיד ' : 'לכל החדשות ') + '←</a></p>' : '') +
-    coTail(c, content, '09', '10');
+    regS + coTail(c, content, regS ? '10' : '09', regS ? '11' : '10');
 }
 /* פרקי הניתוח המעמיק — משותף לעמודי החברות בתיק (#co-) ולעמודי הניתוח של מניות ישראל (#il-) */
 function coContent(c, market) {
@@ -1321,6 +1383,9 @@ function vIlFull(c, k, s, lnk, pxSec) {
   var secs = [['il-ov', 'סקירה', '<div class="grid g4">' + kpiTiles(c.kpis, k, ilKpiPx) + '</div><p class="note" style="margin-top:8px">' + (c.kpiNote || '') + '</p>'], ['il-px', 'גרף ומחיר', null], ['il-est', 'דוחות', est], ['il-bal', 'מאזן ונזילות', healthBlock(k)], ['il-tl', 'ציר אירועים — 12 חודשים', tlBlock(k)]].filter(function (x) { return x[2] !== ''; });
   var nav = secs.map(function (x) { return [x[0], x[1].split(' — ')[0]]; }).concat([['c-deep', 'ניתוח מעמיק'], ['c-verdict', 'שורה תחתונה'], ['sources', 'מקורות']]);
   var n = function (i) { return (i < 9 ? '0' : '') + (i + 1); };
+  var regB = regBody(k, c), regS = regB ? SEC('c-reg', n(secs.length), 'רגולציה', regB) : '';
+  if (regS) nav.splice(nav.length - 3, 0, ['c-reg', 'רגולציה']);
+  var tailN = secs.length + (regS ? 1 : 0);
   return '<div class="co-hero"><div class="ghost">' + esc(k) + '</div>' +
       '<div class="co-id"><div class="co-tags"><span class="mono">' + esc(k) + '</span><span>' + (c.exch || 'בורסת תל אביב') + '</span><span>' + (c.country || 'ישראל') + '</span><a href="#israel">' + esc(s.sector || '') + '</a></div><h1>' + c.he + ' <small>' + c.name + '</small></h1><p class="lede">' + c.oneLiner + '</p>' + lnk + '</div>' +
       pxBox('il', k) +
@@ -1328,7 +1393,7 @@ function vIlFull(c, k, s, lnk, pxSec) {
     '<div style="margin-bottom:12px">' + P_quick(c) + '</div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#il-' + t + '" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
     secs.map(function (x, i) { return x[2] === null ? pxSec(n(i)) : SEC(x[0], n(i), x[1], x[2]); }).join('') +
-    coTail(c, content, n(secs.length), n(secs.length + 1)) +
+    regS + coTail(c, content, n(tailN), n(tailN + 1)) +
     '<p><a href="#israel">לכל המניות בישראל ←</a></p>';
 }
 function profBlock(k) {
@@ -1446,6 +1511,7 @@ function route() {
   else if (h === 'brief') html = vBrief();
   else if (h === 'news') html = vNews();
   else if (h === 'calendar') html = vCalendar();
+  else if (h === 'regulation') html = vRegulation();
   else if (h === 'asia' || h === 'europe') html = vRegion(h);
   else if (h === 'scenarios') html = vScenarios();
   else if (h === 'bonds') html = vBonds();
@@ -1471,9 +1537,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json')]);
   window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {};
+  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null;
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
