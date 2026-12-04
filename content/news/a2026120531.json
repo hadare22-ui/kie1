@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "04.12.2026",
+ "eff": {
+  "000660": "-",
+  "NVDA": "-"
+ },
+ "impact": "SK hynix (000660) חשופה לירידה בביקוש מסין, בעוד אנבידיה (NVDA) מאבדת נתח משוק סיני.",
+ "k": 2026120531,
+ "macro": "הפרדת שרשראות האספקה בין ארה״ב לסין מתעצמת, והשוק הסיני מפתח חלופות מקומיות.",
+ "src": "TIKR.com",
+ "sum": "לפי דיווח, ענקיות הטכנולוגיה הסיניות מעבירות תקציבים משבבי אנבידיה לשבבים מקומיים, מהלך שמציב אתגר ל-SK hynix. מניית SK hynix זינקה ביום המסחר האחרון ב-6.88%.",
+ "t": [
+  "000660",
+  "NVDA"
+ ],
+ "title": "תקציבי אנבידיה של ענקיות סיניות עוברים לשבבים מקומיים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbmRkS1JvVkJZNVBtaHhTQmcyeXBUUlhpMXVkdTlFemlZakhUajF2a3Nfc3AzVlQzeWxLRXBhRGFvVnBWc2pRS3dmOVFJMGpqQ2V1YVl2WWc3NEx2QmxYMGlEYjIwWGlRWk4ycUVEY2J1SEI1eHVrSVQ2TGY4QzF5YmJJNkpuUk5OemtwbHUwNUhGLXF1RThfT05RZTlYRUtVVnctbGRFTThBenVhVzJ0ZVZhSFFMVXdyUHpYM2hIM1g?oc=5",
+ "auto": true
+}

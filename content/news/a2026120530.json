@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "04.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת בלב הביקורת הפוליטית, ובמקביל ברודקום (AVGO) ו-TSM מושפעות מהמתח הרגולטורי סביב שבבי ה-AI.",
+ "k": 2026120530,
+ "macro": "הפיקוח הקונגרסי על ייצוא שבבים לסין מתחזק, ומגביר את אי הוודאות הרגולטורית בענף הסמיקונדקטורים.",
+ "src": "Reuters",
+ "sum": "הסנטורית וורן כינתה את בעלות טראמפ במניית אנבידיה ״שערורייה שחיתותית גדולה״, בעוד הסנאטור קרמר טוען שמנכ״ל החברה ג׳נסן הואנג ״קרוב מדי״ לסין. מניית אנבידיה נסגרה ביום המסחר ב-0.76% מטה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "סנאטורים לוחצים על אנבידיה בנושא בעלות טראמפ במניה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbkRkZGp5SkcwR193c0RhZ0lROFVWMWJuZGdGQUFfQXJ5aWlTUDFiN1BSSEltSlg2emQwS1hnRFl4TkRJWnNNWTMtOVdKR2ljRzc5bWtadlAzUWxUcWxQR2txNDJRUlFnSFNsckU0ZjB5dl9odEJLcEtGaVZaTzNPNGNRUGM4d2hwWTFSWEFkdWk3Y2dzNWMtZmpUVG40cXFaTU5oN3RLQlNTeUVvVjlNOUlTbmhrNExHT3c?oc=5",
+ "auto": true
+}
