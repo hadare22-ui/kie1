@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "04.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "CRWV": "+"
+ },
+ "impact": "מושפעות ישירות NBIS ו-CRWV, וכן IREN שאינה בתיק.",
+ "k": 2026120481,
+ "macro": "הנרטיב סביב חברות הניאו-ענן ותשתיות ה-AI ממשיך להניע את המניות בסקטור.",
+ "src": "Yahoo Finance",
+ "sum": "מניית Nebius זינקה ב-10% ומניית CoreWeave עלתה ב-6% לאחר שדילן פאטל אמר שהחברות ״פגעו בזהב״. מניית IREN עלתה ב-3%.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "Nebius ו-CoreWeave מזנקות לאחר הערכה חיובית מדילן פאטל",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMEJMUnRsRWVLdTA5dERNT0k2VmhyN3JkdEV4Sng5N2hFejVsaVJLSFh6UW5HU1pTWGduWUw3OWQ5aVEzcjIzZzZGZVotVnZrdEJLbDFWRTFoTE1DbHJyZDVlcHdlT1hjV0F5QWJ2TEtKcnJiX1FpdGwxZlZvR3lMM0NDVkpxc2d4dDh6eThKM1dzVXdWZFFncjRlOVhoZw?oc=5",
+ "auto": true
+}
