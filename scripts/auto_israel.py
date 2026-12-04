@@ -240,7 +240,38 @@ def write(path, obj):
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def run(model, key, F, now, fake=None):
+VERIFY_PROMPT = """אתה עורך בודק באתר מחקר. לפניך עובדות (JSON) וסקירה שנכתבה מהן.
+מצא רק טענות בסקירה שהעובדות לא תומכות בהן: מספר, תאריך או חודש שגוי; כיוון הפוך (עלה/ירד, השקל התחזק/נחלש); ייחוס שגוי (מי עשה מה, איזו מניה); אירוע שלא מופיע בעובדות; זמן שגוי (משהו ישן שמוצג כעכשווי). ניסוח חופשי ועיגול — תקינים.
+החזר JSON בלבד: רשימה של {{"section": "<id או headline>", "problem": "<תיאור קצר>"}} — רשימה ריקה אם הכול נתמך.
+
+עובדות:
+{facts}
+
+סקירה:
+{review}
+"""
+
+
+def verify_review(cand, facts_json, key, model, fake_verify=None):
+    """עורך שני: טענות שהעובדות לא תומכות בהן. מחזיר רשימת שגיאות; None = הבדיקה לא הושלמה (לא מפרסמים)."""
+    review = json.dumps({"headline": cand.get("headline"), "sections": [{"id": s.get("id"), "text": plain(s.get("html", ""))} for s in cand.get("sections", [])]},
+                        ensure_ascii=False)
+    try:
+        if fake_verify:
+            out = fake_verify()
+        else:
+            out, _ = B.call_model(VERIFY_PROMPT.format(facts=facts_json, review=review), key, model)
+        if isinstance(out, dict):
+            out = next((v for v in out.values() if isinstance(v, list)), [])
+    except Exception:  # noqa: BLE001
+        return None
+    if not isinstance(out, list):
+        return None
+    return [f"{(o or {}).get('section', '?')}: בדיקה שנייה — {str((o or {}).get('problem', ''))[:160]}" for o in out
+            if isinstance(o, dict) and str(o.get("problem") or "").strip()]
+
+
+def run(model, key, F, now, fake=None, fake_verify=None):
     """מחזיר (תוצאה לכתיבה | None, log). בלי מפתח ובלי fake: None — לא נכתב דבר."""
     log = {"generated": now.isoformat(timespec="minutes"), "model": model, "attempts": []}
     if not key and not fake:
@@ -254,6 +285,9 @@ def run(model, key, F, now, fake=None):
         try:
             cand, usage = fake() if fake else B.call_model(prompt, key, model)
             errs = validate(cand, F, facts_json)
+            if not errs and (fake_verify or (key and not fake)):  # עורך שני — רק לטיוטה שעברה את הבדיקות בקוד
+                v = verify_review(cand, facts_json, key, model, fake_verify)
+                errs = ["בדיקה שנייה לא הושלמה"] if v is None else v
             log["attempts"].append({"errors": errs, "usage": usage})
             if not errs:
                 out = cand

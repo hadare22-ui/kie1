@@ -1015,6 +1015,19 @@ class AutoIsrael(unittest.TestCase):
         bad["sections"][2]["html"] = "<p>" + "המדד ירד 3.37% ביום האחרון בשוק המקומי והמסחר היה עשיר. " * 2 + "</p>"
         self.assertTrue(any("כיוון שגוי" in e for e in self.ai.validate(bad, self.F)))
 
+    def test_second_check_rejects_then_accepts(self):
+        seq = iter([(self.good, {}), (self.good, {})])
+        verdicts = iter([[{"section": "rates", "problem": "השקל לא התחזק"}], []])
+        res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: next(seq), fake_verify=lambda: next(verdicts))
+        self.assertEqual((log["source"], len(log["attempts"])), ("model", 2))
+        self.assertIn("בדיקה שנייה", log["attempts"][0]["errors"][0])
+
+    def test_second_check_failure_does_not_publish(self):
+        def boom():
+            raise RuntimeError("timeout")
+        res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (self.good, {}), fake_verify=boom)
+        self.assertNotEqual(log.get("source"), "model")
+
     def test_retry_then_ok(self):
         bad = json.loads(json.dumps(self.good, ensure_ascii=False))
         bad["sections"].pop()
