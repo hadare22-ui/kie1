@@ -1,0 +1,25 @@
+{
+ "cat": "מאקרו",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "-",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "מיקרוסופט, אלפבית ו-Anthropic מושפעות מהחשש לגבי ביקוש ל-AI ולכניסה להנפקה של OpenAI; מניות ניאו-הענן CoreWeave ו-Nebius נחלשו במיוחד.",
+ "k": 2026120494,
+ "macro": "החשש לגבי כלכלת מודלי ה-AI החזיר לשוק את הדיון על ההצדקה להשקעות ההון העצומות בתחום.",
+ "src": "WSJ",
+ "sum": "בטרם פתיחת המסחר החוזים העתידיים נמוכים, בעקבות דיווח על חולשה בהכנסות OpenAI ברבעון הרביעי. מניות הענן הניאו-קלאוד נפלו בחדות בעקבות הדיווח.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "חוזים עתידיים של המדדים נמוכים כשחששות הטכנולוגיה חוזרים בעקבות דאגות לגבי הכנסות OpenAI",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdGJEbzFfaXMxQ0czQ1FKUjFMYkdOVVNjUEVEeTZLaW03WVBTZTBscUQ5cVFPVGxOTnBKLVE0OEdqSnZOUXhzUENpTlVwU2F6bUZXeWpXR1VuWDZuMkFteGk0ZWo1WGhBSUhhNHl3V29RLUhSVXV0djdpdWZaUDUxa2VCQ0E3VmhaR2FnZFF3WnR1d1hFNmMyUFB1bmFmVEZ3S0RPN2J2blpwdUdQMjhnXzhJZw?oc=5",
+ "auto": true
+}

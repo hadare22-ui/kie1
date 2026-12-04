@@ -1,65 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T11:48+02:00",
+  "generated": "2026-12-04T12:03+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2858,
+    "input_tokens": 23104,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3761,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2984,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4247,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2573,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3787,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23048,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2501,
+    "output_tokens": 2674,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,32 +20,54 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 1,
-  "items": 377,
-  "main_items": 6,
+  "errors": [
+   "main item rejected: ההלוואה החדשה של CoreWeave מעלה שאלה גדולה יותר לגבי מניות ה ['4.3']"
+  ],
+  "rejected": 0,
+  "items": 376,
+  "il_items": {
+   "LUMI": 2,
+   "POLI": 6,
+   "DSCT": 2,
+   "MZTF": 2,
+   "FIBI": 1,
+   "HARL": 3,
+   "PHOE": 3,
+   "CLIS": 6,
+   "MGDL": 6,
+   "TASE": 1,
+   "ESLT": 6,
+   "NICE": 0,
+   "TEVA": 1,
+   "ICL": 0,
+   "AZRG": 2,
+   "NWMD": 2
+  },
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "זיכרון",
    "d": "04.12.2026",
    "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
+    "MU": "+",
+    "000660": "+",
+    "SNDK": "±"
    },
-   "impact": "CoreWeave ו-Nebius מושפעות ישירות משיפור תחזית המימון ומהערכה חיובית של האנליסט.",
-   "k": 2026120487,
-   "macro": "שוק תשתיות ה-AI ממשיך למשוך הון, והשאלה על מקורות המימון לחברות הענן החדשות נותרת במרכז תשומת הלב.",
+   "impact": "מיקרון, SK hynix וסנדיסק נהנות מביקוש הזיכרון לבינה מלאכותית ומתנועת המחירים בתחום, בעוד שהירידה בספוט עלולה להשפיע על ציפיות הרווח.",
+   "k": 2026120493,
+   "macro": "מחזור הזיכרון של ה-AI הופך למוקד הדיון בשוק השבבים, עם שאלות לגבי תזמון שיא ההשקעות בתשתיות.",
    "src": "Yahoo Finance",
-   "sum": "אנליסט מעריך פוטנציאל עלייה של 207% באחת מחברות הניאו-ענן, בעוד תחזית המימון לענף משתפרת. מניית CoreWeave עלתה ב-4.82% ומניית Nebius ב-12.25% ביום המסחר האחרון.",
+   "sum": "מניות הזיכרון זינקו בשבוע האחרון, כאשר מיקרון נסחרת ב-761.10 דולר (+5.78% ביום האחרון) ו-SK hynix ב-140.42 דולר (+6.88%). מנכ״ל מיקרון צופה שמחסור הזיכרונות יימשך עד 2028.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "MU",
+    "000660",
+    "SNDK"
    ],
-   "title": "CoreWeave ו-Nebius: אנליסט רואה פוטנציאל עלייה בניאו-ענן בעקבות שיפור בתחזית המימון",
+   "title": "מיקרון ו-SK hynix זינקו בשבוע; המנכ״ל מכנה זיכרון ״נכס אסטרטגי״",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORlFjdHhLaVVWRWZQem5YTlBGcHZQSUxZQ1FBaE16R2o4eDVnOGl6WjllVm5IdjExUy1FZERRMFZSUzZWSFRwNHo0eGpYd0g4VW0wdXVfOFZLN1Zfem81Y2hrRWJfLUZjeFFRT2thY3piendfN2l1Q0JrM09vRXFueFRiZXNodmQyZm5xMFFVTlg4V05lSGRjUU1nM0xfQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc0RPTmo0VjUxSkM1MnhUVFprT3N3cWxqcXg3NVdUdEExVXYtTUZNT3Z5ZjFDWjFQT24xbnNsanRPYm1PYU1yZnlnd044a1BLbEN2dXVIMFFLOERjSFlFazVMb0RXWHVzY2RZQWlXdjBUWTFWZTFvc0ZLZEhHa3huRy1XX3ItZ2NnYjhaa2FPN1NnX21RM0JxdUw2aUZPZEV6UnFV?oc=5",
    "auto": true
   },
   {
@@ -101,112 +75,95 @@
    "d": "04.12.2026",
    "eff": {
     "MSFT": "-",
-    "GOOG": "±",
-    "ANT": "±",
+    "GOOG": "-",
     "CRWV": "-",
     "NBIS": "-"
    },
-   "impact": "מיקרוסופט, אלפבית ואנתרופיק בתיק מושפעות מהדאגה לביקוש לשירותי AI; CoreWeave ו-Nebius נחשפות לחולשה בשוק הניאו-ענן.",
-   "k": 2026120488,
-   "macro": "הספק לגבי היקף הביקוש לבינה מלאכותית ולאפשרויות המימון של חברות ה-AI הגדולות מעיב על מניות התשתית.",
-   "src": "TradingView",
-   "sum": "לפי דיווחים, קצב ההכנסות של OpenAI הפסיק לצמוח, וחברות הניאו-ענן ספגו ירידות חדות בעקבות הדיווח של WSJ על חולשה ברבעון הרביעי. מניית מיקרוסופט נסחרה ב-1.98%- והמניות הקשורות לענן ב-AI נפגעו.",
+   "impact": "מיקרוסופט, אלפבית ו-Anthropic מושפעות מהחשש לגבי ביקוש ל-AI ולכניסה להנפקה של OpenAI; מניות ניאו-הענן CoreWeave ו-Nebius נחלשו במיוחד.",
+   "k": 2026120494,
+   "macro": "החשש לגבי כלכלת מודלי ה-AI החזיר לשוק את הדיון על ההצדקה להשקעות ההון העצומות בתחום.",
+   "src": "WSJ",
+   "sum": "בטרם פתיחת המסחר החוזים העתידיים נמוכים, בעקבות דיווח על חולשה בהכנסות OpenAI ברבעון הרביעי. מניות הענן הניאו-קלאוד נפלו בחדות בעקבות הדיווח.",
    "t": [
     "MSFT",
     "GOOG",
-    "ANT",
     "CRWV",
     "NBIS"
    ],
-   "title": "דיווח: קצב ההכנסות של OpenAI הפסיק לצמוח, והלחץ לקראת ההנפקה גובר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kY19rckR5Wk80VUZDV08xWU9ZczI2eTViM24xbnNuZG9CODRWRGk4THBXOUo5MUhodmVHbDh3X1BneXJrQVo5SFFocUJTNUduSlF0WWd2VWNiSlFsMkhhMWlsWm5ENFBlQUE?oc=5",
+   "title": "חוזים עתידיים של המדדים נמוכים כשחששות הטכנולוגיה חוזרים בעקבות דאגות לגבי הכנסות OpenAI",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdGJEbzFfaXMxQ0czQ1FKUjFMYkdOVVNjUEVEeTZLaW03WVBTZTBscUQ5cVFPVGxOTnBKLVE0OEdqSnZOUXhzUENpTlVwU2F6bUZXeWpXR1VuWDZuMkFteGk0ZWo1WGhBSUhhNHl3V29RLUhSVXV0djdpdWZaUDUxa2VCQ0E3VmhaR2FnZFF3WnR1d1hFNmMyUFB1bmFmVEZ3S0RPN2J2blpwdUdQMjhnXzhJZw?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "תוכנה",
    "d": "04.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "000660": "+"
+    "NVDA": "+",
+    "MSFT": "±",
+    "AMZN": "±",
+    "GOOG": "±"
    },
-   "impact": "מיקרון, סנדיסק ו-SK hynix מושפעות מהביקוש לזיכרון AI; גולדמן זאקס שדרגה את מיקרון לקנייה לאחר הירידות.",
-   "k": 2026120489,
-   "macro": "מחזור הזיכרון ל-AI נתפס כמנוע צמיחה משמעותי לענף השבבים, וההשקעה ב-HBM ו-NAND מתרחבת.",
-   "src": "The Motley Fool",
-   "sum": "מניית מיקרון זינקה בכ-20% בשבוע ו-SK hynix בכ-18%, לאחר שמנכ״ל החברה הקורֵאית כינה זיכרון ״נכס אסטרטגי״. מניית סנדיסק עלתה ב-12.27% ביום המסחר האחרון.",
+   "impact": "אנבידיה נהנית מהרחבת האקוסיסטם סביב מודלים ושבבים, ומיקרוסופט וגוגל מתחרות בזירת מודלי ה-AI.",
+   "k": 2026120495,
+   "macro": "התחרות על מפתחי AI בין ענקיות הטכנולוגיה מתחממת, במקביל למאמצי ממשל ארה״ב לשמור על הובלה טכנולוגית מול סין.",
+   "src": "CNBC",
+   "sum": "אמזון השיקה מודל AI בעל משקלים פתוחים, ואנבידיה עדכנה את מודל Nemotron שלה. המטרה המוצהרת היא למשוך מפתחים לאקוסיסטם האמריקאי.",
    "t": [
-    "MU",
-    "SNDK",
-    "000660"
+    "NVDA",
+    "MSFT",
+    "AMZN",
+    "GOOG"
    ],
-   "title": "מיקרון ו-SK hynix זינקו בשבוע; המנכ״ל מכנה זיכרון ״נכס אסטרטגי״",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUXdBRjFPMTlLcDdUbjMtRWhKSkY5VkdhZXJGRTUxMi0zOXRpMlg5d1pVbDZiYzUxZXlIeFV1TU1VMFVOMjJHODhndE1zUm1YYkFMODhQN2lTalhLNXlMNHJLWWtoeEtJVHhmcUE5ZkE0ZTZ6Z0dlNkpuLTRjUHpmZk03SUwzWU0xUzBzamNLRDFxQUk3dkozQnAxVWhxQ2pDWmtYejQwb2N3d3RuajNELTdsVk5lTXhBZG1LcWpHLTE?oc=5",
+   "title": "הכניסה של אמזון למודלי AI בעלי משקלים פתוחים ועדכון Nemotron של אנבידיה מסמנים את ניסיון ארה״ב למשוך מפתחים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE40eE5DOUpKZXo1emFKRV9VX1hBTUFXczF3MVpHcHVSZUU5eHdSTWRuMjJWMDVJUWZwdmhJZWxFVkRmNmVWbjdIU19BLVRuUXVJYUV1UEFfNkhGS21QcGJpbjV2aTBUbHJrZjdFU0gtVdIBdEFVX3lxTE1OczdSQkVPQWg2bC0ySzgtWmY0YmFoamJfamEwWkJMNjFFQ3BnSnQ4ZU5kdlZPbkJIV3ByZWZERjRPQjhVQUpNWWJ6dW9yZ0d0U1Uta3BoaHB2ZlNkYVdaelRTekNDV3RWQ1NHMUVpXzZlYWQ0?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "ביטחון",
    "d": "04.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±"
+    "TSM": "-",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה מושפעת ישירות מהחמרת הפיקוח והמגבלות לסין; ברודקום וטי-אס-אם-סי עשויות להיות מושפעות מהמגבלות על ייצוא שבבים.",
-   "k": 2026120490,
-   "macro": "מתיחות פוליטית סביב ייצוא שבבים לסין והשפעתה על שרשרת האספקה הגלובלית של שבבי AI.",
-   "src": "Reuters",
-   "sum": "הקונגרס מתקרב להחמרת מגבלות השבבים של אנבידיה ו-ASML לסין, והסנטורים לוחצים על המנכ״ל ג׳נסן הואנג ועל בעלות טראמפ במניה. מניית אנבידיה נסחרה ב-0.76%-.",
+   "impact": "אנבידיה חשופה ישירות למגבלות המכירה לסין, ו-TSMC וספקי ציוד הייצור עלולים להיפגע מהחמרה ברגולציה.",
+   "k": 2026120496,
+   "macro": "הניתוק הטכנולוגי בין ארה״ב לסין מתעצם, וכך גם הלחץ הרגולטורי על חברות השבבים האמריקאיות.",
+   "src": "ביזפורטל",
+   "sum": "הקונגרס האמריקאי מתקרב להחמרת המגבלות על מכירת שבבים מתקדמים של אנבידיה ו-ASML לסין. במקביל, סנטורים לחצו על מנכ״ל אנבידיה בנושא חשדות ביטחוניים.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM"
-   ],
-   "title": "הקונגרס מאמץ פיקוח על אנבידיה, והסנטורים לוחצים בנושא בעלות טראמפ במניה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcWRwc3RUaXpta1F4TE1zN3lwNWZxUVdHTTZVTnNXWWYxcElFakJLYnQxeWhUSXItdlJkUTRrZzhhbDliY0h4b0M5X2NYcFJQNDFOc1UzeDJWOUlwZGltWVc1QnI4ZkphOWg1bEtQUTJ5SUZZZng0VzNTVXNSN0RqTkNiaFdlVnBKQkZpVFBnR1dhbk10X1pvWmRmc2VaaDN0bzVJRmxsU19mRE9jQ2l3a0dnTGFPUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "חלל",
-   "d": "04.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון מושפעת מההתרחבות בתחום הלוויינים; ענף השיגורים והתקשורת הלוויינית עשוי לשמש גם כהקשר לתחומים אחרים בתיק.",
-   "k": 2026120491,
-   "macro": "התחרות בתשתיות אינטרנט לוויני ממשיכה להתגבר, בין השאר בעקבות ההשקעות של ענקיות הטכנולוגיה.",
-   "src": "ביזפורטל",
-   "sum": "אמזון הזמינה 120 שיגורי רקטות מבלו אוריג׳ין לצורך הקמת רשת לוויני האינטרנט שלה. מניית אמזון נסחרה ב-1.41%-.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "אמזון הזמינה 120 שיגורים מבלו אוריג'ין של ג'ף בזוס",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wdDdXWU5TZGRiVU50M0hyN2NOVU96cnRPQjVHQmJabFFfWkF4aTNIM0FyNW9Xc0N1YjFaX1NfRFBZMWVvQi13elU4RGJGdVROZVFta2FRTHJrYXFYMTFpOEV0emU1eHdsZWU5Yw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "04.12.2026",
-   "eff": {
-    "MRVL": "+",
-    "AVGO": "+"
-   },
-   "impact": "מרוול מושפעת מביקוש לתשתיות AI; עסקת Lumentum נבחנת על ידי האנליסטים בהקשר של שווי ההוגן.",
-   "k": 2026120492,
-   "macro": "ביקוש לתשתיות נתונים ולשבבי AI ממשיך לתמוך במניות הסמיקונדקטור.",
-   "src": "TradingView",
-   "sum": "מרוול טכנולוגיז דיווחה על הכנסות שיא ברבעון השלישי ועל תחזית מעודכנת כלפי מעלה, בעקבות צמיחה בתחום ה-AI. מניית מרוול עלתה ב-4.89%.",
-   "t": [
-    "MRVL",
+    "TSM",
     "AVGO"
    ],
-   "title": "מרוול עולה לאחר הכנסות שיא ותחזית מעודכנת כלפי מעלה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTXl0WURnV3ltOGNNMGxjeEJCMVg5dE5TRXVwSkFvODFLZEhxeFJnd0pUcTl2dDg2VFpnR1BnVlVnME0xc0Q2aVBGRFdhNG5JblBUSHUwbTc5cFlpb2Jzd3NJc0t6TWJmM3FlV0k4WU02VndzSmtaa0EybHpuYkkyWVkxb1RyUkpmbEdpcnVQSnZJckFGQ1Mta1drRnpFa0k2b20tSkNPZEZxWGhvYWJJTGkzcGU?oc=5",
+   "title": "הקונגרס מתקרב להחמרת מגבלות השבבים של אנבידיה ו-ASML לסין",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Ndkd0cGw1elcwQk5MYXJPMXBZOEZIUnM3U2tSRjBTMnhkOF90TEFkU2dENGdCU1lIWTRqSjNVSUNhNmpqTDZNMW51VC15U25vdTFOV3Y3SWNIZXQzRWhHcFNrc1h0ck51bkdLVExRM3U?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "04.12.2026",
+   "eff": {
+    "000660": "-",
+    "TSM": "-",
+    "MU": "±"
+   },
+   "impact": "SK hynix חשופה לירידה במדד הקוריאני ולחשש הכללי מהאטה בביקוש ל-AI; TSMC וחברות שבבים אחרות מושפעות מאותה נסיגה אזורית.",
+   "k": 2026120497,
+   "macro": "סנטימנט הסיכון בשווקים הגלובליים נחלש, והמשקיעים מטילים ספק בקצב הצמיחה של חברות ה-AI.",
+   "src": "Seeking Alpha",
+   "sum": "מניות אסיה נפלו בעקבות החשש מהכנסות OpenAI, כאשר מדד קוספי צנח ב-3.5% וביטקוין הגיע לשפל של שנתיים. הירידה משפיעה במיוחד על מניות הזיכרון הקוריאניות.",
+   "t": [
+    "000660",
+    "TSM",
+    "MU"
+   ],
+   "title": "מניות אסיה יורדות בשל חששות מהכנסות OpenAI; קוספי צונח ב-3.5% וביטקוין מגיע לשפל של שנתיים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOQ24tSmF6R0tkZXRHMWtBSkhUTFFpbjhBSUtVWTN0aDd6ZEhlemMtSm1SUUxtU2hHUXdBQ1FTUUFJdUx4VEI0QUVxdENiT2M0R0tlOENfbjNkZFFDZGFGY2ZDNURMTktRN1pRTUwxU3REOFQ5NG93UlgyZV9sZU5mNDRiYmhhWWt5clhRMDB1TmtBV3lnV3hKOTN5MklIVnlPczFxY3FsX1BpekpueXpjN2lRdEtpOFpxT25veE9remY5Wmx0MUM4Sg?oc=5",
    "auto": true
   }
  ]
