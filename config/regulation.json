@@ -112,7 +112,11 @@
       "nuclear",
       "data cent",
       "tariff",
-      "antitrust"
+      "antitrust",
+      "sanction",
+      "cybersecurity",
+      "\\bECB\\b",
+      "EIOPA"
      ],
      "pages": 10
     }
@@ -121,29 +125,28 @@
     "EU AI Act",
     "EU Digital Markets Act Google OR Microsoft OR Amazon",
     "EU Chips Act semiconductor",
-    "European Commission competition cloud OR AI"
+    "European Commission competition cloud OR AI",
+    "EU sanctions export controls chips technology",
+    "ECB banking supervision capital rules",
+    "EIOPA insurance rules"
    ],
    "wide": [
     "AI Act",
     "Digital Markets Act",
-    "Digital Services Act",
     "Chips Act",
     "Data Act",
     "export control",
     "rare earth",
-    "merger control",
-    "gatekeeper",
-    "antitrust",
-    "competition (rules|law|policy|investigation)",
-    "\\bmerger",
+    "critical raw",
     "semiconductor",
     "data cent",
-    "critical raw",
-    "Digital Services Act",
-    "cybersecurity",
-    "State aid.{0,80}(semiconductor|chip|data cent|cloud|nuclear)",
-    "electricity (grid|market).{0,60}data cent",
-    "nuclear"
+    "nuclear",
+    "Cyber Resilience",
+    "sanctions?.{0,60}(Russia|China|export|technology)",
+    "EIOPA",
+    "ECB.{0,80}(supervis|capital|regulat)",
+    "Basel",
+    "Digital Services Act.{0,200}(Google|Microsoft|Amazon|Alphabet|YouTube|AWS)"
    ]
   },
   "il": {
@@ -168,7 +171,22 @@
     "רשות שוק ההון",
     "רשות התחרות",
     "הממונה על שוק ההון",
-    "רפורמה"
+    "רפורמה",
+    "לניירות ערך",
+    "Banking Supervision",
+    "Supervisor of Banks"
+   ],
+   "official": [
+    {
+     "type": "isa",
+     "name": "רשות ניירות ערך",
+     "agency": "isa"
+    },
+    {
+     "type": "boi",
+     "name": "Bank of Israel",
+     "agency": "bank-of-israel"
+    }
    ]
   },
   "asia": {
@@ -595,7 +613,12 @@
     "בנקאות פתוחה",
     "תחרות בבנקאות",
     "דיבידנד.{0,40}בנקים",
-    "הוראות ניהול בנקאי תקין"
+    "הוראות ניהול בנקאי תקין",
+    "Banking Supervision",
+    "Supervisor of Banks",
+    "Proper Conduct of Banking",
+    "banking corporations",
+    "commercial banks"
    ]
   },
   "il_insurance": {
@@ -714,6 +737,30 @@
     "הגנת הפרטיות",
     "רגולציה.{0,30}בינה מלאכותית",
     "חוק.{0,20}בינה מלאכותית"
+   ]
+  },
+  "il_isa_official": {
+   "he": "רשות ניירות ערך — הודעות רשמיות",
+   "agencies": [
+    "isa"
+   ],
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "בורסה",
+    "מסחר",
+    "אסדרה",
+    "תאגידים",
+    "הנפקה",
+    "שוק ההון",
+    "קרנות",
+    "דיווח",
+    "מניות",
+    "משקיעים",
+    "תשקיף",
+    "ברוקר",
+    "סוחר"
    ]
   }
  },
@@ -1059,7 +1106,8 @@
   "TASE": {
    "names": [],
    "topics": [
-    "il_securities"
+    "il_securities",
+    "il_isa_official"
    ]
   },
   "ESLT": {
@@ -1121,7 +1169,7 @@
  },
  "exclude": [
   {
-   "title": "Information Collection|Sunshine Act|Privacy Act|Advisory Committee|Advisory Group|Open Meeting|^Daily News|Tobacco|התפקיד החדש|מונתה|מונה ל|לשעבר"
+   "title": "Information Collection|Sunshine Act|Privacy Act|Advisory Committee|Advisory Group|Open Meeting|^Daily News|Tobacco|התפקיד החדש|מונתה|מונה ל|לשעבר|is appointed|appointment of|appointed as"
   },
   {
    "title": "Self-Regulatory Organizations",
