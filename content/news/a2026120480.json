@@ -1,0 +1,21 @@
+{
+ "cat": "פינטק",
+ "d": "04.12.2026",
+ "eff": {
+  "HOOD": "±",
+  "SOFI": "±"
+ },
+ "impact": "Robinhood (HOOD) מושפעת מהתוצאות החזקות לצד תגובת שוק שלילית, ו-SoFi (SOFI) נמצאת באותו מגזר פינטק.",
+ "k": 2026120480,
+ "macro": "פעילות הפלטפורמות הפיננסיות לקמעונאים נשארת רגישה למצב השוק ולתיאבון המסחר.",
+ "src": "Yahoo Finance",
+ "sum": "Robinhood עלתה על הציפיות בזכות שיא בהפקדות נטו חדשות והכנסות, אך מניית HOOD נסחרה בירידה של 2.94% ביום המסחר האחרון.",
+ "t": [
+  "HOOD",
+  "SOFI"
+ ],
+ "title": "Robinhood מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNHRHeE9FNUtaUUNJeVE3a09QVHhxdDZxRGdUdTd1VjZ0SWlLMlYzOU93ektrVUlzZGFIZ091V2tfVE1YWnJUQ3NKQjFiYm5yUm4taWtoVjF6WFNzejZFNFZjWEcwS241d3BsM0p5cjlnWVhyQ3U4UDZGLWt6TWJ2OEhJU0FaZ0dCVjFrZWRHY3BocFhmUUJwdzZfYXIzQ1hpSTVaX2IwR3A?oc=5",
+ "auto": true
+}
