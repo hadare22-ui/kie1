@@ -70,8 +70,13 @@ def facts_for(t, now, stocks, research, cnews, alerts, name):
     return F
 
 
-def il_facts_for(t, now, il_row, content, hot_days):
-    """עובדות למניה ישראלית: שם, מחיר בשקלים ושינויים, ציון הניתוח וידיעות מוסברות מ-7 הימים האחרונים. בלי רשת."""
+IL_FRESH = dt.timedelta(hours=7)  # סיכום ישראל יומי: ריצות 08:35 ו-23:30 (הפרש ~9 שעות) — שתיהן כותבות
+IL_DAYS = 2
+
+
+def il_facts_for(t, now, il_row, content, hot_days, cnews_il=None):
+    """עובדות למניה ישראלית: שם, מחיר בשקלים ושינויים (יום/שבוע), ציון הניתוח וידיעות מהיומיים האחרונים
+    (מוסברות מ-hotnews_il + חדשות החברה מ-company_news_il). בלי רשת."""
     px = il_row.get("px", {})
     v = content.get("verdict") or {}
     F = {"company": content.get("he") or il_row.get("he") or t, "ticker": t, "date": now.strftime("%d.%m.%Y"), "currency": "שקלים"}
@@ -81,7 +86,7 @@ def il_facts_for(t, now, il_row, content, hot_days):
                       "change_ytd": signed(pct(px["last"], px.get("ytd")))}
     if v.get("score") is not None:
         F["analysis_verdict"] = {"score": v.get("score"), "label": v.get("label")}
-    wk = now.date() - dt.timedelta(days=7)
+    wk = now.date() - dt.timedelta(days=IL_DAYS)
     news = []
     for d in hot_days:
         try:
@@ -93,7 +98,19 @@ def il_facts_for(t, now, il_row, content, hot_days):
         for it in d.get("items") or []:
             if t in (it.get("tickers") or []) and it.get("title_he") and it.get("what"):
                 news.append({"date": d["date"], "title": it["title_he"][:160], "what": it["what"][:220]})
-    F["news"] = news[:8]
+    for x in ((cnews_il or {}).get(t, {}).get("direct") or []):
+        try:
+            day = dt.datetime.strptime(x[0][:10], "%d.%m.%Y").date()
+        except ValueError:
+            continue
+        if day >= wk and x[1]:
+            news.append({"date": x[0], "title": x[1][:160], "what": (x[2] or "")[:220], "source": x[5]})
+    seen, uniq = set(), []
+    for n in news:
+        if n["title"] not in seen:
+            seen.add(n["title"])
+            uniq.append(n)
+    F["news"] = uniq[:8]
     return F
 
 
@@ -108,6 +125,9 @@ PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד �
 </facts>"""
 
 
+PROMPT_IL = PROMPT.replace("סיכום שבועי קצר", "סיכום יומי קצר").replace("מה קרה השבוע לחברה", "מה קרה היום ובימים האחרונים לחברה")
+
+
 def check(text, F):
     fj = json.dumps(F, ensure_ascii=False)
     errs = [f"מספר שאינו בעובדות: {n}" for n in unknown_numbers(text, fj)]
@@ -119,8 +139,8 @@ def check(text, F):
     return errs
 
 
-def write_one(t, F, key, model):
-    prompt = PROMPT.format(facts=json.dumps(F, ensure_ascii=False))
+def write_one(t, F, key, model, tmpl=None):
+    prompt = (tmpl or PROMPT).format(facts=json.dumps(F, ensure_ascii=False))
     errs = []
     for _ in range(2):  # ניסיון תיקון אחד עם סיבות הפסילה
         try:
@@ -149,15 +169,16 @@ def main():
 
 
 def main_il(a, now):
-    """אותו מנגנון (רענון שבועי + ניסיון חוזר לפסולות) למניות config/israel.json → data/company_weekly_il.json."""
+    """סיכום יומי למניות config/israel.json → data/company_weekly_il.json: נכתב מחדש בכל ריצה אם הקובץ ישן מ-7 שעות
+    (08:35 ו-23:30); אם טרי — ניסיון חוזר רק לחברות שנפסלו."""
     prev = load("data/company_weekly_il.json")
     only = None
     if not a.force and prev.get("generated"):
         age = now - dt.datetime.fromisoformat(prev["generated"])
-        if age < dt.timedelta(days=6):
+        if age < IL_FRESH:
             only = {e.split(":")[0] for e in prev.get("errors", [])}
             if not only:
-                print(f"company_weekly_il: fresh ({age.days}d) — skip")
+                print(f"company_weekly_il: fresh ({int(age.total_seconds() // 3600)}h) — skip")
                 return 0
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
@@ -167,10 +188,11 @@ def main_il(a, now):
     rows = load("data/israel.json").get("tickers", {})
     hot_days = load("data/hotnews_il.json").get("days", [])
     cfg = (load("config/israel.json").get("stocks") or {}).keys()
-    jobs = [(t, il_facts_for(t, now, rows[t], load(f"content/il/{t}.json"), hot_days)) for t in cfg
+    cnews_il = load("data/company_news_il.json").get("tickers", {})
+    jobs = [(t, il_facts_for(t, now, rows[t], load(f"content/il/{t}.json"), hot_days, cnews_il)) for t in cfg
             if (rows.get(t) or {}).get("px", {}).get("last") and (only is None or t in only)]
     with ThreadPoolExecutor(4) as ex:
-        results = list(ex.map(lambda j: write_one(j[0], j[1], key, model), jobs))
+        results = list(ex.map(lambda j: write_one(j[0], j[1], key, model, PROMPT_IL), jobs))
     texts = {t: x for t, x, _ in results if x}
     errs = [e for _, _, e in results if e]
     if only is not None:

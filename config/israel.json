@@ -1,30 +1,253 @@
 {
  "_note": "השוק הישראלי (עמוד ישראל): מדדים ומניות. symbol = הסימול ביאהו. מניות בתל אביב מצוטטות באגורות — האיסוף והשכבה החיה ממירים לשקלים. רשימת המניות כפולה ב-functions/api/live.js (IL) — בדיקה ב-tests מוודאת שהן זהות.",
  "indices": {
-  "TA35": {"symbol": "TA35.TA", "he": "ת״א 35"},
-  "TA125": {"symbol": "^TA125.TA", "he": "ת״א 125"},
-  "TA90": {"symbol": "TA90.TA", "he": "ת״א 90"},
-  "TABANKS": {"symbol": "TA-BANKS.TA", "he": "ת״א בנקים 5"},
-  "TAINS": {"symbol": "330.TA", "he": "ת״א ביטוח"}
+  "TA35": {
+   "symbol": "TA35.TA",
+   "he": "ת״א 35"
+  },
+  "TA125": {
+   "symbol": "^TA125.TA",
+   "he": "ת״א 125"
+  },
+  "TA90": {
+   "symbol": "TA90.TA",
+   "he": "ת״א 90"
+  },
+  "TABANKS": {
+   "symbol": "TA-BANKS.TA",
+   "he": "ת״א בנקים 5"
+  },
+  "TAINS": {
+   "symbol": "330.TA",
+   "he": "ת״א ביטוח"
+  }
  },
- "sector_words": {"בנקים": ["בנק"], "ביטוח": ["ביטוח", "מבטח"]},
+ "sector_words": {
+  "בנקים": [
+   "בנק"
+  ],
+  "ביטוח": [
+   "ביטוח",
+   "מבטח"
+  ]
+ },
  "stocks": {
-  "LUMI": {"symbol": "LUMI.TA", "he": "לאומי", "sector": "בנקים", "aliases": ["בנק לאומי", "Bank Leumi", "Leumi"], "queries": ["בנק לאומי"]},
-  "POLI": {"symbol": "POLI.TA", "he": "הפועלים", "sector": "בנקים", "aliases": ["בנק הפועלים", "הפועלים", "Hapoalim"], "queries": ["בנק הפועלים"]},
-  "DSCT": {"symbol": "DSCT.TA", "he": "דיסקונט", "sector": "בנקים", "aliases": ["בנק דיסקונט", "דיסקונט", "Discount Bank"], "queries": ["בנק דיסקונט"]},
-  "MZTF": {"symbol": "MZTF.TA", "he": "מזרחי טפחות", "sector": "בנקים", "aliases": ["מזרחי טפחות", "Mizrahi Tefahot"], "queries": ["מזרחי טפחות"]},
-  "FIBI": {"symbol": "FIBI.TA", "he": "הבינלאומי", "sector": "בנקים", "aliases": ["הבנק הבינלאומי", "בנק הבינלאומי", "הבינלאומי", "First International Bank"], "queries": ["הבנק הבינלאומי"]},
-  "HARL": {"symbol": "HARL.TA", "he": "הראל", "sector": "ביטוח", "aliases": ["הראל השקעות", "הראל ביטוח", "הראל פיננסים", "Harel Insurance"], "queries": ["הראל השקעות"]},
-  "PHOE": {"symbol": "PHOE.TA", "he": "הפניקס", "sector": "ביטוח", "aliases": ["הפניקס", "פניקס ביטוח", "Phoenix Holdings"], "queries": ["הפניקס ביטוח"]},
-  "CLIS": {"symbol": "CLIS.TA", "he": "כלל ביטוח", "sector": "ביטוח", "aliases": ["כלל ביטוח", "כלל", "Clal Insurance"], "queries": ["כלל ביטוח"]},
-  "MGDL": {"symbol": "MGDL.TA", "he": "מגדל", "sector": "ביטוח", "aliases": ["מגדל ביטוח", "מגדל", "Migdal"], "queries": ["מגדל ביטוח"]},
-  "TASE": {"symbol": "TASE.TA", "he": "הבורסה לניירות ערך", "sector": "שוק ההון", "aliases": ["הבורסה לניירות ערך", "הבורסה בתל אביב", "בורסת תל אביב", "TASE"], "queries": ["הבורסה לניירות ערך"]},
-  "ESLT": {"symbol": "ESLT.TA", "he": "אלביט מערכות", "sector": "ביטחון", "aliases": ["אלביט מערכות", "אלביט", "Elbit"], "queries": ["אלביט מערכות"]},
-  "NICE": {"symbol": "NICE.TA", "he": "נייס", "sector": "טכנולוגיה", "aliases": ["נייס", "NICE"], "queries": ["נייס"]},
-  "TEVA": {"symbol": "TEVA.TA", "he": "טבע", "sector": "פארמה", "aliases": ["טבע תעשיות", "טבע", "Teva"], "queries": ["טבע תעשיות"]},
-  "ICL": {"symbol": "ICL.TA", "he": "כי״ל", "sector": "כימיקלים", "aliases": ["כיל", "כימיקלים לישראל", "ICL"], "queries": ["כימיקלים לישראל"]},
-  "AZRG": {"symbol": "AZRG.TA", "he": "עזריאלי", "sector": "נדל״ן", "aliases": ["עזריאלי", "Azrieli"], "queries": ["קבוצת עזריאלי"]},
-  "NWMD": {"symbol": "NWMD.TA", "he": "ניו-מד אנרג׳י", "sector": "אנרגיה", "aliases": ["ניו מד", "ניו-מד", "NewMed"], "queries": ["ניו מד אנרג'י"]}
+  "LUMI": {
+   "symbol": "LUMI.TA",
+   "he": "לאומי",
+   "sector": "בנקים",
+   "aliases": [
+    "בנק לאומי",
+    "Bank Leumi",
+    "Leumi"
+   ],
+   "queries": [
+    "בנק לאומי"
+   ]
+  },
+  "POLI": {
+   "symbol": "POLI.TA",
+   "he": "הפועלים",
+   "sector": "בנקים",
+   "aliases": [
+    "בנק הפועלים",
+    "הפועלים",
+    "Hapoalim"
+   ],
+   "queries": [
+    "בנק הפועלים"
+   ]
+  },
+  "DSCT": {
+   "symbol": "DSCT.TA",
+   "he": "דיסקונט",
+   "sector": "בנקים",
+   "aliases": [
+    "בנק דיסקונט",
+    "דיסקונט",
+    "Discount Bank"
+   ],
+   "queries": [
+    "בנק דיסקונט"
+   ]
+  },
+  "MZTF": {
+   "symbol": "MZTF.TA",
+   "he": "מזרחי טפחות",
+   "sector": "בנקים",
+   "aliases": [
+    "מזרחי טפחות",
+    "Mizrahi Tefahot"
+   ],
+   "queries": [
+    "מזרחי טפחות"
+   ]
+  },
+  "FIBI": {
+   "symbol": "FIBI.TA",
+   "he": "הבינלאומי",
+   "sector": "בנקים",
+   "aliases": [
+    "הבנק הבינלאומי",
+    "בנק הבינלאומי",
+    "הבינלאומי",
+    "First International Bank"
+   ],
+   "queries": [
+    "הבנק הבינלאומי"
+   ]
+  },
+  "HARL": {
+   "symbol": "HARL.TA",
+   "he": "הראל",
+   "sector": "ביטוח",
+   "aliases": [
+    "הראל השקעות",
+    "הראל ביטוח",
+    "הראל פיננסים",
+    "Harel Insurance"
+   ],
+   "queries": [
+    "הראל השקעות"
+   ]
+  },
+  "PHOE": {
+   "symbol": "PHOE.TA",
+   "he": "הפניקס",
+   "sector": "ביטוח",
+   "aliases": [
+    "הפניקס",
+    "פניקס ביטוח",
+    "Phoenix Holdings"
+   ],
+   "queries": [
+    "הפניקס ביטוח"
+   ]
+  },
+  "CLIS": {
+   "symbol": "CLIS.TA",
+   "he": "כלל ביטוח",
+   "sector": "ביטוח",
+   "aliases": [
+    "כלל ביטוח",
+    "כלל",
+    "Clal Insurance"
+   ],
+   "queries": [
+    "כלל ביטוח"
+   ]
+  },
+  "MGDL": {
+   "symbol": "MGDL.TA",
+   "he": "מגדל",
+   "sector": "ביטוח",
+   "aliases": [
+    "מגדל ביטוח",
+    "מגדל",
+    "Migdal"
+   ],
+   "queries": [
+    "מגדל ביטוח"
+   ]
+  },
+  "TASE": {
+   "symbol": "TASE.TA",
+   "he": "הבורסה לניירות ערך",
+   "sector": "שוק ההון",
+   "aliases": [
+    "הבורסה לניירות ערך",
+    "הבורסה בתל אביב",
+    "בורסת תל אביב",
+    "TASE"
+   ],
+   "queries": [
+    "הבורסה לניירות ערך"
+   ]
+  },
+  "ESLT": {
+   "symbol": "ESLT.TA",
+   "he": "אלביט מערכות",
+   "sector": "ביטחון",
+   "aliases": [
+    "אלביט מערכות",
+    "אלביט",
+    "Elbit"
+   ],
+   "queries": [
+    "אלביט מערכות"
+   ]
+  },
+  "NICE": {
+   "symbol": "NICE.TA",
+   "he": "נייס",
+   "sector": "טכנולוגיה",
+   "aliases": [
+    "נייס",
+    "NICE"
+   ],
+   "queries": [
+    "נייס",
+    "NICE Ltd"
+   ]
+  },
+  "TEVA": {
+   "symbol": "TEVA.TA",
+   "he": "טבע",
+   "sector": "פארמה",
+   "aliases": [
+    "טבע תעשיות",
+    "טבע",
+    "Teva",
+    "Teva Pharmaceutical"
+   ],
+   "queries": [
+    "טבע תעשיות",
+    "Teva Pharmaceutical"
+   ]
+  },
+  "ICL": {
+   "symbol": "ICL.TA",
+   "he": "כי״ל",
+   "sector": "כימיקלים",
+   "aliases": [
+    "כיל",
+    "כימיקלים לישראל",
+    "ICL",
+    "כי\"ל",
+    "כי״ל",
+    "ICL Group"
+   ],
+   "queries": [
+    "כימיקלים לישראל",
+    "כי\"ל",
+    "ICL Group"
+   ]
+  },
+  "AZRG": {
+   "symbol": "AZRG.TA",
+   "he": "עזריאלי",
+   "sector": "נדל״ן",
+   "aliases": [
+    "עזריאלי",
+    "Azrieli"
+   ],
+   "queries": [
+    "קבוצת עזריאלי"
+   ]
+  },
+  "NWMD": {
+   "symbol": "NWMD.TA",
+   "he": "ניו-מד אנרג׳י",
+   "sector": "אנרגיה",
+   "aliases": [
+    "ניו מד",
+    "ניו-מד",
+    "NewMed"
+   ],
+   "queries": [
+    "ניו מד אנרג'י"
+   ]
+  }
  },
  "index_etf": {
   "_note": "הרכב, משקלות, סקטורים ומכפיל של מדדי ארה״ב — מקרן הסל שעוקבת אחרי המדד (יאהו פייננס).",

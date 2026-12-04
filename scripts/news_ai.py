@@ -128,6 +128,74 @@ def collect(now):
     return items
 
 
+# ---------------------------------------------------------------- 1ב. מניות ישראל — ידיעות ישירות לכל חברה (קובץ נפרד)
+IL_DAYS = 10
+IL_PER = 6
+
+
+def collect_il(now, fetch=None):
+    """ידיעות ישירות למניות config/israel.json: Google News בעברית (שדה queries), 10 ימים, מקורות מאושרים בלבד,
+    ורק אם אחד הכינויים מופיע (מילה שלמה) בכותרת או בתיאור. מחזיר id -> ידיעה, באותו מבנה של collect()."""
+    import urllib.parse
+    import collect_news as cn
+    cfg = load("config/israel.json").get("stocks", {})
+    if fetch is None:
+        def fetch(q):
+            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:{IL_DAYS}d&hl=he&gl=IL&ceid=IL:he"
+            return cn.parse(cn.get(url), "")
+    cutoff = now - dt.timedelta(days=IL_DAYS)
+    items = {}
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(t):
+        st = cfg[t]
+        aliases = [st["he"]] + list(st.get("aliases", []))
+        got = {}
+        for q in st.get("queries") or [st["he"]]:
+            try:
+                res = fetch(f'"{q}"')
+            except Exception:  # noqa: BLE001
+                continue
+            for x in res:
+                if x["t"] < cutoff or not cn.allowed(x["src"]):
+                    continue
+                txt = x["title"] + " " + x.get("desc", "")
+                if not any(cn.alias_hit(txt, a) for a in aliases):
+                    continue
+                got.setdefault(x["link"], x)
+        rows = sorted(got.values(), key=lambda x: x["t"], reverse=True)
+        picked = []
+        for x in rows:  # בלי כפילויות כמעט-זהות
+            w = cr.words(x["title"])
+            if any(len(w & cr.words(p["title"])) / max(1, min(len(w), len(cr.words(p["title"])))) >= 0.6 for p in picked):
+                continue
+            picked.append(x)
+            if len(picked) >= IL_PER:
+                break
+        return t, picked
+    with ThreadPoolExecutor(4) as ex:
+        for t, picked in ex.map(one, list(cfg)):
+            for x in picked:
+                i = hid(t, x["link"])
+                items[i] = {"id": i, "t": t, "kind": "direct", "via": "", "rel": "", "date": x["t"].astimezone(IL).strftime("%d.%m.%Y"),
+                            "title": x["title"], "src": x["src"], "link": x["link"]}
+    return items
+
+
+def main_il(now, key, model, log, fetch=None):
+    """מניות ישראל → data/company_news_il.json. לא נוגע ב-content/news ובעמוד החדשות הראשי."""
+    cfg = load("config/israel.json").get("stocks", {})
+    names = {t: v["he"] for t, v in cfg.items()}
+    items = collect_il(now, fetch)
+    counts = {t: sum(1 for x in items.values() if x["t"] == t) for t in cfg}
+    log["il_items"] = counts
+    cache = process(items, names, key, model, log) if key and items else load("data/news_ai_cache.json", {})
+    cn = company_news(items, cache, now)
+    (ROOT / "data/company_news_il.json").write_text(json.dumps(
+        {"generated": now.isoformat(timespec="minutes"), "tickers": cn}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return cn
+
+
 # ---------------------------------------------------------------- 2. עיבוד לכל חברה
 PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לאתר מחקר מניות. לכל ידיעה ברשימה (JSON) כתוב:
 - "he": תרגום של הכותרת לעברית תקינה, נאמן למקור. בלי להוסיף פרטים.
@@ -349,6 +417,11 @@ def main():
     (ROOT / "data/company_news.json").write_text(json.dumps(
         {"generated": now.isoformat(timespec="minutes"), "tickers": cn}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    try:  # מניות ישראל: כישלון לא מפיל את הצעד
+        if not a.no_fetch:
+            main_il(now, key, a.model, log)
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"il: {e}")
     main_items = main_news(items, cache, names, now, key, a.model, a.news_mode, log) if key else []
     log["main_items"] = len(main_items)
     if a.news_mode == "live":
