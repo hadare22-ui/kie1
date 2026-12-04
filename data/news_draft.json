@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T18:24+02:00",
+  "generated": "2026-12-04T19:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2873,
+    "input_tokens": 3011,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4287,
+    "output_tokens": 3742,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2851,
+    "input_tokens": 2369,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3647,
+    "output_tokens": 3263,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,46 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 641,
+    "input_tokens": 24994,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 421,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 526,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 166,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24807,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2480,
+    "output_tokens": 1196,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,11 +53,10 @@
    }
   ],
   "errors": [
-   "main item rejected: מניית CoreWeave מזנקת בעקבות הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']",
-   "main item rejected: מניית מיקרוסופט יורדת בעקבות לחץ בתוכנות המשרד ותקלת Outlook ['500']"
+   "main item rejected: מניית CoreWeave מזנקת בעקבות הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']"
   ],
   "rejected": 0,
-  "items": 379,
+  "items": 366,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -108,73 +75,39 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 3,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "מאקרו",
    "d": "04.12.2026",
    "eff": {
-    "TSM": "+",
-    "NVDA": "±"
-   },
-   "impact": "טייוואן סמיקונדקטור (TSM) נהנית מההרחבה בארה״ב; אנבידיה (NVDA) ושאר שחקני השבבים מושפעים מהגדלת הקיבולת האמריקאית.",
-   "k": 2026120529,
-   "macro": "ההשקעות בייצור שבבים בארה״ב ממשיכות להתעצם במסגרת מדיניות התעשייה האמריקאית ומגבלות היצוא לסין.",
-   "src": "Seeking Alpha",
-   "sum": "הנשיא טראמפ צפוי להניח אבן פינה לשלב החמישי של קמפוס TSMC באריזונה, בהשקעה מוערכת של 265 מיליארד דולר. טייוואן סמיקונדקטור סגרה ביום המסחר האחרון עלייה של 1.47%.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "טראמפ יניח אבן פינה להרחבת TSMC באריזונה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY1JlRE5TUHZRRlFvQXR5YnZhc3lsODI5QUFJazZqUEplc2VKTjZYMXNqOGNkcEFnbjZvZzJqQVNFR0E3NHBtQUdTM2l0Y2dlOVNzMjFEUV8xLTlRSzBoNGFrLUZzTVYycUpjNTRnVjNsZG5HNzI1bFZYLVMyazRTNDFXRkNxT001TGNwUmNkNjd1MGU0U1JfUnIxX0Jqd1lULXI5d1Y1bW9ZS2NlWmxpd29tRkF5QWVLSTNB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "04.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±"
-   },
-   "impact": "אנבידיה (NVDA) נמצאת בלב הביקורת הפוליטית, ובמקביל ברודקום (AVGO) ו-TSM מושפעות מהמתח הרגולטורי סביב שבבי ה-AI.",
-   "k": 2026120530,
-   "macro": "הפיקוח הקונגרסי על ייצוא שבבים לסין מתחזק, ומגביר את אי הוודאות הרגולטורית בענף הסמיקונדקטורים.",
-   "src": "Reuters",
-   "sum": "הסנטורית וורן כינתה את בעלות טראמפ במניית אנבידיה ״שערורייה שחיתותית גדולה״, בעוד הסנאטור קרמר טוען שמנכ״ל החברה ג׳נסן הואנג ״קרוב מדי״ לסין. מניית אנבידיה נסגרה ביום המסחר ב-0.76% מטה.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM"
-   ],
-   "title": "סנאטורים לוחצים על אנבידיה בנושא בעלות טראמפ במניה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbkRkZGp5SkcwR193c0RhZ0lROFVWMWJuZGdGQUFfQXJ5aWlTUDFiN1BSSEltSlg2emQwS1hnRFl4TkRJWnNNWTMtOVdKR2ljRzc5bWtadlAzUWxUcWxQR2txNDJRUlFnSFNsckU0ZjB5dl9odEJLcEtGaVZaTzNPNGNRUGM4d2hwWTFSWEFkdWk3Y2dzNWMtZmpUVG40cXFaTU5oN3RLQlNTeUVvVjlNOUlTbmhrNExHT3c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "04.12.2026",
-   "eff": {
-    "000660": "-",
+    "MSFT": "-",
+    "AVGO": "-",
+    "CRWV": "-",
+    "NBIS": "-",
+    "GOOG": "-",
+    "ANT": "-",
     "NVDA": "-"
    },
-   "impact": "SK hynix (000660) חשופה לירידה בביקוש מסין, בעוד אנבידיה (NVDA) מאבדת נתח משוק סיני.",
-   "k": 2026120531,
-   "macro": "הפרדת שרשראות האספקה בין ארה״ב לסין מתעצמת, והשוק הסיני מפתח חלופות מקומיות.",
-   "src": "TIKR.com",
-   "sum": "לפי דיווח, ענקיות הטכנולוגיה הסיניות מעבירות תקציבים משבבי אנבידיה לשבבים מקומיים, מהלך שמציב אתגר ל-SK hynix. מניית SK hynix זינקה ביום המסחר האחרון ב-6.88%.",
+   "impact": "מיקרוסופט, ברודקום, CoreWeave, נביוס, אלפבית ואנתרופיק נחשפות ללחץ המכירות בשוק הטכנולוגיה; אנבידיה במרכז החשש.",
+   "k": 2026120532,
+   "macro": "חששות לגבי תשואות ההשקעה בתשתיות AI חוזרים להשפיע על מדדי המניות הכלליים.",
+   "src": "Reuters",
+   "sum": "המניות בוול סטריט ירדו לאחר שאנבידיה ו-OpenAI עוררו חששות חדשים מהכלכלה של מודלי ה-AI. מניות ה-AI הובילו את הירידה, עם מכירות במניות ענן ושבבים.",
    "t": [
-    "000660",
+    "MSFT",
+    "AVGO",
+    "CRWV",
+    "NBIS",
+    "GOOG",
+    "ANT",
     "NVDA"
    ],
-   "title": "תקציבי אנבידיה של ענקיות סיניות עוברים לשבבים מקומיים",
+   "title": "וול סטריט יורדת בעקבות חשש חדש מכלכלת ה-AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbmRkS1JvVkJZNVBtaHhTQmcyeXBUUlhpMXVkdTlFemlZakhUajF2a3Nfc3AzVlQzeWxLRXBhRGFvVnBWc2pRS3dmOVFJMGpqQ2V1YVl2WWc3NEx2QmxYMGlEYjIwWGlRWk4ycUVEY2J1SEI1eHVrSVQ2TGY4QzF5YmJJNkpuUk5OemtwbHUwNUhGLXF1RThfT05RZTlYRUtVVnctbGRFTThBenVhVzJ0ZVZhSFFMVXdyUHpYM2hIM1g?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMFVHUFdSNmhZQVNvd1lJYjhxTGFnbVFLMmtNNWpyUjlkeEpzd2xkMjFRZERaaEs1LU44WjByYjM2cW1Ncm5WSDBSQllOZWNhbUpDRV9NcndqMHlIQmJyamQweWpCVmVkZmtWeFItemVLWmtjT1BtaDFTaERWT28yX1BuYUR5NU4tR09DbGQ1X05OelAzVXR2dkhKV0IxdEEwS3dJNEdLaw?oc=5",
    "auto": true
   }
  ]
