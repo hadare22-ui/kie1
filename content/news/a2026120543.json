@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "04.12.2026",
+ "eff": {
+  "MU": "±",
+  "SNDK": "±"
+ },
+ "impact": "SK hynix ומיקרון מושפעות מאפשרות לקבלת הזמנות חדשות מענקיות ענן, ואמזון עשויה להפחית תלות בספק יחיד.",
+ "k": 2026120543,
+ "macro": "הביקוש לזיכרון AI נשאר מרכזי, אך שוק הזיכרון ידוע בתנודתיות מחזורית.",
+ "src": "TradingView",
+ "sum": "לפי דיווחים, אמזון בוחנת לייצר את שבב Trainium4 עם סמסונג או SK hynix. מניית SK hynix צנחה כ-6% לאחר ההתפתחויות בשוק הזיכרון.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQclNHUTZ3VUg3S0xWUnNBbFY1aVlOU0F6VE95dndJYUIwX2dCRWZkY19UQzd6U052UWlub0RDdmlPazBWZlZQSTlXTTlIWEdhdGptdU1KU0RrbXJCOTdLUnJrN0xaUmJZcEpQd3MyWDIyUHRpTFp0c2gwbVF0eWRUMjdmQllZeWo1VWRsb05kSWFFYjB5SVJnaXpNTkJPMW13akljcnQwY0Y2OXMtVWk3NTNIdHVXSnVzaFNDazFILWNRb1drVmdEd3psRlNoYTJGRjQ3SEpjZmJ2R1JWZUxub3lVUldpS1ZIMzZQb2VLUzZLRTZ0djRJQ29DS0lld2wtSVpBaEZST1dRN2FYc3RJTnR3?oc=5",
+ "auto": true
+}

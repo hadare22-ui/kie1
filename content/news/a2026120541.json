@@ -1,0 +1,21 @@
+{
+ "cat": "AI",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט ואלפבית מושפעות מאחר שהן משקיעות בתשתיות AI של OpenAI וחשופות לתוצאותיה.",
+ "k": 2026120541,
+ "macro": "הדיון על כלכלת מודלי ה-AI והתשואה על ההשקעות הגדולות בתשתיות נותר במרכז תשומת הלב של השוק.",
+ "src": "TradingView",
+ "sum": "לפי דיווח, OpenAI מכוונת את עובדיה להכנסות ויעילות לקראת הנפקה צפויה. החששות מהכנסות החברה מטלטלים את מניות ה-AI.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "נשיא OpenAI מעביר את הדגש לשיפור ההכנסות והיעילות לקראת ההנפקה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPcDhiSnc0ME9KOUNhdTV0cEpXWFNxekUwMXhpaVJwa2xxak0tbjNhME11QndnaDI5NTl1bkJySVBaTGVRRkZseXZ4WTA3Wk9QQ1hSRTM2QnV5Tkk4YkdTc1cyYVE1T0RabDNWYlFuMnc5TnluLTA1cTNxS3o5TDU4M0Q2cUUxUUlnQ1hBNldJZlNKNUIyWTVzeThxYm16RnZYdkhWVnZkT1V1VTVIZXd0MXN3YW84ak5OQ0x4RXd6TFdHMUZFcTA2bm5pZUVlQVNSczRMag?oc=5",
+ "auto": true
+}

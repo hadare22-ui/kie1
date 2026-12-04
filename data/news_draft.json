@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T22:24+02:00",
+  "generated": "2026-12-04T23:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2835,
+    "input_tokens": 2873,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3532,
+    "output_tokens": 3746,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2720,
+    "input_tokens": 1852,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3430,
+    "output_tokens": 2319,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 26064,
+    "input_tokens": 571,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2508,
+    "output_tokens": 214,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 25774,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2471,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,10 +69,10 @@
    }
   ],
   "errors": [
-   "main item rejected: CoreWeave מזנקת בעקבות הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']"
+   "main item rejected: מניית CoreWeave מזנקת לאחר הלוואה של 4.3 מיליארד דולר ['4.3', '4.3']"
   ],
   "rejected": 0,
-  "items": 376,
+  "items": 378,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -75,7 +91,7 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -83,69 +99,107 @@
    "cat": "AI",
    "d": "04.12.2026",
    "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "000660": "-",
     "MSFT": "±",
     "GOOG": "±"
    },
-   "impact": "אנבידיה (NVDA), TSMC (TSM), סמסונג וSK Hynix (000660) נפגעו מהחשש; מיקרוסופט (MSFT) ואלפבית (GOOG) נחשפות אף הן להקשר ההכנסות של OpenAI.",
-   "k": 2026120538,
-   "macro": "השוק מתחיל לבחון את תשואות השקעות ה-AI מול ההכנסות בפועל, וזו שאלה רחבה שמטילה צל על כל שרשרת ה-AI.",
-   "src": "CNBC",
-   "sum": "לפי דיווחים, OpenAI אמרה לעובדיה להתמקד בהכנסות כ״כוכב הצפון״ לפני ההנפקה, ובעקבות דיווח על קצב הכנסות שהפסיק לצמוח עלו חששות בשוק. מניות שבבים ו-AI ירדו בהתאם.",
+   "impact": "מיקרוסופט ואלפבית מושפעות מאחר שהן משקיעות בתשתיות AI של OpenAI וחשופות לתוצאותיה.",
+   "k": 2026120541,
+   "macro": "הדיון על כלכלת מודלי ה-AI והתשואה על ההשקעות הגדולות בתשתיות נותר במרכז תשומת הלב של השוק.",
+   "src": "TradingView",
+   "sum": "לפי דיווח, OpenAI מכוונת את עובדיה להכנסות ויעילות לקראת הנפקה צפויה. החששות מהכנסות החברה מטלטלים את מניות ה-AI.",
    "t": [
-    "NVDA",
-    "TSM",
-    "000660",
     "MSFT",
     "GOOG"
    ],
-   "title": "OpenAI מכוונת את עובדיה להכנסות לקראת הנפקה, וחששות מטלטלים את מניות ה-AI",
+   "title": "נשיא OpenAI מעביר את הדגש לשיפור ההכנסות והיעילות לקראת ההנפקה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOXpuV0lKaThFQlVfZnhQZ255LXB2NlJMVm1OdnRiUzBtc2R5Z3FYOVoyeFd5MTdIYXZLeGRxSE4wSGl6UzdaSlR6a3NMbW5obHlKQUVvbmo1c1VJUFc3c1NsOUV2RGJjOVNWVkRaeGJuOG0xNzNaamFTYUpLVUlkOUVIejRzenc2bTNSNEVVWDlHU09KYmNQd2dDMS1xcV9yWDdIdlA5Zk95b3E5TFJvand4ei1FZ9IBuwFBVV95cUxQVHJNTHVVN09DYnVnY2hnMm0zWllpWFVjb1dfLXE3R1Z5YWFNbTVjTTE1Y0xXajRjd0VBQU1oVFQzSkVwa3pmTUdYdmZwSHl2UVNIT2taWXpDcXdGNnhwbFZkejA5em8tTzdGYzlhMWVBNGhGWFB3OUs3a2FIaHhQdXBVQWJWTUVIVlBhOS1xdFM4cWU1TWI1WC0xeTJRQUlfYUk0NERSNElBa3NLUGtkbVlQMHo5WGIyT3BB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPcDhiSnc0ME9KOUNhdTV0cEpXWFNxekUwMXhpaVJwa2xxak0tbjNhME11QndnaDI5NTl1bkJySVBaTGVRRkZseXZ4WTA3Wk9QQ1hSRTM2QnV5Tkk4YkdTc1cyYVE1T0RabDNWYlFuMnc5TnluLTA1cTNxS3o5TDU4M0Q2cUUxUUlnQ1hBNldJZlNKNUIyWTVzeThxYm16RnZYdkhWVnZkT1V1VTVIZXd0MXN3YW84ak5OQ0x4RXd6TFdHMUZFcTA2bm5pZUVlQVNSczRMag?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
    "eff": {
-    "TSM": "-",
+    "QCOM": "-",
+    "TSM": "±"
+   },
+   "impact": "קוואלקום מושפעת מהבעיה הטכנולוגית ומאופטימיות ל-AI בשוק המוליכים למחצה.",
+   "k": 2026120542,
+   "macro": "שוק השבבים ממשיך להיות רגיש לביצועי מוצרים חדשים ולביקוש לשבבי AI.",
+   "src": "TradingView",
+   "sum": "קוואלקום נסחרה ב-169.03 דולר ועלתה ב-1.46%, ודיווחים על בעיה בשבב Snapdragon X הבא מעלים סימני שאלה לגבי השקת המוצר.",
+   "t": [
+    "QCOM",
+    "TSM"
+   ],
+   "title": "שבב הזיכרון וה-Snapdragon של קוואלקום מעוררים שאלות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOYXpUTzhRTkN2N3BVOEhCRng2YmNoSC1mUDJoZkd0SjJNbGlmZWpXTFE3dlMzMmFSUHhJZzNta1Q0TXE4U3V4ZU1fQWZObDJNSTdIaWtHQmJrWG41SU1RSnpxMTlqdWhTU2tNQ0htZk1JWXBWcmJXdFJTSzgxYnBkSE9ycHZHME5UaW1GdkJsSmFzc0RUdTFuMUU4dmlXTmdNZW9keWhTNmI3b1Z6aDd4ZEttejJYekVG?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "04.12.2026",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±"
+   },
+   "impact": "SK hynix ומיקרון מושפעות מאפשרות לקבלת הזמנות חדשות מענקיות ענן, ואמזון עשויה להפחית תלות בספק יחיד.",
+   "k": 2026120543,
+   "macro": "הביקוש לזיכרון AI נשאר מרכזי, אך שוק הזיכרון ידוע בתנודתיות מחזורית.",
+   "src": "TradingView",
+   "sum": "לפי דיווחים, אמזון בוחנת לייצר את שבב Trainium4 עם סמסונג או SK hynix. מניית SK hynix צנחה כ-6% לאחר ההתפתחויות בשוק הזיכרון.",
+   "t": [
+    "MU",
+    "SNDK"
+   ],
+   "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQclNHUTZ3VUg3S0xWUnNBbFY1aVlOU0F6VE95dndJYUIwX2dCRWZkY19UQzd6U052UWlub0RDdmlPazBWZlZQSTlXTTlIWEdhdGptdU1KU0RrbXJCOTdLUnJrN0xaUmJZcEpQd3MyWDIyUHRpTFp0c2gwbVF0eWRUMjdmQllZeWo1VWRsb05kSWFFYjB5SVJnaXpNTkJPMW13akljcnQwY0Y2OXMtVWk3NTNIdHVXSnVzaFNDazFILWNRb1drVmdEd3psRlNoYTJGRjQ3SEpjZmJ2R1JWZUxub3lVUldpS1ZIMzZQb2VLUzZLRTZ0djRJQ29DS0lld2wtSVpBaEZST1dRN2FYc3RJTnR3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "04.12.2026",
+   "eff": {
+    "TSM": "±",
     "NVDA": "-"
    },
-   "impact": "TSMC (TSM) וסמסונג מושפעות ישירות מהחשש, וגם אנבידיה (NVDA) נסחרת בירידה לנוכח אותו הקשר.",
-   "k": 2026120539,
-   "macro": "הרגישות של מניות השבבים באסיה לחששות על ההכנסות של לקוחות ה-AI הגדולים נותרת גבוהה.",
-   "src": "TradingView",
-   "sum": "מניות TSMC ירדו ב-3.53% בעקבות דיווח על OpenAI, שהכביד על יצרניות שבבים באסיה ובארה״ב. באותו יום נסחרו גם מניות סמסונג אלקטרוניקס בירידה חדה.",
+   "impact": "TSMC ואנבידיה מושפעות מהחשיפה הפוליטית ומהמשך הפיקוח על השבבים שמיוצרים בארה״ב.",
+   "k": 2026120544,
+   "macro": "הנושא הפך לחלק ממדיניות התעשייה האמריקאית ולכן עשוי להשפיע על ההשקעות בשבבים.",
+   "src": "Bloomberg.com",
+   "sum": "הנשיא טראמפ צפוי להציג את מפעל TSMC באריזונה, בזמן שפרשת אנבידיה והחקירות בקונגרס מעיבות על תחום ה-AI.",
    "t": [
     "TSM",
     "NVDA"
    ],
-   "title": "מניות TSMC יורדות כשדיווח על OpenAI מכביד על יצרניות השבבים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaDNhQ0xQc2J5OE8yZ1d4N0ZyOGZVSnY3RkszdXdkRE9yTWJlNko3cnRRd0JYSkREdTNJNTZERWJiaFdSeVRnUzBYR3RxZmhqX3JzRHk5WE5yalhVc3F4SEZSTTdJeE8zZ1VZX1RfV184MDVfSG5lQ0U3V3k5U0lDTkloNmVLNG9sQjJ0bFBXZFY0dV9Dajhzb3AwNmdKZFpDTlNyRXBpZFBhNkd0STlWX2RmaHF2d3hpSmtIX05kUloyT0RvOGtWNw?oc=5",
+   "title": "טראמפ יציג את מפעל TSMC גם כשפרשת אנבידיה מעיבה על ההימור ב-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVnR4ZHE2eU9GOEI0UlU5TWt3QUhfbkpDd3Zyc19VYlF3aXhuWVk4Wjd3T01HRU9uT29XZkhoQk9jT0NjUXVWdHp4UXRMWnUxU2dqZ19pQ3FSeVd5VUtEWk5XN2NJUE5lNGpVZXVTd1AydWdqajNEU3M3OHIyU0I3RERwU2RiZlpOa0FQMUJ1NFRRdjNCQ1hsMUVnMHozTnlqamFHNVlRM0tNR0U2ckhwS3N3?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "רגולציה",
    "d": "04.12.2026",
    "eff": {
-    "NBIS": "±",
-    "CRWV": "±"
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-"
    },
-   "impact": "נביוס (NBIS) וCoreWeave (CRWV) נחשפות לתנודתיות גבוהה במגזר הניאו-ענן, שתלוי מאוד בביקוש של לקוחות ה-AI.",
-   "k": 2026120540,
-   "macro": "מגזר הניאו-ענן מתנהג כמדד לחששות הרחבים מכלכלת ה-AI, עם תנודות חדות בשני הכיוונים.",
-   "src": "TradingView",
-   "sum": "מניות נביוס צנחו ב-11.89% בעקבות מכירות מוניות במגזר הניאו-ענן, שהוחרפו בעקבות דיווח על OpenAI. במועמדות נרשמה לאחר מכן התאוששות ביום המסחר הקודם, עם עלייה של 12.25%.",
+   "impact": "אנבידיה, ברודקום ו-TSMC עשויות לאבד הכנסות מהשוק הסיני ולהיתקל בדרישות רגולטוריות נוספות.",
+   "k": 2026120545,
+   "macro": "מלחמת השבבים בין ארה״ב לסין ממשיכה להתעצם ומשפיעה על שרשרת האספקה הגלובלית.",
+   "src": "ביזפורטל",
+   "sum": "הקונגרס האמריקאי מתקרב לאימוץ הגבלות מחמירות יותר על שבבי AI שנמכרים לסין, לאחר דיונים בסנאט בנוגע לאנבידיה.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "NVDA",
+    "AVGO",
+    "TSM"
    ],
-   "title": "מניות נביוס צונחות בכ-12% כשמכירות המוניות במגזר הניאו-ענן מעמיקות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNUmt6Y3ZpVDhBbGxwSjNFM1owc3NlWTZxNEJCbHRLRk5qRlA4MUh1V3VoRGtrRG5SQ2hDZEdDWUhKY29CZklTN2Y2WkNIZ2EtTDFMenE2N2dSM1BnY0pvRHZTel9rUzd6cFIzaTlyMkFMQXQyTWxxOWttVzE2MmZIam5TSmFBUTdhYkJncmw1RGtZUkc0MXJQVjhRbFVrX2VIX0dTUzFsTzh3b1ZNUlg3WTRsX2xnTjV1RklXclJkY1RuV21SVV8tTGRvVQ?oc=5",
+   "title": "הקונגרס מתקרב להחמרת הגבלות השבבים לסין",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MblBzT2lpb2N2ZmdhVmUwR2xLSnE5TFpoNjZxTTJTT2FHeXl2Q2EyUGZBRXNOLWk3Q1ZSODhaMFZMUzFpS0t1WXRTTllZOS1TMFJPY05SZUktWmJNZnBLWnYyZGRic0dPbU16UmdJSkQ?oc=5",
    "auto": true
   }
  ]

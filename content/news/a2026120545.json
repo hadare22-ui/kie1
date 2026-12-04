@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "04.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה, ברודקום ו-TSMC עשויות לאבד הכנסות מהשוק הסיני ולהיתקל בדרישות רגולטוריות נוספות.",
+ "k": 2026120545,
+ "macro": "מלחמת השבבים בין ארה״ב לסין ממשיכה להתעצם ומשפיעה על שרשרת האספקה הגלובלית.",
+ "src": "ביזפורטל",
+ "sum": "הקונגרס האמריקאי מתקרב לאימוץ הגבלות מחמירות יותר על שבבי AI שנמכרים לסין, לאחר דיונים בסנאט בנוגע לאנבידיה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "הקונגרס מתקרב להחמרת הגבלות השבבים לסין",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MblBzT2lpb2N2ZmdhVmUwR2xLSnE5TFpoNjZxTTJTT2FHeXl2Q2EyUGZBRXNOLWk3Q1ZSODhaMFZMUzFpS0t1WXRTTllZOS1TMFJPY05SZUktWmJNZnBLWnYyZGRic0dPbU16UmdJSkQ?oc=5",
+ "auto": true
+}
