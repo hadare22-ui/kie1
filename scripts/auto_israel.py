@@ -136,6 +136,21 @@ def plain(html):
     return re.sub(r"<[^>]+>", " ", html)
 
 
+HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+
+
+def garble_errors(t, facts_json):
+    """שלוש נקודות (טקסט קטוע) או 'חודש שנה' שלא מופיע בעובדות (04.12.2026: 'שיעור האבטלה ביוני 2026...' כשהנתון מ-10.2026)."""
+    errs = []
+    if "..." in t or "…" in t:
+        errs.append("טקסט קטוע ('...')")
+    for m in re.finditer(r"ב?(" + "|".join(HE_MONTHS) + r")\s+(20\d\d)", t):
+        mm = f"{HE_MONTHS.index(m.group(1)) + 1:02d}.{m.group(2)}"
+        if mm not in facts_json and f"{m.group(1)} {m.group(2)}" not in facts_json:
+            errs.append(f"חודש שאינו בעובדות: {m.group(0)}")
+    return errs
+
+
 def rate_errors(t, F):
     """תיאור של הורדה/העלאה עכשווית של הריבית כשהשינוי האחרון היה לפני יותר מ-14 יום — שגוי."""
     br = (F.get("macro") or {}).get("boi_rate") or {}
@@ -208,7 +223,7 @@ def validate(out, F, facts_json=None):
         if bad:
             errs.append(f"{where}: מספרים שאינם בעובדות: {', '.join(bad)}")
         errs += [f"{where}: {e}" for e in B.direction_errors(t, facts_json)]
-        errs += [f"{where}: {e}" for e in shekel_errors(t, F) + rate_errors(t, F)]
+        errs += [f"{where}: {e}" for e in shekel_errors(t, F) + rate_errors(t, F) + garble_errors(t, facts_json)]
         if "מתחילת השבוע" in t:
             errs.append(f"{where}: 'מתחילת השבוע' — השינוי השבועי הוא 7 ימים אחרונים")
         low = t.lower()
