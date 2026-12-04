@@ -986,6 +986,14 @@ class AutoIsrael(unittest.TestCase):
             F = self.ai.build_facts(self.NOW)
         self.assertEqual([n["title"] for n in F["news"]], ["ראשי", "ישן", "משני"])
 
+    def test_many_paragraphs_allowed_but_none_rejected(self):
+        ok = json.loads(json.dumps(self.good, ensure_ascii=False))
+        p = "<p>הריבית עומדת על 4.25% והמדד עלה 3.37% ביום האחרון.</p>"
+        ok["sections"][0]["html"] = p * 5
+        self.assertEqual(self.ai.validate(ok, self.F), [])
+        ok["sections"][0]["html"] = "הריבית עומדת על 4.25% והמדד עלה 3.37% ביום האחרון בלי פסקה בכלל."
+        self.assertTrue(any("פסקה" in e for e in self.ai.validate(ok, self.F)))
+
     def test_valid_passes_invented_number_fails(self):
         self.assertEqual(self.ai.validate(self.good, self.F), [])
         bad = json.loads(json.dumps(self.good, ensure_ascii=False))
@@ -1036,6 +1044,36 @@ class AutoIsrael(unittest.TestCase):
              mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             self.assertEqual(self.ai.main(["--mode", "live"]), 0)
         self.assertEqual(list((d / "data").iterdir()), [])
+
+
+class CompanyWeeklyIL(unittest.TestCase):
+    """סיכום שבועי למניות ישראל: עובדות בלי רשת, בדיקת מספרים, והתיק נשאר כפי שהיה."""
+    NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        self.cw = load_module("company_weekly")
+        row = {"he": "לאומי", "px": {"last": 74.24, "d1": 2.97, "w": 72.49, "m": 73.36, "ytd": 70.2}, "pxDate": "03.12.2026"}
+        content = {"he": "בנק לאומי", "verdict": {"score": 7.5, "label": "חיובי"}}
+        hot = [{"date": "03.12.2026", "items": [{"title_he": "ידיעה על לאומי", "what": "הבנק פרסם", "tickers": ["LUMI"]},
+                                                {"title_he": "אחר", "what": "w", "tickers": ["ESLT"]},
+                                                {"title_he": "בלי הסבר", "tickers": ["LUMI"]}]},
+               {"date": "20.11.2026", "items": [{"title_he": "ישן", "what": "w", "tickers": ["LUMI"]}]}]
+        self.F = self.cw.il_facts_for("LUMI", self.NOW, row, content, hot)
+
+    def test_il_facts(self):
+        F = self.F
+        self.assertEqual((F["company"], F["price"]["last"], F["price"]["change_week"], F["price"]["change_day"]), ("בנק לאומי", 74.24, "+2.40%", "+2.97%"))
+        self.assertEqual(F["analysis_verdict"], {"score": 7.5, "label": "חיובי"})
+        self.assertEqual([n["title"] for n in F["news"]], ["ידיעה על לאומי"])
+
+    def test_il_number_check(self):
+        good = "מניית בנק לאומי עלתה 2.40% השבוע ונסגרה ב-74.24 שקלים, והניתוח נותן לה ציון 7.5 בתווית חיובי."
+        self.assertEqual(self.cw.check(good, self.F), [])
+        self.assertTrue(any("9.99" in e for e in self.cw.check(good.replace("2.40", "9.99"), self.F)))
+
+    def test_portfolio_facts_unchanged(self):
+        F = self.cw.facts_for("AAPL", self.NOW, {"AAPL": {"px": {"last": 110.0, "w": 100.0, "m": 100.0}}}, {}, {}, [], "אפל")
+        self.assertEqual((F["price"]["change_week"], F["ticker"], "analysis_verdict" in F), ("+10.00%", "AAPL", False))
 
 
 if __name__ == "__main__":

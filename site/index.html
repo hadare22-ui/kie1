@@ -1315,7 +1315,8 @@ function ilMarket(c, k) {
 }
 function vIlFull(c, k, s, lnk, pxSec) {
   var t = k.toLowerCase(), S = c.s, q = CH.qrev && CH.qrev[k];
-  var content = coContent(c, '<h3>' + c.he + ' עכשיו</h3>' + ilMarket(c, k) + (S.market || ''));
+  var WKI = window.CO_WEEK_IL || {}, wti = (WKI.texts || {})[k];
+  var content = coContent(c, (wti ? '<h3>השבוע ב' + c.he + '</h3><p>' + esc(wti) + ' <span class="note">(סיכום שבועי, ' + esc((WKI.date || '').slice(0, 5)) + ')</span></p>' : '') + '<h3>' + c.he + ' עכשיו</h3>' + ilMarket(c, k) + (S.market || ''));
   var est = (CH.eps && CH.eps[k] ? P_eps(c) : '') + (q ? '<div class="panel"><h3>הכנסות רבעוניות ומרווח</h3>' + revSVG(q.unit, q.data, q.mlab) + '<p class="note">' + ((CH.qrevNote || {})[k] || '') + '</p></div>' : '');
   var secs = [['il-ov', 'סקירה', '<div class="grid g4">' + kpiTiles(c.kpis, k, ilKpiPx) + '</div><p class="note" style="margin-top:8px">' + (c.kpiNote || '') + '</p>'], ['il-px', 'גרף ומחיר', null], ['il-est', 'דוחות', est], ['il-bal', 'מאזן ונזילות', healthBlock(k)], ['il-tl', 'ציר אירועים — 12 חודשים', tlBlock(k)]].filter(function (x) { return x[2] !== ''; });
   var nav = secs.map(function (x) { return [x[0], x[1].split(' — ')[0]]; }).concat([['c-deep', 'ניתוח מעמיק'], ['c-verdict', 'שורה תחתונה'], ['sources', 'מקורות']]);
@@ -1470,8 +1471,8 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json')]);
-  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json')]);
+  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
   window.CO_NEWS = (market[4] && market[4].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;

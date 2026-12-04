@@ -20,6 +20,7 @@ from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_s
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
 OUT = ROOT / "data/company_weekly.json"
+OUT_IL = ROOT / "data/company_weekly_il.json"  # מניות ישראל — קובץ נפרד, כדי שהתיק לא יושפע
 
 
 def load(p, d=None):
@@ -69,6 +70,33 @@ def facts_for(t, now, stocks, research, cnews, alerts, name):
     return F
 
 
+def il_facts_for(t, now, il_row, content, hot_days):
+    """עובדות למניה ישראלית: שם, מחיר בשקלים ושינויים, ציון הניתוח וידיעות מוסברות מ-7 הימים האחרונים. בלי רשת."""
+    px = il_row.get("px", {})
+    v = content.get("verdict") or {}
+    F = {"company": content.get("he") or il_row.get("he") or t, "ticker": t, "date": now.strftime("%d.%m.%Y"), "currency": "שקלים"}
+    if px.get("last"):
+        F["price"] = {"last": px["last"], "date": il_row.get("pxDate"), "change_day": signed(px.get("d1")),
+                      "change_week": signed(pct(px["last"], px.get("w"))), "change_month": signed(pct(px["last"], px.get("m"))),
+                      "change_ytd": signed(pct(px["last"], px.get("ytd")))}
+    if v.get("score") is not None:
+        F["analysis_verdict"] = {"score": v.get("score"), "label": v.get("label")}
+    wk = now.date() - dt.timedelta(days=7)
+    news = []
+    for d in hot_days:
+        try:
+            day = dt.datetime.strptime((d.get("date") or "")[:10], "%d.%m.%Y").date()
+        except ValueError:
+            continue
+        if day < wk:
+            continue
+        for it in d.get("items") or []:
+            if t in (it.get("tickers") or []) and it.get("title_he") and it.get("what"):
+                news.append({"date": d["date"], "title": it["title_he"][:160], "what": it["what"][:220]})
+    F["news"] = news[:8]
+    return F
+
+
 PROMPT = """אתה כותב סיכום שבועי קצר לחברה בעמוד מחקר מניות בעברית.
 כתוב 3–5 משפטים: מה קרה השבוע לחברה ולמניה, מה החדשות המרכזיות אומרות עליה, ומה הדבר הבא שכדאי לעקוב אחריו (למשל דוח קרוב).
 כללים: רק מתוך העובדות שלמטה; כל מספר חייב להופיע בעובדות כפי שהוא; בלי המלצות קנייה/מכירה ובלי תחזיות מחיר; ציין מקור בסוגריים כשמביאים ידיעה (שם האתר). בקיצורים השתמש ב-״.
@@ -112,6 +140,52 @@ def main():
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     now = dt.datetime.now(IL)
+    rc = main_portfolio(a, now)
+    try:
+        main_il(a, now)
+    except Exception as e:  # noqa: BLE001 — מניות ישראל לא מפילות את שאר הצנרת
+        print(f"company_weekly_il: {e}")
+    return rc
+
+
+def main_il(a, now):
+    """אותו מנגנון (רענון שבועי + ניסיון חוזר לפסולות) למניות config/israel.json → data/company_weekly_il.json."""
+    prev = load("data/company_weekly_il.json")
+    only = None
+    if not a.force and prev.get("generated"):
+        age = now - dt.datetime.fromisoformat(prev["generated"])
+        if age < dt.timedelta(days=6):
+            only = {e.split(":")[0] for e in prev.get("errors", [])}
+            if not only:
+                print(f"company_weekly_il: fresh ({age.days}d) — skip")
+                return 0
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key:
+        print("company_weekly_il: no API key — skip")
+        return 0
+    model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
+    rows = load("data/israel.json").get("tickers", {})
+    hot_days = load("data/hotnews_il.json").get("days", [])
+    cfg = (load("config/israel.json").get("stocks") or {}).keys()
+    jobs = [(t, il_facts_for(t, now, rows[t], load(f"content/il/{t}.json"), hot_days)) for t in cfg
+            if (rows.get(t) or {}).get("px", {}).get("last") and (only is None or t in only)]
+    with ThreadPoolExecutor(4) as ex:
+        results = list(ex.map(lambda j: write_one(j[0], j[1], key, model), jobs))
+    texts = {t: x for t, x, _ in results if x}
+    errs = [e for _, _, e in results if e]
+    if only is not None:
+        out = {**prev, "texts": {**prev.get("texts", {}), **texts}, "errors": errs, "retried": now.isoformat(timespec="minutes")}
+    else:
+        for t, x in prev.get("texts", {}).items():
+            if t not in texts and any(e.startswith(f"{t}:") for e in errs):
+                texts[t] = x
+        out = {"generated": now.isoformat(timespec="minutes"), "date": now.strftime("%d.%m.%Y"), "texts": texts, "errors": errs}
+    OUT_IL.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"company_weekly_il: {len(texts)} written, {len(errs)} errors", errs[:5])
+    return 0
+
+
+def main_portfolio(a, now):
     prev = load("data/company_weekly.json")
     only = None  # השבוע כבר נכתב — מנסים שוב רק חברות שנפסלו (בלי זה הן נשארות בלי סיכום שבוע שלם)
     if not a.force and prev.get("generated"):
