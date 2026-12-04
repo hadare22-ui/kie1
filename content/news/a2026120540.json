@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "04.12.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "±"
+ },
+ "impact": "נביוס (NBIS) וCoreWeave (CRWV) נחשפות לתנודתיות גבוהה במגזר הניאו-ענן, שתלוי מאוד בביקוש של לקוחות ה-AI.",
+ "k": 2026120540,
+ "macro": "מגזר הניאו-ענן מתנהג כמדד לחששות הרחבים מכלכלת ה-AI, עם תנודות חדות בשני הכיוונים.",
+ "src": "TradingView",
+ "sum": "מניות נביוס צנחו ב-11.89% בעקבות מכירות מוניות במגזר הניאו-ענן, שהוחרפו בעקבות דיווח על OpenAI. במועמדות נרשמה לאחר מכן התאוששות ביום המסחר הקודם, עם עלייה של 12.25%.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "מניות נביוס צונחות בכ-12% כשמכירות המוניות במגזר הניאו-ענן מעמיקות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNUmt6Y3ZpVDhBbGxwSjNFM1owc3NlWTZxNEJCbHRLRk5qRlA4MUh1V3VoRGtrRG5SQ2hDZEdDWUhKY29CZklTN2Y2WkNIZ2EtTDFMenE2N2dSM1BnY0pvRHZTel9rUzd6cFIzaTlyMkFMQXQyTWxxOWttVzE2MmZIam5TSmFBUTdhYkJncmw1RGtZUkc0MXJQVjhRbFVrX2VIX0dTUzFsTzh3b1ZNUlg3WTRsX2xnTjV1RklXclJkY1RuV21SVV8tTGRvVQ?oc=5",
+ "auto": true
+}

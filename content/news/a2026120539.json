@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "04.12.2026",
+ "eff": {
+  "TSM": "-",
+  "NVDA": "-"
+ },
+ "impact": "TSMC (TSM) וסמסונג מושפעות ישירות מהחשש, וגם אנבידיה (NVDA) נסחרת בירידה לנוכח אותו הקשר.",
+ "k": 2026120539,
+ "macro": "הרגישות של מניות השבבים באסיה לחששות על ההכנסות של לקוחות ה-AI הגדולים נותרת גבוהה.",
+ "src": "TradingView",
+ "sum": "מניות TSMC ירדו ב-3.53% בעקבות דיווח על OpenAI, שהכביד על יצרניות שבבים באסיה ובארה״ב. באותו יום נסחרו גם מניות סמסונג אלקטרוניקס בירידה חדה.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "מניות TSMC יורדות כשדיווח על OpenAI מכביד על יצרניות השבבים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaDNhQ0xQc2J5OE8yZ1d4N0ZyOGZVSnY3RkszdXdkRE9yTWJlNko3cnRRd0JYSkREdTNJNTZERWJiaFdSeVRnUzBYR3RxZmhqX3JzRHk5WE5yalhVc3F4SEZSTTdJeE8zZ1VZX1RfV184MDVfSG5lQ0U3V3k5U0lDTkloNmVLNG9sQjJ0bFBXZFY0dV9Dajhzb3AwNmdKZFpDTlNyRXBpZFBhNkd0STlWX2RmaHF2d3hpSmtIX05kUloyT0RvOGtWNw?oc=5",
+ "auto": true
+}
