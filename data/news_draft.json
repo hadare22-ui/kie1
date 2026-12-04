@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T14:13+02:00",
+  "generated": "2026-12-04T14:53+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2917,
+    "input_tokens": 3033,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3966,
+    "output_tokens": 3771,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 951,
+    "input_tokens": 2030,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 927,
+    "output_tokens": 2527,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 533,
+    "input_tokens": 24188,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 204,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23775,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2559,
+    "output_tokens": 2407,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,13 +53,13 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items": 385,
+  "rejected": 0,
+  "items": 383,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 2,
+   "MZTF": 1,
    "FIBI": 1,
    "HARL": 3,
    "PHOE": 3,
@@ -89,31 +73,10 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "ענן",
-   "d": "04.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "±"
-   },
-   "impact": "CoreWeave (CRWV) מושפעת ישירות מעלות החוב הנמוכה יותר. ניאו-ענני AI נוספים בתיק, כמו Nebius (NBIS), נשענים על אותו מודל מימון.",
-   "k": 2026120505,
-   "macro": "עלויות המימון הן גורם מרכזי בהרחבת תשתיות ה-AI, והשוק עוקב אחר האופן שבו ספקי הענן מממנים את הבנייה.",
-   "src": "Yahoo Finance",
-   "sum": "מניית CoreWeave זינקה לאחר שהחברה גייסה חוב במחיר נמוך יותר, מהלך שמסייע להרחבת פעילותה בתחום ה-AI. המניה נסחרה ב-54.62 דולר בסגירת 03.12 עם עלייה של 4.82%.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave מרחיבה את פעילותה בזכות הלוואה זולה יותר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcDJHYW9DeDhHaC1EV09xV2k3cmQ2MHEzeVpsTmFuRmRFV0JtTkFLRHJjYS10YzFGemdTZkNlRUJ3dU1fMHhwMGNfeXB2Nl9jbmVPNVc0ZHFjQk9xLXp4YUlKTm52NThrNWljVlZiWm05UHpaSnhRU0dueWRxaWQ1aUtXdms2UERKZEsxcXItaG1DTnJxNDN2ZXM5aHNmdnZYWmhB?oc=5",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
@@ -122,11 +85,11 @@
     "NVDA": "±",
     "AVGO": "±"
    },
-   "impact": "TSMC (TSM) נהנית מהרחבה של הייצור בארה״ב. שבבי AI של אנבידיה (NVDA) ושל ברודקום (AVGO) תלויים בתשתית הייצור של TSMC.",
-   "k": 2026120506,
-   "macro": "המדינה מקדמת ייצור שבבים בתוך ארה״ב, בזמן שמגבלות הייצוא לסין ממשיכות להתהדק.",
-   "src": "Reuters",
-   "sum": "הנשיא טראמפ צפוי להניח אבן פינה להרחבת פעילות TSMC באריזונה, במסגרת דחיפת ארה״ב לייצור שבבים מקומי. מניית TSMC נסחרה ב-376.05 דולר בסגירת 03.12 עם עלייה של 1.47%.",
+   "impact": "TSMC נהנית ישירות מההרחבה, ומניות כמו אנבידיה, ברודקום ומרוול מושפעות מהיקף ייצור השבבים בארה״ב.",
+   "k": 2026120510,
+   "macro": "המדיניות האמריקאית לייצור שבבים מקומי ממשיכה להתרחב, על רקע מתיחות הסחר והגבלות השבבים מול סין.",
+   "src": "Investing.com",
+   "sum": "נשיא ארה״ב צפוי להניח אבן פינה להרחבת הפעילות של TSMC באריזונה, במסגרת המאמץ האמריקאי לייצור שבבים בארצות הברית. מניית TSMC עלתה ב-1.47% ביום המסחר האחרון.",
    "t": [
     "TSM",
     "NVDA",
@@ -134,7 +97,66 @@
    ],
    "title": "טראמפ יניח אבן פינה להרחבת TSMC באריזונה",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcTl6bmxyV1FVemY5YVlVM1dNMTlZYWk0eXZTSmpaX0RsQVA4c2VERk1fN3VMSkRZQ2tHMklCSHMyY0VFcS1aRHBZazJGWTBQQ080MHdxa243YnhmT0ZFTERVSEV5dGx3VzBoSEtteUVwX3JNOVc1LWtHYW94ZlR3NDVwQUFYV1hXQWpiQTBrWDFHRVFFRHUtaEFDZUdQQS1uMHN1S1MwdlRMQXdtc3FDTEVxanJYa2M5U21QeDhKRFp5TFZ5SHFYclExd05DeTBh?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "04.12.2026",
+   "eff": {
+    "NVDA": "-"
+   },
+   "impact": "אנבידיה נמצאת במרכז הביקורת הרגולטורית והפוליטית, מה שעלול להשפיע על תדמיתה ועל אופק מכירות השבבים לסין.",
+   "k": 2026120511,
+   "macro": "הבדיקה הרגולטורית על שבבי ה-AI והגבלות הייצוא לסין מעצבות את סביבת הסחר של המגזר כולו.",
+   "src": "Yahoo",
+   "sum": "עורך דינו של אנבידיה טוען כי מנהל לשעבר של Megaspeed חיפש עבודה בחברה, בניגוד לדברי המנכ״ל בנושאים מרכזיים. הסוגיה נוגעת לחקירה סביב הברחת שבבים לסין.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "עורך דינו של אנבידיה: מנהל לשעבר של Megaspeed חיפש עבודה, בניגוד לדברי המנכ״ל",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOHBZWFMtbFk2OU5TZzBMY0xZR1c3T1F6NWJGX3E2aERscHNJWnppcjl1d09WYkNrVFRFTkhZTWREeWsxUnZNekFuczhtWWFqVGtZTVJldElvOGZwU2F4YjVsRjdqUDJGV25UTlBKYXhxbWsweXdvRHRvRGdnNHkwWnQzX3g0UmxaWU9hNkhqbFFpcTFHUGxhQS1B?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "04.12.2026",
+   "eff": {
+    "HOOD": "±"
+   },
+   "impact": "רובינהוד מושפעת מחוזק פעילות הלקוחות ומשיא ההפקדות, אך המשקיעים מגיבים בזהירות לנוכח המחיר.",
+   "k": 2026120512,
+   "macro": "פעילות המסחר של הציבור הרחב בשוקי ההון נותרת תנודתית ומושפעת מהחשש לגבי מניות הטכנולוגיה.",
+   "src": "Seeking Alpha",
+   "sum": "רובינהוד דיווחה על שיא בהפקדות נטו, אולם מניית החברה נסחרה בירידה של 2.94% ביום המסחר האחרון, ומנגד נוסחה המלצה על צבירת נתח שוק.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "רובינהוד מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbHBGMU9pTE85em9GRmtYX2UxanZMcHFaMzNyYnBWaWsyWFdaaWR2WHRXU21Eem5vVWI3X3ZabmxnQm5mVGcwRldKTmotZDdfb29ITUxvZFlGalkyUjhoQ2ttQ3JDQV9mUFdUV1A0ME9sMXpTVm9TVXlVSlRpRS1iWWxXTkxEWnFFNTdEN3lDaXFTV1p5UzUyOHQxOA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "04.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "CoreWeave ומניות ניאו-ענן נוספות כמו נביוס מושפעות מהערכות החיוביות וממגמת ההתאוששות במחיר המניה.",
+   "k": 2026120513,
+   "macro": "ביקוש תשתיות ה-AI ממשיך לתמוך בחברות הענן החדשות, אך התנודתיות בשוק נותרת גבוהה.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטים ב-Rosenblatt הציבו יעד של 160 דולר למניית CoreWeave וטוענים כי הירידה האחרונה במחיר המניה הייתה מוגזמת. המניה נסחרה ב-54.62 דולר ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "הערכת רוזנבלאט: יעד של 160 דולר מראה שהירידה במניית CoreWeave הייתה מוגזמת",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTXdXd2F6UEJFMUxEQUxTckg4clFGVFkyNHUxTmNyMk5BRnBjSUJfY01WQkdXY1pNM3VRUEFLd2V2N1R2Rlp1WUljUkNTLTdHZVJHZVE3M1Rad1Q2RFNsOGtNbHlySEp0aElERG9yV3NiZVJXZDFwNE94U25KdmduUkFQZFdYWTVlRGkwTFdTYmZwWFJiR2E4bkVUV2RHZks1eENF?oc=5",
    "auto": true
   },
   {
@@ -145,65 +167,44 @@
     "000660": "+",
     "SNDK": "+"
    },
-   "impact": "Micron (MU), SK hynix (000660) ו-Sandisk (SNDK) נהנות מהביקוש לזיכרון במרכזי נתונים. הירידה ב-SNDK ב-03.12 מראה שהמגמה לא אחידה.",
-   "k": 2026120507,
-   "macro": "מחסור הזיכרון צפוי להימשך בשנים הקרובות, ומגזר הזיכרון הפך למרכיב מרכזי בשרשרת ה-AI.",
-   "src": "TradingView",
-   "sum": "מניות שבבי הזיכרון זינקו, כאשר SK hynix עלתה ב-6.88% ו-Micron ב-5.78% בסגירת 03.12, והמניות נשענות על ביקוש חזק לזיכרון AI. Sandisk זינקה ב-9% בסשן נפרד כשהמניה התקרבה ל-100 דולר.",
+   "impact": "מיקרון ו-SK hynix מושפעות מהשדרוג ומהעלייה בביקוש לזיכרון לצורכי AI, בעוד סנדיסק נהנית מאותה מגמה.",
+   "k": 2026120514,
+   "macro": "מחסור בזיכרון ל-AI צפוי להימשך, ומחירי הזיכרון הם מוקד השקעה מרכזי בשוקי השבבים.",
+   "src": "MarketWatch",
+   "sum": "גולדמן זאקס שדרגה את מניית מיקרון להמלצת קנייה לאחר הירידות האחרונות. המניה זינקה ב-5.78% ביום המסחר האחרון ונסחרה ב-761.10 דולר.",
    "t": [
     "MU",
     "000660",
     "SNDK"
    ],
-   "title": "מניות שבבי הזיכרון מזנקות בעקבות ביקוש ל-AI",
+   "title": "מניית מיקרון היא כעת ״קנייה״ לפי גולדמן זאקס, לאחר הירידות",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdmRMQ2ZwRjlvdXlxNUxSdUhGenhyZ0VtMVc4dy1oZUZ0STRmNUM3Nm5aeEdxMWpZTzVQM0pFQ01tYVh4OURqM045NnFZRHZZSktyb2ZWU0JYaHlzUF93SWxWRnVzN3ZFY2xHOTRNeE9rODZoYnRvaTZkSjhMRWp1THFSMF9vTGI3S1RHMER5cGI5OHZwUXpWREsyM3hTN0xnc0FYdGd3R3dUYTBSVGxXVTR3aFVfdWNZV2NpY0FGaTFIaE9LeEpfMERB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQT3dmRDhQSmt0U1Z4NDJBa0Z4YlhuWV91SDEzSEw3X1NKMDN6SWw4TDVhLW56UF9WdkNKUnFsVTRuX3NGVV9VOVZiVEljWVFQa0wtUDRQODVxVHppWVJOeHlBeVhfd3NkLTdINHI2a3NlSnVOV2pZWktudFhCU2xHVTRRZ3NKVmF1NkFtbTNVUnRrcDF6WGwwRjZGM0RoMnRPcHJ3aFQyMGxZazBIR0p3d191ejZkR29PcWJ1TnV5WGJ1cG8?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "מאקרו",
    "d": "04.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±"
+    "MU": "-",
+    "MSFT": "-",
+    "GOOG": "-"
    },
-   "impact": "Nvidia (NVDA) נמצאת במרכז הביקורת הפוליטית, וזה עלול להשפיע על מדיניות הייצוא לסין שמשפיעה על שבבים רבים בתיק.",
-   "k": 2026120508,
-   "macro": "הלחץ הפוליטי על חברות השבבים מתגבר, והקונגרס מתקרב להחמרת מגבלות השבבים לסין.",
-   "src": "CNBC",
-   "sum": "הסנטור טום קוטון טוען שאנבידיה הוציאה יותר על לובינג נגד בקרות הייצוא לסין מאשר על ציות להן. במקביל, הסנטורית וורן מכנה את בעלות טראמפ במניית אנבידיה ״שערורייה שחיתותית גדולה״. מניית NVDA נסחרה ב-150.57 דולר בסגירת 03.12 עם ירידה של 0.76%.",
+   "impact": "אנבידיה, מיקרון ומניות AI נוספות בתיק עלולות להיפגע מחשש להאטה בהשקעות ב-AI, בעוד מיקרוסופט ואלפבית מושפעות מהתחושה הרחבה בשוק.",
+   "k": 2026120515,
+   "macro": "הספקות לגבי כלכלת מודלי ה-AI והתשואה על ההשקעות הגדולות בתשתיות מטילים צל על מגזר הטכנולוגיה כולו.",
+   "src": "TradingView",
+   "sum": "מניות אנבידיה, AMD ומיקרון ירדו בחדות לאחר שחשש חדש לגבי ה-AI תפס את וול סטריט. הירידה מגיעה על רקע דיווחים על הכנסות OpenAI ושאלות לגבי הכספים שלה.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM"
+    "MU",
+    "MSFT",
+    "GOOG"
    ],
-   "title": "סנטורים מתחים את הביקורת על אנבידיה ועל טראמפ",
+   "title": "מניות Nvidia, AMD ומיקרון צונחות בעקבות חשש חדש ל-AI שתופס את וול סטריט",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOX2Rvb1M0NXF4V295ZEpOOHZrYi0wejhSMUZ3MXB1NU1fQkpUdkJHNlBoa0xibzhCZlEtMm9XT052ZVcyTnpZWjNCbVRBZXdUVEJORlJNM0p1V25MdENGc3pfSnpwRzhndzZCNHkyWDVZNnh5MzdYVzBBQ1I5NmhPWHhZYURScHRYTGQ2VzRnaVBzY1ZEUWZ1UEN5WUhYcmdPZW10WFRNTHhoLUNpTWNMYVVhZW9QLUJpb1BPWlJDamFLbXRETm5XNXd3dkdJcmJnSFJFdlJPNA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "04.12.2026",
-   "eff": {
-    "000660": "+",
-    "AMZN": "±",
-    "TSM": "±"
-   },
-   "impact": "SK hynix (000660) עשויה לקבל הזדמנות עסקית משמעותית, ואמזון (AMZN) נשארת שחקנית מרכזית בבניית תשתיות AI. TSMC (TSM) עלולה להיות מושפעת אם שרשרת האספקה תשתנה.",
-   "k": 2026120509,
-   "macro": "ענקיות הענן מגוונות את ספקי הרכיבים שלהן כדי לצמצם תלות בספק יחיד.",
-   "src": "Yahoo Finance",
-   "sum": "על פי דיווחים, אמזון בוחנת את סמסונג ו-SK hynix כספקי זיכרון לשבב ה-AI Trainium4. באותו יום נסחרה SK hynix בעלייה של 6.88% ל-140.42.",
-   "t": [
-    "000660",
-    "AMZN",
-    "TSM"
-   ],
-   "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOa2VPSmFYNWlnWnhKemNiN19EcWlzalQ0d21qRk1kS2VORDhuQkxmOG5IdDVRaXNqQzlYbUd5QWRxVGdrc0JJU0dWZDUzTEVPQk05NjVlLXVUY2JTRzFVMzZfc1RjN0hsVW9ORE1lS1pLdzg4d1NxazkzaDFTSk81Zlk2Q3BERmRSUlZlV2xLV3BuZWJfNGhwaWU0bHBPbTJ3?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeGhBNEpXLThraG5lcmhveXV6RjFFREx3bS15elRZMVk5Ym84MnVDTXcwSWhPd3lzdG1BbTJTeGJTZkhZZkZaREpOaHpCM0Y2NlV4WVVyQy00eGE0ZElhQUFqMndJb3ZvenlvWkw0M2lqZ2Y2LXRLSVJjYl94dDloa0l3Slg2aWNLbXZ2R1ZidGJWMWRNZ0l0YUc4VU90bWQ0RjJhbU5QcnZYU2prZmZOZVJ0dlF2NDEzcE1wSWhjYV8tZ1lqZ0RmQnNR?oc=5",
    "auto": true
   }
  ]
