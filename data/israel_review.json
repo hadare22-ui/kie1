@@ -36,20 +36,44 @@
  ],
  "src": "נכתב אוטומטית מנתוני האתר; כל המספרים נבדקו מול הנתונים",
  "log": {
-  "generated": "2026-12-04T01:55+02:00",
+  "generated": "2026-12-04T02:07+02:00",
   "model": "claude-haiku-5-5",
   "attempts": [
    {
-    "errors": [],
+    "errors": [
+     "כותרת: השקל לא התחזק — שער הדולר-שקל עלה",
+     "rates: כיוון שגוי: 'ולר-שקל נחלש ב- 0.54%' — בנתונים עלייה"
+    ],
     "usage": {
-     "input_tokens": 11212,
+     "input_tokens": 11313,
      "cache_creation_input_tokens": 0,
      "cache_read_input_tokens": 0,
      "cache_creation": {
       "ephemeral_5m_input_tokens": 0,
       "ephemeral_1h_input_tokens": 0
      },
-     "output_tokens": 1762,
+     "output_tokens": 1863,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    }
+   },
+   {
+    "errors": [
+     "rates: השקל לא התחזק — שער הדולר-שקל עלה"
+    ],
+    "usage": {
+     "input_tokens": 13313,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 1839,
      "output_tokens_details": {
       "thinking_tokens": 0
      },
@@ -59,6 +83,7 @@
     }
    }
   ],
-  "source": "model"
+  "source": "kept-previous",
+  "rejected": "כותרת: השקל לא התחזק — שער הדולר-שקל עלה; rates: כיוון שגוי: 'ולר-שקל נחלש ב- 0.54%' — בנתונים עלייה; rates: השקל לא התחזק — שער הדולר-שקל עלה"
  }
 }

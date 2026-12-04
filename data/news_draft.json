@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T01:54+02:00",
+  "generated": "2026-12-04T02:06+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2599,
+    "input_tokens": 2932,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3372,
+    "output_tokens": 4101,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2819,
+    "input_tokens": 1727,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3729,
+    "output_tokens": 2254,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,46 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2899,
+    "input_tokens": 21715,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4297,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1590,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2015,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 21232,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2427,
+    "output_tokens": 2113,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,18 +52,11 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: נטישת משקיעים גלובלית של מניות TSMC בעקבות ההשלכות של אנבידי ['2.62']"
-  ],
-  "rejected": 0,
-  "items": 377,
-  "main_items": 5,
-  "pruned": [
-   "n2026112397.json",
-   "n2026112396.json",
-   "n2026112398.json",
-   "n2026112399.json"
-  ]
+  "errors": [],
+  "rejected": 1,
+  "items": 380,
+  "main_items": 4,
+  "pruned": []
  },
  "main": [
   {
@@ -103,108 +64,79 @@
    "d": "04.12.2026",
    "eff": {
     "CRWV": "+",
-    "NBIS": "+",
-    "AMZN": "±"
+    "NBIS": "+"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות ישירות, בעוד שאמזון (AMZN) נמצאת בהקשר של חוב ה-AI בהשוואת הריביות.",
-   "k": 2026120450,
-   "macro": "מימון תשתיות ה-AI זז מעבר לאג״ח רגילה לעסקאות מובנות, וכך נוצר פער בין עלויות המימון של חברות הענן החדשות לענקיות הגדולות.",
-   "src": "Bloomberg",
-   "sum": "קורוויב הקטינה את עלות הלוואה בסך 4.3 מיליארד דולר, כשההזמנות עברו 10 מיליארד דולר. מניית קורוויב עלתה ב-4.82% ביום המסחר האחרון.",
+   "impact": "CRWV נהנית ישירות מהפחתת עלות המימון; NBIS, שנסחרת באותו נרטיב של תשתיות AI, עלתה ב-12.25%.",
+   "k": 2026120452,
+   "macro": "ביקוש המשקיעים להלוואות מגובות תשתיות AI ממשיך להיות מוקד מרכזי בשוק ההון.",
+   "src": "TradingView",
+   "sum": "CoreWeave מגייסת הלוואה של כ-4.3 מיליארד דולר, וביקוש חזק מאפשר להפחית את עלות המימון שלה. המניה עלתה ב-4.82% ביום המסחר האחרון.",
    "t": [
     "CRWV",
-    "NBIS",
-    "AMZN"
+    "NBIS"
    ],
-   "title": "קורוויב מקטינה את עלות ההלוואה של 4.3 מיליארד דולר בעקבות ביקוש חזק",
+   "title": "הלוואה של 4.3 מיליארד דולר של CoreWeave זוכה לביקוש גבוה",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMGdqbFFaa0JKd181aTdicWVqUHlNNFFhRWswUmZ3QktPVDdHRHhoQ0tVWVhQeXByclVVQ2o1REYyZk5KcFR5RmUyT2ZpTDBUbUlLVHZBMnJnalREazhtNXNXOVh4dkVtcDgxX0pUdmFsdFhRZldDV05lWDd1MmNqR1FtR2tHcWZNcE16NlByWEt3aW5lUU93U0xHeGJTcGl0S3ZlUTg2cmR0T2NFd29zWDln?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "AI",
-   "d": "04.12.2026",
-   "eff": {
-    "ANT": "+",
-    "NVDA": "±",
-    "MSFT": "±"
-   },
-   "impact": "אנתרופיק (ANT) נסחרת כנכס AI עצמאי; השפעתה על מניות התיק היא בעיקר דרך נרטיב ביקוש ה-AI הכללי ותחרות בהכנסות.",
-   "k": 2026120451,
-   "macro": "הביקוש לחברות מודלי AI ממשיך לשאוב תשומת לב משקיעים, בעוד שחברות התשתית והשבבים נהנות מאותו מחזור השקעות.",
-   "src": "Yahoo Finance",
-   "sum": "שווי השוק של אנתרופיק זינק מעל 500 מיליארד דולר לשיא חדש. המניה עלתה ב-8.28% ביום המסחר האחרון, וננעלה מעל מחיר הפתיחה של 111.50 דולר.",
-   "t": [
-    "ANT",
-    "NVDA",
-    "MSFT"
-   ],
-   "title": "מניית אנתרופיק זינקה מעל 500 מיליארד דולר לשיא חדש",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQmdqeFRlZ0NGZnE5ZHhUQTdpbm9xbTdMakt3SmlTdER3Z3dQeDhmREVnNF9ZazctZ3FOdjcwZURhRkZ1aGNKWG0zWFlQUnRsZU1TNzhjTEtvS2FqNHMtU0N0c0hobHRRaEZpeF81NW15UGQ4ZWRLTGJRTl9KbUFrZkM5LWMtSFFaQ3h4bm10cnBrc2VXZzBycG1FbllmMFZkd21KYy1ybkFkZ3lzcmFvcFFROVhGT1Y0M21JWXBTZ1lYTGoxWHJmN21ZQ2hhekpUSEVUekZVLWRaSEQzRkZrYVJtZjl4Zk93bE5yZHp3bXlGZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "04.12.2026",
-   "eff": {
-    "SNDK": "+",
-    "MU": "+",
-    "000660": "+"
-   },
-   "impact": "סנדיסק (SNDK), מיקרון (MU) ואס-קיי הייניקס (000660) מושפעות מהביקוש לזיכרון לבינה מלאכותית ומאספקה הדוקה.",
-   "k": 2026120453,
-   "macro": "צפי לעליית מחירי הזיכרון עד 2028 ותיאור של מחזור על בזיכרון ל-AI מחזקים את המגמה בענף כולו.",
-   "src": "Yahoo Finance",
-   "sum": "מניות שבבי הזיכרון זינקו, כשסנדיסק עלתה ב-15.34% ל-101.12 דולר ומיקרון ב-5.78% ל-761.10 דולר. אס-קיי הייניקס עלתה ב-6.88%.",
-   "t": [
-    "SNDK",
-    "MU",
-    "000660"
-   ],
-   "title": "מניות שבבי הזיכרון זינקו, וסנדיסק עלתה ב-15% ביום המסחר האחרון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNXzhlOUNVeVNsNzNocjBjTjVwZ2ZIVkVGUW5NbXVKbjQtS2NiMmtRNDljbXBZcHRveEdUM2lpeUVqN0V0TjRWOHQ0TzNQa3ZnN082SGVCT3hwc2FFYTgydFJUTzZvaVk1ajdxdV9wRXVtdzc0OVFhVEtWZjB2SUlOUXh3alRRUXNPaHNvT3BFVTU3N1RVX3pOOQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOU0dfWGFQdnRqRm9tbHJEd3Y2NUIxa2JVblhrSFAtb1ByYWJSZXV5aVduZU9NbDBhX3JzZjFaRGVPaFQwVU04UXZHakl5YjNGdDlXV3ZLOUtTQ1hwelRuVkFiRXBqa01SS0V4VVlJZWtFb2tTZ1dxeWVEZ2VScGNqb2JEV2hnaklKNGlqQ2c4amI1RmpDWFVRYk5ES0stQm94Mk1FOW1tQ25VaU9YbkMyVzE0Ymx3OS1wZTZzSFo5ZWhwWk1JNEtNby1ybHdGRDUwTXNMYzhSMjRycmk3LVYwVFJ6c1Y?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
    "eff": {
-    "AVGO": "±",
-    "NVDA": "±"
+    "TSM": "-",
+    "NVDA": "-"
    },
-   "impact": "ברודקום (AVGO) במוקד, וגם אנבידיה (NVDA) מושפעת מההשוואה בין שתי החברות כמובילות בשבבי AI.",
-   "k": 2026120454,
-   "macro": "הביקוש לתשתיות מרכזי נתונים ולשבבי מותאמים ממשיך להיות המנוע המרכזי של מגזר הסמיקונדקטור.",
-   "src": "Yahoo Finance",
-   "sum": "ברודקום צופה מכירות שבבי AI רבעוניות של 21.7 מיליארד דולר ותפרסם דוחות ב-9 בדצמבר. אופציות מאותתות על תנודה של כ-7%, והמניה עלתה ב-1.09% ביום המסחר האחרון.",
+   "impact": "TSM ו-NVDA נמצאות במרכז הלחץ; ירידת הביקוש המוסדי עלולה להשפיע על שתי המניות.",
+   "k": 2026120456,
+   "macro": "חשש מתנודתיות בסקטור השבבים מלחיץ את משקיעי ה-AI.",
+   "src": "Bloomberg",
+   "sum": "משקיעים גלובליים מצמצמים החזקות במניות TSMC בעקבות הירידה באנבידיה. מניית TSMC עלתה ב-1.47% ביום המסחר האחרון, והמגמה הכללית שלילית.",
    "t": [
-    "AVGO",
+    "TSM",
     "NVDA"
    ],
-   "title": "ברודקום לקראת דוחות ה-9 בדצמבר; הביקוש לשבבי AI במוקד",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQS1Q2TzM0RWZ0RzFwRWl2SUpWUEgxY0k4RjVTV3JYZHFEeTFKMmdvNkxQb0hzZkZQRnNhbERial9rQXZPdXNqamExUGdHNFl5MHpCRDdEY3IzSW9GU1Z1TXI2TzdUMmE0eG9YUU1lQ1ctTkUzUmY4clNBYkFnd292NU9iWUUtV3FPR0tPc0dCOE03NGp3NVl5MHRB?oc=5",
+   "title": "בעקבות הירידה באנבידיה, משקיעים גלובליים נוטשים את מניות TSMC",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOEFXUkVLSy12blhfQ0k2dHZ0YmdCbi1QRm5PTUxPUHhmNHVYMEJRZDdEalM0WjBldUM1OThRNWxVbVNhR0hmTVVybjZjdGFGcVR1bmxYMWNWcUkxTlZXdEdzSGFTNFpLYWNDc0ItczNySk1IbFJKdDdRb1VZbjJvQ3VESjlIcXFHcnpkYVRsR3d2bmplS2VNT1B3emhSU2tCUmNRRzV4QUdGNlU1N2RIaTRrUQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "04.12.2026",
+   "eff": {
+    "CRWV": "+"
+   },
+   "impact": "CRWV מושפעת מהביקוש החזק למימון; עסקאות מסוג זה משפיעות גם על ספקיות הענן והשבבים בתיק.",
+   "k": 2026120457,
+   "macro": "מימון תשתיות AI מוכנס יותר ויותר למבני חוב ייעודיים מחוץ לאג״ח הרגיל.",
+   "src": "Yahoo Finance",
+   "sum": "ההלוואה של CoreWeave לשבבים, בגיבוי Meta, משכה הזמנות של יותר מ-8 מיליארד דולר. המניה עלתה בכ-7%.",
+   "t": [
+    "CRWV"
+   ],
+   "title": "מניית CoreWeave עולה ב-7% כשהלוואה של 4.3 מיליארד דולר לשבבים מושכת הזמנות של יותר מ-8 מיליארד דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUnNta1V1dG5lLWFIODUteGhlVkRMVnE0bVY5bnRKLXM3bnhDbEJ3WTZyMXZPT0tqTUtaYnBBbHhPUjY2d0Nma21QSlBzbHMwbDgtMXIycjhLS3dhUWZVTUN6SDB6NVJKdjlUUXY5S1JGancwVzlaY2ZJQ3dEZGNlSVhIeWdpMVgybTNldm8zVQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
    "eff": {
-    "QCOM": "±"
+    "MRVL": "+"
    },
-   "impact": "קוואלקום (QCOM) מושפעת מהנרטיב של מרכזי נתונים ו-AI, וגם מדיווחים על בעיה בשבב Snapdragon X הבא.",
-   "k": 2026120455,
-   "macro": "הביקוש למרכזי נתונים עולה על ההיצע, אך חברות שבבי הקצה נדרשות להוכיח תרומה לגל ה-AI בפועל.",
-   "src": "Yahoo Finance",
-   "sum": "מניית קוואלקום נראית קרובה לשווי הוגן בעקבות אופטימיות חדשה לגל עליות בתחום ה-AI. המניה עלתה ב-1.46% ל-169.03 דולר ביום המסחר האחרון.",
+   "impact": "MRVL נהנית מהתוצאות והתחזית; ענפי הקישוריות והשבבים בתיק עשויים להיות מושפעים בעקיפין.",
+   "k": 2026120458,
+   "macro": "ביקוש לקישוריות אופטית ולשבבי רשת ממשיך להתרחב סביב תשתיות AI.",
+   "src": "Seeking Alpha",
+   "sum": "מרוול דיווחה על הכנסות שיא ועדכנה את התחזית כלפי מעלה, והמניה עלתה ב-4.89%. החברה מגנה על עסקת ה-Lumentum ורואה הזדמנות של 60 מיליארד דולר בקישוריות AI.",
    "t": [
-    "QCOM"
+    "MRVL"
    ],
-   "title": "מניית קוואלקום נראית קרובה לשווי הוגן בעקבות אופטימיות ל-AI",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSC0tWUxlT1VvMXVGYVM3UVBPUHZhUUdDVHM1d05ENk91Qk9oMUxMZDBhX3hzcTliM1FUU0FXSGtXM09CWnFXRWpFOGhNcU5uU0lEOXF1WjdEbVBQUERqT1NBZTF3NVQwdUZfWl9RX3ZWRUgyalpyLUhGSnIyMkdNTm5ZckF2MmZfUFdJdEpXSklJbm14bUYwcTZGMA?oc=5",
+   "title": "מרוול עולה לאחר הכנסות שיא ותחזית מעודכנת כלפי מעלה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWXhZWGVjR204LUg2MEpOQTJVRVJOY3duTENPNkRpVmpzMUFjaDhpX1B5Tnp3cFBCS1NaWlNweGl5NFRYYXA1Q2RxLTdxYXJBVERPU1VRWUVCYjhXT2kxTW9WWHJ6UG9rb1AzSUFoUUc1ajJXeTVDRV9RU2MwbTB3LTVfTTRPQ1ppNV9hYThZYk1KTm1PUHFCamxlbWdUaFNIbDBJYTE3bVpKZG84T0xmdFl3?oc=5",
    "auto": true
   }
  ]
