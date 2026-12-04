@@ -328,6 +328,12 @@ def main_news(items, cache, names, now, key, model, mode, log):
         if n.get("d") in recent or n.get("d") == (now - dt.timedelta(days=2)).strftime("%d.%m.%Y"):
             existing.append(n.get("title", ""))
     cands = {k: v for k, v in cands.items() if v["link"] not in existing_urls}
+    # ריצה כל שעה: בלי מועמדים חדשים מאז הריצה הקודמת (מצב live) — אין קריאה למודל (עלות)
+    sig = hashlib.sha1(("|".join(sorted(cands)) + "|" + mode).encode()).hexdigest()
+    sig_p = ROOT / "data/news_main_sig.json"
+    if mode == "live" and load("data/news_main_sig.json").get("sig") == sig:
+        log["main"] = "unchanged candidates — skipped model call"
+        return []
     prices = {t: {"price": s["px"]["last"], "d1": f"{s['px'].get('d1', 0):+.2f}%", "date": s.get("pxDate", "")[:5]}
               for t, s in stocks.items() if t in portfolio and s.get("px", {}).get("last")}
     prompt = PROMPT_MAIN.format(today=now.strftime("%d.%m.%Y"),
@@ -341,6 +347,7 @@ def main_news(items, cache, names, now, key, model, mode, log):
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"main: {e}")
         return []
+    sig_p.write_text(json.dumps({"sig": sig}), encoding="utf-8")
     allowed_base = json.dumps(prices)
     res = []
     for i, o in enumerate(out if isinstance(out, list) else []):

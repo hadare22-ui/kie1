@@ -1787,6 +1787,7 @@ function overlayBonds(B, R) {
 .lv-t .rg td{opacity:.6;font-size:.78em;padding-top:10px;border-top:0}.lv-up{color:#1fbf85}.lv-dn{color:#e5486a}
 .lv-fu{animation:lvfu 1.2s}.lv-fd{animation:lvfd 1.2s}@keyframes lvfu{0%{background:rgba(47,230,160,.35)}}@keyframes lvfd{0%{background:rgba(255,93,125,.35)}}
 .lv-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lv-day{border:1px solid rgba(127,127,127,.3);background:none;color:inherit;border-radius:14px;padding:3px 11px;cursor:pointer;font:inherit;font-size:.85em}.lv-day.on{background:#3FE0FF;color:#06121c;border-color:#3FE0FF}
+.lv-op{background:rgba(160,120,255,.16);color:#8b6ae6;border:1px solid currentColor}
 .lv-lvl{display:inline-block;font-size:.72em;font-weight:600;padding:1px 8px;border-radius:999px;margin-inline-end:4px;vertical-align:1px}
 .lv-a{background:rgba(255,93,125,.16);color:#FF8FA6}.lv-b{background:rgba(63,224,255,.13);color:#7FE9FF}.lv-c{background:rgba(127,127,127,.14);color:inherit;opacity:.8}
 .lv-tks{display:inline-flex;gap:4px;margin-inline-start:6px}.lv-tk{font:600 .72em var(--f-mono,monospace);padding:1px 6px;border-radius:6px;background:rgba(63,224,255,.12);color:#7FE9FF!important}
@@ -1843,13 +1844,13 @@ function overlayBonds(B, R) {
       var D = d.days, k = Math.min(IL ? HOTDAY_IL : HOTDAY, D.length - 1), HREF = IL ? '#il-' : '#co-';
       var tabs = D.map(function (x, i) { return '<button class="lv-day' + (i === k ? ' on' : '') + '" data-hd="' + i + '">' + (i === 0 ? 'היום' : x.date.slice(0, 5)) + '</button>'; }).join('');
       var RANK = {'עיקרי': 0, 'משני': 1, 'כללי': 2}, items = D[k].items.map(function (x, n) { return [x, n]; })
-        .sort(function (a, b) { return ((RANK[a[0].level] != null ? RANK[a[0].level] : 1) - (RANK[b[0].level] != null ? RANK[b[0].level] : 1)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+        .sort(function (a, b) { return ((a[0].kind === 'opinion' ? 1 : 0) - (b[0].kind === 'opinion' ? 1 : 0)) || ((RANK[a[0].level] != null ? RANK[a[0].level] : 1) - (RANK[b[0].level] != null ? RANK[b[0].level] : 1)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
       var li = items.map(function (i) { /* כותרת בעברית, רמת חשיבות, מה דווח, ההשלכות והמניות בתיק; ידיעה שעוד לא הוסברה — הכותרת המקורית */
         var he = i.title_he || (i.he ? i.title : ''), lv = i.level ? '<span class="lv-lvl lv-' + (RANK[i.level] === 0 ? 'a' : RANK[i.level] === 1 ? 'b' : 'c') + '">' + esc(i.level === 'כללי' ? (IL ? 'כללי · לא נוגע לרשימה' : 'כללי · לא נוגע לתיק') : i.level) + '</span> ' : '';
         var tk = (i.tickers || []).map(function (x) { return '<a class="lv-tk" href="' + HREF + esc(x.t.toLowerCase()) + '" title="' + esc(x.how) + '">' + esc(x.t) + '</a>'; }).join('');
         var body = i.what ? '<div class="lv-x"><p><b>מה דווח:</b> ' + esc(i.what) + '</p><p><b>ההשלכות:</b> ' + esc(i.why) + '</p>' +
           ((i.tickers || []).length ? '<p class="lv-xt"><b>' + (IL ? 'ברשימה' : 'בתיק') + ':</b> ' + i.tickers.map(function (x) { return '<a href="' + HREF + esc(x.t.toLowerCase()) + '">' + esc(x.t) + '</a> — ' + esc(x.how); }).join(' · ') + '</p>' : '') + '</div>' : '';
-        return '<li class="' + (i.level === 'כללי' ? 'lv-dim' : '') + '">' + lv + '<a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (he ? '' : ' dir="ltr" lang="en"') + (he && !i.he ? ' title="' + esc(i.title) + '"' : '') + '>' + esc(he || i.title) + '</a>' +
+        return '<li class="' + (i.level === 'כללי' ? 'lv-dim' : '') + '">' + lv + (i.kind === 'opinion' ? '<span class="lv-lvl lv-op" title="דעת הכותב, לא ידיעה">טור דעה</span> ' : '') + '<a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (he ? '' : ' dir="ltr" lang="en"') + (he && !i.he ? ' title="' + esc(i.title) + '"' : '') + '>' + esc(he || i.title) + '</a>' +
           (!he && i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + (tk ? ' <span class="lv-tks">' + tk + '</span>' : '') +
           '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
           (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
