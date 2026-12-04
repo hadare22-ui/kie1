@@ -948,6 +948,7 @@ class AutoIsrael(unittest.TestCase):
         self.assertTrue(ai.rate_errors("ובנק ישראל הוריד את הריבית ל-3.25%", F))
         self.assertEqual(ai.rate_errors("הריבית עומדת על 3.25%, בתוקף מאז 03.09", F), [])
         self.assertEqual(ai.rate_errors("בנק ישראל הוריד את הריבית ל-3.25% ב-03.09", F), [])
+        self.assertEqual(ai.rate_errors("השוק יעקוב אחרי הציפיות להורדת ריבית ואחרי השאלה אם בנק ישראל יוריד את הריבית", F), [])  # מבט קדימה — מותר
 
     def test_shekel_direction_and_week_wording(self):
         ai = load_module("auto_israel")

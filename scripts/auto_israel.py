@@ -161,7 +161,7 @@ def rate_errors(t, F):
         age = (dt.datetime.strptime(F["today"], "%d.%m.%Y") - dt.datetime.strptime(since, "%d.%m.%Y")).days
     except Exception:  # noqa: BLE001
         return []
-    if age > 14 and re.search(r"(הוריד|העלה|מוריד|מעלה)\s+(את\s+)?הריבית|(הורדת|העלאת)\s+(ה)?ריבית|הריבית\s+(יורדת|עולה|ירדה|עלתה)", t) and since[:5] not in t:
+    if age > 14 and re.search(r"(?<![א-ת])(הוריד|העלה)\s+(את\s+)?הריבית|הריבית\s+(ירדה|עלתה)", t) and since[:5] not in t:
         return [f"הריבית לא שונתה לאחרונה — בתוקף מאז {since}"]
     return []
 
