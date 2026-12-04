@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "04.12.2026",
+ "eff": {
+  "TSM": "+",
+  "NVDA": "±",
+  "AVGO": "±"
+ },
+ "impact": "TSMC (TSM) נהנית מהרחבה של הייצור בארה״ב. שבבי AI של אנבידיה (NVDA) ושל ברודקום (AVGO) תלויים בתשתית הייצור של TSMC.",
+ "k": 2026120506,
+ "macro": "המדינה מקדמת ייצור שבבים בתוך ארה״ב, בזמן שמגבלות הייצוא לסין ממשיכות להתהדק.",
+ "src": "Reuters",
+ "sum": "הנשיא טראמפ צפוי להניח אבן פינה להרחבת פעילות TSMC באריזונה, במסגרת דחיפת ארה״ב לייצור שבבים מקומי. מניית TSMC נסחרה ב-376.05 דולר בסגירת 03.12 עם עלייה של 1.47%.",
+ "t": [
+  "TSM",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "טראמפ יניח אבן פינה להרחבת TSMC באריזונה",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "04.12.2026",
+ "eff": {
+  "000660": "+",
+  "AMZN": "±",
+  "TSM": "±"
+ },
+ "impact": "SK hynix (000660) עשויה לקבל הזדמנות עסקית משמעותית, ואמזון (AMZN) נשארת שחקנית מרכזית בבניית תשתיות AI. TSMC (TSM) עלולה להיות מושפעת אם שרשרת האספקה תשתנה.",
+ "k": 2026120509,
+ "macro": "ענקיות הענן מגוונות את ספקי הרכיבים שלהן כדי לצמצם תלות בספק יחיד.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווחים, אמזון בוחנת את סמסונג ו-SK hynix כספקי זיכרון לשבב ה-AI Trainium4. באותו יום נסחרה SK hynix בעלייה של 6.88% ל-140.42.",
+ "t": [
+  "000660",
+  "AMZN",
+  "TSM"
+ ],
+ "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOa2VPSmFYNWlnWnhKemNiN19EcWlzalQ0d21qRk1kS2VORDhuQkxmOG5IdDVRaXNqQzlYbUd5QWRxVGdrc0JJU0dWZDUzTEVPQk05NjVlLXVUY2JTRzFVMzZfc1RjN0hsVW9ORE1lS1pLdzg4d1NxazkzaDFTSk81Zlk2Q3BERmRSUlZlV2xLV3BuZWJfNGhwaWU0bHBPbTJ3?oc=5",
+ "auto": true
+}

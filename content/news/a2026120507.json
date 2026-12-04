@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "04.12.2026",
+ "eff": {
+  "MU": "+",
+  "000660": "+",
+  "SNDK": "+"
+ },
+ "impact": "Micron (MU), SK hynix (000660) ו-Sandisk (SNDK) נהנות מהביקוש לזיכרון במרכזי נתונים. הירידה ב-SNDK ב-03.12 מראה שהמגמה לא אחידה.",
+ "k": 2026120507,
+ "macro": "מחסור הזיכרון צפוי להימשך בשנים הקרובות, ומגזר הזיכרון הפך למרכיב מרכזי בשרשרת ה-AI.",
+ "src": "TradingView",
+ "sum": "מניות שבבי הזיכרון זינקו, כאשר SK hynix עלתה ב-6.88% ו-Micron ב-5.78% בסגירת 03.12, והמניות נשענות על ביקוש חזק לזיכרון AI. Sandisk זינקה ב-9% בסשן נפרד כשהמניה התקרבה ל-100 דולר.",
+ "t": [
+  "MU",
+  "000660",
+  "SNDK"
+ ],
+ "title": "מניות שבבי הזיכרון מזנקות בעקבות ביקוש ל-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdmRMQ2ZwRjlvdXlxNUxSdUhGenhyZ0VtMVc4dy1oZUZ0STRmNUM3Nm5aeEdxMWpZTzVQM0pFQ01tYVh4OURqM045NnFZRHZZSktyb2ZWU0JYaHlzUF93SWxWRnVzN3ZFY2xHOTRNeE9rODZoYnRvaTZkSjhMRWp1THFSMF9vTGI3S1RHMER5cGI5OHZwUXpWREsyM3hTN0xnc0FYdGd3R3dUYTBSVGxXVTR3aFVfdWNZV2NpY0FGaTFIaE9LeEpfMERB?oc=5",
+ "auto": true
+}
