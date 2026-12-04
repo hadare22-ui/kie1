@@ -935,6 +935,12 @@ class AutoIsrael(unittest.TestCase):
     """סקירת השוק הישראלי: עובדות, בדיקת מספרים, פרק חסר, ניסיון חוזר ושמירת הסקירה הקודמת, בלי מפתח."""
     NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
 
+    def test_garbled_text_and_wrong_month(self):
+        ai = load_module("auto_israel")
+        fj = '{"unemp": {"v": 3.1, "date": "10.2026"}}'
+        self.assertEqual(len(ai.garble_errors("שיעור האבטלה ביוני 2026... עומד על 3.1%", fj)), 2)
+        self.assertEqual(ai.garble_errors("שיעור האבטלה באוקטובר 2026 עמד על 3.1%", fj), [])
+
     def test_old_rate_cut_not_described_as_new(self):
         ai = load_module("auto_israel")
         F = {"today": "04.12.2026", "macro": {"boi_rate": {"v": 3.25, "in_effect_since": "03.09.2026"}}}
