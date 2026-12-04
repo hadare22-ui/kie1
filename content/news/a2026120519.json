@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט נחשפת ללחץ בתחום תוכנות המשרד, וגם אלפבית ואמזון מושפעות מהתחרות הגוברת בתחום ה-AI.",
+ "k": 2026120519,
+ "macro": "השוק מטיל ספק בתשואות מהשקעות AI בתוכנה, בעקבות דיווחים על האטה ב-OpenAI.",
+ "src": "TradingView",
+ "sum": "מניית מיקרוסופט ירדה ב-1.98% ביום המסחר האחרון. הלחץ נובע ממכירות Copilot, מתחרות מבוססת AI של אמזון, ומתקלת Outlook שעלולה לעלות כ-500 מיליון דולר.",
+ "t": [
+  "MSFT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "מניית מיקרוסופט יורדת; לחץ על תוכנות המשרד ותקלת Outlook",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSThTUl9iQzYzbV9sdFZianVveTR4S1V2dDhXSEh6NEFwNmZjR2RFeW9BdVZvU3Zld3NnV29SWERuSGxGRmNQaG8wak5NOHBxd1VZYm84X2Qwb0xhak1WQlZQMC1pM0VrZERhbVNFNWFfQVd1N3JnS3EtUDZ6TTd3emZWYnJFVmxyZ3VvQ2Z4U2ZmeVN1NEFwRWlTdUlHdG1yVDEzZDR4V2NUWlI5ZlRTTQ?oc=5",
+ "auto": true
+}
