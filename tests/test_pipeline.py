@@ -540,7 +540,8 @@ class NewsIsrael(unittest.TestCase):
         self.assertEqual(len(info), 16)
         self.assertIn("לאומי", info["LUMI"])
         self.assertEqual(self.cn.il_names(), [v["he"] for v in st.values()])
-        self.assertEqual(len(self.cn.il_queries()), 4)
+        nq = sum(len(v.get("queries") or [v["he"]]) for v in st.values())
+        self.assertEqual(len(self.cn.il_queries()), -(-nq // 4))
         self.assertIn("אלביט מערכות", " ".join(self.cn.il_queries()))
 
     def test_il_tagging_accepts_il_tickers_only(self):
