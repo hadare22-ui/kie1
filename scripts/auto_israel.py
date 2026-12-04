@@ -56,6 +56,12 @@ def build_facts(now=None):
     mac = (load("data/israel_macro.json") or {}).get("items") or {}
     F["macro"] = {k: {x: o[x] for x in ("he", "v", "unit", "date", "prev", "chg", "changed") if o.get(x) is not None}
                   for k, o in mac.items() if isinstance(o, dict) and o.get("v") is not None}
+    br = F["macro"].get("boi_rate")
+    if br:  # 04.12.2026: המודל קרא את תאריך האיסוף כתאריך ההחלטה ("הוריד את הריבית ב-03.12") — רק תאריך השינוי האחרון
+        br.pop("date", None)
+        if br.get("changed"):
+            br["in_effect_since"] = br.pop("changed")
+            br["note"] = "שיעור הריבית בתוקף מאז in_effect_since; prev ו-chg הם השינוי האחרון באותו מועד"
     ix = (load("data/indices.json") or {}).get("items") or {}
     drv = (load("data/index_drivers.json") or {}).get("items") or {}
     idx = {}
@@ -116,6 +122,7 @@ PROMPT = """אתה כותב "סקירת השוק הישראלי" לאתר מחק
 - כל פרק: 1–3 פסקאות קצרות, כל אחת בתג <p>. מותרים רק <p>, ו-<a href="#il-lumi"> (מניה: ה-ticker באותיות קטנות) או <a href="#idx-ta35"> (מדד: ta35, ta125, ta90, tabanks, tains, spx).
 - מאקרו: צמיחה, אינפלציה, אבטלה. ריביות: ריבית בנק ישראל, תשואות אג״ח, דולר-שקל. מניות: המדדים, תרומת הבנקים והביטוח, מובילות ומפגרות מבין המניות (עם הציון והתווית של הניתוח כשרלוונטי). גיאופוליטיקה: רק מעובדות הידיעות, ניסוח ענייני ומאופק, בלי עמדות פוליטיות ובלי ספקולציה. סחר והשקעות: מאזן סחר, יצוא/יבוא וידיעות רלוונטיות. מה לעקוב: רק מה שמתועד בעובדות (תאריכים, אירועים, ידיעות); אם אין — משפט קצר שאין אירוע מתוארך בולט.
 - כיוון: "עלה" רק לשינוי חיובי ו"ירד" רק לשלילי, לפי הסימן בעובדות. תאריכים בפורמט dd.mm.
+- ריבית בנק ישראל: ציין רק שהיא עומדת על הרמה ובתוקף מאז in_effect_since (dd.mm). אל תתאר הורדה/העלאה כאילו קרתה עכשיו.
 - דולר-שקל: עלייה בשער (d1_pct חיובי) = השקל נחלש; ירידה בשער = השקל התחזק. week_pct = שינוי ב-7 הימים האחרונים ("בשבוע האחרון"), לא "מתחילת השבוע".
 - אסור: המלצות קנייה/מכירה/תחזיות ודאיות, דיבור על המקורות או הנתונים ("לפי הנתונים שקיבלתי"), הערות פנימיות.
 - אם נתון חסר — דלג עליו בלי להזכיר שחסר.
@@ -127,6 +134,21 @@ PROMPT = """אתה כותב "סקירת השוק הישראלי" לאתר מחק
 
 def plain(html):
     return re.sub(r"<[^>]+>", " ", html)
+
+
+def rate_errors(t, F):
+    """תיאור של הורדה/העלאה עכשווית של הריבית כשהשינוי האחרון היה לפני יותר מ-14 יום — שגוי."""
+    br = (F.get("macro") or {}).get("boi_rate") or {}
+    since = br.get("in_effect_since")
+    if not since:
+        return []
+    try:
+        age = (dt.datetime.strptime(F["today"], "%d.%m.%Y") - dt.datetime.strptime(since, "%d.%m.%Y")).days
+    except Exception:  # noqa: BLE001
+        return []
+    if age > 14 and re.search(r"(הוריד|העלה|מוריד|מעלה)\s+(את\s+)?הריבית|(הורדת|העלאת)\s+(ה)?ריבית|הריבית\s+(יורדת|עולה|ירדה|עלתה)", t) and since[:5] not in t:
+        return [f"הריבית לא שונתה לאחרונה — בתוקף מאז {since}"]
+    return []
 
 
 def shekel_errors(t, F):
@@ -186,7 +208,7 @@ def validate(out, F, facts_json=None):
         if bad:
             errs.append(f"{where}: מספרים שאינם בעובדות: {', '.join(bad)}")
         errs += [f"{where}: {e}" for e in B.direction_errors(t, facts_json)]
-        errs += [f"{where}: {e}" for e in shekel_errors(t, F)]
+        errs += [f"{where}: {e}" for e in shekel_errors(t, F) + rate_errors(t, F)]
         if "מתחילת השבוע" in t:
             errs.append(f"{where}: 'מתחילת השבוע' — השינוי השבועי הוא 7 ימים אחרונים")
         low = t.lower()

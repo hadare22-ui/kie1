@@ -935,6 +935,13 @@ class AutoIsrael(unittest.TestCase):
     """סקירת השוק הישראלי: עובדות, בדיקת מספרים, פרק חסר, ניסיון חוזר ושמירת הסקירה הקודמת, בלי מפתח."""
     NOW = dt.datetime(2026, 12, 4, 9, 0, tzinfo=dt.timezone.utc)
 
+    def test_old_rate_cut_not_described_as_new(self):
+        ai = load_module("auto_israel")
+        F = {"today": "04.12.2026", "macro": {"boi_rate": {"v": 3.25, "in_effect_since": "03.09.2026"}}}
+        self.assertTrue(ai.rate_errors("ובנק ישראל הוריד את הריבית ל-3.25%", F))
+        self.assertEqual(ai.rate_errors("הריבית עומדת על 3.25%, בתוקף מאז 03.09", F), [])
+        self.assertEqual(ai.rate_errors("בנק ישראל הוריד את הריבית ל-3.25% ב-03.09", F), [])
+
     def test_shekel_direction_and_week_wording(self):
         ai = load_module("auto_israel")
         self.assertEqual(ai.shekel_errors("השקל מתחזק", {"fx": {"USDILS": {"d1_pct": 0.37, "week_pct": -0.5}}}), [])  # מגמה שבועית — מותר
