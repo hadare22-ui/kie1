@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "04.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) עומדת במרכז הביקורת הרגולטורית, וההשלכות עלולות להשפיע גם על ספקיות ולקוחות שמסתמכות על השבבים שלה, כמו CoreWeave ו-Nebius.",
+ "k": 2026120534,
+ "macro": "מתיחות גיאופוליטית סביב מכירות שבבים לסין ממשיכה להעמיק, והקונגרס מתקרב להחמרת המגבלות.",
+ "src": "CNBC",
+ "sum": "הסנאטור קווין קרמר טען כי מנכ״ל אנבידיה ג׳נסן הואנג ״קרוב מדי״ לסין. מניית אנבידיה נסחרה בירידה קלה בעקבות הבדיקה המוגברת בוושינגטון.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "סנאטורים מתחים את הביקורת על אנבידיה ועל ג׳נסן הואנג",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVTE5aWx1ZTNZeHZmeDhFX0FVLVZGeEVjbnpwTEpjX3hwOWpmRFpZSExaRXI4R0ZlQ2V6ckFxZVE5V0ZZbFBQeFNmMjZzZlhtQzFiS3p1LVBDVE5zbzl6YjYxZm42WFdkZjRKdmRZS29FMzFVeFJkbWNNRjNwTXhHRjFESU5CZ9IBiwFBVV95cUxOd1lNVFpOaHpFWE5vZjJaSlNMUTc3NmVmQ1ppbW92bGVOT09BV0NjWnFDcm9FZWNLN3U2dUthaHFNVXJyTGFETDB6NHFfdERISHNhSjlnQVJkOXJuNUdIdzB3elVSNGpqVW9pTFpxbHZOWTRUVlZ4SWxpWjNkOEVQc1E4T2U2aFRxMWhr?oc=5",
+ "auto": true
+}

@@ -1,11 +1,78 @@
 {
  "log": {
-  "generated": "2026-12-04T20:25+02:00",
+  "generated": "2026-12-04T21:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
-  "errors": [],
+  "usage": [
+   {
+    "input_tokens": 2886,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4088,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2586,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3612,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 204,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 25448,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2357,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
+  "errors": [
+   "main item rejected: מניית CoreWeave זינקה היום בעקבות הלוואה חדשה ביקוש ['4.3']"
+  ],
   "rejected": 0,
-  "items": 382,
+  "items": 370,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -24,9 +91,116 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 5,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "AI",
+   "d": "04.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "CRWV": "-",
+    "000660": "-"
+   },
+   "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) חשופות לשאלות על שווי ולקוחות ה-AI, ואילו SK hynix ו-CoreWeave מושפעות מהירידה בסנטימנט.",
+   "k": 2026120533,
+   "macro": "השוק בוחן מחדש את ההנחות לגבי הכנסות חברות ה-AI הפרטיות, שמניעות חלק גדול מההשקעות בתשתיות.",
+   "src": "Bloomberg.com",
+   "sum": "לפי Bloomberg, OpenAI הנחתה את עובדיה להציב את ההכנסות כ״כוכב הצפון״ לפני הנפקה צפויה. בעקבות דיווחים על החמצת יעדי הכנסות, מניות ה-AI נסחרו בירידה, כשמניית SK hynix צנחה כ-6%.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "CRWV",
+    "000660"
+   ],
+   "title": "OpenAI מורה לעובדים למקד הכנסות לקראת הנפקה, וחששות מטלטלים את מניות ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUllnRDZJa0JCcGZhYXBkbDlraXJDRWVFYjFobmNwcnNMRlhIQW5VNlhsTVo1dk8xMUozemJyYWstVmRrUnB5dElSNHpPWHhVZDJ3VEFjQ05pa0UyRmtERzlvOUdFVmdEcWNXbzluWXo2VzFzRUdTbGFaYWpCcThnQmpGZjJ6WEkySlZnVjBuaUEwZDQ5UUQ3SDM5cmlNMG03YXFBM1FXbC0zQlV0d1dwX2pR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "04.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "אנבידיה (NVDA) עומדת במרכז הביקורת הרגולטורית, וההשלכות עלולות להשפיע גם על ספקיות ולקוחות שמסתמכות על השבבים שלה, כמו CoreWeave ו-Nebius.",
+   "k": 2026120534,
+   "macro": "מתיחות גיאופוליטית סביב מכירות שבבים לסין ממשיכה להעמיק, והקונגרס מתקרב להחמרת המגבלות.",
+   "src": "CNBC",
+   "sum": "הסנאטור קווין קרמר טען כי מנכ״ל אנבידיה ג׳נסן הואנג ״קרוב מדי״ לסין. מניית אנבידיה נסחרה בירידה קלה בעקבות הבדיקה המוגברת בוושינגטון.",
+   "t": [
+    "NVDA",
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "סנאטורים מתחים את הביקורת על אנבידיה ועל ג׳נסן הואנג",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVTE5aWx1ZTNZeHZmeDhFX0FVLVZGeEVjbnpwTEpjX3hwOWpmRFpZSExaRXI4R0ZlQ2V6ckFxZVE5V0ZZbFBQeFNmMjZzZlhtQzFiS3p1LVBDVE5zbzl6YjYxZm42WFdkZjRKdmRZS29FMzFVeFJkbWNNRjNwTXhHRjFESU5CZ9IBiwFBVV95cUxOd1lNVFpOaHpFWE5vZjJaSlNMUTc3NmVmQ1ppbW92bGVOT09BV0NjWnFDcm9FZWNLN3U2dUthaHFNVXJyTGFETDB6NHFfdERISHNhSjlnQVJkOXJuNUdIdzB3elVSNGpqVW9pTFpxbHZOWTRUVlZ4SWxpWjNkOEVQc1E4T2U2aFRxMWhr?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "04.12.2026",
+   "eff": {
+    "QCOM": "+"
+   },
+   "impact": "קוואלקום מושפעת מהביקוש הגובר לתשתיות AI ומהאופטימיות סביב שוק השבבים.",
+   "k": 2026120535,
+   "macro": "הביקוש לשבבים למרכזי נתונים ממשיך לעלות, אך המניה עדיין רחוקה מהשיאים הקודמים בששת החודשים האחרונים.",
+   "src": "MarketWatch",
+   "sum": "מניית קוואלקום (QCOM) עלתה ב-1.46% ביום המסחר האחרון והציגה ביצועים עדיפים על פני מתחריה. במקביל, החברה שומרת על תחזית 2027 בעוד הביקוש למרכזי נתונים עולה על ההיצע.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "מניית קוואלקום מציגה ביצועים עדיפים ביום מסחר חזק",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQOXJUbFFfTnBLZVE0TUh2R3IzeFREZmFvYjltNm9vbTRMNGZfM0xiUW1wcDFQSDVickV0SUtnaURZUjkxeVl2M0Y2bFBPc08xQXA5MF9maTB2VWhBOXRTelpjNWZyU2pfM0MyamY3NVVlcE15SFdWejJHZVprcFlWM3hwY0RrU1dXaHo5SmNpNTgxRENYa2FCbnpnN3Q5OExxR0VaSnVFZ0U3VVAwZENWN0hDWlhyUWZmWlZKS3dWS0Q3UXZySUlJYzgxVk43N19fSnZmUVJaRG9IQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "04.12.2026",
+   "eff": {
+    "PLTR": "±"
+   },
+   "impact": "פלנטיר נשארת בתיק כמניית תוכנה ובינה מלאכותית, והדיון סביב שווייה משפיע על תפיסת סקטור התוכנה.",
+   "k": 2026120536,
+   "macro": "המשקיעים מחפשים לאן מתנתב כסף ה-AI מעבר לשבבים, בתוך חשש מהאטה בתוכנה.",
+   "src": "The Motley Fool",
+   "sum": "מאמר ניתוח בוחן את ביצועי פלנטיר (PLTR) ואת הפוטנציאל ארוך הטווח של המניה. המניה נסחרה ב-181.77 דולר לאחר ירידה של 1.13% ביום המסחר האחרון.",
+   "t": [
+    "PLTR"
+   ],
+   "title": "האם פלנטיר עדיין מניית מיליונרים?",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTVZndzdQUFRWZHVCa00yVnJjOWE3VkRqc3d4bXJBN1AwdG5pWUFqb3lDbGhiR1cxdnFnRDJ1UV9DZ0doOWs5NmtBZE1DMnRLbTVCUVU0YnNzRF9Ybml5ZU52Ump6bjNyU24wTVNMQ21MOWU3ZjRRbkg0SDM5a0Y0aFhKUVFLN3l0eVB6LTdyZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "04.12.2026",
+   "eff": {
+    "NBIS": "+",
+    "CRWV": "+"
+   },
+   "impact": "Nebius מושפעת מהמומנטום החיובי ומהיצירת ביקוש לניאו-ענן, לצד CoreWeave.",
+   "k": 2026120537,
+   "macro": "המשקיעים בוחנים בזהירות האם מניות הניאו-ענן ממשיכות לזכות בפרמיה לאחר תנודות חדות.",
+   "src": "Seeking Alpha",
+   "sum": "אנליסט ב-Seeking Alpha ממליץ על Nebius (NBIS) בנימוק של פער שווי גדל. המניה זינקה ב-12.25% ביום המסחר האחרון ל-114.85 דולר.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "Nebius: המלצת קנייה חזקה לנוכח הפער ההולך וגדל בשווי",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMUptY0Jaem9OTGJYUXNHcl84MEs1VVA3cVBxNGpOMmoxakJRSEhsaVJQd2xHc1BJRkxOTjNrQU1qM2RCUklEc1JlazZRUDJrRVoxV2ptcTFwZ3l0NmxEZ1E4MF9ibHVvM1ZRNlNSSmdEWEZ3X3c1T2Nqb1FsMGppYXEta1VDRXVDWlI3MUx0WHhhbncyU0lVdg?oc=5",
+   "auto": true
+  }
+ ]
 }

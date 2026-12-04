@@ -1,0 +1,25 @@
+{
+ "cat": "AI",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "CRWV": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) חשופות לשאלות על שווי ולקוחות ה-AI, ואילו SK hynix ו-CoreWeave מושפעות מהירידה בסנטימנט.",
+ "k": 2026120533,
+ "macro": "השוק בוחן מחדש את ההנחות לגבי הכנסות חברות ה-AI הפרטיות, שמניעות חלק גדול מההשקעות בתשתיות.",
+ "src": "Bloomberg.com",
+ "sum": "לפי Bloomberg, OpenAI הנחתה את עובדיה להציב את ההכנסות כ״כוכב הצפון״ לפני הנפקה צפויה. בעקבות דיווחים על החמצת יעדי הכנסות, מניות ה-AI נסחרו בירידה, כשמניית SK hynix צנחה כ-6%.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "CRWV",
+  "000660"
+ ],
+ "title": "OpenAI מורה לעובדים למקד הכנסות לקראת הנפקה, וחששות מטלטלים את מניות ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUllnRDZJa0JCcGZhYXBkbDlraXJDRWVFYjFobmNwcnNMRlhIQW5VNlhsTVo1dk8xMUozemJyYWstVmRrUnB5dElSNHpPWHhVZDJ3VEFjQ05pa0UyRmtERzlvOUdFVmdEcWNXbzluWXo2VzFzRUdTbGFaYWpCcThnQmpGZjJ6WEkySlZnVjBuaUEwZDQ5UUQ3SDM5cmlNMG03YXFBM1FXbC0zQlV0d1dwX2pR?oc=5",
+ "auto": true
+}
