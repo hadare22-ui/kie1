@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "04.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "MU": "+",
+  "000660": "+"
+ },
+ "impact": "סנדיסק (SNDK) ומיקרון (MU) מושפעות ישירות ממגמת הזיכרון. SK hynix (000660) מושפעת מאותה תנועה בשוק הזיכרון הקוריאני.",
+ "k": 2026120461,
+ "macro": "מחירי הזיכרון והביקוש לזיכרון AI הופכים לגורם מרכזי בענף, וההקשר של יצוא השבבים הקוריאני מחזק את התמונה.",
+ "src": "Yahoo Finance",
+ "sum": "מניית SanDisk (SNDK) זינקה ב-15.34% ביום המסחר האחרון ומתקרבת ל-100 דולר, לאחר ירידה של כמעט 70% לפי הדיווחים. מיקרון (MU) ו-SK hynix (000660) עלו גם הן, במקביל לדיווחים על יצוא שבבים שיא בקוריאה.",
+ "t": [
+  "SNDK",
+  "MU",
+  "000660"
+ ],
+ "title": "מניית SanDisk זינקה בעקבות ביקוש לזיכרון AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcC0zMjgxZ1huc1pFOFpQOUtUbTdSc2xYRmZFYnk3X2N4QzVObUliMDBkelhSMUFTTlhzUDlsRWJBV3hpbGQzTEVReENlNlA1MVNtQ3BvTERGaDRvSmhuY19lN25yYkFKOTh1bUd4MHJlbTZRNTd6c3NMeVkxb1lzZ2Q3Tnl3ZU1QQndsVHY1Y0tobkU?oc=5",
+ "auto": true
+}
