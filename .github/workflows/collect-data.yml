@@ -76,6 +76,13 @@ jobs:
         run: |
           python3 scripts/run_step.py "חדשות לכל חברה ועמוד החדשות" -- python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}"
           python3 scripts/make_manifest.py
+      # רגולציה (config/regulation.json): Federal Register, SEC/DOJ/EC, וחדשות מהאתרים המאושרים; הסברים בעברית נבדקים פעמיים.
+      - name: Regulation tracking — non-blocking
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python3 scripts/run_step.py "רגולציה" -- python3 scripts/collect_regulation.py
       - name: Company weekly summaries (once a week) — non-blocking
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

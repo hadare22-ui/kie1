@@ -73,6 +73,9 @@ jobs:
           python3 scripts/collect_news.py data/hotnews.json
           python3 scripts/collect_news.py data/hotnews_il.json --market il
 
+      - name: 5ג. רגולציה (איסוף אמיתי בלי מפתח — חייב לצאת תקין; הפריטים נרשמים כממתינים)
+        run: python3 scripts/collect_regulation.py data/regulation.json
+
       - name: 6. דוח תקינות
         run: python3 scripts/qa_check.py
 

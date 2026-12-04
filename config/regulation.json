@@ -1,0 +1,1119 @@
+{
+ "_note": "מעקב רגולציה לכל מניה ולכל שוק (scripts/collect_regulation.py -> data/regulation.json). המיפוי למניות נעשה בקוד לפי הכללים כאן בלבד (סוכנות + מילות מפתח + שמות חברות) — המודל רק מסביר ולא מוסיף מניות. topics: agencies = סוכנויות רשמיות (slug ב-Federal Register; בפידים: securities-and-exchange-commission, antitrust-division, european-commission) — מסמך רשמי חייב להגיע מאחת מהן; keywords = ביטויים (regex, לא רגיש לאותיות) — מספיק אחד; agency_only = כל מסמך של הסוכנות מספיק; types = סוגי מסמך (Rule / Proposed Rule / Notice / Presidential Document); markets = באילו שווקים הנושא חל על ידיעות חדשות (ברירת מחדל: הכול). tickers.<T>.topics = הנושאים הרגולטוריים של המניה; names = שמות החברה (גם אזכור ישיר ממפה). wide = ביטויים לפריט כלל-שוקי בלי מניה. ידיעות חדשות רק מהאתרים ב-config/sources.json.",
+ "lookback_days": {
+  "official": 45,
+  "news": 14
+ },
+ "max_per_market": 40,
+ "markets": {
+  "us": {
+   "he": "ארה״ב",
+   "fr_agencies": [
+    "industry-and-security-bureau",
+    "securities-and-exchange-commission",
+    "federal-trade-commission",
+    "food-and-drug-administration",
+    "centers-for-medicare-medicaid-services",
+    "federal-energy-regulatory-commission",
+    "nuclear-regulatory-commission",
+    "federal-communications-commission",
+    "foreign-assets-control-office",
+    "consumer-financial-protection-bureau",
+    "commodity-futures-trading-commission",
+    "antitrust-division",
+    "federal-aviation-administration",
+    "state-department",
+    "comptroller-of-the-currency",
+    "federal-deposit-insurance-corporation",
+    "federal-reserve-system"
+   ],
+   "fr_terms": [
+    "semiconductor",
+    "advanced computing",
+    "artificial intelligence",
+    "data center",
+    "event contracts",
+    "large loads"
+   ],
+   "rss": [
+    {
+     "name": "SEC",
+     "agency": "securities-and-exchange-commission",
+     "url": "https://www.sec.gov/news/pressreleases.rss"
+    },
+    {
+     "name": "FTC",
+     "agency": "federal-trade-commission",
+     "url": "https://www.ftc.gov/feeds/press-release-competition.xml"
+    },
+    {
+     "name": "DOJ Antitrust",
+     "agency": "antitrust-division",
+     "url": "https://www.justice.gov/news/rss?type=press_release&component=atr"
+    }
+   ],
+   "queries": [],
+   "wide": [
+    "market structure",
+    "Regulation NMS",
+    "broker-dealer",
+    "crypto asset",
+    "digital asset",
+    "tokeniz",
+    "stablecoin",
+    "export control",
+    "semiconductor",
+    "artificial intelligence",
+    "antitrust",
+    "Section 232",
+    "tariff",
+    "Treasury market",
+    "capital requirements"
+   ],
+   "wide_agencies": [
+    "securities-and-exchange-commission",
+    "industry-and-security-bureau",
+    "federal-trade-commission",
+    "antitrust-division",
+    "commodity-futures-trading-commission",
+    "comptroller-of-the-currency",
+    "federal-reserve-system",
+    "federal-deposit-insurance-corporation",
+    "consumer-financial-protection-bureau",
+    "foreign-assets-control-office"
+   ]
+  },
+  "eu": {
+   "he": "אירופה",
+   "rss": [
+    {
+     "name": "European Commission",
+     "agency": "european-commission",
+     "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100",
+     "keep": [
+      "competition",
+      "antitrust",
+      "Digital Markets Act",
+      "\\bDMA\\b",
+      "Digital Services Act",
+      "\\bDSA\\b",
+      "AI Act",
+      "artificial intelligence",
+      "semiconductor",
+      "Chips Act",
+      "cloud",
+      "Data Act",
+      "merger",
+      "state aid",
+      "gatekeeper",
+      "export control",
+      "rare earth",
+      "critical raw",
+      "nuclear",
+      "data cent",
+      "tariff"
+     ]
+    }
+   ],
+   "queries": [
+    "EU AI Act",
+    "EU Digital Markets Act Google OR Microsoft OR Amazon",
+    "EU Chips Act semiconductor",
+    "European Commission competition cloud OR AI"
+   ],
+   "wide": [
+    "AI Act",
+    "Digital Markets Act",
+    "Digital Services Act",
+    "Chips Act",
+    "Data Act",
+    "export control",
+    "rare earth",
+    "merger control",
+    "gatekeeper"
+   ]
+  },
+  "il": {
+   "he": "ישראל",
+   "rss": [],
+   "queries": [
+    "רשות ניירות ערך",
+    "הפיקוח על הבנקים",
+    "מס על הבנקים",
+    "רשות שוק ההון ביטוח",
+    "רשות התחרות",
+    "רגולציה בורסה",
+    "משרד האנרגיה גז יצוא",
+    "זיכיון ים המלח",
+    "יצוא ביטחוני רישיון",
+    "רפורמה פנסיה שוק ההון",
+    "עמלות בנקים רגולציה"
+   ],
+   "wide": [
+    "רשות ניירות ערך",
+    "הפיקוח על הבנקים",
+    "רשות שוק ההון",
+    "רשות התחרות",
+    "הממונה על שוק ההון",
+    "רפורמה"
+   ]
+  },
+  "asia": {
+   "he": "אסיה",
+   "rss": [],
+   "queries": [
+    "China export controls chips",
+    "China rare earth export controls",
+    "Korea semiconductor law subsidy",
+    "Taiwan chip export control regulation",
+    "Japan semiconductor regulation subsidy",
+    "China antitrust probe Nvidia OR Qualcomm OR Micron"
+   ],
+   "wide": [
+    "export control",
+    "rare earth",
+    "semiconductor law",
+    "chip export"
+   ]
+  }
+ },
+ "topics": {
+  "export_controls": {
+   "he": "בקרת יצוא שבבים (BIS)",
+   "agencies": [
+    "industry-and-security-bureau"
+   ],
+   "keywords": [
+    "semiconductor",
+    "advanced computing",
+    "integrated circuit",
+    "entity list",
+    "\\bGPUs?\\b",
+    "supercomputer",
+    "high.bandwidth memory",
+    "\\bHBM\\b",
+    "foundry",
+    "export controls? on (advanced|AI|chips)",
+    "AI chips?"
+   ]
+  },
+  "export_controls_news": {
+   "he": "בקרת יצוא שבבים",
+   "markets": [
+    "asia",
+    "eu",
+    "il"
+   ],
+   "keywords": [
+    "export controls?.{0,80}(chips?|semiconductor|nvidia|AI)",
+    "(chips?|semiconductor).{0,80}export controls?",
+    "entity list.{0,80}(chip|semiconductor|china)"
+   ]
+  },
+  "ai_cloud_export": {
+   "he": "ייצוא תשתית בינה מלאכותית",
+   "agencies": [
+    "industry-and-security-bureau"
+   ],
+   "keywords": [
+    "artificial intelligence",
+    "model weights",
+    "data cent",
+    "infrastructure as a service",
+    "cloud computing"
+   ]
+  },
+  "semi_tariffs": {
+   "he": "מכסים על שבבים (סעיף 232)",
+   "keywords": [
+    "section 232.{0,120}semiconductor",
+    "semiconductors?.{0,80}tariffs?",
+    "tariffs?.{0,80}(semiconductors?|chips)"
+   ]
+  },
+  "ai_policy": {
+   "he": "מדיניות בינה מלאכותית",
+   "agencies": [
+    "executive-office-of-the-president",
+    "national-institute-of-standards-and-technology",
+    "federal-trade-commission"
+   ],
+   "keywords": [
+    "artificial intelligence",
+    "\\bAI\\b"
+   ]
+  },
+  "antitrust_tech": {
+   "he": "הגבלים עסקיים בטק",
+   "agencies": [
+    "federal-trade-commission",
+    "antitrust-division"
+   ],
+   "keywords": [
+    "cloud computing",
+    "artificial intelligence",
+    "ad tech",
+    "advertising technology",
+    "search (engine|advertising|monopoly)",
+    "big tech",
+    "digital platforms?",
+    "AI partnerships?"
+   ]
+  },
+  "eu_ai_act": {
+   "he": "חוק הבינה המלאכותית באיחוד",
+   "markets": [
+    "eu",
+    "us",
+    "asia"
+   ],
+   "keywords": [
+    "AI Act",
+    "artificial intelligence act",
+    "general.purpose AI"
+   ]
+  },
+  "eu_dma": {
+   "he": "DMA / DSA באיחוד",
+   "markets": [
+    "eu",
+    "us",
+    "asia"
+   ],
+   "keywords": [
+    "Digital Markets Act",
+    "\\bDMA\\b",
+    "gatekeepers?"
+   ]
+  },
+  "eu_cloud": {
+   "he": "ענן ונתונים באיחוד",
+   "markets": [
+    "eu"
+   ],
+   "keywords": [
+    "Data Act",
+    "cloud sovereignty",
+    "sovereign cloud",
+    "EUCS",
+    "Cloud and AI Development Act"
+   ]
+  },
+  "eu_chips": {
+   "he": "חוק השבבים האירופי",
+   "markets": [
+    "eu",
+    "asia"
+   ],
+   "keywords": [
+    "Chips Act"
+   ]
+  },
+  "asia_cn_controls": {
+   "he": "סין — בקרות יצוא והגבלות",
+   "markets": [
+    "asia",
+    "eu"
+   ],
+   "keywords": [
+    "china.{0,100}(export controls?|rare earths?|export ban|restricts?).{0,100}(chips?|semiconductors?|gallium|germanium)",
+    "(rare earths?|gallium|germanium).{0,100}(export|controls?|ban)",
+    "china.{0,80}(antitrust|probe|investigation).{0,80}(nvidia|qualcomm|micron|chips?)"
+   ]
+  },
+  "asia_kr_chips": {
+   "he": "קוריאה — חוק ותמיכה בשבבים",
+   "markets": [
+    "asia"
+   ],
+   "keywords": [
+    "korea\\w*.{0,100}(chips?|semiconductors?|memory).{0,100}(law|act|subsid|regulat|tariff|tax)",
+    "K-Chips",
+    "(law|act|subsid|regulat|tariff).{0,100}(korea\\w*).{0,100}(chips?|semiconductors?)"
+   ]
+  },
+  "asia_tw_chips": {
+   "he": "טאיוואן — רגולציית שבבים",
+   "markets": [
+    "asia"
+   ],
+   "keywords": [
+    "taiwan\\w*.{0,100}(export controls?|regulat|tariff|N-2|restrict).{0,100}(chips?|semiconductors?|TSMC|technology)",
+    "(export controls?|regulat|tariff|N-2).{0,100}taiwan\\w*.{0,100}(chips?|semiconductors?)"
+   ]
+  },
+  "asia_jp_chips": {
+   "he": "יפן — רגולציית שבבים",
+   "markets": [
+    "asia"
+   ],
+   "keywords": [
+    "japan\\w*.{0,100}(semiconductors?|chips?).{0,100}(regulat|subsid|export controls?|law)"
+   ]
+  },
+  "data_center_power": {
+   "he": "חשמל למרכזי נתונים (FERC)",
+   "agencies": [
+    "federal-energy-regulatory-commission"
+   ],
+   "keywords": [
+    "large loads?",
+    "data cent",
+    "co-?locat",
+    "interconnection of (large|loads)",
+    "resource adequacy",
+    "\\bPJM\\b.{0,200}(load|capacity|co-?locat)",
+    "behind.the.meter"
+   ]
+  },
+  "nuclear_rules": {
+   "he": "רגולציה גרעינית (NRC)",
+   "agencies": [
+    "nuclear-regulatory-commission"
+   ],
+   "types": [
+    "Rule",
+    "Proposed Rule"
+   ],
+   "keywords": [
+    "operating reactors?",
+    "power reactors?",
+    "license renewal",
+    "renewed licenses?",
+    "licensing proceedings",
+    "nuclear power plants?",
+    "\\brestart"
+   ]
+  },
+  "nuclear_licenses": {
+   "he": "רישוי כורים (NRC)",
+   "agencies": [
+    "nuclear-regulatory-commission"
+   ],
+   "keywords": [
+    "Constellation Energy",
+    "Crane Clean Energy",
+    "Calvert Cliffs",
+    "Braidwood",
+    "Byron Station",
+    "LaSalle County",
+    "Clinton Power",
+    "Dresden",
+    "Limerick",
+    "Peach Bottom",
+    "Nine Mile Point",
+    "R\\.? ?E\\.? Ginna",
+    "FitzPatrick",
+    "Quad Cities"
+   ]
+  },
+  "sec_retail": {
+   "he": "SEC — ברוקרים, קריפטו ושווקים",
+   "agencies": [
+    "securities-and-exchange-commission"
+   ],
+   "keywords": [
+    "broker-dealer",
+    "crypto",
+    "digital asset",
+    "tokeniz",
+    "prediction market",
+    "event contracts?",
+    "market structure",
+    "payment for order flow",
+    "retail investor",
+    "best execution",
+    "Regulation NMS",
+    "extended hours",
+    "24.hour",
+    "margin requirements",
+    "alternative trading"
+   ]
+  },
+  "cftc_events": {
+   "he": "CFTC — חוזי אירועים וקריפטו",
+   "agencies": [
+    "commodity-futures-trading-commission"
+   ],
+   "keywords": [
+    "event contracts?",
+    "prediction",
+    "designated contract market",
+    "digital asset",
+    "crypto",
+    "futures commission merchant",
+    "sports",
+    "retail"
+   ]
+  },
+  "banking_data": {
+   "he": "נתונים פיננסיים ורישוי בנקאי",
+   "agencies": [
+    "consumer-financial-protection-bureau",
+    "comptroller-of-the-currency",
+    "federal-deposit-insurance-corporation",
+    "federal-reserve-system"
+   ],
+   "keywords": [
+    "open banking",
+    "1033",
+    "personal financial data",
+    "bank charter",
+    "national bank charter",
+    "fintech",
+    "stablecoin",
+    "payment stablecoin",
+    "digital asset",
+    "crypto"
+   ]
+  },
+  "lending_rules": {
+   "he": "רגולציית אשראי ללקוחות",
+   "agencies": [
+    "consumer-financial-protection-bureau",
+    "comptroller-of-the-currency",
+    "federal-deposit-insurance-corporation",
+    "federal-reserve-system"
+   ],
+   "keywords": [
+    "student loans?",
+    "overdraft",
+    "personal loans?",
+    "interchange",
+    "fair lending",
+    "buy now, pay later"
+   ]
+  },
+  "fda_cms": {
+   "he": "FDA / CMS — תרופות גנריות ותמחור",
+   "agencies": [
+    "food-and-drug-administration",
+    "centers-for-medicare-medicaid-services"
+   ],
+   "keywords": [
+    "generic drugs?",
+    "biosimilar",
+    "drug price negotiation",
+    "Inflation Reduction Act",
+    "Medicare Part D",
+    "most favored nation",
+    "\\bANDA\\b",
+    "inhaler",
+    "GLP-1",
+    "semaglutide",
+    "liraglutide",
+    "orphan drug",
+    "drug pricing",
+    "\\bTeva\\b"
+   ]
+  },
+  "us_defense_export": {
+   "he": "יצוא ביטחוני אמריקאי",
+   "agencies": [
+    "state-department",
+    "industry-and-security-bureau"
+   ],
+   "keywords": [
+    "ITAR",
+    "International Traffic in Arms",
+    "munitions",
+    "unmanned aircraft",
+    "\\bIsrael"
+   ]
+  },
+  "drones_faa_fcc": {
+   "he": "רחפנים ותדרים (FAA / FCC)",
+   "agencies": [
+    "federal-aviation-administration",
+    "federal-communications-commission"
+   ],
+   "keywords": [
+    "unmanned aircraft",
+    "\\bUAS\\b",
+    "drones?",
+    "beyond visual line of sight",
+    "\\bBVLOS\\b",
+    "counter-?UAS",
+    "covered list",
+    "900 MHz",
+    "private wireless",
+    "Part 108"
+   ]
+  },
+  "spectrum_5g": {
+   "he": "תדרים ותקשורת (FCC)",
+   "agencies": [
+    "federal-communications-commission"
+   ],
+   "keywords": [
+    "spectrum auction",
+    "upper C-band",
+    "\\b6G\\b",
+    "\\b5G\\b",
+    "Wi-?Fi",
+    "equipment authorization"
+   ]
+  },
+  "sanctions_wide": {
+   "he": "סנקציות ובקרת השקעות (Treasury)",
+   "agencies": [
+    "foreign-assets-control-office"
+   ],
+   "keywords": [
+    "semiconductor",
+    "artificial intelligence",
+    "Chinese military",
+    "outbound investment",
+    "technology"
+   ]
+  },
+  "il_banks": {
+   "he": "פיקוח על הבנקים ומיסוי",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "הפיקוח על הבנקים",
+    "מס על הבנקים",
+    "מס רווחי יתר",
+    "היטל על הבנקים",
+    "מס על רווחי הבנקים",
+    "עמלות (הבנקים|בנקאיות)",
+    "בנקאות פתוחה",
+    "תחרות בבנקאות",
+    "דיבידנד.{0,40}בנקים",
+    "הוראות ניהול בנקאי תקין"
+   ]
+  },
+  "il_insurance": {
+   "he": "רגולציית שוק ההון, ביטוח ופנסיה",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "רשות שוק ההון",
+    "הממונה על שוק ההון",
+    "רפורמה בפנסיה",
+    "קרנות פנסיה",
+    "ביטוח בריאות",
+    "IFRS ?17",
+    "סולבנסי",
+    "דרישות הון.{0,30}ביטוח"
+   ]
+  },
+  "il_securities": {
+   "he": "רשות ניירות ערך והבורסה",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "רשות ניירות ערך",
+    "רגולציה.{0,20}בורסה",
+    "בורסה.{0,60}(עמלות|רפורמה|שעות מסחר|מסחר בימי שישי)",
+    "מסחר בימי שישי"
+   ]
+  },
+  "il_competition": {
+   "he": "רשות התחרות",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "רשות התחרות"
+   ]
+  },
+  "il_gas": {
+   "he": "גז טבעי — יצוא ותמלוגים",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "יצוא גז",
+    "ייצוא גז",
+    "תמלוגים.{0,30}גז",
+    "משרד האנרגיה.{0,80}גז",
+    "ליוויתן.{0,80}(יצוא|ייצוא|רגולציה|אישור|תמלוגים)",
+    "מס רווחי נפט"
+   ]
+  },
+  "il_dead_sea": {
+   "he": "זיכיון ים המלח",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "זיכיון.{0,30}ים המלח",
+    "ים המלח.{0,40}זיכיון",
+    "מכרז.{0,30}ים המלח",
+    "מפעלי ים המלח.{0,40}(ממשלה|זיכיון|מדינה)"
+   ]
+  },
+  "il_defense": {
+   "he": "יצוא ביטחוני ורישוי",
+   "markets": [
+    "il",
+    "eu",
+    "us",
+    "asia"
+   ],
+   "keywords": [
+    "יצוא ביטחוני",
+    "ייצוא ביטחוני",
+    "אמברגו נשק",
+    "אישורי יצוא",
+    "משרד הביטחון.{0,40}(יצוא|ייצוא)",
+    "arms embargo.{0,60}Israel",
+    "Israel.{0,60}arms (embargo|exports?)"
+   ]
+  },
+  "il_pharma": {
+   "he": "רגולציית תרופות",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "משרד הבריאות.{0,60}(תרופות|גנריות)",
+    "תרופות גנריות.{0,40}(רגולציה|מכסים|מדיניות)",
+    "FDA.{0,60}Teva",
+    "Teva.{0,60}(FDA|CMS)"
+   ]
+  },
+  "il_realestate": {
+   "he": "נדל\"ן — מיסוי ורגולציה",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "מס רכישה",
+    "רשות מקרקעי ישראל",
+    "רגולציה.{0,20}(נדל\"ן|בנייה)",
+    "מיסוי נדל\"ן",
+    "הוראות תכנון.{0,30}(מרכזי נתונים|מסחר)"
+   ]
+  },
+  "il_privacy_ai": {
+   "he": "פרטיות ובינה מלאכותית",
+   "markets": [
+    "il"
+   ],
+   "keywords": [
+    "הרשות להגנת הפרטיות",
+    "הגנת הפרטיות",
+    "רגולציה.{0,30}בינה מלאכותית",
+    "חוק.{0,20}בינה מלאכותית"
+   ]
+  }
+ },
+ "tickers": {
+  "NVDA": {
+   "names": [
+    "Nvidia",
+    "אנבידיה"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls"
+   ]
+  },
+  "AVGO": {
+   "names": [
+    "Broadcom",
+    "ברודקום"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls"
+   ]
+  },
+  "MU": {
+   "names": [
+    "Micron",
+    "מיקרון"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "asia_kr_chips"
+   ]
+  },
+  "000660": {
+   "names": [
+    "SK hynix",
+    "SK Hynix",
+    "הייניקס"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "asia_kr_chips"
+   ]
+  },
+  "TSM": {
+   "names": [
+    "TSMC",
+    "Taiwan Semiconductor"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "asia_tw_chips",
+    "eu_chips"
+   ]
+  },
+  "QCOM": {
+   "names": [
+    "Qualcomm",
+    "קוואלקום"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "spectrum_5g"
+   ]
+  },
+  "MRVL": {
+   "names": [
+    "Marvell",
+    "מרוול"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls"
+   ]
+  },
+  "SNDK": {
+   "names": [
+    "SanDisk",
+    "Sandisk",
+    "סנדיסק"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls"
+   ]
+  },
+  "MSFT": {
+   "names": [
+    "Microsoft",
+    "מיקרוסופט"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "ai_policy",
+    "antitrust_tech",
+    "eu_ai_act",
+    "eu_dma",
+    "eu_cloud"
+   ]
+  },
+  "GOOG": {
+   "names": [
+    "Alphabet",
+    "Google",
+    "אלפבית",
+    "גוגל"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "ai_policy",
+    "antitrust_tech",
+    "eu_ai_act",
+    "eu_dma",
+    "eu_cloud"
+   ]
+  },
+  "AMZN": {
+   "names": [
+    "Amazon",
+    "אמזון"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "ai_policy",
+    "antitrust_tech",
+    "eu_ai_act",
+    "eu_dma",
+    "eu_cloud"
+   ]
+  },
+  "IBM": {
+   "names": [
+    "IBM"
+   ],
+   "topics": [
+    "ai_policy",
+    "eu_ai_act",
+    "eu_cloud"
+   ]
+  },
+  "PLTR": {
+   "names": [
+    "Palantir",
+    "פלנטיר"
+   ],
+   "topics": [
+    "ai_policy"
+   ]
+  },
+  "ANT": {
+   "names": [
+    "Anthropic",
+    "אנתרופיק"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "ai_policy",
+    "eu_ai_act"
+   ]
+  },
+  "CRWV": {
+   "names": [
+    "CoreWeave",
+    "קורוויב"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "data_center_power"
+   ]
+  },
+  "NBIS": {
+   "names": [
+    "Nebius",
+    "נביוס"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "eu_cloud"
+   ]
+  },
+  "CEG": {
+   "names": [
+    "Constellation Energy",
+    "קונסטליישן"
+   ],
+   "topics": [
+    "data_center_power",
+    "nuclear_rules",
+    "nuclear_licenses"
+   ]
+  },
+  "VRT": {
+   "names": [
+    "Vertiv",
+    "ורטיב"
+   ],
+   "topics": [
+    "data_center_power"
+   ]
+  },
+  "BE": {
+   "names": [
+    "Bloom Energy",
+    "בלום אנרג"
+   ],
+   "topics": [
+    "data_center_power"
+   ]
+  },
+  "HOOD": {
+   "names": [
+    "Robinhood",
+    "רובינהוד"
+   ],
+   "topics": [
+    "sec_retail",
+    "cftc_events",
+    "banking_data"
+   ]
+  },
+  "SOFI": {
+   "names": [
+    "SoFi",
+    "סופי טכנולוג"
+   ],
+   "topics": [
+    "banking_data",
+    "lending_rules"
+   ]
+  },
+  "ONDS": {
+   "names": [
+    "Ondas",
+    "אונדס"
+   ],
+   "topics": [
+    "drones_faa_fcc"
+   ]
+  },
+  "LUMI": {
+   "names": [
+    "בנק לאומי",
+    "Bank Leumi"
+   ],
+   "topics": [
+    "il_banks"
+   ]
+  },
+  "POLI": {
+   "names": [
+    "בנק הפועלים",
+    "Bank Hapoalim"
+   ],
+   "topics": [
+    "il_banks"
+   ]
+  },
+  "DSCT": {
+   "names": [
+    "בנק דיסקונט",
+    "Discount Bank"
+   ],
+   "topics": [
+    "il_banks"
+   ]
+  },
+  "MZTF": {
+   "names": [
+    "מזרחי טפחות",
+    "Mizrahi Tefahot"
+   ],
+   "topics": [
+    "il_banks"
+   ]
+  },
+  "FIBI": {
+   "names": [
+    "הבנק הבינלאומי",
+    "בנק הבינלאומי"
+   ],
+   "topics": [
+    "il_banks"
+   ]
+  },
+  "HARL": {
+   "names": [
+    "הראל השקעות",
+    "הראל ביטוח",
+    "Harel Insurance"
+   ],
+   "topics": [
+    "il_insurance"
+   ]
+  },
+  "PHOE": {
+   "names": [
+    "הפניקס",
+    "Phoenix Financial"
+   ],
+   "topics": [
+    "il_insurance"
+   ]
+  },
+  "CLIS": {
+   "names": [
+    "כלל ביטוח",
+    "Clal Insurance"
+   ],
+   "topics": [
+    "il_insurance"
+   ]
+  },
+  "MGDL": {
+   "names": [
+    "מגדל ביטוח",
+    "Migdal Insurance"
+   ],
+   "topics": [
+    "il_insurance"
+   ]
+  },
+  "TASE": {
+   "names": [],
+   "topics": [
+    "il_securities"
+   ]
+  },
+  "ESLT": {
+   "names": [
+    "אלביט מערכות",
+    "Elbit Systems"
+   ],
+   "topics": [
+    "il_defense",
+    "us_defense_export"
+   ]
+  },
+  "NICE": {
+   "names": [
+    "NICE Systems",
+    "NICE Ltd"
+   ],
+   "topics": [
+    "il_privacy_ai"
+   ]
+  },
+  "TEVA": {
+   "names": [
+    "Teva",
+    "טבע תעשיות"
+   ],
+   "topics": [
+    "fda_cms",
+    "il_pharma"
+   ]
+  },
+  "ICL": {
+   "names": [
+    "ICL Group",
+    "מפעלי ים המלח"
+   ],
+   "topics": [
+    "il_dead_sea"
+   ]
+  },
+  "AZRG": {
+   "names": [
+    "קבוצת עזריאלי",
+    "Azrieli"
+   ],
+   "topics": [
+    "il_realestate"
+   ]
+  },
+  "NWMD": {
+   "names": [
+    "ניו-מד אנרג",
+    "NewMed"
+   ],
+   "topics": [
+    "il_gas"
+   ]
+  }
+ },
+ "exclude": [
+  {
+   "title": "Information Collection|Sunshine Act|Privacy Act|Advisory Committee|Advisory Group|Open Meeting|^Daily News|Tobacco|התפקיד החדש|מונתה|מונה ל|לשעבר"
+  },
+  {
+   "title": "Self-Regulatory Organizations",
+   "unless": "tokeniz|24.hour|extended hours|crypto|digital asset|prediction market|event contract"
+  }
+ ],
+ "reg_signal": "רגולצי|רשות|הרשות|הרגולטור|פיקוח|חקירה|תביעה|קנס|אכיפה|מכס|סנקצי|רישיון|רפורמה|\\bregulat|export controls?|antitrust|\\bprobe|investigat|lawsuit|sanction|\\bban\\b|banned|\\bfine[sd]?\\b|\\brules?\\b|\\blaw\\b|tariff|\\bDMA\\b|\\bDSA\\b|AI Act|ruling|\\bcourt\\b|\\bSEC\\b|\\bFTC\\b|\\bDOJ\\b|commission|licen[sc]|restrict|compliance|subsid|gatekeeper|senate|congress"
+}

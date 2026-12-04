@@ -7,11 +7,11 @@ const S={};for(const c of ['site','companies','stocks','news','il','il_stocks'])
 const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
 const DD=require('path').join(dir,'..','data'),DJ=f=>{try{return JSON.parse(fs.readFileSync(DD+'/'+f,'utf8'));}catch(e){return null;}};
-const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{})};
+const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{}),REG:DJ('regulation.json')};
 const html='<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync(shell,'utf8')+'</body></html>';
 fs.writeFileSync('/tmp/dbv.html',html);
 (async()=>{const b=await chromium.launch();let bad=0;
- const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','asia','europe','method','scenarios','bonds','present'];
+ const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','regulation','asia','europe','method','scenarios','bonds','present'];
  ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
  (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
  routes.push('israel','il-eslt','il-lumi','il-tase','il-harl','il-teva','il-icl','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
@@ -28,6 +28,8 @@ fs.writeFileSync('/tmp/dbv.html',html);
    // מניות ישראל עם ניתוח (content/il) — העמוד מציג את הניתוח המלא; התיק נשאר רק מניות התיק
    if(r.startsWith('il-')&&S.il.find(x=>x.id===r.slice(3).toUpperCase())){const ok=await p.evaluate(()=>!!document.querySelector('#c-deep details')&&!!document.querySelector('#c-verdict .verdict')&&!!document.querySelector('#il-ov .kpi'));if(!ok){bad++;console.log('PROBLEM',w,r,'IL analysis not rendered');}}
    if(r==='israel'&&XD.IL_REV&&(XD.IL_REV.sections||[]).length){const n=await p.evaluate(()=>{const e=document.getElementById('il-rev');return e?e.querySelectorAll('.panel').length:-1;});if(n!==XD.IL_REV.sections.length){bad++;console.log('PROBLEM',w,'סקירת ישראל לא הוצגה',n);}}
+   if(r==='regulation'&&XD.REG&&XD.REG.markets){const n=await p.evaluate(()=>document.querySelectorAll('.reg-ul li').length+(document.querySelectorAll('#view table tbody tr').length));const exp=(XD.REG.markets.us||[]).length;if(exp&&n<1){bad++;console.log('PROBLEM',w,'regulation: no items rendered');}}
+   if(r.startsWith('co-')&&XD.REG&&XD.REG.by_ticker){const T=r.slice(3).toUpperCase();const has=(XD.REG.by_ticker[T]||[]).length>0;const got=await p.evaluate(()=>!!document.getElementById('c-reg'));if(has!==got){bad++;console.log('PROBLEM',w,r,'regulation section expected',has,'got',got);}}
    if(r==='companies'){const n=await p.evaluate(()=>{const P=window.PORTFOLIO_LIST||[];return {pf:P.length,il:P.filter(t=>(window.IL_CO||{})[t]&&!(window.META.portfolio||[]).includes(t)).length};});if(n.pf!==(meta.portfolio||[]).length||n.il){bad++;console.log('PROBLEM portfolio list',JSON.stringify(n));}}
   }
   if(errs.length){bad++;console.log('JS ERRORS',w,errs.slice(0,5));}await p.close();}
