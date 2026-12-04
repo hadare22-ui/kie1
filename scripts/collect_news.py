@@ -111,7 +111,22 @@ FIRST_PERSON = re.compile(r"\bI['’](ll|d|m|ve)\b|\bI (will|would|am|think|boug
 
 
 # עברית (שוק ישראל): טורי דעה, שירות ותוכן שיווקי — שמרני
-HE_OPINION = re.compile(r"^(טור|דעה|פודקאסט|וידאו|צפו)\s*[:\-|]|המלצות השבוע|\bפודקאסט\b|תחזית השבוע", re.I)
+HE_OPINION = re.compile(r"^(פודקאסט|וידאו|צפו)\s*[:\-|]|המלצות השבוע|\bפודקאסט\b|תחזית השבוע", re.I)  # שיווק/מדיה — לא נכנס לעולם
+# טור דעה של כותב מוכר במקור מכובד (04.12.2026, לבקשת המשתמש): נכנס, מסומן "טור דעה" ומדורג אחרי החדשות הרשמיות
+OPINION_MARK = re.compile(r"^opinion\s*[:|\-–]|\|\s*opinion\b|\bopinion\s*[:|]|\bbreakingviews\b|^(?:טור|דעה)\s*[:\-|]|\|\s*(?:טור|דעה)\b", re.I)
+OPINION_URL = re.compile(r"/opinions?/|/breakingviews/", re.I)
+OPINION_OUTLETS = re.compile(r"wall street journal|\bwsj\b|financial times|\bft\b|bloomberg|reuters|breakingviews|barron|economist|גלובס|globes|כלכליסט|calcalist|דה ?מרקר|themarker", re.I)
+MAX_OPINION_PER_DAY = 2
+# טור דעה נכנס רק אם הוא על כלכלה/שוק/טכנולוגיה או על חברה בתיק (לא "Last of the Beach Boys")
+OP_TOPIC = re.compile(r"\b(fed|stocks?|markets?|rates?|inflation|econom\w*|tariffs?|trade|bank\w*|oil|ai|chip\w*|tech\w*|invest\w*|bonds?|debt|dollar|credit|growth|earnings|ipo|crypto|energy|budget|tax\w*|jobs|bubble|export\w*|semiconductor\w*)\b|"
+                      r"בורסה|ריבית|מניות|מניה|שוק|כלכל|אינפלציה|בנק|דולר|שקל|תקציב|מס\b|נדל״ן|אג״ח|טכנולוגי|שבבים|ת״א", re.I)
+
+
+def is_opinion(title, link="", src=None):
+    """טור דעה ממקור מכובד (סימון בכותרת או /opinion/ בכתובת). src=None — בלי בדיקת מקור."""
+    if not (OPINION_MARK.search(title) or OPINION_URL.search(link or "")):
+        return False
+    return src is None or bool(OPINION_OUTLETS.search(src))
 HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
 
 
@@ -119,10 +134,15 @@ HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
 TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)")
 
 
-def relevant(title):
-    """False — כתבת דעה/תחזית/שיווק, או פריט שירות שלא על חברה בתיק. חדשות בלבד."""
+def relevant(title, link="", src=None):
+    """False — שיווק/תחזית/טור שיווקי, או פריט שירות שלא על חברה בתיק. טור דעה מכובד (is_opinion) נשאר — מסומן kind=opinion."""
     if HE_OPINION.search(title) or TA_STUB.search(title):
         return False
+    if is_opinion(title, link, src):  # שיווק בתוך טור ("Opinion: 5 stocks to buy") עדיין נפסל; גוף ראשון מותר בטור דעה
+        topical = OP_TOPIC.search(title) or any(p.lower() in title.lower() for p in PORT)
+        return bool(topical) and not OPINION.search(title) and (not (SERVICE.search(title) or MOVER.search(title)) or any(p.lower() in title.lower() for p in PORT))
+    if OPINION_MARK.search(title) or OPINION_URL.search(link or ""):
+        return False  # סימון טור ממקור שאינו ברשימת המכובדים
     if HE_SERVICE.search(title) and not any(p.lower() in title.lower() for p in PORT):
         return False
     if OPINION.search(title) or (FIRST_PERSON.search(title) and not re.search(r"[\"“”]", title)):
@@ -134,7 +154,7 @@ def relevant(title):
 
 def top10(items, n=10):
     clusters = []
-    items = [i for i in items if allowed(i["src"]) and relevant(i["title"])]
+    items = [i for i in items if allowed(i["src"]) and relevant(i["title"], i.get("link", ""), i["src"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
@@ -147,14 +167,19 @@ def top10(items, n=10):
                 break
         else:
             clusters.append({"lead": it, "w": w, "srcs": {it["src"]}, "n": 1, "alts": [], "descs": [it["desc"]] if it.get("desc") else []})
+    for c in clusters:
+        c["op"] = is_opinion(c["lead"]["title"], c["lead"].get("link", ""), c["lead"]["src"])
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
         return len(c["srcs"]) * 2 + c["n"] * 0.3 + (1.5 if port else 0)
-    best, per = [], {}
-    for c in sorted(clusters, key=score, reverse=True):
+    best, per, nop = [], {}, 0
+    # טורי דעה אחרי כל החדשות; עד MAX_OPINION_PER_DAY ליום, ושני מקומות שמורים להם בסוף הרשימה (אחרת לא היו מופיעים לעולם)
+    n_op = min(MAX_OPINION_PER_DAY, sum(1 for c in clusters if c["op"]), n // 5)
+    for c in sorted(clusters, key=lambda c: (c["op"], -score(c))):
         f = family(c["lead"]["src"])
-        if per.get(f, 0) >= MAX_PER_SOURCE:
+        if per.get(f, 0) >= MAX_PER_SOURCE or (c["op"] and nop >= MAX_OPINION_PER_DAY) or (not c["op"] and len(best) - nop >= n - n_op):
             continue
+        nop += c["op"]
         per[f] = per.get(f, 0) + 1
         best.append(c)
         if len(best) == n:
@@ -164,6 +189,7 @@ def top10(items, n=10):
         L = c["lead"]; he = bool(re.search(r"[֐-׿]", L["title"]))
         res.append({"title": L["title"], "link": L["link"], "src": L["src"], "sources": sorted(c["srcs"])[:6], "n": len(c["srcs"]),
                     "time": L["t"].strftime("%H:%M"), "he": he, "ctx": {"alts": c["alts"], "descs": c["descs"]},
+                    **({"kind": "opinion"} if c["op"] else {}),
                     **({} if he else {"tr": "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(L["link"], safe="")})})
     return res
 
@@ -274,6 +300,10 @@ def title_numbers(title):
     return nums
 
 
+# טור דעה מוצג כדעת הכותב ולא כעובדה (04.12.2026)
+OP_ATTR = re.compile(r"לדעת|לטענת|לשיטת|לפי (?:הכותב|הכותבת|הטור)|הכותב|הכותבת|טוען|טוענת|סבור|סבורה|מעריך|מעריכה|קורא|קוראת|מציע|מציעה|מבקר|מבקרת|מזהיר|מזהירה|מצדד|מצדדת|בעמדתו|בעמדתה|לדידו|לדידה")
+
+
 def check_explained(o, it, port):
     """בדיקה בקוד לכל הסבר: עברית; כל מספר מופיע במקורות (כותרות ותקצירים); מניות רק מהתיק; רמה תקינה; בלי ביטויים אסורים."""
     from auto_brief import unknown_numbers, FORBIDDEN
@@ -290,6 +320,8 @@ def check_explained(o, it, port):
         errs.append(f"מספרים שלא במקור: {bad[:4]}")
     if any(f in (what + why).lower() for f in FORBIDDEN) or (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he):
         errs.append("ביטוי אסור")  # בכותרת מותר כשהיא שאלה של המקור ("האם כדאי לקנות...?")
+    if it.get("kind") == "opinion" and not OP_ATTR.search(what):
+        errs.append("טור דעה חייב להיות מוצג כדעת הכותב (\"לדעת הכותב...\")")
     m = META_RX.search(what + " " + why)
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
@@ -322,8 +354,9 @@ def verify_titles(pairs, model, key, ask, parse_json, log):
     prompt = ("אתה בודק תרגומים באתר חדשות כלכליות. לכל ידיעה: כותרת מקור באנגלית, הכותרת בעברית והתיאור בעברית.\n"
               "סמן רק טעות ממשית: שם אדם או חברה שגוי, מגדר שגוי, מספר שגוי או חסר, משמעות שהשתנתה (מי עשה מה למי), "
               "או סתירה בין הכותרת בעברית לתיאור. ניסוח חופשי ותרגום עיתונאי — תקינים.\n"
+              "ידיעה עם kind=opinion היא טור דעה: סמן גם אם התיאור (what) מציג את טענות הכותב כעובדה ולא כדעתו (חייב \"לדעת הכותב\" / \"לטענת...\").\n"
               "החזר JSON בלבד: רשימה של {\"i\", \"problem\"} רק לידיעות עם טעות (רשימה ריקה אם הכול תקין).\n\n"
-              + json.dumps([{"i": k, "title": it["title"], "title_he": it.get("title_he"), "what": it.get("what")} for k, it in pairs], ensure_ascii=False))
+              + json.dumps([{"i": k, "title": it["title"], "title_he": it.get("title_he"), "what": it.get("what"), **({"kind": "opinion"} if it.get("kind") == "opinion" else {})} for k, it in pairs], ensure_ascii=False))
     try:
         res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
         out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
@@ -394,6 +427,7 @@ def explain_news(items, keep):
                 "  אל תכתוב את המילים \"כותרת\", \"תקציר\" או \"מקור\" — כתוב על האירוע עצמו.\n"
                 "- why: ההשלכות — למה זה חשוב למשקיעים ולשוק, משפט או שניים. זה ניתוח: בלי מספרים חדשים, בלי המלצות ובלי עצות (\"כדאי לבחון\").\n"
                 "  כל המניות בתיק נסחרות בבורסה (גם אנתרופיק) — אל תתאר אף אחת מהן כחברה פרטית.\n"
+                "- ידיעה עם kind=opinion היא טור דעה (לא ידיעה): what ו-why חייבים להציג את הטענות כדעת הכותב — \"לדעת הכותב/ת...\", \"לטענת...\", \"הכותב סבור ש...\" — לעולם לא כעובדה. אל תכתוב \"דווח ש\" על טור.\n"
                 "- tickers: רק מניות מהתיק שהידיעה נוגעת בהן באמת (ישירות או דרך לקוח/ספק/מתחרה/מאקרו), לכל אחת how — חצי משפט איך.\n"
                 "  מניה שאין לה קשר ברור — אל תכלול אותה בכלל (לא לכתוב \"אין קשר ישיר\").\n"
                 "  ידיעה על קרן או מנהל שמופיעים ב\"מחזיקים גדולים\" של מניה (למשל ברקשייר ומייסדה) נוגעת למניה הזו.\n"
@@ -407,7 +441,8 @@ def explain_news(items, keep):
                 + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"}.\n\n"
                 + "התיק: " + json.dumps(port, ensure_ascii=False) + "\n\nהידיעות:\n"
                 + json.dumps([{"i": k, "title": it["title"], "other_headlines": it.get("ctx", {}).get("alts", []),
-                               "summaries": it.get("ctx", {}).get("descs", []), "sources": it.get("sources", [])}
+                               "summaries": it.get("ctx", {}).get("descs", []), "sources": it.get("sources", []),
+                               **({"kind": "opinion"} if it.get("kind") == "opinion" else {})}
                               for k, it in enumerate(batch) if not it.get("level")], ensure_ascii=False))
             batch_errs = []
             try:
@@ -440,9 +475,9 @@ def explain_news(items, keep):
                 it.pop("xt", None)
                 accepted.append(int(o.get("i")))
             # בדיקה שנייה (עורך נוסף): הכותרת בעברית נאמנה לכותרת באנגלית ותואמת להסבר — שם, מגדר, מספר, משמעות
-            verdict = verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he")], model, key, ask, parse_json, log)
+            verdict = verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he") or batch[k].get("kind") == "opinion"], model, key, ask, parse_json, log)
             if verdict is None:  # בלי בדיקה שנייה — לא מפרסמים; הידיעות נשארות ממתינות (בלי לספור ניסיון)
-                for k in [k for k in accepted if not batch[k].get("he")]:
+                for k in [k for k in accepted if not batch[k].get("he") or batch[k].get("kind") == "opinion"]:
                     for f in EXPLAIN_FIELDS:
                         batch[k].pop(f, None)
                     accepted.remove(k)
@@ -487,7 +522,7 @@ def main(out="data/hotnews.json", *flags):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    dirty = any(not relevant(i["title"]) or clean_title(i["title"]) != i["title"] for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
+    dirty = any(not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"] for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)

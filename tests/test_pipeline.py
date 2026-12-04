@@ -555,8 +555,10 @@ class NewsIsrael(unittest.TestCase):
         self.assertEqual([x["t"] for x in val["tickers"]], ["LUMI"])
 
     def test_il_relevance_patterns(self):
-        for t in ["טור: למה כדאי לקנות מניות בנקים", "המלצות השבוע: חמש מניות לקנייה", "פודקאסט: שיחה על הבורסה", "וידאו: סיכום יום המסחר"]:
+        # 04.12.2026: "טור:" כבר לא נפסל אוטומטית — טור דעה ממקור מכובד נשאר (מסומן kind=opinion, ראו test_opinion_columns); שיווק ומדיה נשארים בחוץ
+        for t in ["המלצות השבוע: חמש מניות לקנייה", "פודקאסט: שיחה על הבורסה", "וידאו: סיכום יום המסחר"]:
             self.assertFalse(self.cn.relevant(t), t)
+        self.assertFalse(self.cn.relevant("טור: למה כדאי לקנות מניות בנקים", "", "בלוג אישי"))  # טור ממקור שאינו מכובד — נפסל
         for t in ["ת״א 35 ננעל בעלייה של 0.8%", "בנק ישראל הותיר את הריבית ללא שינוי", "לאומי מדווח על רווח של 2.1 מיליארד שקל"]:
             self.assertTrue(self.cn.relevant(t), t)
         self.assertFalse(self.cn.relevant("לוח דוחות רבעוניים לשבוע הקרוב"))
@@ -787,6 +789,37 @@ class NewsExplain(unittest.TestCase):
                 'Powell says "I\'m not worried" about inflation']
         self.assertEqual([t for t in out if self.cn.relevant(t)], [])
         self.assertEqual([t for t in keep if not self.cn.relevant(t)], [])
+
+    def test_opinion_columns(self):
+        """טור דעה ממקור מכובד: נשאר, מסומן kind=opinion, מדורג אחרי החדשות (עד 2 ליום); שיווק בסגנון Motley Fool נשאר בחוץ."""
+        cn = self.cn
+        now = dt.datetime.now(cn.TZ)
+        mk = lambda title, src, link="https://x/y", n=0: {"title": title, "link": link + str(n), "src": src, "t": now, "desc": "", "he": False}
+        wsj = "Opinion | The Fed Is Walking Into A Policy Trap"
+        self.assertTrue(cn.relevant(wsj, "", "The Wall Street Journal"))
+        self.assertTrue(cn.relevant("Breakingviews: Chipmakers face a reckoning", "", "Reuters"))
+        self.assertTrue(cn.relevant("Why rates will fall", "https://www.ft.com/opinion/abc", "Financial Times"))
+        self.assertTrue(cn.relevant("דעה: הבורסה בתל אביב צריכה רפורמה", "", "TheMarker"))
+        self.assertFalse(cn.relevant("Opinion | 5 Stocks to Buy Right Now", "", "The Wall Street Journal"))  # שיווק בתוך טור
+        self.assertFalse(cn.relevant("Opinion: Why I'd Buy the Dip", "", "Barron's"))
+        self.assertFalse(cn.relevant("Opinion | A take", "", "Some Blog"))  # מקור לא מכובד
+        self.assertFalse(cn.relevant("This Millionaire-Maker Stock Could Be Worth a Fortune", "", "Motley Fool"))
+        W = "apple banana cherry dragon eagle falcon garden harbor island jungle kettle lemon mango nectar orchid pepper quartz river sunset tulip umbrella violin walnut yogurt zebra amber bishop castle desert ember forest".split()
+        news = [mk(" ".join(W[i * 3:i * 3 + 3]) + " rally", "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta".split()[i] + " News", n=i) for i in range(8)]
+        ops = [mk("Opinion | " + ["inflation", "tariffs", "stocks", "banks"][i] + " " + " ".join(W[24 + i * 2:26 + i * 2]), "The Wall Street Journal", n=10 + i) for i in range(4)]
+        with mock.patch.object(cn, "allowed", return_value=True):
+            res = cn.top10(ops + news, 10)
+        kinds = [r.get("kind") for r in res]
+        self.assertEqual(kinds, [None] * 8 + ["opinion"] * 2)  # אחרי כל החדשות, ולא יותר משניים
+        self.assertEqual(len(res), 10)
+        # הנחיה: ההסבר של טור חייב להיות כדעת הכותב
+        o = {"title_he": "הפד נכנס למלכודת", "what": "הפד נכנס למלכודת מדיניות.", "why": "זה משפיע על השווקים בעולם.", "tickers": [], "level": "כללי"}
+        it = {"title": wsj, "he": False, "ctx": {}, "kind": "opinion"}
+        errs, _ = cn.check_explained(o, it, {})
+        self.assertTrue(any("דעת הכותב" in e for e in errs))
+        o["what"] = "לדעת הכותב, הפד נכנס למלכודת מדיניות."
+        errs, _ = cn.check_explained(o, it, {})
+        self.assertFalse(any("דעת הכותב" in e for e in errs))
 
     def test_source_name_is_not_part_of_the_title(self):
         # 03.12.2026: "... - שוק ההון - TheMarker" ו"... מאת Investing.com" הוצגו ככותרת
