@@ -1233,12 +1233,13 @@ class RegulationTracking(unittest.TestCase):
 
     def test_valid_explanation_and_tickers_cannot_be_added_by_model(self):
         errs, v = self.cr.check_explained(self.explained(impact={"NVDA": "ייתכן שינוי ברישוי היצוא של מוצרי החברה.", "AAPL": "השפעה כלשהי על החברה."}), self.item(), {})
-        self.assertEqual(errs, []); self.assertEqual(list(v["impact"]), ["NVDA"])
+        self.assertEqual(errs, []); self.assertIn("NVDA", v["impact"]); self.assertNotIn("AAPL", v["impact"])
 
     def test_date_must_come_from_source(self):
         it = self.item()
-        errs, _ = self.cr.check_explained(self.explained(dates=[{"k": "decision", "d": "2026-12-20"}]), it, {})
-        self.assertTrue(any("תאריך" in e for e in errs))
+        errs, v = self.cr.check_explained(self.explained(dates=[{"k": "decision", "d": "2026-12-20"}]), it, {})
+        self.assertEqual(errs, [])  # תאריך שלא במקור לא מוצג, והפריט לא נפסל
+        self.assertNotIn("2026-12-20", [d["d"] for d in v["dates"]])
         errs, v = self.cr.check_explained(self.explained(dates=[{"k": "effective", "d": "2026-12-05"}]), it, {})  # גם בשדה הרשמי
         self.assertEqual(errs, [])
         it2 = dict(it, text=it["text"] + " Comments due January 12, 2027.")
@@ -1266,8 +1267,10 @@ class RegulationTracking(unittest.TestCase):
             return ask
         it, log = self.run_explain("k", make([]))
         self.assertEqual(it["state"], "ok"); self.assertEqual(log["explained"], 1)
-        it, log = self.run_explain("k", make([{"i": 0, "problem": "השפעה לא נתמכת במקור"}]))
+        it, log = self.run_explain("k", make([{"i": 0, "error": True, "problem": "החברה לא מוזכרת"}]))
         self.assertEqual(it["state"], "rejected"); self.assertEqual(len(log["rejected"]), 1)
+        it, log = self.run_explain("k", make([{"i": 0, "error": False, "problem": "הניסוח שונה מעט"}]))  # error=false — לא נפסל
+        self.assertEqual(it["state"], "ok")
 
     def test_second_check_failure_keeps_item_pending(self):
         def ask(payload, key):
@@ -1311,3 +1314,35 @@ class RegulationTracking(unittest.TestCase):
         c = dict(a, url="", title="Other entity list advanced computing")
         out = self.cr.build([a, b, c], self.cfg, self.TODAY)
         self.assertEqual(len(out["us"]), 1)
+
+    def test_source_talk_is_rejected_or_ticker_dropped(self):
+        it = self.item()
+        # הערה על המקור בתיאור — הפריט נפסל; בהשפעה על מניה — המניה מוסרת (בלי ניסוח מסויג)
+        errs, _ = self.cr.check_explained(self.explained(what="הבקשה נוגעת לתחנה, אך המקור אינו מפרט אם היא בבעלות החברה."), it, {})
+        self.assertTrue(errs)
+        for bad in ("המקור אינו מפרט את היקף ההשפעה על החברה.", "הבקשה נוגעת לתחנת Calvert Cliffs, שהמקור לא מפרט אם היא בבעלות החברה."):
+            errs, v = self.cr.check_explained(self.explained(impact={"NVDA": bad}), it, {})
+            self.assertEqual(errs, []); self.assertNotIn("NVDA", v["impact"])
+        errs, v = self.cr.check_explained(self.explained(impact={"NVDA": "ייתכן שינוי ברישוי היצוא.", "AVGO": ""}, drop=["TSM"]), it, {})
+        self.assertEqual(v["impact"]["NVDA"], "ייתכן שינוי ברישוי היצוא."); self.assertIn("AVGO", v["impact"]); self.assertNotIn("TSM", v["impact"])
+
+    def test_title_numbers_not_required_and_longer_texts_allowed(self):
+        it = self.item()
+        it["title"] = "Order Pursuant to Section 36(a)(1) of the Securities Exchange Act of 1934; $37 million"
+        it["text"] += " " + it["title"]
+        errs, _ = self.cr.check_explained(self.explained(title_he="צו לפי הסעיף לחוק ניירות הערך", what="א" * 550), it, {})
+        self.assertEqual(errs, [])
+        errs, _ = self.cr.check_explained(self.explained(what="נוספו 99 ישויות"), it, {})  # מספר שהומצא — עדיין נפסל
+        self.assertTrue(any("מספרים" in e for e in errs))
+
+    def test_interim_final_rule_status_is_deterministic(self):
+        it = self.fr("Revisions to Rules", "industry-and-security-bureau", kind="Rule", abstract="This interim final rule amends the EAR.", effective_on="2026-11-19")
+        self.assertEqual(self.cr.default_status(it, self.TODAY), "כלל ביניים")
+        self.assertIn("כלל ביניים", self.cr.STATUSES)
+
+    def test_israeli_sector_news_keeps_all_sector_tickers(self):
+        it = {"market": "il", "src": "גלובס", "agencies": ["news"], "kind": "news", "url": "u", "title": "הפיקוח על הבנקים מקפיא לשנה את המעבר לדיוור דיגיטלי",
+              "text": "הפיקוח על הבנקים מקפיא לשנה את המעבר לדיוור דיגיטלי", "pub": "2026-12-01", "fr": {}, "dates": [], "status": "הודעה"}
+        it["map"] = self.cr.map_tickers(it, self.cfg)
+        errs, v = self.cr.check_explained(self.explained(impact={}), it, {})
+        self.assertEqual(sorted(v["impact"]), ["DSCT", "FIBI", "LUMI", "MZTF", "POLI"])

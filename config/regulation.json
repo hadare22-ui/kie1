@@ -111,8 +111,10 @@
       "critical raw",
       "nuclear",
       "data cent",
-      "tariff"
-     ]
+      "tariff",
+      "antitrust"
+     ],
+     "pages": 10
     }
    ],
    "queries": [
@@ -130,7 +132,18 @@
     "export control",
     "rare earth",
     "merger control",
-    "gatekeeper"
+    "gatekeeper",
+    "antitrust",
+    "competition (rules|law|policy|investigation)",
+    "\\bmerger",
+    "semiconductor",
+    "data cent",
+    "critical raw",
+    "Digital Services Act",
+    "cybersecurity",
+    "State aid.{0,80}(semiconductor|chip|data cent|cloud|nuclear)",
+    "electricity (grid|market).{0,60}data cent",
+    "nuclear"
    ]
   },
   "il": {
