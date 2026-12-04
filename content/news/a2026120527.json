@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "04.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "NVDA": "-",
+  "AVGO": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) והשחקנים בשרשרת ה-AI, כולל אנבידיה (NVDA) וברודקום (AVGO), מושפעות מהחשש להאטה בביקוש לתשתיות AI.",
+ "k": 2026120527,
+ "macro": "הדיון על התשואה להשקעות האדירות בבינה מלאכותית חוזר למרכז השוק, ומעיב על מניות טכנולוגיה רחבות.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח לפיו OpenAI החמיצה את יעד ההכנסות שלה הוביל לירידות במניות שבבי ה-AI וענקיות התוכנה. מניית מיקרוסופט נסחרת בירידה של 1.98% ביום המסחר האחרון, בזמן שהשוק מחפש סימנים להחזר ההשקעות ב-AI.",
+ "t": [
+  "MSFT",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "חששות מהכנסות OpenAI מטלטלים את מניות ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVG9TTXNMYTBnN0JuQl83Qm1vaHFPaXB5UG9nX012Um9iajY4ZWdSTmticVVKT05uQ2RwWXZSOW16ZjRvZ2lBcmNocmF1NWxUbS03YmVRdmMxV0gzcjAxQ1dkaFBHcTlzYy1ralVIdkp0ZXZ5bkhnV2ZJWTNMMnBUYktyb2ZoZTlVX1J2bTR0RFExdWF0Z3c?oc=5",
+ "auto": true
+}
