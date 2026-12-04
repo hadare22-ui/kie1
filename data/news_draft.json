@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T13:38+02:00",
+  "generated": "2026-12-04T13:57+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2845,
+    "input_tokens": 2837,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3732,
+    "output_tokens": 3830,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2943,
+    "input_tokens": 824,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3857,
+    "output_tokens": 838,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1318,
+    "input_tokens": 893,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1700,
+    "output_tokens": 888,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23324,
+    "input_tokens": 23326,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2022,
+    "output_tokens": 2691,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,11 +68,13 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 4,
-  "items": 374,
+  "errors": [
+   "main item rejected: קורוויב זינקה לאחר שהלוואת 4.3 מיליארד דולר משכה ביקוש חזק ['4.3', '4.3']"
+  ],
+  "rejected": 0,
+  "items": 380,
   "il_items": {
-   "LUMI": 2,
+   "LUMI": 3,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 2,
@@ -89,56 +91,10 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 4,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "תוכנה",
-   "d": "04.12.2026",
-   "eff": {
-    "MSFT": "-"
-   },
-   "impact": "מיקרוסופט (MSFT) נחלשת בגלל לחץ על תוכנות המשרד המבוססות בינה מלאכותית.",
-   "k": 2026120498,
-   "macro": "המשקיעים ממשיכים לבחון מחדש את התשואה הנדרשת מהשקעות בבינה מלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "מניית מיקרוסופט נסחרה בירידה של כ-2% ל-467.11 דולר בעוד השוק עלה, לאחר שהשוק התמקד בלחצים על תוכנות המשרד ובמכירות Copilot.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "מניית מיקרוסופט צונחת כשהשוק עולה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUmJYN2dpOVhseV8tb1puWHpzUlRkN3hsUUMxZ1FxbkZjcHluVER1Rjh0d2NwTXpVdFZYNGpyVzBQUWhYckRkSGtVTUFsa2ZFdlllWFZVT2tKcjFISDAyMUF1MVg1aU9zNjRqQk0yaktWNGxlUUFxdmtwVDF0eWl1TlRJS25GSmhsTVZkcTYwSldKRDhuRjM1NTBSbXJ6cnc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "04.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "GOOG": "-",
-    "NVDA": "-",
-    "AVGO": "-",
-    "ANT": "±"
-   },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), מיקרוסופט (MSFT) ואלפבית (GOOG) נחשפות לחשש מהאטה בביקוש להשקעות AI.",
-   "k": 2026120499,
-   "macro": "הספקות לגבי תשואות ה-AI משפיעים על מדדי המניות הרחבים.",
-   "src": "Investing.com",
-   "sum": "חוזי נאסד״ק ירדו לאחר דיווח שלפיו קצב ההכנסות של OpenAI נעצר, מה שהחזיר חששות מהחזר ההשקעה בבינה מלאכותית.",
-   "t": [
-    "MSFT",
-    "GOOG",
-    "NVDA",
-    "AVGO",
-    "ANT"
-   ],
-   "title": "חוזי נאסד״ק יורדים לאחר דיווח על OpenAI שמעורר ספקות בתשואות ה-AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbkdWWk5vYXpUX1JpMUpLZktmRVhrdW4wTjZrZEFDTXdnMmNVc0pnTXBjMXF6SG0yVkZoWlhUVDdtM0ZsVC1hazBRd0pXRXdKWE9IR0pXQVJ1M1BYWmZYYVZKSVpFZnN1T2J0Y2xfaVhTcGctbHd1dGNfUGVYeHhPRDFtYTcxNlAyeHJfS2owVVFsdFA0TnFMR1l4aGxYWVNuckdTR3pZTmpvN1pKelY0cHZvSVJSU0JCelFGRlNKSHd5Yi1VdVltVDB3?oc=5",
-   "auto": true
-  },
   {
    "cat": "זיכרון",
    "d": "04.12.2026",
@@ -146,37 +102,64 @@
     "MU": "+",
     "SNDK": "+"
    },
-   "impact": "מיקרון (MU) ו-SK hynix נהנות מהמחסור והביקוש לזיכרון AI, וסנדיסק (SNDK) מושפעת מאותו הקשר.",
-   "k": 2026120500,
-   "macro": "זיכרון מתפקד כצוואר בקבוק בתשתיות ה-AI ומשפיע על שרשרת האספקה של השבבים.",
-   "src": "WSJ",
-   "sum": "מנכ״ל מיקרון מעריך כי מחסור הזיכרונות ימשיך עד 2028. מניית מיקרון עלתה ב-5.78% ל-761.10 דולר, ומניית SK hynix זינקה ב-6.88%.",
+   "impact": "מיקרון, SK hynix וסנדיסק (SNDK) נהנות מביקוש הזיכרון ל-AI, שמעלה את הציפיות לרווחיות בענף.",
+   "k": 2026120502,
+   "macro": "הזיכרון הפך לצוואר בקבוק בשרשרת תשתיות ה-AI, ומחירי הזיכרון מוערכים לעלות בשנים הקרובות.",
+   "src": "TIKR.com",
+   "sum": "מניית מיקרון (MU) עלתה ב-5.78% ביום המסחר האחרון ובכ-20% בשבוע, ו-SK hynix (000660) זינקה ב-6.88%. מנכ״ל SK hynix כינה את הזיכרון נכס אסטרטגי, ובמקביל מחסור הזיכרונות צפוי להימשך עד 2027–2028.",
    "t": [
     "MU",
     "SNDK"
    ],
-   "title": "מנכ״ל מיקרון: מחסור הזיכרונות צפוי להימשך עד 2028",
+   "title": "מיקרון ו-SK hynix זינקו בשבוע; המנכ״ל מגדיר זיכרון ״נכס אסטרטגי״",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaFJxNkVKNTZPWUpoSmlsam9jTDFrX184M3lsQTlJZGNmck9aYXZ1MkVwVTYzRXN4R010b1I5amRTdUlmaGRVa19xaU9oVEtPYmJDNng5ZDc1MEE3MlN2b3ZhMEJ2LU5pVTY0VXB6dk15RkZRc1BRUjRnWlFPTnQyZ25OOW0wZGViMHRsZERUN0dyZjhF?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYW1CQ090M0w0OGpfcC1YWVdRQnIta29faFdBZzZGN2NkR0JKZWNwcUpGb0s4Y05BMmlsbjRsc0xoSVJtR2xpU3AxT0daSng3U0hBYkpqTVNDeFR0emN2V2JBbXZTX0g1YmtDLW94d05NSnhySzk3XzcwUk5DNGxtMjI1YW02NXZKbWFjVUdnRnh2VmZlLVo2bHN2Yk9vQWtTaTJWeEdvX1FKRzhY?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
    "eff": {
-    "MRVL": "+"
+    "AVGO": "±",
+    "TSM": "±",
+    "MRVL": "±"
    },
-   "impact": "מרוול (MRVL) נהנית מביקוש לשבבי AI; הדיווח מחזק את הטענה לצמיחה בתחום ה-AI.",
-   "k": 2026120501,
-   "macro": "הביקוש לשבבי תשתית AI ממשיך לתמוך במגזר הסמיקונדקטור.",
-   "src": "Yahoo Finance",
-   "sum": "מרוול דיווחה על רבעון שיא והעלתה תחזית, ומניית החברה עלתה ב-4.89% ל-161.45 דולר לאחר ירידה טרום-מסחר.",
+   "impact": "ברודקום היא מוקד הציפייה בתיק לביקוש שבבי ה-AI, וההתייחסות אליה משפיעה גם על TSM ועל מניות השבבים האחרות.",
+   "k": 2026120503,
+   "macro": "לקראת דוחות החברות הגדולות, השוק מתמקד בשאלה האם הביקוש לשבבי AI ימשיך לצמוח בקצב הנוכחי.",
+   "src": "Investing.com",
+   "sum": "מניית ברודקום (AVGO) נסחרה בירידה לקראת דוחותיה ב-9 בדצמבר, כשהשוק ממתין להערכות לגבי מכירות שבבי AI ברבעון. אופציות מאותתות על תנודה של כ-7% סביב הדוח.",
    "t": [
+    "AVGO",
+    "TSM",
     "MRVL"
    ],
-   "title": "מרוול מוחקת ירידה טרום-מסחר לאחר רבעון שיא",
+   "title": "מניית ברודקום צונחת לפני דוחות הרבעון הרביעי",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9fb2EtenR1TU0zOWg0bVJUa2VSd2dyWjNZLWtZd29CSDVTQjJPWUMzeVNDRWV3TVc1aXNxanludjdOMUpicHlTUjUycnRJczZOX0hZU1RyTkxtNFFNbldVa2dMUHBNUDA1aXRkYjZlSDNoTmVEMEhr?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "04.12.2026",
+   "eff": {
+    "MRVL": "+",
+    "AVGO": "+",
+    "QCOM": "±"
+   },
+   "impact": "מרוול מושפעת מביקוש ה-AI ותשתיות הרשת של מרכזי הנתונים, ולכן מניות כמו ברודקום וקוואלקום נבחנות באותו הקשר.",
+   "k": 2026120504,
+   "macro": "הוצאות ההון של ספקי הענן הגדולים נותרות המנוע המרכזי לביקוש לשבבי AI ולתשתיות.",
+   "src": "Yahoo Finance",
+   "sum": "מניית מרוול (MRVL) עלתה ב-4.89% ביום המסחר האחרון, לאחר שתוצאות הרבעון השלישי הציגו הכנסות שיא ותחזית מעודכנת כלפי מעלה. אנליסטים בוחנים במקביל את עסקת Lumentum ואת תחזיות ההוצאות של ספקי הענן.",
+   "t": [
+    "MRVL",
+    "AVGO",
+    "QCOM"
+   ],
+   "title": "מרוול עולה לאחר תוצאות רבעון שיא ותחזית מעודכנת כלפי מעלה",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNVEwdl9MdzBobk1IdnZhS2hkLWpQLWJrUGttbTE0WnA2WXBsdmppeFlDY19EQXp0NUlNOUdDTVd5R3RXZUFNS3ZXMFJRUk9STm5YbUVqRkMteEVTTWw5R2dWRUpncWFTeDJ2OVM1V1RPejlqb1JZYVViNWNBcERNeUswdWFVS3dpT0pmUHJSUVZNWEJ3OXpHc1VyZ20?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTnFQaDlFOWktTXZ3RHA4UlQyNUtCRTd2czcxa2hyelhzZmNqUHRpa0RFN0ZEODYwV1NQcGFSZzh0NkxMeVo0M2EtUVc2OXgzdzlabzVEN3RGWjY1b2lsSjMxRmJRYXh2blVvb1BaWWtEcUZyMHg4RWV1c1Q0YjZBQmFNRUVNeVphTTdYOGtKa0hMRHQ0TGdkdEp1eTdzU2s?oc=5",
    "auto": true
   }
  ]
