@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-04T02:35+02:00",
+  "generated": "2026-12-04T02:53+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1593,
+    "input_tokens": 1324,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1902,
+    "output_tokens": 1539,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 21659,
+    "input_tokens": 22369,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2408,
+    "output_tokens": 2424,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,110 +38,139 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 379,
-  "main_items": 5,
+  "items": 381,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
+  {
+   "cat": "ענן",
+   "d": "04.12.2026",
+   "eff": {
+    "CRWV": "±"
+   },
+   "impact": "CoreWeave (CRWV) נמצאת במוקד; הירידה משקפת חשש מהערכות מופחתות, בעוד התחזית האופטימית מדגישה פער בין הערכות לשווי הפוטנציאלי.",
+   "k": 2026120470,
+   "macro": "הדיון על תמחור חברות תשתית ה-AI נמשך, והשוק מפריד בין מי שמגיע לתחזיות לבין מי שמתקשה לעמוד בהן.",
+   "src": "Yahoo Finance",
+   "sum": "מניית CoreWeave ירדה ב-27% מתחילת השנה בעקבות הורדות הערכות. עם זאת, אנליסט מקצועי ממשיך לחזות עלייה של 245% למניה.",
+   "t": [
+    "CRWV"
+   ],
+   "title": "CoreWeave צנחה ב-27% מתחילת השנה, אך אנליסט חוזה עדיין עלייה של 245%",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZl85SmR6TUhkMW51TVRyZUhBeHVsaURLaV8xUVZhU3N2UHd1c0gyRldoUy1zLXNJYnpHUVlzSEFueldoUkI5aVhZQjZ3SDhkWFZGRl84NE9BVktrVGpId2h4YUpfdFpHay0xSEkwaFl1VDRqSExMblIyZGxNWHpBNXkteUg1aHRKam52RHRncG9FNVZwN0xnRzV2bTNYMkZHY3BhSA?oc=5",
+   "auto": true
+  },
   {
    "cat": "שבבים",
    "d": "04.12.2026",
    "eff": {
     "AVGO": "±",
-    "NVDA": "±",
-    "TSM": "±"
+    "TSM": "±",
+    "NVDA": "±"
    },
-   "impact": "ברודקום (AVGO) במרכז, וגם אנבידיה (NVDA) ו-TSM מושפעות מהנרטיב סביב ביקוש שבבי ה-AI.",
-   "k": 2026120465,
-   "macro": "מחזור ההשקעות בתשתיות AI ממשיך להזין את ביקוש הסמיקונדקטורים, אך השאלה על קצב ההאטה בהוצאות ההון של ספקי הענן נשארת פתוחה.",
-   "src": "Seeking Alpha",
-   "sum": "ברודקום מתכוננת לפרסום דוחותיה ב-9 בדצמבר, כשהשוק מתמקד בביקוש לשבבי AI. מנתח ב-Seeking Alpha ממליץ להתעלם מרעש הקיצוץ של גוגל ב-TPU ושידרג את דירוגו. המניה נסגרה ב-344.08 דולר, בעליה של 1.09%.",
+   "impact": "ברודקום (AVGO) נמצאת בקדמת הדיון לפני הדוחות; המשקיעים צופים בביקוש לשבבי AI, והתגובה עשויה להשפיע גם על מניות שבבים אחרות בתיק כמו TSM ו-NVDA.",
+   "k": 2026120471,
+   "macro": "לקראת סוף השנה, הדוחות של חברות השבבים הגדולות הופכים לנקודת מבחן מרכזית לקצב הוצאות ה-AI בענף.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום (AVGO) מתכוננת לפרסום דוחותיה ב-9 בדצמבר, כשהשוק מתמקד בביקוש לשבבי AI. המניה עלתה ב-1.09% ביום המסחר האחרון, ל-344.08 דולר.",
    "t": [
     "AVGO",
-    "NVDA",
-    "TSM"
+    "TSM",
+    "NVDA"
    ],
    "title": "ברודקום לקראת דוחות הרבעון הרביעי: הביקוש לשבבי AI במוקד",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb0pSUHFJTVZjSi1yOEZQakEtT19mOFBGcm5zcU50SFR0S1czOHl3ZWVzYlg3bnlydlYtOTk1SVJweVNSTnZxb3FabDlJVTJHdWJQM0RVN2ZxNjh1MzhkSTBocVBKaDFRWDFmcng2aXlLZjJJcTBzVnBDbXVoRG9HbGFaNUxvY1JwQk1veW9vUmJlV2s?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORVBIZC1iTlp2YlgzU21MMEJrVnpKRzU4cF9vN1J1TGpsZW9nUkdTb0VkQnViVUh6bnFOejcxSEJRZHpreEQ5SERxZGlNV1JKZ21wZTExd1NyUDc1NjlrcXJ6bUhVM0RzcnpxSWw4akxMTHBYQzZZaldhbWY2WU1laG14Rk5ydzdBcjhmSW1IMXdMMEdvMlVTdDBrNXJ6WnVSa3dJ?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "אנרגיה",
    "d": "04.12.2026",
    "eff": {
-    "NVDA": "+"
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "±"
    },
-   "impact": "אנבידיה (NVDA) מרחיבה את נוכחותה בישראל, מהלך שעשוי לחזק את שרשרת הערך המקומית ולהעמיק את הקשר למגזר ההייטק הישראלי.",
-   "k": 2026120466,
-   "macro": "הפעילות הגלובלית של ענקיות השבבים בישראל ממשיכה להתרחב, על רקע התחרות על כישרונות ותשתיות מחקר ופיתוח.",
-   "src": "גלובס",
-   "sum": "מהנדס בכיר שעומד מאחורי השקעת הענק של אנבידיה בישראל אומר כי לישראל יש את כל התשתיות הנדרשות. המניה נסגרה ב-150.57 דולר, בירידה קלה של 0.76%.",
+   "impact": "Bloom Energy (BE) נהנית מהתעניינות חזקה; המהלך מתיישב עם הדיון הרחב על אספקת חשמל למרכזי נתונים של AI, שמשפיע גם על CEG ו-VRT.",
+   "k": 2026120472,
+   "macro": "ביקוש החשמל מתשתיות AI הופך את פתרונות האנרגיה לנושא מרכזי בשוק.",
+   "src": "The Motley Fool",
+   "sum": "מניית Bloom Energy (BE) זינקה ביותר מ-30% בתוך יומיים. המניה עלתה ב-0.62% ביום האחרון ל-227.18 דולר.",
    "t": [
-    "NVDA"
+    "BE",
+    "CEG",
+    "VRT"
    ],
-   "title": "אנבידיה משקיעה בישראל: המהנדס מאחורי ההשקעה מדבר",
+   "title": "מניית Bloom Energy זינקה ביותר מ-30% תוך יומיים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jV0JRLTY2UFZCcWhYSV92UDVBV093cEhESmdNVzVKTFNCaUVUazB3dV80S2owN3N5QkJhTDFUbEkxcUVjOFBQbUVCd3BQYk1xU2EtbXgzWnJQTGR3NjJ4SmVVZGwybVFq?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תשתיות",
-   "d": "04.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון (AMZN) מרחיבה את תשתית הלוויינים שלה, מהלך שמחזק את מעמדה בתחום האינטרנט הלווייני.",
-   "k": 2026120467,
-   "macro": "התחרות בשוק האינטרנט הלווייני מתחממת, וענקיות הטכנולוגיה מבטיחות תשתיות שיגור משלהן.",
-   "src": "Reuters",
-   "sum": "אמזון הודיעה על רכישת 120 שיגורי רקטות מ-Blue Origin של ג'ף בזוס, לצורך פריסת לוויני אינטרנט משודרגים. המניה נסגרה ב-258.78 דולר, בירידה של 1.41%.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "אמזון תרכוש 120 שיגורי רקטות מ-Blue Origin ללוויני אינטרנט",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONzh0cTRZMjJBazBHYjFadzk5Uzh1dS1VcHM4bVhUVmw0MVdDSTFhdElkWHpwYUpQWkhGY2ZCOFdoMEkxbUlHb0dUVS14ZFNDSGZtQ21MUTRRM0J2WEZKMmJZSFBuYTJIdXY5X0lOMkhSMFFkdWhwRGNFdDJ2bFdiRERNOEFhV2JHLUlwQjdjX04xek1KVDg4VV9hMi0tWGpsSGVaUXdaX0FDZ2kzdzhtelpPNzlYZUFFTHp3RF9ON1NXWUVwSkJkNlpwMUpWRzg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNLUNobDFQcjdLOVZqUFJDLTdZTWd6UTM5Sk5LWlJfZW1MVFpybDl3d1B1cEpoNXF0dVJnOEhWVzhZMDdQRFhlWEZqZ2xUTVBLZHBWb3VoUzFjbzNtVjlGZW5pMHNyVWpkTFF5MlplbDRxeXRLUGpxdnJ5OURjblNMX2h6Ul9hR1lvMDZaRGZ2aTVTMUN0NGtTRVF4RHlUMmFycEg0aFR0SmswelVxa1o1TmVrZzdnczZxY1dWVVNnbExfaHc?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "04.12.2026",
    "eff": {
+    "SNDK": "+",
     "MU": "+",
-    "SNDK": "+"
+    "000660": "+"
    },
-   "impact": "מיקרון (MU), SK hynix (000660) וסנדיסק (SNDK) מושפעות מביקוש הזיכרון לבינה מלאכותית, וסנדיסק זינקה ב-15.34% ביום המסחר האחרון.",
-   "k": 2026120468,
-   "macro": "הביקוש לזיכרון מתקדם נתמך ממחזור ה-AI, אך מחירי הספוט של פלאש נמצאים בירידה, מה שמשאיר שאלות פתוחות על הרווחיות בטווח הקצר.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון זינקה ב-20% בשבוע וסק הייניקס ב-18%, לאחר שמנכ\"ל החברה כינה זיכרון \"נכס אסטרטגי\". מיקרון נסגרה ב-761.10 דולר (+5.78% ביום), וסק הייניקס ב-140.42 (+6.88%).",
+   "impact": "SanDisk (SNDK) ומיקרון (MU) ו-SK hynix (000660) נהנות מהביקוש לזיכרון AI; הזינוק בא על רקע מחזור זיכרון חזק בענף.",
+   "k": 2026120473,
+   "macro": "שבבי הזיכרון הפכו לאחד ממוקדי הצמיחה של שוק הבינה המלאכותית, עם השפעה ענפית רחבה.",
+   "src": "Investing.com",
+   "sum": "מניית SanDisk (SNDK) זינקה ב-15.34% ביום המסחר האחרון, ל-101.12 דולר, בעקבות ביקוש לזיכרון AI. מניות שבבי הזיכרון בכלל עלו במקביל.",
    "t": [
+    "SNDK",
     "MU",
-    "SNDK"
+    "000660"
    ],
-   "title": "מיקרון ו-SK hynix זינקו בשבוע: המנכ\"ל מכנה זיכרון \"נכס אסטרטגי\"",
+   "title": "מדוע מניית SanDisk מזנקת? ביקוש לזיכרון AI מוביל את העלייה",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZ0NfUDJGdDhyX1FqQjVTT2R1NVZFdnNlaGNvZmk3OTI3SDFJMWh0Zlo2RHNEUFVBMmNqMGxzeVlWOGpGTENqYTJ0OHBhdmNfbnotS1J2R0tHdGdJZjFVMldEYUt3UnVhS2J0SVBFYV91N0w4S0xkWjdFSGk0QmVPNGxadjc4S25fMGVFSTRQeGFHQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRjlWSXoxNFpzYlNtTXViSWxzU2xhSE5nS0ZRejhheDNFZ2M1ZnZWcVRRMHFUS2dFN05IZkJKVEV0NnpZZGd1bXVGNTh6ckI5c3V6TzBuYU9PcEpNOHZyUkxoRDh2cG9mSnJGUThRbDIzYTltOGt3VlFwa25MM0V2TkhqdjB2d0JoSjRjczI2Ums1RWhWSktBY19JNkg?oc=5",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "בינה מלאכותית",
    "d": "04.12.2026",
    "eff": {
-    "HOOD": "±"
+    "ANT": "+"
    },
-   "impact": "רובינהוד (HOOD) נסחרת בירידה למרות הנתונים החזקים, מה שמעיד על רגישות השוק לתחזיות ולא רק לתוצאות הרבעון.",
-   "k": 2026120469,
-   "macro": "שוקי ההון הקמעונאיים נשארים פעילים, אך הערכות השוק למניות הפינטק מתחלפות במהירות.",
-   "src": "Investing.com",
-   "sum": "למרות דוח שעלה על הציפיות עם שיא בהפקדות נטו חדשות והכנסות, מניית רובינהוד ירדה ב-2.94% לרמה של 73.20 דולר.",
+   "impact": "אנתרופיק (ANT) נסחרת כעת מעל מחיר הפתיחה שלה; המניה מציגה ביקוש חזק בשוק ה-AI, והתנועה נוגעת ישירות לתיק.",
+   "k": 2026120474,
+   "macro": "שוק מניות חברות ה-AI החדשות ממשיך למשוך תשומת לב, בעוד המשקיעים מחפשים הוכחות להכנסות ממודלי השפה.",
+   "src": "CNBC",
+   "sum": "מניית אנתרופיק (ANT) עלתה ב-8.28% ביום המסחר האחרון, ל-121.04 דולר, ונסגרה מעל מחיר הפתיחה של 111.50 דולר.",
    "t": [
-    "HOOD"
+    "ANT"
    ],
-   "title": "מניית רובינהוד נסחרת בירידה לאחר דוחות חזקים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSlF3R2NzWGk5OHpzVzNyR08tRkZkOW9yRkFiSkZpeGZZR0MxQW5MYlFFcVBuMUdWa095LXQzY2xBdm9SWVRIWk5sb1YtMW5qekZzU0ZCbEtzemFycmZuMDNxRjRtdlh4bXZMSW1KUHNodHQxakYzcGxyYUpPdEN6blZGT09Vc0NHY2lYZHdwbU9KMmlXZVZHUWxlNElHWjFyOG1iN0dqUFh1UQ?oc=5",
+   "title": "אנתרופיק נסגרה מעל מחיר הפתיחה שלה לאחר עלייה של 8%",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSzUtX21rVVl4VnVZUENiLTRBRFdBZHV1dG1OZHVvR0NtRlduMy1iek1oQU9YeXZqQWFHRWJUSmNUbnJ4LTFWWFd6dXpkTEpNMVpLaUlDYnFyMS1vclRySlZvNGV4UFdIN0ZURWR1RmdESFpIbVdueVBtZ0Jra2VqTlpPYUVBX2N4azY3UnNWa3ZacmFuRmkySFZNbl9fVy1B0gGmAUFVX3lxTE9jZHVnaXlFNlV3WnhzNmZsaFp1RTVNOU85SHBMNklnX2JuZWx2OFNUdXRmTXhDR1YzVFc2RW4zYXdBS1FESzNBODhPZlJnWGRwcklic0tFeXVNNnhJR0tpSmZxV1FEekhnNHFWUlpFc0I0VFlJUzRHeXc5MDlkTEhGcjExSXk5T2pBVFdIeDl0MWgzMzRBb21IVFZZUlotelYya01UV3c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "04.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "±",
+    "AVGO": "±"
+   },
+   "impact": "אנבידיה (NVDA) נמצאת בלב הביקורת הפוליטית; הלחץ הרגולטורי עשוי להשפיע על המניה ועל חברות שבבים נוספות שקשורות לייצוא לסין, כמו TSM וAVGO.",
+   "k": 2026120475,
+   "macro": "הביקורת על שבבי ה-AI משתלבת במתח הגאופוליטי בין ארה\"ב לסין, ובחקירות בנושא הברחת שבבים.",
+   "src": "Reuters",
+   "sum": "מנכ\"ל אנבידיה ג'נסן הואנג נחקר על ידי סנטורים אמריקאים. במקביל, הסנטורית וורן כינתה את בעלות טראמפ במניית אנבידיה \"שערורייה שחיתותית גדולה\". המניה ירדה ב-0.76% ביום האחרון ל-150.57 דולר.",
+   "t": [
+    "NVDA",
+    "TSM",
+    "AVGO"
+   ],
+   "title": "סנטורים אמריקאים חקרו את מנכ\"ל אנבידיה ג'נסן הואנג",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV0padkNUZEIwMTM1djFYeUYwTGEwRE9GbHV3NElHbEM1cUhQZkpZQ25OWUEzYkFGXzItYndkTWlPSDF6UmZ4TUpOQWZ0SkRISGxRQlIwRnpNUFVLeUN0MDlHVnNuLTBoRzFRay1CME5QNmIyeV9PVmNTNm1lYUo4Rk5ITkQ2NW1CaGVQRHBxNjJkT0tNX05qU1NINEFaWTlJSERjcDc3RG1Ydw?oc=5",
    "auto": true
   }
  ]

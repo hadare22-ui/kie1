@@ -1,0 +1,23 @@
+{
+ "cat": "ביטחון",
+ "d": "04.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "AVGO": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת בלב הביקורת הפוליטית; הלחץ הרגולטורי עשוי להשפיע על המניה ועל חברות שבבים נוספות שקשורות לייצוא לסין, כמו TSM וAVGO.",
+ "k": 2026120475,
+ "macro": "הביקורת על שבבי ה-AI משתלבת במתח הגאופוליטי בין ארה\"ב לסין, ובחקירות בנושא הברחת שבבים.",
+ "src": "Reuters",
+ "sum": "מנכ\"ל אנבידיה ג'נסן הואנג נחקר על ידי סנטורים אמריקאים. במקביל, הסנטורית וורן כינתה את בעלות טראמפ במניית אנבידיה \"שערורייה שחיתותית גדולה\". המניה ירדה ב-0.76% ביום האחרון ל-150.57 דולר.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO"
+ ],
+ "title": "סנטורים אמריקאים חקרו את מנכ\"ל אנבידיה ג'נסן הואנג",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV0padkNUZEIwMTM1djFYeUYwTGEwRE9GbHV3NElHbEM1cUhQZkpZQ25OWUEzYkFGXzItYndkTWlPSDF6UmZ4TUpOQWZ0SkRISGxRQlIwRnpNUFVLeUN0MDlHVnNuLTBoRzFRay1CME5QNmIyeV9PVmNTNm1lYUo4Rk5ITkQ2NW1CaGVQRHBxNjJkT0tNX05qU1NINEFaWTlJSERjcDc3RG1Ydw?oc=5",
+ "auto": true
+}
