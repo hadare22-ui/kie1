@@ -1,0 +1,21 @@
+{
+ "cat": "אנרגיה",
+ "d": "05.12.2026",
+ "eff": {
+  "CEG": "+",
+  "BE": "+"
+ },
+ "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) נתפסות כחלק מהמגמה של אספקת חשמל לתשתיות AI.",
+ "k": 2026120612,
+ "macro": "ביקוש החשמל ממרכזי הנתונים הופך לנושא מרכזי בשוק האנרגיה והתשתיות.",
+ "src": "The Motley Fool",
+ "sum": "מאמר מציג את המודל של יצרנית חשמל שמוכרת חשמל ישירות למרכזי נתונים של בינה מלאכותית, ואת הסיכון הכרוך בכך.",
+ "t": [
+  "CEG",
+  "BE"
+ ],
+ "title": "קונסטליישן אנרג'י: מכירת חשמל ישירות למרכזי נתונים של AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWE5KS3NpV3d0OVJ1SHlhZFdjaVNmRmprakdZY2pEZlZMdzl4WFA1WlpkNmR3d2Rna25HRlEyQXc5NHg5NVJtUVZZcnhHU2U5LXpGUzNFZVNLRHZBeUJ5X1JDUU82WFRJLS1UakJIM0RYN0xTVG5QRDlIeUhCZkMteEtweGI4NDNFNHVqaW5IbmZzczN2NGJOMkltNElhdlpvUHpoLVZiQ0xMSk9BVHZvRkM1RWlnTG1lOVZ1Qk9kWFRZZw?oc=5",
+ "auto": true
+}

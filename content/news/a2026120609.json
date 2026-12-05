@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "05.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "±",
+  "000660": "±"
+ },
+ "impact": "מיקרון (MU) נמצאת במרכז הירידה; מניות זיכרון נוספות בתיק כמו SanDisk (SNDK) ו-SK hynix (000660) נסחרות באותו סקטור.",
+ "k": 2026120609,
+ "macro": "מניות השבבים נסחרות בתנודתיות לנוכח חששות סביב הביקוש לתשתיות AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניית מיקרון נסחרה בירידה ביום שישי, בהמשך לתנודתיות שאפיינה את מניות הזיכרון בתקופה האחרונה.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מניית מיקרון ירדה ביום שישי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcndFTzlrWFJxYndadkROdjhPWWdNSUdhQ3hXZlNDdDE1bGI2MmtTRXlOcTdwVmd1V1lQWXZrTkpoamZYRmh6bC11bXlaSHhPUFFqQTYta0pJYzJwVmh4aHpBSTlYNGNfREM0R1UzRWplYnlBYl9URjJKd3Q3VXJzMVowSUdMZ1BLUUxUeXhHLXNqZ2l1?oc=5",
+ "auto": true
+}
