@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "05.12.2026",
+ "eff": {
+  "MU": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרון ו-SK hynix מושפעות מהחולשה בשוק שבבי הזיכרון הקוריאני ומהחשש מהכנסות OpenAI.",
+ "k": 2026120594,
+ "macro": "החשש מהכנסות חברות ה-AI מעביר לחץ לכל שרשרת הערך של הזיכרון בדרום-מזרח אסיה.",
+ "src": "TradingView",
+ "sum": "מניות סמסונג אלקטרוניקס ירדו ב-6.07% כשמדד הקוספי התהפך בעקבות דיווח על OpenAI. ב-SK hynix נרשמה ירידה של 5.77%.",
+ "t": [
+  "MU",
+  "000660"
+ ],
+ "title": "מניות סמסונג יורדות כשהקוספי מתהפך בעקבות דיווח על OpenAI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVW5vc2pfQ2JpNF9zbHh6aWd0bDhROXBjSU11T0ZhMnVndDIwYnRISV9fRzNBZnhITDVHZGNJUGpabE55djI4TnQ2a1l6QUx2WE9LVmVzeDAwcnN0Y0FSREdvT0JLV0FTckE3aTZmWUN5dFdIeVBwQ3lHMllqZFc3SEJFSUR5aHBLWm1teE5VQmlHOGpxcGV3VFE5RkhjTWpadFlUblA5a3NpZGt0Q1ZKbUJKbGw1RXF6UHNyZHJaSFYxZWlqeklLcGNGdw?oc=5",
+ "auto": true
+}

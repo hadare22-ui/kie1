@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "SNDK": "+",
+  "000660": "+"
+ },
+ "impact": "SK hynix וסנדיסק עשויות להפיק תועלת מביקוש לזיכרון AI, בעוד AMZN מחזקת את יכולתה בשבבים פנימיים.",
+ "k": 2026120597,
+ "macro": "ענקיות הענן מפתחות שבבים פנימיים ומחפשות ספקי זיכרון מגוונים, תחרות שמשנה את שרשרת האספקה.",
+ "src": "TradingView",
+ "sum": "לפי דיווחים, אמזון שוקלת לעבוד עם סמסונג ו-SK hynix לייצור שבב ה-Trainium4 שלה. מדובר בבחינה ראשונית ולא בהחלטה סופית.",
+ "t": [
+  "AMZN",
+  "SNDK",
+  "000660"
+ ],
+ "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZDd2MUJ1dFZUMUJaVnJMY3p4TDdpRXJyRlVLWkxkQUpHMm04Rm1CNGdaSWQwUHZVQ2ZrMmlTbkVlcE96ZzE4cmZNNDJMUnU1a2VaOENyT2R4c0lUcGY4eGhVUlZhZ3Z3U2c5RkVwaU82aUZhNDBtdElQUTNHTXU3bjR6N3pSMEZQbE1BWU5BT1Y3SzluMmN0SE1LUlFZNHVJWmxxODlEdXZVWERxTHRvTHpWeVVXUHVmTnNGM2lra2VsVFZFVy1rdjI3SFE1bTlJY2xFRFRTUXNybkNDWjZvMGVTZVNWUV8zcHJobGFld2ZGeFptM2NFMw?oc=5",
+ "auto": true
+}
