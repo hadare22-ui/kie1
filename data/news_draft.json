@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-05T09:24+02:00",
+  "generated": "2026-12-05T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1625,
+    "input_tokens": 2840,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1937,
+    "output_tokens": 3658,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24413,
+    "input_tokens": 2305,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2374,
+    "output_tokens": 3437,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24940,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1386,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,156 +53,95 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items": 375,
+  "rejected": 1,
+  "items": 376,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 1,
+   "MZTF": 0,
    "FIBI": 1,
    "HARL": 3,
-   "PHOE": 1,
+   "PHOE": 0,
    "CLIS": 6,
    "MGDL": 6,
    "TASE": 1,
    "ESLT": 6,
    "NICE": 0,
-   "TEVA": 1,
+   "TEVA": 0,
    "ICL": 0,
-   "AZRG": 2,
+   "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "ענן",
    "d": "05.12.2026",
    "eff": {
-    "MSFT": "-",
-    "AMZN": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "מיקרוסופט עצמה נפגעת ישירות מהלחץ על תוכנות המשרד והתקלה; גם אמזון, שמציגה פתרון משרדי מבוסס AI, נתפסת כמתחרה חדשה.",
-   "k": 2026120556,
-   "macro": "הירידה מתרחשת בהקשר של חשש רחב יותר מכלכלת ה-AI שמכביד על מניות הטכנולוגיה בוול סטריט.",
-   "src": "Barron's",
-   "sum": "מניית מיקרוסופט, שעד כה נמנעה ממכירות הבינה המלאכותית, נסחרת כעת בירידה של 3.66% ביום המסחר. הכותרות מציינות לחץ על תוכנות המשרד מבוססות ה-AI ותקלת Outlook.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) נחשפות לשאלה האם תנאי המימון הזמינים להן נשארים נוחים, בזמן שהמניות שלהן נחלשו בחדות.",
+   "k": 2026120562,
+   "macro": "השאלה על יכולת הגיוס של חברות התשתית בתחום ה-AI ממשיכה להשפיע על ההערכות לשוק הבינה המלאכותית כולו.",
+   "src": "Bloomberg.com",
+   "sum": "דיווח Bloomberg מצביע על כך שמשקיעים ממשיכים לממן עסקאות חוב הקשורות לשבבים, אך ההיענות אינה מתורגמת בהכרח לגיוס הון עבור החברה עצמה. המניה ירדה ב-12.23% ביום המסחר האחרון ל-47.94 דולר.",
    "t": [
-    "MSFT",
-    "AMZN"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מניית מיקרוסופט איבדה את עמידותה וירדה עם השוק בתנודות ה-AI",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVTB2cGJnLXZTOWJZX2RESW1uenhHWERmOXV2Nl81RWU4V0U0T1RLeC05NFFsZGVOUDVsWVdfY2s0c0RPWS1UbW5mdmtjM0VfeDFqYW5qSEJ5X2pNWm1mQ3JxR19UV2p5M29KcEZUOXMtWUx0MTIzbmk2Rl9lcUhBam0wbnNYYUVuOUdj?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "05.12.2026",
-   "eff": {
-    "ANT": "±",
-    "NVDA": "±"
-   },
-   "impact": "אנתרופיק, שמניתה עלתה ב-4.10% היום, קשורה ישירות לדיון על הגנת מודלי AI; הכותרות ממחישות גם את הרגישות הרגולטורית שמשפיעה על אנבידיה וחברות השבבים.",
-   "k": 2026120557,
-   "macro": "הדיון הרגולטורי על בקרות בשבבים ובמודלים לסין ממשיך להתחזק בקונגרס האמריקאי.",
-   "src": "ביזפורטל",
-   "sum": "דיווח בביזפורטל מעלה את השאלה האם סין יכולה לגנוב את המודלים המתקדמים בעולם, בהקשר של המרוץ לבינה מלאכותית.",
-   "t": [
-    "ANT",
-    "NVDA"
-   ],
-   "title": "חשש מדליפת מודלי AI מתקדמים לסין מעלה שאלות על יתרון ארה״ב",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9XaVhzOWd1ZVNZc3RjbEIyRThOanktWGdsVWJCVlVTMFEzWWE0bHVha2NkRVIzbWJzQURmQW41YURoWHpueDE0NmwybzBoVlp3RHY1by1mVHR2ZEprZVFSV3NCQ3AtRHRUT0xNZHc1S0g?oc=5",
+   "title": "השווקים פתוחים לעסקאות חוב בשבבים, אך לא בהכרח לקורוויב עצמה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT0YxUlBTTkZBZTFMekJGT013d0s1amFtVW9MVFRqcFhRWTdjdnRFVTBqWWxIUk4xelFiY2RHYlJ1a2tPclNsRFNIYkdIWWpBOG5LcjJ2N2FPWXQxNjQwcnR1SHZCT3ZORUtpX1VrcFlmcTd4NDVaYnJfSFZLZ2dKV2dVWXhLV1pDVllod2V0TWJGVXM2X1JEQTZyZnNkVFFobl9mVDhoQWxSQ2VyMTVjdnVwOA?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "05.12.2026",
    "eff": {
-    "AVGO": "±",
+    "AVGO": "-",
     "NVDA": "-",
-    "TSM": "-"
+    "TSM": "-",
+    "MU": "-"
    },
-   "impact": "ברודקום עצמה היא המושפעת המרכזית; מניות שבבי ה-AI האחרות, כמו אנבידיה וטי-אס-אם-סי, נחבטות באותו גל מכירות.",
-   "k": 2026120558,
-   "macro": "הציפייה לדוחות מתרחשת על רקע חשש מהכנסות OpenAI שמכביד על כלל סקטור שבבי ה-AI.",
-   "src": "Seeking Alpha",
-   "sum": "ברודקום צפויה לפרסם דוחות ב-9 בדצמבר, והמשקיעים מתמקדים בביקוש לשבבי AI ובתזרים המזומנים. מניית החברה נסחרת היום בירידה של 7.82%.",
+   "impact": "ברודקום (AVGO) נחשפת ישירות לביקוש לשבבי AI, והירידה מדגימה את רגישות המניה לאותות על ביקוש מצד לקוחות ה-AI הגדולים.",
+   "k": 2026120563,
+   "macro": "חששות מהכנסות חברות ה-AI הפרטיות מעלים שאלות על בר-קיימא של ההשקעות בשבבים בכלל.",
+   "src": "Yahoo Finance",
+   "sum": "מניית ברודקום ירדה לאחר דיווח על הכנסות OpenAI שפגע במניות שבבי ה-AI, וזאת לאחר שמייקל וילסון הוסיף אותה לרשימת הקנייה של מורגן סטנלי. המניה ירדה ב-7.82% ביום המסחר האחרון ל-317.18 דולר.",
    "t": [
     "AVGO",
     "NVDA",
-    "TSM"
+    "TSM",
+    "MU"
    ],
-   "title": "ברודקום לקראת דוחות הרבעון הרביעי ב-9 בדצמבר; ביקוש לשבבי AI במוקד",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbl9KNHYzaFVrWWlrRkpUeTZubDgyLWdqTnRiUVBNMjk4SFRuUmVzNVhrUGszV3g1dnVfQ2FkSVF2RzRtNUx5QjM2a0Q2MElHR3RHMjE0R18xZnQ2THhoX2RENExxbGJLMW1XOVBxUEJKV3RQLXlIQmZmYTg3TU1saXBNaUdWeTIwdTZaNWl4ajhVQ0Q2bTlFeW5B?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "05.12.2026",
-   "eff": {
-    "000660": "-",
-    "MU": "-",
-    "SNDK": "±"
-   },
-   "impact": "אס-קיי הייניקס ומיקרון נפגעות מהדיווח ומהירידה בתוכנית המפעל; סנדיסק, שעלתה ב-1.33%, מציגה תנועה מנוגדת חלקית.",
-   "k": 2026120559,
-   "macro": "הדיון על יציבות ביקוש ה-AI משפיע על כלל שוק הזיכרון, שנהנה עד כה ממחסור מתמשך.",
-   "src": "Yahoo Finance",
-   "sum": "מניות SK hynix צנחו ב-5.77% ביום המסחר, לאחר עלייה מוקדמת, בעקבות דיווח על הכנסות OpenAI. מניית מיקרון ירדה ב-4.47%, ואס-קיי הייניקס ביטלה תוכנית למפעל שבבים בניו יורק בהשקעה של כ-45 מיליארד דולר.",
-   "t": [
-    "000660",
-    "MU",
-    "SNDK"
-   ],
-   "title": "מניות שבבי הזיכרון נסחרות בתנודתיות לנוכח דיווחים על הכנסות OpenAI",
+   "title": "ברודקום נפלה ב-5% בעקבות דיווח על הכנסות OpenAI שפוגע בשבבי ה-AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaHcwV21GM09QTEZWVFJZS0VxMGRlUGhSTUxzVU9iTWcxQzVJYjNsbzFqNmp3MmlEMUZQd1pyM2l4VGxkei0yY2s4a1lqbW03Y3V4a1NzWEN6Q2FqdVNsS00tRXdKYTRmY3FEbnpONGtqbzAySnVJcW81WHJ6N1lXZGFIaVdHYTVoZ0RYNnN4dm4?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZmR1bF9KM3BBSXExRzJUcklmZ3dXRmdZRk1MZl9EdExXbmVNOFExYy01TVVuNDNBbHBLdENrX2NHVUtvaWRBRFpta3BkVm4zalYzQWQ3a2cxMzRMTWNxWlpzRmJ3TTVvNERUOFg1VmVfQzRMb3dfSnh2SWljcUhHaW5YZEUzRHVtYm5Da2hFY0pmX2poMmp1YTBla2pJeTZ4Unc?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "פינטק",
    "d": "05.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
+    "HOOD": "±",
+    "SOFI": "±"
    },
-   "impact": "קורוויב ונביוס הן המושפעות המרכזיות; הירידה בהן משפיעה על הערכת מניות ה-AI בתיק בכלל.",
-   "k": 2026120560,
-   "macro": "הדיון על כלכלת ה-AI והיכולת לממן השקעות בתשתיות מכביד על מניות הענן החדשות.",
-   "src": "Seeking Alpha",
-   "sum": "מניית קורוויב ירדה ב-12.23% ומניית נביוס ב-11.49% ביום המסחר. הכותרות מייחסות את הירידה לחשש מהכנסות OpenAI ולמכירות המוניות במגזר הניאו-ענן.",
+   "impact": "רובינהוד (HOOD) מושפעת מהשילוב בין נתוני לקוחות חיוביים לבין תנודתיות בשוק הקריפטו, שמשפיעה על תמחור המניה.",
+   "k": 2026120564,
+   "macro": "שוק הקריפטו והשוק הפיננסי הקמעונאי ממשיכים להיות רגישים למצב הרוח הכללי במניות הטכנולוגיה.",
+   "src": "TradingView",
+   "sum": "רובינהוד דיווחה על שיא בהפקדות נטו, אך המניה נסחרה בירידה לאחר שצמצמה ירידה מוקדמת של 11% שנבעה מהקריפטו. המניה ירדה ב-5.66% ביום המסחר האחרון ל-69.06 דולר.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "HOOD",
+    "SOFI"
    ],
-   "title": "מניות ענן ה-AI הניאו-ענן צנחו: קורוויב ונביוס בירידות חדות",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE03WTZsVWV6aFZoaklicGJmQWZNVWpaUXhQTUFrR0MtbktrVzZMampNWGp2ZmZqNUlobk9NZXFpejhmcGxadUFqeVRNMmtCYlJpcC0tZ0MtckNocXpwa25WWXZkS3libkZRMVFXSXQwR0JhalFlbnp6c2V6TEJBUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מדדים",
-   "d": "05.12.2026",
-   "eff": {
-    "ANT": "+"
-   },
-   "impact": "אנתרופיק עצמה נהנית מהצירוף למדד; לתיק הכללי ההשלכה מוגבלת, אך הכניסה משקפת את מעמדה בסקטור ה-AI.",
-   "k": 2026120561,
-   "macro": "כניסת חברות AI חדשות למדדים מרכזיים מדגישה את משקל הבינה המלאכותית בשוק האמריקאי.",
-   "src": "ביזפורטל",
-   "sum": "מניית אנתרופיק תצטרף למדד נאסד״ק 100 ב-21 בדצמבר בהליך מהיר, ונסחרת היום בעלייה של 4.10%.",
-   "t": [
-    "ANT"
-   ],
-   "title": "אנתרופיק תצטרף למדד נאסד״ק 100 בתוך פחות מחודש וחצי מההנפקה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9IMW5aRmdpYVZZVjFhY0VRbnc4NjlfWWQzN01vOTEtY1YwWjZnTUFrcjQ2ZmxuVkhQZUVrZ0Z3VlU4bWFtbUdwMWQ3X2hZbC1UR2VIRUhGZ0xJWXRSNEVmQnlJckpCa3BBdXhpQQ?oc=5",
+   "title": "מניית רובינהוד נפלה ב-4.51% למרות שיא בהפקדות נטו",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZkNOVlctQVFlY0RkazFfcjdnNm5uQXNmREhnNS1wRlVJeE1MSk9JRWlhU004WXdGX21VWTVhUExURHlmNGVlQzBTdkJDVWc2dDRsRnhTZl9zN2hFdUtsVG9UQkVQY1o4T3lDMVA0UGkzNkpLeEs2b05QR0Zra1VYQ3pUYUVlZEx3a0w2bTdKMHdmRFA4ZmpSVjV3blo5eEFHNUdpQVdzRENvMUFSWFNhQlhRYkw2TWszUzBFX3ZhcjgyVnBBN3Q0dExR?oc=5",
    "auto": true
   }
  ]
