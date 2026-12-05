@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב ונביוס הן המושפעות המרכזיות; הירידה בהן משפיעה על הערכת מניות ה-AI בתיק בכלל.",
+ "k": 2026120560,
+ "macro": "הדיון על כלכלת ה-AI והיכולת לממן השקעות בתשתיות מכביד על מניות הענן החדשות.",
+ "src": "Seeking Alpha",
+ "sum": "מניית קורוויב ירדה ב-12.23% ומניית נביוס ב-11.49% ביום המסחר. הכותרות מייחסות את הירידה לחשש מהכנסות OpenAI ולמכירות המוניות במגזר הניאו-ענן.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניות ענן ה-AI הניאו-ענן צנחו: קורוויב ונביוס בירידות חדות",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE03WTZsVWV6aFZoaklicGJmQWZNVWpaUXhQTUFrR0MtbktrVzZMampNWGp2ZmZqNUlobk9NZXFpejhmcGxadUFqeVRNMmtCYlJpcC0tZ0MtckNocXpwa25WWXZkS3libkZRMVFXSXQwR0JhalFlbnp6c2V6TEJBUQ?oc=5",
+ "auto": true
+}

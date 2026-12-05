@@ -1,0 +1,21 @@
+{
+ "cat": "ביטחון",
+ "d": "05.12.2026",
+ "eff": {
+  "ANT": "±",
+  "NVDA": "±"
+ },
+ "impact": "אנתרופיק, שמניתה עלתה ב-4.10% היום, קשורה ישירות לדיון על הגנת מודלי AI; הכותרות ממחישות גם את הרגישות הרגולטורית שמשפיעה על אנבידיה וחברות השבבים.",
+ "k": 2026120557,
+ "macro": "הדיון הרגולטורי על בקרות בשבבים ובמודלים לסין ממשיך להתחזק בקונגרס האמריקאי.",
+ "src": "ביזפורטל",
+ "sum": "דיווח בביזפורטל מעלה את השאלה האם סין יכולה לגנוב את המודלים המתקדמים בעולם, בהקשר של המרוץ לבינה מלאכותית.",
+ "t": [
+  "ANT",
+  "NVDA"
+ ],
+ "title": "חשש מדליפת מודלי AI מתקדמים לסין מעלה שאלות על יתרון ארה״ב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9XaVhzOWd1ZVNZc3RjbEIyRThOanktWGdsVWJCVlVTMFEzWWE0bHVha2NkRVIzbWJzQURmQW41YURoWHpueDE0NmwybzBoVlp3RHY1by1mVHR2ZEprZVFSV3NCQ3AtRHRUT0xNZHc1S0g?oc=5",
+ "auto": true
+}
