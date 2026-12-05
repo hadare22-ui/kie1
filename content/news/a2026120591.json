@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "MRVL": "-",
+  "AVGO": "-",
+  "NVDA": "-"
+ },
+ "impact": "מרוול (MRVL) נשחקה יחד עם שאר מניות השבבים, למרות שהנתונים האחרונים שלה היו חיוביים; הירידה משקפת יותר את הסנטימנט הרחב מאשר את הפעילות העסקית.",
+ "k": 2026120591,
+ "macro": "חשש מהכנסות OpenAI ומהאטה אפשרית בתקציבי ה-AI משפיע על כלל מניות השבבים ודוחף אותן לתיקון.",
+ "src": "Investing.com",
+ "sum": "מניית מרוול טכנולוגיז נפלה ב-5.91% ביום האחרון ונסחרת ב-151.91 דולר, במסגרת ירידה רחבה במניות השבבים. ביום שלפני כן נרשמה עלייה לאחר דוח הכנסות שיא ותחזית מעודכנת כלפי מעלה.",
+ "t": [
+  "MRVL",
+  "AVGO",
+  "NVDA"
+ ],
+ "title": "מדוע מניית מרוול טכנולוגיז צונחת היום?",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZEh3VlBuTXBXeWE1UU00REFiQVZmOFhkYl9BNE4xSmFlSDhrdWNubWZNMUJSbUc0ZnM4bjFycEpzM1FZV2ZSTDNxaXZHbVRtNUhTbGU4Y1FYdEMyNklNT1lxX25SM01zZHVFWG9CWHBQVUVWT2J6aGVVRlJGT09MN2otaVJTeEprMVVTYWtCa212OEFnNkNIaW5oS1o5TjNTUGI1Rk1zZkdpc1E?oc=5",
+ "auto": true
+}
