@@ -1,11 +1,60 @@
 {
  "log": {
-  "generated": "2026-12-05T18:25+02:00",
+  "generated": "2026-12-05T19:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 2999,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3868,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 613,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 325,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 27386,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2893,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
-  "items": 377,
+  "items": 379,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -24,9 +73,32 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 1,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "זיכרון",
+   "d": "05.12.2026",
+   "eff": {
+    "MU": "-",
+    "000660": "-",
+    "SNDK": "±"
+   },
+   "impact": "מיקרון (MU) ו-SK hynix (000660) חשופות לתחרות מוגברת בשוק הזיכרון; סנדיסק (SNDK) מושפעת גם היא מהנפקת קיוקסיה, שכן היא מחזיקה ב-49.9% מהמיזם המשותף.",
+   "k": 2026120598,
+   "macro": "הנפקות חדשות בשוק הזיכרון מגיעות בתקופה שבה הביקוש לזיכרון AI חזק, ומשקיעים בוחנים האם ההרחבה בתעשייה תשחק את הרווחיות.",
+   "src": "Barron's",
+   "sum": "דיווח Barron's מציין שמתחרה חדש בתחום הזיכרון נכנס לנסחר בשוק האמריקאי, ומניית מיקרון נסוגה בעקבות כך. מחיר המניה ב-04.12 עומד על 727.08 דולר (-4.47%).",
+   "t": [
+    "MU",
+    "000660",
+    "SNDK"
+   ],
+   "title": "מניית מיקרון יורדת לאחר כניסת מתחרה חדש לשוק הזיכרון לבורסה האמריקאית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FSDc2S0pBZDE1dTNfZjF6TUVmaUVqUDVNdFVDRzliakZFTkhjUVZ0WEN5djRCNEUzOHhOazhSSFBNX1NxeW10RGxtRnQ3X0JYSm1UYlFPUE0xZS1LelZLeEJVX2xER1NnMGxUbnZGaDdhdlRUaDUzNWZfTVlOTVU?oc=5",
+   "auto": true
+  }
+ ]
 }

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "05.12.2026",
+ "eff": {
+  "MU": "-",
+  "000660": "-",
+  "SNDK": "±"
+ },
+ "impact": "מיקרון (MU) ו-SK hynix (000660) חשופות לתחרות מוגברת בשוק הזיכרון; סנדיסק (SNDK) מושפעת גם היא מהנפקת קיוקסיה, שכן היא מחזיקה ב-49.9% מהמיזם המשותף.",
+ "k": 2026120598,
+ "macro": "הנפקות חדשות בשוק הזיכרון מגיעות בתקופה שבה הביקוש לזיכרון AI חזק, ומשקיעים בוחנים האם ההרחבה בתעשייה תשחק את הרווחיות.",
+ "src": "Barron's",
+ "sum": "דיווח Barron's מציין שמתחרה חדש בתחום הזיכרון נכנס לנסחר בשוק האמריקאי, ומניית מיקרון נסוגה בעקבות כך. מחיר המניה ב-04.12 עומד על 727.08 דולר (-4.47%).",
+ "t": [
+  "MU",
+  "000660",
+  "SNDK"
+ ],
+ "title": "מניית מיקרון יורדת לאחר כניסת מתחרה חדש לשוק הזיכרון לבורסה האמריקאית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FSDc2S0pBZDE1dTNfZjF6TUVmaUVqUDVNdFVDRzliakZFTkhjUVZ0WEN5djRCNEUzOHhOazhSSFBNX1NxeW10RGxtRnQ3X0JYSm1UYlFPUE0xZS1LelZLeEJVX2xER1NnMGxUbnZGaDdhdlRUaDUzNWZfTVlOTVU?oc=5",
+ "auto": true
+}
