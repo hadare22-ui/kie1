@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "קורוויב ונביוס ישירות, והמגזר כולו מושפע. מיקרוסופט ואלפבית נחשבות ללקוחות ולמתחרות בתשתיות הענן, ולכן הן מושפעות בעקיפין.",
+ "k": 2026120577,
+ "macro": "המגזר נסחר בתנודתיות גבוהה, והמשקיעים מתמקדים בשאלה עד כמה הביקוש לתשתיות AI יישאר יציב.",
+ "src": "Seeking Alpha",
+ "sum": "מניית קורוויב ירדה ב-12.23% ומניית נביוס ב-11.49% ביום האחרון, במסגרת מכירות המוניות במגזר הניאו-ענן. גם חששות מהכנסות OpenAI נזכרו כגורם לירידות.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "מניות הניאו-ענן נחבטות: קורוויב ונביוס צונחות בחדות",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV1E0WXpacGpwWkNZR2VhQ21oVElpdmZJaVgzMTFTSkRTMlJhMkN4ckJ4blJLb0hCVklnRE5sRVlFUWRRX0phZDVWVW80OG1jVDV2NHBJVE9oV2RTX3g0UE16QzBEZjNRVnF0aU5ONG1pbmlpMTdjWkMta3VJM0xrdVI5dHVsYTZ1NV9kTGRYSWtBeHpRek5mQTlR?oc=5",
+ "auto": true
+}

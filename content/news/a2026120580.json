@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "05.12.2026",
+ "eff": {
+  "000660": "-",
+  "MU": "±"
+ },
+ "impact": "SK hynix ישירות. מיקרון, המתחרה במגזר הזיכרון, עשויה להפיק תועלת אם תתפנה נתח שוק בארה״ב.",
+ "k": 2026120580,
+ "macro": "הביטול מדגיש את האתגרים בהקמת ייצור זיכרון מחוץ לקוריאה, על רקע תמריצים ותהליכי רישוי.",
+ "src": "Yahoo Finance",
+ "sum": "אס-קיי הייניקס הודיעה על ביטול תוכניות להקמת מפעל שבבים בהשקעה של כ-45 מיליארד דולר בניו יורק. מניית החברה ירדה ב-5.77% ביום האחרון.",
+ "t": [
+  "000660",
+  "MU"
+ ],
+ "title": "SK hynix מבטלת פרויקט שבבים של 45 מיליארד דולר בניו יורק",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXU4SUtveFBLTWlSTExOcTZ2cU1DZ290Z0pMdWtxd1owUktHR1FQVHVjdDRoTmFfY2ZmYXZlTXJjNnRpSW96TGRzSndrQVZXbFl0X3FQQm9xV3NNaFk4emJwMFNnNktXZWcySzBWQ1ZSSk5tQ0dLZ3Brb29PaHlaR2ZyWkZycU5QN05XTmFoNndTVXZlOVE?oc=5",
+ "auto": true
+}

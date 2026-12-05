@@ -1,11 +1,44 @@
 {
  "log": {
-  "generated": "2026-12-05T13:25+02:00",
+  "generated": "2026-12-05T14:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 1337,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1612,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 26247,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2435,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
-  "items": 375,
+  "items": 376,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -24,9 +57,155 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 6,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "AI",
+   "d": "05.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "GOOG": "-",
+    "AMZN": "-",
+    "ANT": "±",
+    "NVDA": "-",
+    "AVGO": "-"
+   },
+   "impact": "מיקרוסופט, אלפבית, אמזון ואנתרופיק נמצאות במרכז הדיון, שכן כולן מעורבות בשוק מודלי ה-AI. מניות השבבים וה-AI בתיק, כמו אנבידיה וברודקום, מושפעות מאותו חשש.",
+   "k": 2026120576,
+   "macro": "הדיון על כלכלת ה-AI מתמקד בשאלה האם ההשקעות העצומות בתשתיות יניבו הכנסות מספיקות.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים על קצב הכנסות שהפסיק לצמוח ולחץ לקראת הנפקה לציבור של OpenAI מעוררים ספקות בנוגע לתשואות השקעות ה-AI. המשקיעים בוחנים מחדש את הנרטיב סביב מניות תשתיות וענן.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "AMZN",
+    "ANT",
+    "NVDA",
+    "AVGO"
+   ],
+   "title": "OpenAI מזנקת לקראת הנפקה, וחשש מהאטה בהכנסות מטלטל את מניות ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb0piTVg5UFJCeWt2cGFOazFBM2hnX2RqS1NVb2paSFI2RnpETGkzbkw4MmUwQngydUFaVFVsUWZvY2huZXg0ZVlvNDNYWWxpSlFPbGZoMkpUN2ozcE1UNDFRbTZxcDFXRUQ4V1BpYkJfYnhPZXJBdWhFczkwSTBrZndDQkdLVUZMeEhGU0w0UjBXV1lQVi1nQy1lbjVDc1RLQ1A2QktJQkNlTC0zX3FFY3d5WGs0YXJDcDNaSUZJSW0wYUJHVlZzcGQwMA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "05.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "MSFT": "±",
+    "GOOG": "±"
+   },
+   "impact": "קורוויב ונביוס ישירות, והמגזר כולו מושפע. מיקרוסופט ואלפבית נחשבות ללקוחות ולמתחרות בתשתיות הענן, ולכן הן מושפעות בעקיפין.",
+   "k": 2026120577,
+   "macro": "המגזר נסחר בתנודתיות גבוהה, והמשקיעים מתמקדים בשאלה עד כמה הביקוש לתשתיות AI יישאר יציב.",
+   "src": "Seeking Alpha",
+   "sum": "מניית קורוויב ירדה ב-12.23% ומניית נביוס ב-11.49% ביום האחרון, במסגרת מכירות המוניות במגזר הניאו-ענן. גם חששות מהכנסות OpenAI נזכרו כגורם לירידות.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "MSFT",
+    "GOOG"
+   ],
+   "title": "מניות הניאו-ענן נחבטות: קורוויב ונביוס צונחות בחדות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV1E0WXpacGpwWkNZR2VhQ21oVElpdmZJaVgzMTFTSkRTMlJhMkN4ckJ4blJLb0hCVklnRE5sRVlFUWRRX0phZDVWVW80OG1jVDV2NHBJVE9oV2RTX3g0UE16QzBEZjNRVnF0aU5ONG1pbmlpMTdjWkMta3VJM0xrdVI5dHVsYTZ1NV9kTGRYSWtBeHpRek5mQTlR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "05.12.2026",
+   "eff": {
+    "TSM": "+",
+    "NVDA": "+",
+    "AVGO": "+",
+    "MRVL": "+"
+   },
+   "impact": "TSMC עצמה מושפעת. אנבידיה, ברודקום ומרוול נהנות בעקיפין מהרחבת ייצור השבבים המתקדמים בארה״ב.",
+   "k": 2026120578,
+   "macro": "ההשקעה משתלבת במאמץ ארה״ב להעביר ייצור שבבים לשטחה, על רקע מגבלות הייצוא לסין.",
+   "src": "Reuters",
+   "sum": "חברת TSMC הודיעה על השקעה נוספת של 100 מיליארד דולר בארה״ב, במסגרת הרחבת הפעילות במפעלים בארצות הברית. מניית TSMC ירדה ב-4.69% ביום האחרון.",
+   "t": [
+    "TSM",
+    "NVDA",
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "TSMC תשקיע 100 מיליארד דולר נוספים בארה״ב",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd2tVOWJFaFo3dXNkSG01SlI2YzhFRHR2WGdiVl8xWUN1NHRZTXQ4MGpzcW1mOXFxbVVINGR5T0g1WW5yalFkS29rQjN0ejBPeWtWUERtVWhLOGlEOC0tVkxERlpiZzRneHpvS0doeWFGVFJVTi1IclBOOUxySVg4c0FJODF1ZTZLcXBucDJhd2JWZ0kyWS1j?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "05.12.2026",
+   "eff": {
+    "MU": "+",
+    "000660": "+",
+    "SNDK": "±"
+   },
+   "impact": "מיקרון ו-SK hynix ישירות. סנדיסק מושפעת מאותו מגזר זיכרון ה-NAND.",
+   "k": 2026120579,
+   "macro": "מגזר הזיכרון נשען על ביקוש AI למרכזי נתונים, ומחסור צפוי בזיכרונות לשנים הקרובות.",
+   "src": "Investing.com",
+   "sum": "בנק גולדמן זאקס שדרג את מיקרון לדירוג קנייה לאחר תקופת ירידות במניה. מניית מיקרון ירדה ב-4.47% ביום האחרון, וה-SK hynix ירדה כ-6%.",
+   "t": [
+    "MU",
+    "000660",
+    "SNDK"
+   ],
+   "title": "גולדמן זאקס משדרגת את מיקרון לקנייה לאחר הירידות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ES2lkN182QlBMMEZuLXJSWVVhUTJlNS1YeGt5NUpYcXZqNVZTajlKNFB2TjR6MlBIUXpZUExJTnUwc3NLaEFaWjJPVWxSeUpJcmp4UXJWYnJsOG4tc19tR1VRZ0F4UHI0UG1teHpKbjdOaU9HNjRF?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "05.12.2026",
+   "eff": {
+    "000660": "-",
+    "MU": "±"
+   },
+   "impact": "SK hynix ישירות. מיקרון, המתחרה במגזר הזיכרון, עשויה להפיק תועלת אם תתפנה נתח שוק בארה״ב.",
+   "k": 2026120580,
+   "macro": "הביטול מדגיש את האתגרים בהקמת ייצור זיכרון מחוץ לקוריאה, על רקע תמריצים ותהליכי רישוי.",
+   "src": "Yahoo Finance",
+   "sum": "אס-קיי הייניקס הודיעה על ביטול תוכניות להקמת מפעל שבבים בהשקעה של כ-45 מיליארד דולר בניו יורק. מניית החברה ירדה ב-5.77% ביום האחרון.",
+   "t": [
+    "000660",
+    "MU"
+   ],
+   "title": "SK hynix מבטלת פרויקט שבבים של 45 מיליארד דולר בניו יורק",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXU4SUtveFBLTWlSTExOcTZ2cU1DZ290Z0pMdWtxd1owUktHR1FQVHVjdDRoTmFfY2ZmYXZlTXJjNnRpSW96TGRzSndrQVZXbFl0X3FQQm9xV3NNaFk4emJwMFNnNktXZWcySzBWQ1ZSSk5tQ0dLZ3Brb29PaHlaR2ZyWkZycU5QN05XTmFoNndTVXZlOVE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "05.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "±",
+    "MRVL": "±"
+   },
+   "impact": "אנבידיה ישירות. ברודקום ומרוול, החברות בשוק שבבי ה-AI, עשויות להיות מושפעות מתחושת הזהירות במגזר.",
+   "k": 2026120581,
+   "macro": "הדיווח מתווסף לדיונים בקונגרס על ייצוא שבבים לסין ועל בעלות הנשיא במניה.",
+   "src": "Reuters",
+   "sum": "לפי דיווח סמפור שפורסם באמצעות רויטרס, אנבידיה צפויה לדחות את הדוח הכספי הרבעוני שלה. מניית אנבידיה ירדה ב-7.81% ביום האחרון.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "אנבידיה צפויה לדחות את הדוח הרבעוני, לפי דיווח",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWkxIOEZzWXlvM1g1bDFmWGZjUVNDeVFJNXJfeEF0blY3LVIyYjMxRnFXLS1Bd21KVXBwQU5JcW4zSkR0OFFtekMtT3B5Umd6a3RoSFNQTm15YzBDbkNFV09HWkVzUndURWp6OWVmWUdkODFEUmtybEpka2E3dW8zLUVuVXp1emFrMjQydDE0SDIyVjdXN3BWQ3FmXzAxX2tJdlhJX3Y2ejdGSGdVci1UV2JHeVc?oc=5",
+   "auto": true
+  }
+ ]
 }
