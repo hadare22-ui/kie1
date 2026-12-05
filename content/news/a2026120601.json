@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "NVDA": "±"
+ },
+ "impact": "CoreWeave ונביוס חשופות במיוחד לשינוי בתנאי המימון של תשתיות AI, ולכן מחירי המניות שלהן מושפעים ישירות מהחששות.",
+ "k": 2026120601,
+ "macro": "מימון מרכזי הנתונים הוא נקודת תורפה מרכזית בכלכלת ה-AI, והחשש ממגבלות אשראי מטלטל את הסקטור כולו.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווח Reuters, בנקים מהדקים את הבדיקה על מימון מרכזי נתונים לבינה מלאכותית באסיה, בעקבות כללי שבבים אמריקאיים שמעכבים עסקאות. CoreWeave ונביוס נסחרות בירידות חדות בימים האחרונים (CRWV -12.23%, NBIS -11.49% ב-04.12).",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "בנקים מטילים ספק בהלוואות למרכזי נתונים של AI באסיה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONk5uTnpLc1lMb2NWM0JtMW0xUXExQWh3eDlNYlA5V2h5cW9HMjVNUzgxVEVJNnAtV1BnZEZVV0lDTG1oSUhjbmZXTnBLT3pzRkhjbkpnMExvWVQxMTE0M1dNaUgtbVZRSmVHNlZ4YldSNjJSRjJubTJwZWs4SF9RUi1aRWZuSkRxdWplMFpmLTEzdzZt?oc=5",
+ "auto": true
+}

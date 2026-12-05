@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "MU": "±"
+ },
+ "impact": "אנבידיה נמצאת במרכז הדיון על הכנסותיה ועל הבקרה הפנימית, בזמן שמשקיעים מחפשים בהירות לגבי מתחריה ושותפיה בסקטור.",
+ "k": 2026120603,
+ "macro": "ביטחון המשקיעים בסקטור ה-AI נשען על מדדי הכנסות ודיווח אמין, והפער בין הציפיות לנתונים מעורר שאלות.",
+ "src": "TradingView",
+ "sum": "נתוני מפתח מדוחות אנבידיה מציגים הכנסות של 115.84 מיליארד דולר ברבעון השלישי, לצד הערת בקרה פנימית ב-10-K שנשללה. מניית אנבידיה ירדה ב-7.81% ב-04.12.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MU"
+ ],
+ "title": "אנבידיה מדווחת על הכנסות של 115.84 מיליארד דולר ברבעון השלישי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRzBSa3dtd1JabThfdFI2MGVEMVFJbkRnWml2NlM5UDV0RjFHcDV1Vkd5dE94bHdfbE5EMjZybWZuMmhqSXRTOEFpV3VuRVdWSnZiY2kxTWZ5TmxqQ1Q1Y1hhNnF5cXpOVW9KUm9pajRLbDczVVBTTzd2RlhaYjU3U3hMdWdDRTRJVVgyemlVVDBxUFd4bzhqcHBaYnZ6WXlyTkcyQk91TGQwSldnUHBQX3RfNWNobnZORDhUenFrN2owajdB?oc=5",
+ "auto": true
+}

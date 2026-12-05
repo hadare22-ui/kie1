@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-05T19:24+02:00",
+  "generated": "2026-12-05T20:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2999,
+    "input_tokens": 1885,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3868,
+    "output_tokens": 2664,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 613,
+    "input_tokens": 27278,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 325,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27386,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2893,
+    "output_tokens": 2504,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 379,
+  "items": 377,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -73,31 +57,142 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 1,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "ביטחון",
    "d": "05.12.2026",
    "eff": {
-    "MU": "-",
-    "000660": "-",
-    "SNDK": "±"
+    "ANT": "-",
+    "GOOG": "±",
+    "AMZN": "±",
+    "MSFT": "±"
    },
-   "impact": "מיקרון (MU) ו-SK hynix (000660) חשופות לתחרות מוגברת בשוק הזיכרון; סנדיסק (SNDK) מושפעת גם היא מהנפקת קיוקסיה, שכן היא מחזיקה ב-49.9% מהמיזם המשותף.",
-   "k": 2026120598,
-   "macro": "הנפקות חדשות בשוק הזיכרון מגיעות בתקופה שבה הביקוש לזיכרון AI חזק, ומשקיעים בוחנים האם ההרחבה בתעשייה תשחק את הרווחיות.",
-   "src": "Barron's",
-   "sum": "דיווח Barron's מציין שמתחרה חדש בתחום הזיכרון נכנס לנסחר בשוק האמריקאי, ומניית מיקרון נסוגה בעקבות כך. מחיר המניה ב-04.12 עומד על 727.08 דולר (-4.47%).",
+   "impact": "אנתרופיק, אלפבית, אמזון ומיקרוסופט עלולות להיות תחת לחץ רגולטורי ומוניטין בעקבות חשש לשימוש לרעה בכלי ה-AI שלהן.",
+   "k": 2026120599,
+   "macro": "מתח הביטחון הסייברי בין ארה״ב לסין מתגבר, והדבר משפיע על רגולציית הבינה המלאכותית והתשתיות שלה.",
+   "src": "Reuters",
+   "sum": "לפי דיווח ה-NYT, האקרים מקושרים לסין פרצו לסוכנויות ממשלתיות אמריקאיות תוך שימוש בכלי בינה מלאכותית. הדיווח מזכיר גם ארגונים המבוססים על Anthropic ו-OpenAI כפגיעים לפעילות כזו.",
    "t": [
-    "MU",
-    "000660",
-    "SNDK"
+    "ANT",
+    "GOOG",
+    "AMZN",
+    "MSFT"
    ],
-   "title": "מניית מיקרון יורדת לאחר כניסת מתחרה חדש לשוק הזיכרון לבורסה האמריקאית",
+   "title": "האקרים הקשורים לסין תקפו סוכנויות אמריקאיות באמצעות כלי AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FSDc2S0pBZDE1dTNfZjF6TUVmaUVqUDVNdFVDRzliakZFTkhjUVZ0WEN5djRCNEUzOHhOazhSSFBNX1NxeW10RGxtRnQ3X0JYSm1UYlFPUE0xZS1LelZLeEJVX2xER1NnMGxUbnZGaDdhdlRUaDUzNWZfTVlOTVU?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "05.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום ומרוול הן שחקניות מרכזיות בשבבים מותאמים אישית (ASIC) לבינה מלאכותית, ולכן רלוונטיות לציפיות לדוחות הקרובים.",
+   "k": 2026120600,
+   "macro": "ציפיות הרווחים בסקטור השבבים לקראת סוף השנה נשארות הדוק למגמת הביקוש לתשתיות AI.",
+   "src": "Yahoo Finance",
+   "sum": "פורסם תמליל שיחת ההכנסות של ברודקום לרבעון השני של שנת הכספים 2026. ברודקום צפויה לדווח שוב ב-9 בדצמבר, כשהביקוש לשבבי AI במוקד.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "תמליל שיחת הכנסות ברודקום לרבעון השני של שנת הכספים 2026",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONHhSSmhtamZ6Zy03S0w3TlZwVVNJb05BMWlNUnI1NlNaUTlxVE1tMVo5bTlKOTVzYV9lZHRGWnBLdEFWdEpCWm5xUTFPMFFManJLLUtqZFVjeFlrVzVKOGpRR1UwQlVpNF83eGk1RHBmZE45aTIwUHZLSTIxR3FhZVJGNXRocGQ2R1ZoREtWa19iak5Q?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "05.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "NVDA": "±"
+   },
+   "impact": "CoreWeave ונביוס חשופות במיוחד לשינוי בתנאי המימון של תשתיות AI, ולכן מחירי המניות שלהן מושפעים ישירות מהחששות.",
+   "k": 2026120601,
+   "macro": "מימון מרכזי הנתונים הוא נקודת תורפה מרכזית בכלכלת ה-AI, והחשש ממגבלות אשראי מטלטל את הסקטור כולו.",
+   "src": "Yahoo Finance",
+   "sum": "לפי דיווח Reuters, בנקים מהדקים את הבדיקה על מימון מרכזי נתונים לבינה מלאכותית באסיה, בעקבות כללי שבבים אמריקאיים שמעכבים עסקאות. CoreWeave ונביוס נסחרות בירידות חדות בימים האחרונים (CRWV -12.23%, NBIS -11.49% ב-04.12).",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "NVDA"
+   ],
+   "title": "בנקים מטילים ספק בהלוואות למרכזי נתונים של AI באסיה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONk5uTnpLc1lMb2NWM0JtMW0xUXExQWh3eDlNYlA5V2h5cW9HMjVNUzgxVEVJNnAtV1BnZEZVV0lDTG1oSUhjbmZXTnBLT3pzRkhjbkpnMExvWVQxMTE0M1dNaUgtbVZRSmVHNlZ4YldSNjJSRjJubTJwZWs4SF9RUi1aRWZuSkRxdWplMFpmLTEzdzZt?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "05.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "-"
+   },
+   "impact": "אנבידיה נחשפת להגבלות על מכירות שבבים לאזור, מה שעלול להשפיע על הביקוש בשווקים אסייתיים.",
+   "k": 2026120602,
+   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה לעצב את שרשרת האספקה והמימון של תשתיות ה-AI.",
+   "src": "Reuters",
+   "sum": "Reuters מדווחת כי הגבלות השבבים החדשות של ארה״ב גורמות לבנקים להחמיר את הבדיקה של מימון מרכזי נתונים לבינה מלאכותית באסיה. הידיעה מתמקדת בהשפעה על מאזן הסחר והאשראי בשבבים.",
+   "t": [
+    "NVDA",
+    "TSM"
+   ],
+   "title": "הגבלות שבבים חדשות של ארה״ב מביאות לבדיקה הדוקה יותר של בנקים במימון מרכזי נתונים באסיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMUI3WHFYX0pvTFJkaC1pcmkwSF9Kd25LX09DdVdlb2tCMG5abjhKYnFHbUJaS3pRSnJoejVxUi0xM3lMU3c0VzFmbW5tZnlhQVpyMFFDVllVdFlfUUxoM25ycnVUWU11djRoWVJXWjRLNTVQOHpfOEcyVnZvcC1MNjE4bGtUZXZ1cm9pdnZ3WkxzOW43TlpQSjFwNk1iY19PWjdZWTUxWlp4WVh0TV8tLVdJbGpSWXZJTDMwYm5lZ0dUdENqNFpEVg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "05.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "MU": "±"
+   },
+   "impact": "אנבידיה נמצאת במרכז הדיון על הכנסותיה ועל הבקרה הפנימית, בזמן שמשקיעים מחפשים בהירות לגבי מתחריה ושותפיה בסקטור.",
+   "k": 2026120603,
+   "macro": "ביטחון המשקיעים בסקטור ה-AI נשען על מדדי הכנסות ודיווח אמין, והפער בין הציפיות לנתונים מעורר שאלות.",
+   "src": "TradingView",
+   "sum": "נתוני מפתח מדוחות אנבידיה מציגים הכנסות של 115.84 מיליארד דולר ברבעון השלישי, לצד הערת בקרה פנימית ב-10-K שנשללה. מניית אנבידיה ירדה ב-7.81% ב-04.12.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "MU"
+   ],
+   "title": "אנבידיה מדווחת על הכנסות של 115.84 מיליארד דולר ברבעון השלישי",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRzBSa3dtd1JabThfdFI2MGVEMVFJbkRnWml2NlM5UDV0RjFHcDV1Vkd5dE94bHdfbE5EMjZybWZuMmhqSXRTOEFpV3VuRVdWSnZiY2kxTWZ5TmxqQ1Q1Y1hhNnF5cXpOVW9KUm9pajRLbDczVVBTTzd2RlhaYjU3U3hMdWdDRTRJVVgyemlVVDBxUFd4bzhqcHBaYnZ6WXlyTkcyQk91TGQwSldnUHBQX3RfNWNobnZORDhUenFrN2owajdB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "05.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "CoreWeave ונביוס נסחרות בתנודתיות גבוהה, והדיון על הערכת השווי שלהן מושפע מהמגמה הכללית בניאו-קלאוד.",
+   "k": 2026120604,
+   "macro": "מניות הניאו-קלאוד נחשבות למדד לחשש או לאופטימיות סביב כלכלת תשתיות ה-AI כולה.",
+   "src": "Seeking Alpha",
+   "sum": "כותב ב-Seeking Alpha מסביר מדוע אינו יכול להישאר שורי על CoreWeave לאחר ירידה חדה. המניה נסחרה ב-47.94 דולר לאחר ירידה של 12.23% ב-04.12.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "CoreWeave: הניתוח שמציע לחזור להיות שורי",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTnlzNzBURWc5RU4zTm9fdldmVC03Q2tIbF85cEpHRG1uV1RvaTF4ekVCd2FmM014bGR2UV9ycXNoWDF4dnk2VHU1bTJjelBtM25xU29tc0JNcVhqT1hvRnR3ZGIzYkdrdTlqX1VzelZ0YWxIY04zRGNqR2pCdW94TEJFRGtJRFphNDFv?oc=5",
    "auto": true
   }
  ]

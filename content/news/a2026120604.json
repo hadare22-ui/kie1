@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "CoreWeave ונביוס נסחרות בתנודתיות גבוהה, והדיון על הערכת השווי שלהן מושפע מהמגמה הכללית בניאו-קלאוד.",
+ "k": 2026120604,
+ "macro": "מניות הניאו-קלאוד נחשבות למדד לחשש או לאופטימיות סביב כלכלת תשתיות ה-AI כולה.",
+ "src": "Seeking Alpha",
+ "sum": "כותב ב-Seeking Alpha מסביר מדוע אינו יכול להישאר שורי על CoreWeave לאחר ירידה חדה. המניה נסחרה ב-47.94 דולר לאחר ירידה של 12.23% ב-04.12.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "CoreWeave: הניתוח שמציע לחזור להיות שורי",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTnlzNzBURWc5RU4zTm9fdldmVC03Q2tIbF85cEpHRG1uV1RvaTF4ekVCd2FmM014bGR2UV9ycXNoWDF4dnk2VHU1bTJjelBtM25xU29tc0JNcVhqT1hvRnR3ZGIzYkdrdTlqX1VzelZ0YWxIY04zRGNqR2pCdW94TEJFRGtJRFphNDFv?oc=5",
+ "auto": true
+}
