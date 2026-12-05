@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "05.12.2026",
+ "eff": {
+  "AVGO": "-",
+  "MSFT": "-",
+  "ANT": "±"
+ },
+ "impact": "ברודקום (AVGO), מיקרוסופט (MSFT) ואנתרופיק (ANT) מושפעות מהחשש לגבי הביקוש למודלי AI. מיקרוסופט נסחרת בירידה של 3.66%.",
+ "k": 2026120575,
+ "macro": "הדיון על כלכלת ה-AI והתשואה על ההשקעות הענקיות בתשתיות מטלטל את וול סטריט.",
+ "src": "The Motley Fool",
+ "sum": "דיווחים על כשל ברווחי OpenAI מעוררים מכירה רחבה במניות ה-AI בעולם, כאשר ברודקום (AVGO) נסחרת בירידה של 7.82% לפני דוחותיה ב-9 בדצמבר.",
+ "t": [
+  "AVGO",
+  "MSFT",
+  "ANT"
+ ],
+ "title": "דיווח: OpenAI החמיצה את יעד המכירות, והחשש מטלטל את מניות ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZ0tOdHh2UFNqd3RJVGp4UG9WaWlzUW1ScTc4WnVYWjg5ZzlzVzhBN3otMVlpVjRpa3Y1Y3pxM2o5UVB0RV96MVMyMDlCNTg3TDdHOUxudV9nSzVaR196bEtMNjdYalR5cm5pNk1yYS1UdWVVTFR0dFhFSl9DTlAwakJ5YVNqMkNYWnozeGJqdWd4dzlmNEFXQWpqVXgzdlYwY2ZPbUhDa2gtZF82UDFMeUNDSXdfM3U2b0NTSUt3?oc=5",
+ "auto": true
+}

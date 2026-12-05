@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "MU": "-"
+ },
+ "impact": "אנבידיה (NVDA) עצמה נחבטת, וההשפעה נוגעת גם לברודקום (AVGO) ולמיקרון (MU) שנסחרות באותו סקטור שבבי ה-AI.",
+ "k": 2026120573,
+ "macro": "הלחץ הפוליטי והרגולטורי על חברות השבבים בארה״ב מגביר את הסיכון בסקטור כולו.",
+ "src": "מעריב",
+ "sum": "מניית אנבידיה (NVDA) נסחרת בירידה של 7.81% ל-138.81 דולר, על רקע פרשת הבדיקה בקונגרס ודיווח על דחיית הדוח הרבעוני האפשרית.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MU"
+ ],
+ "title": "פרשת אנבידיה: הרפובליקנים מדברים על הדחה, ומניית אנבידיה נחלשת",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE42VlR2Si1sWEhFZnJ6SnRFSF9ISW4xc0RQeExHend3QngwVXIySW1OQmxYVktDTU9PeDNlUk4wUTEtSm5xY1VpdExWT01EeF9BeWZFa3ZDM0R6LXZ3YVBUbWJtcw?oc=5",
+ "auto": true
+}
