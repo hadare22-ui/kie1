@@ -1,94 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-04T23:33+02:00",
+  "generated": "2026-12-05T07:26+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2670,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3883,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2502,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3666,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2528,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3505,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1382,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1546,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24931,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2526,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: ברודקום צונחת לפני דוחות הרבעון הרביעי, שייערכו ב-9 בדצמבר ['21.7']"
-  ],
-  "rejected": 1,
-  "items": 377,
+  "usage": [],
+  "errors": [],
+  "rejected": 0,
+  "items": 373,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -96,7 +13,7 @@
    "MZTF": 1,
    "FIBI": 1,
    "HARL": 3,
-   "PHOE": 2,
+   "PHOE": 1,
    "CLIS": 6,
    "MGDL": 6,
    "TASE": 1,
@@ -107,76 +24,12 @@
    "AZRG": 2,
    "NWMD": 2
   },
-  "main_items": 3,
-  "pruned": []
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
+  "pruned": [
+   "n2026112499.json",
+   "n2026112498.json"
+  ]
  },
- "main": [
-  {
-   "cat": "ענן",
-   "d": "04.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "MSFT": "-",
-    "AMZN": "-"
-   },
-   "impact": "קורוויב ונביוס נפגעו ישירות; אורקל ומניות ה-AI הרחבות בתיק (מיקרוסופט, אמזון) מושפעות מאותו חשש סביב ביקוש ל-AI.",
-   "k": 2026120546,
-   "macro": "השוק מטיל ספק בתשואות על השקעות ה-AI העצומות, בעיקר בשחקנים שתלויים בלקוח אחד גדול.",
-   "src": "Barron's",
-   "sum": "דיווחים על האטה בהכנסות OpenAI הובילו לירידות חדות במניות הניאו-ענן: קורוויב ירדה ב-12.23% ונביוס ב-11.49% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "MSFT",
-    "AMZN"
-   ],
-   "title": "חשש מהכנסות OpenAI מטלטל את מניות ענן ה-AI: קורוויב ונביוס בירידות חדות",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMTZNanNLemQyclFaY2xJOXJCWFc5M2txYS11Z01EdzNjNWdQSG5iWFRaRWNlenFOWkVnbTl2cXRVRnUweEVmR1RickZKU041TzljWmZVRlUtX1V2NWRzM2NyeGJ1ZjFoSXBMSDVwVERFbDZfSGZNV1VqT0EySG5iM1hWUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "04.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "AMZN": "±"
-   },
-   "impact": "מיקרוסופט היא המושפעת הישירה; אמזון, שהציגה פתרון משרדי מבוסס AI, נתפסת כמתחרה חדשה.",
-   "k": 2026120547,
-   "macro": "שחקנים חדשים מתחרים בשליטה הוותיקה של מיקרוסופט בתוכנות המשרד, בזמן שההשקעות ב-AI מתמשכות.",
-   "src": "Investing.com",
-   "sum": "מניית מיקרוסופט ירדה ב-3.66% ליום המסחר האחרון, על רקע לחץ מחודש על תוכנות המשרד המבוססות AI ותקלת Outlook שעלולה לעלות עד כחצי מיליארד דולר.",
-   "t": [
-    "MSFT",
-    "AMZN"
-   ],
-   "title": "מניית מיקרוסופט יורדת כשהשוק עולה: לחץ על תוכנות המשרד ותקלת Outlook",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNakpCUlZxaFFINzlwcjB6U1YwUWJiM0g1elRvdTJGSjVVYnhEX2tYcnE3R3gzeHhQMUNuSnFNd0lvaTNxNUx2Um9ndE1xZS1lM01uOTRuWHlVbEI0eGNwcjI5MmlpWGdnenNySDBDU1VUWjB5NGc5TGp6R2ROeGpZUUFIMW5kTzhmd1JfZnFLOTRmaDJPZnZLNkFaVDdZRVk?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "04.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "±"
-   },
-   "impact": "קורוויב נהנית מתנאי מימון טובים יותר, מה שמחזק את יכולתה להרחיב תשתיות; נביוס, כשחברת ניאו-ענן נוספת, מושפעת מאותה תחרות ומאותו מימון.",
-   "k": 2026120548,
-   "macro": "שוק החוב הפתוח עבור חברות תשתית AI מראה שהמימון עדיין זמין, אך בתנאים שונים בין השחקנים.",
-   "src": "TradingView",
-   "sum": "קורוויב מגייסת הלוואה של כ-4.3 מיליארד דולר לרכישת שבבים, בביקוש שעלה על 8 מיליארד דולר בהזמנות, ומקטינה את עלות המימון. המניה עלתה בעקבות הידיעה.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב מגייסת הלוואה של כ-4.3 מיליארד דולר בביקוש חזק",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSWdkSTBLSkhNNTkxMjJOWjAybmdkdllib2VBc3UxTmlvS0tZeGRHS0FQcGpDaW1UZ0V1MFNHUVNmNE9mclFzTmR0YVZ3YV94OC1sR1JiWVZTbC1LeFE4VE5MUGhWcnhGZ0UzcF8zVURERVpPZ3JtbHpxVEszTXJ4d2lMdXdIbnRhNDBjSlNxM1BEcXBlZUxPMzhpQWpTVFhHSDZLQ0dDMnhwQjdBSUlvdFlkM0Z0cm8?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
