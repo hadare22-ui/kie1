@@ -1,44 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-05T22:24+02:00",
+  "generated": "2026-12-05T23:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 1810,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2175,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27820,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2232,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 376,
+  "items": 375,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -53,141 +20,13 @@
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
-   "ICL": 0,
+   "ICL": 1,
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "זיכרון",
-   "d": "05.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "±",
-    "000660": "±"
-   },
-   "impact": "מיקרון (MU) נמצאת במרכז הירידה; מניות זיכרון נוספות בתיק כמו SanDisk (SNDK) ו-SK hynix (000660) נסחרות באותו סקטור.",
-   "k": 2026120609,
-   "macro": "מניות השבבים נסחרות בתנודתיות לנוכח חששות סביב הביקוש לתשתיות AI.",
-   "src": "Yahoo Finance",
-   "sum": "מניית מיקרון נסחרה בירידה ביום שישי, בהמשך לתנודתיות שאפיינה את מניות הזיכרון בתקופה האחרונה.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "מניית מיקרון ירדה ביום שישי",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcndFTzlrWFJxYndadkROdjhPWWdNSUdhQ3hXZlNDdDE1bGI2MmtTRXlOcTdwVmd1V1lQWXZrTkpoamZYRmh6bC11bXlaSHhPUFFqQTYta0pJYzJwVmh4aHpBSTlYNGNfREM0R1UzRWplYnlBYl9URjJKd3Q3VXJzMVowSUdMZ1BLUUxUeXhHLXNqZ2l1?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "05.12.2026",
-   "eff": {
-    "TSM": "±",
-    "NVDA": "±",
-    "AVGO": "±"
-   },
-   "impact": "TSMC (TSM) נמצאת במרכז הכתבה; לנוכח התלות בה, גם מניות AI כמו אנבידיה (NVDA) וברודקום (AVGO) רגישות לתנועותיה.",
-   "k": 2026120610,
-   "macro": "הירידה מתרחשת על רקע חשש רחב יותר לגבי תזמון והיקף הוצאות ה-AI של הלקוחות הגדולים.",
-   "src": "The Motley Fool",
-   "sum": "מניית TSMC נמצאת כ-26% מתחת לשיא אוקטובר, וצ׳י-סי וויי מסר שאין כרגע שבבים נוספים לחלוקה ללקוחות. במקביל מוצגת TSMC כשחקנית ללא מתחרה אמיתי בייצור שבבים מתקדם.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "טייוואן סמיקונדקטור: ירידה של 26% משיא אוקטובר והמשך ההשקעות בארה״ב",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUZLbktiMzBQYUdZem54UnBVb3J0UEVUT2lBOEVpZlVKYWkzdXM4eGgxOTlLellXclhZRlhnUlRHUWUzdkpQQkF1SEZEbzVRWjBtRkV0aElZYjdXQzVtUHd1Z3NtME8zTnA4bU51US0zMERUTlJ4Y0k4ZEhJQ0dVV2NmeVlJSmJ5QmJVSFZQSDBUNjhnUVZCbkNaVXp4aUt6U0hVUFRHbHJVOUE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "05.12.2026",
-   "eff": {
-    "SOFI": "-",
-    "HOOD": "-"
-   },
-   "impact": "העלאת ריבית פוגעת בדרך כלל במניות צמיחה ובחברות מונפקות על הון גבוה; SoFi (SOFI) ו-Robinhood (HOOD) רגישות במיוחד לכך.",
-   "k": 2026120611,
-   "macro": "הפד צפוי להמשיך בהעלאות למרות אזהרות מוול סטריט, מה שמכביד על מניות צמיחה בכלל.",
-   "src": "Yahoo Finance",
-   "sum": "מוצג הקשר מאקרו לפיו העלאת ריבית בדצמבר נחשבת למעשה ודאית, לפי ההערכות בשוק.",
-   "t": [
-    "SOFI",
-    "HOOD"
-   ],
-   "title": "הבנק המרכזי האמריקאי: העלאת ריבית בדצמבר נראית כמעט ודאית",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZG9rVnFVRWZqRFZNQ250RGtNQS0xNkNhQ19zV0JRZTN1aHY3d2p0M2Mwd2hMRURFTjB5OW5HYXpfblJKSWxJeVJidk0zMTdJUk80OF9KamxRSDFhUzc5V3dkQ21sam1tdm0yWnRvN01SU0VrVHNEZVhCRm5na1pYTFEtakZHdGRzdWpMMEdUcGJjZjlVY2pPa1hqeERidw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "05.12.2026",
-   "eff": {
-    "CEG": "+",
-    "BE": "+"
-   },
-   "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) נתפסות כחלק מהמגמה של אספקת חשמל לתשתיות AI.",
-   "k": 2026120612,
-   "macro": "ביקוש החשמל ממרכזי הנתונים הופך לנושא מרכזי בשוק האנרגיה והתשתיות.",
-   "src": "The Motley Fool",
-   "sum": "מאמר מציג את המודל של יצרנית חשמל שמוכרת חשמל ישירות למרכזי נתונים של בינה מלאכותית, ואת הסיכון הכרוך בכך.",
-   "t": [
-    "CEG",
-    "BE"
-   ],
-   "title": "קונסטליישן אנרג'י: מכירת חשמל ישירות למרכזי נתונים של AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWE5KS3NpV3d0OVJ1SHlhZFdjaVNmRmprakdZY2pEZlZMdzl4WFA1WlpkNmR3d2Rna25HRlEyQXc5NHg5NVJtUVZZcnhHU2U5LXpGUzNFZVNLRHZBeUJ5X1JDUU82WFRJLS1UakJIM0RYN0xTVG5QRDlIeUhCZkMteEtweGI4NDNFNHVqaW5IbmZzczN2NGJOMkltNElhdlpvUHpoLVZiQ0xMSk9BVHZvRkM1RWlnTG1lOVZ1Qk9kWFRZZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "05.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "PLTR": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) במרכז; השפעה עקיפה על מניות תוכנה ו-AI בתיק כמו Palantir (PLTR) ו-Snowflake בהקשר של Azure.",
-   "k": 2026120613,
-   "macro": "המשקיעים בודקים מחדש את הציפיות מהרווחיות של מוצרי ה-AI הארגוניים.",
-   "src": "The Motley Fool",
-   "sum": "מניית מיקרוסופט נסחרת בירידה חדה: לפי הכתבה היא איבדה כ-320 מיליארד דולר בשווי בשבוע אחד, יותר מאנבידיה באותה תקופה. הירידה מתוארת כקשורה לחץ על תוכנות המשרד ולתקלת Outlook.",
-   "t": [
-    "MSFT",
-    "PLTR"
-   ],
-   "title": "מניית מיקרוסופט איבדה 320 מיליארד דולר בשבוע",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOSGZWa2RGVmlVYVFpNWxCYTRjM2V1QVFHMjVZQWgwbGNBSU1EakJ5TzN2VGlVNVhqTHRERDNGT3VzNTZsMk5IcXZad1VfV1d2UkM1dngxVC1uTXhkOEZDZ0NnTHF6RXBRVzdtQ19JbG03bXVSVXloVUZGM3lXUVBIU3lzWWNkN19UZ2ZBN1lZYnUtRGFQYTV3eUVHbWx6SUhycmpMUW5JWUN2UUpZZVRqVFJ5SUNwQXBfN1BvRGVaX2dRRjVVeHNRelNTSndneDhHaXZGamhUQnl3dw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "05.12.2026",
-   "eff": {
-    "PLTR": "±"
-   },
-   "impact": "פלנטיר (PLTR) נמצאת במרכז הידיעה; מדובר בעסקאות פנים שמשמעותן מעורבת לגבי המניה.",
-   "k": 2026120614,
-   "macro": "עסקאות פנים מעורבות מתרחשות בתקופה של תנודתיות בסקטור ה-AI והתוכנה.",
-   "src": "Yahoo Finance",
-   "sum": "שני בכירים בפלנטיר ביצעו עסקאות הפוכות: פיטר תיל רכש מניות בשווי של כ-122 מיליון דולר, ואילו ה-CTO סנקר מכר בשווי של כ-20 מיליון דולר.",
-   "t": [
-    "PLTR"
-   ],
-   "title": "איתותים מעורבים מבכירי פלנטיר: תיל קונה ב-122 מיליון דולר, סנקר מוכר ב-20 מיליון",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMmxpaG5FNU9kc3lvaVMwOEt0V3o3S2lFLVJRUzZlaXZjRXB0LUpVYnUzcEpHb2hLOW1xMXJuWGZMYUk2dVNuc0hGbDR2ZGpZTFJtRFVCc0hKRGtNOERPUDNxb0dmZWN2ZG84Qm0yczRzdHl1SVd4aVJVS0FBYVVCbHlaa3lERHd4QlVxNWhnNDYzTmtiTWJheA?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
