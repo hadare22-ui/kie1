@@ -1,0 +1,23 @@
+{
+ "cat": "תשתיות",
+ "d": "05.12.2026",
+ "eff": {
+  "VRT": "-",
+  "BE": "-",
+  "CEG": "-"
+ },
+ "impact": "ורטיב (VRT) נפגעה מהחולשה הרחבה בטכנולוגיה, ומניות תשתית מרכזי הנתונים כמו בלום אנרג'י (BE) ו-CEG הושפעו גם הן.",
+ "k": 2026120606,
+ "macro": "הירידה מתרחשת לצד דיווחים על חששות מהכנסות OpenAI שמכבידים על מניות ה-AI בכלל.",
+ "src": "Seeking Alpha",
+ "sum": "מניית ורטיב הולדינגס ירדה בכ-8% במסחר, בזמן שמניות הטכנולוגיה נחלשו באופן רחב. מניית ורטיב נסחרת כעת בסביבות 191.54 דולר לאחר ירידה יומית של 6.81%.",
+ "t": [
+  "VRT",
+  "BE",
+  "CEG"
+ ],
+ "title": "ורטיב צונחת ב-8% בעקבות חולשה רחבה במניות הטכנולוגיה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmVfX1h0T1dkd0V1UTNhSENEaGVwUC1GZFY2YllnS2RjblptdVU4eFloZUtxamZrQWRxT1FCamYtOV84TTBWM0VwelcycW92cFppX1hKQ2xrdEN4M2I4ZEUxRXpxSnUwWEVtdGNseFJkLURrVjNzUnBVWkJqc2ExaU1fWjZSN3pVcFRjREhpVGNUdU5FQXZQRi1LRFBnUk1jdmV6X1EtVDJHNnowOTlJ?oc=5",
+ "auto": true
+}

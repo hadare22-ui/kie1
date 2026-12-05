@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "NVDA": "-"
+ },
+ "impact": "אמזון (AMZN) מציבה אלטרנטיבה לשבבי אנבידיה (NVDA), ומשקיעי אנבידיה עשויים לראות בכך איום הדרגתי על נתח השוק.",
+ "k": 2026120608,
+ "macro": "ענקיות הענן מפתחות שבבים עצמאיים כדי להפחית תלות בספקים חיצוניים, מגמה שמשפיעה על כל סקטור השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "אמזון השיקה מודל בינה מלאכותית מתקדם שרץ כולו על שבבי החברה עצמה, לפי דיווח. מניית אמזון ירדה ב-1.65% ביום האחרון ונסחרת בסביבות 254.52 דולר.",
+ "t": [
+  "AMZN",
+  "NVDA"
+ ],
+ "title": "אמזון משיקה מודל AI שפועל על השבבים שלה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOWV6NWIzYXNQbTAyY3BNNTR6bDVSR2VrN25wbXdGNG0yVEdHRWR6cTJaYWNXQ0VlR2l2azNCYWRuZ3pHYXNCVWk1a2liX3JabmVCUDEzRDBUQjdMX1dORzhsYWk1Tm9DYkhsb1Y5NEc0NmZPc1JkaTVmNFN0US0wWDV0d1BLR1FzSGNvdkVEZDlPOVVHRy1WdXlyM0s?oc=5",
+ "auto": true
+}
