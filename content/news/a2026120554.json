@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "05.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "±"
+ },
+ "impact": "בלום אנרג׳י (BE) וקונסטליישן אנרג׳י (CEG) מושפעות מביקוש החשמל מ-AI; ורטיב (VRT), המספקת תשתיות למרכזי נתונים, נסחרת גם היא בירידה.",
+ "k": 2026120554,
+ "macro": "הצמיחה בצריכת החשמל ממרכזי הנתונים הופכת את האנרגיה לחלק מרכזי מהנרטיב של השקעות ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניית בלום אנרג׳י זינקה ביותר מ-30% תוך יומיים, וקונסטליישן אנרג׳י חוזרת לקדמת הבמה בשל ביקוש החשמל ממרכזי הנתונים. עם זאת, שתי המניות נסחרו היום בירידה של כ-5%.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "בלום אנרג׳י וקונסטליישן אנרג׳י בקדמת הבמה בשל ביקוש החשמל מ-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOM0U1UDBKaUhjUGVFcnNUOWJOcmNhWlFvMXY5SXI4UzJBSmxiakpndm44UFhQQVRiaXRSNGFCMmdrQ2Z4YlY1QS1zOTVISzRybWUwUm9uSWFKWFRZaUZLSHNNak1VXzYwQzNvb1RnbzI5NURUeHdCZkY0S3llRzlWLUVJZTFEaHdSak1naEJ6T1Zxc3VJZGxGMEF0YkNaTmIxeFpYVXl3ZkFwVHpFVDk1bA?oc=5",
+ "auto": true
+}

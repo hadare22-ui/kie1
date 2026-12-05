@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "05.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "AVGO": "-",
+  "TSM": "-"
+ },
+ "impact": "נביוס (NBIS) וקורוויב (CRWV) הן המושפעות העיקריות, לצד ברודקום (AVGO) ו-TSMC (TSM) שנפגעו מירידה כללית בשבבי ה-AI.",
+ "k": 2026120553,
+ "macro": "החששות מהחזר ההשקעות בתשתיות AI מגיעים לשוק כשהנפקה צפויה של OpenAI מכבידה על מחירי הנכסים הקשורים לה.",
+ "src": "Yahoo Finance",
+ "sum": "נביוס צנחה ב-11.49% וקורוויב ב-12.23% היום, לאחר שחשש מהחמצת הכנסות של OpenAI פגע בחברות הניאו-ענן. אנליסט ציין שהדיווח ״פתח מחדש פצע״ בסקטור.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "חששות מהכנסות OpenAI פוגעים בחברות הניאו-ענן",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQ3JmYVdFWnZjMy1DdjE2bnk0bjJGMV9jcG1ndHkzZXk0SVI4b2dzVkNuajFNQ3BkVFZQZGE1ZEM1OHJVVUY3c1lsVDVHRVEyR2V2UzgxT0tEeXBNcGNfcExLWV9weTA0QWIyb3pZZC1Wd296ZmRyTnFremFvNFBoUm02WHgtVUl1UXRXRHlpS1B5RTJiclkzaWNzWQ?oc=5",
+ "auto": true
+}
