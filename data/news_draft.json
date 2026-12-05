@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-05T14:24+02:00",
+  "generated": "2026-12-05T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1337,
+    "input_tokens": 2967,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1612,
+    "output_tokens": 4269,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 26247,
+    "input_tokens": 517,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2435,
+    "output_tokens": 155,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 26568,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2485,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 376,
+  "items": 377,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -53,7 +69,7 @@
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
-   "ICL": 0,
+   "ICL": 1,
    "AZRG": 0,
    "NWMD": 2
   },
@@ -62,105 +78,30 @@
  },
  "main": [
   {
-   "cat": "AI",
+   "cat": "מאקרו",
    "d": "05.12.2026",
    "eff": {
-    "MSFT": "-",
-    "GOOG": "-",
-    "AMZN": "-",
-    "ANT": "±",
     "NVDA": "-",
-    "AVGO": "-"
+    "MU": "-",
+    "000660": "-",
+    "AVGO": "-",
+    "CRWV": "-"
    },
-   "impact": "מיקרוסופט, אלפבית, אמזון ואנתרופיק נמצאות במרכז הדיון, שכן כולן מעורבות בשוק מודלי ה-AI. מניות השבבים וה-AI בתיק, כמו אנבידיה וברודקום, מושפעות מאותו חשש.",
-   "k": 2026120576,
-   "macro": "הדיון על כלכלת ה-AI מתמקד בשאלה האם ההשקעות העצומות בתשתיות יניבו הכנסות מספיקות.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על קצב הכנסות שהפסיק לצמוח ולחץ לקראת הנפקה לציבור של OpenAI מעוררים ספקות בנוגע לתשואות השקעות ה-AI. המשקיעים בוחנים מחדש את הנרטיב סביב מניות תשתיות וענן.",
+   "impact": "מניות ה-AI והשבבים בתיק, בראשן אנבידיה (ירידה של 7.81% ביום המסחר האחרון), מיקרון ו-SK hynix, עלולות להיות מושפעות מהחשש להאטה בביקוש לתשתיות AI.",
+   "k": 2026120582,
+   "macro": "החשש מהכנסות OpenAI מתחבר לשאלה רחבה יותר לגבי כלכלת ההשקעות בבינה מלאכותית, בשעה שהשווקים ממתינים לנתוני התעסוקה בארה״ב.",
+   "src": "Bloomberg",
+   "sum": "חוזי המדדים העתידיים נסחרים בירידה לאחר דיווחים על חשש מהכנסות OpenAI, בזמן שהשוק ממתין לדוח המשרות האמריקאי. מניות הטכנולוגיה והשבבים נחלשו בעקבות החשש מהאטה בתשואות על השקעות ה-AI.",
    "t": [
-    "MSFT",
-    "GOOG",
-    "AMZN",
-    "ANT",
     "NVDA",
-    "AVGO"
-   ],
-   "title": "OpenAI מזנקת לקראת הנפקה, וחשש מהאטה בהכנסות מטלטל את מניות ה-AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb0piTVg5UFJCeWt2cGFOazFBM2hnX2RqS1NVb2paSFI2RnpETGkzbkw4MmUwQngydUFaVFVsUWZvY2huZXg0ZVlvNDNYWWxpSlFPbGZoMkpUN2ozcE1UNDFRbTZxcDFXRUQ4V1BpYkJfYnhPZXJBdWhFczkwSTBrZndDQkdLVUZMeEhGU0w0UjBXV1lQVi1nQy1lbjVDc1RLQ1A2QktJQkNlTC0zX3FFY3d5WGs0YXJDcDNaSUZJSW0wYUJHVlZzcGQwMA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "05.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "MSFT": "±",
-    "GOOG": "±"
-   },
-   "impact": "קורוויב ונביוס ישירות, והמגזר כולו מושפע. מיקרוסופט ואלפבית נחשבות ללקוחות ולמתחרות בתשתיות הענן, ולכן הן מושפעות בעקיפין.",
-   "k": 2026120577,
-   "macro": "המגזר נסחר בתנודתיות גבוהה, והמשקיעים מתמקדים בשאלה עד כמה הביקוש לתשתיות AI יישאר יציב.",
-   "src": "Seeking Alpha",
-   "sum": "מניית קורוויב ירדה ב-12.23% ומניית נביוס ב-11.49% ביום האחרון, במסגרת מכירות המוניות במגזר הניאו-ענן. גם חששות מהכנסות OpenAI נזכרו כגורם לירידות.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "MSFT",
-    "GOOG"
-   ],
-   "title": "מניות הניאו-ענן נחבטות: קורוויב ונביוס צונחות בחדות",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV1E0WXpacGpwWkNZR2VhQ21oVElpdmZJaVgzMTFTSkRTMlJhMkN4ckJ4blJLb0hCVklnRE5sRVlFUWRRX0phZDVWVW80OG1jVDV2NHBJVE9oV2RTX3g0UE16QzBEZjNRVnF0aU5ONG1pbmlpMTdjWkMta3VJM0xrdVI5dHVsYTZ1NV9kTGRYSWtBeHpRek5mQTlR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "05.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "+",
-    "AVGO": "+",
-    "MRVL": "+"
-   },
-   "impact": "TSMC עצמה מושפעת. אנבידיה, ברודקום ומרוול נהנות בעקיפין מהרחבת ייצור השבבים המתקדמים בארה״ב.",
-   "k": 2026120578,
-   "macro": "ההשקעה משתלבת במאמץ ארה״ב להעביר ייצור שבבים לשטחה, על רקע מגבלות הייצוא לסין.",
-   "src": "Reuters",
-   "sum": "חברת TSMC הודיעה על השקעה נוספת של 100 מיליארד דולר בארה״ב, במסגרת הרחבת הפעילות במפעלים בארצות הברית. מניית TSMC ירדה ב-4.69% ביום האחרון.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "TSMC תשקיע 100 מיליארד דולר נוספים בארה״ב",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNd2tVOWJFaFo3dXNkSG01SlI2YzhFRHR2WGdiVl8xWUN1NHRZTXQ4MGpzcW1mOXFxbVVINGR5T0g1WW5yalFkS29rQjN0ejBPeWtWUERtVWhLOGlEOC0tVkxERlpiZzRneHpvS0doeWFGVFJVTi1IclBOOUxySVg4c0FJODF1ZTZLcXBucDJhd2JWZ0kyWS1j?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "05.12.2026",
-   "eff": {
-    "MU": "+",
-    "000660": "+",
-    "SNDK": "±"
-   },
-   "impact": "מיקרון ו-SK hynix ישירות. סנדיסק מושפעת מאותו מגזר זיכרון ה-NAND.",
-   "k": 2026120579,
-   "macro": "מגזר הזיכרון נשען על ביקוש AI למרכזי נתונים, ומחסור צפוי בזיכרונות לשנים הקרובות.",
-   "src": "Investing.com",
-   "sum": "בנק גולדמן זאקס שדרג את מיקרון לדירוג קנייה לאחר תקופת ירידות במניה. מניית מיקרון ירדה ב-4.47% ביום האחרון, וה-SK hynix ירדה כ-6%.",
-   "t": [
     "MU",
     "000660",
-    "SNDK"
+    "AVGO",
+    "CRWV"
    ],
-   "title": "גולדמן זאקס משדרגת את מיקרון לקנייה לאחר הירידות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ES2lkN182QlBMMEZuLXJSWVVhUTJlNS1YeGt5NUpYcXZqNVZTajlKNFB2TjR6MlBIUXpZUExJTnUwc3NLaEFaWjJPVWxSeUpJcmp4UXJWYnJsOG4tc19tR1VRZ0F4UHI0UG1teHpKbjdOaU9HNjRF?oc=5",
+   "title": "חוזים עתידיים יורדים לאור חששות מהכנסות OpenAI ולקראת דוח משרות אמריקאי",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXRPczY5SjJQZTRMdGRqMUdMWWxKeXd1eUNxMUdZN3Zic3hVdGVXN1dyaWYyX182WnRDdU1xVVVMdWpJREd0YUFLejRTemk2c0lZczRJWjU2YmhrZU9IX1F6djF6V0c3Q3ppaElMbTFzUmJubkJzT3doQkdQaDFmX1ZVaXNOQXdPLS1xTGV3Z2x0ZC01NFM2ckZ5RE9xazJjaC1UNllKYlFPbTFTOTJ4ZHh3?oc=5",
    "auto": true
   },
   {
@@ -168,43 +109,102 @@
    "d": "05.12.2026",
    "eff": {
     "000660": "-",
-    "MU": "±"
+    "MU": "-"
    },
-   "impact": "SK hynix ישירות. מיקרון, המתחרה במגזר הזיכרון, עשויה להפיק תועלת אם תתפנה נתח שוק בארה״ב.",
-   "k": 2026120580,
-   "macro": "הביטול מדגיש את האתגרים בהקמת ייצור זיכרון מחוץ לקוריאה, על רקע תמריצים ותהליכי רישוי.",
-   "src": "Yahoo Finance",
-   "sum": "אס-קיי הייניקס הודיעה על ביטול תוכניות להקמת מפעל שבבים בהשקעה של כ-45 מיליארד דולר בניו יורק. מניית החברה ירדה ב-5.77% ביום האחרון.",
+   "impact": "מניות שבבי הזיכרון בתיק, אס-קיי הייניקס (ירידה של 5.77%) ומיקרון (ירידה של 4.47%), מושפעות מהחשש לגבי ביקוש הזיכרון מצד מעבדות ה-AI.",
+   "k": 2026120583,
+   "macro": "הדיווח מחזק את הדאגה מהיכולת של חברות ה-AI הגדולות לעמוד בהוצאות ההון העצומות שלהן.",
+   "src": "TIKR.com",
+   "sum": "מניית SK hynix ירדה בכ-6% בעקבות דיווח על כך ש-OpenAI החמיצה את יעדי ההכנסות שלה. באותו יום נרשמה גם ירידה במניית סמסונג אלקטרוניקס.",
    "t": [
     "000660",
     "MU"
    ],
-   "title": "SK hynix מבטלת פרויקט שבבים של 45 מיליארד דולר בניו יורק",
+   "title": "מניית SK hynix צנחה ב-6% לאחר ש-OpenAI החמיצה את יעדי ההכנסות",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXU4SUtveFBLTWlSTExOcTZ2cU1DZ290Z0pMdWtxd1owUktHR1FQVHVjdDRoTmFfY2ZmYXZlTXJjNnRpSW96TGRzSndrQVZXbFl0X3FQQm9xV3NNaFk4emJwMFNnNktXZWcySzBWQ1ZSSk5tQ0dLZ3Brb29PaHlaR2ZyWkZycU5QN05XTmFoNndTVXZlOVE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdThMS2pWRHJ2WmhzQ004UUUzUFhvNUtoQkNDNHVJZi0tUVdjenhIYVNiUGUzckNJUUN1bVU5dVFubHhjckJBeENubVEzdndVQ00weHBCVi1ucDFhMlN2S0dVazI2S0lURUswM2pjWl9XSzAtYkFiOG5QTC1uckZJdGZBSkRZRXIxRU9xamdXQUlGbzB1aGItUlh3VWFWdXZPTWFHNUtvTE9KMUhTbnJqejBDWUVGTk0?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "05.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "MRVL": "±"
+    "TSM": "±",
+    "NVDA": "±",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה ישירות. ברודקום ומרוול, החברות בשוק שבבי ה-AI, עשויות להיות מושפעות מתחושת הזהירות במגזר.",
-   "k": 2026120581,
-   "macro": "הדיווח מתווסף לדיונים בקונגרס על ייצוא שבבים לסין ועל בעלות הנשיא במניה.",
-   "src": "Reuters",
-   "sum": "לפי דיווח סמפור שפורסם באמצעות רויטרס, אנבידיה צפויה לדחות את הדוח הכספי הרבעוני שלה. מניית אנבידיה ירדה ב-7.81% ביום האחרון.",
+   "impact": "טייוואן סמיקונדקטור (TSM) ומניות שבבי ה-AI בתיק עשויות להיות מושפעות מהמחלוקת על היקף ההשקעה ומהחשש להתפתחויות רגולטוריות בין ארה״ב לסין.",
+   "k": 2026120584,
+   "macro": "הדיווח משקף את הדחיפה של ארה״ב להעביר ייצור שבבים מתקדם לשטחה, בתוך מתיחות גאופוליטית עם סין.",
+   "src": "TradingView",
+   "sum": "הממשל האמריקאי טוען כי היקף ההשקעה של TSMC באריזונה הגיע ל-365 מיליארד דולר, אף שיצרנית השבבים הכחישה דיווח זה. המניה של TSMC נסחרת בירידה של כ-4.69% ביום המסחר האחרון.",
    "t": [
+    "TSM",
     "NVDA",
-    "AVGO",
-    "MRVL"
+    "AVGO"
    ],
-   "title": "אנבידיה צפויה לדחות את הדוח הרבעוני, לפי דיווח",
+   "title": "ממשל טראמפ טוען כי ההשקעה של TSMC באריזונה עומדת כעת על 365 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOQVpaVjNhX0x5UVcwQXg0S056OUl6dlhFaFhaM181ZDBfUXU2Vl90UXJqQkdmVXI0ZWltdGE2SUZDQUtpeDRSdDdKVW1janVLWXlBcHBrVUlEa2JNaTV4cnltN2dhaUNRdzNGcl9PMWNoOTZ5RUpvbFdGMzZ5b3l2TEtMcXBMNi1jRTVRc2xnQms2LV9MZWNuQklUX241cS04OFNYeXdfOTRZNjNnVVpudEFReTVJRzZpTnJYN1FRSThwQ2dabThfcm5uWkgzdngwQUlKaVV5Uk9WS2djRV9VZktsQmFYVFp6T0hhRFJWUWphQXc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "05.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) מושפעות ישירות מהמכירות במגזר הניאו-ענן, והירידה בשתיהן משקפת חשש רחב יותר לגבי תשואות השקעות ה-AI בתשתיות ענן.",
+   "k": 2026120585,
+   "macro": "הירידה במגזר הניאו-ענן מתרחשת על רקע חששות מהכנסות OpenAI והשאלה לגבי כלכלת השקעות הבינה המלאכותית.",
+   "src": "Investing.com",
+   "sum": "מניית נביוס ירדה בכ-11.5% ביום המסחר האחרון, בעקבות מכירות המוניות במגזר הניאו-ענן. מניית CoreWeave ירדה גם היא בכ-12%.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "מדוע מניית נביוס יורדת היום?",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYzV4T3p4andYSXZXckRKUmtoRFpZWWNPcklaUGxCTDJBUWFaTmV0SDlkUGk2QUFkaTVUeHgzZVNKdGxNbnNWaXBKUEpfNGNESDBLTElES1ZNbm9ubWhwSHlUV2dBemZmcHY4Y3hGUGwyUHZQVHFxeWRTUGFPbkZWbi1uSXFqYkd2QkgwU0VqbXRVRENVU0tRU3BCdw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "05.12.2026",
+   "eff": {
+    "MSFT": "-"
+   },
+   "impact": "מיקרוסופט (MSFT) בתיק מושפעת מהלחץ על תוכנות המשרד שלה ומהשאלה לגבי התמורה מהשקעותיה ב-AI.",
+   "k": 2026120586,
+   "macro": "הנתק בין השוק הרחב למניית מיקרוסופט משקף חשש ממוקד בתחום התוכנה על רקע התחרות בבינה מלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "מניית מיקרוסופט ירדה בכ-3.66% ביום המסחר האחרון, בעוד השוק הרחב עלה. הירידה נקשרת ללחץ על תוכנות המשרד מבוססות הבינה המלאכותית.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "מניית מיקרוסופט יורדת כשהשוק עולה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWkxIOEZzWXlvM1g1bDFmWGZjUVNDeVFJNXJfeEF0blY3LVIyYjMxRnFXLS1Bd21KVXBwQU5JcW4zSkR0OFFtekMtT3B5Umd6a3RoSFNQTm15YzBDbkNFV09HWkVzUndURWp6OWVmWUdkODFEUmtybEpka2E3dW8zLUVuVXp1emFrMjQydDE0SDIyVjdXN3BWQ3FmXzAxX2tJdlhJX3Y2ejdGSGdVci1UV2JHeVc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ0dhSjRkd0h1eUZ6UFJIX2lzWkxSZTluN3RIZ05ScXhhY1VyUDZjTGFhZ3VyaVh2M2RLYXZBQ2YtZUYzSDNJZFpTNGRLdGJMQWZsVmhCNnpLNFBjVk0tdFBJSHpjeFhsbXBwQVN0dWJ3cTVNcmNzbHZmb2szSWNRVkVMVzNUTTltRHRRZ0lJbXRGQUFkTDNjRjl2SkJNcHQybjZEcA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "05.12.2026",
+   "eff": {
+    "QCOM": "±"
+   },
+   "impact": "קוואלקום (QCOM) בתיק מושפעת מהביקוש לשבבי AI ולמרכזי נתונים, לצד התנודתיות היומית הנוכחית.",
+   "k": 2026120587,
+   "macro": "התנועה במניות השבבים מושפעת מההתלבטות בשוק בין אופטימיות לביקוש ה-AI לבין החשש מהאטה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית קוואלקום עלתה בכ-7.8% מאז דוח הרווחים האחרון, אך ביום המסחר האחרון נסחרה בירידה של כ-4.18%. הדיווח בוחן את התנועה לאחר הדוח.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "מדוע קוואלקום עלתה ב-7.8% מאז דוח הרווחים האחרון?",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMEhLc3JNVTFWRjZFbkFCd0hUMkhfZzlMU3dHVUM5T29OU21HUXhLbkdtQ1oyV2Z6c0o5b0NmTnhfQXRGbXFVOXBqTG5YaFRSVHFuRHZSUmt2Rk9fXzl6TEo1cmRacmJ5RG1NekVyVnNoUGkzWVhtWW4zb014MUdHZHlmcVpiWl9SOUxPdjFIYw?oc=5",
    "auto": true
   }
  ]

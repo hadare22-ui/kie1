@@ -1,0 +1,19 @@
+{
+ "cat": "תוכנה",
+ "d": "05.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) בתיק מושפעת מהלחץ על תוכנות המשרד שלה ומהשאלה לגבי התמורה מהשקעותיה ב-AI.",
+ "k": 2026120586,
+ "macro": "הנתק בין השוק הרחב למניית מיקרוסופט משקף חשש ממוקד בתחום התוכנה על רקע התחרות בבינה מלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "מניית מיקרוסופט ירדה בכ-3.66% ביום המסחר האחרון, בעוד השוק הרחב עלה. הירידה נקשרת ללחץ על תוכנות המשרד מבוססות הבינה המלאכותית.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "מניית מיקרוסופט יורדת כשהשוק עולה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ0dhSjRkd0h1eUZ6UFJIX2lzWkxSZTluN3RIZ05ScXhhY1VyUDZjTGFhZ3VyaVh2M2RLYXZBQ2YtZUYzSDNJZFpTNGRLdGJMQWZsVmhCNnpLNFBjVk0tdFBJSHpjeFhsbXBwQVN0dWJ3cTVNcmNzbHZmb2szSWNRVkVMVzNUTTltRHRRZ0lJbXRGQUFkTDNjRjl2SkJNcHQybjZEcA?oc=5",
+ "auto": true
+}

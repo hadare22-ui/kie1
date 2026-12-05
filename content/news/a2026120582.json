@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "05.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "MU": "-",
+  "000660": "-",
+  "AVGO": "-",
+  "CRWV": "-"
+ },
+ "impact": "מניות ה-AI והשבבים בתיק, בראשן אנבידיה (ירידה של 7.81% ביום המסחר האחרון), מיקרון ו-SK hynix, עלולות להיות מושפעות מהחשש להאטה בביקוש לתשתיות AI.",
+ "k": 2026120582,
+ "macro": "החשש מהכנסות OpenAI מתחבר לשאלה רחבה יותר לגבי כלכלת ההשקעות בבינה מלאכותית, בשעה שהשווקים ממתינים לנתוני התעסוקה בארה״ב.",
+ "src": "Bloomberg",
+ "sum": "חוזי המדדים העתידיים נסחרים בירידה לאחר דיווחים על חשש מהכנסות OpenAI, בזמן שהשוק ממתין לדוח המשרות האמריקאי. מניות הטכנולוגיה והשבבים נחלשו בעקבות החשש מהאטה בתשואות על השקעות ה-AI.",
+ "t": [
+  "NVDA",
+  "MU",
+  "000660",
+  "AVGO",
+  "CRWV"
+ ],
+ "title": "חוזים עתידיים יורדים לאור חששות מהכנסות OpenAI ולקראת דוח משרות אמריקאי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXRPczY5SjJQZTRMdGRqMUdMWWxKeXd1eUNxMUdZN3Zic3hVdGVXN1dyaWYyX182WnRDdU1xVVVMdWpJREd0YUFLejRTemk2c0lZczRJWjU2YmhrZU9IX1F6djF6V0c3Q3ppaElMbTFzUmJubkJzT3doQkdQaDFmX1ZVaXNOQXdPLS1xTGV3Z2x0ZC01NFM2ckZ5RE9xazJjaC1UNllKYlFPbTFTOTJ4ZHh3?oc=5",
+ "auto": true
+}

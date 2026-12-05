@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "05.12.2026",
+ "eff": {
+  "000660": "-",
+  "MU": "-"
+ },
+ "impact": "מניות שבבי הזיכרון בתיק, אס-קיי הייניקס (ירידה של 5.77%) ומיקרון (ירידה של 4.47%), מושפעות מהחשש לגבי ביקוש הזיכרון מצד מעבדות ה-AI.",
+ "k": 2026120583,
+ "macro": "הדיווח מחזק את הדאגה מהיכולת של חברות ה-AI הגדולות לעמוד בהוצאות ההון העצומות שלהן.",
+ "src": "TIKR.com",
+ "sum": "מניית SK hynix ירדה בכ-6% בעקבות דיווח על כך ש-OpenAI החמיצה את יעדי ההכנסות שלה. באותו יום נרשמה גם ירידה במניית סמסונג אלקטרוניקס.",
+ "t": [
+  "000660",
+  "MU"
+ ],
+ "title": "מניית SK hynix צנחה ב-6% לאחר ש-OpenAI החמיצה את יעדי ההכנסות",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdThMS2pWRHJ2WmhzQ004UUUzUFhvNUtoQkNDNHVJZi0tUVdjenhIYVNiUGUzckNJUUN1bVU5dVFubHhjckJBeENubVEzdndVQ00weHBCVi1ucDFhMlN2S0dVazI2S0lURUswM2pjWl9XSzAtYkFiOG5QTC1uckZJdGZBSkRZRXIxRU9xamdXQUlGbzB1aGItUlh3VWFWdXZPTWFHNUtvTE9KMUhTbnJqejBDWUVGTk0?oc=5",
+ "auto": true
+}

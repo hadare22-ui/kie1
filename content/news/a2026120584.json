@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "TSM": "±",
+  "NVDA": "±",
+  "AVGO": "±"
+ },
+ "impact": "טייוואן סמיקונדקטור (TSM) ומניות שבבי ה-AI בתיק עשויות להיות מושפעות מהמחלוקת על היקף ההשקעה ומהחשש להתפתחויות רגולטוריות בין ארה״ב לסין.",
+ "k": 2026120584,
+ "macro": "הדיווח משקף את הדחיפה של ארה״ב להעביר ייצור שבבים מתקדם לשטחה, בתוך מתיחות גאופוליטית עם סין.",
+ "src": "TradingView",
+ "sum": "הממשל האמריקאי טוען כי היקף ההשקעה של TSMC באריזונה הגיע ל-365 מיליארד דולר, אף שיצרנית השבבים הכחישה דיווח זה. המניה של TSMC נסחרת בירידה של כ-4.69% ביום המסחר האחרון.",
+ "t": [
+  "TSM",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "ממשל טראמפ טוען כי ההשקעה של TSMC באריזונה עומדת כעת על 365 מיליארד דולר",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOQVpaVjNhX0x5UVcwQXg0S056OUl6dlhFaFhaM181ZDBfUXU2Vl90UXJqQkdmVXI0ZWltdGE2SUZDQUtpeDRSdDdKVW1janVLWXlBcHBrVUlEa2JNaTV4cnltN2dhaUNRdzNGcl9PMWNoOTZ5RUpvbFdGMzZ5b3l2TEtMcXBMNi1jRTVRc2xnQms2LV9MZWNuQklUX241cS04OFNYeXdfOTRZNjNnVVpudEFReTVJRzZpTnJYN1FRSThwQ2dabThfcm5uWkgzdngwQUlKaVV5Uk9WS2djRV9VZktsQmFYVFp6T0hhRFJWUWphQXc?oc=5",
+ "auto": true
+}
