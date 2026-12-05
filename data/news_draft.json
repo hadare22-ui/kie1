@@ -1,44 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-05T17:24+02:00",
+  "generated": "2026-12-05T18:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2186,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3008,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27007,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2320,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 376,
+  "items": 377,
   "il_items": {
    "LUMI": 3,
    "POLI": 6,
@@ -57,130 +24,9 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "05.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "MU": "-",
-    "TSM": "-",
-    "VRT": "-",
-    "CEG": "-"
-   },
-   "impact": "אנבידיה, ברודקום, מיקרון ו-TSM מושפעות ישירות מירידת הסקטור, ו-VRT ו-CEG נגררות מהחולשה הכללית בתשתיות AI.",
-   "k": 2026120593,
-   "macro": "הירידה מתרחשת על רקע חשש מחוזר ההשקעות בבינה מלאכותית שחוזר לשוק.",
-   "src": "The Motley Fool",
-   "sum": "מספר מניות שבבים ותשתיות AI, ובהן אנבידיה (-7.81%), ברודקום (-7.82%) ומיקרון (-4.47%), ירדו בחדות באותו יום מסחר. הירידה משקפת חולשה רחבה בסקטור.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "MU",
-    "TSM",
-    "VRT",
-    "CEG"
-   ],
-   "title": "מניות השבבים והתשתיות נחבטות: אנבידיה, מיקרון, אינטל, AMD וברודקום יורדות יחד",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNT21iUVBCYVM2LUF5LUpaYWd4X1YwYVlCWmNFM2xDeXNnbU5tRHRtaWtjVDctTHUxOFB4dkFLTTJpRjR3MlNyY05BOVFKbFBmX1BTY2RVZ1NFcnp3M2RSZTNWcm12NEJwakc2SkJQT2E3bHpTOEZHTTZ1dlA0VVlFbzNyUFZKVF9nMUtTeURSVHR0SHVubDR4WHBKRzA3dTNGVi1kVm5OMUlxSU5BOThTRnQxaV9kTVVyRFVncThPSi01UFY1NVBna08zdjFpeEFUNk5WcGJYZzRTcnc2RmRFemhodWY?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "05.12.2026",
-   "eff": {
-    "MU": "-",
-    "000660": "-"
-   },
-   "impact": "מיקרון ו-SK hynix מושפעות מהחולשה בשוק שבבי הזיכרון הקוריאני ומהחשש מהכנסות OpenAI.",
-   "k": 2026120594,
-   "macro": "החשש מהכנסות חברות ה-AI מעביר לחץ לכל שרשרת הערך של הזיכרון בדרום-מזרח אסיה.",
-   "src": "TradingView",
-   "sum": "מניות סמסונג אלקטרוניקס ירדו ב-6.07% כשמדד הקוספי התהפך בעקבות דיווח על OpenAI. ב-SK hynix נרשמה ירידה של 5.77%.",
-   "t": [
-    "MU",
-    "000660"
-   ],
-   "title": "מניות סמסונג יורדות כשהקוספי מתהפך בעקבות דיווח על OpenAI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVW5vc2pfQ2JpNF9zbHh6aWd0bDhROXBjSU11T0ZhMnVndDIwYnRISV9fRzNBZnhITDVHZGNJUGpabE55djI4TnQ2a1l6QUx2WE9LVmVzeDAwcnN0Y0FSREdvT0JLV0FTckE3aTZmWUN5dFdIeVBwQ3lHMllqZFc3SEJFSUR5aHBLWm1teE5VQmlHOGpxcGV3VFE5RkhjTWpadFlUblA5a3NpZGt0Q1ZKbUJKbGw1RXF6UHNyZHJaSFYxZWlqeklLcGNGdw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "05.12.2026",
-   "eff": {
-    "BE": "±",
-    "CEG": "+",
-    "VRT": "+"
-   },
-   "impact": "BE נמצאת במרכז הדיון, וקונסטליישן אנרג'י (CEG) ו-VRT מושפעות מאותו ביקוש לתשתיות חשמל למרכזי נתונים.",
-   "k": 2026120595,
-   "macro": "מרכזי נתונים מחפשים מקורות חשמל עצמאיים, מגמה שמעלה את הערך של ספקי אנרגיה ותשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "מאמר בוחן האם בלום אנרג'י יכולה להרחיב ייצור מספיק מהר כדי לנצל את הביקוש הגובר לחשמל ממרכזי נתונים. המניה ירדה ב-5.14% ביום המסחר האחרון.",
-   "t": [
-    "BE",
-    "CEG",
-    "VRT"
-   ],
-   "title": "בלום אנרג'י: הביקוש קיים, השאלה היא היכולת לבנות מהר מספיק",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbkQ1bDFObFFMenBVVVh4ZXlYRklsSTZISzhvZ3ZFSFNVdUcwTjdPM0VnRllGRGtvMkRRMUl2Z3lLaWt2aGtqaUZ2QWI4OTNybWNwbVlJcXVUYWozMVZMQ0N2UGJBd0lmT0R4TXNkcDkzMkp5VlFoZ29JeVlLTTdUdTAwLWtuQklJdXIxb0ROMDR5Vk9fUGQyaGhyaw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "05.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "MU": "±",
-    "000660": "±"
-   },
-   "impact": "אנבידיה נחשפת לסיכון רגולטורי, ו-TSM, מיקרון ו-SK hynix עשויות להיפגע משינוי בזרימת השבבים.",
-   "k": 2026120596,
-   "macro": "הממשל האמריקאי מחמיר את פיקוח היצוא על שבבי AI לסין ולאזור.",
-   "src": "Bloomberg.com",
-   "sum": "במסגרת בדיקת ציות אמריקאית, אנבידיה סימנה משלוחי שבבים לטייוואן. הבדיקה מתרחשת על רקע לחץ רגולטורי גובר על שבבי אנבידיה וסין.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU",
-    "000660"
-   ],
-   "title": "אנבידיה מסמנת משלוחי שבבים לטייוואן בבדיקת ציות אמריקאית",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc2NBR0M3REUzeGxSSXRCZnpZSzZaS2xOejdud1pveTVKT3JISTFKdFBJWmp5b0hTemNBbHdCSmFyVjlDZmpFNGk3OUlJWEF4dndhQ3JjMzdvMFNUZnNFd0NYZHlJYXdGRlVLdC0zZ1c0M1RqQ0ZNcGRiNmVUcjVrNHJWV3k2a211TGJLcUo3T0dtdXlVTU9ueFkzQzJrQ004eVJQNUNEcDliU2hfb1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "05.12.2026",
-   "eff": {
-    "AMZN": "+",
-    "SNDK": "+",
-    "000660": "+"
-   },
-   "impact": "SK hynix וסנדיסק עשויות להפיק תועלת מביקוש לזיכרון AI, בעוד AMZN מחזקת את יכולתה בשבבים פנימיים.",
-   "k": 2026120597,
-   "macro": "ענקיות הענן מפתחות שבבים פנימיים ומחפשות ספקי זיכרון מגוונים, תחרות שמשנה את שרשרת האספקה.",
-   "src": "TradingView",
-   "sum": "לפי דיווחים, אמזון שוקלת לעבוד עם סמסונג ו-SK hynix לייצור שבב ה-Trainium4 שלה. מדובר בבחינה ראשונית ולא בהחלטה סופית.",
-   "t": [
-    "AMZN",
-    "SNDK",
-    "000660"
-   ],
-   "title": "אמזון בוחנת את סמסונג ו-SK hynix לייצור Trainium4",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZDd2MUJ1dFZUMUJaVnJMY3p4TDdpRXJyRlVLWkxkQUpHMm04Rm1CNGdaSWQwUHZVQ2ZrMmlTbkVlcE96ZzE4cmZNNDJMUnU1a2VaOENyT2R4c0lUcGY4eGhVUlZhZ3Z3U2c5RkVwaU82aUZhNDBtdElQUTNHTXU3bjR6N3pSMEZQbE1BWU5BT1Y3SzluMmN0SE1LUlFZNHVJWmxxODlEdXZVWERxTHRvTHpWeVVXUHVmTnNGM2lra2VsVFZFVy1rdjI3SFE1bTlJY2xFRFRTUXNybkNDWjZvMGVTZVNWUV8zcHJobGFld2ZGeFptM2NFMw?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
