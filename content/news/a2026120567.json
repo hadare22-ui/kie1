@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "05.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "MRVL": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA) מושפעת ישירות, וכן ענף השבבים כולו כולל ברודקום (AVGO), מרוול (MRVL) וטי-אס-אם-סי (TSM) שמושפעות מאותה מגמה.",
+ "k": 2026120567,
+ "macro": "הדיון בקונגרס על מגבלות השבבים לסין מוסיף לחץ רגולטורי על ענף השבבים האמריקאי.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה (NVDA) ירדה ב-7.81% ביום המסחר האחרון בעקבות חששות מחודשים בשוק ה-AI. במקביל, דווח על לחץ הולך וגובר על מנהלי הממשל לפני דיון בקונגרס על שבבים לסין.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MRVL",
+  "TSM"
+ ],
+ "title": "מניית אנבידיה צונחת בעקבות חששות מחודשים בסחר בבינה מלאכותית",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVS1UYURrWlR3WjZ6M1hscmstNnJsQ0txYUkxUmFNZUNkelBuT2V5azBlU3BtbFRxR2RPYWtFcVY4Q0d6alQyTXlJLWY4UHJwQWd2eGg2eFY1bEFhVE1DbWppMDRrTHpDSnBEZkZlVE5Ld3pfXzVoaDNUWkZVWTlkYWhxZURNaXdHSXMtV19na0t3c2ozVXR2dzR0QmJiX1VnNHpHNmtDV080Tzd0?oc=5",
+ "auto": true
+}
