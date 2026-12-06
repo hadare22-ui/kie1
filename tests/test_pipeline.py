@@ -1051,6 +1051,18 @@ class AutoIsrael(unittest.TestCase):
         ok["sections"][0]["html"] = "הריבית עומדת על 4.25% והמדד עלה 3.37% ביום האחרון בלי פסקה בכלל."
         self.assertTrue(any("פסקה" in e for e in self.ai.validate(ok, self.F)))
 
+    def test_scrub_drops_only_sentence_with_invented_number(self):
+        bad = json.loads(json.dumps(self.good, ensure_ascii=False))
+        eq = [x for x in bad["sections"] if x["id"] == "equities"][0]
+        eq["html"] = "<p>הריבית עומדת על 4.25% והמדד עלה 3.37% ביום האחרון. הפער הוא 0.66 נקודות. המדד עלה 3.37% ביום האחרון והריבית 4.25%.</p>"
+        res, log = self.ai.run("m", None, self.F, self.NOW, fake=lambda: (bad, {}), fake_verify=lambda *a: [])
+        self.assertIsNotNone(res)
+        h = [x for x in res["sections"] if x["id"] == "equities"][0]["html"]
+        self.assertNotIn("0.66", h); self.assertIn("3.37%", h)
+        self.assertTrue(log["attempts"][-1].get("scrubbed"))
+        self.assertIsNone(self.ai.scrub_unknown(bad, ["כותרת: מספרים שאינם בעובדות: 1.5"]))
+        self.assertIsNone(self.ai.scrub_unknown(bad, ["equities: חסרה פסקה"]))
+
     def test_valid_passes_invented_number_fails(self):
         self.assertEqual(self.ai.validate(self.good, self.F), [])
         bad = json.loads(json.dumps(self.good, ensure_ascii=False))
