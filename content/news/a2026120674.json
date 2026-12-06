@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "MRVL": "±",
+  "NVDA": "-"
+ },
+ "impact": "מושפעות אמזון ומרוול, שמעורבת בתחום שבבי ה-AI, וכן אנבידיה שנשענת על שוק שבבי הנתונים.",
+ "k": 2026120674,
+ "macro": "הפיתוח של שבבים פנימיים על ידי ענקיות הענן מעמיד אתגר מול הספקים הוותיקים בשוק ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "אמזון השיקה מודל AI מתקדם שרץ כולו על שבבים פנימיים שלה, וזאת לצד דיווחים שהיא בוחנת את סמסונג ו-SK hynix לייצור Trainium4.",
+ "t": [
+  "AMZN",
+  "MRVL",
+  "NVDA"
+ ],
+ "title": "אמזון השיקה מודל AI שפועל על השבבים שלה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXlhcEFSaEZDNi1MOXJTWXlOMWIyWHV0cUM3Z1NJZ3pQc1VrUnVtN1d3SXk2SGpoVjBtY0JFaFh6aUk4aUdSM21iS3VNcmw4U0dJdFA2QjJNYWJJNC1DTXlpWmlPZXF1ZnZuY1lpR0ZqX2ZKSmU2VmxSZmhHNXhpdVJZeExwNWNlaTBhY2VkRUtTbXNjRGdoU1RHVE0?oc=5",
+ "auto": true
+}

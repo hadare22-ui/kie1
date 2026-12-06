@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T09:24+02:00",
+  "generated": "2026-12-06T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1561,
+    "input_tokens": 3131,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1959,
+    "output_tokens": 3899,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 27590,
+    "input_tokens": 660,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3236,
+    "output_tokens": 423,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 27727,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2814,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,15 +52,18 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item rejected: TSMC: לא הגדלנו את ההשקעה במפעל באריזונה ['365', '265']",
+   "main item rejected: בלום אנרג׳י בתביעה: 328 מגה-וואט של תאי דלק מחליפים מחוללי ג ['30']"
+  ],
   "rejected": 0,
-  "items": 367,
+  "items": 369,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 0,
-   "FIBI": 1,
+   "FIBI": 2,
    "HARL": 3,
    "PHOE": 0,
    "CLIS": 6,
@@ -57,142 +76,77 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "CoreWeave ו-Nebius, שתיהן חברות ניאו-ענן המספקות תשתית AI, מושפעות ישירות מהעלויות הגוברות של ההתרחבות ומהשאלה האם הביקוש יתרגם לרווחיות.",
-   "k": 2026120667,
-   "macro": "השוק מתמקד בשאלה האם ההשקעות העצומות בתשתיות AI יניבו תשואה, בזמן שחששות מהכנסות OpenAI מטלטלים את מניות הענף.",
-   "src": "Yahoo Finance",
-   "sum": "CoreWeave מדווחת על צבר הזמנות בהיקף 132.5 מיליארד דולר, אך לפי הכותרת העלות של ההתרחבות כבר מופיעה בדוחות הרווח. המניה ירדה ב-12.23% ביום המסחר האחרון ונסחרה ב-47.94 דולר.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "צבר ההזמנות של CoreWeave בשווי 132.5 מיליארד דולר מגיע עם עלות שכבר ניכרת בדוחות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0pWc1FIM1V2c0YyN0JMTU5rRVlqN3Z2STJoU1ozNmIyV1JUU2VIdloyYm5WMndZdjJrQ1FNbDdNQ1phM2xhYVlMQkg3VC1KZEM3dVd4TEFZY1JPYWxwdDZrbGZremlxVWFpNk9HVEk5UzN3TWlJdmNoUzN3ajBxUUpLSUx0NUlLR1hkUW03U3pJeV9wNzRfUV82TQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "TSM": "±",
-    "NVDA": "±"
-   },
-   "impact": "TSMC היא הספקית המרכזית של שבבי AI, ואי-הבהירות לגבי היקף ההשקעה בארה״ב עשויה להשפיע על תפיסת השוק לגבי התוכניות שלה. אנבידיה, כלקוחה מרכזית, נמצאת בהקשר הזה.",
-   "k": 2026120668,
-   "macro": "הפער בין הצהרות הממשל לבין מסרי החברות מעלה שאלות לגבי מגבלות הייצור והגיאופוליטיקה של שבבים.",
-   "src": "TradingView",
-   "sum": "בטקס הנחת אבן הפינה למפעל החדש של TSMC באריזונה טען הנשיא טראמפ כי ההשקעה הכוללת עומדת על 365 מיליארד דולר, אך החברה מתעקשת כי הסכום נותר 265 מיליארד. מניית TSMC ירדה ב-4.69% ביום המסחר האחרון.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "טראמפ טוען שTSMC התחייבה ל-365 מיליארד דולר בארה״ב; החברה: ההשקעה נשארת 265 מיליארד",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNbFdSazdSOEJ0TzhDUkN2SmhPWVVUR250eDdFWEQ1dnB5dlN6Z1M5UVljLUVtRkkwUXNMdzltazdEem84MWM2N1VacUlDYWpjR1g2Rl9BZlNWTVp6eFhZQmh1dlhMRUlVcDdQVXZaNzJFTXVZWkN5RDFIeGh6cmQ0ZDRTOEllYVdPcGQxTE9YbVlUclBWbUpKcHdrbEl2dFJObHlUbzkxMjV6Qng2YVdhbTZuTlV1UmFueVN0WW5Nc2RHVmplNE9lZU8ySFhUYmJCUkdqdlRWbF81d245dVZMaWNaN3hBNWZEWW5yX1pkNVFlN0hSdlVMblNYeXdmYjdZRUR0LTB6TjZrNjZrUnlNOGRSV3dLMFJXQlVQZC1LWHJ4dWRSbkFheHVjclpnbEo2SUxjZQ?oc=5",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
     "NVDA": "-",
-    "TSM": "±",
-    "AVGO": "±",
-    "MU": "±",
-    "000660": "±",
-    "QCOM": "±",
-    "MRVL": "±"
+    "AVGO": "-",
+    "MU": "-",
+    "MRVL": "-"
    },
-   "impact": "אנבידיה היא המניה המרכזית בתיק בתחום השבבים, והדיון על מעורבות ממשלתית ועל הבדיקות בקונגרס משפיע על תפיסת הסיכון שלה.",
-   "k": 2026120669,
-   "macro": "התחזקות הפיקוח הפוליטי על ענקיות השבבים מוסיפה אי-ודאות רגולטורית לענף כולו.",
-   "src": "Yahoo Finance",
-   "sum": "לפי תרשים של Yahoo Finance, רכישת אחזקה ממשלתית באנבידיה הייתה עולה יותר מ-300 מיליארד דולר. הכותרת מתייחסת לדיון שמתנהל בשוק ובקונגרס סביב בעלות טראמפ ותפקיד הממשל במניה. המניה ירדה ב-7.81% ביום המסחר האחרון ונסחרה ב-138.81 דולר.",
+   "impact": "מושפעות אנבידיה ומניות שבבי ה-AI והזיכרון שתלויות במחזור ההשקעות בתשתיות AI, כולל AVGO, MU ו-MRVL.",
+   "k": 2026120673,
+   "macro": "חוסר הוודאות סביב החברה המובילה בשוק ה-AI משפיע על מצב הרוח הרחב בכל שרשרת האספקה של הטכנולוגיה.",
+   "src": "CNBC",
+   "sum": "אנבידיה צפויה לדחות את הדוח הרבעוני, לפי דיווח, במקביל לעדותו של מנכ״ל החברה ג׳נסן הואנג בפני מחוקקים שהשאיר שאלות רבות ללא מענה. המניה ירדה ב-7.81% ביום המסחר האחרון.",
    "t": [
     "NVDA",
-    "TSM",
     "AVGO",
     "MU",
-    "000660",
-    "QCOM",
     "MRVL"
    ],
-   "title": "אחזקה ממשלתית אמריקאית באנבידיה תעלה יותר מ-300 מיליארד דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcGFtQ3F0Z01pV3ZtUFpzb0pjbVNiemd0LWNjeWZjLUVCYXQxbi10WUtsZG90c3pEcnhBdF8yQWoyMlN0MVlURGlrX1lKa0gzeDJlYlk0SUhVWjF5LTBaaVVjR2lIUVRtWFlVeDFEc0FXRkZfaDBJdm90emdLM1dielozT3NuWEV5U3h1ZDRaZU1HNjR6SXRQSFVib0JJU1JUcDhzQjBmV2VERFVFbkxsYV9fRUY4Y2tvSXFhZUh3ZDF4RmRKTWhDYUk1MFZhb2pwNFpONg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "06.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "הפעילות החזקה של הלקוחות תומכת בהכנסות החברה, אך הירידה במניה מראה שהשוק מתמחר סיכונים אחרים, כגון מחזורי מסחר ושוק הקריפטו.",
-   "k": 2026120670,
-   "macro": "ביטקוין וקריפטו נחלשו לאחרונה, וחשש מהעלאות ריבית מהפד עשוי להשפיע על מחזורי המסחר של פלטפורמות הברוקרג׳.",
-   "src": "Investing.com Canada",
-   "sum": "רובינהוד מדווחת על שיא בהפקדות נטו של לקוחות, אך המניה נפלה ב-5.66% ביום המסחר האחרון ונסחרה ב-69.06 דולר. המניה נמצאת כ-50% מתחת לשיא של 52 שבועות לפי דיווחים.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "רובינהוד מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRVhBY3NpNE92ZUMza1ZKaUlPRHBTbkEyeUtZRWhadGFjQUZYcWpwckg0NXc1R2VzVFlqbnZnaWoyeXhIUjBwNTkydk9TLW1KbGdwak1EUlFKVHEwM2pON0xJSmNKbmNfU3RhbmNvNEJqNVNWVHdIR1NMcUNlODNIcVllUktZa2lfS0RuNm1lblVUZy1IMnBWeTdnbGlCdGZrSFZNdA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "NBIS": "±",
-    "CRWV": "±"
-   },
-   "impact": "Nebius תלויה בהצלחת תוכנית המימון והשלמת הקיבולת. הירידה במניה משקפת חשש מהעיכובים ומעלות ההון.",
-   "k": 2026120671,
-   "macro": "מרוץ ההשקעות בתשתיות AI מגביר את הצורך בהון חיצוני, וכך רגישות החברות לתנאי האשראי ולריביות.",
-   "src": "Yahoo Finance",
-   "sum": "Nebius Group מתווה תוכנית מימון להשקעה בתשתיות AI בהיקף 45 מיליארד דולר, כולל הרחבה של גיגוואט אחד, על רקע עיכובים בקיבולת. המניה ירדה ב-11.49% ביום המסחר האחרון ונסחרה ב-101.65 דולר.",
-   "t": [
-    "NBIS",
-    "CRWV"
-   ],
-   "title": "Nebius מתווה תוכנית מימון להשקעה של 45 מיליארד דולר בבינה מלאכותית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPT0xqZklpQ1Qxd1hoNHpWMW9XU25UcUtmekNkcGEzdHJocFlGbEZ2SHF4eVFvdmFvNkVRV1Z6cmpHLXZvcmNQZjNUcjVSM2I5T1lTYnZDZndLVXhaekc5V1IwS1c2WHp4YzJ4d3JGcGN6dXZnZUtzbHJHV3ZDZ05NWmJhOXRwSTQ4OFRSLTlzNEhDQ1l2ZkpLRDRR?oc=5",
+   "title": "עיכוב בדוח 10-Q של אנבידיה מוסיף לחרדת המשקיעים סביב עדותו של הואנג",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA2bzdDSmJGZ1JfRzU0MnNQZEVPc3pyZThZLXl2WUVZLTNRVHJueEFBWGtuTmhkTXpnSW5QTW9YTVU4QnhQS3R3eWFYTTZna1U4TXkxTHZ2VF9wRG40SXR4UkpqQXNQdXRjamZUY1ZVek1KQdIBd0FVX3lxTE1wd1RXWEtPUGFEQXlwS1hkWEh3R2hYdk9BZ1hVWUZ1azY1X1JzZjZ5aDduNkFudWM0TnMxTzgxdFJLVVdBZ0ZiMndMZEV4d28tb1BiZ2g5by1BNG1FV1Y4dmM1bU5JUGdQd1luSzFuVlM0RWpvWlNn?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "±",
-    "MRVL": "±"
+    "AMZN": "+",
+    "MRVL": "±",
+    "NVDA": "-"
    },
-   "impact": "הדוחות של ברודקום ישפיעו על תפיסת הביקוש לשבבי ASIC ו-AI, והשוואה למרוול מדגישה את התחרות בתחום.",
-   "k": 2026120672,
-   "macro": "השוק בוחן האם הביקוש לשבבי AI ימשיך לצמוח בקצב הנוכחי לאור חששות מהכנסות OpenAI.",
-   "src": "The Motley Fool",
-   "sum": "ברודקום צפויה לפרסם דוחות ב-9 בדצמבר, כשהביקוש לשבבי AI מוביל את הציפיות. המניה ירדה ב-7.82% ביום המסחר האחרון ונסחרה ב-317.18 דולר, וכותרות נוספות מדווחות על ירידה לפני הדוחות.",
+   "impact": "מושפעות אמזון ומרוול, שמעורבת בתחום שבבי ה-AI, וכן אנבידיה שנשענת על שוק שבבי הנתונים.",
+   "k": 2026120674,
+   "macro": "הפיתוח של שבבים פנימיים על ידי ענקיות הענן מעמיד אתגר מול הספקים הוותיקים בשוק ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "אמזון השיקה מודל AI מתקדם שרץ כולו על שבבים פנימיים שלה, וזאת לצד דיווחים שהיא בוחנת את סמסונג ו-SK hynix לייצור Trainium4.",
    "t": [
-    "AVGO",
-    "MRVL"
+    "AMZN",
+    "MRVL",
+    "NVDA"
    ],
-   "title": "ברודקום לקראת דוחות הרבעון הרביעי ב-9 בדצמבר; ביקוש לשבבי AI במוקד",
+   "title": "אמזון השיקה מודל AI שפועל על השבבים שלה",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQaFVHbmx2YjNVVmc3LTRxTDRrOHA1dGphWVRjU1VrcGtQZUROQ283TUhQamRja2loUXFaUGJJck9xOGVPSFVoOExIdXhoR3I2M283d1hzWE9QbVdYRXZYVlNvWFZRNTFxNkdBa1BhM0x5MXZCaFlORDk4UmwzQmFwYk96TU5feC1RTXNjVkRNRmdwZTViYUxrVk1hay1yMUZYbWxocmhXQUdzdXh2aDYtbHFLRFVZeVBuVUxGaEJ1Z2p3MmZBcUFqSEZBajh3QUlkbHVHRDJR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXlhcEFSaEZDNi1MOXJTWXlOMWIyWHV0cUM3Z1NJZ3pQc1VrUnVtN1d3SXk2SGpoVjBtY0JFaFh6aUk4aUdSM21iS3VNcmw4U0dJdFA2QjJNYWJJNC1DTXlpWmlPZXF1ZnZuY1lpR0ZqX2ZKSmU2VmxSZmhHNXhpdVJZeExwNWNlaTBhY2VkRUtTbXNjRGdoU1RHVE0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "06.12.2026",
+   "eff": {
+    "BE": "±",
+    "CEG": "±"
+   },
+   "impact": "מושפעת בלום אנרג׳י בעיקר, והמתח בין הביקוש להיצע רלוונטי גם לקונסטליישן אנרג׳י.",
+   "k": 2026120675,
+   "macro": "השוק עובר ממחסור בציוד אנרגיה לשאלה של קצב הבנייה בפועל.",
+   "src": "The Motley Fool",
+   "sum": "ביקוש לטורבינות גז נותר גבוה עד כדי כך שהמלאי נמכר, ולכן בלום אנרג׳י נתפסת כחלופה מהירה. בדיווח אחר מציינת רדבורן כי קיים עודף היצע משמעותי של טורבינות.",
+   "t": [
+    "BE",
+    "CEG"
+   ],
+   "title": "טורבינות גז נמכרו עד תום; בלום אנרג׳י נהנית, אך מתמודדת עם סיכון",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZzNMMmt5eWJLNWNkYTVSc1F3c2NremJhaUhsZjRuS0FRVHdCSVd1R2hSMnVwQklmMlJBNlNhQjVRTDB4NVV2Nk5GT1hMUjZYWkFKZVh0SERjbXM2Yl9qRWVpWXdGbDBFRmFIU0RIRlFhMFlYMzF2a240eW51WE5Ncmh3X09jSHRLMFI1X1J1UGNtZTdpOWhfaVJYd1dTbTluMzVmeTkxaFJyME5Ea3czSmVWNjJneWdi?oc=5",
    "auto": true
   }
  ]
