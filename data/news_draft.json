@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T13:37+02:00",
+  "generated": "2026-12-06T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2284,
+    "input_tokens": 2254,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3543,
+    "output_tokens": 3066,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28018,
+    "input_tokens": 27121,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2853,
+    "output_tokens": 2458,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,11 +36,9 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: בלום אנרג׳י זינקה השבוע ופתחה במגמת עלייה חזקה ['30']"
-  ],
-  "rejected": 0,
-  "items": 369,
+  "errors": [],
+  "rejected": 1,
+  "items": 358,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -59,77 +57,123 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "TSM": "+",
-    "AVGO": "±",
-    "MRVL": "±"
-   },
-   "impact": "טי-אס-אם-סי נסחרת כעת ב-358.41 דולר לאחר ירידה של 4.69% ביום המסחר האחרון, וההשקעה מחזקת את נוכחותה בארה״ב. ברודקום ומרוול, כשחלק מהביקוש לשבבי AI עובר דרך שרשרת הייצור של טי-אס-אם-סי, עשויות להיות מושפעות גם הן.",
-   "k": 2026120691,
-   "macro": "ההשקעות בייצור שבבים בארה״ב ממשיכות להתרחב, והשוק עוקב אחר ההשלכות על שרשרת האספקה הגלובלית של הבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "טי-אס-אם-סי הודיעה על השקעה נוספת של 100 מיליארד דולר בהרחבת פעילותה בארצות הברית, על רקע הביקוש הגבוה לשבבים. במקביל דווח על הנחת אבן פינה לחמישי ממפעלי החברה באריזונה.",
-   "t": [
-    "TSM",
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "טי-אס-אם-סי מוסיפה 100 מיליארד דולר להשקעה במפעל באריזונה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNS2R5TVFXQ20wWmFDaHYtOS03ejlseF81ZDFpMlNCVnRnVFg5YnRXZmZxRnZ4Mm4wb0g2SFdHNC03Mk00VkRNOEdtUFJFR0ZJNzliaUxEYVZaYkM0cTBfVkVpWGZMWFRlWUhyaUM3TmlDMnVBRnJQLVdaVUIzZGVMTm05dkFXenM4OEtVLXFMUUlZb1o2MVE?oc=5",
-   "auto": true
-  },
   {
    "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
     "CRWV": "-",
     "NBIS": "-",
-    "NVDA": "±",
-    "AMZN": "±"
+    "NVDA": "-"
    },
-   "impact": "קורוויב ונביוס הן המניות המושפעות ביותר, והירידה משפיעה גם על תשתיות ה-AI הרחבות יותר, כולל אנבידיה ואמזון שמספקות ענן ושבבים לשוק.",
-   "k": 2026120692,
-   "macro": "החשש מהאטה בהכנסות חברות ה-AI הגדולות מטלטל את כלל מניות תשתיות הבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "מניות הניאו-ענן נחבטו השבוע, כאשר קורוויב נסחרת ב-47.94 דולר לאחר ירידה של 12.23% ונביוס ב-101.65 דולר לאחר ירידה של 11.49% ביום האחרון. הירידות מיוחסות לחשש מהכנסות OpenAI ולמכירות המוניות של המגזר.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) מובילות את הירידה, ולצידן אנבידיה (NVDA) ומניות השבבים נחלשות אף הן.",
+   "k": 2026120694,
+   "macro": "החשש מהתמחור של מניות ה-AI מחזק את תנודתיות השוק הטכנולוגי בתקופה שבה משקיעים בוחנים מחדש את ההשקעות בתשתיות.",
+   "src": "Investing.com",
+   "sum": "מניות התשתיות והענן של בינה מלאכותית נחלשו בצורה חדה, כשקורוויב ירדה ב-12.23% ביום המסחר האחרון, ונביוס ירדה ב-11.49%.",
    "t": [
     "CRWV",
     "NBIS",
-    "NVDA",
-    "AMZN"
+    "NVDA"
    ],
-   "title": "מניות נביוס וקורוויב צונחות בחדות בעקבות מכירות במגזר הניאו-ענן",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOWVJcGtOdUxfZThERG5fRXhUX1RDZGh5YzBXR0pieVpiVGhodExDTUFkM0NzRTJwQVF4dDE4aXZmWlQzbU1wa2cyYkktZENHZFZLM0JtSzh4ZmdMU0o3S3VpMnhkRFBIVHVxZ3Z2M0JWTFlvNVNSeE1XR084RjFlV2lELW85ZVc2SzU4UHdKOWhvcExYMEpuTw?oc=5",
+   "title": "קורוויב מובילה את הירידות בקבוצת מניות ה-AI החשופות למכירה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPR0ZjMy14eV9vMEEwS1dWZGJRTmNDSjhORXFsWkFlWDFoWUlDSURKaWJyVmF5T1hwbmNUVmhKWmE4S0xJazk4T2dhQ2M2cjhBeDhqdWVBeTY1ZThMdVBydGxHUE1FRnJRX2pzdm5nYUpkYWJVdm1xR1BLVzlUd2ZSNEtJQXU5d1dFdmdFQUdLb1pIeFd2WHQtTXdaLUdPcXNldjNzQURURS1QQWVUaUhvWDZ5Wkhuajk2NUc0Z0tfUnNyOXZP?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "+",
-    "MRVL": "±"
+    "TSM": "+",
+    "AVGO": "±",
+    "NVDA": "±"
    },
-   "impact": "ברודקום היא המניה המרכזית בכתבה, והדוחות הקרובים ירכזו את תשומת הלב על ביקוש שבבי ה-AI. מרוול, המתחרה בתחום ה-ASIC, נסחרת ב-151.91 דולר.",
-   "k": 2026120693,
-   "macro": "הציפייה לדוחות שבבים ממשיכה להניע תנודתיות במגזר לנוכח חששות מהכנסות חברות ה-AI.",
-   "src": "The Motley Fool",
-   "sum": "אנליסט בוול סטריט מעריך פוטנציאל עלייה של כ-60% במניית ברודקום, ביום שבו החברה נמצאת לקראת דוחות הרבעון הרביעי ב-9 בדצמבר. ברודקום נסחרת ב-317.18 דולר לאחר ירידה של 7.82% ביום האחרון.",
+   "impact": "טי-אס-אם-סי (TSM) נהנית מההשקעה בהרחבת הייצור בארה״ב, וההתפתחות רלוונטית גם לאנבידיה ולברודקום (AVGO) כלקוחות מרכזיים בשרשרת הייצור.",
+   "k": 2026120695,
+   "macro": "הרחבת הייצור המקומי של שבבים בארה״ב ממשיכה להיות חלק ממדיניות התעשייה והביטחון, ומשפיעה על שרשראות האספקה העולמיות.",
+   "src": "The Verge",
+   "sum": "החברה החלה בבנייה של מפעל שבבים חמישי באריזונה, בהמשך להרחבת הפעילות בארה״ב.",
    "t": [
+    "TSM",
     "AVGO",
-    "MRVL"
+    "NVDA"
    ],
-   "title": "אנליסט רואה פוטנציאל עלייה של 60% בברודקום לפני דוחות הרבעון",
+   "title": "טי-אס-אם-סי פותחת בבנייה של מפעל השבבים החמישי שלה באריזונה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYmJsOXZkTFNwX2x6SjZFTTJ2YldNZzRfRzdNLVU3TzFqNjJEQVVlNzJVNVBhVUc2Zk9Ea1hqdm1uVFNhUjhoV3VtaF9pUGVNTVFtQk9YWExBa3JnQmozaGR1X1FzYXhSaFRNNFJNRkNfUzFRYzNVV1c3eFdPdElBTEFoSVk?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "06.12.2026",
+   "eff": {
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "±"
+   },
+   "impact": "בלום אנרג׳י (BE) נהנית מהביקוש לפתרונות אנרגיה למרכזי נתונים, וקונסטליישן אנרג׳י (CEG) נמצאת באותו מגזר מאקרו של אנרגיה ל-AI.",
+   "k": 2026120696,
+   "macro": "צמיחת מרכזי הנתונים של בינה מלאכותית מגבירה את הדרישה לחשמל ולתשתיות אנרגיה, והשאלה המרכזית היא מהירות הבנייה והיכולת לספק.",
+   "src": "The Motley Fool",
+   "sum": "מניית בלום אנרג׳י עלתה בשבוע האחרון, אחרי זינוק חד בימים האחרונים, על רקע ביקוש לחשמל ממרכזי נתונים של בינה מלאכותית.",
+   "t": [
+    "BE",
+    "CEG",
+    "VRT"
+   ],
+   "title": "מניית בלום אנרג׳י זינקה השבוע בעקבות ביקוש לחשמל מ-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNaXNzbXJwdUZiWmkxVTRhTXFSN2w0c0g0NHFXaVNLT1NQTllPS0tMYm5ac2xXQWRoeWZhNUxRMW5nZHRsWG5KZ2k5MHBVbTZ4VVVhSmdHYTlCV1JFWE9yMU1GSWRKbFBhdEc1ZnZNN3FuU2N5dnN3MkxNVGxTYTdTeXNpQ3JOS09WdGtJLWVab0hLQmtNeXhEZmNCOA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אבטחה",
+   "d": "06.12.2026",
+   "eff": {
+    "IBM": "±",
+    "GOOG": "±",
+    "MSFT": "±"
+   },
+   "impact": "IBM נמצאת במרכז הדיון על ההצפנה הקוונטית, וגם אלפבית (GOOG) ומיקרוסופט (MSFT) מושפעות מסוגיית האבטחה.",
+   "k": 2026120697,
+   "macro": "האיום הקוונטי על ההצפנה הופך לנושא מרכזי בשוק הסייבר והתשתיות הדיגיטליות, ומשפיע על תוכניות ההשקעה של חברות טכנולוגיה גדולות.",
+   "src": "ביזפורטל",
+   "sum": "ראש המחקר של IBM מזהיר כי התעשייה עדיין לא מוכנה לשדרוג מערכות ההצפנה לעידן הקוונטי, בזמן שחברות AI מזרזות מאמצי הגנה.",
+   "t": [
+    "IBM",
+    "GOOG",
+    "MSFT"
+   ],
+   "title": "ראש המחקר של IBM: התעשייה טרם מוכנה לשדרוג ההצפנה",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQOXNQNnVJZ2JoeFVzRXZkX2JQNC11aldBZVo5LUJGN1FmclVtSVNGQllaNFNmel9yTUFDdGd2dGo4U25BX015dkpFWU1xbWhOYmVCbWxBNmxXUktJMnlsS2lZSVVNbGduaUFOSmdrVjExWUJVSVZMbzZxVXBKamVvZFVIMkhsZDhLTW1xN3dobHoybWV0MGdYR2FkNE1Wdw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9zd2I2bXFjWDdJQ3pfYllJemRkMVpXc3NraWpHNlZ4UEFMcDhtV0x4cFg3VVdIZVhBVjc5eDVyTkVyNHE5ZmZROWZtUVFhaVN1TmRYNmRtNmpCMVFFdWM1SzlTNEZNalEx?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "06.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "GOOG": "±",
+    "MSFT": "±"
+   },
+   "impact": "אנתרופיק (ANT) בתהליך של כניסה למדד הנאסד״ק 100, ומהווה מדד לביקוש לשירותי AI שמשפיע על אמזון (AMZN) וגוגל (GOOG) כשחקניות מתחרות ושותפות.",
+   "k": 2026120698,
+   "macro": "שווי חברות ה-AI הפרטיות והציבוריות ממשיך לעלות בקצב מהיר, והשוק בוחן האם התמחור משקף את הצמיחה העתידית.",
+   "src": "The Motley Fool",
+   "sum": "שווי החברה Anthropic עלה על שווי Meta Platforms, לאחר עלייה בשוויה בעקבות ביקושים גדולים לשירותי AI.",
+   "t": [
+    "AMZN",
+    "GOOG",
+    "MSFT"
+   ],
+   "title": "אנתרופיק שווה כעת יותר מ-Meta Platforms",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZjlUcmNKNFc3a2YzLV9scVROaE1CZmNUbHlUOHNHeV9SbkFiU0VPYnlWOHhWYWRMWURfU1Y4ZFJoX1UwTy0wM2M0R2liNlRBMEtrQ2xNQUhESEJEQjM0Y3VvYWdvd0R6MEtic295T01QLThRbFZSWjM1ZHZGVEQ5NmZjSzg0cThwUDBKVGJCbmFkYnp0a1FielhSQXZJcjRwLXQ3RTNXMkdhNUNLWEd6cGpjZ0xwZm9DS2VvX1Z3?oc=5",
    "auto": true
   }
  ]
