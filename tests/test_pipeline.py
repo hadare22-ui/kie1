@@ -1171,6 +1171,44 @@ class PaywallSources(unittest.TestCase):
         self.assertFalse(ok("WSJ")); self.assertTrue(ok("Yahoo Finance"))
 
 
+class Valuation(unittest.TestCase):
+    """הערכת שווי: נוסחאות, תרחישים, בדיקת יחידות, קלט ישן."""
+
+    def setUp(self):
+        self.v = load_module("valuation")
+        self.today = dt.date(2026, 12, 6)
+
+    def test_justified_pb_and_dcf_math(self):
+        self.assertAlmostEqual(self.v.justified_pb(0.155, 0.105, 0.025), 1.625)
+        ps, tv = self.v.dcf_value(100, 0.0, 0.10, 0.0, 0, 10)
+        self.assertAlmostEqual(ps, 100.0, places=6)  # תזרים קבוע 100, היוון 10%, בלי צמיחה = 1000 / 10 מניות
+        with self.assertRaises(self.v.ValError):
+            self.v.dcf_value(100, 0.05, 0.03, 0.03, 0, 10)
+
+    def test_company_scenarios_fx_and_unit_check(self):
+        spec = {"t": "X", "cur": "USD", "asof": "30.09.2026", "methods": [
+            {"kind": "dcf", "w": 2, "p": {"fcf0": 100, "net_debt": 0, "shares": 10, "growth": [0.0, 0.05, 0.1], "wacc": [0.08, 0.09, 0.1], "tg": 0.02}},
+            {"kind": "peers", "p": {"per_share": 10, "peers": [["a", 15], ["b", 20], ["c", 25]]}},
+            {"kind": "peers", "label": "agorot bug", "p": {"per_share": 1000, "peers": [["a", 15], ["b", 20], ["c", 25]]}}]}
+        out, miss = self.v.value_company(spec, 600.0, 3.3, self.today)
+        self.assertEqual(len(out["methods"]), 2)  # השיטה שיצאה פי 100 נפסלה
+        self.assertTrue(any("לא סביר" in m for m in miss))
+        for m in out["methods"]:
+            self.assertTrue(m["v"][0] <= m["v"][1] <= m["v"][2])
+        self.assertEqual(out["methods"][1]["v"][1], 660.0)  # 10$ × 20 × 3.3
+        self.assertNotIn("stale", out)
+        out, miss = self.v.value_company(dict(spec, asof="01.01.2026"), 600.0, 3.3, self.today)
+        self.assertTrue(out["stale"])
+
+    def test_real_inputs_load(self):
+        for f in (ROOT / "content" / "val").glob("*.json"):
+            spec = json.loads(f.read_text(encoding="utf-8"))
+            self.assertEqual(spec["t"], f.stem)
+            for m in spec["methods"]:
+                self.assertIn(m["kind"], self.v.METHODS)
+                self.assertTrue(m.get("assume") and m.get("src"), f.stem)
+
+
 if __name__ == "__main__":
     unittest.main()
 
