@@ -1,19 +1,23 @@
 {
- "cat": "ביטחון",
+ "cat": "זיכרון",
  "d": "06.12.2026",
  "eff": {
-  "ONDS": "±"
+  "MU": "+",
+  "000660": "+",
+  "SNDK": "+"
  },
- "impact": "אונדס (ONDS) ומגזר הביטחון והתשתיות בישראל עשויים להיות מושפעים מהתפתחות המצב הביטחוני.",
+ "impact": "מיקרון (MU) ו-SK hynix (000660) מושפעות מביקוש הזיכרון לתשתיות AI.",
  "k": 2026120733,
- "macro": "הסיכון הגיאופוליטי באזור מגביר את רגישות השווקים לאירועי ביטחון ולתנודתיות.",
- "src": "The Jerusalem Post",
- "sum": "צה״ל הכריז על כוננות גבוהה לקראת אפשרות של תקיפה איראנית, על רקע איום טילים.",
+ "macro": "מחסור הזיכרונות הופך לנושא אסטרטגי ברמת התעשייה והממשל.",
+ "src": "גלובס",
+ "sum": "מניות מיקרון וSK hynix זינקו במהלך השבוע, והמנכ״ל של מיקרון כינה זיכרון ״נכס אסטרטגי״. מניית מיקרון נסגרה ב-727.08 דולר לאחר ירידה של 4.47% ביום המסחר האחרון.",
  "t": [
-  "ONDS"
+  "MU",
+  "000660",
+  "SNDK"
  ],
- "title": "צה״ל בכוננות גבוהה לתקיפה איראנית על רקע איום טילים",
- "tone": "warn",
- "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1teXJVR05iN2phMFl4R0c4X1dFWkQ5c3R3RGhkWDBjRVc1aVNmN0JhLVJycnN2VHJiUTFUQ0NoMy1OZThkRWd5c3B5X2ZIN1B3aGNoMFduLWZacFpMTXJEdHNfUm9waV9tZkVQTEh3?oc=5",
+ "title": "מיקרון ו-SK hynix זינקו בשבוע; המנכ״ל מכנה זיכרון ״נכס אסטרטגי״",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBvZGc3ZjBBSzM1WkwtVGdHemlMSDZoZ1VwNEU3UmxUYlAzMlBjVy03U2ZlXzBjcy0yejI3M1l1YWp0NndvaE9XZk9zd1dtbG5tTG1YaDVfaDRWUzRnaF9kWmowd3Q4ckh2?oc=5",
  "auto": true
 }

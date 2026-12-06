@@ -1,21 +1,23 @@
 {
- "cat": "מאקרו",
+ "cat": "זיכרון",
  "d": "06.12.2026",
  "eff": {
-  "SOFI": "±",
-  "HOOD": "±"
+  "SNDK": "+",
+  "MU": "+",
+  "000660": "+"
  },
- "impact": "סופי (SOFI) ורובינהוד (HOOD) רגישות לריבית ולתנאי האשראי, ולכן מושפעות ישירות מהדיון.",
+ "impact": "סנדיסק (SNDK) נהנית מביקוש לזיכרון NAND בתשתיות מרכזי הנתונים.",
  "k": 2026120732,
- "macro": "לחץ פוליטי על הפד מתרחש לקראת ישיבה חשובה, בעוד הסבירות להעלאת ריבית בדצמבר נמדדת כגבוהה בשוק.",
- "src": "Investing.com Nigeria",
- "sum": "הנשיא טראמפ דורש מהפדרל ריזרב הפחתת ריבית משמעותית ומאשים את הבנק המרכזי בקיפאון שוק הדיור.",
+ "macro": "זיכרון נותר צוואר בקבוק מרכזי בבניית תשתיות AI, והמחסור צפוי להימשך.",
+ "src": "Yahoo Finance",
+ "sum": "סנדיסק דיווחה על ביקוש חזק לזיכרון AI, בעקבות הסכמים עם היפרסקיילרים שתומכים ברווחיות גולמית של 80%. המניה נסגרה ב-102.46 דולר לאחר עלייה של 1.33%.",
  "t": [
-  "SOFI",
-  "HOOD"
+  "SNDK",
+  "MU",
+  "000660"
  ],
- "title": "טראמפ דורש הפחתת ריבית ״ענקית״ מהפד ומאשים את הבנק המרכזי בשוק הדיור",
- "tone": "warn",
- "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMW14REF2MTlqVllmQjY5ZS00cnotTU5nRFdyUFIxRTJMRzVzUHNac0ZKS0VxUkxLVHpfZUhsc0FKNWNLajRFcmo2TzVkaExzc1BhZWJzYXljQzV4b0otMjdFV09PbENBMFM0WlluWmJrbHdGTERHYi15MGpORjdRM1d5TGJsZG54YUhmWkdvREFBbUo5dHhPcE1XMWo3RkZmRzc1elBOWG9JR1RFeU1WYTdJSmlSWHlxU0VqN2pzak9FTi1jZnk5YjhINmo?oc=5",
+ "title": "סנדיסק רואה ביקוש חזק ל-AI, והסכמים עם היפרסקיילרים תומכים ברווחיות גולמית של 80%",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPS3gyRXlpVzJNakdVMlNQZlZuQUtCejR3MFRUSGlKOVFoT0t5ZVBrVWlPVEJRZFNNMWx4X1R0aWt4Ym5pTE41Q09oUTB6VTg5akhjRmxJcUFVM21MLVpNZ2ZnOGJid2N2T2ZZbDg2TXNfYTdhOTR4SnVpSVRCU3FWbWJfNEVxRS0tVE85QkdxZ2MzN0hERnpnUA?oc=5",
  "auto": true
 }

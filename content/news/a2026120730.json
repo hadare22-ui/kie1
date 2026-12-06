@@ -1,23 +1,23 @@
 {
- "cat": "אבטחה",
+ "cat": "שבבים",
  "d": "06.12.2026",
  "eff": {
-  "GOOG": "±",
-  "AMZN": "±",
-  "ANT": "±"
+  "AVGO": "+",
+  "TSM": "+",
+  "NVDA": "+"
  },
- "impact": "גוגל (GOOG), אמזון (AMZN) ו-Anthropic (ANT) מעורבות בנושא, והמעבר להצפנה חדשה עשוי לדרוש השקעות בתשתיות אבטחה.",
+ "impact": "ברודקום (AVGO) נהנית מהביקוש לשבבי AI, אך המשקיעים מתמחרים חשש מסוים לקראת הדוחות.",
  "k": 2026120730,
- "macro": "איום הקוונטים והתקדמות ה-AI מעלים את הדרישה להחלפת מנגנוני הצפנה ברחבי התעשייה.",
+ "macro": "ביקוש ה-AI נשאר חזק, אך תנודתיות במניות השבבים משקפת חששות מהכנסות OpenAI.",
  "src": "Yahoo Finance",
- "sum": "Anthropic ו-OpenAI דיווחו על חולשות בהצפנה המשמשת את האינטרנט, וממהרות להעביר מערכות להצפנה חדשה עד המחצית הראשונה של 2027.",
+ "sum": "הביקוש לשבבי AI מותאמים אישית של ברודקום ממשיך לצמוח, אך המניה לא משקפת זאת. המניה נסגרה ב-317.18 דולר לאחר ירידה של 7.82% ביום המסחר הקודם.",
  "t": [
-  "GOOG",
-  "AMZN",
-  "ANT"
+  "AVGO",
+  "TSM",
+  "NVDA"
  ],
- "title": "Anthropic ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד המחצית הראשונה של 2027",
+ "title": "ברודקום (AVGO): שבבי AI מותאמים אישית משגשגים, אבל המניה לא",
  "tone": "acc",
- "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVnlSRWsxT29JZlNsMXEySU5Jb3hGWHJuclVCSVR1QkNHZWlIUWpPVWhMUElOR1hneXVXMFFreUcxUkZuVDFHSnR2VXN4dWhES1JHRWVaWlVRVXpVM2Vla2MzTWpSMnhFUi1qZ0hINTZGcUhuRmhPMTJRTV9qd3lHLXVYX1prX2xfbXpocEc5ZHZxV0NZMmgw?oc=5",
  "auto": true
 }

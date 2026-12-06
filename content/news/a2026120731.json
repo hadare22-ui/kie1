@@ -2,20 +2,20 @@
  "cat": "שבבים",
  "d": "06.12.2026",
  "eff": {
-  "AVGO": "±",
-  "MRVL": "±"
+  "TSM": "±",
+  "NVDA": "±"
  },
- "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מביקוש ה-ASIC של ענקיות הענן, אך הירידות האחרונות משקפות חשש מהכנסות OpenAI ומגמת התמחור.",
+ "impact": "טי-אס-אם-סי (TSM) מושפעת מהמחסור בייצור ומהלחץ על מניות השבבים, וגם אנבידיה (NVDA) נמצאת בקשר לתחום.",
  "k": 2026120731,
- "macro": "המשקיעים שוקלים מחדש את התמחור של מניות השבבים לאור השאלות סביב מודלי ההכנסה של חברות ה-AI.",
- "src": "Yahoo Finance",
- "sum": "ביקוש לשבבי AI מותאמים אישית ממשיך לגדול, אך מניית ברודקום (AVGO) נסחרת בירידה חדה של כ-7.8% ביום המסחר האחרון, לפני דוחות הרבעון הרביעי ב-9 בדצמבר.",
+ "macro": "מחסור בקיבולת ייצור השבבים מעלה את מחירי הייצור בשוק ה-AI, ביחד עם תנודתיות בענף.",
+ "src": "TIKR.com",
+ "sum": "מניית טי-אס-אם-סי ירדה כ-26% משיא אוקטובר ונסגרה ב-358.41 דולר לאחר ירידה של 4.69%. מנכ״ל החברה ש.ש. ווי אמר ללקוחות שאין עוד ויפרים לחלוק.",
  "t": [
-  "AVGO",
-  "MRVL"
+  "TSM",
+  "NVDA"
  ],
- "title": "ברודקום: שבבי AI מותאמים אישית פורחים, אך המניה לא",
+ "title": "טי-אס-אם-סי ירדה 26% משיא אוקטובר, אבל ש.ש. ווי אומר שאין ״עוד ויפרים לחלוק״",
  "tone": "acc",
- "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVnlSRWsxT29JZlNsMXEySU5Jb3hGWHJuclVCSVR1QkNHZWlIUWpPVWhMUElOR1hneXVXMFFreUcxUkZuVDFHSnR2VXN4dWhES1JHRWVaWlVRVXpVM2Vla2MzTWpSMnhFUi1qZ0hINTZGcUhuRmhPMTJRTV9qd3lHLXVYX1prX2xfbXpocEc5ZHZxV0NZMmgw?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWm5MaWdBWDJudVl2RkJRUVY4Y04yQzBTaG9kQkpWMVBzTnlLVHBHZ3pHNmdwNlJzVm5OZ1owUFFxeTlQUTNWSWlkeEpFOXF0VVgwOEduc1hQUXFBNEI5TEVNMERSUDFnMWxlZTJSRkdwUUZNU3V5T1hHWTRPazhXUHRiU1A3dnJ6bGtxQzAtU3RPeVZzU1NJUEg4UUtUbkhVS29UVW1OWkRUbzliYVRHUmp3?oc=5",
  "auto": true
 }

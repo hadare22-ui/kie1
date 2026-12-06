@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T18:24+02:00",
+  "generated": "2026-12-06T18:29+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3096,
+    "input_tokens": 2777,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3840,
+    "output_tokens": 3669,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1170,
+    "input_tokens": 3097,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1292,
+    "output_tokens": 3788,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23471,
+    "input_tokens": 971,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2191,
+    "output_tokens": 943,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 28607,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2416,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +70,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 325,
+  "items": 324,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -78,106 +94,137 @@
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
-    "SNDK": "±"
+    "NBIS": "-",
+    "MSFT": "±"
    },
-   "impact": "סנדיסק (SNDK) עשויה להיות מושפעת מסיכוני אבטחה בשרשרת הזיכרון והאחסון.",
+   "impact": "נביוס (NBIS) נמצאת במוקד הסיכון המשפטי והתפעולי, ומיקרוסופט (MSFT) מעורבת בתביעה בשל העסקה המשותפת.",
    "k": 2026120729,
-   "macro": "סוגיית אבטחת הסייבר מתרחבת בשוק הטכנולוגיה, על רקע הדיון הציבורי בפגיעויות בהצפנה ובמערכות AI.",
-   "src": "Yahoo Finance",
-   "sum": "מניית סנדיסק עולה במעט (+1.33%) ומושכת תשומת לב משקיעים, לאחר אזהרות בנושא אבטחת סייבר שפורסמו בתקופה האחרונה.",
+   "macro": "ההתנגדות המקומית להקמת מרכזי נתונים הופכת לגורם סיכון מרכזי לתשתיות ה-AI.",
+   "src": "TIKR.com",
+   "sum": "תושבים בעיר וינלנד הגישו תביעה נגד מפעילת מרכז הנתונים, נביוס ומיקרוסופט, בטענה לרעש ממערך של 62 גנרטורי גז באתר. נביוס מחזיקה בעסקה בשווי 17.4 מיליארד דולר עם מיקרוסופט הקשורה לאתר.",
    "t": [
-    "SNDK"
+    "NBIS",
+    "MSFT"
    ],
-   "title": "סנדיסק (SNDK) מושכת תשומת לב לאחר אזהרות אבטחת סייבר",
+   "title": "תושבי וינלנד תובעים את מפעילת הנתונים, את נביוס ואת מיקרוסופט בטענה לרעש מ״62 גנרטורי גז״",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVlMtVTlyTF9wTy10bThrVENUalJEOTdmaUMwczJNa2FhZWJoc0FzRldyYThkNk1tV243QVh4VHZQZVhUTmw0TmpUUFBjM0RvN2k3OUdRVmRCSS12ejVzYjVONV9XeDR0ekJEWkpBT0phQkJxUnFFTXRDeEdBdFhDYXNTTXBIRGhXOVNRWlQ2MFBwVUdqb1ZFOWhNRE02d1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אבטחה",
-   "d": "06.12.2026",
-   "eff": {
-    "GOOG": "±",
-    "AMZN": "±",
-    "ANT": "±"
-   },
-   "impact": "גוגל (GOOG), אמזון (AMZN) ו-Anthropic (ANT) מעורבות בנושא, והמעבר להצפנה חדשה עשוי לדרוש השקעות בתשתיות אבטחה.",
-   "k": 2026120730,
-   "macro": "איום הקוונטים והתקדמות ה-AI מעלים את הדרישה להחלפת מנגנוני הצפנה ברחבי התעשייה.",
-   "src": "Yahoo Finance",
-   "sum": "Anthropic ו-OpenAI דיווחו על חולשות בהצפנה המשמשת את האינטרנט, וממהרות להעביר מערכות להצפנה חדשה עד המחצית הראשונה של 2027.",
-   "t": [
-    "GOOG",
-    "AMZN",
-    "ANT"
-   ],
-   "title": "Anthropic ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד המחצית הראשונה של 2027",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNFRzZ1hvYUdmTG1oN1o2VTVCb3NsaHhISEY0bXgzOW1ucEdPWHlJVUl5dXkwczZJc0RMSnV3b0FZblJ6V2FOTDZOUU9RUTZzWFNWZHZzanEyeW9td0c4dkpXSDQ0T21zVExGRUhMaFpxQ2JEdl92d2NaRElzNS1heFhNVFJJa2htNTd5REhoalRDeGFHTjRHT3doeEIxanRXY2otSVk0cGJweWwtQkhjRHNaaE1RdlZFZ3I5aktqaDBIZVVlajVQTU9jOXU?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "±",
-    "MRVL": "±"
+    "AVGO": "+",
+    "TSM": "+",
+    "NVDA": "+"
    },
-   "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מביקוש ה-ASIC של ענקיות הענן, אך הירידות האחרונות משקפות חשש מהכנסות OpenAI ומגמת התמחור.",
-   "k": 2026120731,
-   "macro": "המשקיעים שוקלים מחדש את התמחור של מניות השבבים לאור השאלות סביב מודלי ההכנסה של חברות ה-AI.",
+   "impact": "ברודקום (AVGO) נהנית מהביקוש לשבבי AI, אך המשקיעים מתמחרים חשש מסוים לקראת הדוחות.",
+   "k": 2026120730,
+   "macro": "ביקוש ה-AI נשאר חזק, אך תנודתיות במניות השבבים משקפת חששות מהכנסות OpenAI.",
    "src": "Yahoo Finance",
-   "sum": "ביקוש לשבבי AI מותאמים אישית ממשיך לגדול, אך מניית ברודקום (AVGO) נסחרת בירידה חדה של כ-7.8% ביום המסחר האחרון, לפני דוחות הרבעון הרביעי ב-9 בדצמבר.",
+   "sum": "הביקוש לשבבי AI מותאמים אישית של ברודקום ממשיך לצמוח, אך המניה לא משקפת זאת. המניה נסגרה ב-317.18 דולר לאחר ירידה של 7.82% ביום המסחר הקודם.",
    "t": [
     "AVGO",
-    "MRVL"
+    "TSM",
+    "NVDA"
    ],
-   "title": "ברודקום: שבבי AI מותאמים אישית פורחים, אך המניה לא",
+   "title": "ברודקום (AVGO): שבבי AI מותאמים אישית משגשגים, אבל המניה לא",
    "tone": "acc",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVnlSRWsxT29JZlNsMXEySU5Jb3hGWHJuclVCSVR1QkNHZWlIUWpPVWhMUElOR1hneXVXMFFreUcxUkZuVDFHSnR2VXN4dWhES1JHRWVaWlVRVXpVM2Vla2MzTWpSMnhFUi1qZ0hINTZGcUhuRmhPMTJRTV9qd3lHLXVYX1prX2xfbXpocEc5ZHZxV0NZMmgw?oc=5",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "SOFI": "±",
-    "HOOD": "±"
+    "TSM": "±",
+    "NVDA": "±"
    },
-   "impact": "סופי (SOFI) ורובינהוד (HOOD) רגישות לריבית ולתנאי האשראי, ולכן מושפעות ישירות מהדיון.",
-   "k": 2026120732,
-   "macro": "לחץ פוליטי על הפד מתרחש לקראת ישיבה חשובה, בעוד הסבירות להעלאת ריבית בדצמבר נמדדת כגבוהה בשוק.",
-   "src": "Investing.com Nigeria",
-   "sum": "הנשיא טראמפ דורש מהפדרל ריזרב הפחתת ריבית משמעותית ומאשים את הבנק המרכזי בקיפאון שוק הדיור.",
+   "impact": "טי-אס-אם-סי (TSM) מושפעת מהמחסור בייצור ומהלחץ על מניות השבבים, וגם אנבידיה (NVDA) נמצאת בקשר לתחום.",
+   "k": 2026120731,
+   "macro": "מחסור בקיבולת ייצור השבבים מעלה את מחירי הייצור בשוק ה-AI, ביחד עם תנודתיות בענף.",
+   "src": "TIKR.com",
+   "sum": "מניית טי-אס-אם-סי ירדה כ-26% משיא אוקטובר ונסגרה ב-358.41 דולר לאחר ירידה של 4.69%. מנכ״ל החברה ש.ש. ווי אמר ללקוחות שאין עוד ויפרים לחלוק.",
    "t": [
-    "SOFI",
-    "HOOD"
+    "TSM",
+    "NVDA"
    ],
-   "title": "טראמפ דורש הפחתת ריבית ״ענקית״ מהפד ומאשים את הבנק המרכזי בשוק הדיור",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMW14REF2MTlqVllmQjY5ZS00cnotTU5nRFdyUFIxRTJMRzVzUHNac0ZKS0VxUkxLVHpfZUhsc0FKNWNLajRFcmo2TzVkaExzc1BhZWJzYXljQzV4b0otMjdFV09PbENBMFM0WlluWmJrbHdGTERHYi15MGpORjdRM1d5TGJsZG54YUhmWkdvREFBbUo5dHhPcE1XMWo3RkZmRzc1elBOWG9JR1RFeU1WYTdJSmlSWHlxU0VqN2pzak9FTi1jZnk5YjhINmo?oc=5",
+   "title": "טי-אס-אם-סי ירדה 26% משיא אוקטובר, אבל ש.ש. ווי אומר שאין ״עוד ויפרים לחלוק״",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWm5MaWdBWDJudVl2RkJRUVY4Y04yQzBTaG9kQkpWMVBzTnlLVHBHZ3pHNmdwNlJzVm5OZ1owUFFxeTlQUTNWSWlkeEpFOXF0VVgwOEduc1hQUXFBNEI5TEVNMERSUDFnMWxlZTJSRkdwUUZNU3V5T1hHWTRPazhXUHRiU1A3dnJ6bGtxQzAtU3RPeVZzU1NJUEg4UUtUbkhVS29UVW1OWkRUbzliYVRHUmp3?oc=5",
    "auto": true
   },
   {
-   "cat": "ביטחון",
+   "cat": "זיכרון",
    "d": "06.12.2026",
    "eff": {
-    "ONDS": "±"
+    "SNDK": "+",
+    "MU": "+",
+    "000660": "+"
    },
-   "impact": "אונדס (ONDS) ומגזר הביטחון והתשתיות בישראל עשויים להיות מושפעים מהתפתחות המצב הביטחוני.",
-   "k": 2026120733,
-   "macro": "הסיכון הגיאופוליטי באזור מגביר את רגישות השווקים לאירועי ביטחון ולתנודתיות.",
-   "src": "The Jerusalem Post",
-   "sum": "צה״ל הכריז על כוננות גבוהה לקראת אפשרות של תקיפה איראנית, על רקע איום טילים.",
+   "impact": "סנדיסק (SNDK) נהנית מביקוש לזיכרון NAND בתשתיות מרכזי הנתונים.",
+   "k": 2026120732,
+   "macro": "זיכרון נותר צוואר בקבוק מרכזי בבניית תשתיות AI, והמחסור צפוי להימשך.",
+   "src": "Yahoo Finance",
+   "sum": "סנדיסק דיווחה על ביקוש חזק לזיכרון AI, בעקבות הסכמים עם היפרסקיילרים שתומכים ברווחיות גולמית של 80%. המניה נסגרה ב-102.46 דולר לאחר עלייה של 1.33%.",
    "t": [
-    "ONDS"
+    "SNDK",
+    "MU",
+    "000660"
    ],
-   "title": "צה״ל בכוננות גבוהה לתקיפה איראנית על רקע איום טילים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1teXJVR05iN2phMFl4R0c4X1dFWkQ5c3R3RGhkWDBjRVc1aVNmN0JhLVJycnN2VHJiUTFUQ0NoMy1OZThkRWd5c3B5X2ZIN1B3aGNoMFduLWZacFpMTXJEdHNfUm9waV9tZkVQTEh3?oc=5",
+   "title": "סנדיסק רואה ביקוש חזק ל-AI, והסכמים עם היפרסקיילרים תומכים ברווחיות גולמית של 80%",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPS3gyRXlpVzJNakdVMlNQZlZuQUtCejR3MFRUSGlKOVFoT0t5ZVBrVWlPVEJRZFNNMWx4X1R0aWt4Ym5pTE41Q09oUTB6VTg5akhjRmxJcUFVM21MLVpNZ2ZnOGJid2N2T2ZZbDg2TXNfYTdhOTR4SnVpSVRCU3FWbWJfNEVxRS0tVE85QkdxZ2MzN0hERnpnUA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "06.12.2026",
+   "eff": {
+    "MU": "+",
+    "000660": "+",
+    "SNDK": "+"
+   },
+   "impact": "מיקרון (MU) ו-SK hynix (000660) מושפעות מביקוש הזיכרון לתשתיות AI.",
+   "k": 2026120733,
+   "macro": "מחסור הזיכרונות הופך לנושא אסטרטגי ברמת התעשייה והממשל.",
+   "src": "גלובס",
+   "sum": "מניות מיקרון וSK hynix זינקו במהלך השבוע, והמנכ״ל של מיקרון כינה זיכרון ״נכס אסטרטגי״. מניית מיקרון נסגרה ב-727.08 דולר לאחר ירידה של 4.47% ביום המסחר האחרון.",
+   "t": [
+    "MU",
+    "000660",
+    "SNDK"
+   ],
+   "title": "מיקרון ו-SK hynix זינקו בשבוע; המנכ״ל מכנה זיכרון ״נכס אסטרטגי״",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBvZGc3ZjBBSzM1WkwtVGdHemlMSDZoZ1VwNEU3UmxUYlAzMlBjVy03U2ZlXzBjcy0yejI3M1l1YWp0NndvaE9XZk9zd1dtbG5tTG1YaDVfaDRWUzRnaF9kWmowd3Q4ckh2?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "06.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "GOOG": "+",
+    "MSFT": "±"
+   },
+   "impact": "אמזון ואלפאבית מושפעות מהמעבר למודלים פתוחים ומהתחרות בענן ה-AI.",
+   "k": 2026120734,
+   "macro": "המעבר למודלים פתוחים משנה את מבנה התחרות בשוק שירותי הענן וה-AI.",
+   "src": "TIKR.com",
+   "sum": "מנכ״ל AWS צופה כי 50 עד 90% מעומסי העבודה יעברו למודלים עם משקלים פתוחים. אמזון (AMZN) נסגרה ב-254.52 דולר ואלפאבית (GOOG) ב-281.75 דולר ביום המסחר האחרון.",
+   "t": [
+    "AMZN",
+    "GOOG",
+    "MSFT"
+   ],
+   "title": "מנכ״ל AWS צופה ש״50 עד 90%״ מעומסי העבודה יעברו למודלים עם משקלים פתוחים. חדשות טובות לאמזון ולאלפאבית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWDdYVFduSnAyWmlDa1YxMUYteHNfemo2UFJhT3cyaU1QcWlBZ3FfS3Fnem1BWTNocE1jaTNzNW9lVUd3dDREY1JMdWpSdUNIOHY2aXRqMnJlcUk5aEw1NFFqMzcyMUlwWXBCS01zdXdwTWFTLXdZVldUQjk4RGc0dF9fRDNJazlyV19uMXFGZlhLNjIwXzhJdmJXOGpQU2ZjZUY1VExFLUdZd0RiNGl0QnRZNEM4MkxSMjZtNWtPNkdHYVNLMzlqY0tXaGF6Q1d2NDhZT0hSTGdvQkdjdE1NZG1OVGIwd0NXaTd4N3hVRjFTVmREU09R?oc=5",
    "auto": true
   }
  ]
