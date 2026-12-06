@@ -63,8 +63,8 @@ jobs:
         run: python3 scripts/run_step.py "מאקרו עולמי" -- python3 scripts/collect_macro.py
       - name: Israel macro (Bank of Israel SDMX, CBS API — rate, CPI, unemployment, GDP, trade, yields) — non-blocking
         run: python3 scripts/run_step.py "מאקרו ישראל" -- python3 scripts/collect_israel_macro.py
-      - name: Valuation (code-only, from sourced inputs in content/val) — non-blocking
-        run: python3 scripts/run_step.py "הערכת שווי" -- python3 scripts/valuation.py
+      - name: Valuation — three scenarios vs analysts (Yahoo estimates + content/val/analysts.json) — non-blocking
+        run: python3 scripts/run_step.py "הערכת שווי" -- python3 scripts/val_scenarios.py --out data/valuation.json
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,3598 @@
+{
+ "MSFT": {
+  "consensus": {
+   "n": 58,
+   "avg": 637.36,
+   "high": null,
+   "low": null,
+   "ratings": "12 Strong Buy / 41 Buy / 5 Hold / 0 Sell",
+   "src": "24/7 Wall St",
+   "date": "01.12.2026",
+   "url": "https://247wallst.com/investing/2026/12/01/microsoft-stock-is-approaching-a-potential-2027-breakout/"
+  },
+  "notes": [
+   {
+    "house": "Wells Fargo (Michael Turrin)",
+    "rating": "Overweight",
+    "target": 750,
+    "prev": 725,
+    "date": "29.10.2026",
+    "thesis": "אחד היעדים הגבוהים בוול סטריט אחרי דוח רבעון 1 של שנת הכספים 2027 (Azure +48%)",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Bernstein (Mark Moerdler)",
+    "rating": "Outperform",
+    "target": 722,
+    "prev": 662,
+    "date": "29.10.2026",
+    "thesis": "תוצאות ותחזית חזקות; השקעות ההון הנמוכות מהצפוי ועיכובי הקיבולת יצרו \"רעש\" לא מוצדק",
+    "url": "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   },
+   {
+    "house": "UBS",
+    "rating": "Buy",
+    "target": 700,
+    "prev": 675,
+    "date": "29.10.2026",
+    "thesis": "Azure עקפה את התחזיות, אך OpenAI מהווה מעל 30% מהכנסותיה ולכן הצמיחה עלולה להיות תנודתית",
+    "url": "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   },
+   {
+    "house": "Citi (Tyler Radke)",
+    "rating": "Buy",
+    "target": 680,
+    "prev": 636,
+    "date": "29.10.2026",
+    "thesis": "אומדני הצמיחה של Azure הועלו בכ-3 נקודות אחוז בשיעור שנתי מורכב",
+    "url": "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   },
+   {
+    "house": "Stifel (Brad Reback)",
+    "rating": "Buy",
+    "target": 650,
+    "prev": 575,
+    "date": "29.10.2026",
+    "thesis": "האצת Azure ו-M365 צפויה להימשך; שדרוג מהחזקה לקנייה ב-23.09.2026, יעד מ-530 $ ל-575 $",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Guggenheim (John DiFucci)",
+    "rating": "Buy",
+    "target": 595,
+    "prev": 586,
+    "date": "29.10.2026",
+    "thesis": "היעד הנמוך ביותר מבין 21 הבתים שפרסמו באותו יום",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "29.10.2026",
+    "he": "דוח רבעון 1 של שנת הכספים 2027: Azure +48%; 21 בתים העלו יעד (טווח 595-750 $) ב-29.10.2026",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "date": "23.09.2026",
+    "he": "Stifel שדרגה לקנייה (יעד 575 $) - לפני התקופה, אך מסבירה את הגל החיובי",
+    "url": "https://cryptobriefing.com/stifel-upgrades-microsoft-buy-azure-ai/"
+   }
+  ],
+  "he": {
+   "pess": "אם השקעות ההון של עשרות מיליארדי דולרים בכל רבעון ימשיכו לעלות מהר מהכנסות Azure ומהתזרים, והתלות ב-OpenAI (מעל 30% מהכנסות Azure לפי UBS, 29.10.2026) תתברר כחולשה.",
+   "base": "אם דוחות הרבעונים הקרובים יציגו צמיחה של Azure מעל 40% והשקעות הון בשליטה, המניה תצמצם חלק מהפער ליעד הקונצנזוס (637 $, 24/7 Wall St, 01.12.2026).",
+   "opt": "אם קיבולת מחשוב חדשה תתורגם לצבר הזמנות ענק ו-Copilot יעבור ממושבים לשימוש מדוד, יעדי הצד הגבוה (Bernstein 722 $, Wells Fargo 750 $, 29.10.2026) יהפכו ריאליים.",
+   "gap": "האנליסטים מתמחרים האצה מתמשכת של Azure ושל צבר ההזמנות, ואילו מודל מכפילים פשוט מעניש את המניה על השקעות ההון ועל הלחץ על התזרים. הפער משיא 52 השבועות (558.07 $) מעיד שהשוק עדיין לא משוכנע שההשקעה תניב תשואה."
+  },
+  "sources": [
+   [
+    "Price targets Oct 29 2026 (29.10.2026)",
+    "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   ],
+   [
+    "Newsquawk: sell-side on GOOGL/MSFT (29.10.2026)",
+    "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   ],
+   [
+    "24/7 Wall St: MSFT 2027 breakout (01.12.2026)",
+    "https://247wallst.com/investing/2026/12/01/microsoft-stock-is-approaching-a-potential-2027-breakout/"
+   ],
+   [
+    "Stifel upgrade (23.09.2026)",
+    "https://cryptobriefing.com/stifel-upgrades-microsoft-buy-azure-ai/"
+   ]
+  ]
+ },
+ "GOOG": {
+  "consensus": {
+   "n": null,
+   "avg": 389,
+   "high": null,
+   "low": null,
+   "ratings": "54 Buy/Strong Buy / 0 Sell (Hold count not given)",
+   "src": "24/7 Wall St",
+   "date": "01.12.2026",
+   "url": "https://247wallst.com/investing/2026/12/01/prediction-alphabet-stock-could-be-one-of-2027s-biggest-ai-winners/"
+  },
+  "notes": [
+   {
+    "house": "Pivotal Research (Jeffrey Wlodarczak)",
+    "rating": "Buy",
+    "target": 475,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "יעד גבוה שאושר מחדש אחרי הדוח",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Evercore ISI (Mark Mahaney)",
+    "rating": "Outperform",
+    "target": 435,
+    "prev": 450,
+    "date": "29.10.2026",
+    "thesis": "הורדה קלה אחרי החמצה בחיפוש ובפרסום",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "BMO",
+    "rating": "Outperform (Top Pick)",
+    "target": 425,
+    "prev": 480,
+    "date": "29.10.2026",
+    "thesis": "הכנסות החיפוש חלשות, אך צמיחת השאילתות המהירה ב-5 השנים האחרונות ו-AI Mode תומכות במניה",
+    "url": "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   },
+   {
+    "house": "KeyBanc (Justin Patterson)",
+    "rating": "Overweight",
+    "target": 385,
+    "prev": 410,
+    "date": "29.10.2026",
+    "thesis": "האטת החיפוש וקרבה לשיא המרווחים עלולות ליצור \"בור אוויר\" של רבעון או שניים",
+    "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+   },
+   {
+    "house": "Bernstein (Mark Shmulik)",
+    "rating": "Market Perform",
+    "target": 325,
+    "prev": 385,
+    "date": "29.10.2026",
+    "thesis": "צמיחה חזקה בענן וב-TPU, אך שחיקת מרווחים וספקות לגבי הצמיחה הבסיסית",
+    "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+   },
+   {
+    "house": "DA Davidson (Gil Luria)",
+    "rating": "Neutral",
+    "target": 300,
+    "prev": 350,
+    "date": "29.10.2026",
+    "thesis": "היעד הנמוך ביותר מבין הבתים שפרסמו ב-29.10.2026",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Citizens (Andrew Boone)",
+    "rating": "Market Perform (downgrade)",
+    "target": null,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "הורדת דירוג מתשואת יתר לתשואה בשוק",
+    "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "28.10.2026",
+    "he": "דוח רבעון 3: הענן +103%, הפסד של כ-8.66 מיליארד דולר על אחזקות הוניות, חיפוש ופרסום מתחת לתחזית; המניה ירדה מעל 12% ב-29.10.2026",
+    "url": "https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/"
+   },
+   {
+    "date": "29.10.2026",
+    "he": "שווי השוק ירד כ-15.9% בין 30.09.2026 ל-29.10.2026 (כ-665 מיליארד דולר); Citizens הורידה דירוג לתשואה בשוק",
+    "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+   }
+  ],
+  "he": {
+   "pess": "אם השקעות ההון ימשיכו לעלות והאטת החיפוש תחריף ותשחק את המרווחים (\"בור אוויר\" לפי KeyBanc, 29.10.2026), המניה תישאר בכ-17 מונים על הרווח למניה ב-2027.",
+   "base": "אם הענן ימשיך לצמוח בקצב תלת-ספרתי ו-TPU יימכר ללקוחות חיצוניים, המניה תצמצם בהדרגה את הפער ליעד הקונצנזוס של 389 $ (24/7 Wall St, 01.12.2026).",
+   "opt": "אם הביקוש ל-TPU והענן יצמחו מעבר לחיפוש וליוטיוב יחד (Rosenblatt, 2028), תהיה הצדקה לתמחור מחדש לעבר 435-475 $ (Evercore, Pivotal, 29.10.2026).",
+   "gap": "האנליסטים מתמחרים את הענן ואת TPU כמנוע צמיחה שמחליף את החיפוש, ומתעלמים בחלקם מרעש ההפסדים בהשקעות ההוניות. מודל מכפילים פשוט רואה רווח למניה חשבונאי (GAAP) מעוות ותזרים מזומנים חופשי שלילי, ולכן מתמחר נמוך."
+  },
+  "sources": [
+   [
+    "Price targets Oct 29 2026 (29.10.2026)",
+    "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   ],
+   [
+    "Stocktwits: GOOG analysts (29.10.2026)",
+    "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+   ],
+   [
+    "Newsquawk (29.10.2026)",
+    "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
+   ],
+   [
+    "24/7 Wall St: Alphabet 2027 (01.12.2026)",
+    "https://247wallst.com/investing/2026/12/01/prediction-alphabet-stock-could-be-one-of-2027s-biggest-ai-winners/"
+   ],
+   [
+    "investinglive: Alphabet Q3 (28-29.10.2026)",
+    "https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/"
+   ]
+  ]
+ },
+ "AMZN": {
+  "consensus": {
+   "n": 60,
+   "avg": 332.41,
+   "high": 405,
+   "low": 230,
+   "ratings": "42 Buy / 16 Strong Buy / 2 other (Koyfin); 24/7 01.12.2026: 16 Strong Buy / 43 Buy / 2 Hold / 0 Sell",
+   "src": "Koyfin via Stocktwits",
+   "date": "30.10.2026",
+   "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+  },
+  "notes": [
+   {
+    "house": "MoffettNathanson",
+    "rating": null,
+    "target": 357,
+    "prev": 315,
+    "date": "30.10.2026",
+    "thesis": "העלאה חדה אחרי דוח רבעון 3; העלתה יעד מ-315 $ ל-357 $",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "UBS",
+    "rating": "Buy",
+    "target": 352,
+    "prev": 348,
+    "date": "30.10.2026",
+    "thesis": "צמיחת AWS מעל 40% ב-2027-2028, פוטנציאל לעסק של טריליון דולר וצבר הזמנות של 578 מיליארד דולר",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "TD Cowen",
+    "rating": "Buy",
+    "target": 340,
+    "prev": 350,
+    "date": "30.10.2026",
+    "thesis": "הירידה אחרי הדוח מוגזמת; AWS עקפה את התחזיות",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "Mizuho",
+    "rating": "Outperform",
+    "target": 335,
+    "prev": 330,
+    "date": "30.10.2026",
+    "thesis": "AWS חלשה מעט מהצפוי; השקעות גבוהות ותזרים חופשי שלילי מתקזזים מול תחזית חזקה ל-AWS ב-2027-2028",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "Phillip Securities",
+    "rating": "Buy (שדרוג מ-Accumulate)",
+    "target": 330,
+    "prev": 320,
+    "date": "02.11.2026",
+    "thesis": "שדרוג אחרי החולשה, מצבירה לקנייה; המניה קפצה כ-5%",
+    "url": "https://247wallst.com/investing/2026/11/02/amazon-climbs-5-as-upgrade-fuels-post-earnings-rebound-on-aws-strength/"
+   },
+   {
+    "house": "BofA",
+    "rating": "Buy",
+    "target": 317,
+    "prev": 320,
+    "date": "30.10.2026",
+    "thesis": "AWS צמחה 39%, מתחת לציפיות של 42% אצל חלק מהמשקיעים; קיצצה את שווי סכום החלקים בגלל דחיסת מכפילים",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "Baird (Colin Sebastian)",
+    "rating": "Outperform",
+    "target": 300,
+    "prev": 310,
+    "date": "30.10.2026",
+    "thesis": "תוצאות מעורבות; ממליצה לקנות בירידה",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "house": "Citizens",
+    "rating": null,
+    "target": 275,
+    "prev": 315,
+    "date": "30.10.2026",
+    "thesis": "היעד הנמוך בין הבתים שנמנו; קיצוץ של 40 $",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "29.10.2026",
+    "he": "דוח רבעון 3: AWS +39% (צפי חלק מהמשקיעים 42%), צבר הזמנות 578 מיליארד דולר; המניה ירדה כ-6.3% במסחר המוקדם ב-30.10.2026",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   },
+   {
+    "date": "02.11.2026",
+    "he": "Phillip Securities שדרגה לקנייה; המניה עלתה כ-5%",
+    "url": "https://247wallst.com/investing/2026/11/02/amazon-climbs-5-as-upgrade-fuels-post-earnings-rebound-on-aws-strength/"
+   }
+  ],
+  "he": {
+   "pess": "אם השקעות ההון (כ-220 מיליארד דולר ב-2026) ימשיכו לעלות בלי שיפור במרווחי AWS והתזרים החופשי יישאר שלילי, המניה תישאר תחת לחץ (Citizens: יעד 275 $).",
+   "base": "אם AWS תאיץ לכיוון צמיחה של 40% ומעלה ב-2027-2028, המניה תתקדם לעבר ממוצע היעדים (332 $, Koyfin, 30.10.2026); 59 מתוך 61 אנליסטים ממליצים לקנות.",
+   "opt": "אם AWS תצמח מעל 40%, צבר ההזמנות של 578 מיליארד דולר יומר להכנסות ו-Trainium יימכר ללקוחות חיצוניים, היעדים הגבוהים (MoffettNathanson 357 $, UBS 352 $) יהיו מוצדקים.",
+   "gap": "האנליסטים מתמחרים את AWS כעסק של כמעט טריליון דולר ואת השקעות ההון כהשקעה זמנית. מודל מכפילים פשוט נתקע ברווח למניה נמוך ב-2027 מאשר ב-2026 (רווחי Anthropic חד-פעמיים) ובתזרים חופשי שלילי."
+  },
+  "sources": [
+   [
+    "Stocktwits: AMZN analysts split (30.10.2026)",
+    "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+   ],
+   [
+    "24/7 Wall St: Amazon upgrade rebound (02.11.2026)",
+    "https://247wallst.com/investing/2026/11/02/amazon-climbs-5-as-upgrade-fuels-post-earnings-rebound-on-aws-strength/"
+   ],
+   [
+    "24/7 Wall St: Amazon Black Friday (01.12.2026)",
+    "https://247wallst.com/investing/2026/12/01/amazon-is-bouncing-on-black-friday-after-a-rough-week-wheres-the-price-target/"
+   ]
+  ]
+ },
+ "NVDA": {
+  "consensus": {
+   "n": null,
+   "avg": 233,
+   "high": 280,
+   "low": 200,
+   "ratings": "not stated (named: 6+ Buy/Outperform incl. Bernstein upgrade, Citi Buy, Melius upgrade; Baird/William Blair/KeyBanc neutral-type)",
+   "src": "Motley Fool",
+   "date": "30.11.2026",
+   "url": "https://www.fool.com/investing/2026/11/30/here-s-how-much-a-usd9-000-investment-in-nvidia-stock-could-be-worth-following-jensen-huang-s-return-as-ceo-according-to-wall-street/"
+  },
+  "notes": [
+   {
+    "house": "BofA Securities",
+    "rating": "Buy",
+    "target": 280,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "חזרה על המלצת קנייה על רקע חקירת רשות ניירות ערך האמריקאית (SEC) בנושא חשבונאות",
+    "url": "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   },
+   {
+    "house": "Oppenheimer",
+    "rating": null,
+    "target": 250,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "יעד גבוה בין הבתים שנמנו, אחרי החזרת Huang",
+    "url": "https://www.fool.com/investing/2026/11/30/here-s-how-much-a-usd9-000-investment-in-nvidia-stock-could-be-worth-following-jensen-huang-s-return-as-ceo-according-to-wall-street/"
+   },
+   {
+    "house": "Citi (Atif Malik)",
+    "rating": "Buy",
+    "target": 240,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "העלאת יעד ל-240 $ אחרי חזרת Huang",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262319247-jensen-huang-returns-nvidia-wall-street-hikes-nvda-price-tradingkey"
+   },
+   {
+    "house": "Bernstein (Stacy Rasgon)",
+    "rating": "Outperform (שדרוג מ-Market Perform)",
+    "target": 200,
+    "prev": 200,
+    "date": "23.11.2026",
+    "thesis": "שדרוג אחרי ההחלטה להחזיר את Huang; היעד נשאר 200 $",
+    "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262319247-jensen-huang-returns-nvidia-wall-street-hikes-nvda-price-tradingkey"
+   },
+   {
+    "house": "Melius Research",
+    "rating": "Buy (שדרוג מ-Hold)",
+    "target": 220,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "שדרוג בנימוק של שרשרת אספקה ושימור כישרונות",
+    "url": "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   },
+   {
+    "house": "Baird",
+    "rating": "Neutral",
+    "target": 200,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "נשארה ניטרלית בעקבות הסיפור סביב ההנהלה והחקירות",
+    "url": "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   },
+   {
+    "house": "Wedbush (Dan Ives)",
+    "rating": "Outperform",
+    "target": null,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "חזרה על תשואת יתר; היעד אינו ודאי (200 $, 225 $ או 250 $ בשלוש כתבות); לפי TradingKey \"שווי הוגן 300 $\", אך היעד נשאר עד לבהירות בחקירות",
+    "url": "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "08.11.2026",
+    "he": "הדירקטוריון פתח חקירה עצמאית בעניין קשרים אישיים של Huang עם בכירה לשעבר ב-Megaspeed ועם עובדים, והפרות אפשריות של בקרת יצוא (נחשף בהודעת האיחור בדוח הרבעוני ב-04.12.2026)",
+    "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+   },
+   {
+    "date": "12.11.2026",
+    "he": "דיווח מיידי (8-K): Huang התפטר מתפקידיו כנשיא, מנכ\"ל וחבר דירקטוריון, בתוקף מיידי; מנהלת הכספים Colette Kress מונתה למנכ\"לית ביניים ו-Harvey C. Jones ליו\"ר הדירקטוריון. ההודעה לא ציינה סיבה.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+   },
+   {
+    "date": "17.11.2026",
+    "he": "דוח רבעון 3 של שנת הכספים 2027; יו\"ר הדירקטוריון אמר בשיחה שאין כוונה להחזיר את Huang; Heidrick & Struggles נשכרה לחיפוש מנכ\"ל",
+    "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/"
+   },
+   {
+    "date": "23.11.2026",
+    "he": "דיווח מיידי (8-K): הדירקטוריון החזיר פה אחד את Huang לתפקידי נשיא, מנכ\"ל וחבר דירקטוריון, אחרי התייעצות עם בכירים בממשל האמריקאי והחלטה שאין \"סיכון לביטחון לאומי\"; הוקמה ועדת ביטחון לאומי ובקרת יצוא, מחפשים קצין ציות ראשי והחקירה העצמאית נמשכת. המניה פתחה בעלייה של כ-30% (159.95 $, +27% ב-9:51 שעון ניו יורק)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+   },
+   {
+    "date": "03.12.2026",
+    "he": "Huang העיד בסנאט; Nvidia קבעה שאין להסתמך על מסקנות קודמות בנוגע ליעילות הבקרות הפנימיות (כולל חוות דעת PwC) ודיווחה על חולשות מהותיות; לפי WSJ, OpenAI מפגרת ביעדי ההכנסות",
+    "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "הגשת הודעת איחור (NT 10-Q): הדוח הרבעוני יוגש עד 09.12.2026 - האיחור הראשון מאז 2006; המניה ירדה 7.8% ל-138.81 $ ועוד 2.7% אחרי שעות המסחר",
+    "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+   }
+  ],
+  "he": {
+   "pess": "אם החקירה העצמאית תסתיים בממצאים חמורים, או שחולשות בבקרות הפנימיות והאיחור בדוח הרבעוני (10-Q) יובילו לתיקון דוחות, ודוחות OpenAI חלשים יפגעו בביקוש.",
+   "base": "אם הדוח הרבעוני (10-Q) יוגש ב-09.12.2026 ללא תיקון מהותי והחקירה תישאר ברקע, האנליסטים (ממוצע כ-233 $, Fool, 30.11.2026) ימשיכו להישען על הצמיחה ועל חזרת Huang.",
+   "opt": "אם החקירה העצמאית תיסגר בלי ממצאי הפרה מהותיים והשוק יחזור להתמקד בצמיחה (Vera Rubin, תחזית של 130 מיליארד דולר לרבעון), יעדים של 250-280 $ (Oppenheimer, BofA) יהיו ריאליים.",
+   "gap": "האנליסטים מתמחרים צמיחה ורווחיות מוכחות ומחזירים אמון אחרי חזרת Huang (שדרוגי Bernstein ו-Melius ב-23.11.2026). השוק מוסיף פרמיית סיכון של ממשל תאגידי, בקרות פנימיות וחקירות ממשלתיות שמודל מכפילים פשוט אינו כולל, ולכן הפער ליעדים רחב מאוד."
+  },
+  "sources": [
+   [
+    "NVIDIA 8-K: CEO transition (12.11.2026)",
+    "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+   ],
+   [
+    "NVIDIA 8-K: reinstatement press release (23.11.2026)",
+    "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+   ],
+   [
+    "TechCrunch: Nvidia brings Huang back (23.11.2026)",
+    "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/"
+   ],
+   [
+    "TradingKey: Wall Street on NVDA after Huang return (24.11.2026)",
+    "https://www.tradingkey.com/analysis/stocks/us-stocks/262319247-jensen-huang-returns-nvidia-wall-street-hikes-nvda-price-tradingkey"
+   ],
+   [
+    "Investing.com: Wedbush reiterates (23.11.2026)",
+    "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   ],
+   [
+    "Motley Fool: NVDA after Huang return (30.11.2026)",
+    "https://www.fool.com/investing/2026/11/30/here-s-how-much-a-usd9-000-investment-in-nvidia-stock-could-be-worth-following-jensen-huang-s-return-as-ceo-according-to-wall-street/"
+   ],
+   [
+    "StockAnalysis: Nvidia delays 10-Q (04.12.2026)",
+    "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+   ],
+   [
+    "Motley Fool: Nvidia dropped again (04.12.2026)",
+    "https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/"
+   ],
+   [
+    "Stocktwits: 10-Q delay, Futurum/Newman (04.12.2026)",
+    "https://stocktwits.com/news-articles/markets/equity/nvda-stock-drops-on-another-10-q-delay-no-explanation-will-make-it-look-good-says-futurum-chief-analyst/cN5I2dlR9sX"
+   ]
+  ]
+ },
+ "AVGO": {
+  "consensus": {
+   "n": 51,
+   "avg": 525.51,
+   "high": null,
+   "low": null,
+   "ratings": "8 Strong Buy / 41 Buy / 2 Hold / 0 Sell",
+   "src": "24/7 Wall St",
+   "date": "30.11.2026",
+   "url": "https://247wallst.com/investing/2026/11/30/broadcom-has-49-buy-ratings-and-not-one-sell-heres-what-it-means/"
+  },
+  "notes": [
+   {
+    "house": "Rothschild & Co Redburn",
+    "rating": "Neutral (הורדה מ-Buy)",
+    "target": 398,
+    "prev": 595,
+    "date": "13.11.2026",
+    "thesis": "צמיחת הבינה המלאכותית תלויה ביכולת של Anthropic ו-OpenAI לממן את עצמן; הפוטנציאל אמיתי אך \"לא יתממש מהר\"",
+    "url": "https://www.tikr.com/blog/broadcom-sinks-7-as-rothschild-redburn-downgrade-slashes-target-to-398-unlikely-to-occur-quickly"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "13.11.2026",
+    "he": "Redburn הורידה דירוג להחזקה והורידה יעד ל-398 $; המניה ירדה כ-7%",
+    "url": "https://www.tikr.com/blog/broadcom-sinks-7-as-rothschild-redburn-downgrade-slashes-target-to-398-unlikely-to-occur-quickly"
+   },
+   {
+    "date": "20.11.2026",
+    "he": "לפי Ming-Chi Kuo (TF International), גוגל קיצצה כ-20% (כמיליון יחידות) מייצור TPU 8i ל-2027 לטובת שבב של MediaTek; החברות לא אישרו; המניה ירדה כ-12%",
+    "url": "https://www.tikr.com/blog/broadcom-sinks-15-in-a-week-to-a-52-week-low-as-google-reportedly-cuts-tpu-orders-is-the-selling-overdone"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "המניה ירדה 7.82% ל-317.18 $ (טווח 52 שבועות: 278-495 $) על רקע מכירות בשבבים; דוח רבעון 4 של שנת הכספים 2026 צפוי ב-09.12.2026",
+    "url": "https://fool.com/investing/2026/12/02/what-to-watch-when-broadcom-reports-on-dec-9"
+   }
+  ],
+  "he": {
+   "pess": "אם הדוח ב-09.12.2026 יאכזב או שגוגל תאשר קיצוץ בהזמנות TPU 8i, ולקוחות הבינה המלאכותית (Anthropic, OpenAI) לא יצליחו לממן מחשוב, המניה תישאר בכ-15-16 מונים על הרווח למניה בשנת הכספים 2027.",
+   "base": "אם הדוח יעמוד בתחזית של 34.8 מיליארד דולר הכנסות ו-21.7 מיליארד דולר בבינה מלאכותית (Fool, 02.12.2026) והאנליסטים לא יורידו הערכות, המניה תצמצם את הפער לממוצע היעדים, 525 $.",
+   "opt": "אם ההנהלה תחזיק בתחזית הבינה המלאכותית (כ-115 מיליארד דולר ב-2027) והדוח יפריך את הדיווח על קיצוץ בגוגל, המניה תחזור לעבר 500 $ (שיא 52 השבועות: 495 $).",
+   "gap": "האנליסטים מתמחרים צמיחה כפולה בבינה מלאכותית ורווח למניה שמתקרב לפי שלושה בין שנות הכספים 2025 ו-2027. השוק, לפי TIKR (26.11.2026), נותן 16 מונים על 2027 לעומת ממוצע חמש שנים של 24, בגלל ריכוז לקוחות וסימן שאלה לגבי מימון מעבדות הבינה המלאכותית."
+  },
+  "sources": [
+   [
+    "TIKR: Redburn downgrade (13.11.2026)",
+    "https://www.tikr.com/blog/broadcom-sinks-7-as-rothschild-redburn-downgrade-slashes-target-to-398-unlikely-to-occur-quickly"
+   ],
+   [
+    "TIKR: Broadcom sinks 15% (26.11.2026)",
+    "https://www.tikr.com/blog/broadcom-sinks-15-in-a-week-to-a-52-week-low-as-google-reportedly-cuts-tpu-orders-is-the-selling-overdone"
+   ],
+   [
+    "24/7: Broadcom 49 Buy ratings (30.11.2026)",
+    "https://247wallst.com/investing/2026/11/30/broadcom-has-49-buy-ratings-and-not-one-sell-heres-what-it-means/"
+   ],
+   [
+    "Motley Fool: What to watch Dec 9 (02.12.2026)",
+    "https://fool.com/investing/2026/12/02/what-to-watch-when-broadcom-reports-on-dec-9"
+   ]
+  ]
+ },
+ "TSM": {
+  "consensus": {
+   "n": 21,
+   "avg": 586.69,
+   "high": null,
+   "low": null,
+   "ratings": "6 Strong Buy / 14 Buy / 1 Hold / 0 Sell",
+   "src": "24/7 Wall St via Webull",
+   "date": "20.11.2026",
+   "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+  },
+  "notes": [
+   {
+    "house": "Susquehanna (Mehdi Hosseini)",
+    "rating": "Buy",
+    "target": 600,
+    "prev": 575,
+    "date": "19.11.2026",
+    "thesis": "הירידה של 27% משיא אוקטובר מוגזמת כי הערכות הרווח עלו; 600 $ הם כ-20 מונים על הרווח למניה ב-2028",
+    "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Susquehanna",
+    "basis": "~20x EPS 2028 consensus ($29.82); ממוצע שנה של TSMC 21x",
+    "date": "19.11.2026",
+    "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   }
+  ],
+  "events": [
+   {
+    "date": "15.10.2026",
+    "he": "המנכ\"ל Wei העריך שהוא \"זהיר\" בתכנון ל-2027; תוכנית השקעות ההון ל-2026 נשארה 60-64 מיליארד דולר",
+    "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   },
+   {
+    "date": "12.11.2026",
+    "he": "Huang התפטר מ-Nvidia (לקוח של כ-19% מהכנסות TSMC ב-2025 לפי דיווחים)",
+    "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   },
+   {
+    "date": "16.11.2026",
+    "he": "ממשל טראמפ הודיע על הידוק נוסף של גישת סין לשבבי בינה מלאכותית",
+    "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   }
+  ],
+  "he": {
+   "pess": "אם השקעות ההון של ענקיות הענן יצטמצמו, הידוק היצוא לסין יתרחב ופעילות המפעלים בחו\"ל תכביד על המרווח, המניה תישאר בכ-15-16 מונים על הרווח הצפוי.",
+   "base": "אם הרווחים ימשיכו לעלות (קונצנזוס רווח למניה: 23.39 $ ב-2027 ו-29.82 $ ב-2028, TIKR, 20.11.2026), המניה תתכנס בהדרגה לממוצע היעדים, כ-587 $.",
+   "opt": "אם הדוחות החודשיים ודוח רבעון 4 יאשרו תחזית של צמיחה של כ-25% בהכנסות בדולרים, מכפיל 20-21 על הרווח ב-2028 יצדיק 600 $ ומעלה (Susquehanna, 19.11.2026).",
+   "gap": "האנליסטים מתמחרים צמיחה מבנית בשבבי בינה מלאכותית והעלאות ברווח למניה. השוק מוסיף פרמיית סיכון גיאופוליטית (טייוואן, בקרות יצוא) וחשש מסוף מחזור השקעות ההון של הענן."
+  },
+  "sources": [
+   [
+    "TIKR: Susquehanna $600 (20.11.2026)",
+    "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   ],
+   [
+    "24/7 via Webull: TSM analysts (undated, Nov 2026)",
+    "https://www.webull.com/news/16024396326790144"
+   ],
+   [
+    "NVIDIA 8-K reinstatement (23.11.2026)",
+    "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+   ]
+  ]
+ },
+ "QCOM": {
+  "consensus": {
+   "n": null,
+   "avg": null,
+   "high": null,
+   "low": null,
+   "ratings": "not verified (draft's '11 bullish vs 23 hold' from 24/7 02.11.2026 not re-confirmed)",
+   "src": "none found",
+   "date": "",
+   "url": ""
+  },
+  "notes": [
+   {
+    "house": "Rosenblatt (Sajal Dogra)",
+    "rating": "Buy",
+    "target": 205,
+    "prev": 235,
+    "date": "05.11.2026",
+    "thesis": "קיצץ את הרווח למניה בשנת 2027 מ-10.42 $ ל-9.54 $ ובשנת 2028 מ-14.03 $ ל-12.36 $ בגלל לחץ עלויות ושוק הסלולר; תחזית מרכזי הנתונים נשענת על שתי ענקיות ענן; היעד הופחת מ-235 $ ל-205 $",
+    "url": "https://www.benzinga.com/node/62942989"
+   },
+   {
+    "house": "JPMorgan (Joseph Cardoso)",
+    "rating": "Neutral",
+    "target": 200,
+    "prev": 215,
+    "date": "05.11.2026",
+    "thesis": "מרכזי הנתונים יצאו לשנת הכספים 2026 בקצב שנתי של כ-8 מיליארד דולר; לחץ מרווחים והאטה אפשרית בסלולר; האספקה, ולא הביקוש, מגבילה את יעד 5 מיליארד הדולר ב-2027",
+    "url": "https://www.benzinga.com/node/62942989"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "נגזר מ-Rosenblatt: 205$ / EPS FY28 12.36$ (חישוב שלי, לא נאמר בפירוש)",
+    "basis": "~16.6x EPS FY28",
+    "date": "05.11.2026",
+    "url": "https://www.benzinga.com/node/62942989"
+   }
+  ],
+  "events": [
+   {
+    "date": "04.11.2026",
+    "he": "דוח רבעון 4 (פורסם אחרי הסגירה): הכנסות 10.44 מיליארד דולר, רווח מותאם למניה 2.17 $, מרווח גולמי 52.4% (צפי 53.2%), סלולר 5.14 מיליארד דולר (−26%), רכב 1.99 מיליארד דולר (+89%)",
+    "url": "https://finviz.com/news/416603/qualcomm-shares-drop-10-as-rising-chip-costs-and-handset-revenue-decline-pressure-margins"
+   },
+   {
+    "date": "05.11.2026",
+    "he": "המניה ירדה כ-10% במסחר המוקדם ל-155.60 $; תחזית רבעון 1 של שנת 2027: הכנסות 10.4-11.2 מיליארד דולר, רווח למניה 2.15-2.35 $ (נקודת האמצע מתחת לצפי של 2.32 $)",
+    "url": "https://finviz.com/news/416603/qualcomm-shares-drop-10-as-rising-chip-costs-and-handset-revenue-decline-pressure-margins"
+   }
+  ],
+  "he": {
+   "pess": "אם הכנסות הסלולר ימשיכו לרדת (−26% ברבעון האחרון), לחץ העלויות על המרווח הגולמי (52.4%) יעמיק, מרכזי הנתונים יתעכבו בגלל אספקה והאנליסטים יוסיפו להוריד את הרווח למניה.",
+   "base": "אם ירידת הסלולר תקוזז בהדרגה על ידי רכב (+89%) ומרכזי נתונים, המניה תמשיך להיסחר סביב היעדים החדשים של 200-205 $ (JPMorgan, Rosenblatt, 05.11.2026).",
+   "opt": "אם עסק מרכזי הנתונים יגיע ליעד של 5 מיליארד דולר בשנת הכספים 2027 (קצב שנתי של כ-8 מיליארד דולר ביציאה משנת 2026, JPMorgan) והסלולר יתייצב, המניה תוכל לחזור מעל היעדים הגבוהים.",
+   "gap": "האנליסטים מתמחרים מעבר של החברה מסלולר לפעילות מגוונת (רכב, אינטרנט של דברים, מרכזי נתונים) ומתעלמים בחלקם מצניחת הסלולר הנוכחית. מודל מכפילים פשוט רואה ירידה של 12% ברווח למניה בשנת הכספים 2026, ולכן נותן מכפיל נמוך."
+  },
+  "sources": [
+   [
+    "Benzinga: QCOM analysts cut after Q4 (05.11.2026)",
+    "https://www.benzinga.com/node/62942989"
+   ],
+   [
+    "Finviz: Qualcomm shares drop 10% (05.11.2026)",
+    "https://finviz.com/news/416603/qualcomm-shares-drop-10-as-rising-chip-costs-and-handset-revenue-decline-pressure-margins"
+   ]
+  ]
+ },
+ "MRVL": {
+  "consensus": {
+   "n": 43,
+   "avg": 290,
+   "high": 450,
+   "low": 170,
+   "ratings": "not given (TIKR)",
+   "src": "TIKR",
+   "date": "02.12.2026",
+   "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+  },
+  "notes": [
+   {
+    "house": "KeyBanc",
+    "rating": "Overweight",
+    "target": 350,
+    "prev": 400,
+    "date": "02.12.2026",
+    "thesis": "הכנסות שיא של 3.155 מיליארד דולר (+52%), תחזית רבעון 4 של 3.9 מיליארד דולר ותחזית של מעל 22 מיליארד דולר לשנת 2028; 27 מונים קדימה מול ממוצע של 32; היעד הופחת מ-400 $ ל-350 $",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   },
+   {
+    "house": "Rosenblatt",
+    "rating": null,
+    "target": 250,
+    "prev": 300,
+    "date": "02.12.2026",
+    "thesis": "קיצוץ יעד מ-300 $ ל-250 $",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   },
+   {
+    "house": "Needham",
+    "rating": null,
+    "target": 215,
+    "prev": 300,
+    "date": "02.12.2026",
+    "thesis": "קיצוץ חד של 85 $, מ-300 $ ל-215 $",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   },
+   {
+    "house": "Bank of America",
+    "rating": "Neutral",
+    "target": 180,
+    "prev": 225,
+    "date": "02.12.2026",
+    "thesis": "יעדי הסינרגיה בעסקת Lumentum אגרסיביים מדי",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "TIKR / KeyBanc framing",
+    "basis": "27x forward EPS לעומת ממוצע 5 שנים 32x (לא יעד ספציפי)",
+    "date": "02.12.2026",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   }
+  ],
+  "events": [
+   {
+    "date": "01.11.2026",
+    "he": "הסכם לרכישת Lumentum במניות בלבד (4.5 מניות MRVL לכל מניית LITE); הסגירה מתוכננת עד סוף 2027; יעד הרווח למניה לשנת 2031 עולה ל-35 $ ומעלה, מ-30 $ ומעלה",
+    "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   }
+  ],
+  "he": {
+   "pess": "אם הרכישה של Lumentum לא תניב את הסינרגיות שהובטחו (BofA, 02.12.2026) ושוק הבינה המלאכותית יתקרר, המניה תישאר מתחת ליעד הנמוך, 170 $.",
+   "base": "אם רבעון 4 יגיע לתחזית של 3.9 מיליארד דולר והרווח למניה בשנת הכספים 2028 יתקרב ל-9 $, המניה תתקדם לאט לעבר ממוצע היעדים, 290 $ (TIKR, 02.12.2026).",
+   "opt": "אם הפעילות העצמאית תגיע להכנסות מעל 22 מיליארד דולר בשנת הכספים 2028 והעסקה תעלה את הרווח למניה בשנת 2031 מעל 35 $, יעד של 350-450 $ (KeyBanc, הצד הגבוה) יהיה אפשרי.",
+   "gap": "האנליסטים מתמחרים צמיחה קיצונית ברווחים (הרווח למניה בשנת 2028 כמעט כפול מזה של 12 החודשים הקרובים), והיעדים עדיין גבוהים בהרבה מהמחיר. השוק מנכה סיכון עסקה ומכפילי סקטור נמוכים, ולכן מודל מכפילים נותן הרבה פחות."
+  },
+  "sources": [
+   [
+    "TIKR: Marvell KeyBanc (02.12.2026)",
+    "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   ]
+  ]
+ },
+ "IBM": {
+  "consensus": {
+   "n": null,
+   "avg": null,
+   "high": null,
+   "low": null,
+   "ratings": "not found",
+   "src": "none verified",
+   "date": "",
+   "url": ""
+  },
+  "notes": [
+   {
+    "house": "Jefferies (Brent Thill)",
+    "rating": "Buy",
+    "target": 280,
+    "prev": 270,
+    "date": "22.10.2026",
+    "thesis": "ספק אם IBM תשמור על צמיחה כמעט דו-ספרתית בתוכנה ב-2027 בלי ביצוע אורגני חזק יותר באוטומציה ובנתונים; היעד הועלה מ-270 $ ל-280 $",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   },
+   {
+    "house": "Citi",
+    "rating": "Buy",
+    "target": 280,
+    "prev": 245,
+    "date": "22.10.2026",
+    "thesis": "גישה בונה כלפי המניה; העלאה חדה של 35 $, מ-245 $ ל-280 $",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   },
+   {
+    "house": "Barclays",
+    "rating": "Overweight",
+    "target": 277,
+    "prev": 262,
+    "date": "22.10.2026",
+    "thesis": "התחזיות שמרניות; השאלה כיצד החוזק ברבעון 3 יתבטא ברבעון 4 וב-2027",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   },
+   {
+    "house": "Morningstar (Luke Yang)",
+    "rating": null,
+    "target": 230,
+    "prev": 225,
+    "date": "22.10.2026",
+    "thesis": "שווי הוגן; צפי לצמיחה אורגנית של כ-7% בשנה בתוכנה ב-5 השנים הקרובות, ויעד דו-ספרתי ארוך טווח ידרוש רכישות",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "21.10.2026",
+    "he": "דוח רבעון 3: הכנסות 17.1 מיליארד דולר, רווח מותאם למניה 2.95 $, תוכנה +8% ל-7.8 מיליארד דולר; תחזית צמיחה בתוכנה של 7%-8% ותזרים מזומנים חופשי שצומח במעל מיליארד דולר; Automation −3%",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   },
+   {
+    "date": "22.10.2026",
+    "he": "המניה ירדה כמעט 6% במסחר המוקדם, למרות שהדוח עקף את התחזיות",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   }
+  ],
+  "he": {
+   "pess": "אם צמיחת התוכנה תאט מתחת ל-7%-8% ב-2027 ו-Automation תמשיך להתכווץ (−3%), השוק ימשיך לתמחר את IBM כחברת חומרה וייעוץ ולא כחברת תוכנה.",
+   "base": "אם התוכנה תצמח בכ-7%-8%, המניה תמשיך להיסחר סביב היעדים 277-280 $ (Jefferies, Citi, Barclays, 22.10.2026) בלי שינוי דרמטי במכפיל.",
+   "opt": "אם התוכנה והנתונים יאיצו (Red Hat ברמה גבוהה) והצמיחה ב-2027 תתקרב לדו-ספרתית, המניה תתקרב ליעד 280 $ ומעלה.",
+   "gap": "האנליסטים מצפים לצמיחה בתוכנה ולתחזיות שמרניות. מודל פשוט (Morningstar, 230 $) רואה רק כ-7% צמיחה אורגנית ושווי הוגן נמוך, והשוק נותן לחברה מכפיל מעורב."
+  },
+  "sources": [
+   [
+    "Stocktwits: IBM slides despite beat (22.10.2026)",
+    "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   ]
+  ]
+ },
+ "PLTR": {
+  "consensus": {
+   "n": null,
+   "avg": 222.9,
+   "high": 265,
+   "low": 130,
+   "ratings": "22 Buy/Strong Buy (Hold/Sell not given); high/low are only among the 4 firms in the 03.11.2026 note",
+   "src": "24/7 Wall St",
+   "date": "30.11.2026",
+   "url": "https://247wallst.com/investing/2026/11/30/palantir-stock-has-40-upside-potential-according-to-wall-street/"
+  },
+  "notes": [
+   {
+    "house": "Citi",
+    "rating": "Buy",
+    "target": 265,
+    "prev": 250,
+    "date": "03.11.2026",
+    "thesis": "\"עוד פיצוץ בשורה העליונה\" - חוזק בקרב לקוחות מסחריים בארה\"ב ובממשל, למרות האטה בהזמנות; היעד הועלה מ-250 $ ל-265 $",
+    "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   },
+   {
+    "house": "Piper Sandler",
+    "rating": "Overweight",
+    "target": 235,
+    "prev": 231,
+    "date": "03.11.2026",
+    "thesis": "נדרשת הוכחה שצמיחת ערך החוזים הכולל (11%) נובעת מחוזים קצרים יותר ולא מהאטה מבנית; היעד הועלה מ-231 $ ל-235 $",
+    "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   },
+   {
+    "house": "Morgan Stanley (Sanjit Singh)",
+    "rating": "Equal Weight",
+    "target": 233,
+    "prev": 205,
+    "date": "03.11.2026",
+    "thesis": "צמיחת הכנסות מואצת 13 רבעונים ברציפות; תגובת המניה מרוסנת בגלל ציפיות גבוהות והאטה בהזמנות; היעד הועלה מ-205 $ ל-233 $",
+    "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   },
+   {
+    "house": "RBC Capital (Rishi Jaluria)",
+    "rating": "Underperform",
+    "target": 130,
+    "prev": 90,
+    "date": "03.11.2026",
+    "thesis": "צמיחה של 2% בלבד ביתרת העסקאות מאז רבעון 2 ו-RPO שטוח; היעד, 130 $, נמוך מהמחיר; הועלה מ-90 $",
+    "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "02.11.2026",
+    "he": "דוח רבעון 3: הכנסות 2.313 מיליארד דולר (+96% לפי כותרת 24/7), ערך החוזים הכולל בארה\"ב מסחרי צמח רק 11%",
+    "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   },
+   {
+    "date": "16.11.2026",
+    "he": "ירידה של 3.7% בשל מכירת מניות בינה מלאכותית אחרי התפטרות Huang; הכותב ב-Fool מציין שלפלנטיר אין חשיפה לסין",
+    "url": "https://www.fool.com/investing/2026/11/16/why-does-palantir-stock-keep-going-down/"
+   }
+  ],
+  "he": {
+   "pess": "אם ההזמנות (ערך חוזים כולל ו-RPO) ימשיכו להתקשות, עלות המניות לעובדים תגדל והשוק ידחוס מכפילים של תוכנות בינה מלאכותית, המכפיל של כ-64 על הרווח הצפוי (24/7, 30.11.2026) יתכווץ.",
+   "base": "אם ההכנסות ימשיכו לצמוח בכ-90% ב-2026, המניה תתקדם בהדרגה לעבר ממוצע היעדים, 223 $ (24/7 Wall St, 30.11.2026).",
+   "opt": "אם הבינה המלאכותית הריבונית והביקוש המסחרי בארה\"ב ימשיכו להאיץ את ההזמנות, יעדים של 265 $ (Citi) ו-248 $ (Phillip) יהיו ריאליים.",
+   "gap": "האנליסטים מתמחרים צמיחה כמעט כפולה ואת AIP כפלטפורמה. השוק משלם מכפיל גבוה מאוד על רווח מותאם שאינו כולל תגמול מבוסס מניות, ולכן רגיש להאטה בהזמנות; הפער גדול כי RBC ו-Morgan Stanley ניטרליים או שליליים."
+  },
+  "sources": [
+   [
+    "24/7: Palantir 96% growth, analysts (03.11.2026)",
+    "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   ],
+   [
+    "24/7: Palantir 40% upside (30.11.2026)",
+    "https://247wallst.com/investing/2026/11/30/palantir-stock-has-40-upside-potential-according-to-wall-street/"
+   ],
+   [
+    "Motley Fool: why PLTR keeps falling (16.11.2026)",
+    "https://www.fool.com/investing/2026/11/16/why-does-palantir-stock-keep-going-down/"
+   ]
+  ]
+ },
+ "CEG": {
+  "consensus": {
+   "n": 25,
+   "avg": 340.38,
+   "high": 399,
+   "low": 240,
+   "ratings": "20 Buy / 5 Hold / 0 Sell (14 Strong Buy + 6 Buy)",
+   "src": "StockAnalysis",
+   "date": "20.11.2026",
+   "url": "https://stockanalysis.com/stocks/ceg/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bernstein (Sunaina Ocalan)",
+    "rating": "Buy",
+    "target": 293,
+    "prev": 296,
+    "date": "17.11.2026",
+    "thesis": "שמרה על המלצת קנייה; היעד הופחת מעט, מ-296 $ ל-293 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "Barclays (Nicholas Campanella)",
+    "rating": "Buy",
+    "target": 371,
+    "prev": 345,
+    "date": "19.11.2026",
+    "thesis": "המלצת קנייה; היעד הועלה מ-345 $ ל-371 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "Goldman Sachs (Carly Davenport)",
+    "rating": "Hold",
+    "target": 318,
+    "prev": 316,
+    "date": "19.11.2026",
+    "thesis": "המלצת החזקה; היעד עלה מעט, מ-316 $ ל-318 $ (StockAnalysis מתארך ל-20.11.2026)",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "BMO Capital",
+    "rating": "Outperform",
+    "target": 335,
+    "prev": 316,
+    "date": "16.11.2026",
+    "thesis": "היעד הועלה מ-316 $ ל-335 $ (כ-28 מונים על הרווח ב-12 החודשים הקרובים) בעקבות העלאת התחזית ותחילת התרומה של חוזים חדשים מ-2028",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   },
+   {
+    "house": "Morgan Stanley (David Arcaro)",
+    "rating": "Buy",
+    "target": 393,
+    "prev": 391,
+    "date": "23.11.2026",
+    "thesis": "היעד הגבוה ביותר בנתוני TipRanks; הועלה מ-391 $ ל-393 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "TD Cowen (Shelby Tucker)",
+    "rating": "Buy",
+    "target": 374,
+    "prev": 368,
+    "date": "27.10.2026",
+    "thesis": "היעד הועלה מ-368 $ ל-374 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "Wells Fargo (Shahriar Pourreza)",
+    "rating": "Buy",
+    "target": 352,
+    "prev": 362,
+    "date": "28.10.2026",
+    "thesis": "היעד הופחת מ-362 $ ל-352 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "Scotiabank (Andrew Weisel)",
+    "rating": "Buy",
+    "target": 355,
+    "prev": 441,
+    "date": "07.10.2026",
+    "thesis": "הפחתה חדה מ-441 $ ל-355 $, הגדולה ברשימה",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "BMO Capital",
+    "basis": "כ-28x רווח תפעולי מנורמל 12 חודשים קדימה (EPS 12.07) ביעד 335",
+    "date": "17.11.2026",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   },
+   {
+    "who": "חישוב עצמי על קונצנזוס TIKR",
+    "basis": "338 / EPS 2028 של 16.83 = כ-20x; יעד 399 = כ-24x; יעד 240 = כ-14x",
+    "date": "17.11.2026",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   }
+  ],
+  "events": [
+   {
+    "date": "04.11.2026",
+    "he": "אחרי בחירות האמצע (03.11.2026) המניה ירדה 6.7% על חשש מהגבלות על מרכזי נתונים; מושל טקסס הנבחר הבטיח הקפאת אישורים חדשים והוא נכנס לתפקידו בינואר 2027",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   },
+   {
+    "date": "09.11.2026",
+    "he": "דוח רבעון 3: רווח תפעולי מותאם למניה 5.06 $ לעומת 3.04 $; התחזית לשנה הועלתה ל-12.50-12.80 $ (מ-11.00-12.00 $ במרץ); המניה זינקה 10.5%",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   },
+   {
+    "date": "30.09.2026",
+    "he": "החוב עלה ל-23.4 מיליארד דולר (מ-9.0 מיליארד בסוף 2025) אחרי רכישת Calpine (כ-22 מיליארד דולר, נסגרה בינואר 2026)",
+    "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   }
+  ],
+  "he": {
+   "pess": "אם הקפאת האישורים למרכזי נתונים בטקסס (מושל חדש מינואר 2027) וחוב של 23.4 מיליארד דולר ידחסו את המכפיל לכ-14 על הרווח ב-2028, כמו היעד הנמוך של וול סטריט (240 $, TIKR, 17.11.2026).",
+   "base": "אם הקונצנזוס יתממש (ממוצע 338-340 $, StockAnalysis, 20.11.2026) והרווח המנורמל למניה יקפוץ מ-13.43 $ ב-2027 ל-16.83 $ ב-2028, המניה תחזור למכפיל של כ-20 על 2028.",
+   "opt": "אם חוזי מרכזי נתונים ארוכי טווח על כ-55% מהיכולת הגרעינית שטרם נחתמה לשנת 2032, יחד עם רכישות עצמיות של כ-3 מיליארד דולר, יחזירו מכפיל של כ-24 על 2028 - יעד 399 $ (TIKR, 17.11.2026).",
+   "gap": "המכפיל קדימה (23) נמוך מהממוצע ל-3 שנים (26) ומהשיא של אוקטובר 2025 (38): השוק מתמחר סיכון פוליטי ומינוף אחרי Calpine, בעוד האנליסטים מסתכלים על 2028, כשהחוזים החדשים אמורים להתחיל לתרום (TIKR, 17.11.2026). הצמיחה מוטת סוף התקופה, ולכן מודל מכפילים פשוט על 2026-2027 נראה שטוח."
+  },
+  "sources": [
+   [
+    "TIKR: Constellation Energy Has Faded Since Last December (17.11.2026)",
+    "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   ],
+   [
+    "TipRanks CEG forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/CEG/forecast"
+   ],
+   [
+    "StockAnalysis CEG forecast (20.11.2026)",
+    "https://stockanalysis.com/stocks/ceg/forecast/"
+   ]
+  ]
+ },
+ "VRT": {
+  "consensus": {
+   "n": 19,
+   "avg": 301.12,
+   "high": 376,
+   "low": 187,
+   "ratings": "15 Buy / 3 Hold / 1 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/vrt/forecast"
+  },
+  "notes": [
+   {
+    "house": "Bernstein (Varun Govindaraj)",
+    "rating": "Outperform/Buy",
+    "target": 376,
+    "prev": 368,
+    "date": "24.11.2026",
+    "thesis": "אישרה יעד 376 $ (הועלה מ-368 $ אחרי רבעון 3); היעד הגבוה ביותר; TipRanks מתארך ל-01.12.2026",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   },
+   {
+    "house": "Evercore ISI (Amit Daryanani)",
+    "rating": "Outperform/Buy",
+    "target": 275,
+    "prev": 325,
+    "date": "24.11.2026",
+    "thesis": "הפחתת יעד מ-325 $ ל-275 $ תוך שמירה על המלצת קנייה",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   },
+   {
+    "house": "Baird (Luke Junk)",
+    "rating": "Neutral",
+    "target": 200,
+    "prev": 320,
+    "date": "23.11.2026",
+    "thesis": "הורדת דירוג להחזקה וחיתוך יעד מ-320 $ ל-200 $ בגלל \"שביתת קונים\" בסנטימנט כלפי מרכזי נתונים לבינה מלאכותית",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   },
+   {
+    "house": "BMO Capital (Daniel DiCicco)",
+    "rating": "Buy",
+    "target": 279,
+    "prev": 331,
+    "date": "03.12.2026",
+    "thesis": "היעד קוצץ מ-331 $ ל-279 $ תוך שמירה על המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "Jefferies (Stephen Volkmann)",
+    "rating": "Hold",
+    "target": 210,
+    "prev": 265,
+    "date": "04.12.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-265 $ ל-210 $",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "J.P. Morgan (Julian Mitchell)",
+    "rating": "Hold",
+    "target": 240,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "תחילת כיסוי עם המלצת החזקה ויעד 240 $",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "GLJ Research (Gordon Johnson)",
+    "rating": "Sell",
+    "target": 187,
+    "prev": 188,
+    "date": "02.11.2026",
+    "thesis": "המלצת מכירה; היעד הנמוך ביותר בטבלה; הופחת מ-188 $ ל-187 $",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "Citi (Andrew Kaplowitz)",
+    "rating": "Buy",
+    "target": 362,
+    "prev": 358,
+    "date": "29.10.2026",
+    "thesis": "היעד הועלה מ-358 $ ל-362 $ אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "חישוב עצמי על קונצנזוס TIKR",
+    "basis": "327 / EPS 2028 של 12.63 = כ-26x; יעד Bernstein 376 = כ-30x; יעד Baird 200 = כ-16x",
+    "date": "25.11.2026",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   }
+  ],
+  "events": [
+   {
+    "date": "28.10.2026",
+    "he": "דוח רבעון 3: מכירות +61% ל-4.31 מיליארד דולר, ההזמנות האורגניות יותר מהכפילו את עצמן; התחזית לרווח למניה לשנה הועלתה לאמצע של 7.15 $; תחזית רבעון 4: אמצע 4.41 מיליארד דולר; בשיחה אמר היו\"ר המנהל Cote שלא יפרסמו עוד נתוני הזמנות, ו-Melius שאלה על האמינות",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   },
+   {
+    "date": "04.11.2026",
+    "he": "אחרי בחירות האמצע (03.11.2026) המניה איבדה כ-25% בשני ימי מסחר",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   },
+   {
+    "date": "23.11.2026",
+    "he": "Baird הורידה להחזקה (\"שביתת קונים\"); ב-24.11.2026 המניה ירדה 6.7%",
+    "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   }
+  ],
+  "he": {
+   "pess": "אם \"שביתת קונים\" בבינה מלאכותית והיעדר גילוי על הזמנות ימשיכו לדחוס את המכפיל מ-26 ל-15-16 על הרווח ב-2028 (Baird 200 $, Jefferies 210 $, GLJ 187 $; TipRanks, 04.12.2026).",
+   "base": "אם דוח רבעון 4 יאשר את צבר ההזמנות, ממוצע היעדים (כ-300-327 $; TipRanks, 04.12.2026, TIKR, 25.11.2026) יניח חזרה הדרגתית של המכפיל לכ-24-26 על רווח למניה של 12.63 $ ב-2028.",
+   "opt": "אם בניית מרכזי הנתונים תימשך ורווח של 12.63 $ למניה ב-2028 יחזיר מכפיל של כ-30, יעד Bernstein, 376 $ (24.11.2026), יהיה ריאלי.",
+   "gap": "המכפיל קדימה כבר נדחס ל-19 (ממוצע 5 שנים: 27, שיא במאי: 55), ולכן עליית הרווח למניה לא מתורגמת למחיר. השוק מתמחר מחזוריות בהוצאות הבינה המלאכותית וחוסר שקיפות בהזמנות, בעוד האנליסטים בונים על צמיחה של 38% מול 13%-15% ב-Eaton (TIKR, 25.11.2026)."
+  },
+  "sources": [
+   [
+    "TIKR: Could Vertiv Actually Climb 117% (25.11.2026)",
+    "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
+   ],
+   [
+    "TipRanks VRT forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/vrt/forecast"
+   ]
+  ]
+ },
+ "BE": {
+  "consensus": {
+   "n": 21,
+   "avg": 292.63,
+   "high": 351,
+   "low": 182,
+   "ratings": "13 Buy / 8 Hold / 0 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/BE/forecast"
+  },
+  "notes": [
+   {
+    "house": "UBS (Manav Gupta)",
+    "rating": "Buy",
+    "target": 350,
+    "prev": null,
+    "date": "30.11.2026",
+    "thesis": "רגולציה על מרכזי נתונים דווקא מחזקת את הטיעון לחשמל באתר הלקוח; ירידות הן הזדמנות קנייה כי אין סימן לביטולי הזמנות",
+    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
+   },
+   {
+    "house": "Evercore ISI (Nicholas Amicucci)",
+    "rating": "Buy",
+    "target": 350,
+    "prev": null,
+    "date": "26.10.2026",
+    "thesis": "הביקוש לחשמל יישאר מעל ההיצע; הרחבת הייצור היא \"הדיון המרכזי\" (MarketWatch, 30.11.2026, מצטטת הערה מהשבוע הקודם)",
+    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
+   },
+   {
+    "house": "Morgan Stanley (David Arcaro)",
+    "rating": "Buy",
+    "target": 335,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "אישרה המלצת קנייה ויעד 335 $ (StockAnalysis מתארך ל-24.11.2026)",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "RBC Capital (Chris Dendrinos)",
+    "rating": "Buy",
+    "target": 335,
+    "prev": null,
+    "date": "09.11.2026",
+    "thesis": "אישרה המלצת קנייה ויעד 335 $",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "Bernstein (Sunaina Ocalan)",
+    "rating": "Hold",
+    "target": 306,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "המלצת החזקה ויעד 306 $",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "BMO Capital (Ameet Thakkar)",
+    "rating": "Outperform",
+    "target": 230,
+    "prev": 260,
+    "date": "19.11.2026",
+    "thesis": "שדרוג מתשואה בשוק, אך היעד קוצץ מ-260 $ ל-230 $ בגלל דחיסת מכפילים; 230 $ דורשים רק רווח למניה של 7.93 $ במכפיל 29 (TipRanks מתארך ל-20.11.2026)",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   },
+   {
+    "house": "Jefferies (Julien Dumoulin Smith)",
+    "rating": "Hold",
+    "target": 227,
+    "prev": 242,
+    "date": "01.12.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-242 $ ל-227 $",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "Wells Fargo (Praneeth Satish)",
+    "rating": "Hold",
+    "target": 182,
+    "prev": 176,
+    "date": "26.10.2026",
+    "thesis": "המלצת החזקה; היעד הנמוך בטבלת TipRanks (הועלה מ-176 $ ל-182 $)",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "BMO Capital",
+    "basis": "יעד 230 = כ-29x EPS קדימה של 7.93 (נמוך היסטורי של המכפיל; טווח רבעוני מאז 2023: 29-145x)",
+    "date": "20.11.2026",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   },
+   {
+    "who": "חישוב עצמי על קונצנזוס TIKR",
+    "basis": "יעד 350 / EPS 2028 של 8.24 = כ-42x; ממוצע 284 = כ-34x",
+    "date": "20.11.2026",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   }
+  ],
+  "events": [
+   {
+    "date": "22.10.2026",
+    "he": "דוח רבעון 3: הכנסות +138% ל-1.24 מיליארד דולר; תחזית 2026 הועלתה בפעם השלישית ל-4.4-4.6 מיליארד דולר; תזרים חופשי שלילי של 181 מיליון דולר ונכסי חוזה שזינקו ב-430 מיליון ל-858.6 מיליון דולר",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   },
+   {
+    "date": "20.11.2026",
+    "he": "Oracle צפויה לרכוש עד 2.8 ג'יגה-וואט ו-NTT DATA הסכימה ל-900 מגה-וואט; 97% מההכנסות ברבעון 3 הגיעו מארה\"ב; UBS: הקפאות עלולות לסכן כ-30% מתוספות מרכזי הנתונים בארה\"ב ב-2028",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   },
+   {
+    "date": "20.11.2026",
+    "he": "תביעה ייצוגית בניירות ערך בעקבות טענות של מוכר בחסר מיולי על אספקת סקנדיום",
+    "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   }
+  ],
+  "he": {
+   "pess": "אם עצירת בנייה של מרכזי נתונים בארה\"ב (UBS: עד 30% מתוספות 2028 בסיכון), שריפת מזומנים ונכסי חוזה שזינקו יחזירו את המכפיל לתחתית ההיסטורית של 29 - יעד BMO 230 $ ואף נמוך מכך (עד 182 $ ב-Wells Fargo; TipRanks, 04.12.2026).",
+   "base": "אם ההכנסות יגיעו ל-10.3 מיליארד דולר והרווח למניה ל-8.24 $ ב-2028, ממוצע היעדים, כ-285-293 $ (TIKR, 20.11.2026; TipRanks, 04.12.2026), יתממש.",
+   "opt": "אם הביקוש לחשמל באתר הלקוח ימשיך לעלות על ההיצע, בלי ביטולי הזמנות ועם הרחבת ייצור, יעד 350 $ (UBS ו-Evercore, 30.11.2026) יהיה מוצדק - כ-42 מונים על הרווח למניה ב-2028.",
+   "gap": "המכפיל קדימה (34) בתוך טווח של 29-145, והשוק זהיר כי הרווחיות (רווח למניה מ-0.76 $ ל-8.24 $ עד 2028) תלויה בהרחבת ייצור. תזרים חופשי שלילי ונכסי חוזה גדלים מעידים על איכות רווח נמוכה מהצמיחה המדווחת (TIKR, 20.11.2026)."
+  },
+  "sources": [
+   [
+    "TIKR: Bloom Energy Keeps Sliding (20.11.2026)",
+    "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
+   ],
+   [
+    "MarketWatch via Morningstar (30.11.2026)",
+    "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
+   ],
+   [
+    "TipRanks BE forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/BE/forecast"
+   ],
+   [
+    "StockAnalysis BE forecast (24.11.2026)",
+    "https://stockanalysis.com/stocks/be/forecast/"
+   ]
+  ]
+ },
+ "MU": {
+  "consensus": {
+   "n": 29,
+   "avg": 1570.58,
+   "high": 3000,
+   "low": 775,
+   "ratings": "28 Buy / 1 Hold / 0 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/mu/forecast"
+  },
+  "notes": [
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "Buy",
+    "target": 3000,
+    "prev": null,
+    "date": "21.10.2026",
+    "thesis": "היעד הגבוה ביותר בקונצנזוס",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Needham (Quinn Bolton)",
+    "rating": "Buy",
+    "target": 1650,
+    "prev": null,
+    "date": "21.10.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Rosenblatt (Kevin Cassidy)",
+    "rating": "Buy",
+    "target": 1900,
+    "prev": null,
+    "date": "21.10.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "RBC Capital (Srini Pajjuri)",
+    "rating": "Buy",
+    "target": 1500,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Bernstein (Mark Li)",
+    "rating": "Buy",
+    "target": 1300,
+    "prev": null,
+    "date": "03.12.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Goldman Sachs (James Schneider)",
+    "rating": "Buy (שדרוג מ-Neutral)",
+    "target": 1100,
+    "prev": 1250,
+    "date": "03.12.2026",
+    "thesis": "שדרוג אחרי הירידה; אספקת DRAM הדוקה לאורך 2027, 2028 הסיכון המרכזי; יעד 1,100 $ הוא כ-5.4 מונים על הרווח למניה ב-2028 (TipRanks מתארך ל-04.12.2026)",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "house": "UBS (Timothy Arcuri)",
+    "rating": "Buy",
+    "target": 1100,
+    "prev": 1625,
+    "date": "25.11.2026",
+    "thesis": "היעד קוצץ מ-1,625 $ ל-1,100 $ תוך שמירה על קנייה",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "house": "Exane BNP Paribas (Karl Ackerman)",
+    "rating": "Neutral/Hold (הורדת דירוג)",
+    "target": 775,
+    "prev": 1700,
+    "date": "24.11.2026",
+    "thesis": "הורדת דירוג וחיתוך יעד מ-1,700 $ ל-775 $; היעד הנמוך ביותר",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Goldman Sachs / חישוב TIKR",
+    "basis": "יעד 1,100 = כ-5.4x EPS FY2028 (203.99)",
+    "date": "04.12.2026",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "who": "חישוב עצמי",
+    "basis": "יעד Exane 775 = כ-3.8x EPS FY2028; ממוצע 1,503 = כ-7.4x",
+    "date": "04.12.2026",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   }
+  ],
+  "events": [
+   {
+    "date": "30.09.2026",
+    "he": "דוח רבעון 4 של שנת הכספים 2026: הכנסות שיא של 54.23 מיליארד דולר; תחזית למרווח גולמי ברבעון 1 של כ-86.25% לעומת 87.0%; מנהל הכספים צופה \"קצב מתון יותר\" של עליות מחירים",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "date": "21.11.2026",
+    "he": "לפי TrendForce, ספקי ענן סיניים קיצצו הזמנות SSD ארגוני ל-2027 ומחירי NAND צפויים לרדת מתחילת 2027; במהלך שבוע המניה ירדה כ-24% (TIKR, 21.11.2026)",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "date": "17.12.2026",
+    "he": "דוח רבעון 1 של שנת הכספים 2027 צפוי; מדד: הכנסות של לפחות 61.5 מיליארד דולר ומרווח גולמי של לפחות 86.25%",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   }
+  ],
+  "he": {
+   "pess": "אם עודף היצע ב-DRAM ב-2028 (קיבולת חדשה של Micron, המתחרות ו-CXMT) יהפוך את הרווחים הנוכחיים לשיא מחזורי, המניה תתקרב ליעד של Exane (הורדה להחזקה, 775 $), כ-3.8 מונים על הרווח למניה ב-2028 (04.12.2026).",
+   "base": "אם הרווח יצמח בכ-17% ב-12 החודשים הקרובים, יעד 1,100 $ של Goldman ו-UBS, כ-5.4 מונים על רווח למניה של 204 $ בשנת 2028, יתממש (TIKR, 04.12.2026).",
+   "opt": "אם אספקה הדוקה עד 2027 וביקוש בינה מלאכותית ישמרו על מרווח גולמי של כ-86%, ממוצע היעדים, 1,500-1,570 $ (כ-7.4 מונים על הרווח ב-2028), והיעד הגבוה, 3,000 $ של D.A. Davidson, יהיו ריאליים.",
+   "gap": "המניה נסחרת ב-4.4 מונים על הרווח קדימה כי השוק רואה ברווחים שיא מחזורי (המרווח הגולמי צפוי לרדת מ-87% ל-65% עד שנת 2030) וצופה שההערכות לרווח למניה ב-2028 ימשיכו לרדת (203.99 $ מול 208.83 $ ב-21.11.2026). האנליסטים עדיין מתמחרים אספקה הדוקה (TIKR, 04.12.2026)."
+  },
+  "sources": [
+   [
+    "TIKR: Micron Has Slid Since Its June High (04.12.2026)",
+    "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   ],
+   [
+    "Stocktwits: Goldman upgrade (03.12.2026)",
+    "https://stocktwits.com/news-articles/markets/equity/mu-stock-upgraded-by-goldman-sachs-after-pullback-analyst-sees-tight-dram-supply-supporting-2027-outlook/cN55oBRR9qx"
+   ],
+   [
+    "TipRanks MU forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/mu/forecast"
+   ]
+  ]
+ },
+ "SNDK": {
+  "consensus": {
+   "n": 16,
+   "avg": 246.95,
+   "high": 375,
+   "low": 162.5,
+   "ratings": "13 Buy / 3 Hold / 0 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/sndk/forecast"
+  },
+  "notes": [
+   {
+    "house": "Bernstein (Varun Govindaraj)",
+    "rating": "Buy",
+    "target": 375,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "היעד הגבוה ביותר",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Rosenblatt (Kevin Cassidy)",
+    "rating": "Buy",
+    "target": 300,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "NAND הופך לרכיב קריטי בתשתית בינה מלאכותית; חוזים ארוכי טווח מכסים כ-65% מהתפוקה בשנת 2028; יעד 300 $ הוא כ-8.5 מונים על הרווח למניה בשנת 2028 (מותאם לפיצול 8:1, יעד קודם 2,400 $)",
+    "url": "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
+   },
+   {
+    "house": "Barclays (Thomas O'Malley)",
+    "rating": "Buy",
+    "target": 288,
+    "prev": null,
+    "date": "25.11.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Cantor Fitzgerald (C J Muse)",
+    "rating": "Buy",
+    "target": 275,
+    "prev": 362.5,
+    "date": "29.10.2026",
+    "thesis": "היעד קוצץ מ-362.5 $ ל-275 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Morgan Stanley (Joseph Moore)",
+    "rating": "Buy",
+    "target": 218,
+    "prev": null,
+    "date": "30.11.2026",
+    "thesis": "המלצת קנייה ויעד 218 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Goldman Sachs (James Schneider)",
+    "rating": "Buy",
+    "target": 180,
+    "prev": 250,
+    "date": "03.12.2026",
+    "thesis": "היעד קוצץ מ-250 $ ל-180 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Evercore ISI (Amit Daryanani)",
+    "rating": "Buy",
+    "target": 175,
+    "prev": 200,
+    "date": "24.11.2026",
+    "thesis": "היעד קוצץ מ-200 $ ל-175 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Wells Fargo (Joseph Quatrochi)",
+    "rating": "Hold",
+    "target": 162.5,
+    "prev": 193.75,
+    "date": "30.10.2026",
+    "thesis": "המלצת החזקה; היעד הנמוך ביותר, קוצץ מ-193.75 $ ל-162.5 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Rosenblatt / חישוב TIKR",
+    "basis": "יעד 300 = כ-8.5x EPS FY2028 (35.48); ממוצע 245 = כ-6.9x",
+    "date": "02.12.2026",
+    "url": "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
+   },
+   {
+    "who": "חישוב עצמי",
+    "basis": "יעד Evercore 175 = כ-4.9x; יעד Wells Fargo 162.5 = כ-4.6x EPS FY2028",
+    "date": "04.12.2026",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   }
+  ],
+  "events": [
+   {
+    "date": "19.11.2026",
+    "he": "לפי TrendForce, מחירי NAND בחוזים יתחילו לרדת מתחילת 2027",
+    "url": "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
+   },
+   {
+    "date": "02.12.2026",
+    "he": "רבעון 1 של שנת הכספים 2027 (לפי TIKR, 02.12.2026): הכנסות 11.0 מיליארד דולר (+23% לעומת הרבעון הקודם), מרווח גולמי מותאם 85.1%; רק כ-40% מהצמיחה ממחיר (לעומת כשני שלישים); תחזית רבעון 2 עד 12.6 מיליארד דולר; פיצול 8:1 בוצע",
+    "url": "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
+   }
+  ],
+  "he": {
+   "pess": "אם ירידת מחירי NAND ב-2027 תוריד את הרווח למניה בשנת 2028 מ-35.5 $ ותדחוף את המכפיל לכ-4.6-4.9 מונים, יעדי Wells Fargo (162.5 $) ו-Evercore (175 $; TipRanks, 04.12.2026) יתממשו.",
+   "base": "אם ממוצע היעדים, כ-245-247 $ (TIKR, 02.12.2026; TipRanks, 04.12.2026), יתממש, המניה תיסחר בכ-7 מונים על הרווח למניה של 35.48 $ בשנת 2028.",
+   "opt": "אם הבינה המלאכותית תהפוך את NAND לרכיב קריטי והחוזים על כ-65% משנת 2028 יחזיקו, המכפיל יגיע ל-8.5 - יעד Rosenblatt, 300 $ (01.12.2026), ועד 375 $ אצל Bernstein.",
+   "gap": "המניה נסחרת ב-3.1 מונים על הרווח קדימה, לעומת ממוצע שנתי של 9.7, כי השוק רואה ברווחי NAND שיא מחזורי ודוחף מחירים כלפי מטה (TrendForce). האנליסטים מתמחרים חוזים ארוכי טווח ומרווח גולמי של כ-85% (TIKR, 02.12.2026)."
+  },
+  "sources": [
+   [
+    "TIKR: 220% Upside for Sandisk? (02.12.2026)",
+    "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
+   ],
+   [
+    "TipRanks SNDK forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/sndk/forecast"
+   ]
+  ]
+ },
+ "SOFI": {
+  "consensus": {
+   "n": 17,
+   "avg": 20.03,
+   "high": 30,
+   "low": 15,
+   "ratings": "6 Buy / 8 Hold / 3 Sell (קונצנזוס Hold)",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/sofi/forecast"
+  },
+  "notes": [
+   {
+    "house": "Citi (Peter Christiansen)",
+    "rating": "Buy",
+    "target": 30,
+    "prev": null,
+    "date": "27.10.2026",
+    "thesis": "היעד הגבוה ביותר",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "Scotiabank (Lance Jessurun)",
+    "rating": "Sector Outperform",
+    "target": 26,
+    "prev": 25,
+    "date": "09.11.2026",
+    "thesis": "אישרה המלצה; היעד הועלה מ-25 $ ל-26 $ ב-28.10.2026; הרווח למניה ב-2027 הוא רצפה (אין צורך בגיוס הון); כ-31 מונים על הרווח",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   },
+   {
+    "house": "Needham (Kyle Peterson)",
+    "rating": "Buy",
+    "target": 24,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "UBS (Timothy Chiodo)",
+    "rating": "Hold",
+    "target": 22,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "המלצת החזקה ויעד 22 $",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "Goldman Sachs (Will Nance)",
+    "rating": "Hold",
+    "target": 16,
+    "prev": 18,
+    "date": "02.12.2026",
+    "thesis": "היעד קוצץ מ-18 $ ל-16 $",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "Rothschild & Co Redburn (Harry Bartlett)",
+    "rating": "Hold",
+    "target": 16,
+    "prev": null,
+    "date": "30.11.2026",
+    "thesis": "אישרה המלצת החזקה ויעד 16 $",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "KBW (Tim Switzer)",
+    "rating": "Sell",
+    "target": 16,
+    "prev": 15,
+    "date": "28.10.2026",
+    "thesis": "המלצת מכירה; היעד הועלה מ-15 $ ל-16 $",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "Morgan Stanley (Jeffrey Adelson)",
+    "rating": "Sell",
+    "target": 15,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "המלצת מכירה; היעד הנמוך (עם KBW)",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Scotiabank / חישוב TIKR",
+    "basis": "יעד 26 = כ-31x EPS 12 חודשים (0.84)",
+    "date": "11.11.2026",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   },
+   {
+    "who": "חישוב עצמי",
+    "basis": "ממוצע 20-21 = כ-23x EPS 2027 (0.90); יעד 15 = כ-17x EPS 2027",
+    "date": "04.12.2026",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   }
+  ],
+  "events": [
+   {
+    "date": "28.10.2026",
+    "he": "רבעון 3: הכנסה מתואמת +44% ל-1.4 מיליארד דולר; תחזית 2026 הועלתה; תחזית רווח למניה ב-2027 של 0.90 $; ההנהלה: אין צורך בגיוס הון",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   },
+   {
+    "date": "11.11.2026",
+    "he": "הריבית עלתה במקום שתי הורדות שההנהלה הניחה; שווי ההלוואות ירד ביותר מ-800 מיליון דולר, ורובו קוזז ברווחי גידור של כ-734 מיליון דולר",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   },
+   {
+    "date": "09.12.2026",
+    "he": "החלטת ריבית של הפד (מנוע אפשרי להתפתחות במניה) ודוח רבעון 4 בסוף ינואר 2027",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   }
+  ],
+  "he": {
+   "pess": "אם ריבית גבוהה לאורך זמן ופגיעה באיכות ההלוואות (טענות Muddy Waters ממרץ) ידחקו את המניה לכ-15-16 $, כביעדי Morgan Stanley, KBW ו-Goldman (TipRanks, 04.12.2026).",
+   "base": "אם ממוצע היעדים, כ-20-21 $ (TipRanks, 04.12.2026; TIKR, 11.11.2026), יתממש, המניה תיסחר בכ-23 מונים על רווח למניה של 0.90 $ ב-2027; הקונצנזוס הוא החזקה.",
+   "opt": "אם החברה תעמוד ביעד הרווח למניה ב-2027, 0.90 $ (Scotiabank: רצפה), בלי גיוס הון, יחזור מכפיל של כ-31 - יעד 26 $, ו-30 $ אצל Citi.",
+   "gap": "המניה נסחרת בכ-20 מונים על הרווח קדימה, לעומת ממוצע שנתי של 33: השוק מתמחר רגישות לריבית וסיכון אשראי, בעוד האנליסטים מתמקדים בצמיחה של 27% בהכנסות."
+  },
+  "sources": [
+   [
+    "TIKR: Could SoFi Actually Climb 59%? (11.11.2026)",
+    "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   ],
+   [
+    "TipRanks SOFI forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/sofi/forecast"
+   ]
+  ]
+ },
+ "HOOD": {
+  "consensus": {
+   "n": 23,
+   "avg": 125.24,
+   "high": 170,
+   "low": 80,
+   "ratings": "20 Buy / 3 Hold / 0 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/hood/forecast"
+  },
+  "notes": [
+   {
+    "house": "Morgan Stanley (Michael Cyprys)",
+    "rating": "Buy",
+    "target": 160,
+    "prev": null,
+    "date": "04.12.2026",
+    "thesis": "אישרה המלצת קנייה ויעד 160 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Cantor Fitzgerald (Ramsey El Assal)",
+    "rating": "Buy",
+    "target": 120,
+    "prev": 150,
+    "date": "02.11.2026",
+    "thesis": "היעד קוצץ מ-150 $ ל-120 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Barclays (Benjamin Budish)",
+    "rating": "Buy",
+    "target": 115,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Evercore ISI (Adam Frisch)",
+    "rating": "Buy",
+    "target": 100,
+    "prev": 130,
+    "date": "17.11.2026",
+    "thesis": "היעד קוצץ מ-130 $ ל-100 $",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   },
+   {
+    "house": "Goldman Sachs (James Yaro)",
+    "rating": "Buy",
+    "target": 98,
+    "prev": 114,
+    "date": "04.12.2026",
+    "thesis": "היעד קוצץ מ-114 $ ל-98 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Truist (David Smith)",
+    "rating": "Buy",
+    "target": 95,
+    "prev": 123,
+    "date": "25.11.2026",
+    "thesis": "היעד קוצץ מ-123 $ ל-95 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "KBW (Christopher Allen)",
+    "rating": "Hold",
+    "target": 105,
+    "prev": 115,
+    "date": "29.10.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-115 $ ל-105 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Wedbush (Moshe Katri)",
+    "rating": "Outperform",
+    "target": 80,
+    "prev": null,
+    "date": "24.11.2026",
+    "thesis": "תחילת כיסוי; היעד הנמוך ביותר, כ-19 מונים על הרווח למניה ב-2028; הנימוק: כלי הונאה, נתונים ותגמולים",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Wedbush",
+    "basis": "יעד 80 = כ-19x EPS 2028 (4.30)",
+    "date": "25.11.2026",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   },
+   {
+    "who": "חישוב עצמי",
+    "basis": "ממוצע 125-126 = כ-29x; יעד Goldman 98 = כ-23x EPS 2028",
+    "date": "04.12.2026",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   }
+  ],
+  "events": [
+   {
+    "date": "25.11.2026",
+    "he": "רבעון 3: ההכנסה עלתה 12% לשיא של 1.42 מיליארד דולר (האטה מ-32% ברבעון 2); הכנסות הקריפטו −55%; אופציות +31%; חוזי אירועים פי 6 ויותר, ל-173 מיליון דולר; מנויי Gold +34% ל-5.2 מיליון",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   },
+   {
+    "date": "20.11.2026",
+    "he": "שופט פדרלי דחה בקשה דחופה של ה-CFTC לחסום את התיק של ניו יורק נגד Kalshi; הדיון נקבע ל-07 או 08.01.2027",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   }
+  ],
+  "he": {
+   "pess": "אם הכרעה משפטית נגד חוזי אירועים (דיון Kalshi בניו יורק, 07-08.01.2027) וירידה בקריפטו יותירו מכפיל של כ-23 על הרווח למניה ב-2028 - יעדי Goldman (98 $) ו-Wedbush (80 $; TipRanks, 04.12.2026).",
+   "base": "אם ממוצע היעדים, כ-125 $ (TipRanks, 04.12.2026; TIKR, 25.11.2026), יתממש, המניה תיסחר בכ-29 מונים על רווח למניה של 4.30 $ ב-2028, וזה מצריך חזרת המכפיל לכיוון הממוצע ל-3 שנים, 36.",
+   "opt": "אם המנויים ל-Gold, האופציות וחוזי האירועים ימשיכו לצמוח בלי פגיעה משפטית, 160-170 $ יהיו מוצדקים - יעד Morgan Stanley (04.12.2026) והיעד הגבוה בקונצנזוס.",
+   "gap": "המכפיל קדימה כ-20 לעומת ממוצע ל-3 שנים של כ-36: השוק מתמחר האטת צמיחה (12% ברבעון 3) וסיכון משפטי, בעוד האנליסטים כמעט לא משנים את הערכות הרווח למניה (3.42 $ ב-2027 ו-4.30 $ ב-2028) ומקצצים יעדים בלבד (TIKR, 25.11.2026)."
+  },
+  "sources": [
+   [
+    "TIKR: Robinhood Is Down 56% (25.11.2026)",
+    "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   ],
+   [
+    "TipRanks HOOD forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/hood/forecast"
+   ]
+  ]
+ },
+ "ANT": {
+  "consensus": {
+   "n": 18,
+   "avg": 131.09,
+   "high": 300,
+   "low": 90,
+   "ratings": "14 Buy (11 Strong Buy + 3 Buy) / 3 Hold / 1 Sell",
+   "src": "StockAnalysis",
+   "date": "02.12.2026",
+   "url": "https://stockanalysis.com/stocks/ant/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Melius Research (Ben Reitzes)",
+    "rating": "Buy",
+    "target": 155,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "פתיחת כיסוי: כוח רווח ארוך טווח של מעל 5 $ למניה ומרווח תפעולי מעל 30%",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "house": "Needham (Scott Berg)",
+    "rating": "Buy",
+    "target": 150,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "צמיחה של מעל 150% ב-2027, מרווח גולמי מעל 90% ומרווח תפעולי מעל 35% מציבים את החברה לצד אמזון, אלפבית ומיקרוסופט",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "house": "Wolfe Research",
+    "rating": "Outperform",
+    "target": 135,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "פתיחת כיסוי חיובית",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "house": "Canaccord Genuity (David Hynes)",
+    "rating": "Buy",
+    "target": 135,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "פתיחת כיסוי בקנייה (StockAnalysis מציג \"אישור\" ללא יעד קודם)",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "Citizens",
+    "rating": "Outperform",
+    "target": 125,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "הפעלת Claude על כל ארבע משפחות השבבים כבריכת חישוב אחת היא יתרון משמעותי",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "house": "Baird (Robert Oliver)",
+    "rating": "Buy / Outperform",
+    "target": 125,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "פתיחת כיסוי: מנהיגות בארגונים וצמיחה באימוץ הבינה המלאכותית, לצד סיכון ליעילות החישוב",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "Wedbush (Ygal Arounian) / Yorkville Ives & Co (Dan Ives)",
+    "rating": "Buy",
+    "target": 120,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "Wedbush 120 $ (02.12.2026) ו-Yorkville Ives 120 $ (פתיחה, 01.12.2026) - מקום נוסף לצמיחה",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "CLSA (Bhavtosh Vajpayee)",
+    "rating": "Hold",
+    "target": 105,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "צמיחה מהירה מקוזזת בטווח רחב של תרחישי רווחיות",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+   },
+   {
+    "house": "HSBC",
+    "rating": "Hold",
+    "target": 90,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "עלות החישוב היא ההוצאה המרכזית: כ-59.8% מההכנסות ב-2026, ויורדת ל-51.6% ב-2031; היעד הנמוך ביותר בין השמות שאומתו",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Needham (Scott Berg)",
+    "basis": "18x הכנסות FY27 מוערכות / 81x FCF (מצוטט דרך Wall St Engine, לא מהמחקר עצמו)",
+    "date": "19.11.2026",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "who": "חישוב עצמי על בסיס 13.22 מיליארד מניות (424B4)",
+    "basis": "שווי מרומז ביעד: Citizens ~1.65 טריליון, Wolfe ~1.78, Needham ~1.98, Melius ~2.05 (חישוב אריתמטי, לא ציטוט בית השקעות)",
+    "date": "19.11.2026",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   }
+  ],
+  "events": [
+   {
+    "date": "19.11.2026",
+    "he": "הנפקה ב-83 $ למניה (מעל הטווח) בנאסד\"ק; 13,219,642,276 מניות בכל הסדרות לפי תשקיף 424B4 (שווי כ-1.10 טריליון דולר במחיר ההנפקה)",
+    "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "date": "27.11.2026",
+    "he": "עד 303 מיליון מניות (כ-174 מיליון Class A ו-129 מיליון Class N, כ-26.9 מיליארד דולר) זכאיות למכירה ב-15.12.2026; החסימה מפוצלת ל-23 מועדי שחרור, חמש מנות עד 02.02.2027 (כ-1.63 מיליארד מניות); הצף ההתחלתי מוערך ב-7%-8% מהמניות. זהו המקסימום, והמכירה בפועל עשויה להיות נמוכה בהרבה",
+    "url": "https://cryptobriefing.com/anthropic-303m-share-unlock-december-15/"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "סגירה ב-126.00 $ (שווי שוק 1.68 טריליון דולר לפי Motley Fool, מחושב על המניות הנסחרות בלבד, כ-13.3 מיליארד); ב-14.12.2026 הצטרפות למדדי Russell 1000/3000 וסיום צפוי של תקופת השקט של 22 החתמים, וב-15.12.2026 המניות החסומות מתחילות להשתחרר (כ-21% תוספת היצע נסחר לפי Fool)",
+    "url": "https://www.fool.com/investing/2026/12/04/should-you-buy-anthropic-stock-before-dec-14/"
+   },
+   {
+    "date": "02.12.2026",
+    "he": "CME מתכננת להשיק חוזים עתידיים על מניית ANT ב-21.12.2026; מנהל הכספים מכר מניות ב-75 מיליון דולר שמונה ימים אחרי ההנפקה (לפי 24/7 Wall St)",
+    "url": "https://247wallst.com/investing/2026/12/02/anthropic-just-rallied-34-in-a-week-the-bulls-say-ant-stock-will-never-touch-100-again-are-they-right/"
+   }
+  ],
+  "he": {
+   "pess": "אם ההכנסות לא יתרחבו מהר מספיק כדי לממן התחייבויות חישוב קבועות של כ-900 מיליארד דולר והמודל ייסחף לתמחור של סחורה, המניה תחזור אל יעד HSBC (90 $, החזקה), ושחרור הנעילה ב-15.12.2026 יוסיף לחץ היצע.",
+   "base": "אם המניה תיסחר סביב הקונצנזוס (יעד ממוצע של כ-131 $, StockAnalysis, 02.12.2026), צמיחה חזקה כבר מגולמת במחיר, ויעדי ההחזקה (CLSA 105 $, HSBC 90 $) מציבים את הרצפה.",
+   "opt": "אם הצמיחה תהיה מעל 150% ב-2027 עם מרווח גולמי מעל 90% ומרווח תפעולי מעל 35% (Needham, 19.11.2026), יעדים של 150-155 $ (Needham, Melius) יהיו מוצדקים - שווי של כ-2 טריליון דולר.",
+   "gap": "האנליסטים מתמחרים הכנסות עתידיות ולא רווח נוכחי: אין רווחיות חשבונאית (GAAP), ולכן מכפיל רווח חסר משמעות, ו-Needham מחיל 18 מונים על הכנסות שנת 2027 ו-81 על תזרים חופשי. בנוסף, 22 החתמים נאסרו על פרסום מחקר עד כ-14.12.2026, ולכן חלק גדול מהיעדים הם פתיחות כיסוי ולא עדכונים."
+  },
+  "sources": [
+   [
+    "StockAnalysis ANT forecast (נתונים מ-02.12.2026)",
+    "https://stockanalysis.com/stocks/ant/forecast/"
+   ],
+   [
+    "Wall Street Splits on Anthropic: Targets $90-$155 (Yahoo Finance, 01-02.12.2026)",
+    "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+   ],
+   [
+    "Wall Street Starts Anthropic at Buy With Targets Up to $155 (FourWeekMBA, 19.11.2026)",
+    "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   ],
+   [
+    "Anthropic faces first major share unlock (Crypto Briefing, 27.11.2026)",
+    "https://cryptobriefing.com/anthropic-303m-share-unlock-december-15/"
+   ],
+   [
+    "Should You Buy Anthropic Stock Before Dec. 14? (Motley Fool, 04.12.2026)",
+    "https://www.fool.com/investing/2026/12/04/should-you-buy-anthropic-stock-before-dec-14/"
+   ],
+   [
+    "Anthropic rallied 34% in a week (24/7 Wall St, 02.12.2026)",
+    "https://247wallst.com/investing/2026/12/02/anthropic-just-rallied-34-in-a-week-the-bulls-say-ant-stock-will-never-touch-100-again-are-they-right/"
+   ],
+   [
+    "Benzinga ANT price targets (02.12.2026)",
+    "https://www.benzinga.com/quote/ANT/price-targets"
+   ]
+  ]
+ },
+ "CRWV": {
+  "consensus": {
+   "n": 30,
+   "avg": 106.54,
+   "high": 200,
+   "low": 39,
+   "ratings": "21 Buy / 6 Hold / 3 Sell (3-month window)",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/crwv/forecast"
+  },
+  "notes": [
+   {
+    "house": "Rosenblatt (John McPeake)",
+    "rating": "Buy",
+    "target": 160,
+    "prev": 250,
+    "date": "03.12.2026",
+    "thesis": "המכירה הוגזמה; יעד 160 $ הוא כ-3.7 מונים על ההכנסות ב-12 החודשים הקרובים; כ-9 מיליארד דולר מקדמות מלקוחות צפויים עד תחילת 2027 (הורדה מ-250 $ ב-09.11.2026)",
+    "url": "https://www.tikr.com/blog/rosenblatts-160-target-says-coreweaves-selloff-went-too-far"
+   },
+   {
+    "house": "Evercore ISI (Amit Daryanani)",
+    "rating": "Outperform / Buy",
+    "target": 80,
+    "prev": 100,
+    "date": "24.11.2026",
+    "thesis": "היעד שווה ל-פי 1.0 מההכנסות ב-2028 (45.1 מיליארד דולר); הסיכון המרכזי: חוב של 46.9 מיליארד דולר מול 4.0 מיליארד דולר הון (קודם: 150 $ ל-100 $ ב-11.11.2026)",
+    "url": "https://www.tikr.com/blog/evercore-cut-its-coreweave-target-to-80-from-100-it-still-sees-88-upside"
+   },
+   {
+    "house": "Cantor Fitzgerald (Brett Knoblauch)",
+    "rating": "Buy",
+    "target": 96,
+    "prev": 100,
+    "date": "24.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-100 $ ל-96 $",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Bernstein (Madison Rezaei)",
+    "rating": "Sell / Underperform",
+    "target": 54,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "דירוג מכירה והיעד הנמוך ברשימה, 54 $",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Stifel (Ruben Roy)",
+    "rating": "Hold",
+    "target": 60,
+    "prev": 120,
+    "date": "11.11.2026",
+    "thesis": "הורדה חדה מ-120 $ ל-60 $ למרות העלאת התחזית: הוצאות ריבית נטו של 846 מיליון דולר ברבעון מול רווח תפעולי של 207 מיליון דולר, ודילול",
+    "url": "https://www.tikr.com/blog/stifel-just-cut-its-coreweave-target-from-120-to-60-even-after-a-raised-outlook"
+   },
+   {
+    "house": "Citizens JMP (Greg Miller)",
+    "rating": "Buy",
+    "target": 180,
+    "prev": null,
+    "date": "20.11.2026",
+    "thesis": "היעד הגבוה בין השמות שאומתו (לפי TipRanks)",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Citi (Tyler Radke)",
+    "rating": "Buy",
+    "target": 149,
+    "prev": 128,
+    "date": "12.11.2026",
+    "thesis": "לפי TipRanks, העלתה את מחיר היעד מ-128 $ ל-149 $",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Jefferies (Brent Thill)",
+    "rating": "Buy",
+    "target": 90,
+    "prev": 150,
+    "date": "11.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-150 $ ל-90 $ אחרי דוחות רבעון 3",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Rosenblatt",
+    "basis": "יעד 160 = ~3.7x מכירות 12 החודשים הבאים (P/S קדימה, לא EV/S); המניה נסחרת ב-~1.3x מול ממוצע שנתי 3.3x",
+    "date": "04.12.2026",
+    "url": "https://www.tikr.com/blog/rosenblatts-160-target-says-coreweaves-selloff-went-too-far"
+   },
+   {
+    "who": "Evercore ISI",
+    "basis": "יעד 80 = ~1.0x מכירות 2028 (45.1 מיליארד דולר, 559 מיליון מניות) - חישוב של TIKR ולא ציטוט",
+    "date": "26.11.2026",
+    "url": "https://www.tikr.com/blog/evercore-cut-its-coreweave-target-to-80-from-100-it-still-sees-88-upside"
+   }
+  ],
+  "events": [
+   {
+    "date": "11.11.2026",
+    "he": "דוחות רבעון 3: הכנסות 3.66 מיליארד דולר (+168%), התחזית ל-2026 הועלתה ל-13.0-13.3 מיליארד דולר; אך ריבית נטו של 846 מיליון דולר מול רווח תפעולי של 207 מיליון דולר; קיצוצי יעד רחבים אחרי הדוח",
+    "url": "https://www.tikr.com/blog/stifel-just-cut-its-coreweave-target-from-120-to-60-even-after-a-raised-outlook"
+   },
+   {
+    "date": "26.11.2026",
+    "he": "חוב של 46.9 מיליארד דולר מול 4.0 מיליארד דולר הון נכון ל-30.09.2026; מבחן מרכזי: הלוואה בדירוג השקעה בריבית צפויה של 7%-7.5%",
+    "url": "https://www.tikr.com/blog/evercore-cut-its-coreweave-target-to-80-from-100-it-still-sees-88-upside"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "מחיר: 54.62 $ ב-03.12.2026 (TIKR) ו-47.94 $ ב-04.12.2026 (TipRanks)",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   }
+  ],
+  "he": {
+   "pess": "אם הריבית והדילול ימשיכו לבלוע את הערך - חוב של 46.9 מיליארד דולר מול רווח תפעולי של 207 מיליון דולר ברבעון - והמכפיל יישאר סביב פי 1 מההכנסות (יעדי Evercore 80 $, Stifel 60 $, Bernstein 54 $).",
+   "base": "אם ההכנסות יתממשו (קונצנזוס של כ-13 מיליארד דולר ב-2026 וכ-45 מיליארד ב-2028) והמכפיל יישאר מכווץ עד שהחברה תממן צמיחה בלי הנפקת מניות, יעד ממוצע של כ-107 $ (TipRanks, 04.12.2026) יישאר רחוק.",
+   "opt": "אם מימון זול יותר (הלוואה בדירוג השקעה בכ-7%) וכ-9 מיליארד דולר מקדמות עד תחילת 2027 יחזירו את המכפיל לכ-3.7 מונים על ההכנסות קדימה, יעד Rosenblatt, 160 $, יהיה ריאלי.",
+   "gap": "מודל מכפילים פשוט על הכנסות מתעלם ממבנה ההון: האנליסטים מתמחרים נטל ריבית של פי 4 בערך מהרווח התפעולי ודילול עתידי, ולכן יעדים של 80-115 $ נמוכים בהרבה משווי של מכפיל שנתי ממוצע (3.3 מונים על הכנסות). בעלי היעדים הגבוהים מניחים נרמול של המכפיל."
+  },
+  "sources": [
+   [
+    "TipRanks CRWV forecast (04.12.2026)",
+    "https://www.tipranks.com/stocks/crwv/forecast"
+   ],
+   [
+    "Rosenblatt's $160 Target (TIKR, 04.12.2026)",
+    "https://www.tikr.com/blog/rosenblatts-160-target-says-coreweaves-selloff-went-too-far"
+   ],
+   [
+    "Evercore cut CoreWeave target to $80 (TIKR, 26.11.2026)",
+    "https://www.tikr.com/blog/evercore-cut-its-coreweave-target-to-80-from-100-it-still-sees-88-upside"
+   ],
+   [
+    "Stifel cut CoreWeave target to $60 (TIKR, 11.11.2026)",
+    "https://www.tikr.com/blog/stifel-just-cut-its-coreweave-target-from-120-to-60-even-after-a-raised-outlook"
+   ],
+   [
+    "StockAnalysis CRWV forecast (20.11.2026)",
+    "https://stockanalysis.com/stocks/crwv/forecast/"
+   ]
+  ]
+ },
+ "NBIS": {
+  "consensus": {
+   "n": 12,
+   "avg": 259.5,
+   "high": 399,
+   "low": 125,
+   "ratings": "9 Buy / 2 Hold / 1 Sell",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+  },
+  "notes": [
+   {
+    "house": "Rosenblatt (John McPeake)",
+    "rating": "Buy",
+    "target": 304,
+    "prev": 304,
+    "date": "03.12.2026",
+    "thesis": "היעד חוזר ללא שינוי אחרי ירידה של 64% מהשיא; שווה כ-10 מונים על ההכנסות ב-12 החודשים הקרובים",
+    "url": "https://www.tikr.com/blog/rosenblatt-sticks-with-its-304-nebius-target-after-a-64-drop-did-the-selloff-go-too-far"
+   },
+   {
+    "house": "Freedom Capital Markets (Paul Meeks)",
+    "rating": "Buy",
+    "target": 314,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "יעד של 314 $",
+    "url": "https://stockanalysis.com/stocks/nbis/forecast/"
+   },
+   {
+    "house": "Northland Securities (Nehal Chokshi)",
+    "rating": "Buy",
+    "target": 380,
+    "prev": 410,
+    "date": "13.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-410 $ ל-380 $; היעד הגבוה ביותר בין השמות שאומתו",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "Truist (Arvind Ramnani)",
+    "rating": "Buy",
+    "target": 245,
+    "prev": 355,
+    "date": "13.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-355 $ ל-245 $ אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "Citi (Tyler Radke)",
+    "rating": "Buy",
+    "target": 215,
+    "prev": 265,
+    "date": "16.11.2026",
+    "thesis": "Citi סבורה שנביוס מוכרת את כל הקיבולת שהיא מעלה, ולכן הצמיחה תלויה במהירות הבנייה; עיכובים באתרי צד שלישי דחפו קיבולת ל-2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-cut-nebius-target-215-173218180.html"
+   },
+   {
+    "house": "Baird (Robert Oliver)",
+    "rating": "Buy",
+    "target": 200,
+    "prev": 340,
+    "date": "12.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-340 $ ל-200 $ (−41%) אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "Bank of America (Tal Liani)",
+    "rating": "Buy",
+    "target": 265,
+    "prev": 310,
+    "date": "12.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-310 $ ל-265 $ אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "Piper Sandler (James Fish)",
+    "rating": "Hold",
+    "target": 148,
+    "prev": 185,
+    "date": "13.11.2026",
+    "thesis": "הורדה מ-185 $ ל-148 $ ודירוג החזקה אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "Hold",
+    "target": 125,
+    "prev": 250,
+    "date": "13.11.2026",
+    "thesis": "הורדה מ-250 $ ל-125 $ (−50%) ודירוג החזקה אחרי רבעון 3",
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-nebius-group-nasdaq-nbis-price-target-cut-to-12500-by-analysts-at-da-davidson-2026-11-13/"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Rosenblatt",
+    "basis": "יעד 304 = ~10x מכירות 12 חודשים קדימה; המניה נסחרת ב-3.4x קדימה מול ממוצע 5 שנים 11x",
+    "date": "04.12.2026",
+    "url": "https://www.tikr.com/blog/rosenblatt-sticks-with-its-304-nebius-target-after-a-64-drop-did-the-selloff-go-too-far"
+   },
+   {
+    "who": "Citi (חישוב TIKR)",
+    "basis": "יעד 215 = ~7.0x מכירות קדימה נוכחיות / ~3.2x מכירות 12 החודשים אחרי נובמבר 2027",
+    "date": "16.11.2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-cut-nebius-target-215-173218180.html"
+   }
+  ],
+  "events": [
+   {
+    "date": "12.11.2026",
+    "he": "דוחות רבעון 3: הכנסות 981 מיליון דולר (+571%), מעל הצפי של 907.5 מיליון דולר (כ-325 מיליון דולר חד-פעמיים); השקעות ההון הועלו לכ-27 מיליארד דולר; תחזית 2027: הכנסות של 12-13 מיליארד דולר; עיכובים במרכזי נתונים של צד שלישי. המניה ירדה בחדות (11%-22% לפי מקור)",
+    "url": "https://stockanalysis.com/news/nebius-q3-2026-earnings/"
+   },
+   {
+    "date": "12.11.2026",
+    "he": "סבב קיצוצי יעדים רחב ב-12-16.11.2026 (Baird, BoA, Truist, Northland, Piper, D.A. Davidson, Citi)",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "מחיר: 114.85 $ ב-03.12.2026 (+12.25%, TIKR) ו-101.65 $ ב-04.12.2026 (TipRanks); ירידה של 64% משיא יוני",
+    "url": "https://www.tikr.com/blog/rosenblatt-sticks-with-its-304-nebius-target-after-a-64-drop-did-the-selloff-go-too-far"
+   }
+  ],
+  "he": {
+   "pess": "אם עיכובי קיבולת, דילול (המרות והנפקה בשוק) וריכוז לקוחות יכווצו את המכפיל, המניה תתקרב ליעדי D.A. Davidson (החזקה, 125 $) ו-Piper (החזקה, 148 $).",
+   "base": "אם החברה תעמוד בתחזית 2027 של 12-13 מיליארד דולר הכנסות (הקונצנזוס: 12.3 מיליארד ב-2027 ו-26.2 מיליארד ב-2028), יעד ממוצע של 232-260 $ (TIKR/TipRanks, 04.12.2026) יהיה ריאלי.",
+   "opt": "אם התחזית תתממש והעיכובים ייפתרו, המכפיל יחזור מ-3.4 ל-10 מונים על ההכנסות קדימה - יעד Rosenblatt, 304 $, ו-Northland, 380 $.",
+   "gap": "מודל מכפילים נוכחי (3.4 מונים על הכנסות מול ממוצע של 11) מציג מניה זולה, אך האנליסטים מתמחרים את הפער בין הכנסות עתידיות לעלות המימון: השקעות הון של 40-45 מיליארד דולר ב-2027 ודילול שאינם נתפסים במכפיל. לכן קיצצו יעדים ב-20%-50% אחרי רבעון 3, ובכל זאת נשארו בקנייה."
+  },
+  "sources": [
+   [
+    "TipRanks NBIS forecast (04.12.2026)",
+    "https://www.tipranks.com/stocks/NBIS/forecast"
+   ],
+   [
+    "Rosenblatt sticks with $304 Nebius target (TIKR, 04.12.2026)",
+    "https://www.tikr.com/blog/rosenblatt-sticks-with-its-304-nebius-target-after-a-64-drop-did-the-selloff-go-too-far"
+   ],
+   [
+    "Citi cut Nebius target to $215 (Yahoo/TIKR, 16.11.2026)",
+    "https://finance.yahoo.com/markets/stocks/articles/citi-cut-nebius-target-215-173218180.html"
+   ],
+   [
+    "StockAnalysis NBIS forecast (28.11.2026)",
+    "https://stockanalysis.com/stocks/nbis/forecast/"
+   ],
+   [
+    "Nebius beats Q3 revenue estimates (StockAnalysis, 12.11.2026)",
+    "https://stockanalysis.com/news/nebius-q3-2026-earnings/"
+   ]
+  ]
+ },
+ "ONDS": {
+  "consensus": {
+   "n": 14,
+   "avg": 16.07,
+   "high": 25,
+   "low": 6,
+   "ratings": "11 Buy / 2 Hold / 1 Sell (MarketBeat, 14 analysts); TipRanks: 9 Buy / 1 Hold (10 analysts)",
+   "src": "MarketBeat 04.12.2026",
+   "date": "04.12.2026",
+   "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+  },
+  "notes": [
+   {
+    "house": "H.C. Wainwright (Amit Dayal)",
+    "rating": "Buy",
+    "target": 25,
+    "prev": 25,
+    "date": "13.11.2026",
+    "thesis": "שמרה על יעד 25 $, היעד הגבוה ביותר",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "house": "Maxim Group (Matthew Galinko)",
+    "rating": "Buy",
+    "target": 18,
+    "prev": 22,
+    "date": "13.11.2026",
+    "thesis": "קיצוץ יעד מ-22 $ ל-18 $; מכפיל שווי עסק להכנסות קדימה הורד מ-13.5 ל-10.5",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "house": "Oppenheimer (Timothy Horan)",
+    "rating": "Buy",
+    "target": 18,
+    "prev": 18,
+    "date": "13.11.2026",
+    "thesis": "שמרה על יעד 18 $ אחרי רבעון 3",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "house": "Stifel (Jonathan Siegmann)",
+    "rating": "Buy",
+    "target": 15,
+    "prev": 18,
+    "date": "16.11.2026",
+    "thesis": "קיצוץ מ-18 $ ל-15 $ (16.11.2026)",
+    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   },
+   {
+    "house": "Needham (Austin Bohlig)",
+    "rating": "Buy",
+    "target": 14,
+    "prev": 19,
+    "date": "13.11.2026",
+    "thesis": "קיצוץ מ-19 $ ל-14 $ על רקע מכפילים נמוכים יותר אצל העמיתים",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "house": "Lake Street (Max Michaelis)",
+    "rating": "Buy",
+    "target": 14,
+    "prev": 19,
+    "date": "12.11.2026",
+    "thesis": "קיצוץ מ-19 $ ל-14 $ אחרי רבעון 3 (12.11.2026)",
+    "url": "https://www.tipranks.com/stocks/onds/forecast"
+   },
+   {
+    "house": "Northland Securities (Michael Latimore)",
+    "rating": "Outperform",
+    "target": 13,
+    "prev": 18,
+    "date": "13.11.2026",
+    "thesis": "קיצוץ מ-18 $ ל-13 $ אחרי רבעון 3",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "house": "Rothschild & Co Redburn",
+    "rating": "(לא צוין)",
+    "target": 14,
+    "prev": null,
+    "date": "13.11.2026",
+    "thesis": "יעד 14 $ לפי MarketBeat; הדירוג לא פורסם",
+    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   },
+   {
+    "house": "Yorkville Ives & Co (Dan Ives)",
+    "rating": "Hold",
+    "target": 6,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "פתיחת כיסוי בהחזקה; היעד הנמוך ביותר",
+    "url": "https://www.tipranks.com/stocks/onds/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Maxim Group (Matthew Galinko)",
+    "basis": "EV/הכנסות קדימה הורד מ-13.5x ל-10.5x",
+    "date": "16.11.2026",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "who": "Finimize (לא בית השקעות)",
+    "basis": "~11x EV/Sales מול AeroVironment ~4x וקראטוס ~4.5x (נתון מהטיוטה, לא אומת מחדש)",
+    "date": "ט.ב.ד. 12.2026",
+    "url": "https://finimize.com/content/onds-asset-snapshot"
+   }
+  ],
+  "events": [
+   {
+    "date": "12.11.2026",
+    "he": "דוחות רבעון 3: הכנסות 167.5 מיליון דולר מול צפי של 148.0 מיליון; הפסד למניה של 0.10 $ מול צפי של הפסד של 0.13 $; מרווח גולמי ירד ל-21.8% מ-43.1%; תחזית: לפחות 550 מיליון דולר ב-2026 ולפחות 1.1 מיליארד דולר ב-2027",
+    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   },
+   {
+    "date": "16.11.2026",
+    "he": "ארבעה בתי השקעות קיצצו יעדים (Needham, Lake Street, Northland, Maxim), בעוד Oppenheimer ו-H.C. Wainwright שמרו על יעדיהן",
+    "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   },
+   {
+    "date": "04.12.2026",
+    "he": "מחיר 4.34 $ (ירידה של כ-2.5% ביום; ממוצע נע ל-50 יום 5.84 $, ל-200 יום 8.33 $); שווי שוק כ-2.57 מיליארד דולר",
+    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   }
+  ],
+  "he": {
+   "pess": "אם הפסדים, דילול ומרווח גולמי שנשאר סביב 22% (במקום 43%) יכווצו את המכפיל לרמת עמיתי ההגנה (AeroVironment ו-Kratos, כ-4-4.5 מונים על ההכנסות לפי Finimize), המניה תישאר סביב יעד Yorkville Ives, 6 $.",
+   "base": "אם המניה תמשיך להיסחר מתחת לקונצנזוס של 16.07 $ (MarketBeat, 04.12.2026) - כל בתי ההשקעות קיצצו ל-13-18 $ אחרי רבעון 3 אך נשארו בקנייה - השוק מתמחר פחות מהאנליסטים בפער גדול.",
+   "opt": "אם החברה תעמוד בתחזית 2027 של לפחות 1.1 מיליארד דולר הכנסות והמרווח הגולמי ישתפר, הסנטימנט יחזור ליעדים של 18-25 $ (Maxim, Oppenheimer, H.C. Wainwright).",
+   "gap": "מודל מכפילים רגיל מוחק את הפער: האנליסטים מתמחרים הכנסות שנרכשו בעסקאות (צמיחה אורגנית מוגבלת), איזון ברמת EBITDA ברבעון השלישי של 2027 וערך אופציה של איחוד בענף. השוק מתמחר שריפת מזומנים (שימוש של 278 מיליון דולר ב-9 חודשים), דילול ומרווח גולמי שהתכווץ בחצי."
+  },
+  "sources": [
+   [
+    "MarketBeat ONDS (04.12.2026)",
+    "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   ],
+   [
+    "Ondas stock falls amid four analyst target cuts (The Crypto Basic, 16.11.2026)",
+    "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
+   ],
+   [
+    "TipRanks ONDS forecast (retrieved 05.12.2026)",
+    "https://www.tipranks.com/stocks/onds/forecast"
+   ]
+  ]
+ },
+ "LUMI": {
+  "consensus": {
+   "n": 4,
+   "avg": 89.65,
+   "high": 93.5,
+   "low": 86.1,
+   "ratings": "4 Strong Buy / 0 Hold / 0 Sell (S&P Global)",
+   "src": "StockAnalysis",
+   "date": "17.09.2026",
+   "url": "https://stockanalysis.com/quote/tlv/LUMI/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bank of America (David Trento)",
+    "rating": "Buy",
+    "target": 90.5,
+    "prev": 85,
+    "date": "20.04.2026",
+    "thesis": "תשואה להון צפויה של 15.4% ב-2027 (14.3% ב-2026) מול עלות הון של כ-10%; פוטנציאל לשחרור הפרשות; תשואה כוללת של 22%-29% כולל דיבידנד; היעד הועלה מ-85 ש\"ח ל-90.5 ש\"ח",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   },
+   {
+    "house": "Barclays (Tavy Rosner)",
+    "rating": "Buy",
+    "target": 82,
+    "prev": null,
+    "date": "17.03.2026",
+    "thesis": "אישרה המלצת קנייה ויעד 82 ש\"ח; הנתון ישן ולא משקף את דוחות הרבעון השלישי",
+    "url": "https://www.tipranks.com/stocks/il:lumi/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Bank of America (David Trento)",
+    "basis": "יעדים משקפים P/E 2027 ממוצע 11.3x ו-P/BV ממוצע 1.65x; מודל משולב Gordon Growth + DDM, עלות הון ~10%, ROE 13%-17% ב-2027-28",
+    "date": "20.04.2026",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   }
+  ],
+  "events": [
+   {
+    "date": "18.11.2026",
+    "he": "דוחות רבעון 3: חמשת הבנקים הגדולים דיווחו; ברווח הרבעוני רק לאומי עלה בהשוואה שנתית, ארבעת האחרים ירדו (ice)",
+    "url": "https://www.ice.co.il/finance/news/article/1138150"
+   }
+  ],
+  "he": {
+   "pess": "אם שחיקת מרווחי הריבית עם הורדות ריבית, או הסלמה ביטחונית, תוריד את התשואה להון מ-16.9% (רבעון 3, ice, 18.11.2026) לכיוון עלות ההון של כ-10%.",
+   "base": "אם התשואה להון תישאר 15%-17% ויחס החלוקה כ-50% (ice, 18.11.2026), המניה תיסחר סביב יעד הקונצנזוס, כ-89.7 ש\"ח (S&P, 17.09.2026).",
+   "opt": "אם הבנק ימשיך בחלוקת דיבידנדים ובקנייה חוזרת ונטל מס הבנקים יפחת, הרווח למניה ב-2027-2028 יעלה, לפי BofA (20.04.2026).",
+   "gap": "האנליסטים מתמחרים תשואה להון של 13%-17% ל-2027-2028 מול עלות הון של 10% (BofA), כלומר מכפיל הון ממוצע של 1.65. מודל מכפילים על תשואה להון נוכחית יראה פחות מרווח, כי אינו כולל חלוקת הון של כ-15% משווי השוק עד 2028."
+  },
+  "sources": [
+   [
+    "BofA מעלה יעדים לבנקים (20.04.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   ],
+   [
+    "השוואת רבעון 3 בבנקים - ice (18.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138150"
+   ],
+   [
+    "StockAnalysis LUMI (17.09.2026)",
+    "https://stockanalysis.com/quote/tlv/LUMI/forecast/"
+   ],
+   [
+    "TipRanks LUMI (נתון 27.11.2026)",
+    "https://www.tipranks.com/stocks/il:lumi/forecast"
+   ]
+  ]
+ },
+ "POLI": {
+  "consensus": {
+   "n": 3,
+   "avg": 91.1,
+   "high": 97.3,
+   "low": 88.0,
+   "ratings": "3 Strong Buy (S&P Global)",
+   "src": "StockAnalysis",
+   "date": "28.09.2026",
+   "url": "https://stockanalysis.com/quote/tlv/POLI/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bank of America (David Trento)",
+    "rating": "Buy",
+    "target": 93,
+    "prev": 96.4,
+    "date": "16.05.2026",
+    "thesis": "הורדת יעד מ-96.4 ש\"ח ל-93 ש\"ח; הדיבידנד המשוער ל-2026 הופחת מ-3.31 ש\"ח ל-2.72 ש\"ח ויחס החלוקה מ-60% ל-50%; פוטנציאל עלייה של 21.5% (כ-25% כולל דיבידנד)",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20032169"
+   },
+   {
+    "house": "Barclays (Tavy Rosner)",
+    "rating": "Hold",
+    "target": 81,
+    "prev": null,
+    "date": "17.03.2026",
+    "thesis": "המלצת החזקה ויעד 81 ש\"ח (TipRanks); הנתון ישן",
+    "url": "https://www.tipranks.com/stocks/il:poli/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Bank of America (David Trento)",
+    "basis": "יעדים משקפים P/E 2027 ממוצע 11.3x ו-P/BV ממוצע 1.65x; מודל משולב Gordon Growth + DDM, עלות הון ~10%, ROE 13%-17% ב-2027-28",
+    "date": "20.04.2026",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   }
+  ],
+  "events": [
+   {
+    "date": "18.11.2026",
+    "he": "דוחות רבעון 3: חמשת הבנקים הגדולים דיווחו; ברווח הרבעוני רק לאומי עלה בהשוואה שנתית, ארבעת האחרים ירדו (ice)",
+    "url": "https://www.ice.co.il/finance/news/article/1138150"
+   },
+   {
+    "date": "16.05.2026",
+    "he": "BofA הורידה את יעד הפועלים מ-96.4 ש\"ח ל-93 ש\"ח ואת יחס החלוקה המשוער מ-60% ל-50%",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20032169"
+   }
+  ],
+  "he": {
+   "pess": "אם הרווח ימשיך לרדת - ברבעון 3 הוא צנח 14.3% ל-2.36 מיליארד ש\"ח (ice, 18.11.2026) - ויחס חלוקה נמוך מהצפוי יפגע בתשואת הדיבידנד.",
+   "base": "אם התשואה להון תישאר כ-14% (רבעון 3, ice, 18.11.2026) ויחס החלוקה כ-50%, המניה תיסחר סביב קונצנזוס של כ-91 ש\"ח (S&P, 28.09.2026).",
+   "opt": "אם תופעל קנייה חוזרת ושחיקת המרווחים תהיה מתונה מהצפוי, BofA רואה פוטנציאל עלייה של כ-25% כולל דיבידנד (16.05.2026).",
+   "gap": "BofA מניחה תשואה להון של 13.6% ל-2026 ושל 15.2% ל-2027 (20.04.2026); הרבעון האחרון (14%) כבר קרוב לתחזית, כך שמה שמתומחר הוא השארות ברמה זו אחרי מס הבנקים."
+  },
+  "sources": [
+   [
+    "BofA ממליץ לקנות את הפועלים (16.05.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20032169"
+   ],
+   [
+    "BofA מעלה יעדים לבנקים (20.04.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   ],
+   [
+    "השוואת רבעון 3 (18.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138150"
+   ],
+   [
+    "StockAnalysis POLI (28.09.2026)",
+    "https://stockanalysis.com/quote/tlv/POLI/forecast/"
+   ]
+  ]
+ },
+ "DSCT": {
+  "consensus": {
+   "n": 3,
+   "avg": 38.32,
+   "high": 43.5,
+   "low": 34.45,
+   "ratings": "2 Strong Buy / 1 Hold (S&P Global)",
+   "src": "StockAnalysis",
+   "date": "28.09.2026",
+   "url": "https://stockanalysis.com/quote/tlv/DSCT/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bank of America (David Trento)",
+    "rating": "Buy",
+    "target": 42.7,
+    "prev": 40,
+    "date": "20.04.2026",
+    "thesis": "השיפור הגדול ביותר ביחס היעילות בזכות מכירת כאל; תשואה להון צפויה של 12.9% ב-2027 (12.8% ב-2026); היעד מרמז על פוטנציאל עלייה של 24%; הועלה מ-40 ש\"ח ל-42.7 ש\"ח",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Bank of America (David Trento)",
+    "basis": "יעדים משקפים P/E 2027 ממוצע 11.3x ו-P/BV ממוצע 1.65x; מודל משולב Gordon Growth + DDM, עלות הון ~10%, ROE 13%-17% ב-2027-28",
+    "date": "20.04.2026",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   }
+  ],
+  "events": [
+   {
+    "date": "18.11.2026",
+    "he": "דוחות רבעון 3: חמשת הבנקים הגדולים דיווחו; ברווח הרבעוני רק לאומי עלה בהשוואה שנתית, ארבעת האחרים ירדו (ice)",
+    "url": "https://www.ice.co.il/finance/news/article/1138150"
+   }
+  ],
+  "he": {
+   "pess": "אם התשואה להון תישאר סביב 10.4% (רבעון 3, ice, 18.11.2026) ויחס היעילות, 53.3%, לא ישתפר, הבנק ימשיך להיסחר בהנחה ביחס לארבעת האחרים.",
+   "base": "קונצנזוס S&P: יעד ממוצע של כ-38.3 ש\"ח (28.09.2026), פוטנציאל עלייה של כ-9.5%.",
+   "opt": "אם תוכנית היעילות תמומש וההוצאות יופחתו, יעד BofA, 42.7 ש\"ח (20.04.2026), יהיה ריאלי.",
+   "gap": "ההפרש בין מודל מכפילים ל-BofA נובע מההנחה שיחס היעילות ישתפר בעקבות מכירת כאל ושהתשואה להון תעלה ל-12.9% ב-2027; רבעון 3 (רווח −19.7%) עדיין אינו מראה זאת."
+  },
+  "sources": [
+   [
+    "BofA מעלה יעדים לבנקים (20.04.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   ],
+   [
+    "השוואת רבעון 3 (18.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138150"
+   ],
+   [
+    "StockAnalysis DSCT (28.09.2026)",
+    "https://stockanalysis.com/quote/tlv/DSCT/forecast/"
+   ]
+  ]
+ },
+ "MZTF": {
+  "consensus": {
+   "n": 3,
+   "avg": 257.08,
+   "high": 273,
+   "low": 243.25,
+   "ratings": "1 Strong Buy / 2 Hold (S&P Global)",
+   "src": "StockAnalysis",
+   "date": "17.09.2026",
+   "url": "https://stockanalysis.com/quote/tlv/MZTF/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bank of America (David Trento)",
+    "rating": "Buy",
+    "target": 284,
+    "prev": 265,
+    "date": "20.04.2026",
+    "thesis": "תשואה להון צפויה של 16.9% ב-2027 (15.9% ב-2026), הגבוהה בין הבנקים שנסקרו; פוטנציאל עלייה של 18%; היעד הועלה מ-265 ש\"ח ל-284 ש\"ח",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   },
+   {
+    "house": "Barclays (Tavy Rosner)",
+    "rating": "Hold",
+    "target": 255,
+    "prev": null,
+    "date": "18.03.2026",
+    "thesis": "המלצת החזקה ויעד 255 ש\"ח",
+    "url": "https://stockanalysis.com/quote/tlv/MZTF/forecast/"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Bank of America (David Trento)",
+    "basis": "יעדים משקפים P/E 2027 ממוצע 11.3x ו-P/BV ממוצע 1.65x; מודל משולב Gordon Growth + DDM, עלות הון ~10%, ROE 13%-17% ב-2027-28",
+    "date": "20.04.2026",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   }
+  ],
+  "events": [
+   {
+    "date": "18.11.2026",
+    "he": "דוחות רבעון 3: חמשת הבנקים הגדולים דיווחו; ברווח הרבעוני רק לאומי עלה בהשוואה שנתית, ארבעת האחרים ירדו (ice)",
+    "url": "https://www.ice.co.il/finance/news/article/1138150"
+   }
+  ],
+  "he": {
+   "pess": "אם הרווח ימשיך לרדת - ברבעון 3 הוא ירד 7.9% ל-1.37 מיליארד ש\"ח (ice, 18.11.2026) - והיעדים יופחתו, המניה עלולה להתקרב ליעד Barclays, 255 ש\"ח.",
+   "base": "אם התשואה להון תישאר 15% ויחס החלוקה כ-50% (ice, 18.11.2026), המניה תיסחר סביב קונצנזוס ישן של כ-257 ש\"ח.",
+   "opt": "אם התשואה להון תגיע ל-16.9% ב-2027, מעל עלות הון של 10%, יעד BofA, 284 ש\"ח (20.04.2026), יהיה ריאלי.",
+   "gap": "האנליסטים מתמחרים את התשואה להון הגבוהה ביותר בסקטור, אך Barclays נשארת בהחזקה; הפער בין קנייה להחזקה הוא מהירות שחיקת מרווחי הריבית - נתון שמודל פשוט אינו כולל."
+  },
+  "sources": [
+   [
+    "BofA מעלה יעדים לבנקים (20.04.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   ],
+   [
+    "השוואת רבעון 3 (18.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138150"
+   ],
+   [
+    "StockAnalysis MZTF (17.09.2026)",
+    "https://stockanalysis.com/quote/tlv/MZTF/forecast/"
+   ]
+  ]
+ },
+ "FIBI": {
+  "consensus": {
+   "n": 1,
+   "avg": 250,
+   "high": 250,
+   "low": 250,
+   "ratings": "1 Hold",
+   "src": "Investing.com",
+   "date": "06.12.2026",
+   "url": "https://www.investing.com/equities/fibi-5-consensus-estimates"
+  },
+  "notes": [],
+  "multiples": [],
+  "events": [
+   {
+    "date": "18.11.2026",
+    "he": "דוחות רבעון 3: חמשת הבנקים הגדולים דיווחו; ברווח הרבעוני רק לאומי עלה בהשוואה שנתית, ארבעת האחרים ירדו (ice)",
+    "url": "https://www.ice.co.il/finance/news/article/1138150"
+   }
+  ],
+  "he": {
+   "pess": "אם הרווח ימשיך לרדת - ברבעון 3 הוא ירד 12.6% ל-508 מיליון ש\"ח ויחס היעילות עמד על 48.1% (ice, 18.11.2026).",
+   "base": "אם התשואה להון תישאר 13.8% ויחס החלוקה כ-50% (ice, 18.11.2026), המניה תיסחר לפי ההמלצה היחידה: החזקה ביעד 250 ש\"ח.",
+   "opt": "שיפור ביחס היעילות והמשך חלוקת הון; אין תחזית אנליסטים פומבית שמכמתת זאת.",
+   "gap": "הכיסוי דל מאוד (אנליסט אחד באגרגטור), ויעד 250 ש\"ח שנמצא באגרגטור אחד אינו מזוהה לאנליסט. לכן אין כאן השוואת נימוקים."
+  },
+  "sources": [
+   [
+    "Investing.com FIBI (נתון 04.12)",
+    "https://www.investing.com/equities/fibi-5-consensus-estimates"
+   ],
+   [
+    "השוואת רבעון 3 (18.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138150"
+   ]
+  ]
+ },
+ "HARL": {
+  "consensus": {
+   "n": 1,
+   "avg": 215,
+   "high": 215,
+   "low": 215,
+   "ratings": "1 Buy",
+   "src": "MarketScreener",
+   "date": "04.12.2026",
+   "url": "https://www.marketscreener.com/quote/stock/HAREL-INSURANCE-INVESTMEN-56536893/consensus/"
+  },
+  "notes": [
+   {
+    "house": "Jefferies (Philip Kett)",
+    "rating": "Buy",
+    "target": 150,
+    "prev": null,
+    "date": "26.08.2026",
+    "thesis": "הראל \"כנראה הבולטת בענף\" אחרי אחד הרבעונים הטובים בזיכרון; שיפור בתשואות ובגיוון מקורות הרווח; היעד נקבע בינואר 2026 ולא עודכן",
+    "url": "https://en.globes.co.il/en/article-1001553521"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Jefferies (מנורה, לצורך השוואה סקטוריאלית)",
+    "basis": "14.4x רווח צפוי 2027, SOTP עם מכפיל גבוה יותר לפנסיה וגמל",
+    "date": "10.07.2026",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20035554"
+   }
+  ],
+  "events": [
+   {
+    "date": "26.08.2026",
+    "he": "רבעון 2: רווח +30% ל-1 מיליארד ש\"ח, הגדול בין חמש הגדולות בענף; ג'פריז: \"הבולטת בענף\"",
+    "url": "https://en.globes.co.il/en/article-1001553521"
+   },
+   {
+    "date": "09.2026",
+    "he": "גיוס הון של 500 מיליון ש\"ח; יחס כושר פירעון עלה ל-176% (מ-172% ביוני); החודש המדויק לפי ice",
+    "url": "https://www.ice.co.il/finance/news/article/1138660"
+   },
+   {
+    "date": "23.11.2026",
+    "he": "רבעון 3: הרווח צנח 46% ל-462 מיליון ש\"ח בגלל הפסדי השקעות; רווח הליבה עלה 7.6% ל-696 מיליון ש\"ח; יעד 2028 (3.1-3.3 מיליארד ש\"ח) נשאר; המניה ירדה 10.4% ב-30 ימים",
+    "url": "https://www.ice.co.il/finance/news/article/1138660"
+   }
+  ],
+  "he": {
+   "pess": "אם הפסדי השקעות יחזרו (רווח רבעון 3 −46% ל-462 מיליון ש\"ח, ice, 23.11.2026), המניה תתקרב ליעד ג'פריז, 150 ש\"ח.",
+   "base": "אם רווח הליבה ימשיך לצמוח (+7.6% ל-696 מיליון ש\"ח) ויעד 2028 יישמר, המניה תיסחר סביב 175-200 ש\"ח (ice, 23.11.2026; MarketScreener, 04.12.2026).",
+   "opt": "אם החברה תממש את יעד רווח הליבה ל-2028, 3.1-3.3 מיליארד ש\"ח, והתשואות בנוסטרו ובפנסיה ימשיכו להשתפר, כפי שג'פריז מתארת (26.08.2026).",
+   "gap": "היעד היחיד שנמצא בפומבי (ג'פריז, 150 ש\"ח) נמוך מהמחיר, בעוד קונצנזוס לא מזוהה ב-MarketScreener הוא 215 ש\"ח. הפער מראה שהאנליסטים מתמחרים רווח ליבה עתידי ולא רווח חשבונאי תנודתי."
+  },
+  "sources": [
+   [
+    "Globes - ג'פריז על הראל (26.08.2026)",
+    "https://en.globes.co.il/en/article-1001553521"
+   ],
+   [
+    "ice - הראל Q3 (23.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1138660"
+   ],
+   [
+    "MarketScreener HARL (04.12.2026)",
+    "https://www.marketscreener.com/quote/stock/HAREL-INSURANCE-INVESTMEN-56536893/consensus/"
+   ],
+   [
+    "Bizportal - ג'פריז מנורה (10.07.2026)",
+    "https://www.bizportal.co.il/capitalmarket/news/article/20035554"
+   ]
+  ]
+ },
+ "PHOE": {
+  "consensus": {
+   "n": 1,
+   "avg": 215,
+   "high": 215,
+   "low": 215,
+   "ratings": "1 Buy",
+   "src": "Investing.com",
+   "date": "05.10.2026",
+   "url": "https://il.investing.com/equities/phoenix-ord1-consensus-estimates"
+  },
+  "notes": [],
+  "multiples": [
+   {
+    "who": "Jefferies (Philip Kett)",
+    "basis": "P/E 1-forward מתחת ל-10x; 9.4x על EPS 2026E (NIS 12.5) - לפי הערך מיולי 2025, ישן",
+    "date": "28.07.2025",
+    "url": "https://en.globes.co.il/en/article-1001517390"
+   }
+  ],
+  "events": [
+   {
+    "date": "25.11.2026",
+    "he": "רבעון 3: רווח נקי 518 מיליון ש\"ח (−36.3%), רווח ליבה לפני מס +4.5% ל-1.07 מיליארד ש\"ח; נכסים מנוהלים מעל 672 מיליארד ש\"ח; דיבידנד 300 מיליון ש\"ח; מכירת האחזקה במועדון הטיס של אל על תוסיף כ-480 מיליון ש\"ח ברבעון 4",
+    "url": "https://www.ice.co.il/finance/news/article/1139021"
+   }
+  ],
+  "he": {
+   "pess": "אם שחיקת התשואות בשוק ההון תימשך - ברבעון 3 הרווח הנקי ירד 36.3% ל-518 מיליון ש\"ח (ice, 25.11.2026) ורווח הביטוח הליבה ירד 1.1%.",
+   "base": "רווח הליבה גדל ב-4.5% לפני מס בזכות ניהול נכסים (+13.3% ל-453 מיליון ש\"ח).",
+   "opt": "רווח חד-פעמי של כ-480 מיליון ש\"ח ממכירת מועדון הטיס ברבעון 4 וצמיחה בנכסים המנוהלים (672 מיליארד ש\"ח).",
+   "gap": "האנליסט היחיד שהמדד מציג (יעד 215 ש\"ח) אינו מזוהה, והדוח האחרון של ג'פריז, עם מכפיל רווח מתחת ל-10, הוא מ-2025. האנליסטים מתמחרים צמיחה בניהול נכסים ולא את תנודתיות הרווח הרבעוני."
+  },
+  "sources": [
+   [
+    "ice - הפניקס Q3 (25.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1139021"
+   ],
+   [
+    "Investing.com PHOE (05.10.2026)",
+    "https://il.investing.com/equities/phoenix-ord1-consensus-estimates"
+   ],
+   [
+    "Globes - ג'פריז על הפניקס (28.07.2025)",
+    "https://en.globes.co.il/en/article-1001517390"
+   ]
+  ]
+ },
+ "CLIS": {
+  "consensus": {
+   "n": 1,
+   "avg": 320,
+   "high": 320,
+   "low": 320,
+   "ratings": "1 Buy",
+   "src": "Investing.com",
+   "date": "07.10.2026",
+   "url": "https://ca.investing.com/equities/clal-insurance"
+  },
+  "notes": [],
+  "multiples": [],
+  "events": [
+   {
+    "date": "30.11.2026",
+    "he": "רבעון 3: צבירה נטו בגמל ובפנסיה של כ-23 מיליארד ש\"ח ב-9 חודשים; רווח ליבה לפני מס +22%, אך הרווח הכולל ירד 8.3%; מתוכנן דיבידנד נוסף של 200 מיליון ש\"ח",
+    "url": "https://www.ice.co.il/finance/news/article/1139600"
+   }
+  ],
+  "he": {
+   "pess": "אם תשואות חלשות בשוק ההון ימשיכו להפחית את הרווח הכולל - ברבעון 3 הוא ירד 8.3% (ice, 30.11.2026) - פוטנציאל העלייה ליעד האנליסט היחיד (320 ש\"ח) יצטמצם.",
+   "base": "רווח הליבה עלה 22% והצבירה הגיעה ל-23 מיליארד ש\"ח ב-9 החודשים הראשונים (ice, 30.11.2026).",
+   "opt": "המשך צבירה בפנסיה ובגמל ודיבידנד נוסף של 200 מיליון ש\"ח.",
+   "gap": "אין אנליסט מזוהה בפומבי; ההפרש בין רווח הליבה לרווח הכולל הוא מה שהשוק מתמחר."
+  },
+  "sources": [
+   [
+    "ice - כלל Q3 (30.11.2026)",
+    "https://www.ice.co.il/finance/news/article/1139600"
+   ],
+   [
+    "Investing.com CLIS (07.10.2026)",
+    "https://ca.investing.com/equities/clal-insurance"
+   ]
+  ]
+ },
+ "MGDL": {
+  "consensus": {
+   "n": null,
+   "avg": null,
+   "high": null,
+   "low": null,
+   "ratings": "לא נמצא כיסוי אנושי מזוהה",
+   "src": "Investing.com: ללא קונצנזוס",
+   "date": "06.12.2026",
+   "url": "https://ca.investing.com/equities/migdal-insurance"
+  },
+  "notes": [],
+  "multiples": [],
+  "events": [],
+  "he": {
+   "pess": null,
+   "base": null,
+   "opt": null,
+   "gap": "אין כיסוי אנליסטים פומבי מזוהה, ולכן לא ניתן להשוות בין מודל לנימוקי אנליסטים."
+  },
+  "sources": [
+   [
+    "ice - ביצועי מניות הביטוח (27.10.2026)",
+    "https://www.ice.co.il/finance/news/article/1135223"
+   ],
+   [
+    "Investing.com MGDL (06.12.2026)",
+    "https://ca.investing.com/equities/migdal-insurance"
+   ]
+  ]
+ },
+ "TASE": {
+  "consensus": {
+   "n": null,
+   "avg": null,
+   "high": null,
+   "low": null,
+   "ratings": "לא נמצא קונצנזוס; ג'פריז Buy",
+   "src": "ice 14.07.2026",
+   "date": "14.07.2026",
+   "url": "https://www.ice.co.il/finance/news/article/1120745"
+  },
+  "notes": [
+   {
+    "house": "Jefferies (Daniel Panon)",
+    "rating": "Buy",
+    "target": 145,
+    "prev": 88,
+    "date": "14.07.2026",
+    "thesis": "הכנסות לא-מסחריות (דמי רישום, נתוני שוק, סליקה) גדלות מהר מיעד החברה של 10%-12% בשנה; פוטנציאל עלייה של כ-18%; היעד הועלה מ-88 ש\"ח ל-145 ש\"ח",
+    "url": "https://www.ice.co.il/finance/news/article/1120745"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "10.11.2026",
+    "he": "רבעון 3: הכנסות 175.3 מיליון ש\"ח (+19%), רווח נקי 68.3 מיליון ש\"ח (+37%), EBITDA מותאם 105.4 מיליון ש\"ח (+32%); שווי שוק המניות 3.1 טריליון ש\"ח; שש הנפקות מניות ברבעון",
+    "url": "https://www.webull.com/news/15900556758270976"
+   }
+  ],
+  "he": {
+   "pess": "אם היקפי המסחר ירדו כשהשוק יירגע, הרווחיות, שעדיין תלויה במחזורים גבוהים, תיפגע וההערכה, שכבר מגלמת אופטימיות, תיחלש (ice, 14.07.2026).",
+   "base": "אם ההכנסות הלא-מסחריות ימשיכו להתמיד, הצמיחה תישמר - ברבעון 3 ההכנסות עלו 19% והרווח 37% (PR Newswire, 10.11.2026).",
+   "opt": "אם יתבצעו הנפקות, יורחב המסחר ותיושם רפורמת המדדים, יעד ג'פריז, 145 ש\"ח (14.07.2026), יהיה ריאלי.",
+   "gap": "ג'פריז מתמחרת צמיחה בהכנסות שאינן תלויות מסחר, ואילו מודל מכפילים על רווח רבעוני גבוה יראה מניה יקרה."
+  },
+  "sources": [
+   [
+    "ice - ג'פריז על הבורסה (14.07.2026)",
+    "https://www.ice.co.il/finance/news/article/1120745"
+   ],
+   [
+    "TASE Q3 2026 (10.11.2026)",
+    "https://www.webull.com/news/15900556758270976"
+   ]
+  ]
+ },
+ "AZRG": {
+  "consensus": {
+   "n": 2,
+   "avg": 453.5,
+   "high": 465,
+   "low": 442,
+   "ratings": "1 Buy / 1 Hold",
+   "src": "Investing.com",
+   "date": "26.10.2026",
+   "url": "https://uk.investing.com/equities/azrieli-group-consensus-estimates"
+  },
+  "notes": [],
+  "multiples": [],
+  "events": [
+   {
+    "date": "09.07.2026",
+    "he": "עזריאלי שכרה את גולדמן זאקס לאיתור שותף ליחידת מרכזי הנתונים Green Mountain: השקעה של כ-1 מיליארד אירו בשווי של 4-5 מיליארד אירו (מקורות בשוק)",
+    "url": "https://en.globes.co.il/en/article-1001548831"
+   }
+  ],
+  "he": {
+   "pess": "אם לא יימצא שותף לגרין מאונטיין או שהשווי יהיה נמוך מ-4 מיליארד אירו (Globes, 09.07.2026), הנרטיב של מרכזי הנתונים ייפגע.",
+   "base": "קונצנזוס של שני אנליסטים: יעד ממוצע של כ-453.5 ש\"ח (Investing, 26.10.2026).",
+   "opt": "אם תיחתם עסקה בשווי 4-5 מיליארד אירו עם שותף אסטרטגי, היא תחשוף ערך.",
+   "gap": "השוק מתמחר את שווי מרכזי הנתונים (נכסים בהיקף כ-14 מיליארד ש\"ח, Globes, 09.07.2026), וזה נתון שמכפיל נדל\"ן רגיל אינו תופס."
+  },
+  "sources": [
+   [
+    "Globes - עזריאלי מוכרת נתח ב-Green Mountain (09.07.2026)",
+    "https://en.globes.co.il/en/article-1001548831"
+   ],
+   [
+    "Investing.com AZRG (26.10.2026)",
+    "https://uk.investing.com/equities/azrieli-group-consensus-estimates"
+   ]
+  ]
+ },
+ "NWMD": {
+  "consensus": {
+   "n": null,
+   "avg": null,
+   "high": null,
+   "low": null,
+   "ratings": "לא נמצא כיסוי אנושי; TipRanks מציג רק מודלי AI (לא נכללו)",
+   "src": "TipRanks",
+   "date": "06.12.2026",
+   "url": "https://www.tipranks.com/stocks/il:nwmd/forecast"
+  },
+  "notes": [],
+  "multiples": [],
+  "events": [
+   {
+    "date": "17.11.2026",
+    "he": "רבעון 3: רווח נקי 162 מיליון דולר, EBITDA 260.6 מיליון דולר, דיבידנד 80 מיליון דולר; מכירות גז בשיא של 3.6 מיליארד מ\"ק; המחיר שהתקבל עלה 17.6%; 33% מהרחבת לווייתן הושלמו (JNS)",
+    "url": "https://www.jns.org/news/israel-news/leviathan-gas-field-generates-843-million-in-third-quarter-revenue"
+   }
+  ],
+  "he": {
+   "pess": "אם יהיו תקלות באספקה או עיכוב בפרויקט ההרחבה (33% הושלמו, JNS, 17.11.2026), התזרים ייפגע.",
+   "base": "מכירות גז בשיא של 3.6 מיליארד מ\"ק ורווח של 162 מיליון דולר ברבעון 3 (JNS, 17.11.2026).",
+   "opt": "השלמת הרחבת לווייתן.",
+   "gap": null
+  },
+  "sources": [
+   [
+    "JNS - לווייתן Q3 (17.11.2026)",
+    "https://www.jns.org/news/israel-news/leviathan-gas-field-generates-843-million-in-third-quarter-revenue"
+   ]
+  ]
+ },
+ "ESLT": {
+  "consensus": {
+   "n": 6,
+   "avg": 802.17,
+   "high": 960,
+   "low": 518,
+   "ratings": "1 Strong Buy / 5 Hold (S&P Global). יעדים ב-USD (NASDAQ)",
+   "src": "StockAnalysis",
+   "date": "20.10.2026",
+   "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Bank of America (Ronald Epstein)",
+    "rating": "Buy",
+    "target": 960,
+    "prev": null,
+    "date": "26.08.2026",
+    "thesis": "הבית היחיד בקנייה; היעד הגבוה ביותר, בדולרים",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "J.P. Morgan (Seth Seifman)",
+    "rating": "Hold",
+    "target": 885,
+    "prev": 950,
+    "date": "19.08.2026",
+    "thesis": "הורדת יעד מ-950 $ ל-885 $",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "Morgan Stanley (Kristine Liwag)",
+    "rating": "Hold",
+    "target": 850,
+    "prev": 845,
+    "date": "16.10.2026",
+    "thesis": "משקל שווה; העלאה קלה מ-845 $ ל-850 $",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "Jefferies (Sheila Kahyaoglu)",
+    "rating": "Hold",
+    "target": 790,
+    "prev": 880,
+    "date": "05.10.2026",
+    "thesis": "הורדת יעד מ-880 $ ל-790 $",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "17.11.2026",
+    "he": "רבעון 3: הכנסות 2.252 מיליארד דולר (+17.2%, 1.2% מתחת לקונצנזוס), רווח מותאם למניה 4.36 $ מול קונצנזוס של 3.97 $; צבר שיא של 33.0 מיליארד דולר, אך תוספות הצבר ירדו ל-1.0 מיליארד דולר (מ-1.8 ברבעון 2); תחזית 2027: צמיחה בהכנסות בשיעור דו-ספרתי עליון",
+    "url": "https://finviz.com/news/424205/elbit-systems-beats-on-earnings-and-points-to-faster-2027-growth-but-flat-sequential-sales-and-slower-backlog-adds-meet-a-wary-market"
+   }
+  ],
+  "he": {
+   "pess": "אם האטת תוספות הצבר (1.0 מיליארד דולר ברבעון 3 מול 2.1 ברבעון 1, Earnings Whispers, 17.11.2026) תימשך, יעדים יורדו עוד, כפי שעשו ג'פריז ו-JPMorgan.",
+   "base": "קונצנזוס החזקה עם יעד ממוצע של 802 $ (S&P, 20.10.2026; Finviz, 17.11.2026).",
+   "opt": "אם צבר השיא של 33 מיליארד דולר ותחזית צמיחה של \"עשרות אחוזים גבוהות\" ב-2027 (17.11.2026) יתממשו, יעד BofA, 960 $, יהיה ריאלי.",
+   "gap": "האנליסטים מתמחרים צבר שיא וצמיחה גבוהה בשיעור דו-ספרתי עליון ב-2027, אך 5 מתוך 6 בהחזקה. ההסתייגות המשותפת היא האטה בתוספות הצבר ורמת הערכת המניה (המקורות אינם מפרטים מכפיל)."
+  },
+  "sources": [
+   [
+    "StockAnalysis ESLT (20.10.2026)",
+    "https://stockanalysis.com/stocks/eslt/forecast/"
+   ],
+   [
+    "Earnings Whispers דרך Finviz - אלביט Q3 (17.11.2026)",
+    "https://finviz.com/news/424205/elbit-systems-beats-on-earnings-and-points-to-faster-2027-growth-but-flat-sequential-sales-and-slower-backlog-adds-meet-a-wary-market"
+   ]
+  ]
+ },
+ "NICE": {
+  "consensus": {
+   "n": 7,
+   "avg": 134.0,
+   "high": 158,
+   "low": 115,
+   "ratings": "5 Buy / 2 Hold / 0 Sell (3 חודשים, TipRanks). USD NASDAQ; מחיר 85.02 ב-04.12",
+   "src": "TipRanks",
+   "date": "04.12.2026",
+   "url": "https://www.tipranks.com/stocks/NICE/forecast"
+  },
+  "notes": [
+   {
+    "house": "Citizens JMP (Patrick Walravens)",
+    "rating": "Buy",
+    "target": 158,
+    "prev": 170,
+    "date": "05.11.2026",
+    "thesis": "הורדת יעד מ-170 $ ל-158 $ אחרי דוחות רבעון 3; היעד הגבוה בקבוצה",
+    "url": "https://www.tipranks.com/stocks/NICE/forecast"
+   },
+   {
+    "house": "Oppenheimer (Timothy Horan)",
+    "rating": "Buy",
+    "target": 150,
+    "prev": null,
+    "date": "30.09.2026",
+    "thesis": "שדרוג לקנייה לפני הדוח; לא עודכן בנתונים שנמצאו",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "D.A. Davidson (Clark Wright)",
+    "rating": "Buy",
+    "target": 140,
+    "prev": 115,
+    "date": "28.09.2026",
+    "thesis": "העלאת יעד מ-115 $ ל-140 $ לפני הדוח",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "RBC Capital (Rishi Jaluria)",
+    "rating": "Buy",
+    "target": 130,
+    "prev": 145,
+    "date": "05.11.2026",
+    "thesis": "הורדת יעד מ-145 $ ל-130 $ (תאריך 05.11.2026 לפי StockAnalysis)",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "Yorkville Ives & Co (Daniel Ives)",
+    "rating": "Hold",
+    "target": 125,
+    "prev": null,
+    "date": "07.10.2026",
+    "thesis": "פתיחת כיסוי בהחזקה (TipRanks מתארך ל-06.10.2026)",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "Mizuho (Siti Panigrahi)",
+    "rating": "Buy",
+    "target": 120,
+    "prev": 130,
+    "date": "05.11.2026",
+    "thesis": "הורדת יעד מ-130 $ ל-120 $ אחרי הדוח",
+    "url": "https://www.tipranks.com/stocks/NICE/forecast"
+   },
+   {
+    "house": "Morgan Stanley (Elizabeth Porter)",
+    "rating": "Hold",
+    "target": 115,
+    "prev": 111,
+    "date": "23.11.2026",
+    "thesis": "משקל שווה; היעד הנמוך ביותר בקבוצה (StockAnalysis: מ-111 $ ל-115 $ ב-05.11.2026)",
+    "url": "https://www.tipranks.com/stocks/NICE/forecast"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "04.11.2026",
+    "he": "רבעון 3: הכנסות 790.7 מיליון דולר (+8%), רווח מותאם למניה 2.84 $ מול 2.78 $; תחזית הענן לשנה הורדה בפעם השנייה לכ-12% (מ-13%-15%); יעד התזרים החופשי הורד ל-10%-12%; צבר הענן +15% (מ-27% ברבעון 1); המניה ירדה כ-6%",
+    "url": "https://finviz.com/news/415663/nice-edges-past-estimates-and-lifts-eps-outlook-but-a-second-cloud-growth-cut-and-slowing-ai-backlog-undercut-the-beat"
+   }
+  ],
+  "he": {
+   "pess": "אם הענן יאט עוד (מתחת ל-12%) וצבר הבינה המלאכותית ייחלש (צמיחה של 40% במקום 72%), יעדים יוורדו שוב.",
+   "base": "אם הרווח השנתי למניה יגיע ל-11.12-11.32 $ וההכנסות ל-3.17-3.19 מיליארד דולר (Earnings Whispers, 04.11.2026), יעד ממוצע של 134 $ יהיה ריאלי.",
+   "opt": "אם צבר הענן ישתפר, המרווח התפעולי יתייצב מעל 25%-26% והענן יחזור לצמיחה דו-ספרתית.",
+   "gap": "יעדי האנליסטים (115-158 $) עדיין גבוהים מהמחיר כי לא כולם עודכנו אחרי הדוח; הם מתמחרים התאוששות של הענן והבינה המלאכותית, שהשוק מפקפק בה."
+  },
+  "sources": [
+   [
+    "TipRanks NICE (04.12.2026)",
+    "https://www.tipranks.com/stocks/NICE/forecast"
+   ],
+   [
+    "StockAnalysis NICE ratings (נתון 23.11.2026)",
+    "https://stockanalysis.com/stocks/nice/ratings/"
+   ],
+   [
+    "Earnings Whispers דרך Finviz - NICE Q3 (04.11.2026)",
+    "https://finviz.com/news/415663/nice-edges-past-estimates-and-lifts-eps-outlook-but-a-second-cloud-growth-cut-and-slowing-ai-backlog-undercut-the-beat"
+   ],
+   [
+    "Globes - NICE (18.11.2025)",
+    "https://en.globes.co.il/en/article-1001526708"
+   ]
+  ]
+ },
+ "TEVA": {
+  "consensus": {
+   "n": 14,
+   "avg": 51.5,
+   "high": 57,
+   "low": 47,
+   "ratings": "14 Buy / 0 Hold / 0 Sell (TipRanks, 3 חודשים). USD NYSE; מחיר 40.37 ב-04.12",
+   "src": "TipRanks",
+   "date": "05.12.2026",
+   "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+  },
+  "notes": [
+   {
+    "house": "TD Cowen (Joseph Thome)",
+    "rating": "Buy",
+    "target": 57,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "היעד הגבוה בקבוצה",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Piper Sandler (David Amsellem)",
+    "rating": "Buy",
+    "target": 56,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "אישרה מחדש את היעד",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Goldman Sachs (Matthew Dellatorre)",
+    "rating": "Buy",
+    "target": 55,
+    "prev": 50,
+    "date": "04.11.2026",
+    "thesis": "העלאה אחרי דוחות רבעון 3, מ-50 $ ל-55 $",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "H.C. Wainwright (Douglas Tsao)",
+    "rating": "Buy",
+    "target": 54,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישרה מחדש את היעד",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Morgan Stanley (Thibault Boutherin)",
+    "rating": "Buy",
+    "target": 50,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "פתיחת כיסוי בקנייה",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Barclays (Glen Santangelo)",
+    "rating": "Buy",
+    "target": 50,
+    "prev": 47,
+    "date": "18.11.2026",
+    "thesis": "העלאה מ-47 $ ל-50 $ (StockAnalysis הציג 42 $ ב-13.10.2026)",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Bank of America (Jason Gerberry)",
+    "rating": "Buy",
+    "target": 48,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "אישרה מחדש את היעד",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Leader Capital Markets (Sabina Levi)",
+    "rating": "Buy",
+    "target": 47.01,
+    "prev": null,
+    "date": "12.10.2026",
+    "thesis": "הבית הישראלי; יעד לפי TipRanks (StockAnalysis מציג 50 $ ב-13.10.2026)",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Scotiabank (Louise Chen)",
+    "rating": "Buy",
+    "target": 47,
+    "prev": null,
+    "date": "04.11.2026",
+    "thesis": "היעד הנמוך בקבוצה",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "03.11.2026",
+    "he": "רבעון 3: הכנסות 4.395 מיליארד דולר (−1.9%), רווח מותאם למניה 0.83 $ (Teva: 0.86 $) מול 0.70 $; Austedo 751 מיליון דולר (+21%), Ajovy +61%, Uzedy 85 מיליון דולר; תחזית ההכנסות ל-2026 עלתה ל-16.7-17.0 מיליארד דולר (העלאה שלישית); Austedo צפוי לרדת ברבעון 4 לפני איפוס IRA בינואר 2027 (חשיפה של כ-0.5 מיליארד דולר)",
+    "url": "https://finviz.com/news/414575/teva-beats-on-margin-and-brand-strength-but-shrinking-sales-and-a-2027-austedo-pricing-reset-keep-bears-in-the-game"
+   }
+  ],
+  "he": {
+   "pess": "אם מחירי Austedo יאופסו לפי IRA בינואר 2027 (חשיפה של כ-0.5 מיליארד דולר מתוך כ-2.5 מיליארד, Earnings Whispers, 03.11.2026) והמכירות הכוללות ימשיכו לרדת, הרווחיות תיפגע.",
+   "base": "אם ההכנסות יגיעו ל-16.7-17.0 מיליארד דולר ב-2026 והמרווח התפעולי ב-2027 יגדל ב-180-220 נקודות בסיס (03.11.2026), יעד ממוצע של 51.5 $ יהיה ריאלי.",
+   "opt": "המשך צמיחת Ajovy ו-Uzedy וגידול ברווחיות; כל 14 האנליסטים ממליצים לקנות.",
+   "gap": "האנליסטים מתמחרים את צמיחת המותגים והרחבת המרווח התפעולי ב-2027 (תחזית החברה, 03.11.2026); המניה נסחרת מתחת לכל היעדים."
+  },
+  "sources": [
+   [
+    "TipRanks TEVA (05.12.2026)",
+    "https://www.tipranks.com/stocks/TEVA/forecast"
+   ],
+   [
+    "StockAnalysis TEVA (13.10.2026)",
+    "https://stockanalysis.com/stocks/teva/forecast/"
+   ],
+   [
+    "Earnings Whispers דרך Finviz - Teva Q3 (03.11.2026)",
+    "https://finviz.com/news/414575/teva-beats-on-margin-and-brand-strength-but-shrinking-sales-and-a-2027-austedo-pricing-reset-keep-bears-in-the-game"
+   ]
+  ]
+ },
+ "ICL": {
+  "consensus": {
+   "n": 3,
+   "avg": 5.82,
+   "high": 6.0,
+   "low": 5.45,
+   "ratings": "3 Hold (TipRanks); S&P: 4 Hold, ממוצע 5.74. USD NYSE; מחיר 4.52 ב-04.12",
+   "src": "TipRanks",
+   "date": "05.12.2026",
+   "url": "https://www.tipranks.com/stocks/icl/forecast"
+  },
+  "notes": [
+   {
+    "house": "BMO Capital (Joel Jackson)",
+    "rating": "Hold",
+    "target": 6.0,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "אישרה מחדש את היעד אחרי דוחות רבעון 3",
+    "url": "https://www.tipranks.com/stocks/icl/forecast"
+   },
+   {
+    "house": "Barclays (Benjamin Theurer)",
+    "rating": "Hold",
+    "target": 6.0,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "אישרה מחדש את היעד",
+    "url": "https://www.tipranks.com/stocks/icl/forecast"
+   },
+   {
+    "house": "Morgan Stanley (Lisa De Neve)",
+    "rating": "Hold",
+    "target": 5.45,
+    "prev": 5.75,
+    "date": "16.10.2026",
+    "thesis": "הורדת יעד מ-5.75 $ ל-5.45 $",
+    "url": "https://www.tipranks.com/stocks/icl/forecast"
+   }
+  ],
+  "multiples": [],
+  "events": [
+   {
+    "date": "11.11.2026",
+    "he": "רבעון 3: הכנסות 1.91 מיליארד דולר (+3.1%, 10.3% מתחת לקונצנזוס של 2.13 מיליארד), רווח למניה 0.10 $ מול 0.11 $, EBITDA 402 מיליון דולר; תחזית EBITDA ל-2026: 1.5-1.7 מיליארד דולר, מעל האמצע; חיסכון ELEVATE מעל 150 מיליון דולר ב-2027; עלויות גופרית גבוהות ברבעון 4",
+    "url": "https://www.earningswhispers.com/article/ICL/r2544"
+   }
+  ],
+  "he": {
+   "pess": "אם החמצת ההכנסות ברבעון 3 (10%) תימשך ועלויות הגופרית והשילוח יישארו גבוהות ברבעון 4, התמונה תישאר חלשה; כל האנליסטים בהחזקה.",
+   "base": "אם ה-EBITDA ב-2026 יהיה מעל אמצע הטווח, 1.5-1.7 מיליארד דולר (11.11.2026), יעד ממוצע של 5.8 $ יהיה ריאלי.",
+   "opt": "אם מחירי הגופרית ירדו מרבעון 1 של 2027, חיסכון ELEVATE יעלה על 150 מיליון דולר והברום והפוספט יתאוששו.",
+   "gap": "יעדי האנליסטים (5.45-6.0 $) גבוהים ב-20%-33% מהמחיר כי הם מתמחרים חיסכון ושיפור עלויות ב-2027, אך כולם נשארים בהחזקה; המקורות אינם מפרטים את הנימוק."
+  },
+  "sources": [
+   [
+    "TipRanks ICL (05.12.2026)",
+    "https://www.tipranks.com/stocks/icl/forecast"
+   ],
+   [
+    "StockAnalysis ICL (12.11.2026)",
+    "https://stockanalysis.com/stocks/icl/forecast/"
+   ],
+   [
+    "Earnings Whispers - ICL Q3 (11.11.2026)",
+    "https://www.earningswhispers.com/article/ICL/r2544"
+   ]
+  ]
+ },
+ "000660": {
+  "consensus": {
+   "n": 15,
+   "avg": 253.07,
+   "high": 400,
+   "low": 164,
+   "ratings": "15 Buy (9 Strong Buy + 6 Buy) / 0 Hold / 0 Sell",
+   "src": "StockAnalysis",
+   "date": "30.10.2026",
+   "url": "https://stockanalysis.com/stocks/skhy/forecast/"
+  },
+  "notes": [
+   {
+    "house": "Rosenblatt (Kevin Cassidy)",
+    "rating": "Buy",
+    "target": 400,
+    "prev": 320,
+    "date": "28.10.2026",
+    "thesis": "היעד הגבוה; הועלה מ-320 $ אחרי רבעון 3; כ-9 מונים על הרווח הצפוי; מפעלים חדשים לוקחים 3-5 שנים",
+    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   },
+   {
+    "house": "Barclays (Simon Coles)",
+    "rating": "Buy",
+    "target": 300,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "אישרה המלצת קנייה (StockAnalysis מתארך ל-27.10.2026)",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "BofA Securities (Simon Woo)",
+    "rating": "Buy",
+    "target": 268,
+    "prev": 250,
+    "date": "13.09.2026",
+    "thesis": "היעד הועלה מ-250 $ ל-268 $",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "J.P. Morgan (Jay Kwon)",
+    "rating": "Buy",
+    "target": 260,
+    "prev": 245,
+    "date": "29.10.2026",
+    "thesis": "היעד הועלה מ-245 $ ל-260 $ (StockAnalysis מתארך ל-30.10.2026)",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "Cantor Fitzgerald (C J Muse)",
+    "rating": "Buy",
+    "target": 250,
+    "prev": 300,
+    "date": "27.10.2026",
+    "thesis": "היעד קוצץ מ-300 $ ל-250 $ (StockAnalysis מתארך ל-28.10.2026)",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "Wolfe Research (Chris Caso)",
+    "rating": "Buy",
+    "target": 250,
+    "prev": 200,
+    "date": "23.09.2026",
+    "thesis": "היעד הועלה מ-200 $ ל-250 $",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "RBC Capital (Srini Pajjuri)",
+    "rating": "Buy",
+    "target": 200,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "היעד הנמוך בין האנליסטים ב-3 החודשים האחרונים",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   }
+  ],
+  "multiples": [
+   {
+    "who": "Rosenblatt",
+    "basis": "יעד 400 = כ-9x רווח צפוי (EPS 12 חודשים כ-44)",
+    "date": "29.10.2026",
+    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   },
+   {
+    "who": "חישוב עצמי על TIKR",
+    "basis": "ממוצע 243 = כ-5.5x EPS 12 חודשים קדימה (44); יעד 200 = כ-4.5x",
+    "date": "29.10.2026",
+    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   }
+  ],
+  "events": [
+   {
+    "date": "28.10.2026",
+    "he": "רבעון 3: הכנסות כ-7.9 מיליארד דולר (10.46 טריליון וון) ומרווח תפעולי של 80%; חוזים ארוכי טווח עם 14 לקוחות מכסים יותר ממחצית הקיבולת ל-2027-2028 בטווחי מחיר",
+    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   },
+   {
+    "date": "21.11.2026",
+    "he": "ה-ADR ירד 21% בשבוע לשפל של 52 שבועות; הפרמיה של ה-ADR על המניה בסיאול התרחבה מ-13% (יולי) לכ-48% (13.11.2026); לפי דיווחים, רישיונות אמריקאיים למפעל Dalian בסין מתעכבים",
+    "url": "https://www.tikr.com/blog/sk-hynix-sinks-21-in-a-week-with-micron-and-sandisk-its-u-s-premium-is-an-extra-special-case"
+   },
+   {
+    "date": "21.11.2026",
+    "he": "הנפקת ADR חדשים מעל המגבלות דורשת את הסכמת החברה, ולכן קשה לסגור את הפרמיה",
+    "url": "https://www.tikr.com/blog/sk-hynix-sinks-21-in-a-week-with-micron-and-sandisk-its-u-s-premium-is-an-extra-special-case"
+   }
+  ],
+  "he": {
+   "pess": "אם מחזור הזיכרון יירד ופרמיית ה-ADR של כ-48% תיסגר (TIKR, 21.11.2026), ה-ADR ייסחר ב-4.5 מונים על הרווח - יעד RBC, 200 $, והנמוך, 164 $ (StockAnalysis, 30.10.2026).",
+   "base": "אם ממוצע היעדים, 243-275 $ (TIKR, 29.10.2026; TipRanks, 04.12.2026), יתממש, ה-ADR ייסחר בכ-5.5-6 מונים על רווח של כ-44 $ לנייר ב-12 החודשים הקרובים.",
+   "opt": "אם החוזים עם 14 לקוחות על יותר ממחצית קיבולת 2027-2028 ומרווח תפעולי של 80% יישמרו, ומפעלים חדשים ייקחו 3-5 שנים, יעד Rosenblatt, 400 $ (כ-9 מונים; 28.10.2026), יהיה ריאלי.",
+   "gap": "ה-ADR נסחר ב-2.4 מונים על הרווח קדימה (19.11.2026) לעומת ממוצע של 3.7 מאז ההנפקה ו-9.2 ממוצע קוריאני מאז 2014: השוק מתמחר שפל מחזורי וסיכון CXMT, בעוד האנליסטים מתמקדים בחוזים. כל היעדים הם ל-ADR (SKHY, בדולרים) שנסחר בפרמיה של כ-48% על המניה הקוריאנית 000660, ולכן אינם ניתנים להשוואה ישירה למחיר באתר."
+  },
+  "sources": [
+   [
+    "TIKR: SK hynix Has Slumped Since September (29.10.2026)",
+    "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   ],
+   [
+    "TIKR: SK hynix Sinks 21% in a Week (21.11.2026)",
+    "https://www.tikr.com/blog/sk-hynix-sinks-21-in-a-week-with-micron-and-sandisk-its-u-s-premium-is-an-extra-special-case"
+   ],
+   [
+    "TipRanks SKHY forecast (נתוני 04.12.2026)",
+    "https://www.tipranks.com/stocks/skhy/forecast"
+   ],
+   [
+    "StockAnalysis SKHY forecast (30.10.2026)",
+    "https://stockanalysis.com/stocks/skhy/forecast/"
+   ]
+  ]
+ }
+}
