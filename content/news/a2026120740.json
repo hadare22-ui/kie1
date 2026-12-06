@@ -1,0 +1,21 @@
+{
+ "cat": "סייבר",
+ "d": "06.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "IBM": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ו-IBM מעורבות בנושא ההצפנה הפוסט-קוונטית, ולכן מושפעות מהעברת המערכות. ביטקוין הושפע גם הוא מחששות קוונטיים.",
+ "k": 2026120740,
+ "macro": "האיום הקוונטי הופך לנושא מדיניות ותשתיות שנוגע לכל מערכות הסייבר והפיננסים.",
+ "src": "Yahoo Finance",
+ "sum": "אנתרופיק ו-OpenAI דיווחו על חולשות בהצפנת האינטרנט וממהרות להעביר מערכות לתקנים חדשים עד מחצית 2027. מסר המקורות הוא שאין כרגע איום מיידי.",
+ "t": [
+  "MSFT",
+  "IBM"
+ ],
+ "title": "אנתרופיק ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד מחצית 2027",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
+ "auto": true
+}
