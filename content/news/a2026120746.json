@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+",
+  "MSFT": "-"
+ },
+ "impact": "אמזון ואלפאבית נהנות מהמגמה לפי הכותרת, ומיקרוסופט נמצאת בלחץ בתחום התוכנה.",
+ "k": 2026120746,
+ "macro": "המעבר למודלים פתוחים מסמן שינוי במבנה שוק הבינה המלאכותית ובתחרות בין הענקיות.",
+ "src": "TIKR.com",
+ "sum": "מנכ״ל AWS העריך כי בין 50 ל-90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות. מניית מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר הקודם.",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "מנכ״ל AWS: 50 עד 90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQ0ZOaUxkOUcwc1ZJQVVsd3puOHU3c3dRT2FQWTU4QWQ0VWZ0UVRPMDJac3FuT05KbGZSYnlPc1JhSmRUWjdKclRfM2dpRW1XVDZIR2RreE5VOTVTUS1lcXNab3h3NGVwTkktUm1Kc3RPeWJha1h5amhhRWdCcFdGaFZhSUxkb2hCbWxOVGRlblNWSU82V0R0b0FDYlBDaTRxSzNGX1hLLXRPN0d0WHZwNkxWZDEwX3FYZ05DVzEtRi0?oc=5",
+ "auto": true
+}

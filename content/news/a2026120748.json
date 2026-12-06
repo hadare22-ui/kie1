@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±",
+  "NVDA": "-"
+ },
+ "impact": "קורוויב ונביוס עשויות ליהנות מזמינות אשראי, אך מושפעות מהחשש לעלויות ולעיכובים בשבבים.",
+ "k": 2026120748,
+ "macro": "האשראי לתשתיות AI נשאר נגיש, בעוד מגבלות הייצוא מכבידות על שרשרת האספקה.",
+ "src": "Yahoo Finance",
+ "sum": "מלווים כמו Macquarie ממשיכים לממן מרכזי נתונים של AI למרות הגבלות השבבים. מניית קורוויב נסחרה ב-47.94 דולר לאחר ירידה של 12.23%.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "Macquarie ומלווים נוספים תומכים במרכזי נתונים של AI כשההגבלות על שבבים פוגעות",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWTBSOFpEYlI4SnRUalJUYWdmTzdMalhPVXdHbndlWE8zSzlZd2pMVERHYkp6UjNPVjV6bktLSl9CRmRMNUJlOEJBMldoMWJDSllURlBFbnNEem42VG1kRktQd0ltdDVTbUlxbzBXVU9qVnJyR3RNc08wa2N1WlpLRTc1VW1OTVl2WG9ab3JLdExwY1pmenhYTW1wenNFUThmcXZWXw?oc=5",
+ "auto": true
+}

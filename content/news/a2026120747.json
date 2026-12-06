@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "TSM": "-",
+  "AVGO": "±",
+  "NVDA": "±"
+ },
+ "impact": "TSMC, ברודקום ואנבידיה מושפעות מהחשש לפגיעה בביקוש ובמכירות לסין.",
+ "k": 2026120747,
+ "macro": "מתחי הסחר בין ארה״ב לסין ממשיכים להעיב על שרשרת אספקת השבבים הגלובלית.",
+ "src": "TIKR.com",
+ "sum": "מניית TSMC ירדה 26% משיא אוקטובר, והמכירות של נובמבר שיתפרסמו בשבוע הבא ייבחנו את השפעת ההגבלות הסיניות. המניה נסחרה ב-358.41 דולר לאחר ירידה של 4.69%.",
+ "t": [
+  "TSM",
+  "AVGO",
+  "NVDA"
+ ],
+ "title": "TSMC ירדה 26% משיאה; מכירות נובמבר יראו אם ההגבלות הסיניות פגעו",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUUREb3F6WjEwcjVwZmE4V21UdDhyTFU4UG1TX0pCa3hwbTBLUkFlQ1BFeTZDdmtvMTdtN3A2ZWxDTVJ6WFota0ZkV0lQX2pCaGVjRExnd2ZnX0Z1N1BVMS1OZWgzQVp3azlicnZVanE1ZUpTMzBwREg1UnJ2bVZ5akJkZHJGWUFCc0dmRVA3cHJMZ3cxTmpRWlA1RjIycFB0QWplS2dCMHRIVVps?oc=5",
+ "auto": true
+}

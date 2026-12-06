@@ -1,9 +1,28 @@
 {
  "log": {
-  "generated": "2026-12-06T22:25+02:00",
+  "generated": "2026-12-06T23:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
-  "errors": [],
+  "usage": [
+   {
+    "input_tokens": 25703,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2318,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
+  "errors": [
+   "items batch 0: no valid JSON in model output"
+  ],
   "rejected": 0,
   "items": 315,
   "il_items": {
@@ -24,9 +43,78 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 3,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "ענן",
+   "d": "06.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "GOOG": "+",
+    "MSFT": "-"
+   },
+   "impact": "אמזון ואלפאבית נהנות מהמגמה לפי הכותרת, ומיקרוסופט נמצאת בלחץ בתחום התוכנה.",
+   "k": 2026120746,
+   "macro": "המעבר למודלים פתוחים מסמן שינוי במבנה שוק הבינה המלאכותית ובתחרות בין הענקיות.",
+   "src": "TIKR.com",
+   "sum": "מנכ״ל AWS העריך כי בין 50 ל-90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות. מניית מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר הקודם.",
+   "t": [
+    "AMZN",
+    "GOOG",
+    "MSFT"
+   ],
+   "title": "מנכ״ל AWS: 50 עד 90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQ0ZOaUxkOUcwc1ZJQVVsd3puOHU3c3dRT2FQWTU4QWQ0VWZ0UVRPMDJac3FuT05KbGZSYnlPc1JhSmRUWjdKclRfM2dpRW1XVDZIR2RreE5VOTVTUS1lcXNab3h3NGVwTkktUm1Kc3RPeWJha1h5amhhRWdCcFdGaFZhSUxkb2hCbWxOVGRlblNWSU82V0R0b0FDYlBDaTRxSzNGX1hLLXRPN0d0WHZwNkxWZDEwX3FYZ05DVzEtRi0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "TSM": "-",
+    "AVGO": "±",
+    "NVDA": "±"
+   },
+   "impact": "TSMC, ברודקום ואנבידיה מושפעות מהחשש לפגיעה בביקוש ובמכירות לסין.",
+   "k": 2026120747,
+   "macro": "מתחי הסחר בין ארה״ב לסין ממשיכים להעיב על שרשרת אספקת השבבים הגלובלית.",
+   "src": "TIKR.com",
+   "sum": "מניית TSMC ירדה 26% משיא אוקטובר, והמכירות של נובמבר שיתפרסמו בשבוע הבא ייבחנו את השפעת ההגבלות הסיניות. המניה נסחרה ב-358.41 דולר לאחר ירידה של 4.69%.",
+   "t": [
+    "TSM",
+    "AVGO",
+    "NVDA"
+   ],
+   "title": "TSMC ירדה 26% משיאה; מכירות נובמבר יראו אם ההגבלות הסיניות פגעו",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUUREb3F6WjEwcjVwZmE4V21UdDhyTFU4UG1TX0pCa3hwbTBLUkFlQ1BFeTZDdmtvMTdtN3A2ZWxDTVJ6WFota0ZkV0lQX2pCaGVjRExnd2ZnX0Z1N1BVMS1OZWgzQVp3azlicnZVanE1ZUpTMzBwREg1UnJ2bVZ5akJkZHJGWUFCc0dmRVA3cHJMZ3cxTmpRWlA1RjIycFB0QWplS2dCMHRIVVps?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "06.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±",
+    "NVDA": "-"
+   },
+   "impact": "קורוויב ונביוס עשויות ליהנות מזמינות אשראי, אך מושפעות מהחשש לעלויות ולעיכובים בשבבים.",
+   "k": 2026120748,
+   "macro": "האשראי לתשתיות AI נשאר נגיש, בעוד מגבלות הייצוא מכבידות על שרשרת האספקה.",
+   "src": "Yahoo Finance",
+   "sum": "מלווים כמו Macquarie ממשיכים לממן מרכזי נתונים של AI למרות הגבלות השבבים. מניית קורוויב נסחרה ב-47.94 דולר לאחר ירידה של 12.23%.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "NVDA"
+   ],
+   "title": "Macquarie ומלווים נוספים תומכים במרכזי נתונים של AI כשההגבלות על שבבים פוגעות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWTBSOFpEYlI4SnRUalJUYWdmTzdMalhPVXdHbndlWE8zSzlZd2pMVERHYkp6UjNPVjV6bktLSl9CRmRMNUJlOEJBMldoMWJDSllURlBFbnNEem42VG1kRktQd0ltdDVTbUlxbzBXVU9qVnJyR3RNc08wa2N1WlpLRTc1VW1OTVl2WG9ab3JLdExwY1pmenhYTW1wenNFUThmcXZWXw?oc=5",
+   "auto": true
+  }
+ ]
 }
