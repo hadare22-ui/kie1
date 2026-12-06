@@ -199,6 +199,14 @@ tr.mine td{background:rgba(63,224,255,.06)}
 .rbar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:6px}
 .rbar span{display:grid;place-items:center;font:700 .78rem var(--f-mono);color:#101A2B;min-width:18px}
 .rleg{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:6px}
+.vx{max-width:980px;margin:6px auto 0}.vx-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0}.vx-l{font-size:.85rem;font-weight:600}
+.vx-t{position:relative;height:62px;direction:ltr}.vx-band{position:absolute;top:32px;height:8px;border-radius:4px;opacity:.45}.vx-band.us{background:#3FE0FF}.vx-band.an{background:#FFB84D}
+.vx-m{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:.72rem;line-height:1.15;white-space:nowrap}.vx-m em{display:block;font-style:normal;color:var(--muted)}.vx-m b{display:block;font-size:.85rem}
+.vx-m::after{content:'';display:block;width:3px;height:14px;margin:2px auto 0;border-radius:2px;background:currentColor}.vx-m.neg{color:#FF5D7D}.vx-m.acc{color:#3FE0FF}.vx-m.pos{color:#2FE6A0}.vx-m.an{color:#FFB84D}
+.vx-d{position:absolute;top:31px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#FFB84D;border:2px solid var(--panel);cursor:help}
+.vx-px{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed #fff;opacity:.7}.vx-ax .vx-t{height:30px;border-top:1px solid var(--line)}.vx-ax span{position:absolute;top:6px;transform:translateX(-50%);font-size:.72rem;color:var(--muted)}
+.vx-ax .vx-pl{top:6px;color:var(--ink);font-weight:600;background:var(--panel);padding:0 4px}
+@media(max-width:600px){.vx-r{grid-template-columns:1fr}.vx-l{margin-top:6px}}
 .vf{max-width:900px;margin:0 auto}.vf-r{margin:6px 0 12px}.vf-l{font-size:.85rem;margin-bottom:4px}.vf-r.all .vf-l{font-weight:700}
 .vf-t{position:relative;height:16px;direction:ltr}.vf-t b{position:absolute;top:2px;height:12px;border-radius:4px;background:#3FE0FF;opacity:.4}.vf-r.all .vf-t b{background:#2FE6A0;opacity:.6}
 .vf-t em{position:absolute;top:-2px;width:3px;height:20px;margin-left:-1px;background:#3FE0FF}.vf-r.all .vf-t em{background:#2FE6A0}.vf-r.an .vf-t b{background:#FFB84D;opacity:.5}.vf-r.an .vf-t em{background:#FFB84D}
@@ -1456,18 +1464,29 @@ function ilMarket(c, k) {
   return '<p>' + x + ' <span class="note">(יאהו פייננס)</span></p>';
 }
 /* הערכת שווי — data/valuation.json (scripts/valuation.py: חישוב בקוד מקלט עם מקורות, content/val). המרווח מהשווי מתעדכן עם המחיר החי. */
-function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && !V.scen && V.fair) V.scen = V.fair; /* קובץ בפורמט הקודם */ return V && V.scen && V.scen.length === 3 && okN(V.scen[1]) && V.methods ? V : null; }
+function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && !V.scen && V.fair) V.scen = V.fair;
+  if (V && V.cons && !(V.cons.low && V.cons.high) && !V.cons.usd) { var T = ((V.ai || {}).notes || []).map(function (n) { return n.target; }).filter(okN); if (T.length >= 2) { V.cons.low = Math.min.apply(null, T); V.cons.high = Math.max.apply(null, T); V.cons.named = 1; } } /* טווח מיעדי הבתים המזוהים */ /* קובץ בפורמט הקודם */ return V && V.scen && V.scen.length === 3 && okN(V.scen[1]) && V.methods ? V : null; }
 function valPx(V, k) { if (V.market === 'us') { var c = (typeof CH !== 'undefined' && CH.px && CH.px[k]); return c && okN(c.last) ? c.last : V.price; } var q = lqQ('il', k); return q ? q.px.last : V.price; }
-function valField(V, k) { /* שורות HTML (בלי SVG — עברית ומספרים מוצגים נכון בכל רוחב) */
-  var M = V.methods.concat([{label: 'שלושת התרחישים (פסימי–אופטימי)', v: V.fair, all: 1}]).concat(V.cons && V.cons.low && V.cons.high ? [{label: 'יעדי האנליסטים (נמוך–גבוה)', v: [V.cons.low, V.cons.avg, V.cons.high], an: 1}] : []), px = valPx(V, k), sy = V.sym || '₪';
-  var all = [px]; M.forEach(function (m) { all = all.concat(m.v); });
-  var lo = Math.min.apply(null, all) * 0.92, hi = Math.max.apply(null, all) * 1.06, x = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); };
-  var pl = '<i class="vf-px" style="left:' + x(px) + '%"></i>';
-  return '<div class="vf">' + M.map(function (m) {
-    return '<div class="vf-r' + (m.all ? ' all' : '') + (m.an ? ' an' : '') + '"><div class="vf-l">' + esc(m.label) + ' <span class="num">' + N(m.v[0].toFixed(0) + '–' + m.v[2].toFixed(0)) + ' ' + sy + '</span> <small class="note">בסיס ' + N(m.v[1].toFixed(1)) + '</small></div>' +
-      '<div class="vf-t">' + pl + '<b style="left:' + x(m.v[0]) + '%;width:' + Math.max(0.6, x(m.v[2]) - x(m.v[0])) + '%"></b><em style="left:' + x(m.v[1]) + '%"></em></div></div>'; }).join('') +
-    '<div class="vf-t vf-ax">' + pl + '<span style="left:' + x(px) + '%;transform:translateX(' + (x(px) > 55 ? 'calc(-100% - 6px)' : '6px') + ')"><bdi>מחיר ' + px.toFixed(1) + ' ' + sy + '</bdi></span></div></div>' +
-    '<div class="rleg"><span><i style="background:#3FE0FF;opacity:.5"></i>טווח לכל שיטה (נמוך–גבוה), קו = בסיס</span><span><i style="background:#2FE6A0"></i>שלושת התרחישים</span><span><i style="background:#FFB84D"></i>יעדי האנליסטים</span><span><i style="background:#fff"></i>מחיר</span></div>';
+function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנו מול יעדי בתי ההשקעות והמחיר */
+  var px = valPx(V, k), sy = V.sym || '₪', C = V.cons, ai = V.ai || {}, usd = C && C.usd, fx = usd && V.price ? null : 1;
+  var notes = (ai.notes || []).filter(function (n) { return okN(n.target); });
+  var conv = function (v) { return usd && V.fx0 ? v * V.fx0 : v; };
+  var pts = [px].concat(V.scen); if (C && C.low) pts.push(C.low, C.high); if (!usd) notes.forEach(function (n) { pts.push(n.target); });
+  var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), pad = (hi - lo) * 0.08 || hi * 0.1; lo = Math.max(0, lo - pad); hi += pad;
+  var x = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); }, f = function (v) { return v < 20 ? v.toFixed(2) : v.toFixed(0); };
+  var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), ticks = []; [1, 2, 5, 10].some(function (m) { if ((hi - lo) / (step * m) <= 6) { step *= m; return true; } });
+  for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  var pl = '<i class="vx-px" style="left:' + x(px) + '%"></i>';
+  var mk = function (v, cl, lab) { return '<span class="vx-m ' + cl + '" style="left:' + x(v) + '%"><em>' + lab + '</em><b>' + N(f(v)) + '</b></span>'; };
+  var row1 = '<div class="vx-r"><div class="vx-l">הערכת השווי שלנו</div><div class="vx-t">' + pl + '<i class="vx-band us" style="left:' + x(V.scen[0]) + '%;width:' + (x(V.scen[2]) - x(V.scen[0])) + '%"></i>' + mk(V.scen[0], 'neg', 'פסימי') + mk(V.scen[1], 'acc', 'ריאלי') + mk(V.scen[2], 'pos', 'אופטימי') + '</div></div>';
+  var row2 = '';
+  if (C && C.low && C.high) {
+    var dots = usd ? '' : notes.map(function (n) { return '<span class="vx-d" style="left:' + x(n.target) + '%" title="' + esc(n.house + ' · ' + n.target + ' ' + sy + ' · ' + n.date) + '"></span>'; }).join('');
+    row2 = '<div class="vx-r"><div class="vx-l">יעדי האנליסטים' + (C.n ? ' (' + C.n + ')' : '') + '</div><div class="vx-t">' + pl + '<i class="vx-band an" style="left:' + x(C.low) + '%;width:' + (x(C.high) - x(C.low)) + '%"></i>' + dots + mk(C.low, 'an', 'נמוך') + mk(C.avg, 'an', 'ממוצע') + mk(C.high, 'an', 'גבוה') + '</div></div>';
+  }
+  return '<div class="vx">' + row1 + row2 + '<div class="vx-r vx-ax"><div class="vx-l"></div><div class="vx-t">' + pl + ticks.map(function (v) { return '<span style="left:' + x(v) + '%">' + N(f(v)) + '</span>'; }).join('') +
+    '<span class="vx-pl" style="left:' + x(px) + '%"><bdi>מחיר ' + f(px) + ' ' + sy + '</bdi></span></div></div></div>' +
+    (!usd && notes.length ? '<p class="note">נקודה = יעד של בית השקעות (מעבר עם העכבר מציג שם ותאריך).</p>' : '');
 }
 function valGrid(g) {
   return '<div class="tbl-wrap"><table class="vgrid"><thead><tr><th>' + esc(g.rlabel) + ' ↓ · ' + esc(g.clabel) + ' →</th>' + g.cols.map(function (c) { return '<th class="num">' + c + '%</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -1481,14 +1500,14 @@ function valBlockIL(k) {
   var sy = V.sym || '₪', px = valPx(V, k), A = V.ai || {}, H = A.he || {}, C = V.cons, up = function (v) { return pct(v, px); };
   var f = function (v) { return N((v < 20 ? v.toFixed(2) : v.toFixed(v < 1000 ? 1 : 0)) + ' ' + sy); };
   var card = function (i, name, tone, txt) { var u = up(V.scen[i]); return '<div class="panel sc sc-' + tone + '"><div class="sc-h"><span class="pill ' + tone + '">' + name + '</span><b class="num">' + f(V.scen[i]) + '</b><span class="num ' + cls(u) + '">' + fmtP(u) + '</span></div>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</div>'; };
-  var out = '<div class="grid g3 scg">' + card(0, 'פסימי', 'neg', H.pess) + card(1, 'ריאלי', 'acc', H.base) + card(2, 'אופטימי', 'pos', H.opt) + '</div>' +
+  var out = '<div class="panel"><h3>התרחישים שלנו מול יעדי האנליסטים</h3>' + valField(V, k) + '</div><div class="grid g3 scg">' + card(0, 'פסימי', 'neg', H.pess) + card(1, 'ריאלי', 'acc', H.base) + card(2, 'אופטימי', 'pos', H.opt) + '</div>' +
     '<p class="note">אחוז השינוי לעומת המחיר ' + (V.market === 'us' ? 'האחרון' : 'החי') + ' (' + f(px) + '). השווי מחושב בקוד מתחזיות הרווח של האנליסטים (נמוכה/ממוצעת/גבוהה) ומכפילי המתחרות; הנימוקים — מכתבות ומדוחות בתי ההשקעות.</p>';
   if (C && C.avg) {
     var gap = pct(V.scen[1], C.avg);
     out += '<div class="panel"><h3>מה האנליסטים חושבים</h3><div class="grid g4">' +
       '<div class="kpi"><span class="k">יעד ממוצע</span><span class="v">' + f(C.avg) + '</span><span class="n">' + (C.n ? C.n + ' אנליסטים · ' : '') + esc(C.date || '') + '</span></div>' +
       '<div class="kpi"><span class="k">טווח היעדים</span><span class="v">' + (C.low && C.high ? N(C.low.toFixed(C.low < 20 ? 2 : 0) + '–' + C.high.toFixed(C.high < 20 ? 2 : 0)) + ' ' + sy : '—') + '</span><span class="n">' + esc(C.ratings && !/not stated|לא נמסר|לא צוין/i.test(C.ratings) ? rtTxt(C.ratings) : '') + '</span></div>' +
-      '<div class="kpi"><span class="k">הריאלי שלנו מול הממוצע</span><span class="v"><span class="num ' + cls(gap) + '">' + fmtP(gap) + '</span></span><span class="n">' + (Math.abs(gap) > 35 ? 'פער גדול — ראו הסבר' : 'בטווח סביר') + '</span></div>' +
+      '<div class="kpi"><span class="k">הריאלי שלנו מול הממוצע</span><span class="v"><span class="num ' + cls(gap) + '">' + fmtP(gap) + '</span></span><span class="n">' + (Math.abs(gap) > 20 ? 'פער ניכר — ההסבר למטה' : 'קרוב לאנליסטים') + '</span></div>' +
       '<div class="kpi"><span class="k">המחיר מול יעד האנליסטים</span><span class="v"><span class="num ' + cls(up(C.avg)) + '">' + fmtP(up(C.avg)) + '</span></span><span class="n">' + (C.usd ? 'יעדי הסימול בנאסד״ק, מומרים לשקלים' : esc(C.src || '')) + '</span></div></div>' +
       (H.gap ? '<p><b>למה ההערכות שונות:</b> ' + esc(H.gap) + '</p>' : '') + '</div>';
   }
@@ -1496,7 +1515,7 @@ function valBlockIL(k) {
   if (notes.length) out += '<div class="panel"><h3>בתי ההשקעות — יעדים אחרונים</h3><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>המלצה</th><th class="num">מחיר יעד</th><th>תאריך פרסום</th><th>הנימוק</th></tr></thead><tbody>' +
     notes.map(function (n) { var cur = C && C.usd ? '$' : sy; return '<tr><td><b>' + esc(n.house) + '</b></td><td>' + esc(rtHe(n.rating) || '—') + '</td><td class="num">' + (n.target != null ? N(n.target + ' ' + cur) + (n.prev != null && n.prev !== n.target ? ' <small class="was">(' + N(String(n.prev)) + ')</small>' : '') : '—') + '</td><td class="num">' + esc(n.date) + '</td><td>' + (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.thesis || 'למקור') + '</a>' : esc(n.thesis || '')) + '</td></tr>'; }).join('') +
     '</tbody></table></div>' + (C && C.usd ? '<p class="note">יעדי בתי ההשקעות לסימול בנאסד״ק, בדולרים.</p>' : '') + '</div>';
-  out += '<div class="panel"><h3>טווחי שווי לפי שיטה מול המחיר</h3>' + valField(V, k) + '</div>';
+  
   out += '<details class="panel vm"><summary><b>איך חושב כל תרחיש</b></summary><ul class="prose">' +
     V.methods.map(function (m) { return '<li><b>' + esc(m.label) + ':</b> ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + '</li>'; }).join('') +
     (V.g ? '<li>צמיחה שנתית ל-5 שנים: ' + V.g.map(function (x) { return (x * 100).toFixed(1) + '%'; }).join(' / ') + ' (פסימי/ריאלי/אופטימי), אחר כך דעיכה ל-2.5%</li>' : '') +
