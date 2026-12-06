@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "06.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט עשויה להיות מושפעת ישירות מהחשש מהכנסות OpenAI. אלפבית ואמזון עשויות להיות מושפעות באופן עקיף דרך תחרות בשוק הפרסום והמודלים.",
+ "k": 2026120742,
+ "macro": "חשש מהכנסות OpenAI ומרכיב ההכנסה של חברות ה-AI מטלטל את השוק כולו ומעלה שאלות על תמחור מניות ה-AI.",
+ "src": "TIKR.com",
+ "sum": "על פי דיווח, הסמנכ״לית הפיננסית של OpenAI חישבה הכנסות פרסום שנתיות על בסיס יום בודד, מה שמעורר שאלות לגבי ההשקעה הגדולה של מיקרוסופט בחברה. מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר האחרון.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "הסמנכ״לית הפיננסית של OpenAI הפכה את הכנסות הפרסום לשנתיות על בסיס \"יום אחד\"; בעיה להשקעה הגדולה של מיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaHJKcTlISG01M2hhdVo3OURaamJWc0VOQjYzODdBaHFpSmRKdmtzTmdzcW92VTA5c3d5bUd0blRxV3F1WDFVMC1DdlVyLVViZ3dLa0Q3dVVXbWNqSlhudl9zLTFWa2ptY1drRDUyM3ZSZjlpYkxmNDZKZzdKVEZhQUMyTHh6WjR3TlRnQ2NubG82NXhxVHdRMHpMOTdKNWs3cGpSSmtRak8wM0hNTU5hLUJyOXBWZ0pnVFB2NVo4Q1M?oc=5",
+ "auto": true
+}

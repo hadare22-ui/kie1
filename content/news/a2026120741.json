@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "06.12.2026",
+ "eff": {
+  "MU": "+",
+  "000660": "+",
+  "SNDK": "+"
+ },
+ "impact": "מיקרון ו-SK hynix ומניות שבבי הזיכרון הרחבות מושפעות מהדיווחים על ביקוש הזיכרון, בעוד סנדיסק מושפעת מאותו מחזור ביקוש.",
+ "k": 2026120741,
+ "macro": "מחזור ההשקעות בשבבי AI ממשיך להניע את שוק הזיכרון, אך התנודתיות בענף נשארת גבוהה.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון טכנולוגיה פרסמה חדשות שנחשבות חיוביות למשקיעים, ומשקיעים שוקלים אם זהו סימן לכניסה למניה. המניה ירדה ב-4.47% ביום המסחר האחרון ונסגרה ב-727.08 דולר.",
+ "t": [
+  "MU",
+  "000660",
+  "SNDK"
+ ],
+ "title": "מיקרון מציגה חדשות חיוביות למשקיעים: האם זה אות לקנייה?",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLWhUWHJkZmw1d3RZUFJYOE94ZmV1X3Y3R016VEVJSzQwZHFpTVVMb2xKU182ZXlxcERuOGZtTThpN2J2UmFmLVpEUHY4UE9lclBwTW5INEVlM3NVU3ZRY3JvQ1ZrUEdZc2x6TFlRNEU5THZQbm84Mk1hVGs4Sl9nV2s4VVZQRUtfblFUenZ1Tk5semFTMlRIWDgxbXdKaFZwOWZwbWptbFNfQVlS?oc=5",
+ "auto": true
+}

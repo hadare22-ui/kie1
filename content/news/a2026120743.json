@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "AVGO": "-",
+  "TSM": "±",
+  "NVDA": "±"
+ },
+ "impact": "ברודקום עשויה להיפגע מהמגבלה בקיבולת הייצור, בעוד TSMC נהנית מביקוש גבוה לוופלים אך מתמודדת עם לחץ על ההקצאה.",
+ "k": 2026120743,
+ "macro": "מחסור בקיבולת ייצור שבבים מתקדמים נותר אחד הגורמים המרכזיים בשרשרת האספקה של מחזור ה-AI.",
+ "src": "TIKR.com",
+ "sum": "על פי דיווח, ליו״ר TSMC יש לקוחות אחרים לחלוקת קיבולת הייצור, ולברודקום יש צורך בוופלים נוספים. ברודקום נסחרה ב-317.18 דולר לאחר ירידה של 7.82%, ו-TSM נסחרה ב-358.41 דולר לאחר ירידה של 4.69%.",
+ "t": [
+  "AVGO",
+  "TSM",
+  "NVDA"
+ ],
+ "title": "C.C. Wei מ-TSMC אמר להוק טאן מברודקום שיש לו \"חברים טובים אחרים\"; לברודקום יש צורך בוופלים נוספים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWWoyc21qQWhrOXhvTE1fTWxMXzJESmg4Xy1vUGRvOFl1NExiSDZOZXhBRUdVQzZVcVpyTmN3aVk5LUs3SlhiYnRqejBvOWthSFAxbXBxZnltel9XWlc0MTY4ZVNrX1dpbjNkek5LY0ZYbkV6bkFzRDdrMWNrOGJFRDRzX09xQlRVYlFDOE1HekhyM0JfWV82N2sxU2dIRzNWSTNkZVhBZC1zamFSMHBKajE3ZEh5Z3dIeHdkWlBQMGJULU0?oc=5",
+ "auto": true
+}

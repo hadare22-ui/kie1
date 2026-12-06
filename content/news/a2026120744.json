@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "06.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "CRWV": "-",
+  "AVGO": "-"
+ },
+ "impact": "הדיווח מתייחס לחברה שאינה בתיק, אך החשש מהכנסות OpenAI משפיע על מניות ה-AI שבתיק, בהן מיקרוסופט, ברודקום וקורוויב.",
+ "k": 2026120744,
+ "macro": "האטה בצמיחת חברות ה-AI הגדולות מעוררת שאלות על מימון ותשתיות בכל שרשרת הערך של הענף.",
+ "src": "TIKR.com",
+ "sum": "דיווח מציין שבלו אול עשויה להיות המפסידה העיקרית מעצירת הכנסות של OpenAI, בהתבסס על מספר מרכזי. הדיווח אינו מציין מחירי מניות של חברות בתיק.",
+ "t": [
+  "MSFT",
+  "CRWV",
+  "AVGO"
+ ],
+ "title": "בלו אול היא המפסידה העיקרית מהעצירה בהכנסות של OpenAI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaHlpTWMtZzNWbEZ5TnBjeXRhaDFRandDbnltaDFQNnZETlBtVUdmbWRHc1RaWFR4UXlzaTV0bkJlTFhsMVRQQjNBbkNVTEZ6UFo5ZUpaa3NVRGhIWlBhdWdLVDROMjFHVUpyLTZVMmU5Yzl2RG5EV21Qd215YnVqWkJEaVctVFlOVGdWSVdNM1RpR21qTHhfeU9JWlllYlpWUldzRTRjaVh4SHM?oc=5",
+ "auto": true
+}
