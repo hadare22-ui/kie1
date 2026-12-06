@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "±"
+ },
+ "impact": "נביוס (NBIS) ו-CoreWeave (CRWV) נהנות מהיקף הפרויקט, אך חשופות לעלויות המימון ולחשש מהאטה בהכנסות ה-AI.",
+ "k": 2026120655,
+ "macro": "השקעות ענק בתשתיות AI מחייבות גיוסי חוב גדולים בעולם שבו הריבית נותרת גבוהה והפד צפוי להמשיך בהעלאות.",
+ "src": "TradingView",
+ "sum": "נביוס גרופ מתווה מימון להשקעה בתשתיות AI בהיקף 45 מיליארד דולר ולהרחבה של גיגה-ואט אחד. מניית נביוס ירדה ב-11.49% ביום 04.12, ומניית CoreWeave ב-12.23%.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס מתווה מימון להשקעת AI של 45 מיליארד דולר",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQREhXZU9oNVhTN2l2NGZQWkYxeWZ6YUhUWXpaZDdYTGJReUh5dmo0RGROb2RpUEh2WjlwQ2NENEwzUFEtNTFqQzFWei1GRU9QRnJfdWRoR1NycV9iSnlCeGFDYlJJLW5kV2gzUEZDSGNDLVZnRGhnT1Zfdm9kTUIzOWFHMUtEeHc2ZjBCUUI2dUI3UGxReFBzeFBDclBFSmpUV2U3Z3I4ZmcxVUMzeWxuaWRUU2N5QmFZVnFWdmNMdnBZTGV3TndSMUN1djljZVd0TnZhVXNFaUpWYU9m?oc=5",
+ "auto": true
+}

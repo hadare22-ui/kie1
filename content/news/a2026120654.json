@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "CoreWeave (CRWV) ונביוס (NBIS) בתיק מושפעות מהגישה לאשראי זול יותר שמאפשר הרחבת תשתיות AI, אך המניות נמצאות בתנודתיות חדה.",
+ "k": 2026120654,
+ "macro": "מימון מרכזי הנתונים של AI מתבסס יותר ויותר על חוב ועל נכסים מגובי חומרה, מה שמעלה שאלות על הרווחיות.",
+ "src": "Investing.com",
+ "sum": "CoreWeave גייסה הלוואה של 4.3 מיליארד דולר בגיבוי כרטיסי GPU, בביקוש של יותר מ-8 מיליארד דולר לפי הדיווחים. מניית CoreWeave ירדה ב-12.23% ביום 04.12 ומניית נביוס (NBIS) ב-11.49%.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "CoreWeave מתמחרת הלוואה של 4.3 מיליארד דולר בגיבוי כרטיסי GPU",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMTVXQ29wMWl3Z0pDZWZlOWQ5ODNUMkJXdWI1UlJZQ0NsNTZMaldsOEZmOUZtU3dJZ19qTHV6c0l3Mm93cmtSSUZ6YTBLX2pmQmNmTXRTeUJqeVdlTDRlbDFhdWVFMktlQ2VkMlBCOHNuZVFkLVFtdjRHN2pjWEdnQlRYaUlTRUVwV1FsTE11NVJnR202U0IxcGZMYUNOOVZ3QjBQc3FITGhONjZpb3RLYmxKMWRJQQ?oc=5",
+ "auto": true
+}
