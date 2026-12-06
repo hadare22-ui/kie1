@@ -1158,6 +1158,19 @@ class CompanyWeeklyIL(unittest.TestCase):
         self.assertEqual((F["price"]["change_week"], F["ticker"], "analysis_verdict" in F), ("+10.00%", "AAPL", False))
 
 
+class PaywallSources(unittest.TestCase):
+    """חדשות רק מאתרים פתוחים: אתר עם חומת תשלום נחסם גם אם מתאים לרשימה המותרת."""
+
+    def test_paywall_blocked_free_allowed(self):
+        cn = load_module("collect_news")
+        for s in ("WSJ", "Bloomberg.com", "Barron's", "TheMarker", "Financial Times", "MarketWatch", "Seeking Alpha"):
+            self.assertFalse(cn.allowed(s), s)
+        for s in ("Globes", "כלכליסט", "Yahoo Finance", "Reuters", "CNBC", "AP News", "ynet", "ביזפורטל"):
+            self.assertTrue(cn.allowed(s), s)
+        ok = load_module("collect_research").allowed_fn()
+        self.assertFalse(ok("WSJ")); self.assertTrue(ok("Yahoo Finance"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -1472,3 +1485,4 @@ class RegulationTracking(unittest.TestCase):
             return {"content": [{"type": "text", "text": "[]"}]}
         it, log = self.run_explain("k", ask)
         self.assertEqual(len(calls), 2); self.assertEqual(it["state"], "ok")
+
