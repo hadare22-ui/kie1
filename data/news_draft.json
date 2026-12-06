@@ -1,44 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-06T19:24+02:00",
+  "generated": "2026-12-06T20:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3010,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4532,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27406,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2528,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 332,
+  "items": 325,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -57,137 +24,9 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 6,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "NBIS": "-",
-    "MSFT": "±"
-   },
-   "impact": "נביוס (NBIS) נחשפת לסיכון משפטי ותדמיתי בשל תלונות הציבור סביב מרכזי הנתונים, ומיקרוסופט (MSFT) מוזכרת כלקוחה או שותפה בתביעה.",
-   "k": 2026120735,
-   "macro": "ההתנגדות המקומית למרכזי נתונים הופכת לגורם סיכון מתגבר בהתפתחות תשתיות ה-AI בארה״ב.",
-   "src": "Yahoo",
-   "sum": "תושבי וינלנד שבניו ג'רזי הגישו תביעה נגד מפעילת מרכז הנתונים DataOne, נגד נביוס ונגד מיקרוסופט, בטענה לרעש ממרכז הנתונים. מניית נביוס ירדה ב-11.49% ביום המסחר האחרון ל-101.65 דולר.",
-   "t": [
-    "NBIS",
-    "MSFT"
-   ],
-   "title": "תושבי וינלנד תובעים את נביוס ואת מיקרוסופט בשל רעש ממרכז נתונים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdF9CVmtUU2xsQllMRWF6Zk1GQ3J0b0swN2dPT0p0amttUmlPZ01fcXZFMzVEaXMyeVVDSFlfQWhYVFpCQ2F4cGxMTkxzNTBXazhQbHlWNmJxLWU2MXc3THFLZUoxR05xc3h0VnZfWi1iNWx6UVRiLV93SG13amNERUNmcENVcUVoWE4xclIyOEVpWGlzRGc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "AI / תוכנה",
-   "d": "06.12.2026",
-   "eff": {
-    "AVGO": "-",
-    "MSFT": "-",
-    "NVDA": "±"
-   },
-   "impact": "ברודקום (AVGO) ומיקרוסופט (MSFT) חשופות לחשש מהאטה בביקוש ל-AI מצד OpenAI, שהיא לקוחה ושותפה מרכזית.",
-   "k": 2026120736,
-   "macro": "החשש מהכנסות חברות ה-AI הפרטיות מטלטל את מניות שרשרת הערך של הבינה המלאכותית כולה.",
-   "src": "TIKR.com",
-   "sum": "דיווח על החמצת הכנסות של OpenAI הוביל לירידות באורקל, ברודקום ומיקרוסופט. ברודקום ירדה ב-7.82% ביום המסחר האחרון ל-317.18 דולר, ומיקרוסופט ירדה ב-3.66% ל-450 דולר.",
-   "t": [
-    "AVGO",
-    "MSFT",
-    "NVDA"
-   ],
-   "title": "אורקל, ברודקום ומיקרוסופט ירדו לאחר דיווח על החמצת הכנסות של OpenAI",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcVVIOGhWalpjT01nd1ZveHFUMmMweG15cWotbjBEbWlOMGZ0eUNwLXJYLS1xOEN0Rl9Vb3ZlM05QZWgwUEVER0E1aWxCS09xbE5BWHgxdi15MkozSlhQVXdBR0kycktkTGxCdFJ6ejhSMUJOT180QmRNODY2czFiaC1teVJlaFc3ekNJaEFIc19oaGE3WjNtRWQ3MEQwTjN1ZHVRRXRYdkIxby1URGN1OFM3T0gtSnl0UEZmRnJMYlFMR00?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "06.12.2026",
-   "eff": {
-    "MU": "±",
-    "SNDK": "±"
-   },
-   "impact": "מיקרון (MU) נמצאת במוקד הדיון על הערכת שווי ועל מחזור הזיכרון, עם השלכות גם על SK hynix (000660) ועל סנדיסק (SNDK) בתחום הזיכרון.",
-   "k": 2026120737,
-   "macro": "מניות הזיכרון מושפעות ממחזוריות הענף לצד הביקוש לזיכרון AI, מה שמעמיק את הפערים בין הערכות האנליסטים.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון מוגדרת כמניה השנויה ביותר במחלוקת במדד S&P 500, ללא הסכמה ברורה בקרב האנליסטים. המניה נסחרה ב-727.08 דולר לאחר ירידה של 4.47% ביום המסחר האחרון.",
-   "t": [
-    "MU",
-    "SNDK"
-   ],
-   "title": "מיקרון היא המניה השנויה ביותר במחלוקת ב-S&P 500",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPT0tIM1R5R0hqVjNTVXlMRUNuQW1wb2x6WXc1Z0F0Sy1Vd2I3RV90QXZLcnlEM1RXRFVSdTdzRE1XV1BfRlZib0pOZjZsV2RMYXBQb0hmY1VIQV8wS2luMjNxLUNERl9kZ3JyS08xd3B2ak1PbEw3Q3phZmRwQzJ4Q2FhRHROeGxwc2JDLWQ1TUlrc0hfRXUtdw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים / רגולציה",
-   "d": "06.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "AVGO": "±"
-   },
-   "impact": "אנבידיה (NVDA) מושפעת מסיכוני ממשל ורגולציה, וגם ספקיות ולקוחות בשרשרת השבבים עלולות לחוש בכך.",
-   "k": 2026120738,
-   "macro": "הפיקוח הפוליטי על ענקיות השבבים והגבלות הייצוא לסין הופכים לגורם מאקרו-טכנולוגי מרכזי.",
-   "src": "Yahoo Finance",
-   "sum": "פרשת הקונגרס סביב מנכ״ל אנבידיה ג׳נסן הואנג ממשיכה להעיב על המניה, לאחר שבוע שבו הסנטורים לחצו על החברה בנושא בעלות טראמפ במניה ועל חשדות ביטחוניים. מניית אנבידיה ירדה ב-7.81% ביום המסחר האחרון ל-138.81 דולר.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "AVGO"
-   ],
-   "title": "הכישלון בוושינגטון של ג׳נסן הואנג עלול להפוך לסיוט למשקיעי אנבידיה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZ2wzd3ZPNk56NmFwSHpCQ2VFaDN3cmRaa2E3YURmYmJ0Z2xYN016dTdWQ1BUa2lLZ0UtUGViTnBydFNyU2FsNUd0cmd4bTNGQ2J6R1FpSk1GcWctV2dnVmZpdzlBOWRYNmozZ0FyZEU0R0lIN0FBN2ZQNjFNaWdwMFFlcFh5RkdUSkpkYkdTdWcwdnZNR3JaZzhkaDJnQ0czdGJpMmFrZWVvUlJBaXNRMTZsSTc0dXJfUkQ0R2w1ZzQwLUt4ZUMyWlNscGF2UQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה / פרסום",
-   "d": "06.12.2026",
-   "eff": {
-    "GOOG": "±"
-   },
-   "impact": "אלפבית (GOOG) עשויה להיות מושפעת משינוי במודל הפרסום של יוטיוב, שהוא חלק מהכנסות הפרסום שלה.",
-   "k": 2026120739,
-   "macro": "שוק הפרסום הדיגיטלי ממשיך להתפתח, והמודלים של פלטפורמות הווידאו נבחנים מחדש.",
-   "src": "כלכליסט",
-   "sum": "יוטיוב בוחנת לאפשר למפרסמים לרכוש פרסומות דרך חברות חיצוניות, שינוי כיוון לעומת מדיניותה הקודמת. לא נמסר מידע על השפעה כספית.",
-   "t": [
-    "GOOG"
-   ],
-   "title": "יוטיוב שוקלת לאפשר רכישת פרסומות דרך חברות חיצוניות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc28wYkQ1UFR5UGNrSnBwa2diNXBRNTJuV2VJeWthZG1NandtWGRWYkNKZnhkV3dxMWRUX3FSU05UQzhoUmpWdzh2TUxydlRyUGpjWTNTeGZ4NlhMZklWR3BhenRMdzUxZ2pr?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "סייבר",
-   "d": "06.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "IBM": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) ו-IBM מעורבות בנושא ההצפנה הפוסט-קוונטית, ולכן מושפעות מהעברת המערכות. ביטקוין הושפע גם הוא מחששות קוונטיים.",
-   "k": 2026120740,
-   "macro": "האיום הקוונטי הופך לנושא מדיניות ותשתיות שנוגע לכל מערכות הסייבר והפיננסים.",
-   "src": "Yahoo Finance",
-   "sum": "אנתרופיק ו-OpenAI דיווחו על חולשות בהצפנת האינטרנט וממהרות להעביר מערכות לתקנים חדשים עד מחצית 2027. מסר המקורות הוא שאין כרגע איום מיידי.",
-   "t": [
-    "MSFT",
-    "IBM"
-   ],
-   "title": "אנתרופיק ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד מחצית 2027",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
