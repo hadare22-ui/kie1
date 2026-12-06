@@ -1,0 +1,21 @@
+{
+ "cat": "מאקרו",
+ "d": "06.12.2026",
+ "eff": {
+  "SOFI": "±",
+  "HOOD": "±"
+ },
+ "impact": "סופי (SOFI) ורובינהוד (HOOD) רגישות לריבית ולתנאי האשראי, ולכן מושפעות ישירות מהדיון.",
+ "k": 2026120732,
+ "macro": "לחץ פוליטי על הפד מתרחש לקראת ישיבה חשובה, בעוד הסבירות להעלאת ריבית בדצמבר נמדדת כגבוהה בשוק.",
+ "src": "Investing.com Nigeria",
+ "sum": "הנשיא טראמפ דורש מהפדרל ריזרב הפחתת ריבית משמעותית ומאשים את הבנק המרכזי בקיפאון שוק הדיור.",
+ "t": [
+  "SOFI",
+  "HOOD"
+ ],
+ "title": "טראמפ דורש הפחתת ריבית ״ענקית״ מהפד ומאשים את הבנק המרכזי בשוק הדיור",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMW14REF2MTlqVllmQjY5ZS00cnotTU5nRFdyUFIxRTJMRzVzUHNac0ZKS0VxUkxLVHpfZUhsc0FKNWNLajRFcmo2TzVkaExzc1BhZWJzYXljQzV4b0otMjdFV09PbENBMFM0WlluWmJrbHdGTERHYi15MGpORjdRM1d5TGJsZG54YUhmWkdvREFBbUo5dHhPcE1XMWo3RkZmRzc1elBOWG9JR1RFeU1WYTdJSmlSWHlxU0VqN2pzak9FTi1jZnk5YjhINmo?oc=5",
+ "auto": true
+}

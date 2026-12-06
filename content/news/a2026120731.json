@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "MRVL": "±"
+ },
+ "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מביקוש ה-ASIC של ענקיות הענן, אך הירידות האחרונות משקפות חשש מהכנסות OpenAI ומגמת התמחור.",
+ "k": 2026120731,
+ "macro": "המשקיעים שוקלים מחדש את התמחור של מניות השבבים לאור השאלות סביב מודלי ההכנסה של חברות ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "ביקוש לשבבי AI מותאמים אישית ממשיך לגדול, אך מניית ברודקום (AVGO) נסחרת בירידה חדה של כ-7.8% ביום המסחר האחרון, לפני דוחות הרבעון הרביעי ב-9 בדצמבר.",
+ "t": [
+  "AVGO",
+  "MRVL"
+ ],
+ "title": "ברודקום: שבבי AI מותאמים אישית פורחים, אך המניה לא",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVnlSRWsxT29JZlNsMXEySU5Jb3hGWHJuclVCSVR1QkNHZWlIUWpPVWhMUElOR1hneXVXMFFreUcxUkZuVDFHSnR2VXN4dWhES1JHRWVaWlVRVXpVM2Vla2MzTWpSMnhFUi1qZ0hINTZGcUhuRmhPMTJRTV9qd3lHLXVYX1prX2xfbXpocEc5ZHZxV0NZMmgw?oc=5",
+ "auto": true
+}

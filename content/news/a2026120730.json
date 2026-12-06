@@ -1,0 +1,23 @@
+{
+ "cat": "אבטחה",
+ "d": "06.12.2026",
+ "eff": {
+  "GOOG": "±",
+  "AMZN": "±",
+  "ANT": "±"
+ },
+ "impact": "גוגל (GOOG), אמזון (AMZN) ו-Anthropic (ANT) מעורבות בנושא, והמעבר להצפנה חדשה עשוי לדרוש השקעות בתשתיות אבטחה.",
+ "k": 2026120730,
+ "macro": "איום הקוונטים והתקדמות ה-AI מעלים את הדרישה להחלפת מנגנוני הצפנה ברחבי התעשייה.",
+ "src": "Yahoo Finance",
+ "sum": "Anthropic ו-OpenAI דיווחו על חולשות בהצפנה המשמשת את האינטרנט, וממהרות להעביר מערכות להצפנה חדשה עד המחצית הראשונה של 2027.",
+ "t": [
+  "GOOG",
+  "AMZN",
+  "ANT"
+ ],
+ "title": "Anthropic ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד המחצית הראשונה של 2027",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
+ "auto": true
+}

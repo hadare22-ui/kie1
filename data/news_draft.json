@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T17:24+02:00",
+  "generated": "2026-12-06T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1134,
+    "input_tokens": 3096,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1407,
+    "output_tokens": 3840,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22592,
+    "input_tokens": 1170,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2443,
+    "output_tokens": 1292,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23471,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2191,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 322,
+  "items": 325,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -57,138 +73,111 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
+   "cat": "זיכרון",
+   "d": "06.12.2026",
+   "eff": {
+    "SNDK": "±"
+   },
+   "impact": "סנדיסק (SNDK) עשויה להיות מושפעת מסיכוני אבטחה בשרשרת הזיכרון והאחסון.",
+   "k": 2026120729,
+   "macro": "סוגיית אבטחת הסייבר מתרחבת בשוק הטכנולוגיה, על רקע הדיון הציבורי בפגיעויות בהצפנה ובמערכות AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סנדיסק עולה במעט (+1.33%) ומושכת תשומת לב משקיעים, לאחר אזהרות בנושא אבטחת סייבר שפורסמו בתקופה האחרונה.",
+   "t": [
+    "SNDK"
+   ],
+   "title": "סנדיסק (SNDK) מושכת תשומת לב לאחר אזהרות אבטחת סייבר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVlMtVTlyTF9wTy10bThrVENUalJEOTdmaUMwczJNa2FhZWJoc0FzRldyYThkNk1tV243QVh4VHZQZVhUTmw0TmpUUFBjM0RvN2k3OUdRVmRCSS12ejVzYjVONV9XeDR0ekJEWkpBT0phQkJxUnFFTXRDeEdBdFhDYXNTTXBIRGhXOVNRWlQ2MFBwVUdqb1ZFOWhNRE02d1E?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אבטחה",
+   "d": "06.12.2026",
+   "eff": {
+    "GOOG": "±",
+    "AMZN": "±",
+    "ANT": "±"
+   },
+   "impact": "גוגל (GOOG), אמזון (AMZN) ו-Anthropic (ANT) מעורבות בנושא, והמעבר להצפנה חדשה עשוי לדרוש השקעות בתשתיות אבטחה.",
+   "k": 2026120730,
+   "macro": "איום הקוונטים והתקדמות ה-AI מעלים את הדרישה להחלפת מנגנוני הצפנה ברחבי התעשייה.",
+   "src": "Yahoo Finance",
+   "sum": "Anthropic ו-OpenAI דיווחו על חולשות בהצפנה המשמשת את האינטרנט, וממהרות להעביר מערכות להצפנה חדשה עד המחצית הראשונה של 2027.",
+   "t": [
+    "GOOG",
+    "AMZN",
+    "ANT"
+   ],
+   "title": "Anthropic ו-OpenAI מצאו חולשות בהצפנת האינטרנט וממהרות להעביר מערכות עד המחצית הראשונה של 2027",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPREJvRWRLdlJqR3FFSTZ4YXhKUmE3bTNqU1VGM2pVZko0SlNLUFRLYWV3bzQxc2RpTEpUN01jVEt5cTRMZXZOWmpLcHl3bVRDaHU3WTBMNGQyQ0Jlc0g2SXNDaDNSVDJnN0tUTUJQWGV3dFdIb0dxVVZ4aExSRWJ3YzkzaWtDdEZZQ1JLMmpHNjI3cF9OcC1qRjRtZkhBMUEzYUVCWE1IM1dTQQ?oc=5",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "±"
-   },
-   "impact": "ברודקום (AVGO) — המשקיעים עשויים לתמחר מחדש את המניה לנוכח שילוב הצמיחה והתשואה לבעלי המניות.",
-   "k": 2026120723,
-   "macro": "הדיון על תמחור מניות השבבים והתשתיות של ה-AI מתחדד לנוכח התנודתיות האחרונה בסקטור.",
-   "src": "Yahoo Finance",
-   "sum": "ברודקום מציגה שילוב של צמיחה מהירה בתחום הבינה המלאכותית עם מדיניות דיבידנד שממשיכה לגדול. המניה נסגרה ב-04.12 ב-317.18 דולר, ירידה של 7.82% ביום.",
-   "t": [
-    "AVGO"
-   ],
-   "title": "ברודקום משלבת צמיחה מהירה בבינה מלאכותית עם דיבידנד הגדל באופן עקבי",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdmF5cDJMRlRfc0pzNzJ0Szh0UXpsb1k1SmxTN2lmRENYcmxHdGt4ekkyd0tpQ3NncUVmT3pSbmhKUlhiQVdZS3ZrVVBteFN0djZmUHZoQ1FoelZNdW91S1lzY2FfRUZ5TW10THpxLU9DMzk3ZXR0OHpiblprUFBlc3ZBbXZ3WTlDelotOTJqNGl2a05sNjRjNw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "06.12.2026",
-   "eff": {
-    "NVDA": "-",
     "AVGO": "±",
-    "TSM": "±",
-    "CRWV": "±"
+    "MRVL": "±"
    },
-   "impact": "אנבידיה (NVDA) עומדת במרכז הבדיקה הרגולטורית, מה שעלול להשפיע על ציפיות המשקיעים לגבי היקף הפעילות והסיכונים. מניות ה-AI האחרות בתיק עשויות להיות מושפעות בעקיפין.",
-   "k": 2026120724,
-   "macro": "הלחץ הרגולטורי על חברות השבבים האמריקאיות ממשיך לגדול, במקביל לדיונים בקונגרס על מגבלות שבבים לסין.",
-   "src": "Reuters",
-   "sum": "היועץ המשפטי של הממשל האמריקאי, בלאנש, מסר כי ארה״ב חוקרת את אנבידיה, בהתייחסות לאופי החברה ולמעמדה. המניה נסגרה ב-04.12 ב-138.81 דולר, ירידה של 7.81% ביום.",
+   "impact": "ברודקום (AVGO) ומרוול (MRVL) מושפעות מביקוש ה-ASIC של ענקיות הענן, אך הירידות האחרונות משקפות חשש מהכנסות OpenAI ומגמת התמחור.",
+   "k": 2026120731,
+   "macro": "המשקיעים שוקלים מחדש את התמחור של מניות השבבים לאור השאלות סביב מודלי ההכנסה של חברות ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "ביקוש לשבבי AI מותאמים אישית ממשיך לגדול, אך מניית ברודקום (AVGO) נסחרת בירידה חדה של כ-7.8% ביום המסחר האחרון, לפני דוחות הרבעון הרביעי ב-9 בדצמבר.",
    "t": [
-    "NVDA",
     "AVGO",
-    "TSM",
-    "CRWV"
+    "MRVL"
    ],
-   "title": "בלאנש אומר שארה״ב חוקרת את אנבידיה ״בגלל מי שהם״",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbDlPNUh5eHpwQmVRSnBaSHIzUk5vVDRCNlZpQjZkUl9SRVpvSTlEaWl0UGdrWkxlQWRoZUxrRVNTbE91aXdGRzdMa3J6SzdHbDRWNnY4eTdRUlFUUi1TRzFYYmtRRVZWd1BSRllfSjNwcmlzZWJHZWFQWGlVWGVuUTdKYVN2ZGNWSkRlemJHY05aTDNVYmV0YkkyTWVSR2M3bmcyNnBsR1FpSHc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "06.12.2026",
-   "eff": {
-    "BE": "+",
-    "CEG": "+",
-    "NVDA": "+"
-   },
-   "impact": "בלום אנרג׳י (BE) וקונסטליישן אנרג׳י (CEG) נהנות מביקוש החשמל של מרכזי הנתונים, ואילו אנבידיה (NVDA) היא מקור הביקוש.",
-   "k": 2026120725,
-   "macro": "ביקוש החשמל ממרכזי נתונים של AI הופך לנושא מרכזי בשוקי האנרגיה והתשתיות.",
-   "src": "YNET",
-   "sum": "הידיעה מציגה את השקעת אנבידיה בתשתיות בינה מלאכותית ואת הביקוש לחשמל הנובע ממנה, ומצביעה על הזדמנות לחברות אנרגיה בתל אביב. בתיק, מניות בלום אנרג׳י וקונסטליישן אנרג׳י נסחרות בירידה של כ-5-6% ב-04.12.",
-   "t": [
-    "BE",
-    "CEG",
-    "NVDA"
-   ],
-   "title": "200 אלף מעבדים מחפשים חשמל: השקעת ה-AI של אנבידיה פותחת הזדמנות חדשה בבורסת תל אביב",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nRmhHZkdKRVRBSzdBdUQzcTNVWHlNNk9oNzVMOTFDX01uQmtHRXpXUWNiY2lGbW5VaTFNaG4xTG0yVkNKVXpQOVl4dmZSTUJJYlN5M2oyU0U5UVRTOXc?oc=5",
+   "title": "ברודקום: שבבי AI מותאמים אישית פורחים, אך המניה לא",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVnlSRWsxT29JZlNsMXEySU5Jb3hGWHJuclVCSVR1QkNHZWlIUWpPVWhMUElOR1hneXVXMFFreUcxUkZuVDFHSnR2VXN4dWhES1JHRWVaWlVRVXpVM2Vla2MzTWpSMnhFUi1qZ0hINTZGcUhuRmhPMTJRTV9qd3lHLXVYX1prX2xfbXpocEc5ZHZxV0NZMmgw?oc=5",
    "auto": true
   },
   {
    "cat": "מאקרו",
    "d": "06.12.2026",
    "eff": {
-    "SOFI": "±"
+    "SOFI": "±",
+    "HOOD": "±"
    },
-   "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית והאשראי, ולכן התחזית משפיעה על תמחורה.",
-   "k": 2026120726,
-   "macro": "בנק הפד מתמודד עם הערכות סותרות לגבי מסלול הריבית לקראת ישיבת הדצמבר.",
-   "src": "Yahoo Finance",
-   "sum": "סיטי מצפה להעלאות ריבית של הפד בדצמבר ובינואר, ולאחר מכן לשלוש הורדות ריבית במהלך 2027. התחזית מציגה תמונה מאקרו משתנה.",
+   "impact": "סופי (SOFI) ורובינהוד (HOOD) רגישות לריבית ולתנאי האשראי, ולכן מושפעות ישירות מהדיון.",
+   "k": 2026120732,
+   "macro": "לחץ פוליטי על הפד מתרחש לקראת ישיבה חשובה, בעוד הסבירות להעלאת ריבית בדצמבר נמדדת כגבוהה בשוק.",
+   "src": "Investing.com Nigeria",
+   "sum": "הנשיא טראמפ דורש מהפדרל ריזרב הפחתת ריבית משמעותית ומאשים את הבנק המרכזי בקיפאון שוק הדיור.",
    "t": [
-    "SOFI"
+    "SOFI",
+    "HOOD"
    ],
-   "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+   "title": "טראמפ דורש הפחתת ריבית ״ענקית״ מהפד ומאשים את הבנק המרכזי בשוק הדיור",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd05pVW1xRlAtWGRZYURIS2JxWkJzN1k0Q0RjNUhJb1ZlenhtX3o4ODNHdFE1eEZiZlJ6VE15RWloZnkyMldWajhLMFlNSDdYSDU1VkF6dEhFaDNyWnNyVkw0Q1VqQ0JsWUxsTmlFN3dYdWpLYk9mSDBWVjhobkdXTk9Yc1ZNc3kyRUVXTnAyN3d6MlRST25WeUR1azg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "MU": "±",
-    "SNDK": "±"
-   },
-   "impact": "אנבידיה (NVDA) — עיכוב בדיווח עלול לפגוע באמון המשקיעים ולהשפיע על מניות ה-AI האחרות בתיק.",
-   "k": 2026120727,
-   "macro": "השוק רגיש לאי-ודאות בדיווחים של חברות השבבים בתקופה של לחץ רגולטורי.",
-   "src": "The Motley Fool",
-   "sum": "דיווח על עיכוב אפשרי בדוח הרבעוני של אנבידיה מוסיף לחרדת המשקיעים סביב המניה. ב-04.12 המניה נסגרה ב-138.81 דולר, ירידה של 7.81%.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "MU",
-    "SNDK"
-   ],
-   "title": "דוח הרבעון של אנבידיה מתעכב: מה צריך לדעת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenpXUFpOMjM4S0F0T2VUWlMzYk50OGNHMVBsZncwMGhHN2wya0VxV3dWSF9DYVduTkZLTnVZYk84bHN5VmY2ZnVrbncwLUJYdnk1WXl0NFNSbjI4Q3dnLTFucnoxNVZUSGZKbWFvdjdId2VrOV9zMnN0clNaalNJc2lIcEZXdWJQUXFWYWRYUmJkdWh1UG91V2NrS0VCN0FEelE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMW14REF2MTlqVllmQjY5ZS00cnotTU5nRFdyUFIxRTJMRzVzUHNac0ZKS0VxUkxLVHpfZUhsc0FKNWNLajRFcmo2TzVkaExzc1BhZWJzYXljQzV4b0otMjdFV09PbENBMFM0WlluWmJrbHdGTERHYi15MGpORjdRM1d5TGJsZG54YUhmWkdvREFBbUo5dHhPcE1XMWo3RkZmRzc1elBOWG9JR1RFeU1WYTdJSmlSWHlxU0VqN2pzak9FTi1jZnk5YjhINmo?oc=5",
    "auto": true
   },
   {
    "cat": "ביטחון",
    "d": "06.12.2026",
    "eff": {
-    "PLTR": "+"
+    "ONDS": "±"
    },
-   "impact": "פלנטיר (PLTR), החשופה לחוזי ביטחון ומשתמשת בפלטפורמות נתונים לממשל, עשויה להיות מושפעת מההגדלה התקציבית.",
-   "k": 2026120728,
-   "macro": "הדיון על תקציב הביטחון האמריקאי מתחדד לנוכח הצורך בחידוש מלאי והתחרות על תקציבי ה-AI בממשל.",
-   "src": "Investing.com",
-   "sum": "הפנטגון מבקש 45 מיליארד דולר לחידוש מלאי התחמושת, במסגרת דחיפה של שר ההגנה להגדלת התקציב הביטחוני ל-1.5 טריליון דולר.",
+   "impact": "אונדס (ONDS) ומגזר הביטחון והתשתיות בישראל עשויים להיות מושפעים מהתפתחות המצב הביטחוני.",
+   "k": 2026120733,
+   "macro": "הסיכון הגיאופוליטי באזור מגביר את רגישות השווקים לאירועי ביטחון ולתנודתיות.",
+   "src": "The Jerusalem Post",
+   "sum": "צה״ל הכריז על כוננות גבוהה לקראת אפשרות של תקיפה איראנית, על רקע איום טילים.",
    "t": [
-    "PLTR"
+    "ONDS"
    ],
-   "title": "הפנטגון מבקש 45 מיליארד דולר לחידוש תחמושת, כשהגנרל הגסת׳ דוחף לתקציב של 1.5 טריליון דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdzlfTVFNaGRnSXltSlUxNGx0LU1PSGNBRTZvbWJsM255RHhDMkRNYnBiTm9DLUpwQ0IxTnVuQlI4MFByMEEwZkpmekRhYjFtU3RyX3JGeHJBcktIOUp6T1dWMWRFang2N1A2bkoxVjA5V0xQQld4YXkwUEFiaEt0cUZoOGYtem1rbXJMZGJBX2pxVHVhVkpXQThNOTFZVS0ySHN4c1dUVUZoc25wQjNseEZkWnZMZV9fQnl3dzNCcjM?oc=5",
+   "title": "צה״ל בכוננות גבוהה לתקיפה איראנית על רקע איום טילים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1teXJVR05iN2phMFl4R0c4X1dFWkQ5c3R3RGhkWDBjRVc1aVNmN0JhLVJycnN2VHJiUTFUQ0NoMy1OZThkRWd5c3B5X2ZIN1B3aGNoMFduLWZacFpMTXJEdHNfUm9waV9tZkVQTEh3?oc=5",
    "auto": true
   }
  ]
