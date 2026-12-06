@@ -177,6 +177,27 @@ class AsofDates(unittest.TestCase):
         self.assertEqual(len(ap.asof_dates("27.11")), 1)
 
 
+class SectorNowReplace(unittest.TestCase):
+    """auto_pages: 02.12.2026 פסקת 'השקלול כעת' נכתבה בלי </p> — וההחלפה נעצרה, הסקטורים קפאו מאז."""
+
+    def test_unclosed_previous_paragraph_is_replaced(self):
+        ap = load_module("auto_pages")
+        ov = "<p>רקע.</p><p><b>השקלול כעת.</b> ישן ישן"
+        out = ap.replace_now(ov, "<p><b>השקלול כעת.</b> חדש")
+        self.assertEqual(out, "<p>רקע.</p><p><b>השקלול כעת.</b> חדש</p>")
+
+    def test_closed_paragraph_and_following_text_kept(self):
+        ap = load_module("auto_pages")
+        ov = "<p>רקע.</p><p><b>השקלול כעת.</b> ישן</p><p>סוף.</p>"
+        out = ap.replace_now(ov, "<p><b>השקלול כעת.</b> חדש</p>")
+        self.assertEqual(out, "<p>רקע.</p><p><b>השקלול כעת.</b> חדש</p><p>סוף.</p>")
+
+    def test_backslash_safe(self):
+        ap = load_module("auto_pages")
+        out = ap.replace_now("<p><b>השקלול כעת.</b> x</p>", "<p><b>השקלול כעת.</b> a\\1 b</p>")
+        self.assertIn("a\\1 b", out)
+
+
 class StockRetryAndFallback(unittest.TestCase):
     """תקלה חולפת מתוקנת בניסיון חוזר; מניה שעדיין נכשלה — נשאר הערך התקין האחרון; תקלה כללית — הריצה נכשלת."""
 

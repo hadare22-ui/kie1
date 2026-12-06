@@ -286,6 +286,22 @@ def check(text, facts, old=""):
     return errs
 
 
+def close_p(text):
+    """פסקה שנפתחה ב-<p> ולא נסגרה (02.12.2026) — נסגרת, אחרת ההחלפה הבאה לא מוצאת אותה."""
+    if text and text.count("<p>") > text.count("</p>"):
+        text = text.rstrip() + "</p>"
+    return text
+
+
+def replace_now(overview, text):
+    """מחליף את פסקת 'השקלול כעת' — גם כשהקודמת לא נסגרה ב-</p> (אז היא נמשכת עד סוף הטקסט)."""
+    text = close_p(text)
+    pat = re.compile(r"<p><b>השקלול כעת\.?</b>[\s\S]*?(?:</p>|$)")
+    if pat.search(overview):
+        return pat.sub(lambda m: text, overview, count=1)
+    return overview + text
+
+
 def write(name, instructions, facts, old="", maxlen=1400):
     """מחזיר טקסט HTML מאומת, או None (והעמוד נשאר עם הטקסט הקודם)."""
     if not KEY:
@@ -313,6 +329,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
+        text = close_p(text)
         errs = check(text, facts, old)
         if not errs:
             LOG["written"].append(name)
@@ -488,7 +505,7 @@ def main():
         elif kind == "sector":
             for sec in S["sectors"]["list"]:
                 if sec["id"] == target[1]:
-                    sec["overview"] = re.sub(r"<p><b>השקלול כעת\.?</b>[\s\S]*?</p>", text.replace("\\", "\\\\"), sec["overview"], count=1)
+                    sec["overview"] = replace_now(sec["overview"], text)
             changed.add("sectors")
         elif kind == "credit_note":
             S["bonds"]["credit"]["note"] = H.unescape(re.sub(r"</?p>", "", text)).strip()
