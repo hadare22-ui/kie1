@@ -1502,6 +1502,7 @@ function valBlockIL(k) {
   var card = function (i, name, tone, txt) { var u = up(V.scen[i]); return '<div class="panel sc sc-' + tone + '"><div class="sc-h"><span class="pill ' + tone + '">' + name + '</span><b class="num">' + f(V.scen[i]) + '</b><span class="num ' + cls(u) + '">' + fmtP(u) + '</span></div>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</div>'; };
   var out = '<div class="panel"><h3>התרחישים שלנו מול יעדי האנליסטים</h3>' + valField(V, k) + '</div><div class="grid g3 scg">' + card(0, 'פסימי', 'neg', H.pess) + card(1, 'ריאלי', 'acc', H.base) + card(2, 'אופטימי', 'pos', H.opt) + '</div>' +
     '<p class="note">אחוז השינוי לעומת המחיר ' + (V.market === 'us' ? 'האחרון' : 'החי') + ' (' + f(px) + '). השווי מחושב בקוד מתחזיות הרווח של האנליסטים (נמוכה/ממוצעת/גבוהה) ומכפילי המתחרות; הנימוקים — מכתבות ומדוחות בתי ההשקעות.</p>';
+  out += valHow(V, f, sy);
   if (C && C.avg) {
     var gap = pct(V.scen[1], C.avg);
     out += '<div class="panel"><h3>מה האנליסטים חושבים</h3><div class="grid g4">' +
@@ -1516,16 +1517,30 @@ function valBlockIL(k) {
     notes.map(function (n) { var cur = C && C.usd ? '$' : sy; return '<tr><td><b>' + esc(n.house) + '</b></td><td>' + esc(rtHe(n.rating) || '—') + '</td><td class="num">' + (n.target != null ? N(n.target + ' ' + cur) + (n.prev != null && n.prev !== n.target ? ' <small class="was">(' + N(String(n.prev)) + ')</small>' : '') : '—') + '</td><td class="num">' + esc(n.date) + '</td><td>' + (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.thesis || 'למקור') + '</a>' : esc(n.thesis || '')) + '</td></tr>'; }).join('') +
     '</tbody></table></div>' + (C && C.usd ? '<p class="note">יעדי בתי ההשקעות לסימול בנאסד״ק, בדולרים.</p>' : '') + '</div>';
   
-  out += '<details class="panel vm"><summary><b>איך חושב כל תרחיש</b></summary><ul class="prose">' +
-    V.methods.map(function (m) { return '<li><b>' + esc(m.label) + ':</b> ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + '</li>'; }).join('') +
-    (V.g ? '<li>צמיחה שנתית ל-5 שנים: ' + V.g.map(function (x) { return (x * 100).toFixed(1) + '%'; }).join(' / ') + ' (פסימי/ריאלי/אופטימי), אחר כך דעיכה ל-2.5%</li>' : '') +
-    (V.pe_mult ? '<li>מכפיל רווח צפוי לפי תרחיש: ' + V.pe_mult.join(' / ') + (V.own_pe ? ' (המכפיל היום ' + V.own_pe + '; הריאלי — בין המכפיל של החברה לחציון המתחרות)' : '') + '</li>' : '') +
-    (V.coe ? '<li>מחיר ההון בתרחיש הריאלי: ' + (V.coe * 100).toFixed(1) + '% (±1% בתרחישים)</li>' : '') +
-    (V.roe ? '<li>תשואה צפויה על ההון: ' + V.roe.map(function (x) { return (x * 100).toFixed(1) + '%'; }).join(' / ') + '</li>' : '') +
-    (V.notes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
-    '<li>פסימי: תחזית הרווח הנמוכה ומכפיל נמוך; ריאלי: התחזית הממוצעת ומכפיל בין המכפיל של החברה היום לחציון המתחרות; אופטימי: התחזית הגבוהה ומכפיל המתחרות ברבעון העליון. היוון התזרים מוצג כבדיקה נוספת ואינו נכנס לממוצע.</li></ul></details>' +
-    '<p class="note">אינו המלצת השקעה.' + (VAL.generated ? ' חושב ' + rDate(VAL.generated) + '.' : '') + '</p>';
+  out += '<p class="note">אינו המלצת השקעה.' + (VAL.generated ? ' חושב ' + rDate(VAL.generated) + '.' : '') + '</p>';
   return out;
+}
+/* איך הגענו לשווי: נוסחה לכל תרחיש + השוואה למכפיל שהאנליסטים משלמים בפועל */
+function valHow(V, f, sy) {
+  var S = ['פסימי', 'ריאלי', 'אופטימי'], rows = '', txt = [], C = V.cons;
+  var pe = (V.methods || []).filter(function (m) { return m.kind === 'pe'; })[0], bk = (V.methods || []).filter(function (m) { return m.kind === 'bank'; })[0], an = (V.methods || []).filter(function (m) { return m.kind === 'an'; })[0];
+  if (pe && V.eps && V.pe_mult) {
+    rows = S.map(function (s, i) { return '<tr><td><b>' + s + '</b></td><td class="num">' + f(V.eps[i]) + '</td><td class="num">× ' + V.pe_mult[i] + '</td><td class="num"><b>' + f(pe.v[i]) + '</b></td></tr>'; }).join('');
+    rows = '<div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th class="num">רווח צפוי למניה (שנה הבאה)</th><th class="num">מכפיל רווח</th><th class="num">שווי למניה</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    txt.push('הרווח הצפוי לשנה הבאה הוא תחזית האנליסטים: הנמוכה בתרחיש הפסימי, הממוצעת בריאלי והגבוהה באופטימי (יאהו פייננס).');
+    if (V.own_pe) txt.push('המכפיל בתרחיש הריאלי (' + V.pe_mult[1] + ') הוא אמצע הדרך בין המכפיל שהשוק נותן היום למניה (' + V.own_pe + ') לבין חציון המתחרות — כך אנחנו מכבדים את הסיכון שהשוק כבר רואה, בלי להתעלם ממה שמשלמים על חברות דומות.');
+    if (V.peers && V.peers.length) txt.push('המתחרות להשוואה: ' + V.peers.map(function (p) { return esc(p[0]) + ' (' + p[1] + ')'; }).join(', ') + '.');
+    if (C && C.avg && V.eps[1] > 0) { var im = C.avg / V.eps[1]; txt.push('<b>ההבדל המרכזי מול האנליסטים:</b> היעד הממוצע שלהם (' + f(C.avg) + ') שקול לכ-' + im.toFixed(1) + ' פעמים הרווח הצפוי, לעומת ' + V.pe_mult[1] + ' בתרחיש הריאלי שלנו. ' + (im > V.pe_mult[1] * 1.1 ? 'כלומר הם מוכנים לשלם יותר על כל דולר רווח — בדרך כלל כי הם מצפים לצמיחה מהירה גם אחרי השנה הבאה.' : im < V.pe_mult[1] * 0.9 ? 'כלומר הם מתמחרים סיכון גבוה יותר ממה שמשתקף במכפילי המתחרות.' : 'כלומר אנחנו מתמחרים בערך כמוהם; ההבדל בתחזית הרווח.')); }
+  } else if (bk && V.bvps && V.roe) {
+    rows = '<div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th class="num">תשואה צפויה על ההון</th><th class="num">מחיר ההון</th><th class="num">שווי למניה</th></tr></thead><tbody>' + S.map(function (s, i) { return '<tr><td><b>' + s + '</b></td><td class="num">' + (V.roe[i] * 100).toFixed(1) + '%</td><td class="num">' + (V.coe3 ? (V.coe3[i] * 100).toFixed(1) + '%' : '—') + '</td><td class="num"><b>' + f(bk.v[i]) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+    txt.push('בבנק או בחברת ביטוח השווי נגזר מהיחס בין התשואה על ההון למחיר ההון: שווי = הון למניה (' + f(V.bvps) + ') × (תשואה − 2.5%) ÷ (מחיר הון − 2.5%). זו גם השיטה שבה בתי ההשקעות מעריכים בנקים (למשל BofA).');
+    txt.push('התשואה הצפויה = תחזית הרווח של האנליסטים לשנה הבאה חלקי ההון למניה.');
+  } else if (an) {
+    txt.push('לחברה אין רווח צפוי בשנה הקרובה, ולכן אין לה מכפיל רווח משמעותי. מכפיל מכירות בלבד נותן תוצאות קיצוניות כשההכנסות מכפילות את עצמן, ולכן התרחישים נשענים על טווח היעדים של בתי ההשקעות המזוהים: היעד הנמוך, הממוצע והגבוה.');
+  }
+  (V.methods || []).forEach(function (m) { if (m.kind === 'pb') txt.push('בדיקה מול מכפיל ההון של המתחרות: ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + ' (נכנס לממוצע).'); if (m.kind === 'eps_dcf') txt.push('בדיקה נוספת — היוון תזרים ל-10 שנים: ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + '. לא נכנס לממוצע כי הוא רגיש מאוד להנחות הצמיחה ולשיעור ההיוון.'); if (m.kind === 'nav') txt.push('שווי נכסי נטו (EPRA) לפי הדוח האחרון — השיטה המקובלת בנדל״ן מניב.'); });
+  if (!rows && !txt.length) return '';
+  return '<div class="panel"><h3>איך הגענו להערכה שלנו</h3>' + rows + '<ul class="prose">' + txt.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
 }
 function rtTxt(r) { return String(r).replace(/Strong Buy/gi, 'קנייה חזקה').replace(/Buy/gi, 'קנייה').replace(/Hold/gi, 'החזקה').replace(/Strong Sell/gi, 'מכירה חזקה').replace(/Sell/gi, 'מכירה').replace(/\s*\([^)]*\)/g, ''); }
 function vIlFull(c, k, s, lnk, pxSec) {

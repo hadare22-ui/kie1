@@ -12,6 +12,24 @@
   },
   "notes": [
    {
+    "house": "RBC Capital (Rishi Jaluria)",
+    "rating": "קנייה",
+    "target": 640.0,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (640 $).",
+    "url": "https://anachart.com/analyst/rishi-jaluria/"
+   },
+   {
+    "house": "TD Cowen (Derrick Wood)",
+    "rating": "קנייה",
+    "target": 650.0,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (650 $).",
+    "url": "https://anachart.com/analyst/derrick-wood/"
+   },
+   {
     "house": "Wells Fargo (Michael Turrin)",
     "rating": "Overweight",
     "target": 750,
@@ -64,6 +82,33 @@
     "date": "29.10.2026",
     "thesis": "היעד הנמוך ביותר מבין 21 הבתים שפרסמו באותו יום",
     "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "KeyBanc (Jackson Ader)",
+    "rating": "קנייה",
+    "target": 630.0,
+    "prev": 600.0,
+    "date": "28.10.2026",
+    "thesis": "העלאת יעד המחיר מ-600 $ ל-630 $.",
+    "url": "https://anachart.com/analyst/jackson-ader/"
+   },
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "קנייה",
+    "target": 650.0,
+    "prev": 550.0,
+    "date": "28.10.2026",
+    "thesis": "העלאת יעד המחיר מ-550 $ ל-650 $.",
+    "url": "https://anachart.com/analyst/gil-luria/"
+   },
+   {
+    "house": "Oppenheimer (Brian Schwartz)",
+    "rating": "קנייה",
+    "target": 625.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "אישור מחדש של יעד המחיר (625 $).",
+    "url": "https://anachart.com/analyst/brian-schwartz/"
    }
   ],
   "multiples": [],
@@ -116,6 +161,15 @@
    "url": "https://247wallst.com/investing/2026/12/01/prediction-alphabet-stock-could-be-one-of-2027s-biggest-ai-winners/"
   },
   "notes": [
+   {
+    "house": "UBS (Karl Keirstead)",
+    "rating": "החזקה",
+    "target": 320.0,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "העלאת יעד המחיר מ-150 $ ל-320 $.",
+    "url": "https://anachart.com/analyst/karl-keirstead/"
+   },
    {
     "house": "Pivotal Research (Jeffrey Wlodarczak)",
     "rating": "Buy",
@@ -178,6 +232,42 @@
     "date": "29.10.2026",
     "thesis": "הורדת דירוג מתשואת יתר לתשואה בשוק",
     "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Pivotal Research (Jeffrey Wlodarczak)",
+    "rating": "קנייה",
+    "target": 475.0,
+    "prev": 400.0,
+    "date": "28.10.2026",
+    "thesis": "העלאת יעד המחיר מ-400 $ ל-475 $.",
+    "url": "https://anachart.com/analyst/jeffrey-wlodarczak/"
+   },
+   {
+    "house": "JPMorgan (Doug Anmuth)",
+    "rating": "קנייה",
+    "target": 375.0,
+    "prev": 425.0,
+    "date": "28.10.2026",
+    "thesis": "הפחתת יעד המחיר מ-425 $ ל-375 $.",
+    "url": "https://anachart.com/analyst/doug-anmuth/"
+   },
+   {
+    "house": "TD Cowen (John Blackledge)",
+    "rating": "קנייה",
+    "target": 460.0,
+    "prev": 485.0,
+    "date": "28.10.2026",
+    "thesis": "הפחתת יעד המחיר מ-485 $ ל-460 $.",
+    "url": "https://anachart.com/analyst/john-blackledge/"
+   },
+   {
+    "house": "Citizens (Andrew Boone)",
+    "rating": "קנייה",
+    "target": 515.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "יעד מחיר 515 $.",
+    "url": "https://anachart.com/analyst/andrew-boone/"
    }
   ],
   "multiples": [],
@@ -235,6 +325,60 @@
   },
   "notes": [
    {
+    "house": "RBC Capital (Brad Erickson)",
+    "rating": "קנייה",
+    "target": 330.0,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "אישור מחדש של יעד המחיר (330 $).",
+    "url": "https://anachart.com/analyst/brad-erickson/"
+   },
+   {
+    "house": "Oppenheimer (Jason Helfstein)",
+    "rating": "קנייה",
+    "target": 310.0,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "יעד מחיר 310 $.",
+    "url": "https://anachart.com/analyst/jason-helfstein/"
+   },
+   {
+    "house": "BofA Securities (Justin Post)",
+    "rating": "קנייה",
+    "target": 317.0,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "יעד מחיר 317 $.",
+    "url": "https://anachart.com/analyst/justin-post/"
+   },
+   {
+    "house": "UBS (Karl Keirstead)",
+    "rating": "קנייה",
+    "target": 340.0,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "העלאת יעד המחיר מ-180 $ ל-340 $.",
+    "url": "https://anachart.com/analyst/karl-keirstead/"
+   },
+   {
+    "house": "Bernstein (Mark Shmulik)",
+    "rating": "קנייה",
+    "target": 320.0,
+    "prev": null,
+    "date": "05.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (320 $).",
+    "url": "https://anachart.com/analyst/mark-shmulik/"
+   },
+   {
+    "house": "Phillip Securities",
+    "rating": "Buy (שדרוג מ-Accumulate)",
+    "target": 330,
+    "prev": 320,
+    "date": "02.11.2026",
+    "thesis": "שדרוג אחרי החולשה, מצבירה לקנייה; המניה קפצה כ-5%",
+    "url": "https://247wallst.com/investing/2026/11/02/amazon-climbs-5-as-upgrade-fuels-post-earnings-rebound-on-aws-strength/"
+   },
+   {
     "house": "MoffettNathanson",
     "rating": null,
     "target": 357,
@@ -269,15 +413,6 @@
     "date": "30.10.2026",
     "thesis": "AWS חלשה מעט מהצפוי; השקעות גבוהות ותזרים חופשי שלילי מתקזזים מול תחזית חזקה ל-AWS ב-2027-2028",
     "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
-   },
-   {
-    "house": "Phillip Securities",
-    "rating": "Buy (שדרוג מ-Accumulate)",
-    "target": 330,
-    "prev": 320,
-    "date": "02.11.2026",
-    "thesis": "שדרוג אחרי החולשה, מצבירה לקנייה; המניה קפצה כ-5%",
-    "url": "https://247wallst.com/investing/2026/11/02/amazon-climbs-5-as-upgrade-fuels-post-earnings-rebound-on-aws-strength/"
    },
    {
     "house": "BofA",
@@ -415,6 +550,51 @@
     "date": "23.11.2026",
     "thesis": "חזרה על תשואת יתר; היעד אינו ודאי (200 $, 225 $ או 250 $ בשלוש כתבות); לפי TradingKey \"שווי הוגן 300 $\", אך היעד נשאר עד לבהירות בחקירות",
     "url": "https://www.investing.com/news/analyst-ratings/wedbush-reiterates-nvidia-stock-rating-after-ceo-reinstatement-93CH-5046165"
+   },
+   {
+    "house": "StoneX (Cody Acree)",
+    "rating": "החזקה",
+    "target": 270.0,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "יעד מחיר 270 $.",
+    "url": "https://anachart.com/analyst/cody-acree/"
+   },
+   {
+    "house": "Rosenblatt (Kevin Cassidy)",
+    "rating": "קנייה",
+    "target": 300.0,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (300 $).",
+    "url": "https://anachart.com/analyst/kevin-cassidy/"
+   },
+   {
+    "house": "Bernstein (Stacy Rasgon)",
+    "rating": "החזקה",
+    "target": 200.0,
+    "prev": null,
+    "date": "22.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (200 $).",
+    "url": "https://anachart.com/analyst/stacy-rasgon/"
+   },
+   {
+    "house": "Melius Research (Ben Reitzes)",
+    "rating": "החזקה",
+    "target": 220.0,
+    "prev": 185.0,
+    "date": "22.11.2026",
+    "thesis": "העלאת יעד המחיר מ-185 $ ל-220 $.",
+    "url": "https://anachart.com/analyst/ben-reitzes/"
+   },
+   {
+    "house": "Needham (Quinn Bolton)",
+    "rating": "קנייה",
+    "target": 200.0,
+    "prev": null,
+    "date": "22.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (200 $).",
+    "url": "https://anachart.com/analyst/quinn-bolton/"
    }
   ],
   "multiples": [],
@@ -508,6 +688,33 @@
   },
   "notes": [
    {
+    "house": "Mizuho (Vijay Rakesh)",
+    "rating": "קנייה",
+    "target": 475.0,
+    "prev": 530.0,
+    "date": "01.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-530 $ ל-475 $.",
+    "url": "https://anachart.com/analyst/vijay-rakesh/"
+   },
+   {
+    "house": "Goldman Sachs (James Schneider)",
+    "rating": "קנייה",
+    "target": 460.0,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "יעד מחיר 460 $.",
+    "url": "https://anachart.com/analyst/james-schneider/"
+   },
+   {
+    "house": "TD Cowen (Joshua Buchalter)",
+    "rating": "קנייה",
+    "target": 425.0,
+    "prev": 475.0,
+    "date": "15.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-475 $ ל-425 $.",
+    "url": "https://anachart.com/analyst/joshua-buchalter/"
+   },
+   {
     "house": "Rothschild & Co Redburn",
     "rating": "Neutral (הורדה מ-Buy)",
     "target": 398,
@@ -515,6 +722,24 @@
     "date": "13.11.2026",
     "thesis": "צמיחת הבינה המלאכותית תלויה ביכולת של Anthropic ו-OpenAI לממן את עצמן; הפוטנציאל אמיתי אך \"לא יתממש מהר\"",
     "url": "https://www.tikr.com/blog/broadcom-sinks-7-as-rothschild-redburn-downgrade-slashes-target-to-398-unlikely-to-occur-quickly"
+   },
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "החזקה",
+    "target": 400.0,
+    "prev": 350.0,
+    "date": "26.10.2026",
+    "thesis": "העלאת יעד המחיר מ-350 $ ל-400 $.",
+    "url": "https://anachart.com/analyst/gil-luria/"
+   },
+   {
+    "house": "Rosenblatt (Sajal Dogra)",
+    "rating": "קנייה",
+    "target": 600.0,
+    "prev": null,
+    "date": "26.10.2026",
+    "thesis": "אישור מחדש של יעד המחיר (600 $).",
+    "url": "https://anachart.com/analyst/sajal-dogra/"
    }
   ],
   "multiples": [],
@@ -580,6 +805,51 @@
     "date": "19.11.2026",
     "thesis": "הירידה של 27% משיא אוקטובר מוגזמת כי הערכות הרווח עלו; 600 $ הם כ-20 מונים על הרווח למניה ב-2028",
     "url": "https://www.tikr.com/blog/susquehannas-600-target-says-tsmcs-selloff-went-too-far"
+   },
+   {
+    "house": "Bernstein (Mark Li)",
+    "rating": "קנייה",
+    "target": 600.0,
+    "prev": 554.0,
+    "date": "04.11.2026",
+    "thesis": "העלאת יעד המחיר מ-554 $ ל-600 $.",
+    "url": "https://anachart.com/analyst/mark-li/"
+   },
+   {
+    "house": "Barclays (Simon Coles)",
+    "rating": "קנייה",
+    "target": 670.0,
+    "prev": 665.0,
+    "date": "16.10.2026",
+    "thesis": "העלאת יעד המחיר מ-665 $ ל-670 $.",
+    "url": "https://anachart.com/analyst/simon-coles/"
+   },
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "קנייה",
+    "target": 500.0,
+    "prev": null,
+    "date": "16.10.2026",
+    "thesis": "אישור מחדש של יעד המחיר (500 $).",
+    "url": "https://anachart.com/analyst/gil-luria/"
+   },
+   {
+    "house": "Stifel (Sahej Singh)",
+    "rating": "קנייה",
+    "target": 520.0,
+    "prev": 515.0,
+    "date": "16.10.2026",
+    "thesis": "העלאת יעד המחיר מ-515 $ ל-520 $.",
+    "url": "https://anachart.com/analyst/sahej-singh/"
+   },
+   {
+    "house": "Needham (Charles Shi)",
+    "rating": "קנייה",
+    "target": 560.0,
+    "prev": 530.0,
+    "date": "15.10.2026",
+    "thesis": "העלאת יעד המחיר מ-530 $ ל-560 $.",
+    "url": "https://anachart.com/analyst/charles-shi/"
    }
   ],
   "multiples": [
@@ -641,6 +911,24 @@
   },
   "notes": [
    {
+    "house": "Baird (Tristan Gerra)",
+    "rating": "קנייה",
+    "target": 300.0,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (300 $).",
+    "url": "https://anachart.com/analyst/tristan-gerra/"
+   },
+   {
+    "house": "BofA Securities (Vivek Arya)",
+    "rating": "מכירה",
+    "target": 170.0,
+    "prev": 180.0,
+    "date": "10.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-180 $ ל-170 $.",
+    "url": "https://anachart.com/analyst/vivek-arya/"
+   },
+   {
     "house": "Rosenblatt (Sajal Dogra)",
     "rating": "Buy",
     "target": 205,
@@ -657,6 +945,33 @@
     "date": "05.11.2026",
     "thesis": "מרכזי הנתונים יצאו לשנת הכספים 2026 בקצב שנתי של כ-8 מיליארד דולר; לחץ מרווחים והאטה אפשרית בסלולר; האספקה, ולא הביקוש, מגבילה את יעד 5 מיליארד הדולר ב-2027",
     "url": "https://www.benzinga.com/node/62942989"
+   },
+   {
+    "house": "Susquehanna (Christopher Rolland)",
+    "rating": "החזקה",
+    "target": 165.0,
+    "prev": 185.0,
+    "date": "04.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-185 $ ל-165 $.",
+    "url": "https://anachart.com/analyst/christopher-rolland/"
+   },
+   {
+    "house": "Rosenblatt (Sajal Dogra)",
+    "rating": "קנייה",
+    "target": 205.0,
+    "prev": 235.0,
+    "date": "04.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-235 $ ל-205 $.",
+    "url": "https://anachart.com/analyst/sajal-dogra/"
+   },
+   {
+    "house": "Barclays (Tom O'Malley)",
+    "rating": "מכירה",
+    "target": 150.0,
+    "prev": 245.0,
+    "date": "04.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-245 $ ל-150 $.",
+    "url": "https://anachart.com/analyst/tom-omalley/"
    }
   ],
   "multiples": [
@@ -743,6 +1058,42 @@
     "date": "02.12.2026",
     "thesis": "יעדי הסינרגיה בעסקת Lumentum אגרסיביים מדי",
     "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
+   },
+   {
+    "house": "UBS (Timothy Arcuri)",
+    "rating": "קנייה",
+    "target": 210.0,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-350 $ ל-210 $.",
+    "url": "https://anachart.com/analyst/timothy-arcuri/"
+   },
+   {
+    "house": "Rosenblatt (Sajal Dogra)",
+    "rating": "קנייה",
+    "target": 250.0,
+    "prev": 300.0,
+    "date": "01.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-300 $ ל-250 $.",
+    "url": "https://anachart.com/analyst/sajal-dogra/"
+   },
+   {
+    "house": "Wells Fargo (Joe Quatrochi)",
+    "rating": "קנייה",
+    "target": 220.0,
+    "prev": 285.0,
+    "date": "01.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-285 $ ל-220 $.",
+    "url": "https://anachart.com/analyst/joe-quatrochi/"
+   },
+   {
+    "house": "Piper Sandler (David O'Connor)",
+    "rating": "קנייה",
+    "target": 245.0,
+    "prev": 400.0,
+    "date": "01.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-400 $ ל-245 $.",
+    "url": "https://anachart.com/analyst/david-oconnor/"
    }
   ],
   "multiples": [
@@ -786,6 +1137,33 @@
   },
   "notes": [
    {
+    "house": "Wedbush (Moshe Katri)",
+    "rating": "קנייה",
+    "target": 276.0,
+    "prev": null,
+    "date": "24.11.2026",
+    "thesis": "העלאת יעד המחיר מ-160 $ ל-276 $.",
+    "url": "https://anachart.com/analyst/moshe-katri/"
+   },
+   {
+    "house": "Bernstein (Mark Newman)",
+    "rating": "החזקה",
+    "target": 250.0,
+    "prev": 280.0,
+    "date": "16.11.2026",
+    "thesis": "הפחתת יעד המחיר מ-280 $ ל-250 $.",
+    "url": "https://anachart.com/analyst/mark-newman/"
+   },
+   {
+    "house": "DBS Bank (Sachin Mittal)",
+    "rating": "קנייה",
+    "target": 290.0,
+    "prev": null,
+    "date": "26.10.2026",
+    "thesis": "העלאת יעד המחיר מ-180 $ ל-290 $.",
+    "url": "https://anachart.com/analyst/sachin-mittal/"
+   },
+   {
     "house": "Jefferies (Brent Thill)",
     "rating": "Buy",
     "target": 280,
@@ -820,6 +1198,24 @@
     "date": "22.10.2026",
     "thesis": "שווי הוגן; צפי לצמיחה אורגנית של כ-7% בשנה בתוכנה ב-5 השנים הקרובות, ויעד דו-ספרתי ארוך טווח ידרוש רכישות",
     "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+   },
+   {
+    "house": "Stifel (David Grossman)",
+    "rating": "קנייה",
+    "target": 260.0,
+    "prev": 235.0,
+    "date": "21.10.2026",
+    "thesis": "העלאת יעד המחיר מ-235 $ ל-260 $.",
+    "url": "https://anachart.com/analyst/david-grossman/"
+   },
+   {
+    "house": "Baird (Rob Oliver)",
+    "rating": "החזקה",
+    "target": 260.0,
+    "prev": 230.0,
+    "date": "21.10.2026",
+    "thesis": "העלאת יעד המחיר מ-230 $ ל-260 $.",
+    "url": "https://anachart.com/analyst/rob-oliver/"
    }
   ],
   "multiples": [],
@@ -895,6 +1291,51 @@
     "date": "03.11.2026",
     "thesis": "צמיחה של 2% בלבד ביתרת העסקאות מאז רבעון 2 ו-RPO שטוח; היעד, 130 $, נמוך מהמחיר; הועלה מ-90 $",
     "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
+   },
+   {
+    "house": "Barclays (Anthony Valentini)",
+    "rating": "קנייה",
+    "target": 273.0,
+    "prev": 265.0,
+    "date": "03.11.2026",
+    "thesis": "העלאת יעד המחיר מ-265 $ ל-273 $.",
+    "url": "https://anachart.com/analyst/anthony-valentini/"
+   },
+   {
+    "house": "Piper Sandler (Clarke Jeffries)",
+    "rating": "קנייה",
+    "target": 235.0,
+    "prev": 231.0,
+    "date": "02.11.2026",
+    "thesis": "העלאת יעד המחיר מ-231 $ ל-235 $.",
+    "url": "https://anachart.com/analyst/clarke-jeffries/"
+   },
+   {
+    "house": "Morgan Stanley (Sanjit Singh)",
+    "rating": "החזקה",
+    "target": 233.0,
+    "prev": 205.0,
+    "date": "02.11.2026",
+    "thesis": "העלאת יעד המחיר מ-205 $ ל-233 $.",
+    "url": "https://anachart.com/analyst/sanjit-singh/"
+   },
+   {
+    "house": "D.A. Davidson (Gil Luria)",
+    "rating": "קנייה",
+    "target": 250.0,
+    "prev": null,
+    "date": "02.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (250 $).",
+    "url": "https://anachart.com/analyst/gil-luria/"
+   },
+   {
+    "house": "Rosenblatt (John Mcpeake)",
+    "rating": "קנייה",
+    "target": 260.0,
+    "prev": null,
+    "date": "02.11.2026",
+    "thesis": "אישור מחדש של יעד המחיר (260 $).",
+    "url": "https://anachart.com/analyst/john-mcpeake/"
    }
   ],
   "multiples": [],
@@ -944,13 +1385,22 @@
   },
   "notes": [
    {
-    "house": "Bernstein (Sunaina Ocalan)",
+    "house": "Morgan Stanley (David Arcaro)",
     "rating": "Buy",
-    "target": 293,
-    "prev": 296,
-    "date": "17.11.2026",
-    "thesis": "שמרה על המלצת קנייה; היעד הופחת מעט, מ-296 $ ל-293 $",
+    "target": 393,
+    "prev": 391,
+    "date": "23.11.2026",
+    "thesis": "היעד הגבוה ביותר בנתוני TipRanks; הועלה מ-391 $ ל-393 $",
     "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
+    "house": "Barclays (Nicholas Campanella)",
+    "rating": "קנייה",
+    "target": 371.0,
+    "prev": 345.0,
+    "date": "20.11.2026",
+    "thesis": "היעד נשען על צמיחה צפויה של כ-25% ברווח למניה ב-2028 ביחס ל-2027, ועל עסקאות שמתחילות לתרום מ-2028. הסיכונים: פרויקטים שעוד לא מניבים הכנסות (הרחבת Google, הפעלה מחדש של Crane) וחוב גבוה. בסיס: כ-22 מכפיל על רווח למניה מנורמל 2028 של 16.73 $ (חישוב של TIKR)",
+    "url": "https://www.tikr.com/blog/45-upside-for-constellation-energy-barclays-thinks-so-and-heres-how"
    },
    {
     "house": "Barclays (Nicholas Campanella)",
@@ -971,6 +1421,15 @@
     "url": "https://www.tipranks.com/stocks/CEG/forecast"
    },
    {
+    "house": "Bernstein (Sunaina Ocalan)",
+    "rating": "Buy",
+    "target": 293,
+    "prev": 296,
+    "date": "17.11.2026",
+    "thesis": "שמרה על המלצת קנייה; היעד הופחת מעט, מ-296 $ ל-293 $",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+   },
+   {
     "house": "BMO Capital",
     "rating": "Outperform",
     "target": 335,
@@ -980,12 +1439,12 @@
     "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
    },
    {
-    "house": "Morgan Stanley (David Arcaro)",
+    "house": "Wells Fargo (Shahriar Pourreza)",
     "rating": "Buy",
-    "target": 393,
-    "prev": 391,
-    "date": "23.11.2026",
-    "thesis": "היעד הגבוה ביותר בנתוני TipRanks; הועלה מ-391 $ ל-393 $",
+    "target": 352,
+    "prev": 362,
+    "date": "28.10.2026",
+    "thesis": "היעד הופחת מ-362 $ ל-352 $",
     "url": "https://www.tipranks.com/stocks/CEG/forecast"
    },
    {
@@ -995,15 +1454,6 @@
     "prev": 368,
     "date": "27.10.2026",
     "thesis": "היעד הועלה מ-368 $ ל-374 $",
-    "url": "https://www.tipranks.com/stocks/CEG/forecast"
-   },
-   {
-    "house": "Wells Fargo (Shahriar Pourreza)",
-    "rating": "Buy",
-    "target": 352,
-    "prev": 362,
-    "date": "28.10.2026",
-    "thesis": "היעד הופחת מ-362 $ ל-352 $",
     "url": "https://www.tipranks.com/stocks/CEG/forecast"
    },
    {
@@ -1081,6 +1531,24 @@
   },
   "notes": [
    {
+    "house": "Jefferies (Stephen Volkmann)",
+    "rating": "Hold",
+    "target": 210,
+    "prev": 265,
+    "date": "04.12.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-265 $ ל-210 $",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "BMO Capital (Daniel DiCicco)",
+    "rating": "Buy",
+    "target": 279,
+    "prev": 331,
+    "date": "03.12.2026",
+    "thesis": "היעד קוצץ מ-331 $ ל-279 $ תוך שמירה על המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
     "house": "Bernstein (Varun Govindaraj)",
     "rating": "Outperform/Buy",
     "target": 376,
@@ -1108,22 +1576,13 @@
     "url": "https://www.tikr.com/blog/could-vertiv-actually-climb-116-or-is-bernstein-totally-wrong"
    },
    {
-    "house": "BMO Capital (Daniel DiCicco)",
-    "rating": "Buy",
-    "target": 279,
-    "prev": 331,
-    "date": "03.12.2026",
-    "thesis": "היעד קוצץ מ-331 $ ל-279 $ תוך שמירה על המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/vrt/forecast"
-   },
-   {
-    "house": "Jefferies (Stephen Volkmann)",
-    "rating": "Hold",
-    "target": 210,
-    "prev": 265,
-    "date": "04.12.2026",
-    "thesis": "המלצת החזקה; היעד קוצץ מ-265 $ ל-210 $",
-    "url": "https://www.tipranks.com/stocks/vrt/forecast"
+    "house": "Evercore ISI (Amit Daryanani)",
+    "rating": "קנייה",
+    "target": 275.0,
+    "prev": 325.0,
+    "date": "23.11.2026",
+    "thesis": "הבנק הוריד את היעד לאחר ירידה חדה במניה בעקבות החשש מהאטה בבניית מרכזי נתונים, אך שמר על המלצה חיובית נוכח הדוחות החזקים: מכירות הרבעון עלו ב-61% וההזמנות האורגניות יותר מהוכפלו. בסיס: כ-22 מכפיל על רווח למניה 2028 של 12.63 $ (חישוב של TIKR)",
+    "url": "https://www.tikr.com/blog/vertiv-lost-11-in-a-month-evercore-cut-its-target-but-still-sees-58-upside"
    },
    {
     "house": "J.P. Morgan (Julian Mitchell)",
@@ -1135,6 +1594,24 @@
     "url": "https://www.tipranks.com/stocks/vrt/forecast"
    },
    {
+    "house": "JPMorgan",
+    "rating": "החזקה",
+    "target": 240.0,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "JPMorgan חידשה סיקור בדירוג החזקה ויעד 240 $.",
+    "url": "https://www.tikr.com/blog/vertiv-lost-11-in-a-month-evercore-cut-its-target-but-still-sees-58-upside"
+   },
+   {
+    "house": "Barclays (Julian Mitchell)",
+    "rating": "החזקה",
+    "target": 240.0,
+    "prev": null,
+    "date": "10.11.2026",
+    "thesis": "היעד עודכן מ-412 $ ל-240 $.",
+    "url": "https://anachart.com/stock/VRT"
+   },
+   {
     "house": "GLJ Research (Gordon Johnson)",
     "rating": "Sell",
     "target": 187,
@@ -1144,6 +1621,15 @@
     "url": "https://www.tipranks.com/stocks/vrt/forecast"
    },
    {
+    "house": "GLJ Research (Gordon Johnson)",
+    "rating": "מכירה",
+    "target": 187.0,
+    "prev": 188.0,
+    "date": "01.11.2026",
+    "thesis": "היעד עודכן מ-188 $ ל-187 $.",
+    "url": "https://anachart.com/stock/VRT"
+   },
+   {
     "house": "Citi (Andrew Kaplowitz)",
     "rating": "Buy",
     "target": 362,
@@ -1151,6 +1637,15 @@
     "date": "29.10.2026",
     "thesis": "היעד הועלה מ-358 $ ל-362 $ אחרי רבעון 3",
     "url": "https://www.tipranks.com/stocks/vrt/forecast"
+   },
+   {
+    "house": "Oppenheimer (Noah Kaye)",
+    "rating": "קנייה",
+    "target": 325.0,
+    "prev": 353.0,
+    "date": "28.10.2026",
+    "thesis": "היעד עודכן מ-353 $ ל-325 $.",
+    "url": "https://anachart.com/stock/VRT"
    }
   ],
   "multiples": [
@@ -1208,22 +1703,13 @@
   },
   "notes": [
    {
-    "house": "UBS (Manav Gupta)",
-    "rating": "Buy",
-    "target": 350,
+    "house": "Bernstein (Sunaina Ocalan)",
+    "rating": "Hold",
+    "target": 306,
     "prev": null,
-    "date": "30.11.2026",
-    "thesis": "רגולציה על מרכזי נתונים דווקא מחזקת את הטיעון לחשמל באתר הלקוח; ירידות הן הזדמנות קנייה כי אין סימן לביטולי הזמנות",
-    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
-   },
-   {
-    "house": "Evercore ISI (Nicholas Amicucci)",
-    "rating": "Buy",
-    "target": 350,
-    "prev": null,
-    "date": "26.10.2026",
-    "thesis": "הביקוש לחשמל יישאר מעל ההיצע; הרחבת הייצור היא \"הדיון המרכזי\" (MarketWatch, 30.11.2026, מצטטת הערה מהשבוע הקודם)",
-    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
+    "date": "02.12.2026",
+    "thesis": "המלצת החזקה ויעד 306 $",
+    "url": "https://www.tipranks.com/stocks/BE/forecast"
    },
    {
     "house": "Morgan Stanley (David Arcaro)",
@@ -1235,22 +1721,31 @@
     "url": "https://www.tipranks.com/stocks/BE/forecast"
    },
    {
-    "house": "RBC Capital (Chris Dendrinos)",
-    "rating": "Buy",
-    "target": 335,
-    "prev": null,
-    "date": "09.11.2026",
-    "thesis": "אישרה המלצת קנייה ויעד 335 $",
+    "house": "Jefferies (Julien Dumoulin Smith)",
+    "rating": "Hold",
+    "target": 227,
+    "prev": 242,
+    "date": "01.12.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-242 $ ל-227 $",
     "url": "https://www.tipranks.com/stocks/BE/forecast"
    },
    {
-    "house": "Bernstein (Sunaina Ocalan)",
-    "rating": "Hold",
-    "target": 306,
+    "house": "UBS (Manav Gupta)",
+    "rating": "Buy",
+    "target": 350,
     "prev": null,
-    "date": "02.12.2026",
-    "thesis": "המלצת החזקה ויעד 306 $",
-    "url": "https://www.tipranks.com/stocks/BE/forecast"
+    "date": "30.11.2026",
+    "thesis": "רגולציה על מרכזי נתונים דווקא מחזקת את הטיעון לחשמל באתר הלקוח; ירידות הן הזדמנות קנייה כי אין סימן לביטולי הזמנות",
+    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
+   },
+   {
+    "house": "Jefferies (Julien Dumoulin-Smith)",
+    "rating": "החזקה",
+    "target": 227.0,
+    "prev": 264.0,
+    "date": "30.11.2026",
+    "thesis": "היעד עודכן מ-264 $ ל-227 $.",
+    "url": "https://anachart.com/stock/BE"
    },
    {
     "house": "BMO Capital (Ameet Thakkar)",
@@ -1262,13 +1757,49 @@
     "url": "https://www.tikr.com/blog/bloom-energy-keeps-sliding-why-bmo-sees-37-upside-anyway"
    },
    {
-    "house": "Jefferies (Julien Dumoulin Smith)",
-    "rating": "Hold",
-    "target": 227,
-    "prev": 242,
-    "date": "01.12.2026",
-    "thesis": "המלצת החזקה; היעד קוצץ מ-242 $ ל-227 $",
+    "house": "RBC Capital (Chris Dendrinos)",
+    "rating": "Buy",
+    "target": 335,
+    "prev": null,
+    "date": "09.11.2026",
+    "thesis": "אישרה המלצת קנייה ויעד 335 $",
     "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "RBC Capital (Chris Dendrinos)",
+    "rating": "קנייה",
+    "target": 335.0,
+    "prev": null,
+    "date": "08.11.2026",
+    "thesis": "RBC מותירה את היעד ללא שינוי ורואה בהתנגדות למרכזי נתונים יתרון לייצור חשמל במקום. הסיכונים: תזרים חופשי שלילי וחשיפה של 97% מההכנסות לארה\"ב. בסיס: כ-69 מכפיל על רווחים קדימה (חישוב של TIKR)",
+    "url": "https://www.tikr.com/blog/bloom-energy-sank-on-midterm-fears-why-rbc-sees-68-upside"
+   },
+   {
+    "house": "Barclays (Christine Cho)",
+    "rating": "החזקה",
+    "target": 289.0,
+    "prev": 316.0,
+    "date": "02.11.2026",
+    "thesis": "היעד עודכן מ-316 $ ל-289 $.",
+    "url": "https://anachart.com/stock/BE"
+   },
+   {
+    "house": "Citigroup (Vikram Bagri)",
+    "rating": "החזקה",
+    "target": 284.0,
+    "prev": 281.0,
+    "date": "28.10.2026",
+    "thesis": "היעד הועלה מ-281 $ ל-284 $.",
+    "url": "https://anachart.com/stock/BE"
+   },
+   {
+    "house": "Evercore ISI (Nicholas Amicucci)",
+    "rating": "Buy",
+    "target": 350,
+    "prev": null,
+    "date": "26.10.2026",
+    "thesis": "הביקוש לחשמל יישאר מעל ההיצע; הרחבת הייצור היא \"הדיון המרכזי\" (MarketWatch, 30.11.2026, מצטטת הערה מהשבוע הקודם)",
+    "url": "https://www.morningstar.com/news/marketwatch/2026113046/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says"
    },
    {
     "house": "Wells Fargo (Praneeth Satish)",
@@ -1278,6 +1809,15 @@
     "date": "26.10.2026",
     "thesis": "המלצת החזקה; היעד הנמוך בטבלת TipRanks (הועלה מ-176 $ ל-182 $)",
     "url": "https://www.tipranks.com/stocks/BE/forecast"
+   },
+   {
+    "house": "Wells Fargo (Praneeth Satish)",
+    "rating": "החזקה",
+    "target": 182.0,
+    "prev": 176.0,
+    "date": "25.10.2026",
+    "thesis": "היעד הועלה מ-176 $ ל-182 $.",
+    "url": "https://anachart.com/stock/BE"
    }
   ],
   "multiples": [
@@ -1349,6 +1889,69 @@
   },
   "notes": [
    {
+    "house": "Bernstein (Mark Li)",
+    "rating": "Buy",
+    "target": 1300,
+    "prev": null,
+    "date": "03.12.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Goldman Sachs (James Schneider)",
+    "rating": "Buy (שדרוג מ-Neutral)",
+    "target": 1100,
+    "prev": 1250,
+    "date": "03.12.2026",
+    "thesis": "שדרוג אחרי הירידה; אספקת DRAM הדוקה לאורך 2027, 2028 הסיכון המרכזי; יעד 1,100 $ הוא כ-5.4 מונים על הרווח למניה ב-2028 (TipRanks מתארך ל-04.12.2026)",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "house": "Goldman Sachs (James Schneider)",
+    "rating": "החזקה",
+    "target": 1100.0,
+    "prev": 1250.0,
+    "date": "02.12.2026",
+    "thesis": "הפחתת יעד המחיר מ-1,250 $ ל-1,100 $.",
+    "url": "https://anachart.com/analyst/james-schneider/"
+   },
+   {
+    "house": "UBS (Timothy Arcuri)",
+    "rating": "Buy",
+    "target": 1100,
+    "prev": 1625,
+    "date": "25.11.2026",
+    "thesis": "היעד קוצץ מ-1,625 $ ל-1,100 $ תוך שמירה על קנייה",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "house": "Exane BNP Paribas (Karl Ackerman)",
+    "rating": "Neutral/Hold (הורדת דירוג)",
+    "target": 775,
+    "prev": 1700,
+    "date": "24.11.2026",
+    "thesis": "הורדת דירוג וחיתוך יעד מ-1,700 $ ל-775 $; היעד הנמוך ביותר",
+    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
+   },
+   {
+    "house": "RBC Capital (Srini Pajjuri)",
+    "rating": "Buy",
+    "target": 1500,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/mu/forecast"
+   },
+   {
+    "house": "Wedbush (Matt Bryson)",
+    "rating": "קנייה",
+    "target": 1400.0,
+    "prev": null,
+    "date": "22.10.2026",
+    "thesis": "אישור מחדש של יעד המחיר (1,400 $).",
+    "url": "https://anachart.com/analyst/matt-bryson/"
+   },
+   {
     "house": "D.A. Davidson (Gil Luria)",
     "rating": "Buy",
     "target": 3000,
@@ -1374,51 +1977,6 @@
     "date": "21.10.2026",
     "thesis": "אישרה המלצת קנייה",
     "url": "https://www.tipranks.com/stocks/mu/forecast"
-   },
-   {
-    "house": "RBC Capital (Srini Pajjuri)",
-    "rating": "Buy",
-    "target": 1500,
-    "prev": null,
-    "date": "17.11.2026",
-    "thesis": "אישרה המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/mu/forecast"
-   },
-   {
-    "house": "Bernstein (Mark Li)",
-    "rating": "Buy",
-    "target": 1300,
-    "prev": null,
-    "date": "03.12.2026",
-    "thesis": "אישרה המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/mu/forecast"
-   },
-   {
-    "house": "Goldman Sachs (James Schneider)",
-    "rating": "Buy (שדרוג מ-Neutral)",
-    "target": 1100,
-    "prev": 1250,
-    "date": "03.12.2026",
-    "thesis": "שדרוג אחרי הירידה; אספקת DRAM הדוקה לאורך 2027, 2028 הסיכון המרכזי; יעד 1,100 $ הוא כ-5.4 מונים על הרווח למניה ב-2028 (TipRanks מתארך ל-04.12.2026)",
-    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
-   },
-   {
-    "house": "UBS (Timothy Arcuri)",
-    "rating": "Buy",
-    "target": 1100,
-    "prev": 1625,
-    "date": "25.11.2026",
-    "thesis": "היעד קוצץ מ-1,625 $ ל-1,100 $ תוך שמירה על קנייה",
-    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
-   },
-   {
-    "house": "Exane BNP Paribas (Karl Ackerman)",
-    "rating": "Neutral/Hold (הורדת דירוג)",
-    "target": 775,
-    "prev": 1700,
-    "date": "24.11.2026",
-    "thesis": "הורדת דירוג וחיתוך יעד מ-1,700 $ ל-775 $; היעד הנמוך ביותר",
-    "url": "https://www.tikr.com/blog/micron-has-slid-since-its-june-high-why-goldman-sachs-finally-sees-45-upside"
    }
   ],
   "multiples": [
@@ -1486,12 +2044,12 @@
   },
   "notes": [
    {
-    "house": "Bernstein (Varun Govindaraj)",
+    "house": "Goldman Sachs (James Schneider)",
     "rating": "Buy",
-    "target": 375,
-    "prev": null,
-    "date": "16.11.2026",
-    "thesis": "היעד הגבוה ביותר",
+    "target": 180,
+    "prev": 250,
+    "date": "03.12.2026",
+    "thesis": "היעד קוצץ מ-250 $ ל-180 $",
     "url": "https://www.tipranks.com/stocks/sndk/forecast"
    },
    {
@@ -1504,24 +2062,6 @@
     "url": "https://www.tikr.com/blog/220-upside-for-sandisk-rosenblatt-thinks-so-and-heres-how"
    },
    {
-    "house": "Barclays (Thomas O'Malley)",
-    "rating": "Buy",
-    "target": 288,
-    "prev": null,
-    "date": "25.11.2026",
-    "thesis": "אישרה המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/sndk/forecast"
-   },
-   {
-    "house": "Cantor Fitzgerald (C J Muse)",
-    "rating": "Buy",
-    "target": 275,
-    "prev": 362.5,
-    "date": "29.10.2026",
-    "thesis": "היעד קוצץ מ-362.5 $ ל-275 $",
-    "url": "https://www.tipranks.com/stocks/sndk/forecast"
-   },
-   {
     "house": "Morgan Stanley (Joseph Moore)",
     "rating": "Buy",
     "target": 218,
@@ -1531,12 +2071,12 @@
     "url": "https://www.tipranks.com/stocks/sndk/forecast"
    },
    {
-    "house": "Goldman Sachs (James Schneider)",
+    "house": "Barclays (Thomas O'Malley)",
     "rating": "Buy",
-    "target": 180,
-    "prev": 250,
-    "date": "03.12.2026",
-    "thesis": "היעד קוצץ מ-250 $ ל-180 $",
+    "target": 288,
+    "prev": null,
+    "date": "25.11.2026",
+    "thesis": "אישרה המלצת קנייה",
     "url": "https://www.tipranks.com/stocks/sndk/forecast"
    },
    {
@@ -1549,12 +2089,30 @@
     "url": "https://www.tipranks.com/stocks/sndk/forecast"
    },
    {
+    "house": "Bernstein (Varun Govindaraj)",
+    "rating": "Buy",
+    "target": 375,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "היעד הגבוה ביותר",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
     "house": "Wells Fargo (Joseph Quatrochi)",
     "rating": "Hold",
     "target": 162.5,
     "prev": 193.75,
     "date": "30.10.2026",
     "thesis": "המלצת החזקה; היעד הנמוך ביותר, קוצץ מ-193.75 $ ל-162.5 $",
+    "url": "https://www.tipranks.com/stocks/sndk/forecast"
+   },
+   {
+    "house": "Cantor Fitzgerald (C J Muse)",
+    "rating": "Buy",
+    "target": 275,
+    "prev": 362.5,
+    "date": "29.10.2026",
+    "thesis": "היעד קוצץ מ-362.5 $ ל-275 $",
     "url": "https://www.tipranks.com/stocks/sndk/forecast"
    }
   ],
@@ -1614,33 +2172,6 @@
   },
   "notes": [
    {
-    "house": "Citi (Peter Christiansen)",
-    "rating": "Buy",
-    "target": 30,
-    "prev": null,
-    "date": "27.10.2026",
-    "thesis": "היעד הגבוה ביותר",
-    "url": "https://www.tipranks.com/stocks/sofi/forecast"
-   },
-   {
-    "house": "Scotiabank (Lance Jessurun)",
-    "rating": "Sector Outperform",
-    "target": 26,
-    "prev": 25,
-    "date": "09.11.2026",
-    "thesis": "אישרה המלצה; היעד הועלה מ-25 $ ל-26 $ ב-28.10.2026; הרווח למניה ב-2027 הוא רצפה (אין צורך בגיוס הון); כ-31 מונים על הרווח",
-    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
-   },
-   {
-    "house": "Needham (Kyle Peterson)",
-    "rating": "Buy",
-    "target": 24,
-    "prev": null,
-    "date": "28.10.2026",
-    "thesis": "אישרה המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/sofi/forecast"
-   },
-   {
     "house": "UBS (Timothy Chiodo)",
     "rating": "Hold",
     "target": 22,
@@ -1668,6 +2199,24 @@
     "url": "https://www.tipranks.com/stocks/sofi/forecast"
    },
    {
+    "house": "Scotiabank (Lance Jessurun)",
+    "rating": "Sector Outperform",
+    "target": 26,
+    "prev": 25,
+    "date": "09.11.2026",
+    "thesis": "אישרה המלצה; היעד הועלה מ-25 $ ל-26 $ ב-28.10.2026; הרווח למניה ב-2027 הוא רצפה (אין צורך בגיוס הון); כ-31 מונים על הרווח",
+    "url": "https://www.tikr.com/blog/could-sofi-actually-climb-59-or-is-scotiabank-totally-wrong"
+   },
+   {
+    "house": "Needham (Kyle Peterson)",
+    "rating": "Buy",
+    "target": 24,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
     "house": "KBW (Tim Switzer)",
     "rating": "Sell",
     "target": 16,
@@ -1683,6 +2232,15 @@
     "prev": null,
     "date": "28.10.2026",
     "thesis": "המלצת מכירה; היעד הנמוך (עם KBW)",
+    "url": "https://www.tipranks.com/stocks/sofi/forecast"
+   },
+   {
+    "house": "Citi (Peter Christiansen)",
+    "rating": "Buy",
+    "target": 30,
+    "prev": null,
+    "date": "27.10.2026",
+    "thesis": "היעד הגבוה ביותר",
     "url": "https://www.tipranks.com/stocks/sofi/forecast"
    }
   ],
@@ -1756,33 +2314,6 @@
     "url": "https://www.tipranks.com/stocks/hood/forecast"
    },
    {
-    "house": "Cantor Fitzgerald (Ramsey El Assal)",
-    "rating": "Buy",
-    "target": 120,
-    "prev": 150,
-    "date": "02.11.2026",
-    "thesis": "היעד קוצץ מ-150 $ ל-120 $",
-    "url": "https://www.tipranks.com/stocks/hood/forecast"
-   },
-   {
-    "house": "Barclays (Benjamin Budish)",
-    "rating": "Buy",
-    "target": 115,
-    "prev": null,
-    "date": "12.11.2026",
-    "thesis": "אישרה המלצת קנייה",
-    "url": "https://www.tipranks.com/stocks/hood/forecast"
-   },
-   {
-    "house": "Evercore ISI (Adam Frisch)",
-    "rating": "Buy",
-    "target": 100,
-    "prev": 130,
-    "date": "17.11.2026",
-    "thesis": "היעד קוצץ מ-130 $ ל-100 $",
-    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
-   },
-   {
     "house": "Goldman Sachs (James Yaro)",
     "rating": "Buy",
     "target": 98,
@@ -1801,15 +2332,6 @@
     "url": "https://www.tipranks.com/stocks/hood/forecast"
    },
    {
-    "house": "KBW (Christopher Allen)",
-    "rating": "Hold",
-    "target": 105,
-    "prev": 115,
-    "date": "29.10.2026",
-    "thesis": "המלצת החזקה; היעד קוצץ מ-115 $ ל-105 $",
-    "url": "https://www.tipranks.com/stocks/hood/forecast"
-   },
-   {
     "house": "Wedbush (Moshe Katri)",
     "rating": "Outperform",
     "target": 80,
@@ -1817,6 +2339,51 @@
     "date": "24.11.2026",
     "thesis": "תחילת כיסוי; היעד הנמוך ביותר, כ-19 מונים על הרווח למניה ב-2028; הנימוק: כלי הונאה, נתונים ותגמולים",
     "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   },
+   {
+    "house": "Evercore ISI (Adam Frisch)",
+    "rating": "Buy",
+    "target": 100,
+    "prev": 130,
+    "date": "17.11.2026",
+    "thesis": "היעד קוצץ מ-130 $ ל-100 $",
+    "url": "https://www.tikr.com/blog/robinhood-is-down-56-from-its-high-wall-street-still-sees-126"
+   },
+   {
+    "house": "Goldman Sachs (James Yaro)",
+    "rating": "קנייה",
+    "target": 115.0,
+    "prev": 128.0,
+    "date": "13.11.2026",
+    "thesis": "היעד הופחת פעמיים (מ-145 $ ל-128 $ ואז ל-115 $); הסיכונים: צניחת הקריפטו, צמיחה מואטת ורגולציה על שוקי חיזוי. המנוע: צמיחה ברווח ושוק החיזוי Rothera.",
+    "url": "https://www.tikr.com/blog/robinhood-has-slumped-for-a-year-why-goldman-sachs-sees-41-upside-after-two-target-cuts"
+   },
+   {
+    "house": "Barclays (Benjamin Budish)",
+    "rating": "Buy",
+    "target": 115,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "אישרה המלצת קנייה",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Cantor Fitzgerald (Ramsey El Assal)",
+    "rating": "Buy",
+    "target": 120,
+    "prev": 150,
+    "date": "02.11.2026",
+    "thesis": "היעד קוצץ מ-150 $ ל-120 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "KBW (Christopher Allen)",
+    "rating": "Hold",
+    "target": 105,
+    "prev": 115,
+    "date": "29.10.2026",
+    "thesis": "המלצת החזקה; היעד קוצץ מ-115 $ ל-105 $",
+    "url": "https://www.tipranks.com/stocks/hood/forecast"
    }
   ],
   "multiples": [
@@ -1875,6 +2442,51 @@
   },
   "notes": [
    {
+    "house": "Wedbush (Ygal Arounian) / Yorkville Ives & Co (Dan Ives)",
+    "rating": "Buy",
+    "target": 120,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "Wedbush 120 $ (02.12.2026) ו-Yorkville Ives 120 $ (פתיחה, 01.12.2026) - מקום נוסף לצמיחה",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "Canaccord Genuity (David Hynes)",
+    "rating": "Buy",
+    "target": 135,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "פתיחת כיסוי בקנייה (StockAnalysis מציג \"אישור\" ללא יעד קודם)",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "Baird (Robert Oliver)",
+    "rating": "Buy / Outperform",
+    "target": 125,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "פתיחת כיסוי: מנהיגות בארגונים וצמיחה באימוץ הבינה המלאכותית, לצד סיכון ליעילות החישוב",
+    "url": "https://stockanalysis.com/stocks/ant/forecast/"
+   },
+   {
+    "house": "CLSA (Bhavtosh Vajpayee)",
+    "rating": "Hold",
+    "target": 105,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "צמיחה מהירה מקוזזת בטווח רחב של תרחישי רווחיות",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+   },
+   {
+    "house": "HSBC",
+    "rating": "Hold",
+    "target": 90,
+    "prev": null,
+    "date": "01.12.2026",
+    "thesis": "עלות החישוב היא ההוצאה המרכזית: כ-59.8% מההכנסות ב-2026, ויורדת ל-51.6% ב-2031; היעד הנמוך ביותר בין השמות שאומתו",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+   },
+   {
     "house": "Melius Research (Ben Reitzes)",
     "rating": "Buy",
     "target": 155,
@@ -1902,15 +2514,6 @@
     "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
    },
    {
-    "house": "Canaccord Genuity (David Hynes)",
-    "rating": "Buy",
-    "target": 135,
-    "prev": null,
-    "date": "01.12.2026",
-    "thesis": "פתיחת כיסוי בקנייה (StockAnalysis מציג \"אישור\" ללא יעד קודם)",
-    "url": "https://stockanalysis.com/stocks/ant/forecast/"
-   },
-   {
     "house": "Citizens",
     "rating": "Outperform",
     "target": 125,
@@ -1920,40 +2523,13 @@
     "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
    },
    {
-    "house": "Baird (Robert Oliver)",
-    "rating": "Buy / Outperform",
-    "target": 125,
+    "house": "New Street Research",
+    "rating": "קנייה",
+    "target": 105.0,
     "prev": null,
-    "date": "01.12.2026",
-    "thesis": "פתיחת כיסוי: מנהיגות בארגונים וצמיחה באימוץ הבינה המלאכותית, לצד סיכון ליעילות החישוב",
-    "url": "https://stockanalysis.com/stocks/ant/forecast/"
-   },
-   {
-    "house": "Wedbush (Ygal Arounian) / Yorkville Ives & Co (Dan Ives)",
-    "rating": "Buy",
-    "target": 120,
-    "prev": null,
-    "date": "02.12.2026",
-    "thesis": "Wedbush 120 $ (02.12.2026) ו-Yorkville Ives 120 $ (פתיחה, 01.12.2026) - מקום נוסף לצמיחה",
-    "url": "https://stockanalysis.com/stocks/ant/forecast/"
-   },
-   {
-    "house": "CLSA (Bhavtosh Vajpayee)",
-    "rating": "Hold",
-    "target": 105,
-    "prev": null,
-    "date": "01.12.2026",
-    "thesis": "צמיחה מהירה מקוזזת בטווח רחב של תרחישי רווחיות",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
-   },
-   {
-    "house": "HSBC",
-    "rating": "Hold",
-    "target": 90,
-    "prev": null,
-    "date": "01.12.2026",
-    "thesis": "עלות החישוב היא ההוצאה המרכזית: כ-59.8% מההכנסות ב-2026, ויורדת ל-51.6% ב-2031; היעד הנמוך ביותר בין השמות שאומתו",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-splits-anthropic-ant-000000577.html"
+    "date": "17.11.2026",
+    "thesis": "התחלת סיקור לפני ההנפקה; נימוקים לא פורסמו.",
+    "url": "https://www.roic.ai/news/new-street-initiates-anthropic-at-buy-calls-ipo-a-generational-opportunity-11-17-2026"
    }
   ],
   "multiples": [
@@ -2051,6 +2627,15 @@
     "url": "https://www.tikr.com/blog/rosenblatts-160-target-says-coreweaves-selloff-went-too-far"
    },
    {
+    "house": "Rosenblatt (John Mcpeake)",
+    "rating": "קנייה",
+    "target": 160.0,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "היעד נותר ללא שינוי.",
+    "url": "https://anachart.com/stock/CRWV"
+   },
+   {
     "house": "Evercore ISI (Amit Daryanani)",
     "rating": "Outperform / Buy",
     "target": 80,
@@ -2069,22 +2654,31 @@
     "url": "https://www.tipranks.com/stocks/crwv/forecast"
    },
    {
-    "house": "Bernstein (Madison Rezaei)",
-    "rating": "Sell / Underperform",
-    "target": 54,
-    "prev": null,
-    "date": "19.11.2026",
-    "thesis": "דירוג מכירה והיעד הנמוך ברשימה, 54 $",
-    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+    "house": "Evercore ISI (Amit Daryanani)",
+    "rating": "קנייה",
+    "target": 80.0,
+    "prev": 100.0,
+    "date": "23.11.2026",
+    "thesis": "היעד הופחת לאחר תיקון חד במניות תשתית ה-AI; התזה נשענת על צמיחת הכנסות (2026: 13.0–13.3 מיליארד $). הסיכונים: חוב של 46.9 מיליארד $ והוצאות ריבית גבוהות ביחס לרווח התפעולי. בסיס: כ-1.0 מכפיל מכירות 2028 (חישוב של TIKR)",
+    "url": "https://www.tikr.com/blog/evercore-cut-its-coreweave-target-to-80-from-100-it-still-sees-88-upside"
    },
    {
-    "house": "Stifel (Ruben Roy)",
-    "rating": "Hold",
-    "target": 60,
-    "prev": 120,
-    "date": "11.11.2026",
-    "thesis": "הורדה חדה מ-120 $ ל-60 $ למרות העלאת התחזית: הוצאות ריבית נטו של 846 מיליון דולר ברבעון מול רווח תפעולי של 207 מיליון דולר, ודילול",
-    "url": "https://www.tikr.com/blog/stifel-just-cut-its-coreweave-target-from-120-to-60-even-after-a-raised-outlook"
+    "house": "Freedom Capital Markets (Paul Meeks)",
+    "rating": "קנייה",
+    "target": 151.0,
+    "prev": null,
+    "date": "22.11.2026",
+    "thesis": "היעד נותר ללא שינוי.",
+    "url": "https://anachart.com/stock/CRWV"
+   },
+   {
+    "house": "Citizens (Greg Miller)",
+    "rating": "קנייה",
+    "target": 180.0,
+    "prev": null,
+    "date": "22.11.2026",
+    "thesis": "היעד נותר ללא שינוי.",
+    "url": "https://anachart.com/stock/CRWV"
    },
    {
     "house": "Citizens JMP (Greg Miller)",
@@ -2093,6 +2687,15 @@
     "prev": null,
     "date": "20.11.2026",
     "thesis": "היעד הגבוה בין השמות שאומתו (לפי TipRanks)",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Bernstein (Madison Rezaei)",
+    "rating": "Sell / Underperform",
+    "target": 54,
+    "prev": null,
+    "date": "19.11.2026",
+    "thesis": "דירוג מכירה והיעד הנמוך ברשימה, 54 $",
     "url": "https://www.tipranks.com/stocks/crwv/forecast"
    },
    {
@@ -2105,6 +2708,15 @@
     "url": "https://www.tipranks.com/stocks/crwv/forecast"
    },
    {
+    "house": "Stifel (Ruben Roy)",
+    "rating": "Hold",
+    "target": 60,
+    "prev": 120,
+    "date": "11.11.2026",
+    "thesis": "הורדה חדה מ-120 $ ל-60 $ למרות העלאת התחזית: הוצאות ריבית נטו של 846 מיליון דולר ברבעון מול רווח תפעולי של 207 מיליון דולר, ודילול",
+    "url": "https://www.tikr.com/blog/stifel-just-cut-its-coreweave-target-from-120-to-60-even-after-a-raised-outlook"
+   },
+   {
     "house": "Jefferies (Brent Thill)",
     "rating": "Buy",
     "target": 90,
@@ -2112,6 +2724,15 @@
     "date": "11.11.2026",
     "thesis": "הורידה את מחיר היעד מ-150 $ ל-90 $ אחרי דוחות רבעון 3",
     "url": "https://www.tipranks.com/stocks/crwv/forecast"
+   },
+   {
+    "house": "Argus Research (Jim Kelleher)",
+    "rating": "קנייה",
+    "target": 100.0,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "היעד עודכן מ-200 $ ל-100 $.",
+    "url": "https://anachart.com/stock/CRWV"
    }
   ],
   "multiples": [
@@ -2205,6 +2826,15 @@
     "url": "https://stockanalysis.com/stocks/nbis/forecast/"
    },
    {
+    "house": "Citi (Tyler Radke)",
+    "rating": "Buy",
+    "target": 215,
+    "prev": 265,
+    "date": "16.11.2026",
+    "thesis": "Citi סבורה שנביוס מוכרת את כל הקיבולת שהיא מעלה, ולכן הצמיחה תלויה במהירות הבנייה; עיכובים באתרי צד שלישי דחפו קיבולת ל-2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-cut-nebius-target-215-173218180.html"
+   },
+   {
     "house": "Northland Securities (Nehal Chokshi)",
     "rating": "Buy",
     "target": 380,
@@ -2220,33 +2850,6 @@
     "prev": 355,
     "date": "13.11.2026",
     "thesis": "הורידה את מחיר היעד מ-355 $ ל-245 $ אחרי רבעון 3",
-    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
-   },
-   {
-    "house": "Citi (Tyler Radke)",
-    "rating": "Buy",
-    "target": 215,
-    "prev": 265,
-    "date": "16.11.2026",
-    "thesis": "Citi סבורה שנביוס מוכרת את כל הקיבולת שהיא מעלה, ולכן הצמיחה תלויה במהירות הבנייה; עיכובים באתרי צד שלישי דחפו קיבולת ל-2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-cut-nebius-target-215-173218180.html"
-   },
-   {
-    "house": "Baird (Robert Oliver)",
-    "rating": "Buy",
-    "target": 200,
-    "prev": 340,
-    "date": "12.11.2026",
-    "thesis": "הורידה את מחיר היעד מ-340 $ ל-200 $ (−41%) אחרי רבעון 3",
-    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
-   },
-   {
-    "house": "Bank of America (Tal Liani)",
-    "rating": "Buy",
-    "target": 265,
-    "prev": 310,
-    "date": "12.11.2026",
-    "thesis": "הורידה את מחיר היעד מ-310 $ ל-265 $ אחרי רבעון 3",
     "url": "https://www.tipranks.com/stocks/NBIS/forecast"
    },
    {
@@ -2266,6 +2869,33 @@
     "date": "13.11.2026",
     "thesis": "הורדה מ-250 $ ל-125 $ (−50%) ודירוג החזקה אחרי רבעון 3",
     "url": "https://www.marketbeat.com/instant-alerts/analyst-nebius-group-nasdaq-nbis-price-target-cut-to-12500-by-analysts-at-da-davidson-2026-11-13/"
+   },
+   {
+    "house": "Rosenblatt Securities",
+    "rating": "קנייה",
+    "target": 304.0,
+    "prev": null,
+    "date": "13.11.2026",
+    "thesis": "היעד מבוסס על מודל היוון תזרימים ל-10 שנים, בהנחת צמיחת הכנסות של 98% בשנה עד 2030. הסיכונים: עיכובים באתרים, השקעות הון גבוהות ותזרים חופשי שלילי. בסיס: DCF ל-10 שנים",
+    "url": "https://www.tikr.com/blog/could-nebius-actually-climb-136-or-is-rosenblatt-totally-wrong"
+   },
+   {
+    "house": "Baird (Robert Oliver)",
+    "rating": "Buy",
+    "target": 200,
+    "prev": 340,
+    "date": "12.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-340 $ ל-200 $ (−41%) אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
+   },
+   {
+    "house": "Bank of America (Tal Liani)",
+    "rating": "Buy",
+    "target": 265,
+    "prev": 310,
+    "date": "12.11.2026",
+    "thesis": "הורידה את מחיר היעד מ-310 $ ל-265 $ אחרי רבעון 3",
+    "url": "https://www.tipranks.com/stocks/NBIS/forecast"
    }
   ],
   "multiples": [
@@ -2341,6 +2971,24 @@
   },
   "notes": [
    {
+    "house": "Yorkville Ives & Co (Dan Ives)",
+    "rating": "Hold",
+    "target": 6,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "פתיחת כיסוי בהחזקה; היעד הנמוך ביותר",
+    "url": "https://www.tipranks.com/stocks/onds/forecast"
+   },
+   {
+    "house": "Stifel (Jonathan Siegmann)",
+    "rating": "Buy",
+    "target": 15,
+    "prev": 18,
+    "date": "16.11.2026",
+    "thesis": "קיצוץ מ-18 $ ל-15 $ (16.11.2026)",
+    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
+   },
+   {
     "house": "H.C. Wainwright (Amit Dayal)",
     "rating": "Buy",
     "target": 25,
@@ -2368,15 +3016,6 @@
     "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
    },
    {
-    "house": "Stifel (Jonathan Siegmann)",
-    "rating": "Buy",
-    "target": 15,
-    "prev": 18,
-    "date": "16.11.2026",
-    "thesis": "קיצוץ מ-18 $ ל-15 $ (16.11.2026)",
-    "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
-   },
-   {
     "house": "Needham (Austin Bohlig)",
     "rating": "Buy",
     "target": 14,
@@ -2384,15 +3023,6 @@
     "date": "13.11.2026",
     "thesis": "קיצוץ מ-19 $ ל-14 $ על רקע מכפילים נמוכים יותר אצל העמיתים",
     "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/"
-   },
-   {
-    "house": "Lake Street (Max Michaelis)",
-    "rating": "Buy",
-    "target": 14,
-    "prev": 19,
-    "date": "12.11.2026",
-    "thesis": "קיצוץ מ-19 $ ל-14 $ אחרי רבעון 3 (12.11.2026)",
-    "url": "https://www.tipranks.com/stocks/onds/forecast"
    },
    {
     "house": "Northland Securities (Michael Latimore)",
@@ -2413,12 +3043,21 @@
     "url": "https://www.marketbeat.com/instant-alerts/price-ondas-nasdaq-onds-stock-price-down-25-whats-next-2026-12-04/"
    },
    {
-    "house": "Yorkville Ives & Co (Dan Ives)",
-    "rating": "Hold",
-    "target": 6,
-    "prev": null,
-    "date": "02.12.2026",
-    "thesis": "פתיחת כיסוי בהחזקה; היעד הנמוך ביותר",
+    "house": "Lake Street (Maxwell Michaelis)",
+    "rating": "קנייה",
+    "target": 14.0,
+    "prev": 19.0,
+    "date": "13.11.2026",
+    "thesis": "היעד עודכן מ-19 $ ל-14 $.",
+    "url": "https://anachart.com/stock/ONDS"
+   },
+   {
+    "house": "Lake Street (Max Michaelis)",
+    "rating": "Buy",
+    "target": 14,
+    "prev": 19,
+    "date": "12.11.2026",
+    "thesis": "קיצוץ מ-19 $ ל-14 $ אחרי רבעון 3 (12.11.2026)",
     "url": "https://www.tipranks.com/stocks/onds/forecast"
    }
   ],
@@ -3101,22 +3740,13 @@
   },
   "notes": [
    {
-    "house": "Bank of America (Ronald Epstein)",
-    "rating": "Buy",
-    "target": 960,
-    "prev": null,
-    "date": "26.08.2026",
-    "thesis": "הבית היחיד בקנייה; היעד הגבוה ביותר, בדולרים",
-    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
-   },
-   {
-    "house": "J.P. Morgan (Seth Seifman)",
-    "rating": "Hold",
-    "target": 885,
-    "prev": 950,
-    "date": "19.08.2026",
-    "thesis": "הורדת יעד מ-950 $ ל-885 $",
-    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+    "house": "JPMorgan (Seth Seifman)",
+    "rating": "החזקה",
+    "target": 900.0,
+    "prev": 885.0,
+    "date": "18.11.2026",
+    "thesis": "היעד הועלה מ-885 $ ל-900 $.",
+    "url": "https://anachart.com/stock/ESLT"
    },
    {
     "house": "Morgan Stanley (Kristine Liwag)",
@@ -3134,6 +3764,24 @@
     "prev": 880,
     "date": "05.10.2026",
     "thesis": "הורדת יעד מ-880 $ ל-790 $",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "Bank of America (Ronald Epstein)",
+    "rating": "Buy",
+    "target": 960,
+    "prev": null,
+    "date": "26.08.2026",
+    "thesis": "הבית היחיד בקנייה; היעד הגבוה ביותר, בדולרים",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "J.P. Morgan (Seth Seifman)",
+    "rating": "Hold",
+    "target": 885,
+    "prev": 950,
+    "date": "19.08.2026",
+    "thesis": "הורדת יעד מ-950 $ ל-885 $",
     "url": "https://stockanalysis.com/stocks/eslt/forecast/"
    }
   ],
@@ -3175,6 +3823,15 @@
   },
   "notes": [
    {
+    "house": "Morgan Stanley (Elizabeth Porter)",
+    "rating": "Hold",
+    "target": 115,
+    "prev": 111,
+    "date": "23.11.2026",
+    "thesis": "משקל שווה; היעד הנמוך ביותר בקבוצה (StockAnalysis: מ-111 $ ל-115 $ ב-05.11.2026)",
+    "url": "https://www.tipranks.com/stocks/NICE/forecast"
+   },
+   {
     "house": "Citizens JMP (Patrick Walravens)",
     "rating": "Buy",
     "target": 158,
@@ -3184,39 +3841,12 @@
     "url": "https://www.tipranks.com/stocks/NICE/forecast"
    },
    {
-    "house": "Oppenheimer (Timothy Horan)",
-    "rating": "Buy",
-    "target": 150,
-    "prev": null,
-    "date": "30.09.2026",
-    "thesis": "שדרוג לקנייה לפני הדוח; לא עודכן בנתונים שנמצאו",
-    "url": "https://stockanalysis.com/stocks/nice/ratings/"
-   },
-   {
-    "house": "D.A. Davidson (Clark Wright)",
-    "rating": "Buy",
-    "target": 140,
-    "prev": 115,
-    "date": "28.09.2026",
-    "thesis": "העלאת יעד מ-115 $ ל-140 $ לפני הדוח",
-    "url": "https://stockanalysis.com/stocks/nice/ratings/"
-   },
-   {
     "house": "RBC Capital (Rishi Jaluria)",
     "rating": "Buy",
     "target": 130,
     "prev": 145,
     "date": "05.11.2026",
     "thesis": "הורדת יעד מ-145 $ ל-130 $ (תאריך 05.11.2026 לפי StockAnalysis)",
-    "url": "https://stockanalysis.com/stocks/nice/ratings/"
-   },
-   {
-    "house": "Yorkville Ives & Co (Daniel Ives)",
-    "rating": "Hold",
-    "target": 125,
-    "prev": null,
-    "date": "07.10.2026",
-    "thesis": "פתיחת כיסוי בהחזקה (TipRanks מתארך ל-06.10.2026)",
     "url": "https://stockanalysis.com/stocks/nice/ratings/"
    },
    {
@@ -3229,13 +3859,76 @@
     "url": "https://www.tipranks.com/stocks/NICE/forecast"
    },
    {
-    "house": "Morgan Stanley (Elizabeth Porter)",
+    "house": "Citizens (Patrick Walravens)",
+    "rating": "קנייה",
+    "target": 158.0,
+    "prev": 170.0,
+    "date": "04.11.2026",
+    "thesis": "היעד עודכן מ-170 $ ל-158 $.",
+    "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "Mizuho (Siti Panigrahi)",
+    "rating": "קנייה",
+    "target": 120.0,
+    "prev": 150.0,
+    "date": "04.11.2026",
+    "thesis": "היעד עודכן מ-150 $ ל-120 $.",
+    "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "RBC Capital (Rishi Jaluria)",
+    "rating": "קנייה",
+    "target": 130.0,
+    "prev": 145.0,
+    "date": "04.11.2026",
+    "thesis": "היעד עודכן מ-145 $ ל-130 $.",
+    "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "Yorkville Ives & Co (Daniel Ives)",
     "rating": "Hold",
-    "target": 115,
-    "prev": 111,
-    "date": "23.11.2026",
-    "thesis": "משקל שווה; היעד הנמוך ביותר בקבוצה (StockAnalysis: מ-111 $ ל-115 $ ב-05.11.2026)",
-    "url": "https://www.tipranks.com/stocks/NICE/forecast"
+    "target": 125,
+    "prev": null,
+    "date": "07.10.2026",
+    "thesis": "פתיחת כיסוי בהחזקה (TipRanks מתארך ל-06.10.2026)",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "Yorkville Ives (Daniel Ives)",
+    "rating": "החזקה",
+    "target": 125.0,
+    "prev": 100.0,
+    "date": "06.10.2026",
+    "thesis": "היעד הועלה מ-100 $ ל-125 $.",
+    "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "Oppenheimer (Timothy Horan)",
+    "rating": "Buy",
+    "target": 150,
+    "prev": null,
+    "date": "30.09.2026",
+    "thesis": "שדרוג לקנייה לפני הדוח; לא עודכן בנתונים שנמצאו",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "Oppenheimer (Timothy Horan)",
+    "rating": "החזקה",
+    "target": 150.0,
+    "prev": null,
+    "date": "29.09.2026",
+    "thesis": "היעד עודכן מ-300 $ ל-150 $.",
+    "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "D.A. Davidson (Clark Wright)",
+    "rating": "Buy",
+    "target": 140,
+    "prev": 115,
+    "date": "28.09.2026",
+    "thesis": "העלאת יעד מ-115 $ ל-140 $ לפני הדוח",
+    "url": "https://stockanalysis.com/stocks/nice/ratings/"
    }
   ],
   "multiples": [],
@@ -3284,38 +3977,11 @@
   },
   "notes": [
    {
-    "house": "TD Cowen (Joseph Thome)",
-    "rating": "Buy",
-    "target": 57,
-    "prev": null,
-    "date": "12.11.2026",
-    "thesis": "היעד הגבוה בקבוצה",
-    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
-   },
-   {
     "house": "Piper Sandler (David Amsellem)",
     "rating": "Buy",
     "target": 56,
     "prev": null,
     "date": "02.12.2026",
-    "thesis": "אישרה מחדש את היעד",
-    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
-   },
-   {
-    "house": "Goldman Sachs (Matthew Dellatorre)",
-    "rating": "Buy",
-    "target": 55,
-    "prev": 50,
-    "date": "04.11.2026",
-    "thesis": "העלאה אחרי דוחות רבעון 3, מ-50 $ ל-55 $",
-    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
-   },
-   {
-    "house": "H.C. Wainwright (Douglas Tsao)",
-    "rating": "Buy",
-    "target": 54,
-    "prev": null,
-    "date": "17.11.2026",
     "thesis": "אישרה מחדש את היעד",
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
    },
@@ -3338,6 +4004,42 @@
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
    },
    {
+    "house": "H.C. Wainwright (Douglas Tsao)",
+    "rating": "Buy",
+    "target": 54,
+    "prev": null,
+    "date": "17.11.2026",
+    "thesis": "אישרה מחדש את היעד",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "HC Wainwright (Douglas Tsao)",
+    "rating": "קנייה",
+    "target": 54.0,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "היעד נותר ללא שינוי.",
+    "url": "https://anachart.com/stock/TEVA"
+   },
+   {
+    "house": "Argus Research (Jasper Hellweg)",
+    "rating": "קנייה",
+    "target": 50.0,
+    "prev": null,
+    "date": "16.11.2026",
+    "thesis": "יעד של 50 $.",
+    "url": "https://anachart.com/stock/TEVA"
+   },
+   {
+    "house": "TD Cowen (Joseph Thome)",
+    "rating": "Buy",
+    "target": 57,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "היעד הגבוה בקבוצה",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
     "house": "Bank of America (Jason Gerberry)",
     "rating": "Buy",
     "target": 48,
@@ -3347,12 +4049,30 @@
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
    },
    {
-    "house": "Leader Capital Markets (Sabina Levi)",
+    "house": "BofA Securities (Jason Gerberry)",
+    "rating": "קנייה",
+    "target": 48.0,
+    "prev": 42.0,
+    "date": "11.11.2026",
+    "thesis": "היעד הועלה מ-42 $ ל-48 $.",
+    "url": "https://anachart.com/stock/TEVA"
+   },
+   {
+    "house": "Piper Sandler (David Amsellem)",
+    "rating": "קנייה",
+    "target": 56.0,
+    "prev": 44.0,
+    "date": "11.11.2026",
+    "thesis": "היעד הועלה מ-44 $ ל-56 $.",
+    "url": "https://anachart.com/stock/TEVA"
+   },
+   {
+    "house": "Goldman Sachs (Matthew Dellatorre)",
     "rating": "Buy",
-    "target": 47.01,
-    "prev": null,
-    "date": "12.10.2026",
-    "thesis": "הבית הישראלי; יעד לפי TipRanks (StockAnalysis מציג 50 $ ב-13.10.2026)",
+    "target": 55,
+    "prev": 50,
+    "date": "04.11.2026",
+    "thesis": "העלאה אחרי דוחות רבעון 3, מ-50 $ ל-55 $",
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
    },
    {
@@ -3362,6 +4082,15 @@
     "prev": null,
     "date": "04.11.2026",
     "thesis": "היעד הנמוך בקבוצה",
+    "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "Leader Capital Markets (Sabina Levi)",
+    "rating": "Buy",
+    "target": 47.01,
+    "prev": null,
+    "date": "12.10.2026",
+    "thesis": "הבית הישראלי; יעד לפי TipRanks (StockAnalysis מציג 50 $ ב-13.10.2026)",
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
    }
   ],
@@ -3476,15 +4205,6 @@
   },
   "notes": [
    {
-    "house": "Rosenblatt (Kevin Cassidy)",
-    "rating": "Buy",
-    "target": 400,
-    "prev": 320,
-    "date": "28.10.2026",
-    "thesis": "היעד הגבוה; הועלה מ-320 $ אחרי רבעון 3; כ-9 מונים על הרווח הצפוי; מפעלים חדשים לוקחים 3-5 שנים",
-    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
-   },
-   {
     "house": "Barclays (Simon Coles)",
     "rating": "Buy",
     "target": 300,
@@ -3494,21 +4214,30 @@
     "url": "https://www.tipranks.com/stocks/skhy/forecast"
    },
    {
-    "house": "BofA Securities (Simon Woo)",
-    "rating": "Buy",
-    "target": 268,
-    "prev": 250,
-    "date": "13.09.2026",
-    "thesis": "היעד הועלה מ-250 $ ל-268 $",
-    "url": "https://www.tipranks.com/stocks/skhy/forecast"
-   },
-   {
     "house": "J.P. Morgan (Jay Kwon)",
     "rating": "Buy",
     "target": 260,
     "prev": 245,
     "date": "29.10.2026",
     "thesis": "היעד הועלה מ-245 $ ל-260 $ (StockAnalysis מתארך ל-30.10.2026)",
+    "url": "https://www.tipranks.com/stocks/skhy/forecast"
+   },
+   {
+    "house": "Rosenblatt (Kevin Cassidy)",
+    "rating": "Buy",
+    "target": 400,
+    "prev": 320,
+    "date": "28.10.2026",
+    "thesis": "היעד הגבוה; הועלה מ-320 $ אחרי רבעון 3; כ-9 מונים על הרווח הצפוי; מפעלים חדשים לוקחים 3-5 שנים",
+    "url": "https://www.tikr.com/ko/blog/sk-hynix-has-slumped-since-september-why-rosenblatt-sees-175-upside"
+   },
+   {
+    "house": "RBC Capital (Srini Pajjuri)",
+    "rating": "Buy",
+    "target": 200,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "היעד הנמוך בין האנליסטים ב-3 החודשים האחרונים",
     "url": "https://www.tipranks.com/stocks/skhy/forecast"
    },
    {
@@ -3530,12 +4259,12 @@
     "url": "https://www.tipranks.com/stocks/skhy/forecast"
    },
    {
-    "house": "RBC Capital (Srini Pajjuri)",
+    "house": "BofA Securities (Simon Woo)",
     "rating": "Buy",
-    "target": 200,
-    "prev": null,
-    "date": "28.10.2026",
-    "thesis": "היעד הנמוך בין האנליסטים ב-3 החודשים האחרונים",
+    "target": 268,
+    "prev": 250,
+    "date": "13.09.2026",
+    "thesis": "היעד הועלה מ-250 $ ל-268 $",
     "url": "https://www.tipranks.com/stocks/skhy/forecast"
    }
   ],

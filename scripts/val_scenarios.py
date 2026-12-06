@@ -151,6 +151,8 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
             roe = [e / bv for e in eps1]
             c3 = [coe + 0.01, coe, coe - 0.01] if rep_usd else [0.105, 0.10, 0.095]
             M["bank"] = [bv * r * max(roe[i] - TG, 0.0) / (c3[i] - TG) for i in range(3)]
+            res["bvps"] = round(bv * r, 2)
+            res["coe3"] = c3
             res["roe"] = [round(x, 3) for x in roe]
         pbs = [f(Y(p)[0].get("priceToBook")) for p in cfg.get("peers", [])]
         q = q3([x for x in pbs if x and 0.2 < x < 6])
@@ -178,6 +180,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
                 pe = f(pi.get("forwardPE"))
                 if pe and 3 < pe < 120:
                     pes.append(pe)
+                    res.setdefault("peers", []).append([pi.get("shortName") or p, round(pe, 1)])
                 peg = f(pi.get("pegRatio") or pi.get("trailingPegRatio"))
                 if peg and 0.2 < peg < 5:
                     pegs.append(peg)
@@ -192,6 +195,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
                     mq = q
                 res["pe_mult"] = [round(x, 1) for x in mq]
                 M["pe"] = [(base[i] if model == "cyclical" else eps1[i]) * mq[i] * r for i in range(3)]
+                res["eps"] = [round((base[i] if model == "cyclical" else eps1[i]) * r, 3) for i in range(3)]
 
         elif False:
             sh = f(info.get("sharesOutstanding") or info.get("impliedSharesOutstanding"))
@@ -218,7 +222,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
         M["an"] = [lo_ * ck, cons["avg"] * ck, hi_ * ck]  # קצוות — היעד הנמוך והגבוה של בתים מזוהים
         res["notes"].append("חברה בלי רווח צפוי: אין מודל אמין — התרחישים לפי טווח יעדי האנליסטים")
     if AN:
-        res["ai"] = {"he": AN.get("he") or {}, "notes": [n for n in (AN.get("notes") or []) if isinstance(n.get("target"), (int, float))][:8], "multiples": AN.get("multiples") or []}
+        res["ai"] = {"he": AN.get("he") or {}, "notes": [n for n in (AN.get("notes") or []) if isinstance(n.get("target"), (int, float))][:12], "multiples": AN.get("multiples") or []}
     if cons.get("avg"):
         res["cons"] = {k: (round(cons[k] * ck, 2) if isinstance(cons.get(k), (int, float)) and k in ("avg", "high", "low") else cons.get(k))
                        for k in ("n", "avg", "high", "low", "ratings", "src", "date", "url")}
