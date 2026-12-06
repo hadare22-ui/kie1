@@ -20,6 +20,7 @@ MARKET = "us"
 _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "sources.json").read_text(encoding="utf-8"))
 ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
 ALLOWED_SUB = [x.lower() for x in _SRC["contains"]]
+PAYWALL = [x.lower() for x in _SRC.get("paywall", [])]
 
 def _sub(a, s):
     # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest" (אתר אחר)
@@ -28,6 +29,8 @@ def _sub(a, s):
 
 def allowed(src):
     s = (src or "").strip().lower()
+    if s in PAYWALL or any(_sub(a, s) for a in PAYWALL if len(a) > 3):  # חומת תשלום — הגולש לא יוכל לקרוא
+        return False
     return s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)
 
 
@@ -522,7 +525,9 @@ def main(out="data/hotnews.json", *flags):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    dirty = any(not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"] for lst in keep.values() for i in lst)  # ימים ישנים עם פריטים שלא עוברים את מסנן הרלוונטיות
+    dirty = any(not allowed(i.get("src")) or not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"]
+                for lst in keep.values() for i in lst)  # ימים ישנים עם פריט שלא עובר את המסננים (כולל מקור עם חומת תשלום) — נבנים מחדש
+    keep = {k: [i for i in v if allowed(i.get("src"))] for k, v in keep.items()}
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)
