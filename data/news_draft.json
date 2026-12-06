@@ -1,53 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T11:33+02:00",
+  "generated": "2026-12-06T12:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 1688,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2316,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27684,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2925,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: TSMC: לא הגדלנו את ההשקעה במפעל באריזונה ['365', '265']",
-   "main item rejected: מדוע מניית בלום אנרג'י זינקה השבוע ['30']"
-  ],
-  "rejected": 1,
-  "items": 371,
+  "usage": [],
+  "errors": [],
+  "rejected": 0,
+  "items": 370,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 1,
-   "FIBI": 2,
+   "FIBI": 1,
    "HARL": 3,
    "PHOE": 0,
    "CLIS": 6,
@@ -60,112 +24,9 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "CoreWeave (CRWV) ו-Nebius (NBIS) נחשבות לחברות ניאו-ענן שתלויות בתשתיות AI; הלוואה זולה יותר מחזקת את יכולת ההרחבה שלהן, אך הירידה במחיר מעידה על חשש מתמחור.",
-   "k": 2026120680,
-   "macro": "השוק בוחן האם צמיחת הוצאות ה-AI מתורגמת לתזרים מזומנים, והחשש מהכנסות OpenAI מטלטל את מגזר הענן.",
-   "src": "Yahoo Finance",
-   "sum": "CoreWeave גייסה הלוואה של כ-4.3 מיליארד דולר בגיבוי כרטיסי GPU, בביקוש חזק. המניה ירדה ב-12.23% ביום המסחר האחרון ל-47.94 דולר.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave מקבלת הלוואה בגיבוי Meta, בזמן שהמשקיעים שואלים אם המניה כבר מתומחרת",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaFhSU242YWU5SVdGY1E5dlAySDQzYTEzT2c2dnJaR1lFeXBiaHo0eXFBSmcxWFlBeFhUbzVrUXRpYUFVRzdaZ0NpSm9Va2RQTUFma0RUWkNRN3Yyc0JvUEdsMHpMOWszMnZsdHoyY050WHltanJsSm9hbGV2LU5KQVRFblVwOTIxRXRVaWJQdlVKVmkxMWI5S2FTVWRYZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "06.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד (HOOD) נשענת על מחזור הפעילות של משקיעים פרטיים; הנתונים החיוביים מול המניה החלשה מדגישים את הרגישות לתנודות בשוק הקריפטו והמניות.",
-   "k": 2026120681,
-   "macro": "ירידה חדה בביטקוין לשפל ומחזיקים שנעלו הפסדים שיא מעידים על מצב רוח זהיר בקרב משקיעים פרטיים.",
-   "src": "TIKR.com",
-   "sum": "רובינהוד דיווחה על שיא בהפקדות נטו של לקוחות, אך מניית החברה נפלה ב-5.66% ביום המסחר האחרון ל-69.06 דולר. המניה ירדה כ-50% משיא של 52 שבועות.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "רובינהוד מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUS1LQUJOb3VSZk5XVUhMaUx0S0swNHZ2UG1hU21EWnpyc0cxRU5PY1Y2bjlockVWX3lieGFIVVVsTV90S19ERmN2UXplZURHcl9tOVZmSFY1MHR3VjI0NldSWmpFS1JWUHFodXE2M2JnbTFYZi1FclZtQk9fZVdHZ0dWb2daUm8zUVhpRXdPYk1kQ3lOSjVsbTJxRXZDSW8?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "NBIS": "±",
-    "CRWV": "±"
-   },
-   "impact": "Nebius (NBIS) ו-CoreWeave (CRWV) מושפעות מההיקף הגדול של ההשקעות הנדרשות ומהסיכון בביצוע; גם מניות ה-AI של קוורוויב נחלשו באותו יום.",
-   "k": 2026120682,
-   "macro": "מחזור ההשקעות בתשתיות AI ממשיך לגדול, אך שוק ההון מתחיל לבחון את עלות המימון ואת לוחות הזמנים של הפרויקטים.",
-   "src": "Yahoo Finance",
-   "sum": "Nebius פירטה תוכנית מימון לבניית תשתית AI בהיקף 45 מיליארד דולר, על רקע עיכובים בקיבולת. המניה ירדה ב-11.49% ביום המסחר האחרון ל-101.65 דולר.",
-   "t": [
-    "NBIS",
-    "CRWV"
-   ],
-   "title": "Nebius מתווה תוכנית מימון להשקעה של 45 מיליארד דולר בבינה מלאכותית",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMnlfWGpGUzFUZzF6S0M2QS0wNjFtdkFoN3dlU1JHMk1xWE80OGhfUEs5bTliYjBIX0lqUHJoSUNMQklDekc1VEU4Ukp4QmM1bU1XS2tRY1laYWhmS2lvcVBlQ19oaXRfR3J3aXdfREEyc2pTV1poeGxsNzA0eGVfdEFSd2lxNEFDWVRSOXhSSGx1aTFoeEdpQzFvUmo0Wm8?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "06.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "±",
-    "000660": "±"
-   },
-   "impact": "סנדיסק (SNDK) עשויה לספוג לחץ תחרותי בשוק הפלאש; מניית SK hynix (000660) ומיקרון (MU) נשארות בסביבת שיאים בשל ביקוש הזיכרון ל-AI.",
-   "k": 2026120683,
-   "macro": "מחסור בזיכרונות לצד כניסת שחקנים חדשים לבורסה האמריקאית מייצרים מתח בין ביקוש גבוה להיצע עתידי מוגבר.",
-   "src": "TIKR.com",
-   "sum": "Kioxia הגישה בקשה לרישום בארה״ב, והדבר מתפרש כמתחרה חדש לסנדיסק, שמחזיקה ב-49.9% מהמיזם המשותף לייצור פלאש. מניית סנדיסק (SNDK) נסחרה ב-102.46 דולר לאחר עלייה של 1.33%.",
-   "t": [
-    "SNDK",
-    "MU",
-    "000660"
-   ],
-   "title": "הנפקתה של Kioxia בארה״ב פוגעת בסנדיסק",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQTcyZEdOYWpnVnJ0NlZNc0x6ejVnWkd5eVNzbW5Nc084XzNsNllvMS12MWp3Wm5ZNmdKZzZpamh4b2JHel80ZlRGR2M4VkNLUkN5MjFybmxFLWdaeUZqU1RwX3RRUnpxU1RTZndSMFhwWmV2bHFqM21PdHJXRThnRElkNURmc1J4bTZVUTZJWDJHM0dCZ1VIRUR1YkNKVWhUUTQwQnIxb2R3YWpLMVllai1XTWtYcXRtTFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "MRVL": "±"
-   },
-   "impact": "מרוול (MRVL) נהנית מביקוש לשבבי תשתית AI, אך דיווחים על מעבר לקוחות ל-Ethernet והחלשות כללית במניות השבבים מלחיצים על המניה.",
-   "k": 2026120684,
-   "macro": "מניות השבבים והתשתיות נחבטו השבוע יחד, והחשש מהכנסות OpenAI מטלטל את סקטור ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "מרוול טכנולוגיז דיווחה על רבעון שיא ותחזית מעודכנת כלפי מעלה, ומחקה ירידה טרום-מסחר. עם זאת, המניה איבדה יותר מ-140 מיליארד דולר משווייה מאז יוני, ונפלה ב-5.91% ביום המסחר האחרון ל-151.91 דולר.",
-   "t": [
-    "MRVL"
-   ],
-   "title": "מרוול מוחקת ירידה טרום-מסחר לאחר רבעון שיא",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMlhLT0RVSElpVXlvRGx3b2tCNXZOdjN5Nk1aUDMzM2VtdU9QZHBjaTFHY3B0RWt6RWNZZ3dySXBPOTdJS2Y3SGFvTHJya2dKZUhPSHk3NVZ3TEJVdW51MjRsbVFQWXlsck1xUTlIMFVYMFNLWHFZRlM4Wm45QjRaelEyMURjaFFsc2VpXzZ3aDZROEdsb2VF?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
