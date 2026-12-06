@@ -1,0 +1,501 @@
+{
+ "_note": "הערכת שווי — איזו שיטה לכל חברה, מאיפה הנתונים, ומי המתחרות. scripts/val_inputs.py בונה מזה את content/val/<T>.json (נתונים מיאהו פייננס + כללי הנחות אחידים); scripts/valuation.py מחשב. model: dcf | bank | insurer | cyclical | growth (תזרים שלילי — בלי היוון) | nav (ידני). src: הסימול שממנו נלקחים הדוחות (לחברות דואליות — הסימול בארה״ב). peers + metric: fpe (מכפיל רווח צפוי), pe, pb, ps. multiples — בלי היוון (למשל דוחות במטבע שלישי). hist (מכפיל מול ההיסטוריה) — לא לחברות cyclical/growth: בשיא מחזור או אחרי בועת הנפקה החציון ההיסטורי מטעה.",
+ "rules": {
+  "erp_us": 0.05,
+  "erp_il": 0.06,
+  "tg": 0.025,
+  "beta_min": 0.6,
+  "beta_max": 2.0,
+  "wacc_min": 0.07,
+  "wacc_max": 0.14,
+  "growth_fade": 0.6,
+  "growth_min": 0.02,
+  "growth_max": 0.25,
+  "cyclical_growth": [
+   -0.1,
+   0.0,
+   0.05
+  ],
+  "bank_g": 0.025,
+  "insurer_g": 0.025
+ },
+ "il": {
+  "LUMI": {
+   "model": "manual"
+  },
+  "ESLT": {
+   "model": "manual"
+  },
+  "AZRG": {
+   "model": "manual"
+  },
+  "POLI": {
+   "model": "bank",
+   "src": "POLI.TA",
+   "peers": [
+    "LUMI.TA",
+    "MZTF.TA",
+    "DSCT.TA",
+    "FIBI.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "LUMI.TA",
+    "MZTF.TA",
+    "DSCT.TA",
+    "FIBI.TA"
+   ],
+   "metric2": "pe"
+  },
+  "DSCT": {
+   "model": "bank",
+   "src": "DSCT.TA",
+   "peers": [
+    "LUMI.TA",
+    "POLI.TA",
+    "MZTF.TA",
+    "FIBI.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "LUMI.TA",
+    "POLI.TA",
+    "MZTF.TA",
+    "FIBI.TA"
+   ],
+   "metric2": "pe"
+  },
+  "MZTF": {
+   "model": "bank",
+   "src": "MZTF.TA",
+   "peers": [
+    "LUMI.TA",
+    "POLI.TA",
+    "DSCT.TA",
+    "FIBI.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "LUMI.TA",
+    "POLI.TA",
+    "DSCT.TA",
+    "FIBI.TA"
+   ],
+   "metric2": "pe"
+  },
+  "FIBI": {
+   "model": "bank",
+   "src": "FIBI.TA",
+   "peers": [
+    "LUMI.TA",
+    "POLI.TA",
+    "DSCT.TA",
+    "MZTF.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "LUMI.TA",
+    "POLI.TA",
+    "DSCT.TA",
+    "MZTF.TA"
+   ],
+   "metric2": "pe"
+  },
+  "HARL": {
+   "model": "insurer",
+   "src": "HARL.TA",
+   "peers": [
+    "PHOE.TA",
+    "CLIS.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "PHOE.TA",
+    "CLIS.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric2": "pe"
+  },
+  "PHOE": {
+   "model": "insurer",
+   "src": "PHOE.TA",
+   "peers": [
+    "HARL.TA",
+    "CLIS.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "HARL.TA",
+    "CLIS.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric2": "pe"
+  },
+  "CLIS": {
+   "model": "insurer",
+   "src": "CLIS.TA",
+   "peers": [
+    "HARL.TA",
+    "PHOE.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "HARL.TA",
+    "PHOE.TA",
+    "MGDL.TA",
+    "MMHD.TA"
+   ],
+   "metric2": "pe"
+  },
+  "MGDL": {
+   "model": "insurer",
+   "src": "MGDL.TA",
+   "peers": [
+    "HARL.TA",
+    "PHOE.TA",
+    "CLIS.TA",
+    "MMHD.TA"
+   ],
+   "metric": "pb",
+   "peers2": [
+    "HARL.TA",
+    "PHOE.TA",
+    "CLIS.TA",
+    "MMHD.TA"
+   ],
+   "metric2": "pe"
+  },
+  "TASE": {
+   "model": "dcf",
+   "src": "TASE.TA",
+   "peers": [
+    "LSEG.L",
+    "DB1.DE",
+    "ENX.PA",
+    "ICE",
+    "NDAQ",
+    "CME",
+    "CBOE"
+   ],
+   "metric": "pe"
+  },
+  "NICE": {
+   "model": "dcf",
+   "src": "NICE",
+   "peers": [
+    "CRM",
+    "NOW",
+    "VRNT",
+    "FIVN",
+    "ADBE",
+    "ORCL"
+   ],
+   "metric": "fpe"
+  },
+  "TEVA": {
+   "model": "multiples",
+   "src": "TEVA",
+   "peers": [
+    "VTRS",
+    "SDZ.SW",
+    "PRGO",
+    "OGN",
+    "AMRX",
+    "HCM.L"
+   ],
+   "metric": "fpe"
+  },
+  "ICL": {
+   "model": "multiples",
+   "src": "ICL",
+   "peers": [
+    "MOS",
+    "NTR",
+    "SQM",
+    "ALB",
+    "YAR.OL",
+    "FMC"
+   ],
+   "metric": "fpe"
+  },
+  "NWMD": {
+   "model": "multiples",
+   "src": "NWMD.TA",
+   "eps_usd": true,
+   "peers": [
+    "ENOG.L",
+    "HBR.L",
+    "VAR.OL",
+    "AKRBP.OL",
+    "EQNR"
+   ],
+   "metric": "pe"
+  }
+ },
+ "us": {
+  "MSFT": {
+   "model": "dcf",
+   "src": "MSFT",
+   "peers": [
+    "GOOG",
+    "AMZN",
+    "ORCL",
+    "AAPL",
+    "META",
+    "CRM"
+   ],
+   "metric": "fpe"
+  },
+  "GOOG": {
+   "model": "dcf",
+   "src": "GOOG",
+   "peers": [
+    "MSFT",
+    "META",
+    "AMZN",
+    "AAPL",
+    "NFLX"
+   ],
+   "metric": "fpe"
+  },
+  "AMZN": {
+   "model": "dcf",
+   "src": "AMZN",
+   "peers": [
+    "MSFT",
+    "GOOG",
+    "WMT",
+    "COST",
+    "META"
+   ],
+   "metric": "fpe"
+  },
+  "NVDA": {
+   "model": "dcf",
+   "src": "NVDA",
+   "peers": [
+    "AMD",
+    "AVGO",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ARM"
+   ],
+   "metric": "fpe"
+  },
+  "AVGO": {
+   "model": "dcf",
+   "src": "AVGO",
+   "peers": [
+    "NVDA",
+    "AMD",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "ADI"
+   ],
+   "metric": "fpe"
+  },
+  "TSM": {
+   "model": "multiples",
+   "src": "TSM",
+   "peers": [
+    "ASML",
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "TXN",
+    "NVDA"
+   ],
+   "metric": "fpe"
+  },
+  "QCOM": {
+   "model": "dcf",
+   "src": "QCOM",
+   "peers": [
+    "AVGO",
+    "TXN",
+    "ADI",
+    "MRVL",
+    "NXPI",
+    "ARM"
+   ],
+   "metric": "fpe"
+  },
+  "MRVL": {
+   "model": "dcf",
+   "src": "MRVL",
+   "peers": [
+    "AVGO",
+    "AMD",
+    "NVDA",
+    "QCOM",
+    "TXN"
+   ],
+   "metric": "fpe"
+  },
+  "IBM": {
+   "model": "dcf",
+   "src": "IBM",
+   "peers": [
+    "ACN",
+    "ORCL",
+    "MSFT",
+    "CSCO",
+    "HPE"
+   ],
+   "metric": "fpe"
+  },
+  "PLTR": {
+   "model": "dcf",
+   "src": "PLTR",
+   "peers": [
+    "SNOW",
+    "CRWD",
+    "NOW",
+    "DDOG",
+    "PANW"
+   ],
+   "metric": "ps"
+  },
+  "CEG": {
+   "model": "dcf",
+   "src": "CEG",
+   "peers": [
+    "VST",
+    "NRG",
+    "TLN",
+    "NEE"
+   ],
+   "metric": "fpe"
+  },
+  "VRT": {
+   "model": "dcf",
+   "src": "VRT",
+   "peers": [
+    "ETN",
+    "GEV",
+    "HUBB",
+    "NVT",
+    "JCI"
+   ],
+   "metric": "fpe"
+  },
+  "BE": {
+   "model": "dcf",
+   "src": "BE",
+   "peers": [
+    "GEV",
+    "VRT",
+    "ETN",
+    "CEG"
+   ],
+   "metric": "fpe"
+  },
+  "MU": {
+   "model": "cyclical",
+   "src": "MU",
+   "peers": [
+    "WDC",
+    "STX",
+    "SNDK"
+   ],
+   "metric": "fpe"
+  },
+  "SNDK": {
+   "model": "cyclical",
+   "src": "SNDK",
+   "peers": [
+    "MU",
+    "WDC",
+    "STX"
+   ],
+   "metric": "fpe"
+  },
+  "000660": {
+   "model": "growth",
+   "src": "SKHY",
+   "peers": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX"
+   ],
+   "metric": "fpe"
+  },
+  "SOFI": {
+   "model": "bank",
+   "src": "SOFI",
+   "peers": [
+    "ALLY",
+    "COF",
+    "LC",
+    "SYF",
+    "AXP"
+   ],
+   "metric": "pb"
+  },
+  "HOOD": {
+   "model": "dcf",
+   "src": "HOOD",
+   "peers": [
+    "SCHW",
+    "IBKR",
+    "COIN",
+    "VIRT"
+   ],
+   "metric": "fpe"
+  },
+  "CRWV": {
+   "model": "growth",
+   "src": "CRWV",
+   "peers": [
+    "NBIS",
+    "ORCL",
+    "APLD",
+    "IREN"
+   ],
+   "metric": "ps"
+  },
+  "NBIS": {
+   "model": "growth",
+   "src": "NBIS",
+   "peers": [
+    "CRWV",
+    "ORCL",
+    "APLD",
+    "IREN"
+   ],
+   "metric": "ps"
+  },
+  "ONDS": {
+   "model": "growth",
+   "src": "ONDS",
+   "peers": [
+    "AVAV",
+    "KTOS",
+    "RCAT"
+   ],
+   "metric": "ps"
+  },
+  "ANT": {
+   "model": "growth",
+   "src": "ANT",
+   "peers": [
+    "PLTR",
+    "NOW",
+    "SNOW",
+    "CRWV"
+   ],
+   "metric": "ps"
+  }
+ }
+}

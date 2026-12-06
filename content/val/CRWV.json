@@ -1,0 +1,47 @@
+{
+ "t": "CRWV",
+ "market": "us",
+ "model": "growth",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "CRWV",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל מכירות מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 17.7766,
+    "peers": [
+     [
+      "Nebius Group N.V.",
+      13.6
+     ],
+     [
+      "Oracle Corporation",
+      4.24
+     ],
+     [
+      "Applied Digital Corporation",
+      5.02
+     ],
+     [
+      "IREN LIMITED",
+      8.84
+     ]
+    ]
+   },
+   "assume": [
+    "מכירות למניה 17.78 (המחיר חלקי מכפיל מכירות של החברה, 2.7)",
+    "מכפיל מכירות של המתחרות: Nebius Group N.V. 13.6, Oracle Corporation 4.24, Applied Digital Corporation 5.02, IREN LIMITED 8.84 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

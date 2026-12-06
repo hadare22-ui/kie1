@@ -1,0 +1,47 @@
+{
+ "t": "NBIS",
+ "market": "us",
+ "model": "growth",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "NBIS",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל מכירות מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 7.4762,
+    "peers": [
+     [
+      "CoreWeave, Inc.",
+      2.7
+     ],
+     [
+      "Oracle Corporation",
+      4.24
+     ],
+     [
+      "Applied Digital Corporation",
+      5.02
+     ],
+     [
+      "IREN LIMITED",
+      8.84
+     ]
+    ]
+   },
+   "assume": [
+    "מכירות למניה 7.48 (המחיר חלקי מכפיל מכירות של החברה, 13.6)",
+    "מכפיל מכירות של המתחרות: CoreWeave, Inc. 2.7, Oracle Corporation 4.24, Applied Digital Corporation 5.02, IREN LIMITED 8.84 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

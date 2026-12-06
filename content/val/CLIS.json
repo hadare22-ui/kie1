@@ -1,0 +1,116 @@
+{
+ "t": "CLIS",
+ "market": "il",
+ "model": "insurer",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "CLIS.TA",
+ "methods": [
+  {
+   "kind": "bank",
+   "label": "מכפיל הון מוצדק",
+   "w": 2,
+   "cur": "site",
+   "p": {
+    "bvps": 146.836,
+    "roe": [
+     0.1793,
+     0.2109,
+     0.232
+    ],
+    "coe": [
+     0.093,
+     0.103,
+     0.113
+    ],
+    "g": 0.025
+   },
+   "assume": [
+    "הון למניה 146.84 (המחיר חלקי מכפיל ההון 1.97, יאהו פייננס)",
+    "תשואה על ההון 21.1% ב-12 החודשים האחרונים (יאהו פייננס); תרחיש נמוך ×0.85, גבוה ×1.1 — כלל אחיד",
+    "מחיר ההון 10.3% (±1%): אג״ח ממשלתי ל-10 שנים 4.27% + בטא 1.00 × פרמיית סיכון — כלל אחיד",
+    "צמיחה לטווח ארוך 2.5% — הנחה"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — CLIS.TA (06.12.2026)",
+     "https://finance.yahoo.com/quote/CLIS.TA/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל הון מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 146.836,
+    "peers": [
+     [
+      "HAREL INS INVS",
+      3.23
+     ],
+     [
+      "PHOENIX FINANC LTD",
+      3.49
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      1.97
+     ],
+     [
+      "MENORA MIVTACHIM",
+      3.47
+     ]
+    ]
+   },
+   "assume": [
+    "הון למניה 146.84 (המחיר חלקי מכפיל הון של החברה, 2.0)",
+    "מכפיל הון של המתחרות: HAREL INS INVS 3.23, PHOENIX FINANC LTD 3.49, MIGDAL INS & FINAN 1.97, MENORA MIVTACHIM 3.47 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 28.17,
+    "peers": [
+     [
+      "HAREL INS INVS",
+      14.85
+     ],
+     [
+      "PHOENIX FINANC LTD",
+      15.39
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      11.96
+     ],
+     [
+      "MENORA MIVTACHIM",
+      14.83
+     ]
+    ]
+   },
+   "assume": [
+    "רווח למניה 28.17 (המחיר חלקי מכפיל רווח של החברה, 10.3)",
+    "מכפיל רווח של המתחרות: HAREL INS INVS 14.85, PHOENIX FINANC LTD 15.39, MIGDAL INS & FINAN 11.96, MENORA MIVTACHIM 14.83 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

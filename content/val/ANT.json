@@ -1,0 +1,47 @@
+{
+ "t": "ANT",
+ "market": "us",
+ "model": "growth",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "ANT",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל מכירות מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 2.6396,
+    "peers": [
+     [
+      "Palantir Technologies Inc.",
+      58.82
+     ],
+     [
+      "ServiceNow, Inc.",
+      5.68
+     ],
+     [
+      "Snowflake Inc.",
+      17.53
+     ],
+     [
+      "CoreWeave, Inc.",
+      2.7
+     ]
+    ]
+   },
+   "assume": [
+    "מכירות למניה 2.64 (המחיר חלקי מכפיל מכירות של החברה, 47.7)",
+    "מכפיל מכירות של המתחרות: Palantir Technologies Inc. 58.82, ServiceNow, Inc. 5.68, Snowflake Inc. 17.53, CoreWeave, Inc. 2.7 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

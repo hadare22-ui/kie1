@@ -1,0 +1,47 @@
+{
+ "t": "NWMD",
+ "market": "il",
+ "model": "multiples",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "NWMD.TA",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח מול המתחרות",
+   "w": 1,
+   "cur": "USD",
+   "p": {
+    "per_share": 0.8,
+    "peers": [
+     [
+      "HARBOUR ENERGY PLC ORD 0.002P",
+      21.52
+     ],
+     [
+      "VAR.OL",
+      7.88
+     ],
+     [
+      "AKER BP",
+      9.71
+     ],
+     [
+      "Equinor ASA",
+      8.23
+     ]
+    ]
+   },
+   "assume": [
+    "רווח למניה 0.80 $ ב-12 החודשים האחרונים (יאהו פייננס), מומר לשקלים בשער היציג",
+    "מכפיל רווח של המתחרות: HARBOUR ENERGY PLC ORD 0.002P 21.52, VAR.OL 7.88, AKER BP 9.71, Equinor ASA 8.23 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

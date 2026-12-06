@@ -1,0 +1,55 @@
+{
+ "t": "ICL",
+ "market": "il",
+ "model": "multiples",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "ICL",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח צפוי מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 1.5061,
+    "peers": [
+     [
+      "Mosaic Company (The)",
+      17.51
+     ],
+     [
+      "Nutrien Ltd.",
+      13.37
+     ],
+     [
+      "Sociedad Quimica y Minera S.A.",
+      8.47
+     ],
+     [
+      "Albemarle Corporation",
+      11.25
+     ],
+     [
+      "YARA INTERNATIONAL",
+      9.63
+     ],
+     [
+      "FMC Corporation",
+      4.74
+     ]
+    ]
+   },
+   "assume": [
+    "רווח צפוי למניה 1.51 (המחיר חלקי מכפיל רווח צפוי של החברה, 9.9)",
+    "מכפיל רווח צפוי של המתחרות: Mosaic Company (The) 17.51, Nutrien Ltd. 13.37, Sociedad Quimica y Minera S.A. 8.47, Albemarle Corporation 11.25, YARA INTERNATIONAL 9.63, FMC Corporation 4.74 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

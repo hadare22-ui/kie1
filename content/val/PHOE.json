@@ -1,0 +1,116 @@
+{
+ "t": "PHOE",
+ "market": "il",
+ "model": "insurer",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "PHOE.TA",
+ "methods": [
+  {
+   "kind": "bank",
+   "label": "מכפיל הון מוצדק",
+   "w": 2,
+   "cur": "site",
+   "p": {
+    "bvps": 52.449,
+    "roe": [
+     0.2055,
+     0.2418,
+     0.266
+    ],
+    "coe": [
+     0.081,
+     0.091,
+     0.101
+    ],
+    "g": 0.025
+   },
+   "assume": [
+    "הון למניה 52.45 (המחיר חלקי מכפיל ההון 3.49, יאהו פייננס)",
+    "תשואה על ההון 24.2% ב-12 החודשים האחרונים (יאהו פייננס); תרחיש נמוך ×0.85, גבוה ×1.1 — כלל אחיד",
+    "מחיר ההון 9.1% (±1%): אג״ח ממשלתי ל-10 שנים 4.27% + בטא 0.80 × פרמיית סיכון — כלל אחיד",
+    "צמיחה לטווח ארוך 2.5% — הנחה"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — PHOE.TA (06.12.2026)",
+     "https://finance.yahoo.com/quote/PHOE.TA/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל הון מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 52.449,
+    "peers": [
+     [
+      "HAREL INS INVS",
+      3.23
+     ],
+     [
+      "CLAL INSURANCE ENT",
+      1.97
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      1.97
+     ],
+     [
+      "MENORA MIVTACHIM",
+      3.47
+     ]
+    ]
+   },
+   "assume": [
+    "הון למניה 52.45 (המחיר חלקי מכפיל הון של החברה, 3.5)",
+    "מכפיל הון של המתחרות: HAREL INS INVS 3.23, CLAL INSURANCE ENT 1.97, MIGDAL INS & FINAN 1.97, MENORA MIVTACHIM 3.47 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 11.88,
+    "peers": [
+     [
+      "HAREL INS INVS",
+      14.85
+     ],
+     [
+      "CLAL INSURANCE ENT",
+      10.27
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      11.96
+     ],
+     [
+      "MENORA MIVTACHIM",
+      14.83
+     ]
+    ]
+   },
+   "assume": [
+    "רווח למניה 11.88 (המחיר חלקי מכפיל רווח של החברה, 15.4)",
+    "מכפיל רווח של המתחרות: HAREL INS INVS 14.85, CLAL INSURANCE ENT 10.27, MIGDAL INS & FINAN 11.96, MENORA MIVTACHIM 14.83 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

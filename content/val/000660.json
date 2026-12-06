@@ -1,0 +1,47 @@
+{
+ "t": "000660",
+ "market": "us",
+ "model": "growth",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "SKHY",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח צפוי מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 40.4435,
+    "peers": [
+     [
+      "Micron Technology, Inc.",
+      3.57
+     ],
+     [
+      "Sandisk Corporation",
+      2.89
+     ],
+     [
+      "Western Digital Corporation",
+      7.95
+     ],
+     [
+      "Seagate Technology Holdings PLC",
+      8.44
+     ]
+    ]
+   },
+   "assume": [
+    "רווח צפוי למניה 40.44 (המחיר חלקי מכפיל רווח צפוי של החברה, 3.3)",
+    "מכפיל רווח צפוי של המתחרות: Micron Technology, Inc. 3.57, Sandisk Corporation 2.89, Western Digital Corporation 7.95, Seagate Technology Holdings PLC 8.44 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

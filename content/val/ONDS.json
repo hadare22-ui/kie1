@@ -1,0 +1,43 @@
+{
+ "t": "ONDS",
+ "market": "us",
+ "model": "growth",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "ONDS",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל מכירות מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 0.5604,
+    "peers": [
+     [
+      "AeroVironment, Inc.",
+      2.64
+     ],
+     [
+      "Kratos Defense & Security Solut",
+      3.53
+     ],
+     [
+      "Red Cat Holdings, Inc.",
+      4.9
+     ]
+    ]
+   },
+   "assume": [
+    "מכירות למניה 0.56 (המחיר חלקי מכפיל מכירות של החברה, 7.7)",
+    "מכפיל מכירות של המתחרות: AeroVironment, Inc. 2.64, Kratos Defense & Security Solut 3.53, Red Cat Holdings, Inc. 4.9 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}
