@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T11:24+02:00",
+  "generated": "2026-12-06T11:33+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 948,
+    "input_tokens": 1688,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 875,
+    "output_tokens": 2316,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 542,
+    "input_tokens": 27684,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 173,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27535,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2696,
+    "output_tokens": 2925,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,16 +37,17 @@
    }
   ],
   "errors": [
-   "main item rejected: Anthropic ו-OpenAI מזהירות מחולשות בקריפטוגרפיה, אך מדגישות  ['51,000']"
+   "main item rejected: TSMC: לא הגדלנו את ההשקעה במפעל באריזונה ['365', '265']",
+   "main item rejected: מדוע מניית בלום אנרג'י זינקה השבוע ['30']"
   ],
-  "rejected": 0,
-  "items": 370,
+  "rejected": 1,
+  "items": 371,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 1,
-   "FIBI": 1,
+   "FIBI": 2,
    "HARL": 3,
    "PHOE": 0,
    "CLIS": 6,
@@ -75,7 +60,7 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -83,92 +68,103 @@
    "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "-"
+    "CRWV": "+",
+    "NBIS": "+"
    },
-   "impact": "CoreWeave (CRWV) נמצאת במרכז הכתבה, וחברות הניאו-ענן הנוספות בתיק, Nebius (NBIS), מושפעות מאותה מגמה של לחץ ותנודתיות.",
-   "k": 2026120676,
-   "macro": "השוק מתמקד בשאלה אם צמיחת תשתיות הבינה המלאכותית ממשיכה להצדיק את תמחור המניות, במיוחד בחברות שמממנות את ההרחבה בחוב.",
-   "src": "Seeking Alpha",
-   "sum": "CoreWeave (CRWV) מקבלת הלוואה בגיבוי Meta, בזמן שמשקיעים בוחנים אם המניה כבר מתומחרת. המניה ירדה ב-12.23% ביום המסחר האחרון לרמה של 47.94 דולר.",
+   "impact": "CoreWeave (CRWV) ו-Nebius (NBIS) נחשבות לחברות ניאו-ענן שתלויות בתשתיות AI; הלוואה זולה יותר מחזקת את יכולת ההרחבה שלהן, אך הירידה במחיר מעידה על חשש מתמחור.",
+   "k": 2026120680,
+   "macro": "השוק בוחן האם צמיחת הוצאות ה-AI מתורגמת לתזרים מזומנים, והחשש מהכנסות OpenAI מטלטל את מגזר הענן.",
+   "src": "Yahoo Finance",
+   "sum": "CoreWeave גייסה הלוואה של כ-4.3 מיליארד דולר בגיבוי כרטיסי GPU, בביקוש חזק. המניה ירדה ב-12.23% ביום המסחר האחרון ל-47.94 דולר.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "CoreWeave ממשיכה להתרחב על רקע ביקוש לתשתיות AI, אך השוק שואל אם המחיר כבר משקף את הצמיחה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAtaExocmhqaDVQRC1kckVEWEw2VVZNXzFsZkhQQzIxZl92S0ZESUNITk1sRDZIQ2N1VmUyejZrbS02ZG1mTWdLUFBrRmV1clpIeWRmTVg3ckkwZ25Ja0hTd1hWRHZwR3VJQXNiUTdpMW0yU3BJeVVuVmhVSlpyQQ?oc=5",
+   "title": "CoreWeave מקבלת הלוואה בגיבוי Meta, בזמן שהמשקיעים שואלים אם המניה כבר מתומחרת",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaFhSU242YWU5SVdGY1E5dlAySDQzYTEzT2c2dnJaR1lFeXBiaHo0eXFBSmcxWFlBeFhUbzVrUXRpYUFVRzdaZ0NpSm9Va2RQTUFma0RUWkNRN3Yyc0JvUEdsMHpMOWszMnZsdHoyY050WHltanJsSm9hbGV2LU5KQVRFblVwOTIxRXRVaWJQdlVKVmkxMWI5S2FTVWRYZw?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "פינטק",
    "d": "06.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "±"
+    "HOOD": "±"
    },
-   "impact": "אנבידיה (NVDA) היא המניה המושפעת ביותר מהכותרות, ולחץ על מנייתה משפיע גם על מניות שבבים ותשתיות AI אחרות בתיק כמו ברודקום (AVGO) וטי-אס-אם-סי (TSM).",
-   "k": 2026120677,
-   "macro": "חשש רגולטורי ומחוקקים בוושינגטון מעלים סימני שאלה על שרשרת אספקת השבבים והתלות במספר קטן של חברות.",
-   "src": "The Motley Fool",
-   "sum": "מניית אנבידיה (NVDA) נחלשה ב-7.81% ביום המסחר האחרון לרמה של 138.81 דולר, על רקע דיווחים על עיכוב אפשרי בדוח הרבעוני ובדיקה בקונגרס סביב בעלות הממשל ועדותו של ג'נסן הואנג.",
+   "impact": "רובינהוד (HOOD) נשענת על מחזור הפעילות של משקיעים פרטיים; הנתונים החיוביים מול המניה החלשה מדגישים את הרגישות לתנודות בשוק הקריפטו והמניות.",
+   "k": 2026120681,
+   "macro": "ירידה חדה בביטקוין לשפל ומחזיקים שנעלו הפסדים שיא מעידים על מצב רוח זהיר בקרב משקיעים פרטיים.",
+   "src": "TIKR.com",
+   "sum": "רובינהוד דיווחה על שיא בהפקדות נטו של לקוחות, אך מניית החברה נפלה ב-5.66% ביום המסחר האחרון ל-69.06 דולר. המניה ירדה כ-50% משיא של 52 שבועות.",
    "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU"
+    "HOOD"
    ],
-   "title": "NVIDIA מתמודדת עם לחץ כפול: בדיקות ציות אמריקאיות וחשש מעיכוב בדוח הרבעוני",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPbWdlUjFJaFM3YVdJOGIxMkgzMHBlWENhVzh4Y2lGaHUtZHlNVllYUC0tcUlBZzFscVY3WnViTC1hbWE1NkFtQzZoNTlWdHd2UTJXanZhRTlEclNNVDJBamxEZ3U5MmxkWF8ybXl5dXVWVTFPd1p1T1hHSUYyWkpTYTJGcTZIaE0wM0JmQXMtS2JpOEhmX2JkNmRXQjFBeHFzaUI0NXNWQ2I5MlNxM3h2TzkyWXo0SVV5dVRXUmlLU2Z1XzNiNnNYYm01akY0c3pHVGJuVkU0dUwyWmZkanJPTmMzdmk1MG9INUJKdmJOQQ?oc=5",
+   "title": "רובינהוד מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUS1LQUJOb3VSZk5XVUhMaUx0S0swNHZ2UG1hU21EWnpyc0cxRU5PY1Y2bjlockVWX3lieGFIVVVsTV90S19ERmN2UXplZURHcl9tOVZmSFY1MHR3VjI0NldSWmpFS1JWUHFodXE2M2JnbTFYZi1FclZtQk9fZVdHZ0dWb2daUm8zUVhpRXdPYk1kQ3lOSjVsbTJxRXZDSW8?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
-    "MRVL": "-",
-    "AVGO": "±"
+    "NBIS": "±",
+    "CRWV": "±"
    },
-   "impact": "מרוול (MRVL) היא המניה המושפעת ישירות. ברודקום (AVGO), שגם היא שחקנית ברשתות AI, מושפעת מאותו שינוי טכנולוגי.",
-   "k": 2026120678,
-   "macro": "מעבר לתקני רשת פתוחים בתשתיות AI משנה את תחרות השבבים בשוק מרכזי הנתונים.",
+   "impact": "Nebius (NBIS) ו-CoreWeave (CRWV) מושפעות מההיקף הגדול של ההשקעות הנדרשות ומהסיכון בביצוע; גם מניות ה-AI של קוורוויב נחלשו באותו יום.",
+   "k": 2026120682,
+   "macro": "מחזור ההשקעות בתשתיות AI ממשיך לגדול, אך שוק ההון מתחיל לבחון את עלות המימון ואת לוחות הזמנים של הפרויקטים.",
    "src": "Yahoo Finance",
-   "sum": "מרוול טכנולוגיה (MRVL) מוותרת על פיתוח מתגי UALink מקוריים, כשלקוחות ה-AI מעבירים את הדגש ל-Ethernet. המניה ירדה ב-5.91% ביום המסחר האחרון לרמה של 151.91 דולר.",
+   "sum": "Nebius פירטה תוכנית מימון לבניית תשתית AI בהיקף 45 מיליארד דולר, על רקע עיכובים בקיבולת. המניה ירדה ב-11.49% ביום המסחר האחרון ל-101.65 דולר.",
    "t": [
-    "MRVL",
-    "AVGO"
+    "NBIS",
+    "CRWV"
    ],
-   "title": "מרוול מוותרת על מתגי UALink מקוריים כשלקוחות AI עוברים ל-Ethernet",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcnpJRy1uNmF4bWRnN3hVdVJZY0FsTHk1eFUyb0FVXzdNQ2g1VTBZeGlpMG5WdF9tSzB4NXkwN19SaXQ2QnhCWElJZWVKSlRYeUNqMUdFLXFSeFZoWnFLUE5TalNPcC1acE1PQTVQTU9aZHNGTXNmSVZxRW8yV3lyUThMeldVdExwS0tIOFY4S0t4WVg3WnZ1eTJSUDF2Ym03NFE?oc=5",
+   "title": "Nebius מתווה תוכנית מימון להשקעה של 45 מיליארד דולר בבינה מלאכותית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMnlfWGpGUzFUZzF6S0M2QS0wNjFtdkFoN3dlU1JHMk1xWE80OGhfUEs5bTliYjBIX0lqUHJoSUNMQklDekc1VEU4Ukp4QmM1bU1XS2tRY1laYWhmS2lvcVBlQ19oaXRfR3J3aXdfREEyc2pTV1poeGxsNzA0eGVfdEFSd2lxNEFDWVRSOXhSSGx1aTFoeEdpQzFvUmo0Wm8?oc=5",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "זיכרון",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "-",
-    "TSM": "-",
     "SNDK": "-",
-    "QCOM": "±"
+    "MU": "±",
+    "000660": "±"
    },
-   "impact": "ברודקום (AVGO), טי-אס-אם-סי (TSM) וסנדיסק (SNDK) מושפעות ממגמת הירידה, וכן קוואלקום (QCOM) שנסחרת בדומה.",
-   "k": 2026120679,
-   "macro": "ספקות לגבי יכולת חברות ה-AI להפוך את ההשקעות בתשתיות להכנסות מעלים שאלה על המשך ההשקעה בשרשרת השבבים.",
-   "src": "TradingView",
-   "sum": "דיווחים על האטה בקצב ההכנסות של OpenAI ועל יעד מכירות שהוחמץ מעוררים חשש בשוק. מניות השבבים בוורשה ובניו יורק ירדו, כשברודקום (AVGO) צנחה ב-7.82% ביום המסחר האחרון.",
+   "impact": "סנדיסק (SNDK) עשויה לספוג לחץ תחרותי בשוק הפלאש; מניית SK hynix (000660) ומיקרון (MU) נשארות בסביבת שיאים בשל ביקוש הזיכרון ל-AI.",
+   "k": 2026120683,
+   "macro": "מחסור בזיכרונות לצד כניסת שחקנים חדשים לבורסה האמריקאית מייצרים מתח בין ביקוש גבוה להיצע עתידי מוגבר.",
+   "src": "TIKR.com",
+   "sum": "Kioxia הגישה בקשה לרישום בארה״ב, והדבר מתפרש כמתחרה חדש לסנדיסק, שמחזיקה ב-49.9% מהמיזם המשותף לייצור פלאש. מניית סנדיסק (SNDK) נסחרה ב-102.46 דולר לאחר עלייה של 1.33%.",
    "t": [
-    "AVGO",
-    "TSM",
     "SNDK",
-    "QCOM"
+    "MU",
+    "000660"
    ],
-   "title": "חשש מהכנסות OpenAI מטלטל את מניות ה-AI וענקיות השבבים",
+   "title": "הנפקתה של Kioxia בארה״ב פוגעת בסנדיסק",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdGJHOWxqdE5qVVFiNms0QmZuQjFSNkoxV0JjYjFVaGhkU0tYRVNDSGx5U3Q4VEl5eFQxTHE4V21NVG5sOXY2V3ZjLTJubUl0d2RaeXVIdjNqSmpfcUYyTHhWdkI1OEp4dGpZZDV5S2xQR2p1QlF3c3o2Yjl1czlPaVZGb0x1ZlZudkxqZ3R0OS1fSnhaYS1fT0RTS1dNQnBBYjB4WE1QOVY4aGZicGdJTjQ2ZGxCQ05nOHNrbUxsWHY2WFRVNTlLQWd4NWNkRmhzdG1UMG8yajN1UQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQTcyZEdOYWpnVnJ0NlZNc0x6ejVnWkd5eVNzbW5Nc084XzNsNllvMS12MWp3Wm5ZNmdKZzZpamh4b2JHel80ZlRGR2M4VkNLUkN5MjFybmxFLWdaeUZqU1RwX3RRUnpxU1RTZndSMFhwWmV2bHFqM21PdHJXRThnRElkNURmc1J4bTZVUTZJWDJHM0dCZ1VIRUR1YkNKVWhUUTQwQnIxb2R3YWpLMVllai1XTWtYcXRtTFE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "MRVL": "±"
+   },
+   "impact": "מרוול (MRVL) נהנית מביקוש לשבבי תשתית AI, אך דיווחים על מעבר לקוחות ל-Ethernet והחלשות כללית במניות השבבים מלחיצים על המניה.",
+   "k": 2026120684,
+   "macro": "מניות השבבים והתשתיות נחבטו השבוע יחד, והחשש מהכנסות OpenAI מטלטל את סקטור ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מרוול טכנולוגיז דיווחה על רבעון שיא ותחזית מעודכנת כלפי מעלה, ומחקה ירידה טרום-מסחר. עם זאת, המניה איבדה יותר מ-140 מיליארד דולר משווייה מאז יוני, ונפלה ב-5.91% ביום המסחר האחרון ל-151.91 דולר.",
+   "t": [
+    "MRVL"
+   ],
+   "title": "מרוול מוחקת ירידה טרום-מסחר לאחר רבעון שיא",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMlhLT0RVSElpVXlvRGx3b2tCNXZOdjN5Nk1aUDMzM2VtdU9QZHBjaTFHY3B0RWt6RWNZZ3dySXBPOTdJS2Y3SGFvTHJya2dKZUhPSHk3NVZ3TEJVdW51MjRsbVFQWXlsck1xUTlIMFVYMFNLWHFZRlM4Wm45QjRaelEyMURjaFFsc2VpXzZ3aDZROEdsb2VF?oc=5",
    "auto": true
   }
  ]
