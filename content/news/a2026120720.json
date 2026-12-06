@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "06.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "+"
+ },
+ "impact": "בלום אנרג׳י (BE) נהנית מביקוש לאנרגיה נקייה ואמינה למרכזי נתונים. קונסטליישן אנרג׳י (CEG) ורטיב (VRT) חשופות לאותה מגמה של ביקוש לחשמל מ-AI.",
+ "k": 2026120720,
+ "macro": "הביקוש לחשמל ממרכזי נתונים של בינה מלאכותית הופך את תשתיות האנרגיה לנושא מרכזי בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "דיווחים על עסקה פוטנציאלית בשווי 15 מיליארד דולר לבלום אנרג׳י. מניית החברה נפלה ב-5.14% ביום המסחר האחרון לרמה של 215.51 דולר.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "עסקה פוטנציאלית של 15 מיליארד דולר לבלום אנרג׳י מדגישה הזדמנות גדולה יותר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLUtEUVItTnFETGEwX1ZrY1g4SFhMWENaZEhYOWItQ3NlMENjU0d3aEQxd3B3WmZZVnRmTy12OFVSQlJtVDZ6TmpsbHpiRFhUYUR6dnpPUm16MDNsNFJjaVpEeTFUcERiR3hvaVpRaGxqQm1WbFFkYURyTF9yZTY5WngxRDVxcnhLWU54VDJYSzRMNV8x?oc=5",
+ "auto": true
+}
