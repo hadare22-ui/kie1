@@ -1456,7 +1456,7 @@ function ilMarket(c, k) {
   return '<p>' + x + ' <span class="note">(יאהו פייננס)</span></p>';
 }
 /* הערכת שווי — data/valuation.json (scripts/valuation.py: חישוב בקוד מקלט עם מקורות, content/val). המרווח מהשווי מתעדכן עם המחיר החי. */
-function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; return V && V.fair && V.fair.length === 3 && okN(V.fair[1]) ? V : null; }
+function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && !V.scen && V.fair) V.scen = V.fair; /* קובץ בפורמט הקודם */ return V && V.scen && V.scen.length === 3 && okN(V.scen[1]) && V.methods ? V : null; }
 function valPx(V, k) { if (V.market === 'us') { var c = (typeof CH !== 'undefined' && CH.px && CH.px[k]); return c && okN(c.last) ? c.last : V.price; } var q = lqQ('il', k); return q ? q.px.last : V.price; }
 function valField(V, k) { /* שורות HTML (בלי SVG — עברית ומספרים מוצגים נכון בכל רוחב) */
   var M = V.methods.concat([{label: 'שלושת התרחישים (פסימי–אופטימי)', v: V.fair, all: 1}]).concat(V.cons && V.cons.low && V.cons.high ? [{label: 'יעדי האנליסטים (נמוך–גבוה)', v: [V.cons.low, V.cons.avg, V.cons.high], an: 1}] : []), px = valPx(V, k), sy = V.sym || '₪';
