@@ -271,6 +271,37 @@ def verify_review(cand, facts_json, key, model, fake_verify=None):
             if isinstance(o, dict) and str(o.get("problem") or "").strip()]
 
 
+UNK = re.compile(r"^(\w+): מספרים שאינם בעובדות: (.+)$")
+
+
+def scrub_unknown(cand, errs):
+    """ניסיון אחרון: כשהפסילה היא רק על מספרים שאינם בעובדות — מוחקים את המשפטים שמכילים אותם (לא מתקנים מספר).
+    מחזיר טיוטה חדשה או None (שגיאה מסוג אחר, הכותרת, או פרק שהתרוקן)."""
+    bad = {}
+    for e in errs:
+        m = UNK.match(e)
+        if not m or m.group(1) not in IDS:
+            return None
+        bad.setdefault(m.group(1), set()).update(x.strip() for x in m.group(2).split(","))
+    if not bad or not isinstance(cand, dict):
+        return None
+    out = json.loads(json.dumps(cand, ensure_ascii=False))
+    for sec in out.get("sections") or []:
+        nums = bad.get(sec.get("id"))
+        if not nums:
+            continue
+        paras = []
+        for para in re.findall(r"<p>(.*?)</p>", sec.get("html", ""), flags=re.S):
+            sents = re.split(r"(?<=[.!?])\s+", para.strip())
+            keep = [x for x in sents if not any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", x) for n in nums)]
+            if keep:
+                paras.append("<p>" + " ".join(keep) + "</p>")
+        if not paras:
+            return None
+        sec["html"] = "".join(paras)
+    return out
+
+
 def run(model, key, F, now, fake=None, fake_verify=None):
     """מחזיר (תוצאה לכתיבה | None, log). בלי מפתח ובלי fake: None — לא נכתב דבר."""
     log = {"generated": now.isoformat(timespec="minutes"), "model": model, "attempts": []}
@@ -280,7 +311,7 @@ def run(model, key, F, now, fake=None, fake_verify=None):
     facts_json = json.dumps(F, ensure_ascii=False)
     prompt = PROMPT.format(today=F["today"], weekday=F["weekday"], facts=json.dumps(F, ensure_ascii=False, indent=0),
                            secs="; ".join(f"{i} — {t}" for i, t in SECTIONS))
-    out = None
+    out = cand = None
     for _ in range(2):
         try:
             cand, usage = fake() if fake else B.call_model(prompt, key, model)
@@ -298,6 +329,17 @@ def run(model, key, F, now, fake=None, fake_verify=None):
             log["attempts"].append({"errors": [f"{type(e).__name__}: {e}"]})
             if "API 4" in str(e):
                 break
+    last = log["attempts"][-1]["errors"] if log["attempts"] else []
+    if not out and last and cand is not None:  # 06.12.2026: אותו מספר שגוי חזר בשני הניסיונות — מוחקים את המשפט במקום לזרוק את כל הסקירה
+        sc = scrub_unknown(cand, last)
+        if sc is not None:
+            errs = validate(sc, F, facts_json)
+            if not errs and (fake_verify or (key and not fake)):
+                v = verify_review(sc, facts_json, key, model, fake_verify)
+                errs = ["בדיקה שנייה לא הושלמה"] if v is None else v
+            log["attempts"].append({"errors": errs, "scrubbed": True})
+            if not errs:
+                out = sc
     if out:
         titles = dict(SECTIONS)
         dates = [v.get("date") for v in F["indices"].values() if v.get("date")]
