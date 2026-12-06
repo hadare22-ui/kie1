@@ -44,7 +44,7 @@
     "target": 722,
     "prev": 662,
     "date": "29.10.2026",
-    "thesis": "תוצאות ותחזית חזקות; השקעות ההון הנמוכות מהצפוי ועיכובי הקיבולת יצרו \"רעש\" לא מוצדק",
+    "thesis": "יעילות באזור (Azure) הובילה לדוח רבעוני חזק ולתחזית צמיחה של 49%-50% ברבעון הבא, והיא צפויה לתמוך במרווחים בשנים הבאות למרות עיכובים בקיבולת מרכזי הנתונים.",
     "url": "https://www.newsquawk.com/headlines/sell-side-on-mag-7-names-alphabet-and-microsoft-post-earnings-googl-sees-pts-lowered-while-msft-sees-them-lifted"
    },
    {
@@ -82,6 +82,36 @@
     "date": "29.10.2026",
     "thesis": "היעד הנמוך ביותר מבין 21 הבתים שפרסמו באותו יום",
     "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Piper Sandler",
+    "rating": "משקל יתר (Overweight)",
+    "target": 650.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "שיפור ביעילות התשתית, ומספר המשתמשים היומיים ב-Copilot עלה בכמעט 50% לעומת הרבעון הקודם.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/microsoft-q1-results-wall-street-bullish-on-azure/cZUQl90R9bn"
+   },
+   {
+    "house": "Deutsche Bank",
+    "rating": "קנייה",
+    "target": 600.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "הרחבת השימוש בבינה מלאכותית והפיכתה להכנסות בכלל מוצרי החברה.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/microsoft-q1-results-wall-street-bullish-on-azure/cZUQl90R9bn"
+   },
+   {
+    "house": "Morgan Stanley",
+    "rating": "לא צוין",
+    "target": 650.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "צמיחה חזקה בענן ושיפור ברווחיות למרות השקעות גבוהות בבינה מלאכותית.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/microsoft-q1-results-wall-street-bullish-on-azure/cZUQl90R9bn"
    },
    {
     "house": "KeyBanc (Jackson Ader)",
@@ -203,7 +233,7 @@
     "target": 385,
     "prev": 410,
     "date": "29.10.2026",
-    "thesis": "האטת החיפוש וקרבה לשיא המרווחים עלולות ליצור \"בור אוויר\" של רבעון או שניים",
+    "thesis": "התוצאות מחזקות חששות מהאטה בחיפוש וממרווחים נמוכים בטווח הקרוב, אולי למשך רבעון עד שניים.",
     "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
    },
    {
@@ -212,7 +242,7 @@
     "target": 325,
     "prev": 385,
     "date": "29.10.2026",
-    "thesis": "צמיחה חזקה בענן וב-TPU, אך שחיקת מרווחים וספקות לגבי הצמיחה הבסיסית",
+    "thesis": "צמיחה חזקה בענן בזכות מכירות TPU, אך קיים סיכון לדחיסת מרווחים ושאלות לגבי הצמיחה הבסיסית בענן.",
     "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
    },
    {
@@ -232,6 +262,26 @@
     "date": "29.10.2026",
     "thesis": "הורדת דירוג מתשואת יתר לתשואה בשוק",
     "url": "https://anachart.com/market-update/microsoft-alphabet-servicenow-price-targets-october-29-2026/"
+   },
+   {
+    "house": "Bank of America",
+    "rating": "קנייה",
+    "target": 380430.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "העלתה את תחזית ההכנסות ל-2027 ב-11% ל-616 מיליארד $, בזכות ביצועי ענן חזקים ומכירות נוספות של שבבי TPU.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+   },
+   {
+    "house": "JPMorgan",
+    "rating": "משקל יתר (Overweight)",
+    "target": 375425.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "החולשה בחיפוש ניתנת לניהול ואינה מבנית; ההנהלה ייחסה את רוב ההאטה ברבעון לשערי מטבע.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
    },
    {
     "house": "Pivotal Research (Jeffrey Wlodarczak)",
@@ -393,7 +443,7 @@
     "target": 352,
     "prev": 348,
     "date": "30.10.2026",
-    "thesis": "צמיחת AWS מעל 40% ב-2027-2028, פוטנציאל לעסק של טריליון דולר וצבר הזמנות של 578 מיליארד דולר",
+    "thesis": "ההנהלה צופה צמיחה של AWS מעל 40% ב-2027 וב-2028, עסק שעשוי להגיע לטריליון $, ותיק הזמנות של 578 מיליארד $.",
     "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
    },
    {
@@ -402,7 +452,7 @@
     "target": 340,
     "prev": 350,
     "date": "30.10.2026",
-    "thesis": "הירידה אחרי הדוח מוגזמת; AWS עקפה את התחזיות",
+    "thesis": "הירידה אחרי הדוח מוגזמת; ההכנסות עקפו את הציפיות ו-AWS הצליחה מעל הצפוי, מול החמצה קלה בפרסום.",
     "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
    },
    {
@@ -420,8 +470,9 @@
     "target": 317,
     "prev": 320,
     "date": "30.10.2026",
-    "thesis": "AWS צמחה 39%, מתחת לציפיות של 42% אצל חלק מהמשקיעים; קיצצה את שווי סכום החלקים בגלל דחיסת מכפילים",
-    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1"
+    "thesis": "צמיחת AWS עלתה ל-39%, מתחת לתקוות המשקיעים; מיצוב חזק בבינה מלאכותית, אך הורדה קלה של היעד על רקע דחיסת מכפילים במגזר.",
+    "url": "https://stocktwits.com/news-articles/markets/equity/amzn-analysts-split-after-earnings-td-cowen-says-amazon-selloff-is-overdone-mizuho-raises-target/cZUht92R9T1",
+    "basis": "סכום חלקים (SOTP)"
    },
    {
     "house": "Baird (Colin Sebastian)",
@@ -595,6 +646,36 @@
     "date": "22.11.2026",
     "thesis": "אישור מחדש של יעד המחיר (200 $).",
     "url": "https://anachart.com/analyst/quinn-bolton/"
+   },
+   {
+    "house": "Bank of America",
+    "rating": "קנייה",
+    "target": 350.0,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "טענות כלפי המנכ\"ל מוסיפות אי-ודאות אך לא גרמו לפגיעה עסקית מוכחת; התחזית אינה כוללת הכנסות ממרכזי נתונים בסין, ולכן חזרה לשם תהווה פוטנציאל נוסף.",
+    "basis": "",
+    "url": "https://247wallst.com/investing/2026/11/12/nvidia-is-bouncing-after-a-430-billion-wipeout-one-analyst-just-downgraded-it-wheres-the-price-target/"
+   },
+   {
+    "house": "Baird (Tristan Gerra)",
+    "rating": "הורדה להחזקה (Neutral)",
+    "target": 200500.0,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "עיכובים בתחזיות מרכזי הנתונים ל-2027 על רקע מגבלות היצע; לפי הדוח, החברה תהיה בסדר בטווח הארוך.",
+    "basis": "",
+    "url": "https://247wallst.com/investing/2026/11/12/nvidia-is-bouncing-after-a-430-billion-wipeout-one-analyst-just-downgraded-it-wheres-the-price-target/"
+   },
+   {
+    "house": "Bernstein (Stacy Rasgon)",
+    "rating": "הורדה להחזקה (Market Perform)",
+    "target": 200400.0,
+    "prev": null,
+    "date": "12.11.2026",
+    "thesis": "היסודות שלמים, אך נותרו שאלות פתוחות לגבי ההנהגה והשקעות וערבויות החברה, ולכן מעדיף להישאר בצד.",
+    "basis": "",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-earnings-live-updates-commentary-213634774.html"
    }
   ],
   "multiples": [],
@@ -1060,6 +1141,46 @@
     "url": "https://www.tikr.com/blog/marvell-has-slumped-since-june-why-keybanc-still-sees-132-upside"
    },
    {
+    "house": "Jefferies (Blayne Curtis)",
+    "rating": "קנייה",
+    "target": 250450.0,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "רבעון חזק נוסף; השאלה המרכזית היא כמה זמן יימשך מחזור הצמיחה באופטיקה, מנוע הצמיחה העיקרי.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/mrvl-stock-draws-multiple-price-target-cuts-despite-raised-revenue-outlook-wall-street-analyzes-lumentum-deal/cN5TSczR9pL"
+   },
+   {
+    "house": "Stifel",
+    "rating": "קנייה",
+    "target": 240280.0,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "החברה \"מקדימה הכול\" – תחזית FY28 עלתה מעל 22 מיליארד $ וסגירת עסקת Lumentum נדחתה לסוף 2027.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/mrvl-stock-draws-multiple-price-target-cuts-despite-raised-revenue-outlook-wall-street-analyzes-lumentum-deal/cN5TSczR9pL"
+   },
+   {
+    "house": "Morgan Stanley",
+    "rating": "משקל שווה (Equal Weight)",
+    "target": 210196.0,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "עסקי האופטיקה והחיבוריות חזקים והמניה נמכרה יתר על המידה, אך יעדי FY31 הגבוהים יוצרים מצב קשה.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/mrvl-stock-draws-multiple-price-target-cuts-despite-raised-revenue-outlook-wall-street-analyzes-lumentum-deal/cN5TSczR9pL"
+   },
+   {
+    "house": "BofA (Vivek Arya)",
+    "rating": "החזקה (Neutral)",
+    "target": 180225.0,
+    "prev": null,
+    "date": "02.12.2026",
+    "thesis": "מוגזם להניח שמכירות Lumentum ב-FY31 יהיו גבוהות ב-25% מהקונצנזוס עם תוספת של 400 נקודות בסיס למרווח התפעולי; מוסיפה סיכוני רכישה, אך מכנה את הביצועים האורגניים מרשימים.",
+    "basis": "מכפילים נמוכים יותר במגזר השבבים",
+    "url": "https://stocktwits.com/news-articles/markets/equity/mrvl-stock-draws-multiple-price-target-cuts-despite-raised-revenue-outlook-wall-street-analyzes-lumentum-deal/cN5TSczR9pL"
+   },
+   {
     "house": "UBS (Timothy Arcuri)",
     "rating": "קנייה",
     "target": 210.0,
@@ -1187,7 +1308,7 @@
     "target": 277,
     "prev": 262,
     "date": "22.10.2026",
-    "thesis": "התחזיות שמרניות; השאלה כיצד החוזק ברבעון 3 יתבטא ברבעון 4 וב-2027",
+    "thesis": "השאלה המרכזית היא כיצד התוצאות החזקות ברבעון השלישי ישפיעו על הרבעון הרביעי ועל 2027; ההנחיות של ההנהלה נראות שמרניות.",
     "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
    },
    {
@@ -1242,7 +1363,14 @@
     "Stocktwits: IBM slides despite beat (22.10.2026)",
     "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
    ]
-  ]
+  ],
+  "ms": {
+   "fv": 230,
+   "moat": null,
+   "unc": null,
+   "date": "22.10.2026",
+   "url": "https://stocktwits.com/news-articles/markets/equity/ibm-stock-slides-over-5-despite-earnings-beat-analyst-target-hikes-software-growth-faces-2027-test/cZxwdnDRBwl"
+  }
  },
  "PLTR": {
   "consensus": {
@@ -1289,7 +1417,7 @@
     "target": 130,
     "prev": 90,
     "date": "03.11.2026",
-    "thesis": "צמיחה של 2% בלבד ביתרת העסקאות מאז רבעון 2 ו-RPO שטוח; היעד, 130 $, נמוך מהמחיר; הועלה מ-90 $",
+    "thesis": "שווי העסקאות הנותרות עלה רק ב-2% מהרבעון הקודם וההזמנות העתידיות (RPO) נותרו ללא שינוי; היעד נמוך ממחיר המניה.",
     "url": "https://247wallst.com/investing/2026/11/03/palantirs-96-revenue-growth-drives-analyst-optimism-as-price-targets-rise/"
    },
    {
@@ -1426,8 +1554,9 @@
     "target": 293,
     "prev": 296,
     "date": "17.11.2026",
-    "thesis": "שמרה על המלצת קנייה; היעד הופחת מעט, מ-296 $ ל-293 $",
-    "url": "https://www.tipranks.com/stocks/CEG/forecast"
+    "thesis": "מכפיל נמוך מהממוצע ל-3 שנים (כ-26); ההערכה הראשונית התבססה על 22 ג'יגה-וואט של כושר גרעיני וחוזי חשמל ארוכי טווח עם ענקיות הטכנולוגיה.",
+    "url": "https://www.tipranks.com/stocks/CEG/forecast",
+    "basis": "כ-24 מכפיל על רווח למניה צפוי של 12.05$ ל-12 החודשים הבאים"
    },
    {
     "house": "BMO Capital",
@@ -1437,6 +1566,16 @@
     "date": "16.11.2026",
     "thesis": "היעד הועלה מ-316 $ ל-335 $ (כ-28 מונים על הרווח ב-12 החודשים הקרובים) בעקבות העלאת התחזית ותחילת התרומה של חוזים חדשים מ-2028",
     "url": "https://www.tikr.com/blog/constellation-energy-has-faded-since-last-december-why-bmo-sees-23-upside"
+   },
+   {
+    "house": "CIBC",
+    "rating": "ביצועי יתר (Outperform)",
+    "target": 346343.0,
+    "prev": null,
+    "date": "10.11.2026",
+    "thesis": "תוצאות חזקות ברבעון השלישי וזמינות מרשימה של הצי; חוזים אחרונים משפרים את הוודאות ברווחים ותומכים בשווי התחנות הגרעיניות.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/ceg-stock-is-on-track-to-reverse-last-week-s-losses-here-s-why-this-analyst-sees-an-upside-of-29/cNGDf4dR9Jp"
    },
    {
     "house": "Wells Fargo (Shahriar Pourreza)",
@@ -1639,6 +1778,16 @@
     "url": "https://www.tipranks.com/stocks/vrt/forecast"
    },
    {
+    "house": "Bernstein",
+    "rating": "ביצועי יתר (Outperform)",
+    "target": 376368.0,
+    "prev": null,
+    "date": "29.10.2026",
+    "thesis": "מכירות הרבעון השלישי עלו ב-61%, ההזמנות יותר מהוכפלו והתחזית הועלתה.",
+    "basis": "כ-41 מכפיל על רווח למניה צפוי של 9.22$ ל-12 החודשים הבאים (מול ממוצע 5 שנים של 27)",
+    "url": "https://www.tikr.com/blog/vertiv-has-tumbled-since-may-why-bernstein-sees-53-upside-after-its-big-beat"
+   },
+   {
     "house": "Oppenheimer (Noah Kaye)",
     "rating": "קנייה",
     "target": 325.0,
@@ -1818,6 +1967,16 @@
     "date": "25.10.2026",
     "thesis": "היעד הועלה מ-176 $ ל-182 $.",
     "url": "https://anachart.com/stock/BE"
+   },
+   {
+    "house": "Morgan Stanley",
+    "rating": "משקל יתר (Overweight)",
+    "target": 335310.0,
+    "prev": null,
+    "date": "23.10.2026",
+    "thesis": "ביטחון גובר ביכולת להגדיל ייצור ולהמיר צנרת ביקוש למכירות; העלתה תחזית משלוחים ל-2.1 ג'יגה-וואט ב-2027 (מ-1.8) ול-3.7 ב-2028 (מ-3.1).",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/be-stock-extends-selloff-after-q3-print-but-morgan-stanley-sees-a-production-ramp-ahead/cZxyKioRBxn"
    }
   ],
   "multiples": [
@@ -2235,6 +2394,46 @@
     "url": "https://www.tipranks.com/stocks/sofi/forecast"
    },
    {
+    "house": "Goldman Sachs (Will Nance)",
+    "rating": "ניטרלי (Neutral)",
+    "target": 1815.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "תחזית 2027 גבוהה בכ-10% מהקונצנזוס והיקף ההלוואות שנוצרו חזק מהצפוי; מנגד יחסי ההון ירדו ב-200 נקודות בסיס והלוואות עתירות הון עלולות ללחוץ על הצמיחה.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/sofi-stock-heads-for-best-week-in-6-months-after-q3-print-impresses-wall-street-retail-s-ecstatic/cZUQP85R9Gs"
+   },
+   {
+    "house": "Citi (Peter Christiansen)",
+    "rating": "קנייה",
+    "target": 30.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "מגמות האשראי נותרו חיוביות, עם הפסדי אשראי נמוכים יותר, והצמיחה מתרחבת מעבר למאזן.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/sofi-stock-heads-for-best-week-in-6-months-after-q3-print-impresses-wall-street-retail-s-ecstatic/cZUQP85R9Gs"
+   },
+   {
+    "house": "Scotiabank",
+    "rating": "ביצועי יתר (Outperform)",
+    "target": 2625.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "רבעון שיא עם האצת צמיחה בהכנסות, שיפור ברווח התפעולי המתואם ובאשראי וביקוש יציב במוצרים.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/sofi-stock-heads-for-best-week-in-6-months-after-q3-print-impresses-wall-street-retail-s-ecstatic/cZUQP85R9Gs"
+   },
+   {
+    "house": "StoneX (Mark Palmer)",
+    "rating": "קנייה",
+    "target": 2725.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "פרסום מוקדם של תחזית 2027 משלים רבעון \"יציב\" שעשוי לסמן נקודת מפנה.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/sofi-stock-heads-for-best-week-in-6-months-after-q3-print-impresses-wall-street-retail-s-ecstatic/cZUQP85R9Gs"
+   },
+   {
     "house": "Citi (Peter Christiansen)",
     "rating": "Buy",
     "target": 30,
@@ -2384,6 +2583,46 @@
     "date": "29.10.2026",
     "thesis": "המלצת החזקה; היעד קוצץ מ-115 $ ל-105 $",
     "url": "https://www.tipranks.com/stocks/hood/forecast"
+   },
+   {
+    "house": "Bernstein (Gautam Chhugani)",
+    "rating": "ביצועי יתר (Outperform)",
+    "target": 160.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "שווקי ניבוי ומוצרים חדשים יניעו את שלב הצמיחה הבא; הכנסות שווקי הניבוי גדלו פי שישה משנה לשנה.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/hood-stock-near-3-month-low-analyst-target-cuts/cZU9nMLR9Gl"
+   },
+   {
+    "house": "Goldman Sachs",
+    "rating": "קנייה",
+    "target": 128145.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "צפתה תגובה מעורבת לתוצאות.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/hood-stock-near-3-month-low-analyst-target-cuts/cZU9nMLR9Gl"
+   },
+   {
+    "house": "Truist",
+    "rating": "קנייה",
+    "target": 125134.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "היקפי מסחר חלשים יותר במניות, באופציות ובקריפטו.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/hood-stock-near-3-month-low-analyst-target-cuts/cZU9nMLR9Gl"
+   },
+   {
+    "house": "Wells Fargo",
+    "rating": "משקל שווה (Equal Weight)",
+    "target": 100120.0,
+    "prev": null,
+    "date": "28.10.2026",
+    "thesis": "שיעורי עמלה נמוכים יותר הקטינו את הרווח מפעילות הלקוחות.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/hood-stock-near-3-month-low-analyst-target-cuts/cZU9nMLR9Gl"
    }
   ],
   "multiples": [
@@ -2521,6 +2760,16 @@
     "date": "19.11.2026",
     "thesis": "הפעלת Claude על כל ארבע משפחות השבבים כבריכת חישוב אחת היא יתרון משמעותי",
     "url": "https://fourweekmba.com/ai-wall-street-starts-anthropic-at-buy-with-targets-up-to-155/"
+   },
+   {
+    "house": "New Street Research (Pierre Ferragu)",
+    "rating": "קנייה",
+    "target": 105.0,
+    "prev": null,
+    "date": "18.11.2026",
+    "thesis": "המכפיל דומה להייפרסקיילרים כמו מיקרוסופט ואלפבית ולא לשמות עתירי מכפיל כמו פלנטיר; החברה אינה צריכה תחזיות מכירות אגרסיביות כדי להצדיק את השווי, מכוונת לשוק עבודת ידע של כ-36 טריליון $, ומרווחי ההגשה גבוהים. הדירוג הוא פתיחת סיקור לקראת הנפקה.",
+    "basis": "כ-8.5 מכפיל מכירות שנה הבאה בשווי של כ-1.5 טריליון $",
+    "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-valuation-is-8-5-times-next-year-s-sales-multiples-more-like-microsoft-alphabet-than-palantir-new-street-analyst-says/cNbg9fWR9LC"
    },
    {
     "house": "New Street Research",
@@ -2722,8 +2971,9 @@
     "target": 90,
     "prev": 150,
     "date": "11.11.2026",
-    "thesis": "הורידה את מחיר היעד מ-150 $ ל-90 $ אחרי דוחות רבעון 3",
-    "url": "https://www.tipranks.com/stocks/crwv/forecast"
+    "thesis": "רבעון חזק עם עקיפת הציפיות והעלאת תחזית, והעלתה את אומדני הרווח התפעולי, אך הורידה את היעד בשל מכפיל נמוך יותר.",
+    "url": "https://www.tipranks.com/stocks/crwv/forecast",
+    "basis": "מכפיל נמוך יותר"
    },
    {
     "house": "Argus Research (Jim Kelleher)",
@@ -2733,6 +2983,26 @@
     "date": "11.11.2026",
     "thesis": "היעד עודכן מ-200 $ ל-100 $.",
     "url": "https://anachart.com/stock/CRWV"
+   },
+   {
+    "house": "Citi",
+    "rating": "קנייה",
+    "target": 149128.0,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "ביצועים תפעוליים חזקים, הרגעה בנושאי המימון ומרכזי הנתונים, ושיפור במחירים ובכלכלת החוזים.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/crwv-stock-eyes-biggest-one-day-gain-since-august-citi-sees-over-200-upside-after-q3-beat/cNGDVUCR9Bi"
+   },
+   {
+    "house": "Citizens",
+    "rating": "ביצועי יתר בשוק (Market Outperform)",
+    "target": 180.0,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "הביקוש לכושר מחשוב עדיין גבוה בהרבה מההיצע ומחירי התשתית עולים; אך דרישות ההון ועלויות המימון נותרות משמעותיות.",
+    "basis": "",
+    "url": "https://stocktwits.com/news-articles/markets/equity/crwv-stock-eyes-biggest-one-day-gain-since-august-citi-sees-over-200-upside-after-q3-beat/cNGDVUCR9Bi"
    }
   ],
   "multiples": [
@@ -2867,7 +3137,7 @@
     "target": 125,
     "prev": 250,
     "date": "13.11.2026",
-    "thesis": "הורדה מ-250 $ ל-125 $ (−50%) ודירוג החזקה אחרי רבעון 3",
+    "thesis": "שותפי מרכזי הנתונים מאחרים בלוחות הזמנים, טווח ההכנסות ל-2026 צומצם והתחזית להכנסות שנתיות מתוכננות נחלשה; תוכנית השקעות הון של 40-45 מיליארד $ ב-2027 מותירה פער מימון של 6-11 מיליארד $.",
     "url": "https://www.marketbeat.com/instant-alerts/analyst-nebius-group-nasdaq-nbis-price-target-cut-to-12500-by-analysts-at-da-davidson-2026-11-13/"
    },
    {
@@ -3135,6 +3405,16 @@
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
    },
    {
+    "house": "בנק אוף אמריקה (דיוויד טרנטו)",
+    "rating": "קנייה",
+    "target": 90.5,
+    "prev": null,
+    "date": "20.04.2026",
+    "thesis": "הבנקים הישראליים עמידים יחסית לסיכון המלחמתי, המרווח הפיננסי נתמך בריבית גבוהה, יחס היעילות משתפר, וחלוקות של כ-15% משווי השוק עד 2028 תומכות בתשואה כוללת של 22%-29%.",
+    "basis": "מודל היוון דיבידנדים וצמיחה במשקל שווה; מכפיל רווח 2027 כ-11.3× ומכפיל הון כ-1.65×",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   },
+   {
     "house": "Barclays (Tavy Rosner)",
     "rating": "Buy",
     "target": 82,
@@ -3204,6 +3484,26 @@
     "date": "16.05.2026",
     "thesis": "הורדת יעד מ-96.4 ש\"ח ל-93 ש\"ח; הדיבידנד המשוער ל-2026 הופחת מ-3.31 ש\"ח ל-2.72 ש\"ח ויחס החלוקה מ-60% ל-50%; פוטנציאל עלייה של 21.5% (כ-25% כולל דיבידנד)",
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20032169"
+   },
+   {
+    "house": "בנק אוף אמריקה (דיוויד טרנטו)",
+    "rating": "קנייה",
+    "target": 93.0,
+    "prev": null,
+    "date": "16.05.2026",
+    "thesis": "הרווח ברבעון הראשון עקף את התחזית בעיקר בגלל הפרשות אשראי נמוכות ומס נמוך, וההכנסות מריבית נטו הוערכו כלפי מטה בסביבת ריבית יורדת, ולכן היעד הופחת מ-96.4 ל-93 ש\"ח.",
+    "basis": "תשואה על ההון כ-13.3% ב-2026 ו-14.5% ב-2027 מול עלות הון של כ-10%",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20032169"
+   },
+   {
+    "house": "בנק אוף אמריקה (דיוויד טרנטו)",
+    "rating": "קנייה",
+    "target": 96.4,
+    "prev": null,
+    "date": "20.04.2026",
+    "thesis": "הבנקים הישראליים עמידים יחסית לסיכון המלחמתי, המרווח הפיננסי נתמך בריבית גבוהה, יחס היעילות משתפר, וחלוקות של כ-15% משווי השוק עד 2028 תומכות בתשואה כוללת של 22%-29%.",
+    "basis": "מודל היוון דיבידנדים וצמיחה במשקל שווה; מכפיל רווח 2027 כ-11.3× ומכפיל הון כ-1.65×",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
    },
    {
     "house": "Barclays (Tavy Rosner)",
@@ -3280,6 +3580,16 @@
     "date": "20.04.2026",
     "thesis": "השיפור הגדול ביותר ביחס היעילות בזכות מכירת כאל; תשואה להון צפויה של 12.9% ב-2027 (12.8% ב-2026); היעד מרמז על פוטנציאל עלייה של 24%; הועלה מ-40 ש\"ח ל-42.7 ש\"ח",
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   },
+   {
+    "house": "בנק אוף אמריקה (דיוויד טרנטו)",
+    "rating": "קנייה",
+    "target": 42.7,
+    "prev": null,
+    "date": "20.04.2026",
+    "thesis": "הבנקים הישראליים עמידים יחסית לסיכון המלחמתי, המרווח הפיננסי נתמך בריבית גבוהה, יחס היעילות משתפר, וחלוקות של כ-15% משווי השוק עד 2028 תומכות בתשואה כוללת של 22%-29%. יחס היעילות בדיסקונט הגבוה בענף משתפר בעקבות מכירת כאל.",
+    "basis": "מודל היוון דיבידנדים וצמיחה במשקל שווה; מכפיל רווח 2027 כ-11.3× ומכפיל הון כ-1.65×",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
    }
   ],
   "multiples": [
@@ -3337,6 +3647,16 @@
     "prev": 265,
     "date": "20.04.2026",
     "thesis": "תשואה להון צפויה של 16.9% ב-2027 (15.9% ב-2026), הגבוהה בין הבנקים שנסקרו; פוטנציאל עלייה של 18%; היעד הועלה מ-265 ש\"ח ל-284 ש\"ח",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
+   },
+   {
+    "house": "בנק אוף אמריקה (דיוויד טרנטו)",
+    "rating": "קנייה",
+    "target": 284.0,
+    "prev": null,
+    "date": "20.04.2026",
+    "thesis": "הבנקים הישראליים עמידים יחסית לסיכון המלחמתי, המרווח הפיננסי נתמך בריבית גבוהה, יחס היעילות משתפר, וחלוקות של כ-15% משווי השוק עד 2028 תומכות בתשואה כוללת של 22%-29%.",
+    "basis": "מודל היוון דיבידנדים וצמיחה במשקל שווה; מכפיל רווח 2027 כ-11.3× ומכפיל הון כ-1.65×",
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20030653"
    },
    {
@@ -3630,6 +3950,16 @@
     "date": "14.07.2026",
     "thesis": "הכנסות לא-מסחריות (דמי רישום, נתוני שוק, סליקה) גדלות מהר מיעד החברה של 10%-12% בשנה; פוטנציאל עלייה של כ-18%; היעד הועלה מ-88 ש\"ח ל-145 ש\"ח",
     "url": "https://www.ice.co.il/finance/news/article/1120745"
+   },
+   {
+    "house": "ג'פריס (דניאל פאנון)",
+    "rating": "קנייה",
+    "target": 145.0,
+    "prev": null,
+    "date": "14.07.2026",
+    "thesis": "ההכנסות שאינן תלויות בנפחי מסחר, כמו דמי רישום, נתוני מסחר, סליקה ומדדים, צומחות מעל יעד הצמיחה של החברה, וסביבת ההנפקות חיובית. הסיכון: הרווחיות תלויה עדיין בנפחי מסחר גבוהים והמכפילים יקרים.",
+    "basis": "",
+    "url": "https://www.ice.co.il/finance/news/article/1120745"
    }
   ],
   "multiples": [],
@@ -3705,7 +4035,18 @@
    "date": "06.12.2026",
    "url": "https://www.tipranks.com/stocks/il:nwmd/forecast"
   },
-  "notes": [],
+  "notes": [
+   {
+    "house": "IBI",
+    "rating": "תשואת יתר",
+    "target": 19.0,
+    "prev": null,
+    "date": "15.09.2026",
+    "thesis": "חשיפה רחבה ללוויתן ולנכסים נוספים, אך מבנה התמלוגים מצמצם את ההכנסה שנשארת לבעלי היחידות, והחוב עלה שוב ב-2026.",
+    "basis": "שווי מאגר אפרודיטה במודל (כ-354 מיליון $ לחלק ניו-מד) בתוספת חשיפה ללוויתן",
+    "url": "https://www.bizportal.co.il/energy/news/article/20042237"
+   }
+  ],
   "multiples": [],
   "events": [
    {
@@ -3758,6 +4099,17 @@
     "url": "https://stockanalysis.com/stocks/eslt/forecast/"
    },
    {
+    "house": "מורגן סטנלי",
+    "rating": "החזקה",
+    "target": 850.0,
+    "prev": null,
+    "date": "16.10.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/",
+    "usd": true
+   },
+   {
     "house": "Jefferies (Sheila Kahyaoglu)",
     "rating": "Hold",
     "target": 790,
@@ -3765,6 +4117,17 @@
     "date": "05.10.2026",
     "thesis": "הורדת יעד מ-880 $ ל-790 $",
     "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "ג'פריס",
+    "rating": "החזקה",
+    "target": 790.0,
+    "prev": null,
+    "date": "05.10.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/",
+    "usd": true
    },
    {
     "house": "Bank of America (Ronald Epstein)",
@@ -3776,6 +4139,17 @@
     "url": "https://stockanalysis.com/stocks/eslt/forecast/"
    },
    {
+    "house": "בנק אוף אמריקה",
+    "rating": "קנייה",
+    "target": 960.0,
+    "prev": null,
+    "date": "26.08.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/",
+    "usd": true
+   },
+   {
     "house": "J.P. Morgan (Seth Seifman)",
     "rating": "Hold",
     "target": 885,
@@ -3783,6 +4157,39 @@
     "date": "19.08.2026",
     "thesis": "הורדת יעד מ-950 $ ל-885 $",
     "url": "https://stockanalysis.com/stocks/eslt/forecast/"
+   },
+   {
+    "house": "ג'יי.פי. מורגן",
+    "rating": "החזקה",
+    "target": 885.0,
+    "prev": null,
+    "date": "19.08.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/eslt/forecast/",
+    "usd": true
+   },
+   {
+    "house": "ג'פריס",
+    "rating": "החזקה",
+    "target": 880.0,
+    "prev": null,
+    "date": "25.06.2026",
+    "thesis": "לאחר העלייה החדה במניה חלק גדול מסיפור הצמיחה כבר מגולם במחיר. הביקוש הביטחוני באירופה חזק, אך הסיכון-סיכוי אינו מצדיק המלצת קנייה, ולכן היעד הופחת מ-950 $ ל-880 $.",
+    "basis": "",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20034554",
+    "usd": true
+   },
+   {
+    "house": "בנק אוף אמריקה",
+    "rating": "קנייה",
+    "target": 1075.0,
+    "prev": null,
+    "date": "12.04.2026",
+    "thesis": "הביקוש הביטחוני העולמי גדל, התחום היבשתי צפוי לצמוח כ-30% ב-2026 ומודיעין ולוחמה אלקטרונית כ-15%. צבר ההזמנות הגיע לשיא של 28.1 מיליארד $, והשקעות המו\"פ מעל חצי מיליארד $ בשנה מצדיקות פרמיה בתמחור.",
+    "basis": "",
+    "url": "https://www.bizportal.co.il/globalmarkets/news/article/20030216",
+    "usd": true
    }
   ],
   "multiples": [],
@@ -3929,6 +4336,17 @@
     "date": "28.09.2026",
     "thesis": "העלאת יעד מ-115 $ ל-140 $ לפני הדוח",
     "url": "https://stockanalysis.com/stocks/nice/ratings/"
+   },
+   {
+    "house": "מורגן סטנלי",
+    "rating": "קנייה (משקל יתר)",
+    "target": 148.0,
+    "prev": null,
+    "date": "20.02.2026",
+    "thesis": "הליבה בענן יציבה וצבר ההזמנות מואץ. מחיר המניה כבר משקף חשש מפגיעת בינה מלאכותית, והיעד הופחת מ-160 $ ל-148 $.",
+    "basis": "",
+    "url": "https://finviz.com/news/322784/morgan-stanlet-reduced-nice-ltd-nice-pt-from-160-amid-valuation-reset",
+    "usd": true
    }
   ],
   "multiples": [],
@@ -4092,6 +4510,50 @@
     "date": "12.10.2026",
     "thesis": "הבית הישראלי; יעד לפי TipRanks (StockAnalysis מציג 50 $ ב-13.10.2026)",
     "url": "https://www.tipranks.com/stocks/TEVA/forecast"
+   },
+   {
+    "house": "בנק אוף אמריקה",
+    "rating": "קנייה",
+    "target": 42.0,
+    "prev": null,
+    "date": "09.04.2026",
+    "thesis": "היעד הועלה מ-38 $ ל-42 $ במסגרת עדכון לקראת דוחות הרבעון הראשון. ברקע, ה-FDA וסוכנות התרופות האירופית קיבלו בקשות של טבע לביוסימילר ל-Xolair, ואושר ביוסימילר ל-Prolia.",
+    "basis": "",
+    "url": "https://finance.yahoo.com/sectors/healthcare/articles/bofa-raises-price-target-teva-211823040.html",
+    "usd": true
+   },
+   {
+    "house": "גולדמן זאקס",
+    "rating": "קנייה",
+    "target": 45.0,
+    "prev": null,
+    "date": "09.02.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/teva/ratings/",
+    "usd": true
+   },
+   {
+    "house": "ברקליס",
+    "rating": "קנייה",
+    "target": 38.0,
+    "prev": null,
+    "date": "30.01.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/teva/ratings/",
+    "usd": true
+   },
+   {
+    "house": "ג'פריס",
+    "rating": "קנייה",
+    "target": 40.0,
+    "prev": null,
+    "date": "06.01.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/teva/ratings/",
+    "usd": true
    }
   ],
   "multiples": [],
@@ -4161,6 +4623,17 @@
     "date": "16.10.2026",
     "thesis": "הורדת יעד מ-5.75 $ ל-5.45 $",
     "url": "https://www.tipranks.com/stocks/icl/forecast"
+   },
+   {
+    "house": "ברקליס",
+    "rating": "החזקה",
+    "target": 7.0,
+    "prev": null,
+    "date": "18.05.2026",
+    "thesis": "",
+    "basis": "",
+    "url": "https://stockanalysis.com/stocks/icl/ratings/",
+    "usd": true
    }
   ],
   "multiples": [],

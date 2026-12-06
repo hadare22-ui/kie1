@@ -222,7 +222,9 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
         M["an"] = [lo_ * ck, cons["avg"] * ck, hi_ * ck]  # קצוות — היעד הנמוך והגבוה של בתים מזוהים
         res["notes"].append("חברה בלי רווח צפוי: אין מודל אמין — התרחישים לפי טווח יעדי האנליסטים")
     if AN:
-        res["ai"] = {"he": AN.get("he") or {}, "notes": [n for n in (AN.get("notes") or []) if isinstance(n.get("target"), (int, float))][:12], "multiples": AN.get("multiples") or []}
+        res["ai"] = {"he": AN.get("he") or {}, "notes": [n for n in (AN.get("notes") or []) if isinstance(n.get("target"), (int, float))][:12],
+                     "multiples": AN.get("multiples") or [], "ms": AN.get("ms")}
+    res["fxr"] = round(r, 4)  # יחס מחיר באתר ÷ מחיר הסימול (יעדים בדולר לסימול בנאסד״ק → שקלים)
     if cons.get("avg"):
         res["cons"] = {k: (round(cons[k] * ck, 2) if isinstance(cons.get(k), (int, float)) and k in ("avg", "high", "low") else cons.get(k))
                        for k in ("n", "avg", "high", "low", "ratings", "src", "date", "url")}
