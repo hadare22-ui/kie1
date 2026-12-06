@@ -197,7 +197,16 @@ def agorot_to_ils(rows):
     return [(d, o / 100, h / 100, lo / 100, c / 100, v) for d, o, h, lo, c, v in rows]
 
 
-def collect_israel(il_cfg, previous, candles_days=66):
+def yahoo_earnings_next(symbol):
+    """מועד הדוח הבא לפי יאהו (משוער) — 'dd.mm.yyyy' או None."""
+    import yfinance as yf
+
+    c = yf.Ticker(symbol).calendar or {}
+    ds = [d for d in (c.get("Earnings Date") or []) if isinstance(d, dt.date) and d >= dt.date.today()]
+    return min(ds).strftime("%d.%m.%Y") if ds else None
+
+
+def collect_israel(il_cfg, previous, candles_days=66, earn=None):
     """מניות עמוד ישראל — משניות: מניה שנכשלה שומרת את הערך התקין האחרון, ואם אין — לא מוצגת ונרשמת ב-missing.
     לא חוזרים לתאריך מוקדם מהשמור (כמו בתיק). מחזיר (מניות, רשימת חוסרים)."""
     out, miss = {}, []
@@ -213,6 +222,13 @@ def collect_israel(il_cfg, previous, candles_days=66):
                 b = previous[t]
             else:
                 b.update({"he": spec.get("he", t), "sector": spec.get("sector", ""), "cur": "ILS", "symbol": spec["symbol"]})
+                if earn:
+                    try:
+                        n = earn(spec["symbol"])
+                        if n:
+                            b["earn_next"] = n
+                    except Exception:  # noqa: BLE001 — מועד דוח משני; כשל לא מפיל את המניה
+                        pass
             out[t] = b
         except Exception as e:  # noqa: BLE001
             if previous.get(t):
@@ -639,7 +655,8 @@ def main():
             il_prev = json.loads(il_path.read_text(encoding="utf-8")).get("tickers", {}) if il_path.exists() else {}
         except Exception:  # noqa: BLE001
             il_prev = {}
-        il_stocks, miss_il = collect_israel(json.loads(il_cfg_path.read_text(encoding="utf-8")), il_prev, cfg.get("candles_days", 66))
+        il_stocks, miss_il = collect_israel(json.loads(il_cfg_path.read_text(encoding="utf-8")), il_prev, cfg.get("candles_days", 66),
+                                              earn=yahoo_earnings_next)
         miss_il.extend(f"israel: {m}" for m in prune_bad(il_stocks, "israel"))
 
     stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}

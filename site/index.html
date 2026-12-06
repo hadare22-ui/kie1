@@ -200,6 +200,8 @@ tr.mine td{background:rgba(63,224,255,.06)}
 .rbar span{display:grid;place-items:center;font:700 .78rem var(--f-mono);color:#101A2B;min-width:18px}
 .rleg{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:6px}
 .rleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+details.srcs{margin-top:10px;font-size:.85rem;color:var(--muted)} details.srcs summary{cursor:pointer} details.srcs li{margin:3px 0}
+#il-deep .panel{margin-bottom:14px}
 .chart.big text{font-size:13px}
 .rstrip{display:flex;flex-wrap:wrap;gap:8px}
 .rstrip span{display:flex;flex-direction:column;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
@@ -645,6 +647,12 @@ function vCalendar() {
   var R = window.RESEARCH || {}, PF = (typeof PORTFOLIO !== 'undefined' ? PORTFOLIO : Object.keys(R));
   PF.forEach(function (t) { var n = R[t] && R[t].earnings && R[t].earnings.next; if (!n || !/^\d\d\.\d\d\.\d{4}$/.test(n) || seen[t + '|' + n]) return; var dd = P(n); if (dd < today || dd > horizon) return;
     var c = (typeof byT !== 'undefined' && byT[t.toLowerCase()]) || {}; E.push({d: n, h: 'מועד משוער · יאהו פייננס', k: 'דוח', title: 'דוח רבעוני: ' + (c.he || t), note: '', t: [t]}); });
+  var IC = window.IL_MACRO && IL_MACRO.calendar; /* ישראל: החלטות הריבית של בנק ישראל (פרסום רשמי) */
+  ((IC && IC.boi) || []).forEach(function (n) { var dd = P(n); if (dd < today || dd > horizon || E.some(function (e) { return e.d === n && /בנק ישראל/.test(e.title); })) return;
+    E.push({d: n, h: '16:00 · בנק ישראל', k: 'מאקרו', title: 'החלטת הריבית של בנק ישראל', note: (IC.forecast || []).indexOf(n) > -1 ? 'עם תחזית מאקרו מעודכנת של חטיבת המחקר.' : '', t: []}); });
+  var IT = (window.IL_DATA && IL_DATA.tickers) || {}; /* ישראל: מועד הדוח הבא (משוער, יאהו פייננס) */
+  Object.keys(IT).forEach(function (t) { var n = IT[t].earn_next; if (!n || !/^\d\d\.\d\d\.\d{4}$/.test(n) || seen[t + '|' + n]) return; var dd = P(n); if (dd < today || dd > horizon) return;
+    E.push({d: n, h: 'מועד משוער · יאהו פייננס', k: 'דוח', title: 'דוח רבעוני: ' + esc(IT[t].he || t), note: '', t: [t]}); });
   var RG = window.REG, rix = (typeof regIdx === 'function') ? regIdx() : {};
   ((RG && RG.upcoming) || []).forEach(function (u) { var r = rix[u.id], m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(u.date || ''); if (!r || !m) return; var d = m[3] + '.' + m[2] + '.' + m[1], dd = P(d); if (dd < today || dd > horizon) return;
     E.push({d: d, h: (typeof REG_DK !== 'undefined' && REG_DK[u.k]) || 'מועד', k: 'רגולציה', title: esc(r.title_he), note: esc(r.what || ''), t: (r.tickers || []).map(function (x) { return x.t; }), reg: 1}); });
@@ -1216,8 +1224,11 @@ function vBonds() {
    מחיר חי: window.LIVE_Q (השכבה החיה, אחרי בדיקת LIVE_OK) גובר על הסגירה; תאים עם data-lq מתעדכנים במקום. */
 var IL_SECT = ['בנקים', 'ביטוח', 'שוק ההון', 'ביטחון', 'טכנולוגיה', 'פארמה', 'כימיקלים', 'נדל״ן', 'אנרגיה'];
 var IDXM = {TA35: 'ת״א 35', TA125: 'ת״א 125', TA90: 'ת״א 90', TABANKS: 'ת״א בנקים 5', TAINS: 'ת״א ביטוח',
+  TATECH: 'ת״א טק-עילית', TAFIN: 'ת״א פיננסים', TAREAL: 'ת״א נדל״ן 15', TADEF: 'ת״א ביטחוניות', TABIO: 'ת״א ביומד', TACLEAN: 'ת״א קלינטק', TACONS: 'ת״א בנייה', TASME: 'ת״א SME60',
+  TELBOND20: 'תל בונד 20', ALLBOND: 'כל-בונד כללי',
   SPX: 'S&amp;P 500', NDX: 'נאסד״ק 100', COMP: 'נאסד״ק המורכב', DJI: 'דאו ג׳ונס', RUT: 'ראסל 2000', SOX: 'מדד השבבים', VIX: 'מדד הפחד (VIX)'};
-var IDX_IL = ['TA35', 'TA125', 'TA90', 'TABANKS', 'TAINS'], IDX_US = ['SPX', 'NDX', 'COMP', 'DJI', 'RUT', 'SOX', 'VIX'];
+var IDX_IL_MAIN = ['TA35', 'TA125', 'TA90', 'TABANKS', 'TAINS'], IDX_IL_SECT = ['TATECH', 'TAFIN', 'TAREAL', 'TADEF', 'TABIO', 'TACLEAN', 'TACONS', 'TASME'], IDX_IL_BOND = ['TELBOND20', 'ALLBOND'];
+var IDX_IL = IDX_IL_MAIN.concat(IDX_IL_SECT, IDX_IL_BOND), IDX_US = ['SPX', 'NDX', 'COMP', 'DJI', 'RUT', 'SOX', 'VIX'];
 function ilT() { return (window.IL_DATA && IL_DATA.tickers) || {}; }
 function idxI() { return (window.IDX_DATA && IDX_DATA.items) || {}; }
 function fxI() { return (window.FX_DATA && FX_DATA.items) || {}; }
@@ -1346,15 +1357,63 @@ function ilReview() {
     '<div class="grid g2">' + R.sections.map(function (x) { return '<div class="panel"><h3>' + esc(x.title) + '</h3><div class="prose">' + x.html + '</div></div>'; }).join('') + '</div>' +
     (R.src ? '<p class="note">' + esc(R.src) + '</p>' : '') + '</section>';
 }
+/* מדדי ענף ואג״ח בתל אביב — אותה טבלה כמו המדדים הראשיים (יאהו פייננס, מחירים חיים) */
+function ilSectBlock() {
+  var a = idxTable(IDX_IL_SECT), b = idxTable(IDX_IL_BOND); if (!a && !b) return '';
+  return '<section class="block cs" id="il-sect"><div class="sec-h"><span class="idx">◆</span><h2>מדדי ענף ואג״ח</h2></div>' +
+    (a ? '<h3>מדדי ענף</h3>' + a : '') + (b ? '<h3>מדדי אג״ח</h3>' + b : '') + srcNote(window.IDX_DATA && IDX_DATA.generated) + '</section>';
+}
+/* עקום התשואות — data/israel_macro.json (curve_full, בנק ישראל): נומינלי החודש, נומינלי לפני שנה, ריאלי */
+function ilCurveSvg(c) {
+  var R = (c && c.rows) || []; if (R.length < 5) return '';
+  var W = 640, H = 250, L = 44, Rr = 16, T = 14, B = 34, xs = function (m) { return L + (Math.log(m) / Math.log(20)) * (W - L - Rr); };
+  var vals = []; R.forEach(function (r) { ['nom', 'nom_y1', 'real'].forEach(function (f) { if (okN(r[f])) vals.push(r[f]); }); });
+  var lo = Math.floor(Math.min.apply(null, vals) * 2) / 2, hi = Math.ceil(Math.max.apply(null, vals) * 2) / 2, ys = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+  var line = function (f, col, dash) { var pts = R.filter(function (r) { return okN(r[f]); }).map(function (r) { return xs(r.m).toFixed(1) + ',' + ys(r[f]).toFixed(1); });
+    return pts.length > 1 ? '<polyline fill="none" stroke="' + col + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + pts.join(' ') + '"/>' : ''; };
+  var g = ''; for (var v = lo; v <= hi + 1e-9; v += 0.5) g += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + ys(v) + '" y2="' + ys(v) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (ys(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + v.toFixed(1) + '%</text>';
+  R.forEach(function (r) { g += '<text x="' + xs(r.m) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + r.m + '</text>'; });
+  return '<div class="panel"><h3>עקום התשואות של אג״ח ממשלתי</h3><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="עקום התשואות" style="width:100%;max-width:820px;max-height:300px;display:block;margin:0 auto;direction:ltr">' + g +
+    line('nom_y1', '#A8B6CB', 1) + line('nom', '#2FD3E6') + line('real', '#8C7BFF') + '</svg>' +
+    '<div class="rleg"><span><i style="background:#2FD3E6"></i>שקלי · ' + esc(c.date) + '</span><span><i style="background:#A8B6CB"></i>שקלי · ' + esc(c.y1 || '') + '</span><span><i style="background:#8C7BFF"></i>צמוד מדד (ריאלי) · ' + esc(c.date) + '</span></div>' +
+    '<p class="note">תשואה לפי שנים לפדיון (ציר לוגריתמי) · עקום אפס-קופון, ממוצע חודשי · בנק ישראל</p></div>';
+}
+function ilDebtBlock() {
+  var M = window.IL_MACRO && IL_MACRO.items; if (!M) return '';
+  var ok = function (k) { return M[k] && okN(M[k].v); }, out = [];
+  var tile = function (k, v, n) { out.push('<div class="kpi"><span class="k">' + k + '</span><span class="v">' + N(v) + '</span><span class="n">' + n + '</span></div>'); };
+  var pv = function (o, dg, u) { return okN(o.prev) ? ' · ' + esc(o.prev_date || '') + ': ' + N(mSgn(o.prev, dg).replace(/^\+/, '') + (u || '')) : ''; };
+  if (ok('deficit_12m')) { var d = M.deficit_12m; tile('גירעון הממשלה — 4 רבעונים, מיליארד ₪', Math.abs(d.v).toFixed(1), esc(d.date) + (okN(d.prev) ? ' · שנה קודם ' + N(Math.abs(d.prev).toFixed(1)) : '')); }
+  if (ok('deficit_gg_gdp')) { var g = M.deficit_gg_gdp; tile('גירעון הממשלה הרחבה — מהתוצר', Math.abs(g.v).toFixed(1) + '%', esc(g.date) + (okN(g.prev) ? ' · ' + esc(g.prev_date) + ': ' + N(Math.abs(g.prev).toFixed(1) + '%') : '')); }
+  if (ok('biz_debt_gdp')) tile('חוב המגזר העסקי לתוצר', M.biz_debt_gdp.v.toFixed(1) + '%', esc(M.biz_debt_gdp.date) + pv(M.biz_debt_gdp, 1, '%'));
+  if (ok('hh_debt_gdp')) tile('חוב משקי הבית לתוצר', M.hh_debt_gdp.v.toFixed(1) + '%', esc(M.hh_debt_gdp.date) + pv(M.hh_debt_gdp, 1, '%'));
+  if (ok('il_5y')) tile('אג״ח ממשלתי — 5 שנים', mVal(M.il_5y, 2), 'ממוצע ' + esc(M.il_5y.date) + (mChg(M.il_5y, 2, 1) ? ' · ' + mChg(M.il_5y, 2, 1) : ''));
+  if (ok('exp_1y')) tile('ציפיות אינפלציה לשנה — שוק ההון', mVal(M.exp_1y, 2), 'ממוצע ' + esc(M.exp_1y.date) + (ok('spf_1y') ? ' · חזאים ' + N(mVal(M.spf_1y, 2)) : ''));
+  if (ok('be_10y')) tile('ציפיות אינפלציה — 10 שנים', mVal(M.be_10y, 2), 'גלומות · ממוצע ' + esc(M.be_10y.date));
+  var curve = ilCurveSvg(M.curve_full); if (!out.length && !curve) return '';
+  return '<section class="block cs" id="il-debt"><div class="sec-h"><span class="idx">◆</span><h2>ריבית, חוב וגירעון</h2></div>' + curve +
+    (out.length ? '<div class="grid g4 mac">' + out.join('') + '</div>' : '') + '<p class="note">בנק ישראל (כולל נתוני משרד האוצר והלמ״ס)' + (IL_MACRO.generated ? ' · נאסף ' + rDate(IL_MACRO.generated) : '') + '</p></section>';
+}
+/* השוק הישראלי לעומק — content/site/ilmarket.json: חוב ודירוג, גיאופוליטיקה, הייטק והון סיכון, מוסדיים וקרנות גידור, אג״ח קונצרני, הבורסה */
+function ilDeepBlock() {
+  var D = window.IL_MARKET; if (!D || !D.chapters || !D.chapters.length) return '';
+  return '<section class="block cs" id="il-deep"><div class="sec-h"><span class="idx">◆</span><h2>השוק הישראלי לעומק</h2>' + (D.updated ? '<span class="note">עודכן ' + esc(D.updated) + '</span>' : '') + '</div>' +
+    D.chapters.map(function (c) { return '<div class="panel" id="il-deep-' + esc(c.id) + '"><h3>' + esc(c.title) + '</h3>' +
+      ((c.kpis || []).length ? '<div class="grid g4 mac">' + c.kpis.map(function (k) { return '<div class="kpi"><span class="k">' + esc(k[0]) + '</span><span class="v">' + (/[\u05D0-\u05EA]/.test(k[1]) ? '<bdi>' + esc(k[1]) + '</bdi>' : N(esc(k[1]))) + '</span><span class="n">' + esc(k[2] || '') + '</span></div>'; }).join('') + '</div>' : '') +
+      '<div class="prose">' + c.html + '</div></div>'; }).join('') +
+    ((D.sources || []).length ? '<details class="srcs"><summary>מקורות</summary><ol>' + D.sources.map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol></details>' : '') + '</section>';
+}
 function vIsrael() {
-  var rev = ilReview(), nav = [['il-ov', 'סקירה']].concat(rev ? [['il-rev', 'סקירת השוק']] : []).concat([['il-news', 'חדשות חמות'], ['il-st', 'מניות'], ['il-ix', 'מדדים']]);
-  var ixT = idxTable(IDX_IL), st = ilStockTable(), cards = idxCards(IDX_IL), cardsUS = idxCards(IDX_US);
+  var rev = ilReview(), sect = ilSectBlock(), debt = ilDebtBlock(), deep = ilDeepBlock();
+  var nav = [['il-ov', 'סקירה']].concat(rev ? [['il-rev', 'סקירת השוק']] : []).concat(sect ? [['il-sect', 'מדדי ענף ואג״ח']] : []).concat([['il-news', 'חדשות חמות'], ['il-st', 'מניות']])
+    .concat(debt ? [['il-debt', 'ריבית, חוב וגירעון']] : []).concat(deep ? [['il-deep', 'השוק לעומק']] : []).concat([['il-ix', 'מדדים']]);
+  var ixT = idxTable(IDX_IL_MAIN), st = ilStockTable(), cards = idxCards(IDX_IL_MAIN), cardsUS = idxCards(IDX_US);
   return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
     '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + macroTiles() + '</section>' +
-    rev +
+    rev + sect +
     '<section class="block cs" id="il-news"><div id="il-hot" class="lv-wrap"></div></section>' +
-    '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' +
+    '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' + debt + deep +
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
     (cards ? '<h3>ישראל</h3><div class="grid g4">' + cards + '</div>' : '') + (cardsUS ? '<h3>ארה״ב</h3><div class="grid g4">' + cardsUS + '</div>' : '') + (cards || cardsUS ? '' : noData('מדדים')) + '</section>';
 }
@@ -1723,7 +1782,7 @@ function overlayBonds(B, R) {
     W.META = M; W.PORTFOLIO_LIST = M.portfolio || [];
     W.MACRO = S.macro || {}; W.MARKET_NOTE = M.MARKET_NOTE || '';
     W.SECTORS = (S.sectors || {}).list || []; W.REGIONS = S.regions || {}; W.BRIEF = S.brief || {};
-    W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds;
+    W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds; W.IL_MARKET = S.ilmarket || null;
     var items = cols[3].docs.map(function (d) { return d.data(); }).sort(function (a, b) { return b.k - a.k; });
     W.NEWS = Object.assign({}, S.newsmeta || {}, {items: items, count: items.length});
     var H = S.home || {html: '', parts: []};
