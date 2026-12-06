@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "06.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "AVGO": "-"
+ },
+ "impact": "הסיכון משפיע על מניות ענן ה-AI ושבבים, ובהם CoreWeave (CRWV), Nebius (NBIS) ו-Broadcom (AVGO), שתלויות בביקוש של חברות AI.",
+ "k": 2026120664,
+ "macro": "החשש מהאטה בהכנסות חברות ה-AI מחריף את התנודתיות בשוק הטכנולוגיה.",
+ "src": "TradingView",
+ "sum": "האנליסט סטיב אייזמן הזהיר כי האטה בצמיחה של OpenAI עלולה להוביל לתיקון משמעותי בשוק הבינה המלאכותית, בהיקף של כ-2 טריליון דולר. ההתרעה מגיעה בתקופה שבה דיווחים על יעדי הכנסות של החברה מטלטלים את מניות ה-AI.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "AVGO"
+ ],
+ "title": "סטיב אייזמן מזהיר: האטה בצמיחה של OpenAI עלולה להוביל ל״חשבון נפש״ של 2 טריליון דולר בתחום ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3Q2pPTUtJaE1IZmFFbXlXYW5sZmtvbVV2OFIzWXVxSENKZk5FbWFHeGptVFhGMlJkX3MwTzhrbGZnYWxCdU9LY3RJQVdPdWxpMTZudUp0OGpNXzM2NVV0N1JwcEg2YUZTU3JN?oc=5",
+ "auto": true
+}

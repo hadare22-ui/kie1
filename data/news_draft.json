@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T08:24+02:00",
+  "generated": "2026-12-06T08:37+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2196,
+    "input_tokens": 2654,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3403,
+    "output_tokens": 3997,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23936,
+    "input_tokens": 2644,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2571,
+    "output_tokens": 3717,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2627,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3518,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1466,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1718,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 27147,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2502,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,17 +84,15 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: אנבידיה מרחיבה תוכניות ציות לביטחון לאומי ולבקרות ייצוא []"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items": 372,
+  "items": 371,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 0,
-   "FIBI": 2,
+   "FIBI": 1,
    "HARL": 3,
    "PHOE": 0,
    "CLIS": 6,
@@ -59,115 +105,128 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "תוכנה",
    "d": "06.12.2026",
    "eff": {
-    "TSM": "±",
-    "NVDA": "±",
-    "AVGO": "±"
+    "MSFT": "-"
    },
-   "impact": "TSM נמצאת במוקד הדברים כיצרנית וה-מקור לאילוץ האספקה; NVDA ו-AVGO חשופות לאספקת השבבים המתקדמים שלהן.",
-   "k": 2026120656,
-   "macro": "מחסור בייצור השבבים המתקדמים ממשיך להיות גורם מרכזי בשוק השבבים והמודלים העסקיים של חברות ה-AI.",
+   "impact": "מיקרוסופט (MSFT) נפגעת מהירידה; השוק מגיב לחשש סביב תוכנות המשרד ולמגמות ה-AI בתוך החברה.",
+   "k": 2026120661,
+   "macro": "הירידה מתרחשת על רקע תנודתיות רחבה במניות הטכנולוגיה ובענף הבינה המלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "מניית Lam Research ירדה ב-11% בחודש האחרון, ומנכ״ל TSMC מסר ללקוחות כי אין לו יותר וופרים לחלוק. המסר מעלה שאלות לגבי היקף הביקוש והיצע הייצור בתחום השבבים המתקדמים.",
+   "sum": "מניית מיקרוסופט נסחרה בירידה חדה במהלך השבוע, ובמקביל איבדה שווי שוק של כ-320 מיליארד דולר, סכום שעולה על זה שאנבידיה איבדה באותה תקופה. המניה ירדה ב-3.66% ביום המסחר האחרון שנרשם (04.12) לרמה של 450 דולר.",
    "t": [
-    "TSM",
-    "NVDA",
-    "AVGO"
+    "MSFT"
    ],
-   "title": "מניית Lam Research ירדה ב-11% בחודש; מנכ״ל TSMC ללקוחות: ״אין לי יותר וופרים לחלוק״",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMTVERGhTNWp1elhiR0NWeG5FdjJJN1N0TjNaV3JOR2xGVVp2T0RCVVZCX2NZX3FSU2pEakM0cTAyMU5yZnFFaDhUc2E3Tk41dlQyOVktNno0SDhET0xjZTExa1c0b3NKOG9UdzRDRnAtdU9aMmNFWFhOcjVaejVmVzlaU181bDlfMXRuamFlb050T2RROEE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "06.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "000660": "±"
-   },
-   "impact": "MU ו-SNDK חשופות ישירות להנפקה, שכן סנדיסק מחזיקה ב-49.9% מהמיזם המשותף לייצור פלאש עם קיוקסיה.",
-   "k": 2026120657,
-   "macro": "שוק הזיכרון מתמודד עם תנודתיות בין ביקוש ה-AI לבין לחצי תמחור ומתחרים חדשים.",
-   "src": "Yahoo Finance",
-   "sum": "קיוקסיה הגישה בקשה לרישום מניותיה בבורסה האמריקאית, והצעד מגיע בזמן שמניית מיקרון נמצאת 42% מתחת לשיא שלה. המשמעות היא כניסה של מתחרה נוסף לשוק הזיכרון הציבורי בארה״ב.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "קיוקסיה מגישה בקשה לרישום בארה״ב, בזמן שמניית מייקרון נמצאת 42% מתחת לשיא שלה",
+   "title": "מיקרוסופט איבדה 320 מיליארד דולר בשבוע, יותר מאנבידיה",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZE4yelRsTzZlcE14RGRZTi1TTV9vdkVRTi1DTUdHT0V1VnZ4OVlzSlY0TzNpd2hhVHd5ZEpkUHd5YXlUUm1EUlBWS0FzMkhFSjEyc0g4Q3hkdHJBZWV6RVl4dnNvRHIzaEItR01WNll0aHJ3MjdTYV9pWk5TNmVtSHBsSHN3VjR2NDlpRzhkbHA4N3FfdGsxV05n?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "קריפטו",
-   "d": "06.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "HOOD חשופה לתנודתיות בשוק הקריפטו דרך הפעילות שלה במסחר בביטקוין.",
-   "k": 2026120658,
-   "macro": "סביבת סיכון גבוהה במניות הטכנולוגיה והקריפטו, עם חשש גובר מהשפעות ביטחוניות וטכנולוגיות ארוכות טווח.",
-   "src": "Yahoo Finance",
-   "sum": "ביטקוין צנח מתחת ל-51,000 דולר על רקע חששות מאיומי מחשוב קוונטי, ומפתחים ממהרים לנסח הגנות עד ינואר. הירידה משליכה על מניות הקריפטו בתיק.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין צונח מתחת ל-51,000 דולר על רקע חששות קוונטיים, בזמן שמפתחים ממהרים לנסח הגנות עד ינואר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDhhVnhPX0RfZEZpQmdsaWNad2VZTDZHblJVbGFzRk83NFJvUG5UUGRYY1dmeTlicjVoWFVKNkgtSkZ0MXg5cTY1REY0QWRIVl9aQkdUM0xsZi1ENjFLZzd2TjZwZEs2bVVlUGlRbWFuT09vd1FpdURzdGdsRDVGTFpxLS1vbklOQzYwWEc0WHhreWJBbHhBQg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOVcxTFZncE5VYkIweDBCRmQzYWZQSnhIZ0kwSWdWaFVZTzBmOFp2WnpqUk0yc0RrbW01SzdNSnJkLXVxTXNkWFZBSGc2R3hfMGpHeVU0THJlalctM3RaSEY5MHJGT0VxREVneDhIeXZsWWNYd3BxRzdUMkRrX01qRTlPZDhFeVhrZmRPY081S3pIb3lNTmxiTWZR?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
-    "MSFT": "+",
-    "CRWV": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "MSFT נהנית מהביקוש לתשתיות AI; CRWV מושפעת כחברה המתחרה בתחום הניאו-ענן.",
-   "k": 2026120659,
-   "macro": "השוק ממשיך לבחון את תשואות ההשקעות ב-AI, בעוד שתוכנה ותשתיות ענן מתמודדות עם לחץ תמחור.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרוסופט הודיעה על הרחבת הקשר שלה עם חברות AI באמצעות התחייבות רב-שנתית ל-Azure, בצעד שמחזק את מעמדה בתשתיות הענן ל-AI. המניה ירדה ב-3.66% ביום המסחר האחרון.",
+   "impact": "CoreWeave (CRWV) ו-Nebius (NBIS) רגישות לדרישות ההון ולמחירי השירותים בענן ה-AI; הנתון עשוי לתמוך בפוטנציאל הצמיחה של החברה.",
+   "k": 2026120662,
+   "macro": "הענף הניאו-ענן נמצא תחת לחץ משקיעים סביב מימון ותשתיות בינה מלאכותית.",
+   "src": "TradingView",
+   "sum": "CoreWeave מעריכה שלצורך מימוש צבר ההזמנות לשנת 2027 יידרשו פחות מ-5 מיליארד דולר של הון חדש, בעוד מחירי שירותי הבינה המלאכותית עולים. המניה נסחרה ב-47.94 דולר לאחר ירידה של 12.23% ביום המסחר האחרון.",
    "t": [
-    "MSFT",
-    "CRWV"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מיקרוסופט מעמיקה את הקשר ל-AI עם התחייבות רב-שנתית ל-Azure",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTUJnck94TmpZc2VTY21qNzR5cXY4U2pNbFQ1LVVXT1B6NUhMVUwwVUktMTRCeGxWTFBvN2NuZ1J0dzV0NmNlVDFQTFBGWXMtSlBOM211T2lrRVFuYnV0MnFPempDTGhqb1VhdUFTRW9HU0ZmSFhEQUtmNFlQRUVZTjlMRTF1cm5WZGRfSVJCRGdhdkg5OHdnMg?oc=5",
+   "title": "CoreWeave צופה שיידרשו פחות מ-5 מיליארד דולר הון חדש לצבר ההזמנות של 2027",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQS09BOFhEaW43bW1ReGhtbmUyVC1CVFRLRXpDZWRqSE11MEZCNDBfWTVacElnanM5VUZIUWg5VURpWDhqcjlvRFVFMjY2SjYzWVFPb09ZWi1reF9VOGJFaG80empWdlVHVWMxT0x0Q3EzUnF2cm9QOUFiU3hfWFo0QjBCSDVQakV2VENLR1RwY290c1pnTFc4TVZNQ3M4MENlYlZXU2lYcVZDRDc3YkluTGZxbW01Yl9kajNMVXZWWTRiY3pWaGZGRUtsaUk5cWloZ09DR3RvUG1abGRVdFZZM0J3?oc=5",
    "auto": true
   },
   {
    "cat": "אנרגיה",
    "d": "06.12.2026",
    "eff": {
-    "VRT": "±",
-    "BE": "±"
+    "BE": "+"
    },
-   "impact": "VRT ו-BE עשויות להיות מושפעות מהאטה אפשרית בבניית מרכזי הנתונים, המהווים את השוק העיקרי שלהן.",
-   "k": 2026120660,
-   "macro": "בניית תשתיות האנרגיה והחשמל למרכזי נתונים נותרת צוואר בקבוק מרכזי בהתפתחות ה-AI בארה״ב.",
-   "src": "Bloomberg.com",
-   "sum": "על פי הדיווח, מתנגדי מרכזי הנתונים לא צפויים להיעצר בשל חוק ההיתרים החדש בארה״ב, מה שמעלה ספק לגבי קצב הקמת התשתיות הנדרשות ל-AI.",
+   "impact": "בלום אנרג'י (BE) מושפעת מהאישור המשמעותי של הביקוש לתשתיות אנרגיה לחברות AI; יחד עם זאת, התמחור לאחר הזינוק נבחן.",
+   "k": 2026120663,
+   "macro": "הביקוש לאנרגיה ולחשמל ממרכזי נתונים של AI ממשיך להיות נושא מרכזי בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "מדווח כי SpaceX השקיעה בבלום אנרג'י סכום של כ-4.3 מיליארד דולר, מהלך שמעודד משקיעים. המניה ירדה ב-5.14% ביום המסחר האחרון ונסחרה ב-215.51 דולר.",
    "t": [
-    "VRT",
     "BE"
    ],
-   "title": "מתנגדי מרכזי הנתונים לא ייעצרו בידי חוק ההיתרים החדש בארה״ב",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQjhMVV9zT280dnVHZXZYaG5FSGN2ZTktRFVUdHVTWkVvTmQwWEw0VElrOHdWUjJUd2s4TFduSFIwYnZvUVlpYTdtekJQOEZ0UGVtSlJvU0lxaEJQZWxCdVZWMUpmc1hDb1VNakRzZ1UyZWgzWms0bUttR0F1M0FOTzlMMlM1aDNWbV9LcnBXTXVjQWVSbkdkOFFDY1F0VkdzSkdZekRhLWFjU0NEblNEN0tnUQ?oc=5",
+   "title": "השקעת SpaceX של אילון מאסק נותנת למשקיעי בלום אנרג'י 4.3 מיליארד סיבות לאופטימיות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSl81Q2UzbVRTSk1jN2h1UXpfbmFNSXYzeGVfWlljLWhQbTliaHh2RVZwRmdISDNkelZuUUppS2QwbVhFR0FGem5WWUI3OWdmRElXeUlOYU90Z2lhdDdnLVk2WUlQdnJ0ejZfbzZDTUtQTngwQ1kxN1Zray01Y3hzTjNySnBBN2pKR1o1cg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "06.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "AVGO": "-"
+   },
+   "impact": "הסיכון משפיע על מניות ענן ה-AI ושבבים, ובהם CoreWeave (CRWV), Nebius (NBIS) ו-Broadcom (AVGO), שתלויות בביקוש של חברות AI.",
+   "k": 2026120664,
+   "macro": "החשש מהאטה בהכנסות חברות ה-AI מחריף את התנודתיות בשוק הטכנולוגיה.",
+   "src": "TradingView",
+   "sum": "האנליסט סטיב אייזמן הזהיר כי האטה בצמיחה של OpenAI עלולה להוביל לתיקון משמעותי בשוק הבינה המלאכותית, בהיקף של כ-2 טריליון דולר. ההתרעה מגיעה בתקופה שבה דיווחים על יעדי הכנסות של החברה מטלטלים את מניות ה-AI.",
+   "t": [
+    "NBIS",
+    "CRWV",
+    "AVGO"
+   ],
+   "title": "סטיב אייזמן מזהיר: האטה בצמיחה של OpenAI עלולה להוביל ל״חשבון נפש״ של 2 טריליון דולר בתחום ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3Q2pPTUtJaE1IZmFFbXlXYW5sZmtvbVV2OFIzWXVxSENKZk5FbWFHeGptVFhGMlJkX3MwTzhrbGZnYWxCdU9LY3RJQVdPdWxpMTZudUp0OGpNXzM2NVV0N1JwcEg2YUZTU3JN?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "AVGO": "-"
+   },
+   "impact": "ברודקום (AVGO) נפגעת מהירידה ומהחשש שביקוש שבבי ה-AI יאט; המשקיעים ממתינים לדוחות הקרובים.",
+   "k": 2026120665,
+   "macro": "הדיווחים על OpenAI משפיעים על מגוון רחב של מניות שבבים ותשתיות בבינה מלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "מניית ברודקום נסחרה ב-317.18 דולר לאחר ירידה של 7.82% ביום המסחר האחרון, בעקבות דיווחים על יעדי הכנסות של OpenAI שלא הושגו. החברה צפויה לפרסם את דוחות הרבעון הרביעי ב-9 בדצמבר.",
+   "t": [
+    "AVGO"
+   ],
+   "title": "מניית ברודקום יורדת אחרי דיווח על הכנסות OpenAI שמשפיעות על שבבי ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT01SU3FheUJwaWV6UnZGLWdoVllFZE5oazFuWF9sdV9ZWE8wTlVxZEhDdWlqSWhVS1VodXRQNDg1ZmxCYl9rM0NkSXNqVEw2RmNOaTBKdFhqNUJ3VEw4dXVrZHcxT0JUR191cXkyUjRqM0ZEOW1LODg5SnNDbnU0UHNyUkYzS2J2ZklxWU9YU0dyTmZRZjRtbjRoYlRwWERiMWNZ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "NVDA": "-"
+   },
+   "impact": "אנבידיה (NVDA) נפגעת מהירידה ומהלחץ הפוליטי; לצד זאת, מניות אבטחה נהנות מזרם השקעות.",
+   "k": 2026120666,
+   "macro": "הפיקוח הרגולטורי על חברות השבבים בארה״ב מתחזק, והשוק מגיב לחששות סביב הנושא.",
+   "src": "CNBC",
+   "sum": "מניית אנבידיה ירדה ב-7.81% ביום המסחר האחרון ונסחרה ב-138.81 דולר, בזמן שמניות אבטחת סייבר זינקו. הירידה מתרחשת על רקע עדותו של ג'נסן הואנג בקונגרס ודיווחים על עיכוב אפשרי בדוח הרבעוני.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "אנבידיה צנחה בזמן שמניות אבטחת סייבר זינקו",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaHBYQkFJaXFDNmRBWWpYR2t1aXpMeUhKYlVwMVRUajh6eU54NzR3YWxqdnlhRE95ME1uNDVKN3ljUmNSYmItcnlfUHgtTmRPLUszX3dhV0dnckZDRUNONTY3RWRJOUZEeDRySlFCNzhvbUU5RUxfNTEzbWpNWDByVUVJakZUQmxwZ1ZOVFFJYzNWWXVSTWJZWF8zNVRMZUdWVTFaZzg3V0dzYngxVnBPYmlTVFA1aWN5ZlRKMjlMWQ?oc=5",
    "auto": true
   }
  ]

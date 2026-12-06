@@ -1,0 +1,19 @@
+{
+ "cat": "תוכנה",
+ "d": "06.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) נפגעת מהירידה; השוק מגיב לחשש סביב תוכנות המשרד ולמגמות ה-AI בתוך החברה.",
+ "k": 2026120661,
+ "macro": "הירידה מתרחשת על רקע תנודתיות רחבה במניות הטכנולוגיה ובענף הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "מניית מיקרוסופט נסחרה בירידה חדה במהלך השבוע, ובמקביל איבדה שווי שוק של כ-320 מיליארד דולר, סכום שעולה על זה שאנבידיה איבדה באותה תקופה. המניה ירדה ב-3.66% ביום המסחר האחרון שנרשם (04.12) לרמה של 450 דולר.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "מיקרוסופט איבדה 320 מיליארד דולר בשבוע, יותר מאנבידיה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOVcxTFZncE5VYkIweDBCRmQzYWZQSnhIZ0kwSWdWaFVZTzBmOFp2WnpqUk0yc0RrbW01SzdNSnJkLXVxTXNkWFZBSGc2R3hfMGpHeVU0THJlalctM3RaSEY5MHJGT0VxREVneDhIeXZsWWNYd3BxRzdUMkRrX01qRTlPZDhFeVhrZmRPY081S3pIb3lNTmxiTWZR?oc=5",
+ "auto": true
+}
