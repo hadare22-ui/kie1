@@ -26,8 +26,6 @@
   "macrotrends",
   "stock analysis",
   "stockanalysis",
-  "tradingview",
-  "tipranks",
   "motley fool",
   "fool.com",
   "tikr",
@@ -90,6 +88,20 @@
   "business insider",
   "nytimes",
   "new york times",
-  "washington post"
- ]
+  "washington post",
+  "tradingview",
+  "tipranks"
+ ],
+ "opinion_sources": [
+  "motley fool",
+  "fool.com"
+ ],
+ "_quality": {
+  "checked": "06.12.2026",
+  "notes": {
+   "חסומים": "tradingview (מאגד שמפנה לכתבות סגורות), tipranks (תוכן משוכפל ושיווקי)",
+   "טור דעה": "motley fool — תוכן המלצות ודעה, מסומן כטור דעה ולא כידיעה",
+   "חלקי": "גלובס בעברית — חלק מהכתבות למנויים"
+  }
+ }
 }

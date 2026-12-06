@@ -423,7 +423,7 @@ def allowed_fn():
     s = load("config/sources.json")
     exact = {x.lower() for x in s["exact"]}
     contains = [x.lower() for x in s["contains"]]
-    pay = [x.lower() for x in s.get("paywall", [])]
+    pay = [x.lower() for x in s.get("paywall", []) + s.get("opinion_sources", [])]  # חדשות חברה: בלי חומת תשלום ובלי אתרי דעה/המלצות
     def sub(a, s):  # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest"
         return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
     def ok(src):

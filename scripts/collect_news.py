@@ -21,6 +21,7 @@ _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "
 ALLOWED_EXACT = {x.lower() for x in _SRC["exact"]}
 ALLOWED_SUB = [x.lower() for x in _SRC["contains"]]
 PAYWALL = [x.lower() for x in _SRC.get("paywall", [])]
+OPINION_SRC = [x.lower() for x in _SRC.get("opinion_sources", [])]  # אתרי דעה/המלצות — תמיד טור דעה, לא ידיעה
 
 def _sub(a, s):
     # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest" (אתר אחר)
@@ -126,7 +127,9 @@ OP_TOPIC = re.compile(r"\b(fed|stocks?|markets?|rates?|inflation|econom\w*|tarif
 
 
 def is_opinion(title, link="", src=None):
-    """טור דעה ממקור מכובד (סימון בכותרת או /opinion/ בכתובת). src=None — בלי בדיקת מקור."""
+    """טור דעה ממקור מכובד (סימון בכותרת או /opinion/ בכתובת), או כל פריט מאתר דעה/המלצות (OPINION_SRC). src=None — בלי בדיקת מקור."""
+    if src and any(_sub(a, src.lower()) for a in OPINION_SRC):
+        return bool(OP_TOPIC.search(title))
     if not (OPINION_MARK.search(title) or OPINION_URL.search(link or "")):
         return False
     return src is None or bool(OPINION_OUTLETS.search(src))
