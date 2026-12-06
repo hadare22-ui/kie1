@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA) ו-TSMC מושפעות מהסיכון לעיכובים בשרשרת האספקה ומדרישות ציות מחמירות.",
+ "k": 2026120701,
+ "macro": "מגבלות הייצוא של ארה״ב לסין והדרישות לציות מעצבות מחדש את שרשרת האספקה של שבבי ה-AI.",
+ "src": "Investing.com",
+ "sum": "אנבידיה בוחנת מחדש משלוחי שבבים מטייוואן בשל חששות מציות למגבלות הייצוא האמריקאיות. TSMC ירדה ב-4.69% בסשן האחרון ל-358.41 דולר.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "אנבידיה בוחנת משלוחי שבבים מטייוואן לאור חששות מציות לייצוא לארה״ב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOT19ZUnF6bE1yMUlBMjNGWi1GSlVFdWlVeE1pYUtVZGNlNFhNWG9WTUMySUFCTThLMDBNNC1tbU0wMGtpV2hoS2wyazlqWFk0SG14dkdLSWZPY3RIQ19iYVJxTkhEeW9wMm9Na054X1B5YlROOExMbmEtOFpVcFRlZ3d1R1F1akE0Qjl0X0NZelhyN0ZVLXVDSm1mc1plMk9QSEZGTW1KekE4RVl2R2VGSGQzZ1NDVW90NXhZajJ6T1g?oc=5",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "06.12.2026",
+ "eff": {
+  "GOOG": "-"
+ },
+ "impact": "אלפבית (GOOG) חשופה לסיכון משפטי ורגולטורי בתחום מוצרי ה-AI שלה.",
+ "k": 2026120704,
+ "macro": "הרגולציה על מוצרי AI, במיוחד בתחומים רגישים כמו חינוך ופרטיות, הופכת לגורם מרכזי בתמחור חברות הטכנולוגיה.",
+ "src": "Yahoo",
+ "sum": "הורים הגישו תביעה נגד גוגל בנושא השקת Gemini AI בבתי ספר בארה״ב. מניית אלפבית (GOOG) ירדה ב-2.08% בסשן האחרון ל-281.75 דולר.",
+ "t": [
+  "GOOG"
+ ],
+ "title": "הורים תובעים את גוגל על השקת Gemini AI בבתי ספר בארה״ב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNemFMYnRiR2kxOXJWUUtBUEY2UUZuQUhQbjRHclBYa0piVXI1ZjF4WG1YQTVWb3A1a2F3b2pPLUhFREg5MWhZRmNVVHpoeXlnVW9peEFXRmpUMkgxdmZhalllMlFMZFJNeFByYm1iMUpKV2JpUm1CSlZ4UC1RR1dUSW13TWd6QkV3OXZ0TA?oc=5",
+ "auto": true
+}

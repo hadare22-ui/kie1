@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T14:24+02:00",
+  "generated": "2026-12-06T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2254,
+    "input_tokens": 3047,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3066,
+    "output_tokens": 4236,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 27121,
+    "input_tokens": 1676,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2458,
+    "output_tokens": 1977,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 27137,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2243,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 1,
-  "items": 358,
+  "items": 367,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -57,123 +73,134 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "פינטק",
    "d": "06.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "NVDA": "-"
+    "SOFI": "±"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) מובילות את הירידה, ולצידן אנבידיה (NVDA) ומניות השבבים נחלשות אף הן.",
-   "k": 2026120694,
-   "macro": "החשש מהתמחור של מניות ה-AI מחזק את תנודתיות השוק הטכנולוגי בתקופה שבה משקיעים בוחנים מחדש את ההשקעות בתשתיות.",
-   "src": "Investing.com",
-   "sum": "מניות התשתיות והענן של בינה מלאכותית נחלשו בצורה חדה, כשקורוויב ירדה ב-12.23% ביום המסחר האחרון, ונביוס ירדה ב-11.49%.",
+   "impact": "סופי (SOFI) עצמה, בהקשר של תמחור המניה לאור התחזית.",
+   "k": 2026120699,
+   "macro": "השוק בוחן את תחזיות הרווחיות של חברות הפינטק בזמן שחשש מהאטה והעלאת ריבית מעיב על מניות הצמיחה.",
+   "src": "The Motley Fool",
+   "sum": "סופי הציגה תחזית לרווח למניה של 0.90 דולר בשנת 2027, והכתבה בוחנת מה התחזית אומרת על שווי המניה. המניה ירדה ב-4.01% בסשן האחרון ל-12.94 דולר.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "NVDA"
+    "SOFI"
    ],
-   "title": "קורוויב מובילה את הירידות בקבוצת מניות ה-AI החשופות למכירה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPR0ZjMy14eV9vMEEwS1dWZGJRTmNDSjhORXFsWkFlWDFoWUlDSURKaWJyVmF5T1hwbmNUVmhKWmE4S0xJazk4T2dhQ2M2cjhBeDhqdWVBeTY1ZThMdVBydGxHUE1FRnJRX2pzdm5nYUpkYWJVdm1xR1BLVzlUd2ZSNEtJQXU5d1dFdmdFQUdLb1pIeFd2WHQtTXdaLUdPcXNldjNzQURURS1QQWVUaUhvWDZ5Wkhuajk2NUc0Z0tfUnNyOXZP?oc=5",
+   "title": "סופי צופה רווח למניה של 0.90 דולר בשנת 2027",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUGhUM2dYallpUDVvdzAzQmE2dHoweW9zWVFmTFZzY0JrYnI0bUcyOHhkWVE0TjdreG4ycmJHc21Jb1U0VmM2RUJIX2xTU2ZKekNTRmlabTRyQ2w2TC1CZGctcDN5UzJ4bDIyNDBjZDBDNFY2enBYOF9HTUtQMWtyYldReWlWVG4wMGp2LUFEenhYTmg1NVJSOEVGc3RXWWlWQklSZko3cm9yTEwtbi1pd0prSHZLWWcwTkdvSTEwSUl5THRuNVM1ZklwWDZPYUJ5Tm5KdmN3cHVseS11N290UHNaTQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "TSM": "+",
-    "AVGO": "±",
-    "NVDA": "±"
+    "NVDA": "-",
+    "TSM": "-",
+    "MU": "±"
    },
-   "impact": "טי-אס-אם-סי (TSM) נהנית מההשקעה בהרחבת הייצור בארה״ב, וההתפתחות רלוונטית גם לאנבידיה ולברודקום (AVGO) כלקוחות מרכזיים בשרשרת הייצור.",
-   "k": 2026120695,
-   "macro": "הרחבת הייצור המקומי של שבבים בארה״ב ממשיכה להיות חלק ממדיניות התעשייה והביטחון, ומשפיעה על שרשראות האספקה העולמיות.",
-   "src": "The Verge",
-   "sum": "החברה החלה בבנייה של מפעל שבבים חמישי באריזונה, בהמשך להרחבת הפעילות בארה״ב.",
+   "impact": "אנבידיה (NVDA) מושפעת מהחשש לבדיקה רגולטורית מוגברת, וכן מניות השבבים הקשורות אליה כמו TSMC ומיקרון (MU).",
+   "k": 2026120700,
+   "macro": "הפיקוח הפוליטי על חברות השבבים בארה״ב מתחזק, במקביל למגבלות הייצוא לסין שמחריפות.",
+   "src": "CNBC",
+   "sum": "לפי תמלילי דיון סגור בקונגרס, ג׳נסן הואנג אמר שאינו זוכר פרטים מרכזיים על Megaspeed. מניית אנבידיה ירדה ב-7.81% בסשן האחרון ל-138.81 דולר.",
    "t": [
+    "NVDA",
     "TSM",
+    "MU"
+   ],
+   "title": "מנכ״ל אנבידיה אמר לחברי הקונגרס שאינו זוכר פרטים מרכזיים על Megaspeed",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQThhRVlNVjZBa2xWUmtmcURoQVdwcXhhWE5STW9lTzNRR2p1c3NIUW8yS1h0Ui1TRzFFNVFnNWhUQnZ0RGNlQjVvZDNNcndjdXBJRzhtT1U5akN5c0NpaTQ3Ykc2eXFBajNoMkNxS1lPbmVoZ0JDUTEtcWZSQTBtaEREbS1HamhEb1BGanVtME1hM1lMWFJTMjdMbWExandwNVRHM0Fmc9IBrAFBVV95cUxPQzVPV2JQSlI5MHI1Skh1dUxHekR1Vmd1Qm9IN3RmUDljRjlGVDJMejBHd1ZWa09zaXEzNWk3QnFXOVB5aG1YR1NCcG1zeUZRczBwYmR5VVdvR1c1SXVjOEtqckJlNTJ1QzJxeEZsZlN5bW9JaE1uaU1GQ3lnMkRBRlNQaGRodUtfeVVRS2xWVmlFTzZWeldMa09OcTFTWkZDdWdPX1lDMkJ1MkFh?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "-"
+   },
+   "impact": "אנבידיה (NVDA) ו-TSMC מושפעות מהסיכון לעיכובים בשרשרת האספקה ומדרישות ציות מחמירות.",
+   "k": 2026120701,
+   "macro": "מגבלות הייצוא של ארה״ב לסין והדרישות לציות מעצבות מחדש את שרשרת האספקה של שבבי ה-AI.",
+   "src": "Investing.com",
+   "sum": "אנבידיה בוחנת מחדש משלוחי שבבים מטייוואן בשל חששות מציות למגבלות הייצוא האמריקאיות. TSMC ירדה ב-4.69% בסשן האחרון ל-358.41 דולר.",
+   "t": [
+    "NVDA",
+    "TSM"
+   ],
+   "title": "אנבידיה בוחנת משלוחי שבבים מטייוואן לאור חששות מציות לייצוא לארה״ב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOT19ZUnF6bE1yMUlBMjNGWi1GSlVFdWlVeE1pYUtVZGNlNFhNWG9WTUMySUFCTThLMDBNNC1tbU0wMGtpV2hoS2wyazlqWFk0SG14dkdLSWZPY3RIQ19iYVJxTkhEeW9wMm9Na054X1B5YlROOExMbmEtOFpVcFRlZ3d1R1F1akE0Qjl0X0NZelhyN0ZVLXVDSm1mc1plMk9QSEZGTW1KekE4RVl2R2VGSGQzZ1NDVW90NXhZajJ6T1g?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "06.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "-",
+    "MU": "-"
+   },
+   "impact": "אנבידיה (NVDA) עצמה, וכן מניות השבבים שנסחרות במתאם איתה.",
+   "k": 2026120702,
+   "macro": "חשש מחולשת בתוכנות ובמוניטין הממשל התאגידי מטלטל את מניות הטכנולוגיה במקביל לחשש מהאטה בהכנסות OpenAI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנבידיה נפלה לאחר דיווח על כשל בהגשת הדוח הרבעוני, הראשון מסוגו זה כ-20 שנה. המניה ירדה ב-7.81% בסשן האחרון.",
+   "t": [
+    "NVDA",
     "AVGO",
-    "NVDA"
+    "MU"
    ],
-   "title": "טי-אס-אם-סי פותחת בבנייה של מפעל השבבים החמישי שלה באריזונה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYmJsOXZkTFNwX2x6SjZFTTJ2YldNZzRfRzdNLVU3TzFqNjJEQVVlNzJVNVBhVUc2Zk9Ea1hqdm1uVFNhUjhoV3VtaF9pUGVNTVFtQk9YWExBa3JnQmozaGR1X1FzYXhSaFRNNFJNRkNfUzFRYzNVV1c3eFdPdElBTEFoSVk?oc=5",
+   "title": "מניית אנבידיה צונחת לאחר דיווח על כשל במסמך הרבעוני הראשון זה 20 שנה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcG5vWHEtWTVDaW9XQXF0YUZaLU1ibDJSSGIzcWRVNDRqaDRHcEtKd2xzcFNrMElqXzRQMzlPZmVpYjdZcGpvbG5ILXo5RmtHZkJ3TmVEQmtwUmY2X3l2d0lLQ3JKOTVteUplcDEzWEtOMHNfZ1RHZVF3S0Fvazl4UndfWi1rQTdUWGNEODZ5aHpoRlNvMmpEVXJfY0k?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "זיכרון",
    "d": "06.12.2026",
    "eff": {
-    "BE": "+",
-    "CEG": "+",
-    "VRT": "±"
+    "MU": "±",
+    "SNDK": "±"
    },
-   "impact": "בלום אנרג׳י (BE) נהנית מהביקוש לפתרונות אנרגיה למרכזי נתונים, וקונסטליישן אנרג׳י (CEG) נמצאת באותו מגזר מאקרו של אנרגיה ל-AI.",
-   "k": 2026120696,
-   "macro": "צמיחת מרכזי הנתונים של בינה מלאכותית מגבירה את הדרישה לחשמל ולתשתיות אנרגיה, והשאלה המרכזית היא מהירות הבנייה והיכולת לספק.",
-   "src": "The Motley Fool",
-   "sum": "מניית בלום אנרג׳י עלתה בשבוע האחרון, אחרי זינוק חד בימים האחרונים, על רקע ביקוש לחשמל ממרכזי נתונים של בינה מלאכותית.",
+   "impact": "מיקרון (MU), סנדיסק (SNDK) ו-SK hynix (000660) מושפעות מהחשש להאטה במחזור הזיכרון.",
+   "k": 2026120703,
+   "macro": "מחזורי הזיכרון והביקוש ל-AI מעצבים את התמחור של מניות הזיכרון, ואי ודאות לגבי המשך הביקוש מעיבה על המגזר.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטים מהמרים על משבר בשוק הזיכרון, והשווי של מניות MU ו-SNDK נסחר בירידה. מניית מיקרון נסחרה ב-727.08 דולר לאחר ירידה של 4.47% בסשן האחרון.",
    "t": [
-    "BE",
-    "CEG",
-    "VRT"
+    "MU",
+    "SNDK"
    ],
-   "title": "מניית בלום אנרג׳י זינקה השבוע בעקבות ביקוש לחשמל מ-AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNaXNzbXJwdUZiWmkxVTRhTXFSN2w0c0g0NHFXaVNLT1NQTllPS0tMYm5ac2xXQWRoeWZhNUxRMW5nZHRsWG5KZ2k5MHBVbTZ4VVVhSmdHYTlCV1JFWE9yMU1GSWRKbFBhdEc1ZnZNN3FuU2N5dnN3MkxNVGxTYTdTeXNpQ3JOS09WdGtJLWVab0hLQmtNeXhEZmNCOA?oc=5",
+   "title": "שווי מניות MU ו-SNDK נסחר בירידה כשאנליסטים מהמרים על משבר בשוק הזיכרון",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOGZGaHk2U3UxNXlweDBHekpNMWRZcFExUTI3NW5hOFNjZXF0Z0oxVEtnd21LZjJTY1lZN3dzLTBZclJYYWV5emNORWF3b2dyb1FLQjYtelV6UFdZWHd6LVE1OTZSd2RaUVgyeVBLSG5DSGt0OGhIMlV5UWxRdGRsbDFrVGk3UGJXMWFjN0VpZ0x3RkpaRkhpaVcybWg3QQ?oc=5",
    "auto": true
   },
   {
-   "cat": "אבטחה",
+   "cat": "רגולציה",
    "d": "06.12.2026",
    "eff": {
-    "IBM": "±",
-    "GOOG": "±",
-    "MSFT": "±"
+    "GOOG": "-"
    },
-   "impact": "IBM נמצאת במרכז הדיון על ההצפנה הקוונטית, וגם אלפבית (GOOG) ומיקרוסופט (MSFT) מושפעות מסוגיית האבטחה.",
-   "k": 2026120697,
-   "macro": "האיום הקוונטי על ההצפנה הופך לנושא מרכזי בשוק הסייבר והתשתיות הדיגיטליות, ומשפיע על תוכניות ההשקעה של חברות טכנולוגיה גדולות.",
-   "src": "ביזפורטל",
-   "sum": "ראש המחקר של IBM מזהיר כי התעשייה עדיין לא מוכנה לשדרוג מערכות ההצפנה לעידן הקוונטי, בזמן שחברות AI מזרזות מאמצי הגנה.",
+   "impact": "אלפבית (GOOG) חשופה לסיכון משפטי ורגולטורי בתחום מוצרי ה-AI שלה.",
+   "k": 2026120704,
+   "macro": "הרגולציה על מוצרי AI, במיוחד בתחומים רגישים כמו חינוך ופרטיות, הופכת לגורם מרכזי בתמחור חברות הטכנולוגיה.",
+   "src": "Yahoo",
+   "sum": "הורים הגישו תביעה נגד גוגל בנושא השקת Gemini AI בבתי ספר בארה״ב. מניית אלפבית (GOOG) ירדה ב-2.08% בסשן האחרון ל-281.75 דולר.",
    "t": [
-    "IBM",
-    "GOOG",
-    "MSFT"
+    "GOOG"
    ],
-   "title": "ראש המחקר של IBM: התעשייה טרם מוכנה לשדרוג ההצפנה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9zd2I2bXFjWDdJQ3pfYllJemRkMVpXc3NraWpHNlZ4UEFMcDhtV0x4cFg3VVdIZVhBVjc5eDVyTkVyNHE5ZmZROWZtUVFhaVN1TmRYNmRtNmpCMVFFdWM1SzlTNEZNalEx?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "06.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "GOOG": "±",
-    "MSFT": "±"
-   },
-   "impact": "אנתרופיק (ANT) בתהליך של כניסה למדד הנאסד״ק 100, ומהווה מדד לביקוש לשירותי AI שמשפיע על אמזון (AMZN) וגוגל (GOOG) כשחקניות מתחרות ושותפות.",
-   "k": 2026120698,
-   "macro": "שווי חברות ה-AI הפרטיות והציבוריות ממשיך לעלות בקצב מהיר, והשוק בוחן האם התמחור משקף את הצמיחה העתידית.",
-   "src": "The Motley Fool",
-   "sum": "שווי החברה Anthropic עלה על שווי Meta Platforms, לאחר עלייה בשוויה בעקבות ביקושים גדולים לשירותי AI.",
-   "t": [
-    "AMZN",
-    "GOOG",
-    "MSFT"
-   ],
-   "title": "אנתרופיק שווה כעת יותר מ-Meta Platforms",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZjlUcmNKNFc3a2YzLV9scVROaE1CZmNUbHlUOHNHeV9SbkFiU0VPYnlWOHhWYWRMWURfU1Y4ZFJoX1UwTy0wM2M0R2liNlRBMEtrQ2xNQUhESEJEQjM0Y3VvYWdvd0R6MEtic295T01QLThRbFZSWjM1ZHZGVEQ5NmZjSzg0cThwUDBKVGJCbmFkYnp0a1FielhSQXZJcjRwLXQ3RTNXMkdhNUNLWEd6cGpjZ0xwZm9DS2VvX1Z3?oc=5",
+   "title": "הורים תובעים את גוגל על השקת Gemini AI בבתי ספר בארה״ב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNemFMYnRiR2kxOXJWUUtBUEY2UUZuQUhQbjRHclBYa0piVXI1ZjF4WG1YQTVWb3A1a2F3b2pPLUhFREg5MWhZRmNVVHpoeXlnVW9peEFXRmpUMkgxdmZhalllMlFMZFJNeFByYm1iMUpKV2JpUm1CSlZ4UC1RR1dUSW13TWd6QkV3OXZ0TA?oc=5",
    "auto": true
   }
  ]

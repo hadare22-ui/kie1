@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "MU": "±"
+ },
+ "impact": "אנבידיה (NVDA) מושפעת מהחשש לבדיקה רגולטורית מוגברת, וכן מניות השבבים הקשורות אליה כמו TSMC ומיקרון (MU).",
+ "k": 2026120700,
+ "macro": "הפיקוח הפוליטי על חברות השבבים בארה״ב מתחזק, במקביל למגבלות הייצוא לסין שמחריפות.",
+ "src": "CNBC",
+ "sum": "לפי תמלילי דיון סגור בקונגרס, ג׳נסן הואנג אמר שאינו זוכר פרטים מרכזיים על Megaspeed. מניית אנבידיה ירדה ב-7.81% בסשן האחרון ל-138.81 דולר.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "MU"
+ ],
+ "title": "מנכ״ל אנבידיה אמר לחברי הקונגרס שאינו זוכר פרטים מרכזיים על Megaspeed",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQThhRVlNVjZBa2xWUmtmcURoQVdwcXhhWE5STW9lTzNRR2p1c3NIUW8yS1h0Ui1TRzFFNVFnNWhUQnZ0RGNlQjVvZDNNcndjdXBJRzhtT1U5akN5c0NpaTQ3Ykc2eXFBajNoMkNxS1lPbmVoZ0JDUTEtcWZSQTBtaEREbS1HamhEb1BGanVtME1hM1lMWFJTMjdMbWExandwNVRHM0Fmc9IBrAFBVV95cUxPQzVPV2JQSlI5MHI1Skh1dUxHekR1Vmd1Qm9IN3RmUDljRjlGVDJMejBHd1ZWa09zaXEzNWk3QnFXOVB5aG1YR1NCcG1zeUZRczBwYmR5VVdvR1c1SXVjOEtqckJlNTJ1QzJxeEZsZlN5bW9JaE1uaU1GQ3lnMkRBRlNQaGRodUtfeVVRS2xWVmlFTzZWeldMa09OcTFTWkZDdWdPX1lDMkJ1MkFh?oc=5",
+ "auto": true
+}
