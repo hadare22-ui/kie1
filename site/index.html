@@ -1074,7 +1074,7 @@ function vCompany(t) {
     (has ? SEC('c-px', '02', 'גרף ומחיר', P_strip(c) + '<div class="px-grid">' + (candleBlock(c.t) || '') + '<div class="stack">' + P_w52(c) + '</div></div>', CH.asof) : '') +
     SEC('c-an', '03', 'אנליסטים בכירים ומשקיעי-על', anBody, 'בתי השקעות, בנקים וקרנות') +
     SEC('c-est', '04', 'דוחות ותחזיות', has ? '<div class="grid g2">' + P_eps(c) + revTrend(c.t) + '</div>' + P_rev(c) + multiTable(c.t) : '') +
-    SEC('c-val', '05', 'תמחור ומתחרות', (valBlock(c.t) ? '<div class="grid g2">' + valBlock(c.t) + '<div class="panel"><h3>מה המכפיל אומר</h3><p>' + (S.comp ? S.comp.replace(/<[^>]+>/g, '').slice(0, 420) + '…' : '') + '</p><p><a href="#co-' + t + '" data-jump="comp">להשוואה המלאה למתחרות ←</a></p></div></div>' : '') + (has ? peerTable(c.sector) : '')) +
+    SEC('c-val', '05', 'תמחור ומתחרות', (valItem(c.t) ? '<h3>הערכת שווי</h3>' + valBlockIL(c.t) : '') + (valBlock(c.t) ? '<div class="grid g2">' + valBlock(c.t) + '<div class="panel"><h3>מה המכפיל אומר</h3><p>' + (S.comp ? S.comp.replace(/<[^>]+>/g, '').slice(0, 420) + '…' : '') + '</p><p><a href="#co-' + t + '" data-jump="comp">להשוואה המלאה למתחרות ←</a></p></div></div>' : '') + (has ? peerTable(c.sector) : '')) +
     SEC('c-bal', '06', 'מאזן, נזילות ושורט', healthBlock(c.t)) +
     SEC('c-tl', '07', 'ציר אירועים — 12 חודשים', tlBlock(c.t)) +
     SEC('c-news', '08', 'חדשות אחרונות', newsL.length ? '<div class="stack">' + newsL.slice(0, 3).map(newsCard).join('') + '</div><p><a href="#news">' + (newsL.length > 3 ? 'עוד ' + (newsL.length - 3) + ' כתבות על ' + c.he + ' בפיד ' : 'לכל החדשות ') + '←</a></p>' : '') +
@@ -1453,15 +1453,16 @@ function ilMarket(c, k) {
 }
 /* הערכת שווי — data/valuation.json (scripts/valuation.py: חישוב בקוד מקלט עם מקורות, content/val). המרווח מהשווי מתעדכן עם המחיר החי. */
 function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; return V && V.fair && V.fair.length === 3 && okN(V.fair[1]) ? V : null; }
+function valPx(V, k) { if (V.market === 'us') { var c = (typeof CH !== 'undefined' && CH.px && CH.px[k]); return c && okN(c.last) ? c.last : V.price; } var q = lqQ('il', k); return q ? q.px.last : V.price; }
 function valField(V, k) { /* שורות HTML (בלי SVG — עברית ומספרים מוצגים נכון בכל רוחב) */
-  var M = V.methods.concat([{label: 'שווי הוגן משוקלל', v: V.fair, all: 1}]), q = lqQ('il', k), px = q ? q.px.last : V.price;
+  var M = V.methods.concat([{label: 'שווי הוגן משוקלל', v: V.fair, all: 1}]), px = valPx(V, k), sy = V.sym || '₪';
   var all = [px]; M.forEach(function (m) { all = all.concat(m.v); });
   var lo = Math.min.apply(null, all) * 0.92, hi = Math.max.apply(null, all) * 1.06, x = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); };
   var pl = '<i class="vf-px" style="left:' + x(px) + '%"></i>';
   return '<div class="vf">' + M.map(function (m) {
-    return '<div class="vf-r' + (m.all ? ' all' : '') + '"><div class="vf-l">' + esc(m.label) + ' <span class="num">' + N(m.v[0].toFixed(0) + '–' + m.v[2].toFixed(0)) + ' ₪</span> <small class="note">בסיס ' + N(m.v[1].toFixed(1)) + '</small></div>' +
+    return '<div class="vf-r' + (m.all ? ' all' : '') + '"><div class="vf-l">' + esc(m.label) + ' <span class="num">' + N(m.v[0].toFixed(0) + '–' + m.v[2].toFixed(0)) + ' ' + sy + '</span> <small class="note">בסיס ' + N(m.v[1].toFixed(1)) + '</small></div>' +
       '<div class="vf-t">' + pl + '<b style="left:' + x(m.v[0]) + '%;width:' + Math.max(0.6, x(m.v[2]) - x(m.v[0])) + '%"></b><em style="left:' + x(m.v[1]) + '%"></em></div></div>'; }).join('') +
-    '<div class="vf-t vf-ax">' + pl + '<span style="left:' + x(px) + '%;transform:translateX(' + (x(px) > 55 ? 'calc(-100% - 6px)' : '6px') + ')"><bdi>מחיר ' + px.toFixed(1) + ' ₪</bdi></span></div></div>' +
+    '<div class="vf-t vf-ax">' + pl + '<span style="left:' + x(px) + '%;transform:translateX(' + (x(px) > 55 ? 'calc(-100% - 6px)' : '6px') + ')"><bdi>מחיר ' + px.toFixed(1) + ' ' + sy + '</bdi></span></div></div>' +
     '<div class="rleg"><span><i style="background:#3FE0FF;opacity:.5"></i>טווח לכל שיטה (נמוך–גבוה), קו = בסיס</span><span><i style="background:#2FE6A0"></i>שווי הוגן משוקלל</span><span><i style="background:#fff"></i>מחיר</span></div>';
 }
 function valGrid(g) {
@@ -1470,15 +1471,16 @@ function valGrid(g) {
 }
 function valBlockIL(k) {
   var V = valItem(k); if (!V) return '';
+  var sy = V.sym || '₪', us = V.market === 'us', px = valPx(V, k), up = pct(V.fair[1], px);
   var tiles = '<div class="grid g4">' +
-    '<div class="kpi"><span class="k">שווי הוגן — בסיס</span><span class="v">' + N(V.fair[1].toFixed(1)) + ' ₪</span><span class="n">טווח ' + N(V.fair[0].toFixed(1) + '–' + V.fair[2].toFixed(1)) + ' ₪</span></div>' +
-    '<div class="kpi"><span class="k">המחיר מול השווי</span><span class="v">' + LQ('il', k, 'val') + '</span><span class="n">אפסייד (+) או פרמיה (−) לפי המחיר החי</span></div>' +
-    '<div class="kpi"><span class="k">מחיר</span><span class="v">' + LQ('il', k, 'px') + '</span><span class="n">' + LQ('il', k, 'when') + '</span></div>' +
+    '<div class="kpi"><span class="k">שווי הוגן — בסיס</span><span class="v">' + N(V.fair[1].toFixed(1)) + ' ' + sy + '</span><span class="n">טווח ' + N(V.fair[0].toFixed(1) + '–' + V.fair[2].toFixed(1)) + ' ' + sy + '</span></div>' +
+    '<div class="kpi"><span class="k">המחיר מול השווי</span><span class="v">' + (us ? '<span class="num ' + cls(up) + '">' + fmtP(up) + '</span>' : LQ('il', k, 'val')) + '</span><span class="n">אפסייד (+) או פרמיה (−) לפי המחיר' + (us ? '' : ' החי') + '</span></div>' +
+    '<div class="kpi"><span class="k">מחיר</span><span class="v">' + (us ? N(px.toFixed(2)) + ' $' : LQ('il', k, 'px')) + '</span><span class="n">' + (us ? esc(V.pxDate || '') : LQ('il', k, 'when')) + '</span></div>' +
     '<div class="kpi"><span class="k">שיטות</span><span class="v">' + V.methods.length + '</span><span class="n">' + (V.fx ? 'דוחות בדולר · שער ' + N(V.fx.toFixed(3)) + ' ₪' : 'בשקלים') + '</span></div></div>';
   var cards = V.methods.map(function (m) {
-    return '<details class="panel vm"><summary><b>' + esc(m.label) + '</b> <span class="num">' + N(m.v[1].toFixed(1)) + ' ₪</span> <small class="note">(' + N(m.v[0].toFixed(1) + '–' + m.v[2].toFixed(1)) + ')' + (m.w > 1 ? ' · משקל כפול' : '') + '</small></summary>' +
+    return '<details class="panel vm"><summary><b>' + esc(m.label) + '</b> <span class="num">' + N(m.v[1].toFixed(1)) + ' ' + sy + '</span> <small class="note">(' + N(m.v[0].toFixed(1) + '–' + m.v[2].toFixed(1)) + ')' + (m.w > 1 ? ' · משקל כפול' : '') + '</small></summary>' +
       '<ul class="prose">' + (m.assume || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + (okN(m.tv_share) ? '<li>הערך הסופי (אחרי 5 שנים) הוא ' + m.tv_share + '% מהשווי בתרחיש הבסיס</li>' : '') + '</ul>' +
-      (m.grid ? '<h4>רגישות — שווי למניה בשקלים</h4>' + valGrid(m.grid) : '') +
+      (m.grid ? '<h4>רגישות — שווי למניה ב' + (sy === '$' ? 'דולרים' : 'שקלים') + '</h4>' + valGrid(m.grid) : '') +
       ((m.src || []).length ? '<p class="note">מקורות: ' + m.src.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p>' : '') + '</details>'; }).join('');
   return tiles + '<div class="panel"><h3>טווחי שווי לפי שיטה מול המחיר</h3>' + valField(V, k) + '</div>' + cards +
     '<p class="note">חישוב בקוד מהנתונים המדווחים (נכון ל-' + esc(V.asof || '') + '); ההנחות מסומנות בכל שיטה. אינו המלצת השקעה.' + (VAL.generated ? ' · חושב ' + rDate(VAL.generated) : '') + '</p>';

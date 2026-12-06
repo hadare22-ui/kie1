@@ -1,0 +1,116 @@
+{
+ "t": "DSCT",
+ "market": "il",
+ "model": "bank",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "DSCT.TA",
+ "methods": [
+  {
+   "kind": "bank",
+   "label": "מכפיל הון מוצדק",
+   "w": 2,
+   "cur": "site",
+   "p": {
+    "bvps": 27.562,
+    "roe": [
+     0.085,
+     0.1,
+     0.11
+    ],
+    "coe": [
+     0.081,
+     0.091,
+     0.101
+    ],
+    "g": 0.025
+   },
+   "assume": [
+    "הון למניה 27.56 (המחיר חלקי מכפיל ההון 1.12, יאהו פייננס)",
+    "תשואה על ההון 10.0% ב-12 החודשים האחרונים (יאהו פייננס); תרחיש נמוך ×0.85, גבוה ×1.1 — כלל אחיד",
+    "מחיר ההון 9.1% (±1%): אג״ח ממשלתי ל-10 שנים 4.27% + בטא 0.80 × פרמיית סיכון — כלל אחיד",
+    "צמיחה לטווח ארוך 2.5% — הנחה"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — DSCT.TA (06.12.2026)",
+     "https://finance.yahoo.com/quote/DSCT.TA/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל הון מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 27.562,
+    "peers": [
+     [
+      "BK LEUMI LE ISRAEL",
+      1.51
+     ],
+     [
+      "BANK HAPOALIM B.M.",
+      1.43
+     ],
+     [
+      "MIZRAHI TEFAHOT BK",
+      1.5
+     ],
+     [
+      "FIRST INTER BK ISR",
+      1.44
+     ]
+    ]
+   },
+   "assume": [
+    "הון למניה 27.56 (המחיר חלקי מכפיל הון של החברה, 1.1)",
+    "מכפיל הון של המתחרות: BK LEUMI LE ISRAEL 1.51, BANK HAPOALIM B.M. 1.43, MIZRAHI TEFAHOT BK 1.5, FIRST INTER BK ISR 1.44 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 2.9,
+    "peers": [
+     [
+      "BK LEUMI LE ISRAEL",
+      10.16
+     ],
+     [
+      "BANK HAPOALIM B.M.",
+      10.72
+     ],
+     [
+      "MIZRAHI TEFAHOT BK",
+      10.13
+     ],
+     [
+      "FIRST INTER BK ISR",
+      10.04
+     ]
+    ]
+   },
+   "assume": [
+    "רווח למניה 2.90 (המחיר חלקי מכפיל רווח של החברה, 10.6)",
+    "מכפיל רווח של המתחרות: BK LEUMI LE ISRAEL 10.16, BANK HAPOALIM B.M. 10.72, MIZRAHI TEFAHOT BK 10.13, FIRST INTER BK ISR 10.04 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

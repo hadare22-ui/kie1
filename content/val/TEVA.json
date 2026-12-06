@@ -1,0 +1,55 @@
+{
+ "t": "TEVA",
+ "market": "il",
+ "model": "multiples",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "TEVA",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח צפוי מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 10.1366,
+    "peers": [
+     [
+      "Viatris Inc.",
+      7.16
+     ],
+     [
+      "SANDOZ GROUP N",
+      22.2
+     ],
+     [
+      "Perrigo Company plc",
+      7.26
+     ],
+     [
+      "Organon & Co.",
+      3.82
+     ],
+     [
+      "Amneal Pharmaceuticals, Inc.",
+      18.46
+     ],
+     [
+      "HUTCHMED (CHINA) LIMITED ORD US",
+      42.75
+     ]
+    ]
+   },
+   "assume": [
+    "רווח צפוי למניה 10.14 (המחיר חלקי מכפיל רווח צפוי של החברה, 12.9)",
+    "מכפיל רווח צפוי של המתחרות: Viatris Inc. 7.16, SANDOZ GROUP N 22.2, Perrigo Company plc 7.26, Organon & Co. 3.82, Amneal Pharmaceuticals, Inc. 18.46, HUTCHMED (CHINA) LIMITED ORD US 42.75 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

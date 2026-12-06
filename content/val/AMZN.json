@@ -1,0 +1,51 @@
+{
+ "t": "AMZN",
+ "market": "us",
+ "model": "dcf",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "AMZN",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח צפוי מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 10.9261,
+    "peers": [
+     [
+      "Microsoft Corporation",
+      18.57
+     ],
+     [
+      "Alphabet Inc.",
+      18.42
+     ],
+     [
+      "Walmart Inc.",
+      39.27
+     ],
+     [
+      "Costco Wholesale Corporation",
+      44.1
+     ],
+     [
+      "Meta Platforms, Inc.",
+      17.6
+     ]
+    ]
+   },
+   "assume": [
+    "רווח צפוי למניה 10.93 (המחיר חלקי מכפיל רווח צפוי של החברה, 23.3)",
+    "מכפיל רווח צפוי של המתחרות: Microsoft Corporation 18.57, Alphabet Inc. 18.42, Walmart Inc. 39.27, Costco Wholesale Corporation 44.1, Meta Platforms, Inc. 17.6 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}

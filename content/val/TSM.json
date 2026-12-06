@@ -1,0 +1,77 @@
+{
+ "t": "TSM",
+ "market": "us",
+ "model": "multiples",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "TSM",
+ "methods": [
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח צפוי מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 23.4153,
+    "peers": [
+     [
+      "ASML Holding N.V. - New York Re",
+      20.67
+     ],
+     [
+      "Applied Materials, Inc.",
+      12.99
+     ],
+     [
+      "Lam Research Corporation",
+      16.01
+     ],
+     [
+      "KLA Corporation",
+      20.55
+     ],
+     [
+      "Texas Instruments Incorporated",
+      23.99
+     ],
+     [
+      "NVIDIA Corporation",
+      8.36
+     ]
+    ]
+   },
+   "assume": [
+    "רווח צפוי למניה 23.42 (המחיר חלקי מכפיל רווח צפוי של החברה, 15.3)",
+    "מכפיל רווח צפוי של המתחרות: ASML Holding N.V. - New York Re 20.67, Applied Materials, Inc. 12.99, Lam Research Corporation 16.01, KLA Corporation 20.55, Texas Instruments Incorporated 23.99, NVIDIA Corporation 8.36 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  },
+  {
+   "kind": "hist",
+   "label": "מכפיל רווח (12 חודשים אחרונים) מול ההיסטוריה של החברה",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "key": "pe",
+    "min": 11.71,
+    "med": 23.21,
+    "max": 28.19
+   },
+   "assume": [
+    "חציון מכפיל רווח (12 חודשים אחרונים) ב5 שנים (רבעוני): 23.21 (טווח 11.71–28.19)",
+    "בסיס = המכפיל חוזר לחציון; נמוך/גבוה = באמצע הדרך לקצה הטווח. המכפיל הנוכחי מתעדכן בכל איסוף"
+   ],
+   "src": [
+    [
+     "StockAnalysis – יחסים פיננסיים רבעוניים, 13.11.2026; מכפיל רווח צפוי מיאהו Key Statistics; מכפיל נוכחי לפי סגירת 27.11.2026",
+     "https://stockanalysis.com/"
+    ]
+   ]
+  }
+ ]
+}

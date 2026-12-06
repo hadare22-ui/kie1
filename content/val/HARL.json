@@ -1,0 +1,116 @@
+{
+ "t": "HARL",
+ "market": "il",
+ "model": "insurer",
+ "built": "06.12.2026",
+ "asof": "06.12.2026",
+ "src_symbol": "HARL.TA",
+ "methods": [
+  {
+   "kind": "bank",
+   "label": "מכפיל הון מוצדק",
+   "w": 2,
+   "cur": "site",
+   "p": {
+    "bvps": 61.734,
+    "roe": [
+     0.2029,
+     0.2387,
+     0.2625
+    ],
+    "coe": [
+     0.081,
+     0.091,
+     0.101
+    ],
+    "g": 0.025
+   },
+   "assume": [
+    "הון למניה 61.73 (המחיר חלקי מכפיל ההון 3.23, יאהו פייננס)",
+    "תשואה על ההון 23.9% ב-12 החודשים האחרונים (יאהו פייננס); תרחיש נמוך ×0.85, גבוה ×1.1 — כלל אחיד",
+    "מחיר ההון 9.1% (±1%): אג״ח ממשלתי ל-10 שנים 4.27% + בטא 0.80 × פרמיית סיכון — כלל אחיד",
+    "צמיחה לטווח ארוך 2.5% — הנחה"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — HARL.TA (06.12.2026)",
+     "https://finance.yahoo.com/quote/HARL.TA/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל הון מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 61.734,
+    "peers": [
+     [
+      "PHOENIX FINANC LTD",
+      3.49
+     ],
+     [
+      "CLAL INSURANCE ENT",
+      1.97
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      1.97
+     ],
+     [
+      "MENORA MIVTACHIM",
+      3.47
+     ]
+    ]
+   },
+   "assume": [
+    "הון למניה 61.73 (המחיר חלקי מכפיל הון של החברה, 3.2)",
+    "מכפיל הון של המתחרות: PHOENIX FINANC LTD 3.49, CLAL INSURANCE ENT 1.97, MIGDAL INS & FINAN 1.97, MENORA MIVTACHIM 3.47 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  },
+  {
+   "kind": "peers",
+   "label": "מכפיל רווח מול המתחרות",
+   "w": 1,
+   "cur": "site",
+   "p": {
+    "per_share": 13.42,
+    "peers": [
+     [
+      "PHOENIX FINANC LTD",
+      15.39
+     ],
+     [
+      "CLAL INSURANCE ENT",
+      10.27
+     ],
+     [
+      "MIGDAL INS & FINAN",
+      11.96
+     ],
+     [
+      "MENORA MIVTACHIM",
+      14.83
+     ]
+    ]
+   },
+   "assume": [
+    "רווח למניה 13.42 (המחיר חלקי מכפיל רווח של החברה, 14.9)",
+    "מכפיל רווח של המתחרות: PHOENIX FINANC LTD 15.39, CLAL INSURANCE ENT 10.27, MIGDAL INS & FINAN 11.96, MENORA MIVTACHIM 14.83 (יאהו פייננס, 06.12.2026)"
+   ],
+   "src": [
+    [
+     "יאהו פייננס — מכפילים (06.12.2026)",
+     "https://finance.yahoo.com/"
+    ]
+   ]
+  }
+ ]
+}
