@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "SNDK": "-",
+  "MU": "-"
+ },
+ "impact": "מיקרוסופט, אנבידיה, ברודקום ו-TSMC חשופות לחשש מהאטה בביקוש לשבבי AI ולתוכנות AI, בעוד מניות השבבים בטייוואן ובקוריאה נחלשו.",
+ "k": 2026120713,
+ "macro": "הדיון על כדאיות השקעות ה-AI מעמיד את ענף הטכנולוגיה בלחץ, במקביל לציפיות להחלטת הפד.",
+ "src": "Yahoo Finance",
+ "sum": "דיווחים על ביצועי OpenAI הטילו ספק בתחזיות הכנסות מענף ה-AI והובילו לירידות במניות טכנולוגיה. מיקרוסופט נסחרה ב-4.12 בירידה של 3.66% לרמה של 450 דולר.",
+ "t": [
+  "MSFT",
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "SNDK",
+  "MU"
+ ],
+ "title": "גילוי של OpenAI מטלטל את וול סטריט",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN2JKa3RmLTZZS2JiZ3JSV3RYSDdnbjBrRDQ4WFo1WTBNS2RveTNhNWdqNzFxQ3ZYMXhjUWRRanJPZG9ReXI0TzMyMlZlbWFmRkl5YjlNeFZ1UGwtZ25ORkJkcXlkMl9uWTBfTHdNUWlZMzA0WHNybW1MblJDN1lYZWtqU3Vjb2xla0ppV0NkQ19oRUJyU0Mxc1V2TEpmci01TlA4?oc=5",
+ "auto": true
+}
