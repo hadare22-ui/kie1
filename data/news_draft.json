@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T07:25+02:00",
+  "generated": "2026-12-06T08:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3086,
+    "input_tokens": 2196,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3548,
+    "output_tokens": 3403,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2951,
+    "input_tokens": 23936,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4063,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1343,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1498,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 803,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 650,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25492,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2503,
+    "output_tokens": 2571,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,9 +36,11 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item rejected: אנבידיה מרחיבה תוכניות ציות לביטחון לאומי ולבקרות ייצוא []"
+  ],
   "rejected": 0,
-  "items": 371,
+  "items": 372,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -105,140 +59,115 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
-  "pruned": [
-   "n2026112597.json",
-   "n2026112599.json",
-   "n2026112598.json"
-  ]
+  "main_items": 5,
+  "pruned": []
  },
  "main": [
-  {
-   "cat": "AI",
-   "d": "06.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "ANT": "-"
-   },
-   "impact": "מיקרוסופט (MSFT) ו-Anthropic (ANT) בתיק מושפעות מהחשש לאטה בביקוש ל-AI ומהלחץ על מניות הענק הטכנולוגיות.",
-   "k": 2026120650,
-   "macro": "הפחד מהאטה בתחום ה-AI מתפשט לשוק הרחב ומעורר תנודתיות בכל מגזר הטכנולוגיה.",
-   "src": "Seeking Alpha",
-   "sum": "מאמר של Seeking Alpha מנתח את גל המכירות בשוק סביב אנבידיה וחששות מ-OpenAI. מניית מיקרוסופט ירדה ב-3.66% ביום 04.12 והמניה של Anthropic (ANT) ירדה בשווקים הפרטיים. ההקשר הוא תנודתיות חדה בשוק ה-AI.",
-   "t": [
-    "MSFT",
-    "ANT"
-   ],
-   "title": "פאניקה בשוק סביב אנבידיה ו-OpenAI: מה עומד מאחורי הירידות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdjU5QkwyWWQtZ3NZR1lGSHd2ODJhOTFLREthU09FT2tjQlM4OURUXzRtRW41QV9kZW5GWl9sY2QzRUhiZXVnRHVaNkhmY3h0MHBpRzFEdkFtbnI0c1JpWmI4RGF6WlVkSzRSWEYwWFItVkhpTmk5ckxYeEctd3ktVURFZXZieWt6c1E2eXlUQi01Zw?oc=5",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "NVDA": "-",
-    "MRVL": "±",
-    "AMZN": "+"
+    "TSM": "±",
+    "NVDA": "±",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה (NVDA) מושפעת לשלילה מהאפשרות שלקוחות ענק יעברו לשבבים פנימיים, ומרוול (MRVL) נהנית מתחרות בתחום שבבי ה-ASIC המותאמים אישית.",
-   "k": 2026120651,
-   "macro": "ענקיות הענן מפתחות שבבים עצמאיים, מה שמאיים על הדומיננטיות של ספקי השבבים הקלאסיים.",
-   "src": "The Motley Fool",
-   "sum": "אמזון השיקה מודל AI מתקדם הפועל כולו על שבביה הפנימיים, במקום על חומרת אנבידיה. מניית אנבידיה ירדה ב-7.81% ביום 04.12.",
+   "impact": "TSM נמצאת במוקד הדברים כיצרנית וה-מקור לאילוץ האספקה; NVDA ו-AVGO חשופות לאספקת השבבים המתקדמים שלהן.",
+   "k": 2026120656,
+   "macro": "מחסור בייצור השבבים המתקדמים ממשיך להיות גורם מרכזי בשוק השבבים והמודלים העסקיים של חברות ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית Lam Research ירדה ב-11% בחודש האחרון, ומנכ״ל TSMC מסר ללקוחות כי אין לו יותר וופרים לחלוק. המסר מעלה שאלות לגבי היקף הביקוש והיצע הייצור בתחום השבבים המתקדמים.",
    "t": [
+    "TSM",
     "NVDA",
-    "MRVL",
-    "AMZN"
+    "AVGO"
    ],
-   "title": "אמזון השיקה מודל AI שפועל על השבבים שלה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNSmFBZ0tHVmYzM0o0bjFudkRSNDF1RHRzWTZVdDZNaXpCdDZGbmJxZmk2c05uOXdHZnhvV2Yyc193UFZ6aV9LTS1ta2d5OTZSZHF6bnBzWU94Y1dOU1ltbnplT1pWVHRhb01SeFdSeWMwd1NONE92Wnc1Wk1WNUFoRHc0Rm9UU2NUbkZEQ3pGdjNPT3NySGkyM0FPUHl2TXktY1FHMjM3d29zWUs4U09uekJIXy10YkU2TGJJT0NBWllPbENMemtBZnV1TzBQLTJDdEFDZWN2WEQxbEp2TkdxUG1sSkJrLUZsVDVOcVhTaF9vclp1U0E?oc=5",
+   "title": "מניית Lam Research ירדה ב-11% בחודש; מנכ״ל TSMC ללקוחות: ״אין לי יותר וופרים לחלוק״",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMTVERGhTNWp1elhiR0NWeG5FdjJJN1N0TjNaV3JOR2xGVVp2T0RCVVZCX2NZX3FSU2pEakM0cTAyMU5yZnFFaDhUc2E3Tk41dlQyOVktNno0SDhET0xjZTExa1c0b3NKOG9UdzRDRnAtdU9aMmNFWFhOcjVaejVmVzlaU181bDlfMXRuamFlb050T2RROEE?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "06.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "±",
-    "000660": "-"
+    "MU": "-",
+    "SNDK": "-",
+    "000660": "±"
    },
-   "impact": "מיקרון (MU) נהנית מכך שהיא נותרה השחקן האמריקאי המרכזי בזיכרון, ואילו סנדיסק (SNDK) וSK hynix (000660) חשופות להאטה בהשקעות.",
-   "k": 2026120652,
-   "macro": "מדיניות ההשקעה בייצור שבבים בארה״ב נתקלת בקשיים, מה שמשפיע על שרשראות האספקה העולמיות.",
-   "src": "TIKR.com",
-   "sum": "הצוות של טראמפ לא הצליח לפנות דרך להקמת מפעל SK hynix בניו יורק בהיקף 45 מיליארד דולר, לפי דיווח. ההרחבה של מיקרון בארה״ב נותרה כמעט לבדה בתחום. מניית SK hynix ירדה ב-5.77% ביום 04.12.",
+   "impact": "MU ו-SNDK חשופות ישירות להנפקה, שכן סנדיסק מחזיקה ב-49.9% מהמיזם המשותף לייצור פלאש עם קיוקסיה.",
+   "k": 2026120657,
+   "macro": "שוק הזיכרון מתמודד עם תנודתיות בין ביקוש ה-AI לבין לחצי תמחור ומתחרים חדשים.",
+   "src": "Yahoo Finance",
+   "sum": "קיוקסיה הגישה בקשה לרישום מניותיה בבורסה האמריקאית, והצעד מגיע בזמן שמניית מיקרון נמצאת 42% מתחת לשיא שלה. המשמעות היא כניסה של מתחרה נוסף לשוק הזיכרון הציבורי בארה״ב.",
    "t": [
     "MU",
     "SNDK",
     "000660"
    ],
-   "title": "SK hynix מוותרת על מפעל שבבים בניו יורק בהשקעה של 45 מיליארד דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPWjBhWTRmZ2lGcEIwQThDR1M1UjI0MXZpN0tGMm5JR2Y4NjZtRlR0cFBBT3pUcG91TmFWdExnV1hUbHREVEJpNEJpSTdzZG84S2xDODJ3NXdkNWNweTBVQW9wZzdvemNhQmhfYVc5aFJtUkpmQk9hVFI1NzBDR3pWSmxnb1R1cHgxaE1ISFFSaXFXZ0pRQ1p0Qzg4a2M1X0VNNnNnZ1N4andMbUd3VWF2WGZQRGpXOEdVQVJjbmx2T1FNOHBoRUxHRGNkWVJ1Q3NzbDlvUGkzYkl2R1p3YVRfRW84UVpIZ1ptMGt4ZWJJTk8tWmhDaXB6YlVXMEV5TDhuMWE5Wm9PUmMzM1RRaEYwSkw2OHo?oc=5",
+   "title": "קיוקסיה מגישה בקשה לרישום בארה״ב, בזמן שמניית מייקרון נמצאת 42% מתחת לשיא שלה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZE4yelRsTzZlcE14RGRZTi1TTV9vdkVRTi1DTUdHT0V1VnZ4OVlzSlY0TzNpd2hhVHd5ZEpkUHd5YXlUUm1EUlBWS0FzMkhFSjEyc0g4Q3hkdHJBZWV6RVl4dnNvRHIzaEItR01WNll0aHJ3MjdTYV9pWk5TNmVtSHBsSHN3VjR2NDlpRzhkbHA4N3FfdGsxV05n?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "קריפטו",
    "d": "06.12.2026",
    "eff": {
-    "NVDA": "-"
+    "HOOD": "-"
    },
-   "impact": "אנבידיה (NVDA) בתיק נמצאת במרכז הביקורת הפוליטית, מה שמעלה את הסיכון הרגולטורי ואת התנודתיות במניה.",
-   "k": 2026120653,
-   "macro": "הפיקוח הפוליטי על חברות השבבים מתעצם בזמן שהקונגרס מתקרב להחמרת מגבלות הייצוא לסין.",
-   "src": "MarketWatch",
-   "sum": "ג׳נסן הואנג נשמע בסנאט והסנטורים לחצו בנושא חשדות ביטחוניים ובעלות של הנשיא טראמפ במניית אנבידיה. מניית אנבידיה ירדה ב-7.81% ביום 04.12.",
+   "impact": "HOOD חשופה לתנודתיות בשוק הקריפטו דרך הפעילות שלה במסחר בביטקוין.",
+   "k": 2026120658,
+   "macro": "סביבת סיכון גבוהה במניות הטכנולוגיה והקריפטו, עם חשש גובר מהשפעות ביטחוניות וטכנולוגיות ארוכות טווח.",
+   "src": "Yahoo Finance",
+   "sum": "ביטקוין צנח מתחת ל-51,000 דולר על רקע חששות מאיומי מחשוב קוונטי, ומפתחים ממהרים לנסח הגנות עד ינואר. הירידה משליכה על מניות הקריפטו בתיק.",
    "t": [
-    "NVDA"
+    "HOOD"
    ],
-   "title": "הסנטורים לוחצים על מנכ״ל אנבידיה בנושא בעלות טראמפ במניה",
+   "title": "ביטקוין צונח מתחת ל-51,000 דולר על רקע חששות קוונטיים, בזמן שמפתחים ממהרים לנסח הגנות עד ינואר",
    "tone": "warn",
-   "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDhhVnhPX0RfZEZpQmdsaWNad2VZTDZHblJVbGFzRk83NFJvUG5UUGRYY1dmeTlicjVoWFVKNkgtSkZ0MXg5cTY1REY0QWRIVl9aQkdUM0xsZi1ENjFLZzd2TjZwZEs2bVVlUGlRbWFuT09vd1FpdURzdGdsRDVGTFpxLS1vbklOQzYwWEc0WHhreWJBbHhBQg?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "06.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "CoreWeave (CRWV) ונביוס (NBIS) בתיק מושפעות מהגישה לאשראי זול יותר שמאפשר הרחבת תשתיות AI, אך המניות נמצאות בתנודתיות חדה.",
-   "k": 2026120654,
-   "macro": "מימון מרכזי הנתונים של AI מתבסס יותר ויותר על חוב ועל נכסים מגובי חומרה, מה שמעלה שאלות על הרווחיות.",
-   "src": "Investing.com",
-   "sum": "CoreWeave גייסה הלוואה של 4.3 מיליארד דולר בגיבוי כרטיסי GPU, בביקוש של יותר מ-8 מיליארד דולר לפי הדיווחים. מניית CoreWeave ירדה ב-12.23% ביום 04.12 ומניית נביוס (NBIS) ב-11.49%.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave מתמחרת הלוואה של 4.3 מיליארד דולר בגיבוי כרטיסי GPU",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMTVXQ29wMWl3Z0pDZWZlOWQ5ODNUMkJXdWI1UlJZQ0NsNTZMaldsOEZmOUZtU3dJZ19qTHV6c0l3Mm93cmtSSUZ6YTBLX2pmQmNmTXRTeUJqeVdlTDRlbDFhdWVFMktlQ2VkMlBCOHNuZVFkLVFtdjRHN2pjWEdnQlRYaUlTRUVwV1FsTE11NVJnR202U0IxcGZMYUNOOVZ3QjBQc3FITGhONjZpb3RLYmxKMWRJQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "NBIS": "±",
+    "MSFT": "+",
     "CRWV": "±"
    },
-   "impact": "נביוס (NBIS) ו-CoreWeave (CRWV) נהנות מהיקף הפרויקט, אך חשופות לעלויות המימון ולחשש מהאטה בהכנסות ה-AI.",
-   "k": 2026120655,
-   "macro": "השקעות ענק בתשתיות AI מחייבות גיוסי חוב גדולים בעולם שבו הריבית נותרת גבוהה והפד צפוי להמשיך בהעלאות.",
-   "src": "TradingView",
-   "sum": "נביוס גרופ מתווה מימון להשקעה בתשתיות AI בהיקף 45 מיליארד דולר ולהרחבה של גיגה-ואט אחד. מניית נביוס ירדה ב-11.49% ביום 04.12, ומניית CoreWeave ב-12.23%.",
+   "impact": "MSFT נהנית מהביקוש לתשתיות AI; CRWV מושפעת כחברה המתחרה בתחום הניאו-ענן.",
+   "k": 2026120659,
+   "macro": "השוק ממשיך לבחון את תשואות ההשקעות ב-AI, בעוד שתוכנה ותשתיות ענן מתמודדות עם לחץ תמחור.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרוסופט הודיעה על הרחבת הקשר שלה עם חברות AI באמצעות התחייבות רב-שנתית ל-Azure, בצעד שמחזק את מעמדה בתשתיות הענן ל-AI. המניה ירדה ב-3.66% ביום המסחר האחרון.",
    "t": [
-    "NBIS",
+    "MSFT",
     "CRWV"
    ],
-   "title": "נביוס מתווה מימון להשקעת AI של 45 מיליארד דולר",
+   "title": "מיקרוסופט מעמיקה את הקשר ל-AI עם התחייבות רב-שנתית ל-Azure",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTUJnck94TmpZc2VTY21qNzR5cXY4U2pNbFQ1LVVXT1B6NUhMVUwwVUktMTRCeGxWTFBvN2NuZ1J0dzV0NmNlVDFQTFBGWXMtSlBOM211T2lrRVFuYnV0MnFPempDTGhqb1VhdUFTRW9HU0ZmSFhEQUtmNFlQRUVZTjlMRTF1cm5WZGRfSVJCRGdhdkg5OHdnMg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "06.12.2026",
+   "eff": {
+    "VRT": "±",
+    "BE": "±"
+   },
+   "impact": "VRT ו-BE עשויות להיות מושפעות מהאטה אפשרית בבניית מרכזי הנתונים, המהווים את השוק העיקרי שלהן.",
+   "k": 2026120660,
+   "macro": "בניית תשתיות האנרגיה והחשמל למרכזי נתונים נותרת צוואר בקבוק מרכזי בהתפתחות ה-AI בארה״ב.",
+   "src": "Bloomberg.com",
+   "sum": "על פי הדיווח, מתנגדי מרכזי הנתונים לא צפויים להיעצר בשל חוק ההיתרים החדש בארה״ב, מה שמעלה ספק לגבי קצב הקמת התשתיות הנדרשות ל-AI.",
+   "t": [
+    "VRT",
+    "BE"
+   ],
+   "title": "מתנגדי מרכזי הנתונים לא ייעצרו בידי חוק ההיתרים החדש בארה״ב",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQREhXZU9oNVhTN2l2NGZQWkYxeWZ6YUhUWXpaZDdYTGJReUh5dmo0RGROb2RpUEh2WjlwQ2NENEwzUFEtNTFqQzFWei1GRU9QRnJfdWRoR1NycV9iSnlCeGFDYlJJLW5kV2gzUEZDSGNDLVZnRGhnT1Zfdm9kTUIzOWFHMUtEeHc2ZjBCUUI2dUI3UGxReFBzeFBDclBFSmpUV2U3Z3I4ZmcxVUMzeWxuaWRUU2N5QmFZVnFWdmNMdnBZTGV3TndSMUN1djljZVd0TnZhVXNFaUpWYU9m?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQjhMVV9zT280dnVHZXZYaG5FSGN2ZTktRFVUdHVTWkVvTmQwWEw0VElrOHdWUjJUd2s4TFduSFIwYnZvUVlpYTdtekJQOEZ0UGVtSlJvU0lxaEJQZWxCdVZWMUpmc1hDb1VNakRzZ1UyZWgzWms0bUttR0F1M0FOTzlMMlM1aDNWbV9LcnBXTXVjQWVSbkdkOFFDY1F0VkdzSkdZekRhLWFjU0NEblNEN0tnUQ?oc=5",
    "auto": true
   }
  ]

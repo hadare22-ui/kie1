@@ -1,0 +1,21 @@
+{
+ "cat": "אנרגיה",
+ "d": "06.12.2026",
+ "eff": {
+  "VRT": "±",
+  "BE": "±"
+ },
+ "impact": "VRT ו-BE עשויות להיות מושפעות מהאטה אפשרית בבניית מרכזי הנתונים, המהווים את השוק העיקרי שלהן.",
+ "k": 2026120660,
+ "macro": "בניית תשתיות האנרגיה והחשמל למרכזי נתונים נותרת צוואר בקבוק מרכזי בהתפתחות ה-AI בארה״ב.",
+ "src": "Bloomberg.com",
+ "sum": "על פי הדיווח, מתנגדי מרכזי הנתונים לא צפויים להיעצר בשל חוק ההיתרים החדש בארה״ב, מה שמעלה ספק לגבי קצב הקמת התשתיות הנדרשות ל-AI.",
+ "t": [
+  "VRT",
+  "BE"
+ ],
+ "title": "מתנגדי מרכזי הנתונים לא ייעצרו בידי חוק ההיתרים החדש בארה״ב",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQjhMVV9zT280dnVHZXZYaG5FSGN2ZTktRFVUdHVTWkVvTmQwWEw0VElrOHdWUjJUd2s4TFduSFIwYnZvUVlpYTdtekJQOEZ0UGVtSlJvU0lxaEJQZWxCdVZWMUpmc1hDb1VNakRzZ1UyZWgzWms0bUttR0F1M0FOTzlMMlM1aDNWbV9LcnBXTXVjQWVSbkdkOFFDY1F0VkdzSkdZekRhLWFjU0NEblNEN0tnUQ?oc=5",
+ "auto": true
+}

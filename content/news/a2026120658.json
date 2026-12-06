@@ -1,0 +1,19 @@
+{
+ "cat": "קריפטו",
+ "d": "06.12.2026",
+ "eff": {
+  "HOOD": "-"
+ },
+ "impact": "HOOD חשופה לתנודתיות בשוק הקריפטו דרך הפעילות שלה במסחר בביטקוין.",
+ "k": 2026120658,
+ "macro": "סביבת סיכון גבוהה במניות הטכנולוגיה והקריפטו, עם חשש גובר מהשפעות ביטחוניות וטכנולוגיות ארוכות טווח.",
+ "src": "Yahoo Finance",
+ "sum": "ביטקוין צנח מתחת ל-51,000 דולר על רקע חששות מאיומי מחשוב קוונטי, ומפתחים ממהרים לנסח הגנות עד ינואר. הירידה משליכה על מניות הקריפטו בתיק.",
+ "t": [
+  "HOOD"
+ ],
+ "title": "ביטקוין צונח מתחת ל-51,000 דולר על רקע חששות קוונטיים, בזמן שמפתחים ממהרים לנסח הגנות עד ינואר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDhhVnhPX0RfZEZpQmdsaWNad2VZTDZHblJVbGFzRk83NFJvUG5UUGRYY1dmeTlicjVoWFVKNkgtSkZ0MXg5cTY1REY0QWRIVl9aQkdUM0xsZi1ENjFLZzd2TjZwZEs2bVVlUGlRbWFuT09vd1FpdURzdGdsRDVGTFpxLS1vbklOQzYwWEc0WHhreWJBbHhBQg?oc=5",
+ "auto": true
+}
