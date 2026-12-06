@@ -1168,7 +1168,9 @@ class PaywallSources(unittest.TestCase):
         for s in ("Globes", "כלכליסט", "Yahoo Finance", "Reuters", "CNBC", "AP News", "ynet", "ביזפורטל"):
             self.assertTrue(cn.allowed(s), s)
         ok = load_module("collect_research").allowed_fn()
-        self.assertFalse(ok("WSJ")); self.assertTrue(ok("Yahoo Finance"))
+        self.assertFalse(ok("WSJ")); self.assertTrue(ok("Yahoo Finance")); self.assertFalse(ok("The Motley Fool"))
+        self.assertFalse(cn.allowed("TradingView")); self.assertFalse(cn.allowed("TipRanks"))
+        self.assertTrue(cn.is_opinion("Is Nvidia stock a buy after earnings?", "", "The Motley Fool"))
 
 
 class Valuation(unittest.TestCase):

@@ -157,7 +157,7 @@ def collect_il(now, fetch=None):
             except Exception:  # noqa: BLE001
                 continue
             for x in res:
-                if x["t"] < cutoff or not cn.allowed(x["src"]):
+                if x["t"] < cutoff or not cn.allowed(x["src"]) or any(cn._sub(o, x["src"].lower()) for o in cn.OPINION_SRC):
                     continue
                 txt = x["title"] + " " + x.get("desc", "")
                 if not any(cn.alias_hit(txt, a) for a in aliases):
