@@ -1,60 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-06T21:24+02:00",
+  "generated": "2026-12-06T22:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3197,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4429,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2113,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2569,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 28356,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2776,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 337,
+  "items": 315,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -73,124 +24,9 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "זיכרון",
-   "d": "06.12.2026",
-   "eff": {
-    "MU": "+",
-    "000660": "+",
-    "SNDK": "+"
-   },
-   "impact": "מיקרון ו-SK hynix ומניות שבבי הזיכרון הרחבות מושפעות מהדיווחים על ביקוש הזיכרון, בעוד סנדיסק מושפעת מאותו מחזור ביקוש.",
-   "k": 2026120741,
-   "macro": "מחזור ההשקעות בשבבי AI ממשיך להניע את שוק הזיכרון, אך התנודתיות בענף נשארת גבוהה.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון טכנולוגיה פרסמה חדשות שנחשבות חיוביות למשקיעים, ומשקיעים שוקלים אם זהו סימן לכניסה למניה. המניה ירדה ב-4.47% ביום המסחר האחרון ונסגרה ב-727.08 דולר.",
-   "t": [
-    "MU",
-    "000660",
-    "SNDK"
-   ],
-   "title": "מיקרון מציגה חדשות חיוביות למשקיעים: האם זה אות לקנייה?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLWhUWHJkZmw1d3RZUFJYOE94ZmV1X3Y3R016VEVJSzQwZHFpTVVMb2xKU182ZXlxcERuOGZtTThpN2J2UmFmLVpEUHY4UE9lclBwTW5INEVlM3NVU3ZRY3JvQ1ZrUEdZc2x6TFlRNEU5THZQbm84Mk1hVGs4Sl9nV2s4VVZQRUtfblFUenZ1Tk5semFTMlRIWDgxbXdKaFZwOWZwbWptbFNfQVlS?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "06.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "GOOG": "±",
-    "AMZN": "±"
-   },
-   "impact": "מיקרוסופט עשויה להיות מושפעת ישירות מהחשש מהכנסות OpenAI. אלפבית ואמזון עשויות להיות מושפעות באופן עקיף דרך תחרות בשוק הפרסום והמודלים.",
-   "k": 2026120742,
-   "macro": "חשש מהכנסות OpenAI ומרכיב ההכנסה של חברות ה-AI מטלטל את השוק כולו ומעלה שאלות על תמחור מניות ה-AI.",
-   "src": "TIKR.com",
-   "sum": "על פי דיווח, הסמנכ״לית הפיננסית של OpenAI חישבה הכנסות פרסום שנתיות על בסיס יום בודד, מה שמעורר שאלות לגבי ההשקעה הגדולה של מיקרוסופט בחברה. מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר האחרון.",
-   "t": [
-    "MSFT",
-    "GOOG",
-    "AMZN"
-   ],
-   "title": "הסמנכ״לית הפיננסית של OpenAI הפכה את הכנסות הפרסום לשנתיות על בסיס \"יום אחד\"; בעיה להשקעה הגדולה של מיקרוסופט",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaHJKcTlISG01M2hhdVo3OURaamJWc0VOQjYzODdBaHFpSmRKdmtzTmdzcW92VTA5c3d5bUd0blRxV3F1WDFVMC1DdlVyLVViZ3dLa0Q3dVVXbWNqSlhudl9zLTFWa2ptY1drRDUyM3ZSZjlpYkxmNDZKZzdKVEZhQUMyTHh6WjR3TlRnQ2NubG82NXhxVHdRMHpMOTdKNWs3cGpSSmtRak8wM0hNTU5hLUJyOXBWZ0pnVFB2NVo4Q1M?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "AVGO": "-",
-    "TSM": "±",
-    "NVDA": "±"
-   },
-   "impact": "ברודקום עשויה להיפגע מהמגבלה בקיבולת הייצור, בעוד TSMC נהנית מביקוש גבוה לוופלים אך מתמודדת עם לחץ על ההקצאה.",
-   "k": 2026120743,
-   "macro": "מחסור בקיבולת ייצור שבבים מתקדמים נותר אחד הגורמים המרכזיים בשרשרת האספקה של מחזור ה-AI.",
-   "src": "TIKR.com",
-   "sum": "על פי דיווח, ליו״ר TSMC יש לקוחות אחרים לחלוקת קיבולת הייצור, ולברודקום יש צורך בוופלים נוספים. ברודקום נסחרה ב-317.18 דולר לאחר ירידה של 7.82%, ו-TSM נסחרה ב-358.41 דולר לאחר ירידה של 4.69%.",
-   "t": [
-    "AVGO",
-    "TSM",
-    "NVDA"
-   ],
-   "title": "C.C. Wei מ-TSMC אמר להוק טאן מברודקום שיש לו \"חברים טובים אחרים\"; לברודקום יש צורך בוופלים נוספים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWWoyc21qQWhrOXhvTE1fTWxMXzJESmg4Xy1vUGRvOFl1NExiSDZOZXhBRUdVQzZVcVpyTmN3aVk5LUs3SlhiYnRqejBvOWthSFAxbXBxZnltel9XWlc0MTY4ZVNrX1dpbjNkek5LY0ZYbkV6bkFzRDdrMWNrOGJFRDRzX09xQlRVYlFDOE1HekhyM0JfWV82N2sxU2dIRzNWSTNkZVhBZC1zamFSMHBKajE3ZEh5Z3dIeHdkWlBQMGJULU0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "06.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "CRWV": "-",
-    "AVGO": "-"
-   },
-   "impact": "הדיווח מתייחס לחברה שאינה בתיק, אך החשש מהכנסות OpenAI משפיע על מניות ה-AI שבתיק, בהן מיקרוסופט, ברודקום וקורוויב.",
-   "k": 2026120744,
-   "macro": "האטה בצמיחת חברות ה-AI הגדולות מעוררת שאלות על מימון ותשתיות בכל שרשרת הערך של הענף.",
-   "src": "TIKR.com",
-   "sum": "דיווח מציין שבלו אול עשויה להיות המפסידה העיקרית מעצירת הכנסות של OpenAI, בהתבסס על מספר מרכזי. הדיווח אינו מציין מחירי מניות של חברות בתיק.",
-   "t": [
-    "MSFT",
-    "CRWV",
-    "AVGO"
-   ],
-   "title": "בלו אול היא המפסידה העיקרית מהעצירה בהכנסות של OpenAI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaHlpTWMtZzNWbEZ5TnBjeXRhaDFRandDbnltaDFQNnZETlBtVUdmbWRHc1RaWFR4UXlzaTV0bkJlTFhsMVRQQjNBbkNVTEZ6UFo5ZUpaa3NVRGhIWlBhdWdLVDROMjFHVUpyLTZVMmU5Yzl2RG5EV21Qd215YnVqWkJEaVctVFlOVGdWSVdNM1RpR21qTHhfeU9JWlllYlpWUldzRTRjaVh4SHM?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "06.12.2026",
-   "eff": {
-    "MU": "+",
-    "000660": "-",
-    "SNDK": "±"
-   },
-   "impact": "מיקרון נהנית ממצב של תחרות מוגבלת בייצור זיכרון בארה״ב, בעוד SK Hynix ו-SNDK מתמודדות עם אי-ודאות בתוכניות ההרחבה.",
-   "k": 2026120745,
-   "macro": "מדיניות התעשייה האמריקאית לייצור שבבים ממשיכה לעצב את תוכניות ההשקעה של ענקיות הזיכרון.",
-   "src": "TIKR.com",
-   "sum": "לפי דיווח, צוות הממשל האמריקאי לא הצליח לפנות דרך להשקעה של SK Hynix בניו יורק בהיקף 45 מיליארד דולר. ההרחבה האמריקאית של מיקרון נותרה כפעילות היחידה בתחום הזיכרון בארה״ב.",
-   "t": [
-    "MU",
-    "000660",
-    "SNDK"
-   ],
-   "title": "צוות טראמפ \"לא הצליח לפנות דרך\" למפעל SK Hynix בניו יורק בהשקעה של 45 מיליארד דולר; ההרחבה האמריקאית של מיקרון עומדת לבדה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPNElkaEVUaVF5LXZLVGNnVDk5TmFtaGZIaW5uTWNwbGcydE9NT2FqQmxlUGZNdEVDWUxFeWVHeDdCR3hhUFJGVlVCdzQwM2Z3VHlIVXJPV1BBY2h1TURSN3BwaGpFRUZlX3JlREhsMFI2TF82emJrNmpaZTNyM2haaHdsX2JnZ2R6Yzl0QnN0YWVmQ1p4b3NuMjNlTUFSOElUbXZYVVhOSVNuOURBRFB1VHFYTk9zX2RlWUw0VmJDZkpXSTJMVk15NmRQbkppNm9G?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
