@@ -159,7 +159,7 @@ def beta(y, x):
 
 def sensitivity(key, index_rows, d, fetch, missing):
     rows, bt, rng = [], None, None
-    il = key in IL_GROUPS or key.startswith("TA")
+    il = key in IL_GROUPS or key.startswith("TA") or key in ("TELBOND20", "ALLBOND")
     for fk, he, sym, kind in FACTORS:
         if fk == key or (fk == "TA35" and not il):
             continue
@@ -369,7 +369,8 @@ def main(argv=None, fetch=yahoo_fetch, mcap=yahoo_mcap):
     out_p = pathlib.Path(a.out)
     prev = (load(out_p) or {}).get("items", {}) if out_p.exists() else {}
     items, missing = {}, []
-    for k in KEYS:
+    keys = list(KEYS) + [k for k in (il_cfg.get("indices") or {}) if k not in KEYS]  # מדדי ענף ואג״ח מ-config/israel.json
+    for k in keys:
         sym = syms.get(k)
         try:
             if not sym:

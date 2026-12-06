@@ -3,23 +3,78 @@
  "indices": {
   "TA35": {
    "symbol": "TA35.TA",
-   "he": "ת״א 35"
+   "he": "ת״א 35",
+   "group": "main"
   },
   "TA125": {
    "symbol": "^TA125.TA",
-   "he": "ת״א 125"
+   "he": "ת״א 125",
+   "group": "main"
   },
   "TA90": {
    "symbol": "TA90.TA",
-   "he": "ת״א 90"
+   "he": "ת״א 90",
+   "group": "main"
   },
   "TABANKS": {
    "symbol": "TA-BANKS.TA",
-   "he": "ת״א בנקים 5"
+   "he": "ת״א בנקים 5",
+   "group": "main"
   },
   "TAINS": {
    "symbol": "330.TA",
-   "he": "ת״א ביטוח"
+   "he": "ת״א ביטוח",
+   "group": "main"
+  },
+  "TATECH": {
+   "symbol": "173.TA",
+   "he": "ת״א טק-עילית",
+   "group": "sector"
+  },
+  "TAFIN": {
+   "symbol": "TA-FIN.TA",
+   "he": "ת״א פיננסים",
+   "group": "sector"
+  },
+  "TAREAL": {
+   "symbol": "ESTATE15.TA",
+   "he": "ת״א נדל״ן 15",
+   "group": "sector"
+  },
+  "TADEF": {
+   "symbol": "207.TA",
+   "he": "ת״א ביטחוניות",
+   "group": "sector"
+  },
+  "TABIO": {
+   "symbol": "TASEBM.TA",
+   "he": "ת״א ביומד",
+   "group": "sector"
+  },
+  "TACLEAN": {
+   "symbol": "184.TA",
+   "he": "ת״א קלינטק",
+   "group": "sector"
+  },
+  "TACONS": {
+   "symbol": "55.TA",
+   "he": "ת״א בנייה",
+   "group": "sector"
+  },
+  "TASME": {
+   "symbol": "MIDCAP50.TA",
+   "he": "ת״א SME60",
+   "group": "sector"
+  },
+  "TELBOND20": {
+   "symbol": "TELBOND20.TA",
+   "he": "תל בונד 20",
+   "group": "bond"
+  },
+  "ALLBOND": {
+   "symbol": "601.TA",
+   "he": "כל-בונד כללי",
+   "group": "bond"
   }
  },
  "sector_words": {
@@ -256,5 +311,33 @@
   "DJI": "DIA",
   "RUT": "IWM",
   "SOX": "SOXX"
+ },
+ "calendar": {
+  "_note": "מועדי החלטות הריבית של בנק ישראל (16:00) — מהפרסום הרשמי; מוצגים ביומן 60 יום קדימה.",
+  "src": [
+   "בנק ישראל — מועדי החלטות הריבית 2027–2028 (עודכן 24.06.2026)",
+   "https://boi.org.il/en/bank-of-israel/interest-rate-announcement-dates-2027-2028/"
+  ],
+  "boi": [
+   "04.01.2027",
+   "22.02.2027",
+   "05.04.2027",
+   "24.05.2027",
+   "05.07.2027",
+   "18.08.2027",
+   "27.09.2027",
+   "22.11.2027",
+   "03.01.2028",
+   "21.02.2028",
+   "03.04.2028"
+  ],
+  "boi_forecast": [
+   "04.01.2027",
+   "05.04.2027",
+   "05.07.2027",
+   "27.09.2027",
+   "03.01.2028",
+   "03.04.2028"
+  ]
  }
 }

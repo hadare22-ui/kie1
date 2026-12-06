@@ -876,6 +876,19 @@ CBS_TRADE = {"DataSet": {"Series": [_cbs_series(19, MON, [("2026-10", 5411.2), (
                                     _cbs_series(80, MON, [("2026-10", 10587.4), ("2026-09", 9755.3)]),
                                     _cbs_series(5, MON, [("2026-10", 5176.2), ("2026-09", 4116.0)])]}}
 
+def _boi(rows):
+    return "SERIES_CODE,FREQ,TIME_PERIOD,OBS_VALUE\n" + "".join(f"{c},{f},{t},{v}\n" for c, f, t, v in rows)
+_CURVE = [(f"ZC_TSB_Z{k}D_{m:02d}Y_MA", "M", t, round(base + (0.05 * m if k == "N" else 0.04 * m) - (0.0 if t == "2026-11" else 0.3), 2))
+          for m in (1, 2, 3, 4, 5, 7, 10, 15, 20) for k, base in (("N", 3.0), ("R", 1.2)) for t in ("2025-11", "2026-11") if not (k == "N" and m == 20)]
+BOI_ZCM_FULL = _boi(_CURVE)
+BOI_EXP = _boi([("EXP_EXP_01Y_BI_MA", "M", "2026-10", 1.74), ("EXP_EXP_01Y_BI_MA", "M", "2026-11", 1.75), ("SPF_FCT_CP_01Y_AVG_MA", "M", "2026-10", 2.08),
+                ("SPF_FCT_CP_01Y_AVG_MA", "M", "2026-11", 2.2), ("EXP_EXB_ZD_10Y_MA", "M", "2026-10", 1.95), ("EXP_EXB_ZD_10Y_MA", "M", "2026-11", 1.9)])
+BOI_PS = _boi([("MOF_DEF_NO_CREDIT_Q_N", "Q", t, v) for t, v in (("2024-Q4", -42881.5), ("2025-Q1", 3849.6), ("2025-Q2", -36220.6), ("2025-Q3", -23945.0),
+               ("2025-Q4", -42286.7), ("2026-Q1", 13433.4), ("2026-Q2", -20093.3), ("2026-Q3", -22845.4))] +
+              [("DEF_TOTAL_R_GDP_A", "A", "2024", -8.93), ("DEF_TOTAL_R_GDP_A", "A", "2025", -6.53)])
+BOI_DEBT = _boi([("CRA_OUT_0186_R_GDP", "Q", t, v) for t, v in (("2025-Q2", 70.7), ("2025-Q3", 71.5), ("2025-Q4", 72.4), ("2026-Q1", 74.0), ("2026-Q2", 75.53))] +
+                [("CRA_OUT_0204_R_GDP", "Q", t, v) for t, v in (("2025-Q2", 42.0), ("2025-Q3", 42.1), ("2025-Q4", 42.3), ("2026-Q1", 42.46), ("2026-Q2", 42.58))])
+
 
 class IsraelMacro(unittest.TestCase):
     """מאקרו ישראל (בנק ישראל, הלמ״ס): פענוח, טווח סביר, ערך ישן נפסל, כשל — נשאר הערך הקודם."""
@@ -886,6 +899,8 @@ class IsraelMacro(unittest.TestCase):
         self.pay = {"/BR/": BOI_BR, "/EXR/": BOI_EXR.format(d1="2026-12-02", d2="2026-12-03"), "/ZCM/": BOI_ZCM, "/LBM/": BOI_LBM,
                     "index/data/price": json.dumps(CBS_CPI, ensure_ascii=False), "id=64043": json.dumps(CBS_GDP, ensure_ascii=False),
                     "id=19,80,5": json.dumps(CBS_TRADE, ensure_ascii=False)}
+        # לפני /ZCM/ הכללי: העקום המלא והציפיות (מילון — הסדר קובע)
+        self.pay = dict([("ZC_TSB_ZND_01Y_MA+", BOI_ZCM_FULL), ("EXP_EXP_01Y_BI_MA+", BOI_EXP), ("/PS/", BOI_PS), ("/DEBT_AGG/", BOI_DEBT)] + list(self.pay.items()))
         self.calls = []
 
     def get(self, url):
@@ -908,7 +923,14 @@ class IsraelMacro(unittest.TestCase):
         rc, d, _ = self.run_main()
         self.assertEqual(rc, 0); self.assertEqual(d["missing"], [])
         I = d["items"]
-        self.assertEqual(len(I), 14)
+        self.assertEqual(len(I), 22)
+        self.assertEqual((I["deficit_12m"]["v"], I["deficit_12m"]["prev"], I["deficit_12m"]["date"]), (-71.8, -99.2, "רבעון 3 2026"))
+        self.assertEqual((I["deficit_gg_gdp"]["v"], I["deficit_gg_gdp"]["date"]), (-6.5, "2025"))
+        self.assertEqual((I["biz_debt_gdp"]["v"], I["biz_debt_gdp"]["prev"], I["hh_debt_gdp"]["v"]), (75.5, 70.7, 42.6))
+        self.assertEqual((I["exp_1y"]["v"], I["spf_1y"]["v"], I["be_10y"]["v"]), (1.75, 2.2, 1.9))
+        c = I["curve_full"]
+        self.assertEqual((len(c["rows"]), c["date"], c["y1"], c["v"]), (9, "11.2026", "11.2025", 3.5))
+        self.assertEqual(c["rows"][-1], {"m": 20, "real": 2.0, "real_y1": 1.7})
         self.assertEqual((I["boi_rate"]["v"], I["boi_rate"]["prev"], I["boi_rate"]["changed"], I["boi_rate"]["chg"]), (3.25, 3.5, "03.09.2026", -0.25))
         self.assertEqual((I["cpi_m"]["v"], I["cpi_12m"]["v"], I["cpi_12m"]["prev"], I["cpi_12m"]["date"]), (-0.1, 1.1, 1.6, "10.2026"))
         self.assertEqual((I["gdp_q"]["v"], I["gdp_q"]["prev"], I["gdp_q"]["date"]), (8.0, 17.2, "רבעון 3 2026"))

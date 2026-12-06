@@ -21,7 +21,7 @@ SECTIONS = [("macro", "מאקרו: צמיחה, אינפלציה ותעסוקה")
             ("equities", "שוק המניות והסקטורים"), ("geo", "גיאופוליטיקה, ביטחון ופוליטיקה"),
             ("trade", "סחר והשקעות"), ("watch", "מה לעקוב השבוע")]
 IDS = [s[0] for s in SECTIONS]
-IL_IDX = ["TA35", "TA125", "TA90", "TABANKS", "TAINS"]
+IL_IDX = ["TA35", "TA125", "TA90", "TABANKS", "TAINS", "TATECH", "TAFIN", "TAREAL", "TADEF", "TABIO", "TACLEAN", "TACONS", "TASME", "TELBOND20", "ALLBOND"]
 LEVEL_RANK = {"עיקרי": 0, "משני": 1}
 FORBIDDEN = B.FORBIDDEN + ["לפי המקורות", "בהתאם לנתונים", "הנתונים מראים ש", "לא קיים מידע", "אין לי מידע", "נראה שהמקור"]
 HREF_OK = re.compile(r"^#(il-[a-z0-9]+|idx-[a-z0-9]+)$")

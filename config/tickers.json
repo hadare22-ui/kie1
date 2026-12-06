@@ -49,7 +49,17 @@
   "TA125": "^TA125.TA",
   "TA90": "TA90.TA",
   "TABANKS": "TA-BANKS.TA",
-  "TAINS": "330.TA"
+  "TAINS": "330.TA",
+  "TATECH": "173.TA",
+  "TAFIN": "TA-FIN.TA",
+  "TAREAL": "ESTATE15.TA",
+  "TADEF": "207.TA",
+  "TABIO": "TASEBM.TA",
+  "TACLEAN": "184.TA",
+  "TACONS": "55.TA",
+  "TASME": "MIDCAP50.TA",
+  "TELBOND20": "TELBOND20.TA",
+  "ALLBOND": "601.TA"
  },
  "fx": {
   "USDILS": "ILS=X",
