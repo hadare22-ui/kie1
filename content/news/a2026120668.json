@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "TSM": "±",
+  "NVDA": "±"
+ },
+ "impact": "TSMC היא הספקית המרכזית של שבבי AI, ואי-הבהירות לגבי היקף ההשקעה בארה״ב עשויה להשפיע על תפיסת השוק לגבי התוכניות שלה. אנבידיה, כלקוחה מרכזית, נמצאת בהקשר הזה.",
+ "k": 2026120668,
+ "macro": "הפער בין הצהרות הממשל לבין מסרי החברות מעלה שאלות לגבי מגבלות הייצור והגיאופוליטיקה של שבבים.",
+ "src": "TradingView",
+ "sum": "בטקס הנחת אבן הפינה למפעל החדש של TSMC באריזונה טען הנשיא טראמפ כי ההשקעה הכוללת עומדת על 365 מיליארד דולר, אך החברה מתעקשת כי הסכום נותר 265 מיליארד. מניית TSMC ירדה ב-4.69% ביום המסחר האחרון.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "טראמפ טוען שTSMC התחייבה ל-365 מיליארד דולר בארה״ב; החברה: ההשקעה נשארת 265 מיליארד",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNbFdSazdSOEJ0TzhDUkN2SmhPWVVUR250eDdFWEQ1dnB5dlN6Z1M5UVljLUVtRkkwUXNMdzltazdEem84MWM2N1VacUlDYWpjR1g2Rl9BZlNWTVp6eFhZQmh1dlhMRUlVcDdQVXZaNzJFTXVZWkN5RDFIeGh6cmQ0ZDRTOEllYVdPcGQxTE9YbVlUclBWbUpKcHdrbEl2dFJObHlUbzkxMjV6Qng2YVdhbTZuTlV1UmFueVN0WW5Nc2RHVmplNE9lZU8ySFhUYmJCUkdqdlRWbF81d245dVZMaWNaN3hBNWZEWW5yX1pkNVFlN0hSdlVMblNYeXdmYjdZRUR0LTB6TjZrNjZrUnlNOGRSV3dLMFJXQlVQZC1LWHJ4dWRSbkFheHVjclpnbEo2SUxjZQ?oc=5",
+ "auto": true
+}

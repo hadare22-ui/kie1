@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "AVGO": "±",
+  "MU": "±",
+  "000660": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "אנבידיה היא המניה המרכזית בתיק בתחום השבבים, והדיון על מעורבות ממשלתית ועל הבדיקות בקונגרס משפיע על תפיסת הסיכון שלה.",
+ "k": 2026120669,
+ "macro": "התחזקות הפיקוח הפוליטי על ענקיות השבבים מוסיפה אי-ודאות רגולטורית לענף כולו.",
+ "src": "Yahoo Finance",
+ "sum": "לפי תרשים של Yahoo Finance, רכישת אחזקה ממשלתית באנבידיה הייתה עולה יותר מ-300 מיליארד דולר. הכותרת מתייחסת לדיון שמתנהל בשוק ובקונגרס סביב בעלות טראמפ ותפקיד הממשל במניה. המניה ירדה ב-7.81% ביום המסחר האחרון ונסחרה ב-138.81 דולר.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO",
+  "MU",
+  "000660",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "אחזקה ממשלתית אמריקאית באנבידיה תעלה יותר מ-300 מיליארד דולר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcGFtQ3F0Z01pV3ZtUFpzb0pjbVNiemd0LWNjeWZjLUVCYXQxbi10WUtsZG90c3pEcnhBdF8yQWoyMlN0MVlURGlrX1lKa0gzeDJlYlk0SUhVWjF5LTBaaVVjR2lIUVRtWFlVeDFEc0FXRkZfaDBJdm90emdLM1dielozT3NuWEV5U3h1ZDRaZU1HNjR6SXRQSFVib0JJU1JUcDhzQjBmV2VERFVFbkxsYV9fRUY4Y2tvSXFhZUh3ZDF4RmRKTWhDYUk1MFZhb2pwNFpONg?oc=5",
+ "auto": true
+}

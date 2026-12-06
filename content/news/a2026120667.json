@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "CoreWeave ו-Nebius, שתיהן חברות ניאו-ענן המספקות תשתית AI, מושפעות ישירות מהעלויות הגוברות של ההתרחבות ומהשאלה האם הביקוש יתרגם לרווחיות.",
+ "k": 2026120667,
+ "macro": "השוק מתמקד בשאלה האם ההשקעות העצומות בתשתיות AI יניבו תשואה, בזמן שחששות מהכנסות OpenAI מטלטלים את מניות הענף.",
+ "src": "Yahoo Finance",
+ "sum": "CoreWeave מדווחת על צבר הזמנות בהיקף 132.5 מיליארד דולר, אך לפי הכותרת העלות של ההתרחבות כבר מופיעה בדוחות הרווח. המניה ירדה ב-12.23% ביום המסחר האחרון ונסחרה ב-47.94 דולר.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "צבר ההזמנות של CoreWeave בשווי 132.5 מיליארד דולר מגיע עם עלות שכבר ניכרת בדוחות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0pWc1FIM1V2c0YyN0JMTU5rRVlqN3Z2STJoU1ozNmIyV1JUU2VIdloyYm5WMndZdjJrQ1FNbDdNQ1phM2xhYVlMQkg3VC1KZEM3dVd4TEFZY1JPYWxwdDZrbGZremlxVWFpNk9HVEk5UzN3TWlJdmNoUzN3ajBxUUpLSUx0NUlLR1hkUW03U3pJeV9wNzRfUV82TQ?oc=5",
+ "auto": true
+}

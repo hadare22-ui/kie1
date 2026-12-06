@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "06.12.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "±"
+ },
+ "impact": "Nebius תלויה בהצלחת תוכנית המימון והשלמת הקיבולת. הירידה במניה משקפת חשש מהעיכובים ומעלות ההון.",
+ "k": 2026120671,
+ "macro": "מרוץ ההשקעות בתשתיות AI מגביר את הצורך בהון חיצוני, וכך רגישות החברות לתנאי האשראי ולריביות.",
+ "src": "Yahoo Finance",
+ "sum": "Nebius Group מתווה תוכנית מימון להשקעה בתשתיות AI בהיקף 45 מיליארד דולר, כולל הרחבה של גיגוואט אחד, על רקע עיכובים בקיבולת. המניה ירדה ב-11.49% ביום המסחר האחרון ונסחרה ב-101.65 דולר.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "Nebius מתווה תוכנית מימון להשקעה של 45 מיליארד דולר בבינה מלאכותית",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPT0xqZklpQ1Qxd1hoNHpWMW9XU25UcUtmekNkcGEzdHJocFlGbEZ2SHF4eVFvdmFvNkVRV1Z6cmpHLXZvcmNQZjNUcjVSM2I5T1lTYnZDZndLVXhaekc5V1IwS1c2WHp4YzJ4d3JGcGN6dXZnZUtzbHJHV3ZDZ05NWmJhOXRwSTQ4OFRSLTlzNEhDQ1l2ZkpLRDRR?oc=5",
+ "auto": true
+}
