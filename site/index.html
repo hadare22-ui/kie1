@@ -199,7 +199,7 @@ tr.mine td{background:rgba(63,224,255,.06)}
 .rbar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:6px}
 .rbar span{display:grid;place-items:center;font:700 .78rem var(--f-mono);color:#101A2B;min-width:18px}
 .rleg{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:6px}
-.vx{max-width:980px;margin:6px auto 0}.vx-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0}.vx-l{font-size:.85rem;font-weight:600}
+.vx{max-width:980px;margin:6px auto 0;overflow:hidden;padding-inline:24px}.vx-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0}.vx-l{font-size:.85rem;font-weight:600}
 .vx-t{position:relative;height:62px;direction:ltr}.vx-band{position:absolute;top:32px;height:8px;border-radius:4px;opacity:.45}.vx-band.us{background:#3FE0FF}.vx-band.an{background:#FFB84D}
 .vx-m{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:.72rem;line-height:1.15;white-space:nowrap}.vx-m em{display:block;font-style:normal;color:var(--muted)}.vx-m b{display:block;font-size:.85rem}
 .vx-m::after{content:'';display:block;width:3px;height:14px;margin:2px auto 0;border-radius:2px;background:currentColor}.vx-m.neg{color:#FF5D7D}.vx-m.acc{color:#3FE0FF}.vx-m.pos{color:#2FE6A0}.vx-m.an{color:#FFB84D}
@@ -539,7 +539,7 @@ window.BAR_HTML = function (rows, note) { /* פס עליון נע: כל פריט
 $('#status').innerHTML = BAR_HTML(window.CHARTS ? window.CHARTS.bar : [], (window.META && window.META.statusNote) || '');
 
 /* ---------- views ---------- */
-function vHome() { return window.HOME_HTML(bars); }
+function vHome() { return window.HOME_HTML(bars) + outlookBlock('us'); }
 function vSectors() {
   return '<div class="hero"><div class="eyebrow">סקטורים</div><h1>חמישה סקטורים, <span class="hl">שרשרת ערך אחת</span> סביב הבינה המלאכותית ועוד שני עוגנים שאינם בינה מלאכותית</h1><p class="lede">כל עמוד סקטור פותח בניתוח הענף ובתובנות, ואחריו סיכום של כל חברה מהתיק שנמצאת בו.</p></div>' +
   '<div class="grid g2">' + SECT.map(function (s) { return '<a class="panel" href="#sector-' + s.id + '"><div class="eyebrow">' + s.members.join(' · ') + '</div><h3>' + s.name + '</h3><p class="note" style="font-size:.9rem">' + s.tag + '</p><span><span class="pill ' + s.tone + '">' + s.stance + '</span></span></a>'; }).join('') + '</div>';
@@ -605,12 +605,18 @@ function alertsBlock() {
     return '<li><span class="flag">' + (K[a.kind] || a.kind) + '</span> ' + esc(a.text) + (a.link ? ' · <a href="' + esc(a.link) + '" target="_blank" rel="noopener">לדיווח</a>' : '') + ' <span class="note">' + esc((a.date || '').slice(0, 5)) + '</span></li>';
   }).join('') + '</ul><p class="note">התראות אוטומטיות: תנועה של 5% ומעלה, דוחות, דיווחים מהותיים ל-SEC, שדרוגים והורדות, קניות של בעלי עניין ושינויים חדים בצפי הרווח.</p></section>';
 }
+/* תחזיות בתי ההשקעות לשווקים — content/site/outlook.json (us/eu/asia/il) */
+function outlookBlock(key, idx) {
+  var O = window.OUTLOOK, L = O && O[key]; if (!L || !L.length) return '';
+  var rows = L.map(function (x) { return '<tr><td><b>' + esc(x.house) + '</b>' + (x.market ? '<br><small class="note">' + esc(x.market) + '</small>' : '') + '</td><td>' + esc(x.index || '') + '</td><td class="num">' + (okN(x.target) ? N(Math.round(x.target).toLocaleString('en-US')) : (x.stance ? esc(x.stance) : '—')) + '</td><td class="num">' + esc(x.date || '') + '</td><td>' + esc(x.why || '') + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('');
+  return '<section class="block cs" id="outlook-' + key + '"><div class="sec-h">' + (idx ? '<span class="idx">' + idx + '</span>' : '') + '<h2>מה בתי ההשקעות צופים ל-2027</h2></div><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>מדד / נושא</th><th class="num">יעד / עמדה</th><th>תאריך פרסום</th><th>הנימוק</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">מתוך דוחות בתי ההשקעות כפי שצוטטו בעיתונות הכלכלית' + (O.updated ? ' · נאסף ' + esc(O.updated) : '') + '. אינו המלצת השקעה.</p></section>';
+}
 function vRegion(key) {
   var R = window.REGIONS[key]; if (!R) return vHome();
   var cs = R.countries;
   return '<div class="hero"><div class="eyebrow">' + (key === 'asia' ? 'שווקי אסיה' : 'שווקי אירופה') + ' · ' + cs.length + ' מדינות</div><h1>' + R.title + '</h1><p class="lede">' + R.lede + '</p></div>' +
   '<div class="two"><nav class="toc" aria-label="בעמוד זה"><a href="#' + key + '" data-jump="r-sum">תמונה אזורית</a><a href="#' + key + '" data-jump="r-cmp">השוואה</a>' + cs.map(function (c) { return '<a href="#' + key + '" data-jump="r-' + c.id + '">' + c.name + '</a>'; }).join('') + '<a href="#' + key + '" data-jump="r-src">מקורות</a></nav><div>' +
-  '<section class="block" id="r-sum"><div class="sec-h"><span class="idx">01</span><h2>התמונה האזורית</h2></div><div class="prose">' + R.summary + '</div></section>' +
+  '<section class="block" id="r-sum"><div class="sec-h"><span class="idx">01</span><h2>התמונה האזורית</h2></div><div class="prose">' + R.summary + '</div></section>' + outlookBlock(key === 'asia' ? 'asia' : 'eu') +
   '<section class="block" id="r-cmp"><div class="sec-h"><span class="idx">02</span><h2>השוואה מהירה</h2></div><div class="tbl-wrap"><table><thead><tr><th>מדינה</th><th>צמיחה</th><th>ריבית</th><th>הנושא המרכזי</th><th>עמדה</th></tr></thead><tbody>' +
   R.compare.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td><span class="pill ' + r[4] + '">' + r[5] + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>' +
   cs.map(function (c, i) {
@@ -1429,7 +1435,7 @@ function vIsrael() {
   return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
     '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + macroTiles() + '</section>' +
-    rev + sect +
+    rev + outlookBlock('il') + sect +
     '<section class="block cs" id="il-news"><div id="il-hot" class="lv-wrap"></div></section>' +
     '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' + debt + deep +
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
@@ -1513,9 +1519,11 @@ function valBlockIL(k) {
       (H.gap ? '<p><b>למה ההערכות שונות:</b> ' + esc(H.gap) + '</p>' : '') + '</div>';
   }
   var notes = (A.notes || []).filter(function (n) { return n.house && n.date; });
-  if (notes.length) out += '<div class="panel"><h3>בתי ההשקעות — יעדים אחרונים</h3><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>המלצה</th><th class="num">מחיר יעד</th><th>תאריך פרסום</th><th>הנימוק</th></tr></thead><tbody>' +
-    notes.map(function (n) { var cur = C && C.usd ? '$' : sy; return '<tr><td><b>' + esc(n.house) + '</b></td><td>' + esc(rtHe(n.rating) || '—') + '</td><td class="num">' + (n.target != null ? N(n.target + ' ' + cur) + (n.prev != null && n.prev !== n.target ? ' <small class="was">(' + N(String(n.prev)) + ')</small>' : '') : '—') + '</td><td class="num">' + esc(n.date) + '</td><td>' + (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.thesis || 'למקור') + '</a>' : esc(n.thesis || '')) + '</td></tr>'; }).join('') +
-    '</tbody></table></div>' + (C && C.usd ? '<p class="note">יעדי בתי ההשקעות לסימול בנאסד״ק, בדולרים.</p>' : '') + '</div>';
+  var impl = function (n) { var tg = n.target * ((C && C.usd) || n.usd ? (V.fxr || 1) : 1); if (V.eps && V.eps[1] > 0) return (tg / V.eps[1]).toFixed(1) + '× רווח'; if (V.bvps) return (tg / V.bvps).toFixed(2) + '× הון'; return '—'; };
+  var MS = A.ms && okN(A.ms.fv) ? '<p><b>Morningstar:</b> שווי הוגן ' + N(A.ms.fv + ' ' + ((C && C.usd) ? '$' : sy)) + (A.ms.moat ? ' · חפיר ' + esc(A.ms.moat) : '') + ' (' + esc(A.ms.date || '') + ')</p>' : '';
+  if (notes.length) out += '<div class="panel"><h3>בתי ההשקעות — יעדים, שיטה ונימוק</h3>' + MS + '<div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>המלצה</th><th class="num">מחיר יעד</th><th class="num">המכפיל ביעד</th><th>תאריך פרסום</th><th>שיטה ונימוק</th></tr></thead><tbody>' +
+    notes.map(function (n) { var cur = (C && C.usd) || n.usd ? '$' : sy; return '<tr><td><b>' + esc(n.house) + '</b></td><td>' + esc(rtHe(n.rating) || '—') + '</td><td class="num">' + (n.target != null ? N(n.target + ' ' + cur) + (n.prev != null && n.prev !== n.target ? ' <small class="was">(' + N(String(n.prev)) + ')</small>' : '') : '—') + '</td><td class="num">' + impl(n) + '</td><td class="num">' + esc(n.date) + '</td><td>' + (n.basis ? '<b>' + esc(n.basis) + '.</b> ' : '') + (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.thesis || 'למקור') + '</a>' : esc(n.thesis || '')) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p class="note">"המכפיל ביעד" = מחיר היעד חלקי הרווח הצפוי לשנה הבאה (בבנקים: חלקי ההון למניה) — כמה כל בית השקעות מוכן לשלם. בתרחיש הריאלי שלנו: ' + (V.pe_mult ? V.pe_mult[1] + '× רווח' : V.bvps && V.scen ? (V.scen[1] / V.bvps).toFixed(2) + '× הון' : '—') + '.' + (C && C.usd ? ' יעדי הסימול בנאסד״ק, בדולרים; המכפיל מחושב אחרי המרה לשקלים.' : '') + '</p></div>';
   
   out += '<p class="note">אינו המלצת השקעה.' + (VAL.generated ? ' חושב ' + rDate(VAL.generated) + '.' : '') + '</p>';
   return out;
@@ -1880,7 +1888,7 @@ function overlayBonds(B, R) {
     W.META = M; W.PORTFOLIO_LIST = M.portfolio || [];
     W.MACRO = S.macro || {}; W.MARKET_NOTE = M.MARKET_NOTE || '';
     W.SECTORS = (S.sectors || {}).list || []; W.REGIONS = S.regions || {}; W.BRIEF = S.brief || {};
-    W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds; W.IL_MARKET = S.ilmarket || null;
+    W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds; W.IL_MARKET = S.ilmarket || null; W.OUTLOOK = S.outlook || null;
     var items = cols[3].docs.map(function (d) { return d.data(); }).sort(function (a, b) { return b.k - a.k; });
     W.NEWS = Object.assign({}, S.newsmeta || {}, {items: items, count: items.length});
     var H = S.home || {html: '', parts: []};
