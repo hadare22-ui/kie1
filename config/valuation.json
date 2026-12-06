@@ -421,7 +421,7 @@
    "metric": "fpe"
   },
   "000660": {
-   "model": "growth",
+   "model": "cyclical",
    "src": "SKHY",
    "peers": [
     "MU",

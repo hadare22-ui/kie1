@@ -5,6 +5,7 @@
 import datetime as dt
 import importlib.util
 import json
+import re
 import math
 import os
 import pathlib
@@ -1173,6 +1174,27 @@ class PaywallSources(unittest.TestCase):
         self.assertTrue(cn.is_opinion("Is Nvidia stock a buy after earnings?", "", "The Motley Fool"))
 
 
+class Scenarios(unittest.TestCase):
+    """שלושה תרחישים: היוון, טווח תחזיות, קובץ האנליסטים."""
+
+    def test_dcf_and_trio(self):
+        vs = load_module("val_scenarios")
+        self.assertAlmostEqual(vs.dcf_ps(10, 0.0, 0.10, years=1, fade=0), 10 / 1.1 + 10 * 1.025 / 0.075 / 1.1, places=6)
+        self.assertLess(vs.dcf_ps(10, 0.05, 0.12), vs.dcf_ps(10, 0.05, 0.10))
+        import pandas as pd
+        df = pd.DataFrame({"avg": [5.0], "low": [5.0], "high": [5.0]}, index=["+1y"])
+        self.assertEqual([round(x, 2) for x in vs.trio_from(df, "+1y")], [4.5, 5.0, 5.5])  # אנליסט אחד — ±10%
+
+    def test_analysts_file_clean(self):
+        A = json.loads((ROOT / "content" / "val" / "analysts.json").read_text(encoding="utf-8"))
+        bad = re.compile(r"לא נמצא|לא אומת|יש לאמת|capex|\bEPS\b|\bBuy\b|\bHold\b")
+        for t, v in A.items():
+            for k, line in (v.get("he") or {}).items():
+                self.assertFalse(line and bad.search(line), f"{t}.{k}: {line}")
+            for n in v.get("notes") or []:
+                self.assertRegex(n.get("date") or "", r"^\d\d\.\d\d\.\d{4}$", t)
+
+
 class Valuation(unittest.TestCase):
     """הערכת שווי: נוסחאות, תרחישים, בדיקת יחידות, קלט ישן."""
 
@@ -1204,6 +1226,8 @@ class Valuation(unittest.TestCase):
 
     def test_real_inputs_load(self):
         for f in (ROOT / "content" / "val").glob("*.json"):
+            if f.stem == "analysts":
+                continue
             spec = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(spec["t"], f.stem)
             for m in spec["methods"]:
