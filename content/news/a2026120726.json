@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "06.12.2026",
+ "eff": {
+  "SOFI": "±"
+ },
+ "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית והאשראי, ולכן התחזית משפיעה על תמחורה.",
+ "k": 2026120726,
+ "macro": "בנק הפד מתמודד עם הערכות סותרות לגבי מסלול הריבית לקראת ישיבת הדצמבר.",
+ "src": "Yahoo Finance",
+ "sum": "סיטי מצפה להעלאות ריבית של הפד בדצמבר ובינואר, ולאחר מכן לשלוש הורדות ריבית במהלך 2027. התחזית מציגה תמונה מאקרו משתנה.",
+ "t": [
+  "SOFI"
+ ],
+ "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd05pVW1xRlAtWGRZYURIS2JxWkJzN1k0Q0RjNUhJb1ZlenhtX3o4ODNHdFE1eEZiZlJ6VE15RWloZnkyMldWajhLMFlNSDdYSDU1VkF6dEhFaDNyWnNyVkw0Q1VqQ0JsWUxsTmlFN3dYdWpLYk9mSDBWVjhobkdXTk9Yc1ZNc3kyRUVXTnAyN3d6MlRST25WeUR1azg?oc=5",
+ "auto": true
+}

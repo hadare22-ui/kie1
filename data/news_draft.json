@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-06T16:37+02:00",
+  "generated": "2026-12-06T17:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2543,
+    "input_tokens": 1134,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4012,
+    "output_tokens": 1407,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24390,
+    "input_tokens": 22592,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2633,
+    "output_tokens": 2443,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 321,
+  "items": 322,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -65,65 +65,44 @@
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NVDA": "±"
+    "AVGO": "±"
    },
-   "impact": "קורוויב (CRWV) חשופה ישירות לאפשרות שדור השבבים החדש של אנבידיה יפחית את ערך תשתיות הדור הקודם שהיא מפעילה, ואנבידיה (NVDA) עצמה נהנית מהתחרות בין דורות המוצר.",
-   "k": 2026120717,
-   "macro": "השיח הציבורי סביב יתרונות הביצועים של שבבי ה-AI משפיע על הערכות השווי של חברות הענן הניאו-ענן ועל מחזורי ההשקעה בתשתיות.",
-   "src": "TIKR.com",
-   "sum": "הכלכלן הבכיר בממשל טראמפ תיאר את ארכיטקטורת פיינמן של אנבידיה כמהירה פי 100 מדור בלקוול. מניית קורוויב ירדה ב-12.23% ביום המסחר האחרון לרמה של 47.94 דולר.",
+   "impact": "ברודקום (AVGO) — המשקיעים עשויים לתמחר מחדש את המניה לנוכח שילוב הצמיחה והתשואה לבעלי המניות.",
+   "k": 2026120723,
+   "macro": "הדיון על תמחור מניות השבבים והתשתיות של ה-AI מתחדד לנוכח התנודתיות האחרונה בסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום מציגה שילוב של צמיחה מהירה בתחום הבינה המלאכותית עם מדיניות דיבידנד שממשיכה לגדול. המניה נסגרה ב-04.12 ב-317.18 דולר, ירידה של 7.82% ביום.",
    "t": [
-    "CRWV",
-    "NVDA"
-   ],
-   "title": "הכלכלן הבכיר של טראמפ: שבב פיינמן של אנבידיה מהיר פי 100 מבלקוול, וזו בעיה לקורוויב",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNQi1WRzFrdHlKb1NLd1ZONms0YWlUVzl0dXFzYXZBQ21XQTc5YjMybEVkUS1NYldZazhpVk9NdXl4MVJQbHdMZXB4MnhWS0xOTFN1REJSdTNpZGVxMjRPSHF6d25aWmZFV0szSjdUaWNKSmgtYXk3YnJZZ08zdzJFakZXTjN2SWdHV29WX2IyTE13V2RFamhOQ2ZOZVFzTnZfOHhWNXlHYnVfcGdzVzlvRG1Cdkp5Y212b0gyTnhkOXI1NzA0amQ1cGZ4Q3BkZlFUakd1LVRoLXNvVzFaTzlwUmZrTHRQRTlNS2tTSC1ramJNMTdWZ3lJWjBiMm1pbU41dk43MEZvOA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "+"
-   },
-   "impact": "טי-אס-אם-סי (TSM) נהנית מהמשך ההשקעה בייצור מקומי בארה״ב. בהקשר רחב יותר, אנבידיה (NVDA) ואחרות בשרשרת האספקה נהנות מהרחבת הקיבולת.",
-   "k": 2026120718,
-   "macro": "ההשקעות בייצור שבבים בארה״ב ממשיכות להתרחב על רקע מדיניות התעשייה הממשלתית ותחרות גלובלית על שבבי AI.",
-   "src": "Reuters",
-   "sum": "הנשיא טראמפ הניח אבן פינה להרחבת מפעל טי-אס-אם-סי באריזונה. מניית טי-אס-אם-סי ירדה ב-4.69% ביום המסחר האחרון לרמה של 358.41 דולר.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "טראמפ מניח אבן פינה להרחבת המפעל של טי-אס-אם-סי בארה״ב",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBKdlFGNHlpQWhOMjh4ZGNTb1JuckxmS1lpZUJvUlJ3dXFveE5HRTVVWGhaUXNYb2hXaFYzSU1XaXZkVF8tN2hkZVhlT0ZmY2RhX2hyeVBGV0FjUGY2cDR0UFBCdFBXQkU?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "06.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "+",
-    "AVGO": "+"
-   },
-   "impact": "טי-אס-אם-סי (TSM) מגדילה את היקף ההשקעה בייצור בארה״ב. ההרחבה משפיעה גם על לקוחותיה הגדולים כמו אנבידיה (NVDA) וברודקום (AVGO).",
-   "k": 2026120719,
-   "macro": "הביקוש העולמי לשבבים מוביל להרחבת קיבולת ייצור, בעיקר בתחום הבינה המלאכותית.",
-   "src": "TechCrunch",
-   "sum": "טי-אס-אם-סי הודיעה על השקעה נוספת של 100 מיליארד דולר במפעל באריזונה. מניית החברה נסחרה בירידה של 4.69% ביום המסחר האחרון.",
-   "t": [
-    "TSM",
-    "NVDA",
     "AVGO"
    ],
-   "title": "טי-אס-אם-סי מוסיפה 100 מיליארד דולר להשקעה במפעל באריזונה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZThjN2hXVU0ybFRpQlV4UzBNekdlVDdfaHNrY3hqLWxNNXZaQkw1ZGh5bDd4Q3ZfQlpfZmZEME82S01KZ0pTQUhRMlF6RGRnSWNzSXUwQklPRFVFVHVBajZ5c2RWUmNnMzZhV01CSWJveGR6YXhvbkFaQUdxczNua2F4OTZqc0JjTVJjWGcyMVR2LWJWM091ajY3VXhhSFB5bmpEZWc1LXl3Zw?oc=5",
+   "title": "ברודקום משלבת צמיחה מהירה בבינה מלאכותית עם דיבידנד הגדל באופן עקבי",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdmF5cDJMRlRfc0pzNzJ0Szh0UXpsb1k1SmxTN2lmRENYcmxHdGt4ekkyd0tpQ3NncUVmT3pSbmhKUlhiQVdZS3ZrVVBteFN0djZmUHZoQ1FoelZNdW91S1lzY2FfRUZ5TW10THpxLU9DMzk3ZXR0OHpiblprUFBlc3ZBbXZ3WTlDelotOTJqNGl2a05sNjRjNw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "06.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±",
+    "CRWV": "±"
+   },
+   "impact": "אנבידיה (NVDA) עומדת במרכז הבדיקה הרגולטורית, מה שעלול להשפיע על ציפיות המשקיעים לגבי היקף הפעילות והסיכונים. מניות ה-AI האחרות בתיק עשויות להיות מושפעות בעקיפין.",
+   "k": 2026120724,
+   "macro": "הלחץ הרגולטורי על חברות השבבים האמריקאיות ממשיך לגדול, במקביל לדיונים בקונגרס על מגבלות שבבים לסין.",
+   "src": "Reuters",
+   "sum": "היועץ המשפטי של הממשל האמריקאי, בלאנש, מסר כי ארה״ב חוקרת את אנבידיה, בהתייחסות לאופי החברה ולמעמדה. המניה נסגרה ב-04.12 ב-138.81 דולר, ירידה של 7.81% ביום.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "CRWV"
+   ],
+   "title": "בלאנש אומר שארה״ב חוקרת את אנבידיה ״בגלל מי שהם״",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbDlPNUh5eHpwQmVRSnBaSHIzUk5vVDRCNlZpQjZkUl9SRVpvSTlEaWl0UGdrWkxlQWRoZUxrRVNTbE91aXdGRzdMa3J6SzdHbDRWNnY4eTdRUlFUUi1TRzFYYmtRRVZWd1BSRllfSjNwcmlzZWJHZWFQWGlVWGVuUTdKYVN2ZGNWSkRlemJHY05aTDNVYmV0YkkyTWVSR2M3bmcyNnBsR1FpSHc?oc=5",
    "auto": true
   },
   {
@@ -132,65 +111,84 @@
    "eff": {
     "BE": "+",
     "CEG": "+",
-    "VRT": "+"
+    "NVDA": "+"
    },
-   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לאנרגיה נקייה ואמינה למרכזי נתונים. קונסטליישן אנרג׳י (CEG) ורטיב (VRT) חשופות לאותה מגמה של ביקוש לחשמל מ-AI.",
-   "k": 2026120720,
-   "macro": "הביקוש לחשמל ממרכזי נתונים של בינה מלאכותית הופך את תשתיות האנרגיה לנושא מרכזי בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על עסקה פוטנציאלית בשווי 15 מיליארד דולר לבלום אנרג׳י. מניית החברה נפלה ב-5.14% ביום המסחר האחרון לרמה של 215.51 דולר.",
+   "impact": "בלום אנרג׳י (BE) וקונסטליישן אנרג׳י (CEG) נהנות מביקוש החשמל של מרכזי הנתונים, ואילו אנבידיה (NVDA) היא מקור הביקוש.",
+   "k": 2026120725,
+   "macro": "ביקוש החשמל ממרכזי נתונים של AI הופך לנושא מרכזי בשוקי האנרגיה והתשתיות.",
+   "src": "YNET",
+   "sum": "הידיעה מציגה את השקעת אנבידיה בתשתיות בינה מלאכותית ואת הביקוש לחשמל הנובע ממנה, ומצביעה על הזדמנות לחברות אנרגיה בתל אביב. בתיק, מניות בלום אנרג׳י וקונסטליישן אנרג׳י נסחרות בירידה של כ-5-6% ב-04.12.",
    "t": [
     "BE",
     "CEG",
-    "VRT"
+    "NVDA"
    ],
-   "title": "עסקה פוטנציאלית של 15 מיליארד דולר לבלום אנרג׳י מדגישה הזדמנות גדולה יותר",
+   "title": "200 אלף מעבדים מחפשים חשמל: השקעת ה-AI של אנבידיה פותחת הזדמנות חדשה בבורסת תל אביב",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLUtEUVItTnFETGEwX1ZrY1g4SFhMWENaZEhYOWItQ3NlMENjU0d3aEQxd3B3WmZZVnRmTy12OFVSQlJtVDZ6TmpsbHpiRFhUYUR6dnpPUm16MDNsNFJjaVpEeTFUcERiR3hvaVpRaGxqQm1WbFFkYURyTF9yZTY5WngxRDVxcnhLWU54VDJYSzRMNV8x?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nRmhHZkdKRVRBSzdBdUQzcTNVWHlNNk9oNzVMOTFDX01uQmtHRXpXUWNiY2lGbW5VaTFNaG4xTG0yVkNKVXpQOVl4dmZSTUJJYlN5M2oyU0U5UVRTOXc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "06.12.2026",
+   "eff": {
+    "SOFI": "±"
+   },
+   "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית והאשראי, ולכן התחזית משפיעה על תמחורה.",
+   "k": 2026120726,
+   "macro": "בנק הפד מתמודד עם הערכות סותרות לגבי מסלול הריבית לקראת ישיבת הדצמבר.",
+   "src": "Yahoo Finance",
+   "sum": "סיטי מצפה להעלאות ריבית של הפד בדצמבר ובינואר, ולאחר מכן לשלוש הורדות ריבית במהלך 2027. התחזית מציגה תמונה מאקרו משתנה.",
+   "t": [
+    "SOFI"
+   ],
+   "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd05pVW1xRlAtWGRZYURIS2JxWkJzN1k0Q0RjNUhJb1ZlenhtX3o4ODNHdFE1eEZiZlJ6VE15RWloZnkyMldWajhLMFlNSDdYSDU1VkF6dEhFaDNyWnNyVkw0Q1VqQ0JsWUxsTmlFN3dYdWpLYk9mSDBWVjhobkdXTk9Yc1ZNc3kyRUVXTnAyN3d6MlRST25WeUR1azg?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "06.12.2026",
    "eff": {
-    "AVGO": "+",
-    "TSM": "±",
-    "QCOM": "±"
+    "NVDA": "-",
+    "AVGO": "±",
+    "MU": "±",
+    "SNDK": "±"
    },
-   "impact": "ברודקום (AVGO) נמצאת בלב הביקוש לשבבי AI, והדוחות הקרובים יהיו נקודת בחינה מרכזית למשקיעים. טי-אס-אם-סי (TSM) וקוואלקום (QCOM) חשופות לאותו מחזור תעשייתי.",
-   "k": 2026120721,
-   "macro": "שוק השבבים נסחר בתנודתיות גבוהה לפני דוחות מרכזיים, על רקע שאלות לגבי קצב ההשקעות בתשתיות AI.",
-   "src": "Yahoo Finance",
-   "sum": "אנליסט בוול סטריט רואה פוטנציאל עלייה של 60% במניית ברודקום, לפני דוחות הרבעון הרביעי שייערכו ב-9 בדצמבר. המניה ירדה ב-7.82% ביום המסחר האחרון לרמה של 317.18 דולר.",
+   "impact": "אנבידיה (NVDA) — עיכוב בדיווח עלול לפגוע באמון המשקיעים ולהשפיע על מניות ה-AI האחרות בתיק.",
+   "k": 2026120727,
+   "macro": "השוק רגיש לאי-ודאות בדיווחים של חברות השבבים בתקופה של לחץ רגולטורי.",
+   "src": "The Motley Fool",
+   "sum": "דיווח על עיכוב אפשרי בדוח הרבעוני של אנבידיה מוסיף לחרדת המשקיעים סביב המניה. ב-04.12 המניה נסגרה ב-138.81 דולר, ירידה של 7.81%.",
    "t": [
+    "NVDA",
     "AVGO",
-    "TSM",
-    "QCOM"
+    "MU",
+    "SNDK"
    ],
-   "title": "אנליסט אחד בוול סטריט רואה פוטנציאל עלייה של 60% בברודקום לפני הדוחות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOaWptSnZFTm9nejE4Z21lVk1MQ1VhUmpwODVZSFpSWThFLXR2ZjNlLU1uaUdYOTVlY0RzM0tVdEpBUTVQY1NQT0RzWEg4X3ctNVl5a1luYk44VnZ3UmRLb2pUOW1MNjJBa2lCSHlnOHNvQXZKRTV2aENJSEtka09IYzFKemV3cjhRSnA2WHYxbGhLT1ZmdjBN?oc=5",
+   "title": "דוח הרבעון של אנבידיה מתעכב: מה צריך לדעת",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenpXUFpOMjM4S0F0T2VUWlMzYk50OGNHMVBsZncwMGhHN2wya0VxV3dWSF9DYVduTkZLTnVZYk84bHN5VmY2ZnVrbncwLUJYdnk1WXl0NFNSbjI4Q3dnLTFucnoxNVZUSGZKbWFvdjdId2VrOV9zMnN0clNaalNJc2lIcEZXdWJQUXFWYWRYUmJkdWh1UG91V2NrS0VCN0FEelE?oc=5",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "ביטחון",
    "d": "06.12.2026",
    "eff": {
-    "HOOD": "-",
-    "SOFI": "-"
+    "PLTR": "+"
    },
-   "impact": "רובינהוד (HOOD) חשופה ישירות לתנודתיות בשוק הקריפטו ולירידת הפעילות של משקיעים קמעונאיים. סופי (SOFI) עשויה להיות מושפעת מאותו סנטימנט רחב.",
-   "k": 2026120722,
-   "macro": "הירידה בשוק הקריפטו ממשיכה להשפיע על חברות הפינטק וברוקרים הקמעונאיים בארה״ב.",
-   "src": "Yahoo Finance",
-   "sum": "ביטקוין מתנדנד סביב 44 אלף דולר על רקע שינוי מערך האבטחה והפסדים גוברים בשוק. מניית רובינהוד ירדה ב-5.66% ביום המסחר האחרון לרמה של 69.06 דולר.",
+   "impact": "פלנטיר (PLTR), החשופה לחוזי ביטחון ומשתמשת בפלטפורמות נתונים לממשל, עשויה להיות מושפעת מההגדלה התקציבית.",
+   "k": 2026120728,
+   "macro": "הדיון על תקציב הביטחון האמריקאי מתחדד לנוכח הצורך בחידוש מלאי והתחרות על תקציבי ה-AI בממשל.",
+   "src": "Investing.com",
+   "sum": "הפנטגון מבקש 45 מיליארד דולר לחידוש מלאי התחמושת, במסגרת דחיפה של שר ההגנה להגדלת התקציב הביטחוני ל-1.5 טריליון דולר.",
    "t": [
-    "HOOD",
-    "SOFI"
+    "PLTR"
    ],
-   "title": "ביטקוין מתנדנד סביב 44 אלף דולר ומפעילי הבורסות ספגו הפסדים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZXpHSGlreTZXU0YtdTQwUEx4MlI0eFBOVnp3N3R6WTZZalVwUndVN2JYcm5fY2JNQmwxMTFIaTBHb2owV0ozWHFkZjBjZWZiR1pKWHFRcFBteDlnRG5SYVVjTFUzVnpHVS1kUmpVNWsyNjRlU25TdFlIU3U0YWdOTFpFZHRtUmRldEtxSFo1c1FJdUZFajl3VFd3a0tuUQ?oc=5",
+   "title": "הפנטגון מבקש 45 מיליארד דולר לחידוש תחמושת, כשהגנרל הגסת׳ דוחף לתקציב של 1.5 טריליון דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdzlfTVFNaGRnSXltSlUxNGx0LU1PSGNBRTZvbWJsM255RHhDMkRNYnBiTm9DLUpwQ0IxTnVuQlI4MFByMEEwZkpmekRhYjFtU3RyX3JGeHJBcktIOUp6T1dWMWRFang2N1A2bkoxVjA5V0xQQld4YXkwUEFiaEt0cUZoOGYtem1rbXJMZGJBX2pxVHVhVkpXQThNOTFZVS0ySHN4c1dUVUZoc25wQjNseEZkWnZMZV9fQnl3dzNCcjM?oc=5",
    "auto": true
   }
  ]

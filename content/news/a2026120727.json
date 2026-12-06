@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "06.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "MU": "±",
+  "SNDK": "±"
+ },
+ "impact": "אנבידיה (NVDA) — עיכוב בדיווח עלול לפגוע באמון המשקיעים ולהשפיע על מניות ה-AI האחרות בתיק.",
+ "k": 2026120727,
+ "macro": "השוק רגיש לאי-ודאות בדיווחים של חברות השבבים בתקופה של לחץ רגולטורי.",
+ "src": "The Motley Fool",
+ "sum": "דיווח על עיכוב אפשרי בדוח הרבעוני של אנבידיה מוסיף לחרדת המשקיעים סביב המניה. ב-04.12 המניה נסגרה ב-138.81 דולר, ירידה של 7.81%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MU",
+  "SNDK"
+ ],
+ "title": "דוח הרבעון של אנבידיה מתעכב: מה צריך לדעת",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenpXUFpOMjM4S0F0T2VUWlMzYk50OGNHMVBsZncwMGhHN2wya0VxV3dWSF9DYVduTkZLTnVZYk84bHN5VmY2ZnVrbncwLUJYdnk1WXl0NFNSbjI4Q3dnLTFucnoxNVZUSGZKbWFvdjdId2VrOV9zMnN0clNaalNJc2lIcEZXdWJQUXFWYWRYUmJkdWh1UG91V2NrS0VCN0FEelE?oc=5",
+ "auto": true
+}
