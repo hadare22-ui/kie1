@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "MRVL": "-",
+  "AVGO": "-",
+  "TSM": "-"
+ },
+ "impact": "מרוול נמצאת במוקד הירידה, ומניות שבבי ה-AI האחרות כמו ברודקום ו-TSMC נסחרות גם הן בירידה.",
+ "k": 2026120837,
+ "macro": "מניות השבבים נחלשות בהמשך לחששות מהכנסות OpenAI ומנסיגה ברחבי הענף.",
+ "src": "Investing.com",
+ "sum": "מניית מרוול טכנולוגיז נסחרת היום בירידה של 3.42% בתוך נסיגה רחבה של מניות השבבים. החברה מתמודדת עם שינויים בטכנולוגיות הקישוריות של לקוחות ה-AI.",
+ "t": [
+  "MRVL",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "מדוע מניית מרוול טכנולוג׳י צונחת היום?",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS1pwUkxILVZoZG1lMzIxWW1LcVZid1UwTnlTdXhadWRFZEZGRE95d3lSNkgzV2Jma3ZhVVdWNS1JY3U5cXFDQ1NUQlcteFljNFkxUVpId3NFbXpCS25GZ0NDLTd1M1YtTHpTc2twLXIyOG1hakhWdlVONFJnR2JMM3hXSndmUjc2Mk5KLWM4aVQ4NzBQdmtLRE0yUGlCeUVyTFZLV25TZFdDdTQ?oc=5",
+ "auto": true
+}

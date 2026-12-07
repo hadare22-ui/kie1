@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T23:24+02:00",
+  "generated": "2026-12-07T23:35+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2850,
+    "input_tokens": 2395,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3795,
+    "output_tokens": 3232,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,46 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1530,
+    "input_tokens": 31492,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1914,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 620,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 366,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30971,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2182,
+    "output_tokens": 2502,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 305,
+  "items": 307,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -94,26 +62,26 @@
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "תוכנה",
    "d": "07.12.2026",
    "eff": {
     "MSFT": "+",
-    "CRWV": "±",
-    "NBIS": "±"
+    "NVDA": "+",
+    "GOOG": "±"
    },
-   "impact": "מיקרוסופט עשויה להיתפס כחלופה יציבה יותר לתחום ה-AI, בעוד שחברות הניאו-ענן כמו קורוויב ונביוס נשארות חשופות יותר לתנודות.",
-   "k": 2026120826,
-   "macro": "המשקיעים מחפשים הבחנה בין חברות תשתית AI עם מאזנים חזקים לבין חברות שתלויות במימון חיצוני ובביקוש עתידי לא ודאי.",
-   "src": "ביזפורטל",
-   "sum": "הסטרטג של גולדמן זאקס מציג את ענקיות הענן כמקלט יחסי בתוך מניות הבינה המלאכותית. הכתבה עצמה לא פירטה את נימוקיו.",
+   "impact": "מיקרוסופט ואנבידיה מושפעות ישירות מהמהלך, שמחזק את שיתוף הפעולה בין השחקנים המרכזיים בתחום ה-AI. המניה של אלפבית ואנתרופיק מוזכרות גם הן בדיווח.",
+   "k": 2026120832,
+   "macro": "התעשייה נעה לעבר תקנון ותאימות בין מערכות AI שונות, מגמה שעשויה להאיץ את אימוץ הסוכנים בארגונים.",
+   "src": "Yahoo Finance",
+   "sum": "לפי דיווחים, אנבידיה, OpenAI ומיקרוסופט מתכוננות להקים קונסורציום שמטרתו להפוך סוכני בינה מלאכותית לתואמי פעולה ולשפר את עבודתם. מיקרוסופט נסחרת היום בעלייה של 1.90%.",
    "t": [
     "MSFT",
-    "CRWV",
-    "NBIS"
+    "NVDA",
+    "GOOG"
    ],
-   "title": "הסטרטג של גולדמן זאקס רואה בענקיות הענן מקלט בתוך מניות ה-AI",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXOXJCTkVJUnlON2ZEX0hpNVZCWlg2Y2tZMk12czVlNU5TemFnd3NBdTlMWms5dWJJb1dwLUpkdEJQS3UtaDhXSUcwY3hrUnRuLXZVdy1PQ2UtRlo2ZktHdE8yYzA5TVFsSENqag?oc=5",
+   "title": "אנבידיה, OpenAI ומיקרוסופט מקימות לפי הדיווחים קונסורציום לשיפור סוכני AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdWlvM2d5M1Yzbk1FNlk4ZkR4OXBwWVpFR0RhNlFCQlNPdkl5SGQwUDVXUzJMTVVtQ3BKRF9BbzJiQkU5cmcyYXZTSDdzWm4waEl1YURabFBkbmpEeXJkYnlXbUdLdFhFdkxXakZuMTE1QjhJUDFPQl9nY1ZjcXBHcUNTUW9FcFY0NkNQTXk3MnRlRG1xQnhBZmpXZEtmZ09NZVdhZHNR?oc=5",
    "auto": true
   },
   {
@@ -123,102 +91,110 @@
     "CRWV": "±",
     "NBIS": "-"
    },
-   "impact": "קורוויב נמצאת במוקד הדיון על מודל המימון והצמיחה של חברות הניאו-ענן, והירידה הנוכחית מגבירה את הדיון.",
-   "k": 2026120827,
-   "macro": "המגזר כולו נחלש בזמן שהשוק שואל אם הביקוש לתשתיות AI יתממש במלואו ובמחירים הצפויים.",
-   "src": "Yahoo Finance",
-   "sum": "המניה נסחרת כעת בסביבות 45.67 דולר ובירידה של 4.74% ביום האחרון. השאלה הנדונה היא האם המחיר הנוכחי מציע נקודת כניסה מעניינת.",
+   "impact": "CoreWeave נמצאת בלב הדיווח, וההנפקה עלולה לדלל את בעלי המניות הקיימים. נביוס, שמתמחה גם היא בענני AI, נסחרת בירידה של 7.81% באותו יום.",
+   "k": 2026120833,
+   "macro": "חברות ענני ה-AI מגייסות הון בהיקפים גדלים כדי לעמוד בביקוש לתשתיות, והשוק בוחן את מחיר הצמיחה.",
+   "src": "Reuters",
+   "sum": "CoreWeave מתכוונת לגייס 3 מיליארד דולר בהנפקת הון כדי לממן את צבר ההזמנות שלה עד 2027. המניה נסחרת היום בירידה של 5.65%.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "האם מניית קורוויב היא קנייה מתחת ל-50 דולר?",
+   "title": "CoreWeave מתמחרת הנפקת הון בסך 3 מיליארד דולר לממון צבר ההזמנות עד 2027",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMWJraEtCRGxkSU5VQm5HaVNPVWdaa3QtUnp4LTBNQ2lYV2VRVWUwSlIyRnNXT3d5WDRJb0Rlam5kSFhkLVVTR01zWlJaeFVSTXVzZU1rT3FsenhvME1DRk1vRlBHRFk1VWoyOVI5MkpDaTJJazNxZTh5eTlCTG9oWWt3UjZiQlc4U0FMMjJ0ZjN3RGZBOFM3ZQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUnNWQmdUVHE5YXUwWm9DVUdDS3VPWS0wQnBGczFoQVRqakNlX3pYQktMVkNzWTMzUG9nZmRXSjQ0aVh3Y3JWclBBRjBTTEkta2dhQm5FVUxkblJ4WmRxd3Y4NG9sa1ZpU3NWQXo0ejR4T3BrTm5vWi14dklaMlNWakh6MU1nNnZsdXZjd0p0LTNDbXZSZS1OMFNHT29UVjFNTFN1NkZzSEtnWTh3anhCWEN0WWk1YzNZVkFWeXYteXIxQQ?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "-"
+    "NVDA": "-",
+    "TSM": "±",
+    "AVGO": "±"
    },
-   "impact": "נביוס היא הירידה החדה ביותר בקבוצת חברות הניאו-ענן, וההשפעה מתפשטת גם לקורוויב.",
-   "k": 2026120828,
-   "macro": "קיצוץ בתחזיות ההוצאה על ענני AI מעורר חשש לגבי קצב הצמיחה של כל המגזר.",
-   "src": "Investing.com",
-   "sum": "מניית נביוס נסחרת בסביבות 93.61 דולר וירדה כ-7.91% ביום המסחר. הירידה מתיישבת עם דיווחים על קיצוץ בתחזית הוצאות הניאו-ענן.",
+   "impact": "אנבידיה היא המושפעת הישירה, והתביעה מוסיפה לחץ משפטי ורגולטורי על החברה. מניות מוליכים למחצה נוספות עלולות להיגרר לתנודתיות.",
+   "k": 2026120834,
+   "macro": "הדיונים בוושינגטון על בקרת ייצוא שבבים ועל ממשל תאגידי מעמידים את ענף השבבים תחת פיקוח מוגבר.",
+   "src": "מעריב",
+   "sum": "הפרשה סביב מנכ״ל אנבידיה ג׳נסן הואנג מסתבכת עם הגשת תביעה חדשה נגד החברה. אנבידיה נסחרת היום בירידה של 5.72%.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "NVDA",
+    "TSM",
+    "AVGO"
    ],
-   "title": "מדוע מניית נביוס מחליקה היום?",
+   "title": "פרשת ג'נסן הואנג מסתבכת: תביעה חדשה נגד אנבידיה",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTUhNQUhrd2ZISFR6a2trSjJTY1J5SHB2eW05eFZkSFUyN3gtYndEcTUxbWJ5dTQ4UDJQZ3BZNEJ0SmhaTGJaV3dqdFdvZVBhTzRlSm0zcWdMaURvVFdpaEtSS2M3d2NLaUR3aWt6NDYwZ0RGa1puMVc4TVVNWGdxR1ltQUwyQ3RWbVV2aF9XUFB3RlJtZTVZQ2pxUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JQTdLeWNWamJMNU9LV0d3cDZkV3Nid04yMVZnM01pa2dfMmx1Q2ZWZjRJSnNueVlQSlduTUdYQlh1Q3A3Y3pId1dSel94VFdhU3JCT1NRNnpVRGtlOEZVYQ?oc=5",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "זיכרון",
    "d": "07.12.2026",
    "eff": {
-    "HOOD": "±"
+    "SNDK": "-",
+    "MU": "-",
+    "000660": "-"
    },
-   "impact": "הנתון התפעולי החיובי אינו מספיק כדי לקזז את הלחץ על המניה, וזה משקף רגישות שוק לתוצאות עתידיות.",
-   "k": 2026120829,
-   "macro": "שוקי ההון נמצאים בתקופת זהירות לפני החלטת הפד, וחברות פינטק נשארות רגישות לתנודות.",
-   "src": "Yahoo Finance",
-   "sum": "רובינהוד מדווחת על שיא בהפקדות נטו, אך המניה נסחרת בירידה של כ-0.85% ביום האחרון, בסביבות 68.47 דולר.",
+   "impact": "סנדיסק ומיקרון הן המושפעות העיקריות, ואס-קיי הייניקס נסחרת בירידה של 5.78% באותו יום. הזיכרון נמצא תחת לחץ עם אותות לשינוי במחזור.",
+   "k": 2026120835,
+   "macro": "מחזור הזיכרון מונע כעת בעיקר מביקוש מרכזי הנתונים של AI, ושינוי במגמת המחירים ישפיע על כלל שרשרת הערך.",
+   "src": "TIKR.com",
+   "sum": "ברנשטיין הזהירה שמחירי הזיכרון יגיעו לשיא בתוך 6 עד 12 חודשים, והדבר הוביל לירידה חדה במניית סנדיסק. המניה נסחרת היום בירידה של 11.35%.",
    "t": [
-    "HOOD"
+    "SNDK",
+    "MU",
+    "000660"
    ],
-   "title": "מדוע מניית רובינהוד ירדה?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQalRCY21wV1dUa3Y2dWo2ZDdaQnNUV0poT1dtVzFJVFE1SV90UFNCS09xdko1REE1bC1ZZ2toYlJ5RHZvc1FDSDhSY2VvOXNmNnhubV9fOW1MeG1Rd0V4Z2FkRGtUcWNXWTVTVEQ0Y3Q2X0k4dkxscEV6QUhjWTBzaDNwLTBybzBBR1FZaXpBOWFEdXprMlRRRA?oc=5",
+   "title": "סנדיסק צנחה ב-12% לאחר אזהרת ברנשטיין: מחירי הזיכרון צפויים לשיא בתוך 6–12 חודשים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR2lxaTZIWGdvNmtvaFVwWUJBMlRfRmZCUkJSNmp2NVlrSnRrMkRZaDRMaVQxMlFndVFYYXAwSHRJUTZWYVdfUHVkdGJybEhiaEwyd0ZWcURGX3ROb1JVRDA3bi1FQWFpOUc3V3YwX2NOd0l0TjRSV0lVNEp4MlU5cWJ4VkdqNFdiWFQ2dmZmS3ZYbVhDVTVqa3EzT3pac2Z3ZjhqS05LbklPUVRjcV8tYUJqcw?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "אנרגיה",
    "d": "07.12.2026",
    "eff": {
-    "IBM": "±"
+    "BE": "-",
+    "CEG": "-",
+    "VRT": "±"
    },
-   "impact": "IBM נמצאת במוקד הדיון על הצפנה פוסט-קוונטית, נושא שמעסיק את התעשייה כולה לנוכח סיכוני הקוונטים.",
-   "k": 2026120830,
-   "macro": "חששות מאבטחה קוונטית מעסיקים את השוק בעקבות דיווחים על צעדי הגנה חדשים בתחום ההצפנה.",
+   "impact": "בלום אנרג׳י היא המושפעת העיקרית, וקונסטליישן אנרג׳י, שחשופה לאותו נושא ביקוש לחשמל מ-AI, נסחרת בירידה של 1.94%.",
+   "k": 2026120836,
+   "macro": "הביקוש לחשמל ממרכזי נתונים של AI הפך לנושא מרכזי בשוק, ותנודות בהוצאות הענף משפיעות על מניות האנרגיה.",
    "src": "Investing.com",
-   "sum": "מניית IBM נסחרת בסביבות 267.67 דולר וירדה ב-1.09% ביום האחרון, בעוד הכתבה המקורית עוסקת בעלייה במסחר. הדיווח טרם נותן פירוט ברור על מקור העלייה.",
+   "sum": "מניית Bloom Energy נסחרת היום בירידה חדה של 9.39% לאחר עלייה משמעותית בימים האחרונים. הירידה מתרחשת על רקע חששות מהוצאות AI ומתנודתיות בענף האנרגיה.",
    "t": [
-    "IBM"
+    "BE",
+    "CEG",
+    "VRT"
    ],
-   "title": "מדוע מניית International Business Machines עולה היום?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTHUteUJoY2ZPT0d2djYwemtqQ3VSOTIzVTY2eFdUR2E2TGJQM3RqSllIeFEzY0lWejgxMndicE5hVzc2NkcyTzh4Z3NPRWxNR0lrOTl5dmhKcGZMWkZYTzMzYlE3eEZWQnI0R0V6YnVHOTZHYWpBR2VpbTM4cVZDdlJJbG9ZQjV1dU1EWWxUQTNoTjFhZDhmN1ZlSEY2RGNfRXo2THNKalk4QzhNMXE2LUFESlpOcWt1R0pZ?oc=5",
+   "title": "מדוע מניית Bloom Energy צונחת היום?",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQWpRN3FiRkszS1VzOXVXaDRGZWVyaEkzVTB0cV9ENWtRakRnc2V6aDdWNnBMZnB6bUJ5emNWUmRjWE03YWtLSkpYMENMRkQxT2liMHBIbTh4cTJFd2pXRERZeWJndGJ3NGJUOVdhQ3VYaXRsN19NcE5HSnZtbzg1cVVLUjIzdW44SV9nc1lYY0stQjlyYVpuSTFnUGQ4eG84Qzhz?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
-    "ANT": "±",
-    "MSFT": "±",
-    "GOOG": "±",
-    "NVDA": "±"
+    "MRVL": "-",
+    "AVGO": "-",
+    "TSM": "-"
    },
-   "impact": "הדיון משפיע על מסלול הרגולציה של תחום ה-AI, ועל מודל העסקי של חברות המודלים וחברות התשתית הקשורות אליהן.",
-   "k": 2026120831,
-   "macro": "המתח בין רגולציה לתחרות מול סין נשאר מרכזי במדיניות הטכנולוגית האמריקאית.",
-   "src": "Reuters",
-   "sum": "מנכ״ל אנתרופיק קבע כי השהיית פיתוח AI בארה״ב תהיה רלוונטית רק בתנאי שגם סין תשתתף בצעד. המסר מתייחס לדיון הרגולטורי על הרחבת המחקר.",
+   "impact": "מרוול נמצאת במוקד הירידה, ומניות שבבי ה-AI האחרות כמו ברודקום ו-TSMC נסחרות גם הן בירידה.",
+   "k": 2026120837,
+   "macro": "מניות השבבים נחלשות בהמשך לחששות מהכנסות OpenAI ומנסיגה ברחבי הענף.",
+   "src": "Investing.com",
+   "sum": "מניית מרוול טכנולוגיז נסחרת היום בירידה של 3.42% בתוך נסיגה רחבה של מניות השבבים. החברה מתמודדת עם שינויים בטכנולוגיות הקישוריות של לקוחות ה-AI.",
    "t": [
-    "ANT",
-    "MSFT",
-    "GOOG",
-    "NVDA"
+    "MRVL",
+    "AVGO",
+    "TSM"
    ],
-   "title": "מנכ״ל אנתרופיק: ארה״ב צריכה להשהות פיתוח בינה מלאכותית רק אם גם סין תעשה זאת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3hoMEpJd3FKQy1qTjBjU0ExaFd2VEdXU01rcy1Mb1JIekh5WGQxSE5leGRrblh4RTAwU0k0UU5tenRnM2lvV1ZSVGZMcW4wUmN4N3VMbGZYbnZaRmhKeGlQQXV0OVBZRXFDRlpBYk1JeHZrUDNwUHRXX3J6YlJTbzFSUnZMaUxTYnhlbU5oSmQydk9RX2MtYl9ZV0VFVUZXREZaZ0FhNWJVZlhjY3Axd3h6RTJ4YV9nUUowdA?oc=5",
+   "title": "מדוע מניית מרוול טכנולוג׳י צונחת היום?",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS1pwUkxILVZoZG1lMzIxWW1LcVZid1UwTnlTdXhadWRFZEZGRE95d3lSNkgzV2Jma3ZhVVdWNS1JY3U5cXFDQ1NUQlcteFljNFkxUVpId3NFbXpCS25GZ0NDLTd1M1YtTHpTc2twLXIyOG1hakhWdlVONFJnR2JMM3hXSndmUjc2Mk5KLWM4aVQ4NzBQdmtLRE0yUGlCeUVyTFZLV25TZFdDdTQ?oc=5",
    "auto": true
   }
  ]
