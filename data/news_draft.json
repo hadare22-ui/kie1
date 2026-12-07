@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T22:19+02:00",
+  "generated": "2026-12-07T22:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2672,
+    "input_tokens": 607,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3729,
+    "output_tokens": 296,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2575,
+    "input_tokens": 30843,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3493,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2885,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3721,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2022,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2780,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30190,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2489,
+    "output_tokens": 2398,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,11 +36,9 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: TSMC מתקדמת בהרחבה בארה״ב וממשל טראמפ מדגיש השקעה ['365', '265']"
-  ],
-  "rejected": 2,
-  "items": 306,
+  "errors": [],
+  "rejected": 0,
+  "items": 305,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -107,7 +57,7 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 4,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -115,21 +65,42 @@
    "cat": "ענן",
    "d": "07.12.2026",
    "eff": {
-    "CRWV": "±",
+    "CRWV": "-",
     "NBIS": "-"
    },
-   "impact": "קורוויב (CRWV) נמצאת במרכז העניין, ומניות הניאו-ענן האחרות בתיק כמו נביוס (NBIS) נסחרות בתנועה מקבילה.",
-   "k": 2026120816,
-   "macro": "המשקיעים בוחנים מחדש את כדאיות ההשקעה בתשתיות בינה מלאכותית ככל שהוצאות הענן מוערכות מחדש.",
-   "src": "Reuters",
-   "sum": "פרשנות של Breakingviews מציינת כי קורוויב זקוקה לקו מימון שמציל אותה אך מגיע במחיר. המניה ירדה ב-4.74% ביום המסחר האחרון ונסחרת סביב 45.67 דולר.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעות ישירות מהקיצוץ בתחזית ההוצאות על תשתיות הענן של הניאו-ענן.",
+   "k": 2026120820,
+   "macro": "החשש מהאטה בהשקעות התשתית של מודלי השפה הגדולים מכביד על כלל מגזר תשתיות ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסט הפחית את תחזית ההוצאות על ענני הבינה המלאכותית של הניאו-ענן בכ-515 מיליארד דולר, ומניות החברות החשופות לסקטור ירדו בחדות. נביוס נסחרה ב-93.61 דולר בירידה של 7.91%, וקורוויב ב-45.67 דולר בירידה של 4.74%.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "קורוויב נשענת על קו מימון חדש, אך המחיר כבד",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPakc1cWMtX3F1aWEtaEVhY2szZVY4bEhXdTZMQ3Y3TmZlU0R1bnFud1d0Z2pOMjFZSzU3MWZzV0RiUWkxN2ZGSTJOR1ZWS0ZtRk56R2liRy05ZmpkdEtJZ2JKRUx6UVhqYVVuRng1My1jQXRxd0JxdFpMdGFCRlI5bDJONEthdy1NZllsQWJpMmtyYmhDcVE?oc=5",
+   "title": "מניות קורוויב, נביוס ואירן צונחות לאחר קיצוץ בתחזית ההוצאות על ענני ניאו",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxONmt0QzhUVDI1blJaaU14Mm1URlY0MENweV82QTBGdk9sdU5jOGpyNVpxRzFzbHFWekpZV1lYLXEzb2JOM2hMYmJyREhubUY1clR1SWdGNmZ6S2JkT2lpX3lUMW5abnhUYWZGaEhiN0xLVTdsYlpEUm44NXZudXNobDVaZUE5SEY1akdCWVFxeUNyTXVpakdCSU04T1A3ZVZwc2lsUkU2aF9tQmQyZlVMODlZeWJ6Z0I2WGpOSlUwUGszekhDNkZLOWt0WW1rNEFRWjY0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "07.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-"
+   },
+   "impact": "נביוס (NBIS) נפגעת ישירות מהקיצוץ בתחזית, ולקורוויב (CRWV) יש חשיפה דומה לאותו סקטור.",
+   "k": 2026120821,
+   "macro": "הקיצוץ מתווסף לחששות רחבים מהאטה בצמיחת הביקוש לתשתיות AI בשוק.",
+   "src": "TIKR.com",
+   "sum": "לפי הדיווח, תחזית ההוצאות על ענני הניאו נחתכה ב-40%, ונביוס ירדה ב-5% לאחר הפרסום. מניית נביוס נסחרה ב-93.61 דולר בסוף המסחר האחרון.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "נביוס צונחת לאחר קיצוץ של 40% בתחזית הוצאות הניאו-ענן",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZzNvaWhMd0NhZWtXS19WdHNEWDdoM2tjMkZoWV80WGFkdnVKSjVVTzVwRFIyYVVyZ1BzSXhycy1HTGoxdnhDR01SZFlVTHRCbXRVUjFpOGp2Ykt6RnhQU1lYUWdhaFY4dll4RHJXM0F1cmdWN3pta2w2ZlIxTEhfRE9INTctV1lhRHNiZk83OWJ5Umc3T0ZCS0x3Z2ZLSXFydjNjRkFVNldVdGVQWGp2Sk5FQ3pVbk1kZ2UxRm1nRFdDNGpIZlJJLVg3bw?oc=5",
    "auto": true
   },
   {
@@ -140,69 +111,80 @@
     "MU": "-",
     "000660": "-"
    },
-   "impact": "סנדיסק (SNDK) ומיקרון (MU) נפגעות ישירות, ואס-קיי הייניקס (000660) ירדה ב-5.24% באותו הקשר.",
-   "k": 2026120817,
-   "macro": "מגזר הזיכרונות נסחר בתנודתיות גבוהה וחשש מעודף היצע או ממיצוי מחירים משפיע על כלל מניות השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "ברנשטיין הורידה יעדי מחיר ומציינת חשש משיא מחירי הזיכרון. סנדיסק צנחה ב-11.35% ביום המסחר האחרון ונסחרת סביב 90.83 דולר, ומיקרון ירדה ב-7.61%.",
+   "impact": "סנדיסק (SNDK) ומיקרון (MU) מושפעות ישירות מהחשש משיא במחירי הזיכרון, וגם אס-קיי הייניקס (000660) נפגעת מאותה מגמה.",
+   "k": 2026120822,
+   "macro": "מחזור מחירי הזיכרון נותר גורם מרכזי בתנודתיות של מניות השבבים בתקופה זו.",
+   "src": "ביזפורטל",
+   "sum": "ברנשטיין הורידה את המלצתה על מיקרון וצפתה לשיא במחירי שבבי DRAM, ומניות הזיכרון ירדו בחדות. סנדיסק נסחרה ב-90.83 דולר בירידה של 11.35%, ומיקרון ב-671.78 דולר בירידה של 7.61%.",
    "t": [
     "SNDK",
     "MU",
     "000660"
    ],
-   "title": "סנדיסק וזיכרונות: ירידות חדות אחרי אזהרת ברנשטיין",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa0xuSlQtNFJwbmxxdG1XelpIZ2JkLUc4LWhVUlJSNXZXd0RpdE1Fek9LOXhMaTJSUmxRYmR6YjROcTl2dFFVTzd0SUo3NHRqMTNNV1dYNHowQmtiQUlNb3FZejYyQl9JLXU2Qm4tbnc4UzRtTkJTRzFIRGhyR01fWnRyXzVCQU1GbG9yQ1BxSGtpYVVRVmNHdkJsSQ?oc=5",
+   "title": "סנדיסק ומיקרון מובילות את הצניחה במניות הזיכרון אחרי אזהרת ברנשטיין",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xaUdaN0pBN19VWVRqN0VQeHZmc3o2cXRFamZEV25fQk1XVFFtZjlteG1LaGdsUUJNdjdjcHI4ZXpWelh6TnBRMTBzQmtGWnJzNWpsc0FEVkxzTW83RjEzRFBoaTh3SWlSSzNWV0RCdDI?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "07.12.2026",
+   "eff": {
+    "MSFT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) נחשפת לחשש מהכנסות OpenAI ולשינוי במבנה התלות של ענקיות הענן בספקי המודלים.",
+   "k": 2026120823,
+   "macro": "הקשר הרחב הוא החשש מההאטה בצמיחה של ספקי ה-AI המובילים והשפעתה על ענקיות התשתית.",
+   "src": "TIKR.com",
+   "sum": "מיקרוסופט חוותה שבוע חלש במיוחד בשוק, וגאווין בייקר צופה שחברות ההייפרסקיילר יהפכו פחות תלויות ב-OpenAI ובאנתרופיק. המניה נסחרה ב-453.85 דולר בעלייה של 0.85% ביום האחרון.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "מיקרוסופט חוותה את השבוע הגרוע ביותר שלה מאז מרץ 2020",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNT1hXb195NEZKS3BzZUlOYlN0aDdzcE82bUVZRXFKMllaelJ6OW9YSGlfMHNYUTdLSDFhcGI4cTVEZlkwUUNYSnJNQlU3UUNnZlFwdm1WMm4yamhBRWU0VHdCUXVWNlBNV1VxNm05cUdqS1I2M0laTjZvbmJ5MVIwRGJybWdNYW9FSjF3OFFfd3JJczIzbWtFQk85WWc0bzZ0YWZCazFVSFlBN1dSSDFTcU1DVkJIZHlCbk5UdEwwQ0drekgtOFhPZDdvaHpmZUZhMWRob2o5Q3YwQWJVY3h4akszZmRwUDlBRGc?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "07.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "AMZN": "±",
-    "MSFT": "±"
+    "CRWV": "-"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) עשויות להיפגע מהאטה בביקוש לקיבולת חדשה; אמזון (AMZN) ומיקרוסופט (MSFT) נהנות מבסיס ענן רחב יותר.",
-   "k": 2026120818,
-   "macro": "השאלה אם הוצאות תשתית ה-AI ימשיכו לצמוח בקצב הנוכחי נשארת פתוחה ומעסיקה את השוק.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל OpenAI סם אלטמן אמר כי קיבולת מרכזי הנתונים צפויה להתייצב, מה שנתפס כבשורה שלילית לספקיות הענן הייעודיות. קורוויב ירדה ב-4.74% ביום המסחר האחרון.",
+   "impact": "קורוויב (CRWV) צפויה להתמודד עם דילול לבעלי המניות, בזמן שהשוק בוחן את עלות המימון של צבר ההזמנות שלה.",
+   "k": 2026120824,
+   "macro": "גיוס ההון נעשה על רקע חשש מהאטה בהוצאות הניאו-ענן ומעמיק את הדאגה לגבי מודל המימון של הסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "קורוויב הגישה הנפקת הון בהיקף של 3 מיליארד דולר לצורך מימון צבר ההזמנות שלה. המניה נסחרה ב-45.67 דולר בירידה של 4.74%.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "AMZN",
-    "MSFT"
+    "CRWV"
    ],
-   "title": "אלטמן: קיבולת מרכזי הנתונים תירגע",
+   "title": "קורוויב מגישה הנפקת הון בהיקף 3 מיליארד דולר",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUGZNc1prZ2RUTnBWTzZWZDRTVXFMWHMyN0JMb0d5RTA0V19UdEZDdGpWdEpjcGtSdEF4cjFaQ3ZmODZUa3FHcUNxWjJTZVgzUnB5RjJYQm1aSVh3ZkxZZk9TbzVTR1BXM09lQVZlRnF2ZzlsMDZnOG1NdWZ6Z28yYXhmck52ak9PVi04LVBvcTNnWjVZWVpHVTVIci1iLVFiMXE0anJzWEY?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYXdGbnJacnJWNHFRRkdYdmJjZzZvcEcwYmFaeXF3Z0VQSWtabGVXb3RyWXFWZXRTRmZSRFhZdjVnRi10bDFKUDlKUFdqbFk0Wk1JRUZ6OU1mYm9fSkhRYzNfZnNlemFNTHpEaUFOaGUwQjZISUlmQk1fUjhMT3ptbXk1RzBWbDBYa182WmVJM3dYQ3FDaHNSbXBQN0w?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "רגולציה",
    "d": "07.12.2026",
    "eff": {
-    "NVDA": "-",
-    "ANT": "-",
-    "AVGO": "±",
-    "TSM": "±"
+    "MSFT": "±",
+    "GOOG": "±",
+    "AMZN": "±"
    },
-   "impact": "אנבידיה (NVDA) ואנתרופיק (ANT) נפגעות מהפחתת הביקוש הקמעונאי; ברודקום (AVGO) ו-TSM נסחרות בירידה מקבילה.",
-   "k": 2026120819,
-   "macro": "זהירות משקיעים סביב מניות ה-AI מחזקת את התנודתיות בשוק השבבים לקראת אירועים מאקרו.",
-   "src": "Yahoo Finance",
-   "sum": "נתוני מסחר מראים כי משקיעים פרטיים חצו את רכישות אנבידיה בחצי ואת רכישות אנתרופיק ב-70%. אנבידיה ירדה ב-6.17% ביום המסחר האחרון ונסחרת סביב 130.25 דולר.",
+   "impact": "לתיק יש חשיפה עקיפה לסקטור ה-AI באמצעות מיקרוסופט, אלפבית ואמזון, שמשתפות פעולה או מתחרות עם אנתרופיק.",
+   "k": 2026120825,
+   "macro": "הדיון הגלובלי על רגולציה ותחרות בין ארה״ב לסין בתחום ה-AI ממשיך להשפיע על ציפיות השוק.",
+   "src": "ביזפורטל",
+   "sum": "מנכ״ל אנתרופיק אמר שתמיכתו בהשהיית פיתוח בינה מלאכותית מותנית בהשתתפות גם של סין. אנתרופיק נסחרת בפרטיות ולכן אין מחיר מסחר לחברה בתיק.",
    "t": [
-    "NVDA",
-    "ANT",
-    "AVGO",
-    "TSM"
+    "MSFT",
+    "GOOG",
+    "AMZN"
    ],
-   "title": "משקיעים פרטיים מקטינים רכישות של אנבידיה ואנתרופיק",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYWExQlcxMVBkZnFmWHZNUTlVZXVCc3BCdkhaQ0c4bkpFTXh2R3MxWHk1TXU2LUwweGk5WUp5cXZoUTdpZ2xkcXpKZE5sNTNHRDBKS0JhMTgtUENfb2xKazVBTW1qc1F5R2VWTWFDN2dzUHFoaHIyYnI4emNyeG5Dc0Q2VFNabXJ3aGdNLUN2andpeE92bnBRaWYyb01qdS1TcDQ5UVBkQXpxM08xYW5GR3VHWjhLZEp5RkFaNmt0UFFlbUx3?oc=5",
+   "title": "מנכ״ל אנתרופיק יתמוך בהקפאת פיתוח ה-AI אם גם סין תשתתף",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90TTRHbXRKU2FkLWpmTU5Mc3FMM1ZnaUdaQWZrUDBRM3pWcjNjMTl6M2FjY0Q1Y2VHMnMxWGFuV1Qwa0puZUkyYXFid2c2bTllekpvMXNTYS1adTlpWnZrV2lVRzlDdnpZSnRnVDdzd00?oc=5",
    "auto": true
   }
  ]

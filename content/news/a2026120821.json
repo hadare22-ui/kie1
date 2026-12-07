@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-"
+ },
+ "impact": "נביוס (NBIS) נפגעת ישירות מהקיצוץ בתחזית, ולקורוויב (CRWV) יש חשיפה דומה לאותו סקטור.",
+ "k": 2026120821,
+ "macro": "הקיצוץ מתווסף לחששות רחבים מהאטה בצמיחת הביקוש לתשתיות AI בשוק.",
+ "src": "TIKR.com",
+ "sum": "לפי הדיווח, תחזית ההוצאות על ענני הניאו נחתכה ב-40%, ונביוס ירדה ב-5% לאחר הפרסום. מניית נביוס נסחרה ב-93.61 דולר בסוף המסחר האחרון.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס צונחת לאחר קיצוץ של 40% בתחזית הוצאות הניאו-ענן",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZzNvaWhMd0NhZWtXS19WdHNEWDdoM2tjMkZoWV80WGFkdnVKSjVVTzVwRFIyYVVyZ1BzSXhycy1HTGoxdnhDR01SZFlVTHRCbXRVUjFpOGp2Ykt6RnhQU1lYUWdhaFY4dll4RHJXM0F1cmdWN3pta2w2ZlIxTEhfRE9INTctV1lhRHNiZk83OWJ5Umc3T0ZCS0x3Z2ZLSXFydjNjRkFVNldVdGVQWGp2Sk5FQ3pVbk1kZ2UxRm1nRFdDNGpIZlJJLVg3bw?oc=5",
+ "auto": true
+}
