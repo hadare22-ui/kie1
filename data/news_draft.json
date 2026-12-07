@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T14:24+02:00",
+  "generated": "2026-12-07T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2885,
+    "input_tokens": 2845,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3996,
+    "output_tokens": 3942,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 933,
+    "input_tokens": 1791,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1004,
+    "output_tokens": 2249,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 725,
+    "input_tokens": 26481,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 581,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25542,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2284,
+    "output_tokens": 2863,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,8 +53,8 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items": 301,
+  "rejected": 0,
+  "items": 313,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -89,136 +73,27 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 6,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "פינטק",
-   "d": "07.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD) חשופה ישירות לסיכון משפטי ולנזק תדמיתי בשוק הקריפטו.",
-   "k": 2026120792,
-   "macro": "המתח סביב נכסים דיגיטליים לא מפוקחים ממשיך להעסיק את הרגולטורים והשוק בעת ירידה במחירי הקריפטו.",
-   "src": "Yahoo Finance",
-   "sum": "מנכ\"ל AMC הודיע כי יפעל נגד רובינהוד ו-16 בורסות נוספות בשל הנפקת מטבע מם הקשור לחברה ללא אישורה. המניה של רובינהוד נסחרה בירידה של 5.66% בסוף המסחר האחרון.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "מנכ\"ל AMC מאיים בתביעה נגד רובינהוד ו-16 בורסות נוספות בשל מטבע מם לא מורשה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTERxeE5ENTdmYzI4RFl1N0FOdE1uelViRnloQzFSUlg4ZUE2eU9nLTk0cjZwMXBaMTFwei16RVZlaTROLS16M0RRT3dLT3Y5R0FxdVlhY0tZQng4UUxZeG95NG15MjhxSW1feXFIYjNtWXhaN3FxSU9WUzRuNGNrM3B0c2RKR01LUDRZX2ktNTFGWTFhd0ZiM3dqNA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "07.12.2026",
-   "eff": {
-    "MU": "±"
-   },
-   "impact": "מיקרון (MU) חשופה לביקוש לזיכרון AI, ולשינויים בתחזיות ה-DRAM שמעוררות גם דירוגי אנליסטים שליליים.",
-   "k": 2026120793,
-   "macro": "שוק הזיכרון נע בין מחסור לחשש משיא מחירים, והמשקיעים ממתינים לאיתותים ברורים.",
-   "src": "Yahoo Finance",
-   "sum": "פורסמה ידיעה חיובית על מיקרון, ללא פירוט נוסף בכותרת המועמדת. המניה נסגרה בירידה של 4.47% בסוף המסחר האחרון בשווי של 727.08 דולר.",
-   "t": [
-    "MU"
-   ],
-   "title": "מיקרון זוכה לחדשות חיוביות למשקיעים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSUhWdGVkeW5abnM4UV9ESEQ4S0hZSGFfMlY4ZnJCWC1kNVN1ZWFybXIwUktGaGdqZjNWSkdDMmgxMHBzdFZJcEhUZ3AtQXQtdTl5LTRLUmxBNFkxd3JKUmZsVEFWcDhhUkFLcVI1N2NYVUlpd0VnR3BNVVpKdElNVHNNTUJSaVpfSVZ3OUNJZnRUVDFUUDhFczZuYTRxeWlBYjh5cw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "07.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "AVGO": "-",
-    "MU": "-"
-   },
-   "impact": "אנבידיה (NVDA) ו-TSMC (TSM) מושפעות ישירות, ובעקיפין גם מניות השבבים והתשתיות האחרות בתיק.",
-   "k": 2026120794,
-   "macro": "המשקיעים זהירים לקראת החלטת הפד והשפעתה על מניות צמיחה, בעוד חששות מביקוש ל-AI מכבידים על הסקטור.",
-   "src": "גלובס",
-   "sum": "המסחר באירופה נפתח בירידות, ובטייוואן נרשמה צניחה בעקבות ירידת אנבידיה. מניית אנבידיה נסגרה בירידה של 7.81% בסוף המסחר האחרון.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "AVGO",
-    "MU"
-   ],
-   "title": "ירידות בפתיחת המסחר באירופה; אנבידיה הפילה את הבורסה בטייוואן",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4YXFPZS1FWmNvUy0zUllHYXpuVW9YeG9LSkhuWFFMSmJhQWdieFJIVjZ2WGN0OHY1S2VJcUREY0ZNOFJEUHRBZXl2YVhVTjkzN1BGTE8ycE9xMkVYZnBpODVhVnVYaXhU?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "07.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "אנבידיה (NVDA), TSMC (TSM), CoreWeave (CRWV) ונביוס (NBIS) חשופות לסיכון רגולטורי ולירידה באמון המשקיעים בסקטור.",
-   "k": 2026120795,
-   "macro": "הרגולציה על שבבי AI וייצוא טכנולוגיה מתהדקת, והשוק רגיש לכל כותרת שלילית בתחום.",
-   "src": "Axios",
-   "sum": "אנבידיה צפויה להתמודד עם לחץ מוגבר מצד חברי קונגרס ומשקיעים. מניית CoreWeave ירדה ב-12.23% ומניית נביוס ירדה ב-11.49% בסוף המסחר האחרון.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "אנבידיה תעמוד בפני לחץ נוסף מצד מחוקקים ומשקיעים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1mbElqWXc0c2ZaOEwtMXVyYTJsQmNEN0VfUzg3SnZtRnJSMGRRV3RQNDVVaERWUVc5WFZTLTJfNjVJUjR0aHljTUxoakFQZVlCc1ozNFdJd0VpcHl0angyRVgxRU5XWU5wSDRBNzZUVW9mb3c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "07.12.2026",
-   "eff": {
-    "MU": "-"
-   },
-   "impact": "מיקרון (MU) חשופה ישירות לשינוי התחזית למחירי הזיכרון, וגם מניות הזיכרון הקשורות בתיק עשויות להיות מושפעות.",
-   "k": 2026120796,
-   "macro": "שוק הזיכרון נמצא בתקופת תנודתיות, והשאלה אם מחזור הרווחים הנוכחי הגיע לשיא מתעוררת.",
-   "src": "CNBC",
-   "sum": "Bernstein הורידה את דירוג מיקרון בשל צפי לשיא במחירי שבבי DRAM. המניה נסגרה בירידה של 4.47% בסוף המסחר האחרון בשווי של 727.08 דולר.",
-   "t": [
-    "MU"
-   ],
-   "title": "Bernstein מורידה את המלצת מיקרון בשל צפי לשיא במחירי שבבי DRAM",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQc0VLMF8zZDhvQmctSTFxUThRQ1BHWFQyVFdaSkpiNjVUbWVlMGVTV0JHZ0dDVnhGa1p2T2RCbjBTbS1ZbFFOQ2NMSGF4TEFxeVNQN01vMlFWc0o5R2FJVnVuMGJlU2gzZVN2NmZiOE4tV0l4a0JraURGby1ZVk4zc211SXdPTmpwbWxFbkRXajlKWk44RXZfMWlwdzhYSUZwamZLbnVB?oc=5",
-   "auto": true
-  },
-  {
    "cat": "מאקרו",
    "d": "07.12.2026",
    "eff": {
-    "SOFI": "±",
-    "HOOD": "±"
+    "SOFI": "±"
    },
-   "impact": "סופי (SOFI) והברוקרים כמו רובינהוד (HOOD) רגישים לשיעורי הריבית ולתנודתיות בשוק ההון.",
-   "k": 2026120797,
-   "macro": "ריבית גבוהה לוחצת על מניות צמיחה ועל תמחורי טכנולוגיה, בזמן שהשוק מחכה לאיתותים מהפד.",
-   "src": "Yahoo Finance",
-   "sum": "הבנק המרכזי האמריקאי צפוי להעלות ריבית השבוע, אך כיוון המהלכים הבאים נותר לא ברור. חוזים עתידיים בוול סטריט נסחרו בירידה לאור החלטה זו.",
+   "impact": "סופי (SOFI) חשופה ישירות להלוואות אישיות ולמימון צרכני, ולכן ההשפעה על ריביות ועל איכות האשראי רלוונטית לה במיוחד.",
+   "k": 2026120798,
+   "macro": "ההכרעה המוניטרית נבחנת על רקע שוק עבודה ואינפלציה שעדיין מעסיקים את המשקיעים, כאשר השאלה מה יקרה אחרי ההחלטה נותרה פתוחה.",
+   "src": "CNBC",
+   "sum": "הפד צפוי להעלות ריבית השבוע, לפי הכותרות בתקשורת האמריקאית. ההשלכה הישירה היא על עלויות הריבית הגבוהות בכרטיסי אשראי ובהלוואות צרכניות.",
    "t": [
-    "SOFI",
-    "HOOD"
+    "SOFI"
    ],
-   "title": "הפד צפוי להעלות ריבית השבוע; המהלך הבא פחות ברור",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQnR6ZE9LOVAxN1FpWThBSURWdm14Nnh3eVVIV1Q3dENqcHR1Um11RFZDbDZQQS1fa0oxRGIzbUNwUzhNZVIyd3N6VElrUmlmT0ROVnphR0dHLTRraFFlZHNIcFRhWWJaN3FId3pCMmo0ajY1cUE2V2lTNnpiUC1jRjZsallZbVBSd0NudlRZUnY0QUZVZ2Vfc0VqM1duNWx0X2ZzOWdnMi1EVnRCTS1RcWMtbmFrWllLR0hic2ZhOWVlUQ?oc=5",
+   "title": "הפד צפוי להעלות ריבית: מה המשמעות לחובות כרטיס האשראי",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUmN4b29mTDlnN3JGS3Jzc2YyT2ZJUFB4ZnhWLTNaekdJSDE1WllSbmZwb0tiWEpsZzhUOFJ2OUQ5UkpIaEpZM0lXYnhsYVljMjM3ZE1oaGZId2dPWTVTNWZ5UDFGcl9UTGRhZlQ3VjExN0FyTmNmLVlXTmN4RDRJOTB2VGxKclZweXJz0gGQAUFVX3lxTFBlNGVPdGxmNXVPZmc0bDRqTVJRa285VXBIT3VtbkdHbF94VUpnc095SGx5YnZKWnBva3h0ZmIxX3Y3bjFnZE1sbnVsUkVtMGptOWcydjYxOTE5UUcyb0FKZTdMa216a3VRRndXVlM2bFRvY2pkWFZXNGtjelJEMC1WbWg3Tm0zMmVfUzBjbTdIVw?oc=5",
    "auto": true
   }
  ]
