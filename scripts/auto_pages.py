@@ -488,9 +488,9 @@ def main():
         elif kind == "sector":
             for sec in S["sectors"]["list"]:
                 if sec["id"] == target[1]:
-                    stamp = re.sub(r"\s*<span class=\"note\">\(עודכן [^)]*\)</span>", "", text)
-                    stamp = re.sub(r"</p>\s*$", f' <span class="note">(עודכן {TODAY.strftime("%d.%m.%Y")})</span></p>', stamp.strip(), count=1)  # תאריך עדכון — גם לבודק העדכניות
-                    sec["overview"] = re.sub(r"<p><b>השקלול כעת\.?</b>[\s\S]*?</p>", stamp.replace("\\", "\\\\"), sec["overview"], count=1)
+                    stamp = re.sub(r"\s*<span class=\"note\">\(עודכן [^)]*\)</span>", "", text).strip()
+                    stamp = re.sub(r"\s*</p>\s*$", "", stamp) + f' <span class="note">(עודכן {TODAY.strftime("%d.%m.%Y")})</span></p>'  # תאריך עדכון — גם לבודק העדכניות
+                    sec["overview"] = re.sub(r"<p><b>השקלול כעת\.?</b>[\s\S]*?(?:</p>|$)", stamp.replace("\\", "\\\\"), sec["overview"], count=1)
             changed.add("sectors")
         elif kind == "credit_note":
             S["bonds"]["credit"]["note"] = H.unescape(re.sub(r"</?p>", "", text)).strip()

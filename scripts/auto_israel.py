@@ -242,7 +242,7 @@ def write(path, obj):
 
 VERIFY_PROMPT = """אתה עורך בודק באתר מחקר. לפניך עובדות (JSON) וסקירה שנכתבה מהן.
 מצא רק טענות בסקירה שהעובדות לא תומכות בהן: מספר, תאריך או חודש שגוי; כיוון הפוך (עלה/ירד, השקל התחזק/נחלש); ייחוס שגוי (מי עשה מה, איזו מניה); אירוע שלא מופיע בעובדות; זמן שגוי (משהו ישן שמוצג כעכשווי). ניסוח חופשי ועיגול — תקינים.
-החזר JSON בלבד: רשימה של {{"section": "<id או headline>", "problem": "<תיאור קצר של הטעות>"}} — רק טענות שגויות. אל תכלול טענות שבדקת ומצאת תקינות. רשימה ריקה אם הכול נתמך.
+החזר JSON בלבד: רשימה של {{"section": "<id או headline>", "verdict": "שגוי", "problem": "<מה שגוי ומה נכון לפי העובדות>"}} — רק טענות שגויות. טענה שבדקת ונמצאה תקינה — אל תכלול בכלל. רשימה ריקה אם הכול נתמך.
 
 עובדות:
 {facts}
@@ -268,7 +268,8 @@ def verify_review(cand, facts_json, key, model, fake_verify=None):
     if not isinstance(out, list):
         return None
     return [f"{(o or {}).get('section', '?')}: בדיקה שנייה — {str((o or {}).get('problem', ''))[:160]}" for o in out
-            if isinstance(o, dict) and str(o.get("problem") or "").strip() and not only_ok(str(o.get("problem")))]
+            if isinstance(o, dict) and str(o.get("problem") or "").strip()
+            and ("שגוי" in str(o.get("verdict") or "") if o.get("verdict") else not only_ok(str(o.get("problem"))))]
 
 
 OK_RX = re.compile(r"תואם|תקין|אין סתירה|לא נמצאה סתירה|עקבי|נתמך")
