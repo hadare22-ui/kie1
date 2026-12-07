@@ -1,11 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-07T11:25+02:00",
+  "generated": "2026-12-07T12:17+02:00",
   "model": "claude-haiku-5-5",
   "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 328,
+  "items": 335,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -15,7 +15,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 4,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
