@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "MSFT": "+",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "מיקרוסופט עשויה להיתפס כחלופה יציבה יותר לתחום ה-AI, בעוד שחברות הניאו-ענן כמו קורוויב ונביוס נשארות חשופות יותר לתנודות.",
+ "k": 2026120826,
+ "macro": "המשקיעים מחפשים הבחנה בין חברות תשתית AI עם מאזנים חזקים לבין חברות שתלויות במימון חיצוני ובביקוש עתידי לא ודאי.",
+ "src": "ביזפורטל",
+ "sum": "הסטרטג של גולדמן זאקס מציג את ענקיות הענן כמקלט יחסי בתוך מניות הבינה המלאכותית. הכתבה עצמה לא פירטה את נימוקיו.",
+ "t": [
+  "MSFT",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "הסטרטג של גולדמן זאקס רואה בענקיות הענן מקלט בתוך מניות ה-AI",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXOXJCTkVJUnlON2ZEX0hpNVZCWlg2Y2tZMk12czVlNU5TemFnd3NBdTlMWms5dWJJb1dwLUpkdEJQS3UtaDhXSUcwY3hrUnRuLXZVdy1PQ2UtRlo2ZktHdE8yYzA5TVFsSENqag?oc=5",
+ "auto": true
+}

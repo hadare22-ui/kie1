@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב נמצאת במוקד הדיון על מודל המימון והצמיחה של חברות הניאו-ענן, והירידה הנוכחית מגבירה את הדיון.",
+ "k": 2026120827,
+ "macro": "המגזר כולו נחלש בזמן שהשוק שואל אם הביקוש לתשתיות AI יתממש במלואו ובמחירים הצפויים.",
+ "src": "Yahoo Finance",
+ "sum": "המניה נסחרת כעת בסביבות 45.67 דולר ובירידה של 4.74% ביום האחרון. השאלה הנדונה היא האם המחיר הנוכחי מציע נקודת כניסה מעניינת.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "האם מניית קורוויב היא קנייה מתחת ל-50 דולר?",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMWJraEtCRGxkSU5VQm5HaVNPVWdaa3QtUnp4LTBNQ2lYV2VRVWUwSlIyRnNXT3d5WDRJb0Rlam5kSFhkLVVTR01zWlJaeFVSTXVzZU1rT3FsenhvME1DRk1vRlBHRFk1VWoyOVI5MkpDaTJJazNxZTh5eTlCTG9oWWt3UjZiQlc4U0FMMjJ0ZjN3RGZBOFM3ZQ?oc=5",
+ "auto": true
+}
