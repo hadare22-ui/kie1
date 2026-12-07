@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "07.12.2026",
+ "eff": {
+  "ANT": "-",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "אנתרופיק (ANT) נפגעה ישירות. אמזון (AMZN) וגוגל (GOOG) חשופות לאותה קטגוריה של מודלי AI מתקדמים.",
+ "k": 2026120815,
+ "macro": "הדיון הרגולטורי על בטיחות AI ממשיך להשפיע על מסלולי ההשקעה במודלים פרטיים.",
+ "src": "TIKR.com",
+ "sum": "מניית אנתרופיק צנחה ב-6% לאחר שמנכ״ל החברה, דריו אמודיי, תמך ב״הפסקה גלובלית וניתנת לאימות״ בפיתוח מודלי AI. המניה מתומחרת כעת בשווי גבוה מזה של Meta.",
+ "t": [
+  "ANT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "אנתרופיק צונחת ב-6% לאחר תמיכת אמודיי בהפסקה גלובלית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZmlIYW5XTG5oSXQ2LTc4N0h1MkpVblFqTmpCS1NNb2NCQ1gxcXdmMVBFLTNLQW93SXFkRk8zNU1icW1zazlNVWlxWGxuVGp2bkE2YnpWNll0ZmZ5djU2UGY1SGt6Y0piZjY4U2RfLVJjLUxMMnJpaXkwWHVsb19Tc3Fid2h4VzRZQ2tKVWJuXzNmRE55TnpBZEdia2Rad0RzeXhZ?oc=5",
+ "auto": true
+}

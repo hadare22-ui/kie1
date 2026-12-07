@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "-",
+  "000660": "-"
+ },
+ "impact": "סנדיסק (SNDK) ומיקרון (MU) חשופות ישירות למחירי ה-DRAM וה-NAND. SK hynix (000660) מושפעת מאותה מגמה.",
+ "k": 2026120812,
+ "macro": "השוק בוחן האם מחזור הזיכרון מתקרב לשיא, בתקופה שבה ביקוש ה-AI מניע את המחירים כלפי מעלה.",
+ "src": "TIKR.com",
+ "sum": "סנדיסק צנחה ב-12% לאחר שברנשטיין הזהירה כי שיא מחירי הזיכרון צפוי בתוך 6 עד 12 חודשים. בהמשך לכך, מיקרון (MU) ו-SK hynix (000660) הורידו דירוג ופעלו בתנודתיות.",
+ "t": [
+  "SNDK",
+  "MU",
+  "000660"
+ ],
+ "title": "סנדיסק צנחה ב-12% לאחר אזהרת ברנשטיין משיא מחירי הזיכרון",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQRGthSnp1cXFCZXZzRktNakZBX2hrQ01zTC1lb01NS1dqbVU4aWVoM09BWnZJc2ZIMGI5OHZNM0V5NUNiaWdPcG00eURPZkhhczNWdnI3U3o2UGxvakRYdnR2cXRzcWZkdDgzcGNpV3lNbkpocVN6ak9nelZyRnUwdUV4SGtmSnZZazhGYTgydXkyR096T29PcFdWM2Jwa2RWa1E3LUJQa3ZzczhrT0VBVi10em9wSl93OWNmOXd6eG1mV0tLQTA5SUVuNkpFT1ZzUTJ1QUxOQmc?oc=5",
+ "auto": true
+}

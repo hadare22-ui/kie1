@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "07.12.2026",
+ "eff": {
+  "BE": "-",
+  "VRT": "±",
+  "CEG": "±"
+ },
+ "impact": "בלום אנרג'י (BE) ורטיב (VRT) וקונסטליישן אנרג'י (CEG) תלויות בביקוש לתשתיות חשמל למרכזי נתונים של AI.",
+ "k": 2026120813,
+ "macro": "הדיון על היקף ההשקעות ב-AI משפיע על כל שרשרת האנרגיה והתשתיות שמזינה את מרכזי הנתונים.",
+ "src": "TIKR.com",
+ "sum": "מניית בלום אנרג'י ירדה ב-9% כשחששות מהוצאות AI חזרו לשוק. מורנינגסטאר כינתה את המניה ״במקרה הטוב, מתומחרת לשלמות״.",
+ "t": [
+  "BE",
+  "VRT",
+  "CEG"
+ ],
+ "title": "בלום אנרג'י צנחה ב-9% כשחששות מהוצאות AI חוזרים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPSVNnaERBSXF1bFBtcDJtdW01YXlUajMyb0szOVJSeEFIaVhQMkQ2YzE3N1lVZEZ0azRTTVA0RnFRRzV4b2VNUzRnbm5td3hJakRxbGFYMzRBMFVkMDJrNzNSYm5BV0ZqSHE1Z3RFVmoxVXpQY1RPZlAwRW9YUVdJUlZCSDVlcTlFZmt5Tks0OER4MHVsQkk1MDVxQlVVSDRyeHJKM3hQMjhmMmJoZUJhR0hlM21CS2IxTXZPLUNOR3BNYXZYQkVJZjZMLXFzRFhxV01WcXRUem40V3U3SVNaQ3FSdW9INllHM0pGUGd4cGNMWlpianlpZg?oc=5",
+ "auto": true
+}

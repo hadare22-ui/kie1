@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "07.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "ANT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) חשופה ישירות לביצועי OpenAI, ואנתרופיק (ANT) נמצאת באותה קטגוריה של חברות מודלי השפה שהשוק בוחן מחדש.",
+ "k": 2026120810,
+ "macro": "השוק מתמחר מחדש את תלות ענקיות הענן בחברות ה-AI הפרטיות, בעיקר לנוכח דיווחים על החמצת יעדי הכנסות.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מציין כי האטה בקצב הצמיחה של OpenAI מעוררת חשש מצד השוק לגבי השקעתה הגדולה של מיקרוסופט בחברה. מניית מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר האחרון שנמדד.",
+ "t": [
+  "MSFT",
+  "ANT"
+ ],
+ "title": "צמיחת OpenAI הופכת לבעיה של מיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZDU0aUd0NjlrTC1vTnBuZGRmV1JBZWE3Z05IajZ0dXZ1clN4ajh2SGdQaFVLc2xlVXk5U214WG1RQm5nQlJ0dVNFdWpWZ1hhWk43M1VDd1FlaFg0aU1CZHc1bmh4M3plQm5SN2g0S1lUSk1NeERJWHc1Rk5rR1E1aTh2aENmQkVwVGttTU1UZkNPV0phRUI2VW54eWRXVVgycVk0?oc=5",
+ "auto": true
+}
