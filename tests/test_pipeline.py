@@ -1068,7 +1068,8 @@ class AutoIsrael(unittest.TestCase):
         out = [{"section": "equities", "problem": "ת״א 35: עלייה שבועית 6.34% – תואם."},
                {"section": "rates", "problem": "הדולר-שקל ירד ב-1.8% בשבוע, אך הסקירה מציינת עלייה"},
                {"section": "geo", "problem": "אין סתירה; תקין."},
-               {"section": "macro", "verdict": "תקין", "problem": "צמיחה 8.0% לעומת 17.2% — נכון, אבל הניסוח תקין"}]
+               {"section": "macro", "verdict": "תקין", "problem": "צמיחה 8.0% לעומת 17.2% — נכון, אבל הניסוח תקין"},
+               {"section": "macro", "problem": "האבטלה עלתה ל-3.1%, אך זה נכון. (ללא שגיאה)"}]
         errs = self.ai.verify_review(self.good, "{}", None, "m", fake_verify=lambda: out)
         self.assertEqual(len(errs), 1); self.assertIn("rates", errs[0])
 

@@ -278,7 +278,12 @@ BAD_RX = re.compile(r"לא תואם|אינו תואם|שגוי|סותר|סתיר
 
 def only_ok(problem):
     """06.12.2026: העורך השני החזיר גם פריטים שבדק ומצא תקינים ("– תואם") — הם נפסלו כאילו היו טעויות. פריט עם אישור בלבד, בלי סימן לטעות, אינו בעיה."""
+    if NOERR_RX.search(problem):  # העורך עצמו כתב שאין כאן שגיאה
+        return True
     return bool(OK_RX.search(problem)) and not BAD_RX.search(problem)
+
+
+NOERR_RX = re.compile(r"ללא שגיאה|לא לכלול|אין כאן שגיאה|אין שגיאה|לא נמצאה שגיאה")
 
 
 UNK = re.compile(r"^(\w+): מספרים שאינם בעובדות: (.+)$")
