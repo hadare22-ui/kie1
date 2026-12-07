@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "TSM": "+",
+  "NVDA": "+",
+  "AVGO": "+"
+ },
+ "impact": "TSMC (TSM) נהנית מיתרון עלויות שמחזק את מעמדה כספקית השבבים המובילה לענקיות ה-AI, ומשפיעה ישירות על אנבידיה (NVDA) וברודקום (AVGO) שתלויות בייצורה.",
+ "k": 2026120800,
+ "macro": "שרשרת האספקה של השבבים נותרת מרכזית בדיון על בינה מלאכותית, בעוד השוק מתמודד עם תנודתיות במניות השבבים.",
+ "src": "TIKR.com",
+ "sum": "לפי הערכת SemiAnalysis, TSMC מגיעה לנקודת איזון כבר ברמת ניצולת של 25%, מה שמעיד על יתרון תפעולי משמעותי. מניית TSMC ירדה ב-4.69% בסשן האחרון.",
+ "t": [
+  "TSM",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "SemiAnalysis: TSMC מגיעה לנקודת איזון already ב-25% ניצולת",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNVR0UkJBYjNzRDhGTG5iMm9qX1kwbFFwZE5JaW5TNjI2MFB2WlE5bWN6Rk9fLUtHMHJLRUE4Q1EtR011ZjlkOXpjVzE5SHNIb0JSdjliSm1oMnJ5S0JiNFktLVJYVFFCSFA2MXVCZENFeVBXV1diOWRuOW9oS0ZQYjBKODU2dndyYTBCWWZBNEo5RmJCaW9uekdaX0duTVRsMU5ETE9Sc1JmRlc0c0N6WVI2bXhfOGY0dW5iaklPcTRwTEItSUFVZVh5T20xbGZMTTVj?oc=5",
+ "auto": true
+}

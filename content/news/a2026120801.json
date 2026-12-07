@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "MU": "-",
+  "AVGO": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA), מיקרון (MU), ברודקום (AVGO) וTSMC (TSM) מושפעות מהירידה הרחבה בסקטור, כאשר מיקרון נפגעת במיוחד מההורדה.",
+ "k": 2026120801,
+ "macro": "סקטור השבבים מתמודד עם תנודתיות גבוהה ועם חשש ממיצוי מחזור הביקוש לשבבי AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניות השבבים נסחרו בירידות, כאשר אנבידיה הובילה את הירידה לאחר שמיקרון קיבלה הורדת דירוג. מניית אנבידיה ירדה ב-7.81% ומיקרון ב-4.47% בסשן האחרון.",
+ "t": [
+  "NVDA",
+  "MU",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "מניות השבבים נחלשות: אנבידיה מובילה את הירידות לאחר הורדת דירוג של מיקרון",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcEdETFVqbnRSOG1HV3VoejA5TjZFMkFucm5qejNhb1FQdWZINFBUUm1EUFVIWGZFX1pQV3o5elg0OE1ReGtXVlFNWjQ0RDAtSGpLNU5Za2ZOblEzM1F2UjZkLWk3SE1Ea3FoYlg1VnRWeTlMdzl4VFE1OEgwMmM4cUYzOTNka0Y5Y0ZqUlhjbmtNaFcyUlk0cjN4QmdDWG4tQXZVUmNRYUZuOFBlVldpSQ?oc=5",
+ "auto": true
+}

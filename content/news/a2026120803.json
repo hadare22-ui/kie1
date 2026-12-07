@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "CoreWeave (CRWV) ונביוס (NBIS), כחברות תשתית ענן ה-AI, מושפעות ממהלכי המימון ומתחושת המשקיעים לגבי יכולתן לממן את ההרחבה.",
+ "k": 2026120803,
+ "macro": "מחירי מניות הניאו-ענן נדחקו מטה על רקע חששות מתמחור הצמיחה והיקף ההון הנדרש להרחבת תשתיות ה-AI.",
+ "src": "Yahoo! Finance Canada",
+ "sum": "CoreWeave הודיעה על קידום אסטרטגיית מימון שמטרתה לממן את צבר ההזמנות הקיים עד 2027. המניה נפגעה לאחר הגשת רישום מדף מעורבת, והמניה צנחה ב-12.23% בסשן האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "CoreWeave מקדמת אסטרטגיית מימון למימון צבר ההזמנות הקיים עד 2027",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOOVBfazZEbDJIZEwyTUVTWWE3OUFEeGdoeGpZYk9STF82RmRkS05FWHlDSm81UDlIalc0azF1S0Zxb1p3SGNOQTFzczNxUHVZeVFYZkktMHY0d0hkRXlCZlhEY2JyMHRPU3ZLXy1YQTlkM1ZERFkwcnpGZjU2VjZqR3RpT3lXVG5wTDJRUHVXUnpZdFNwR1E?oc=5",
+ "auto": true
+}
