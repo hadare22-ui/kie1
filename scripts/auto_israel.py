@@ -242,7 +242,7 @@ def write(path, obj):
 
 VERIFY_PROMPT = """אתה עורך בודק באתר מחקר. לפניך עובדות (JSON) וסקירה שנכתבה מהן.
 מצא רק טענות בסקירה שהעובדות לא תומכות בהן: מספר, תאריך או חודש שגוי; כיוון הפוך (עלה/ירד, השקל התחזק/נחלש); ייחוס שגוי (מי עשה מה, איזו מניה); אירוע שלא מופיע בעובדות; זמן שגוי (משהו ישן שמוצג כעכשווי). ניסוח חופשי ועיגול — תקינים.
-החזר JSON בלבד: רשימה של {{"section": "<id או headline>", "problem": "<תיאור קצר>"}} — רשימה ריקה אם הכול נתמך.
+החזר JSON בלבד: רשימה של {{"section": "<id או headline>", "problem": "<תיאור קצר של הטעות>"}} — רק טענות שגויות. אל תכלול טענות שבדקת ומצאת תקינות. רשימה ריקה אם הכול נתמך.
 
 עובדות:
 {facts}
@@ -268,7 +268,16 @@ def verify_review(cand, facts_json, key, model, fake_verify=None):
     if not isinstance(out, list):
         return None
     return [f"{(o or {}).get('section', '?')}: בדיקה שנייה — {str((o or {}).get('problem', ''))[:160]}" for o in out
-            if isinstance(o, dict) and str(o.get("problem") or "").strip()]
+            if isinstance(o, dict) and str(o.get("problem") or "").strip() and not only_ok(str(o.get("problem")))]
+
+
+OK_RX = re.compile(r"תואם|תקין|אין סתירה|לא נמצאה סתירה|עקבי|נתמך")
+BAD_RX = re.compile(r"לא תואם|אינו תואם|שגוי|סותר|סתירה בין|הבעיה|אך |אולם|אבל|במקום|הפוך|לא מופיע|אינו מופיע|לא נתמך|מוצג כעכשווי")
+
+
+def only_ok(problem):
+    """06.12.2026: העורך השני החזיר גם פריטים שבדק ומצא תקינים ("– תואם") — הם נפסלו כאילו היו טעויות. פריט עם אישור בלבד, בלי סימן לטעות, אינו בעיה."""
+    return bool(OK_RX.search(problem)) and not BAD_RX.search(problem)
 
 
 UNK = re.compile(r"^(\w+): מספרים שאינם בעובדות: (.+)$")

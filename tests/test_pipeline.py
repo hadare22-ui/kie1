@@ -1064,6 +1064,13 @@ class AutoIsrael(unittest.TestCase):
         self.assertIsNone(self.ai.scrub_unknown(bad, ["כותרת: מספרים שאינם בעובדות: 1.5"]))
         self.assertIsNone(self.ai.scrub_unknown(bad, ["equities: חסרה פסקה"]))
 
+    def test_verifier_confirmations_are_not_errors(self):
+        out = [{"section": "equities", "problem": "ת״א 35: עלייה שבועית 6.34% – תואם."},
+               {"section": "rates", "problem": "הדולר-שקל ירד ב-1.8% בשבוע, אך הסקירה מציינת עלייה"},
+               {"section": "geo", "problem": "אין סתירה; תקין."}]
+        errs = self.ai.verify_review(self.good, "{}", None, "m", fake_verify=lambda: out)
+        self.assertEqual(len(errs), 1); self.assertIn("rates", errs[0])
+
     def test_valid_passes_invented_number_fails(self):
         self.assertEqual(self.ai.validate(self.good, self.F), [])
         bad = json.loads(json.dumps(self.good, ensure_ascii=False))
