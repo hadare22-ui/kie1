@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "MU": "±",
+  "000660": "±"
+ },
+ "impact": "אנבידיה (NVDA) מושפעת ישירות מהדיווח; מיקרון (MU) ו-SK hynix (000660) מושפעות ממגמה רחבה של תנודתיות במניות השבבים.",
+ "k": 2026120763,
+ "macro": "החקירה הרגולטורית סביב אנבידיה ממשיכה להשפיע על מצב הרוח במניות ה-AI ועל הערכת סיכוני הייצוא לסין.",
+ "src": "ביזפורטל",
+ "sum": "משרד המשפטים האמריקאי מסר כי אין ראיות לכך שג'נסן הואנג או אנבידיה ביצעו פשע, אם כי החקירה נמשכת. המניה זינקה בכ-5% בעקבות הדיווח.",
+ "t": [
+  "NVDA",
+  "MU",
+  "000660"
+ ],
+ "title": "מניית אנבידיה מזנקת ב-5% לאחר שמשרד המשפטים אמר שאין ראיות נגד הואנג",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53VXZFdUszSkFSNS12eHlZM3A2Qy1sUmRxY3ZKQVJEVEsyY2psVTNZeVV5S3pVZXAtdmUzVlJzdTlPZkpiWXFhdENzbVcyQTVpR1I2Xy0tR2FmOUVwWFo2STVuSTRIRnZvb1pPTA?oc=5",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "מאקרו",
+ "d": "07.12.2026",
+ "eff": {
+  "SOFI": "±",
+  "HOOD": "±"
+ },
+ "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית ולעלות ההלוואות; רובינהוד (HOOD) מושפעת מאווירת המסחר והשקעות הפרטיים.",
+ "k": 2026120767,
+ "macro": "ציפיות מנוגדות למדיניות הריבית מגבירות את התנודתיות בשוקי המניות.",
+ "src": "Reuters",
+ "sum": "סיטי צופה כי הפד יעלה את הריבית בדצמבר ובינואר ויוריד אותה שלוש פעמים ב-2027. המגמה משקפת שינוי בציפיות לגבי מדיניות הריבית האמריקאית.",
+ "t": [
+  "SOFI",
+  "HOOD"
+ ],
+ "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXRIVGlWdVYxNUxHUkV4REZjZW9aS2hTcEE2OUtYb3g4ckFHRFY0VmJ1NFdxb1V1N3RCU3NEaUdIYzA1ZVJ3RXBnc0hQSGtTOGR2dk1MZWpsZURzQk9CX2JfRzk1OWNlOUJtRkdIRm82OEszMk5ZUVdMYU9hOE51cDJGd3VZYUFEVk5lOGtKNHBvdjlod3FXYU9sVndYZkJUQkhiZTVRUHpuSnJ6Q3dqNXBfZ0NzSzFvVVFv?oc=5",
+ "auto": true
+}

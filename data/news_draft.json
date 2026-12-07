@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T08:24+02:00",
+  "generated": "2026-12-07T08:39+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1418,
+    "input_tokens": 2735,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1665,
+    "output_tokens": 3904,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 544,
+    "input_tokens": 2902,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 221,
+    "output_tokens": 3782,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 18615,
+    "input_tokens": 618,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2526,
+    "output_tokens": 378,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 21573,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2481,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,8 +69,8 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items": 305,
+  "rejected": 1,
+  "items": 317,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -78,127 +94,135 @@
  },
  "main": [
   {
+   "cat": "שבבים",
+   "d": "07.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "NVDA": "+"
+   },
+   "impact": "קורוויב (CRWV) חשופה לסיכון שהדור החדש של שבבי אנבידיה יפחית את ערכם של שבבים קודמים בתשתיות ענן ה-AI; נביוס (NBIS) נחשפת לאותו חשש.",
+   "k": 2026120762,
+   "macro": "התקדמות טכנולוגית מהירה בשבבי AI מעלה שאלות לגבי אורך חיי השימוש ותמחור תשתיות הענן הניאו-ענן.",
+   "src": "TIKR.com",
+   "sum": "הכלכלן הבכיר של טראמפ תיאר את שבב ה-Feynman של אנבידיה כמהיר פי 100 מדור Blackwell. מניית קורוויב נסחרה ב-47.94 דולר לאחר ירידה של 12.23% ביום המסחר האחרון שנרשם (04.12).",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "NVDA"
+   ],
+   "title": "הכלכלן הבכיר של טראמפ: שבב Feynman של אנבידיה מהיר פי 100 מ-Blackwell",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQby10VTRpWXZlS1RyMVhaR2Y4dE9oeHNkOWhnWDRIeGY4dEdhT29tSWoyTWxueUF1dkZ2aHlWeUZ6bXZzZ0FfRXlDUUhWeUJkb1RWMzdHNHh6NFQ3NWxueU10ZmdkUVdTYzZHMG80TDhCblFiT1JlQW1uR0JtZmNyQ0ViV2s1TEVoeHBrT1ozTWFzSy15YlZ3LXR3MDZRWUtDSnFoYlhBZm1QcTRwQWxtNnl0SzFwMUozejNoNGJNWXdfcGpSMHlSR2JaMDkzS2V1?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "07.12.2026",
+   "eff": {
+    "NVDA": "+",
+    "MU": "±",
+    "000660": "±"
+   },
+   "impact": "אנבידיה (NVDA) מושפעת ישירות מהדיווח; מיקרון (MU) ו-SK hynix (000660) מושפעות ממגמה רחבה של תנודתיות במניות השבבים.",
+   "k": 2026120763,
+   "macro": "החקירה הרגולטורית סביב אנבידיה ממשיכה להשפיע על מצב הרוח במניות ה-AI ועל הערכת סיכוני הייצוא לסין.",
+   "src": "ביזפורטל",
+   "sum": "משרד המשפטים האמריקאי מסר כי אין ראיות לכך שג'נסן הואנג או אנבידיה ביצעו פשע, אם כי החקירה נמשכת. המניה זינקה בכ-5% בעקבות הדיווח.",
+   "t": [
+    "NVDA",
+    "MU",
+    "000660"
+   ],
+   "title": "מניית אנבידיה מזנקת ב-5% לאחר שמשרד המשפטים אמר שאין ראיות נגד הואנג",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53VXZFdUszSkFSNS12eHlZM3A2Qy1sUmRxY3ZKQVJEVEsyY2psVTNZeVV5S3pVZXAtdmUzVlJzdTlPZkpiWXFhdENzbVcyQTVpR1I2Xy0tR2FmOUVwWFo2STVuSTRIRnZvb1pPTA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "07.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "+"
+   },
+   "impact": "סנדיסק (SNDK) נהנית מפחות תחרות בשוק ה-NAND למובייל; מיקרון (MU) מזיזה את המשאבים שלה לשוק ה-AI.",
+   "k": 2026120764,
+   "macro": "מעבר של יצרניות זיכרון לשוק מרכזי הנתונים משקף את עוצמת הביקוש לזיכרון לתשתיות AI.",
+   "src": "Yahoo Finance",
+   "sum": "המנכ\"ל סנג'יי מהרוטרה אמר כי מיקרון כמעט יצאה לגמרי משוק ה-NAND למובייל. מיקרון ממוקדת כעת בכונני SSD למרכזי נתונים של AI.",
+   "t": [
+    "SNDK",
+    "MU"
+   ],
+   "title": "מיקרון יוצאת כמעט לגמרי משוק ה-NAND למובייל ומתמקדת בשוק מרכזי הנתונים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbC1xU1Q2OFc2T2hwYmcyUHFqQjVsZ2VBR3NsbmNHZFZRSTVBTGpXTk5iVXRmNXRoSVhqeW1WMFNvem9tT3BEMzRzMGI5NmpwTS1KVl9YVUJaMHNSbk1LeUpTcFlHWS1DQUpTclRYenpMNXV0TVZ0WXNCTC1Rb3dQeDd2WTVsNW8zSHYtbl9LOU9EaXZobTFUa0hjQQ?oc=5",
+   "auto": true
+  },
+  {
    "cat": "ענן",
    "d": "07.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "±"
+    "MSFT": "±",
+    "CRWV": "-"
    },
-   "impact": "מניות קורוויב (CRWV) ונביוס (NBIS) נחשפות להשוואת מחירי שכירות GPU מול SpaceX, מה שעשוי להשפיע על תמחור השירותים שלהן.",
-   "k": 2026120756,
-   "macro": "הדיון על מחירי תשתיות ה-AI מתרחש על רקע חששות רחבים בשוק מסביב להכנסות ומחירי שבבי ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "אילון מאסק טען שהצעות השכירות של SpaceX ל-GPU גבוהות במיוחד, בעוד שהמחירים שגובות CoreWeave ונביוס מוצגים כהשוואה. נביוס ירדה כ-11% ביום המסחר האחרון שבנתוני המחירים.",
+   "impact": "מיקרוסופט (MSFT) וקורוויב (CRWV) חשופות לשינוי בקצב ההוצאות על תשתיות מרכזי נתונים.",
+   "k": 2026120765,
+   "macro": "ירידה צפויה בהשקעות התשתית מעלה חשש להאטה בשוק שבבי ומרכזי הנתונים בטווח הארוך.",
+   "src": "ביזפורטל",
+   "sum": "על פי דיווח, ספקיות מחשוב ה-AI צפויות להוציא כ-40% פחות על מרכזי נתונים עד 2030. הדיווח מעלה שאלות לגבי קצב ההשקעות בתשתיות.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "MSFT",
+    "CRWV"
    ],
-   "title": "מאסק מכנה את הצעות השכירות של SpaceX ל-GPU ״מגוחכות במחיר״",
+   "title": "ספקיות מחשוב ה-AI יוציאו כ-40% פחות על מרכזי נתונים עד 2030",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTFIwcUM0bVVKZHZNUUw5bjVXLW1FdVVab0oyV3dsLTk4bTB2a1ZwZXRjZnZtX1RhWVZVVmhNZlJGb2hqbC0tTjZnQlI2OUNPNllJQ0NfcWxja1lnTkhaNW1SU052QW5yT2diLW5BVHg0QzJCQWxKa1AzSW14blF1emVlOHQtTER3OV9TQm5sTGNqVmlC?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "07.12.2026",
-   "eff": {
-    "SOFI": "±"
-   },
-   "impact": "סופי (SOFI), כחברת פינטק הנשענת על עלויות מימון, רגישה במיוחד לשינויי ריבית ולציפיות לגביהן.",
-   "k": 2026120757,
-   "macro": "הציפיות לריבית בארה״ב משפיעות על מניות הצמיחה והטכנולוגיה כולן, ושוק ההון מתמחר כעת תרחישי העלאה מול הורדה.",
-   "src": "Yahoo Finance",
-   "sum": "מארק זנדי, כלכלן הראשי של Moody's, הזהיר מטעות חמורה של הפד בהעלאת ריבית צפויה. הנתונים בשוק מגלים שהימורי העלאת הריבית של הפד מתקררים לפי דיווח Reuters על הרופי.",
-   "t": [
-    "SOFI"
-   ],
-   "title": "מארק זנדי מ-Moody's מזהיר מ״טעות חמורה״ לפני העלאת ריבית צפויה בפד",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ3Zya3VaZ0JKblZkMF9PZnlsbGVTTjh2MUE0RDJLX1JtZEZuLV83Zkc2UDVKTk1xSEpZV2hGV1drTkpGVkVXcUVITGZxNVZVdTFFR0lONjZUTldpc3EzSmJCblNKTU9VbkhTSlRnS2w1dEVac3luR3VQNktZT1dWZ2tOUlBvM1pQN0pYTkJwWG9ESDlXeGtqeWlLNU0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "07.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "MU": "±"
-   },
-   "impact": "אנבידיה (NVDA) היא המרכיב המרכזי בחשיפת התיק לשבבי AI, וכל עיכוב בדיווח עשוי להגביר את הלחץ על המניה ועל מניות השבבים האחרות.",
-   "k": 2026120758,
-   "macro": "סיכון הדיווח מתווסף לתנודתיות רחבה במניות ה-AI ולשאלות סביב ביקוש לשבבים בשוק העולמי.",
-   "src": "The Motley Fool",
-   "sum": "דיווחים מצביעים על כך שאנבידיה צפויה לא לעמוד במועד הגשת דוח ה-10-Q הרבעוני, מה שמוסיף לחששות המשקיעים בעקבות פרשיית החקירה סביב החברה. המניה נסחרה ב-138.81 דולר לאחר ירידה של 7.81% ביום המסחר האחרון שבנתוני המחירים.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "MU"
-   ],
-   "title": "אנבידיה צפויה להחמיץ את מועד הגשת דוח ה-10-Q; מה קרה בפעם הקודמת ב-2006",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQVN6ZlZCUWZsR2tCU0tDSnJmLW15WHJJNXFuVDR2SnhuVGNWWlhUbHdwUzdfRW44dDNtcncxaFppYUNTZlhiamRaWkdpUVFLcmNzVnBTa2pZY0Z2YmVWZUN6R3RNanh6TXNueWhrZ3dqal9fel92dkNWeVJ1bjFzSmZKT2pVdmMwT2MzRFRfOGpwWllxUl9kbWxjWWx3Njh1WnBzNXZVRmZ2TzVJUjNUc1I4RjBWVUo3Y0steU80YWVvOHJnd2h4OGNR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "07.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה (NVDA) נמצאת במרכז ההתפתחות, ולהמשך החקירה השפעה על אמון המשקיעים בחברה ובהנהלתה.",
-   "k": 2026120759,
-   "macro": "פרשיית החקירה משתלבת בלחץ רגולטורי רחב על חברות השבבים והבינה המלאכותית בארה״ב.",
-   "src": "CNBC",
-   "sum": "היועץ המשפטי האמריקאי טוד בלאנש אמר שאין עדות לכך שג׳נסן הואנג או אנבידיה ביצעו פשע, אך החקירה ממשיכה. הדבר מגיע לאחר שבוע של כותרות קשות סביב החברה.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "היועץ המשפטי: אין עדות לכך שהואנג או אנבידיה ביצעו פשע, אך החקירה נמשכת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWXJITkI5LW9FVXpMUWEyNGdJelFwM0gwblp4eTdJRUlyY0ktc2xManVtRkVPZl9QZF9XdVZ6WWdIbzF4al9qYXFVZ1JZbTZiOWZWVjNpTDFRY21QUG5PT3YyNzVfNGhPMDlGNVF6TE9UU3l5c2ZEUlRCemJ3YXBrX0pTeHdITWd2dzNYWEtIbTlnTC1ka2NOelNBN2pFbHNmUkgwZjJfdWXSAa4BQVVfeXFMT3FsMVROOTdzM1hsdXN4dlBnam5vQmYzdnUwa1BkVERzQTc5Y244amRGTVdnbVIzNlFWcXQ3YUJtUXhTa2lXYkVuaGptc1drTGNnRzNIYW9zQVlSNFVkYUVmaG50NEE4VVR1S0FwcDFhOWY3eVlZdVRxSUVZOXhJckkyNE5RYXdlaEg2WElVSElhX0R0WjQ3aXlUcTg1REp6SHZYUXJxNUNJZXBDU0ln?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xUU9QaEdJNWZqWEpLQnJKbWJFOE90TXZEUGxvYmJhSFRUOWt2MmM4bUFPUlpxMWdXS1dEek1mazJOUWh1OC1hb2stOGJTUjhaSW5NcUJaNmtwRTc2VnVEd3BNNlFPd3I0bEtaUw?oc=5",
    "auto": true
   },
   {
    "cat": "תוכנה",
    "d": "07.12.2026",
    "eff": {
-    "GOOG": "+"
+    "ANT": "-",
+    "GOOG": "±",
+    "MSFT": "±"
    },
-   "impact": "אלפבית (GOOG) מרחיבה את יכולות הבינה המלאכותית שלה במוצרי הפלטפורמה, מה שמחזק את מיצובה בתחום ה-AI.",
-   "k": 2026120760,
-   "macro": "התחרות בין ענקיות הטכנולוגיה על מודלי AI ממשיכה להתעצם, במיוחד בתחום המוצרים הצרכניים והארגוניים.",
-   "src": "Yahoo Tech",
-   "sum": "גוגל השיקה עדכון ל-Gemini 4 Live Translate שמקצר את העיכוב המורגש בשיחות Google Meet מתורגמות. המניה לא נכללה בנתוני המחירים לתאריך זה.",
+   "impact": "אנתרופיק (ANT), שאינה נסחרת בבורסה אך מופיעה בתיק כמעקב, חשופה ללחץ תמחור; אלפבית (GOOG) ומיקרוסופט (MSFT) עשויות להיות מושפעות מהתחרות במודלים.",
+   "k": 2026120766,
+   "macro": "תחרות מודלי AI סיניים בעלויות נמוכות מעלה לחץ על התמחור של מודלים אמריקאיים.",
+   "src": "TIKR.com",
+   "sum": "מודל Qwen4 של עליבאבא השתווה ל-Claude Sonnet 5.5 של אנתרופיק במשימות חשבונאות, בעלות של כ-1/167 מהמחיר. אנתרופיק נסחרת כעת בשווי גבוה ממטא, לפי דיווח נפרד.",
    "t": [
-    "GOOG"
+    "ANT",
+    "GOOG",
+    "MSFT"
    ],
-   "title": "Gemini 4 Live Translate מצמצם את העיכוב בשיחות Google Meet מתורגמות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORWRXdGFULUJvTmVjYTZQbFNVc2RpbmduTkUxSDluTDFaLUNsVVg4TmFBXzdUUnBscG9yUXNLZ1BWWm5ZRS16WGtMV1pCOHFBbnpmWmhvQklSMnhXYXhYQjlhYXl5QkhaT0d5cEJHeVdhekFJNDVWcUJkWExkRXJlV29RdVhRSk9SV25LNV9B?oc=5",
+   "title": "קוון 4 של עליבאבא השתווה ל-Claude Sonnet 5.5 בחשבונאות בעלות של 1/167 מהמחיר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZ1hjdXJGQ1RJeWVTZXZ3YnlWblN0MU5FeEdTSjI4SmZwY0p2U0llMm0tLTBGT3FVc2Y1c1hmNHpoWjIzSG1sTjFGOEwwb1dWQng2OTAzZ1A5QVplNGZGQXRZN0dJVUpkdzMwZHo2ZUxWY2RmVGo4ZjNXem02Qng3cW1pLW1UOXZGOF9sT0dZc2tZbVluMThQVFQ2T2QtQzR0cDlQNC1WSnp4OXd0cC1Ec2JnM3RYeV9uTDhBQWdRa0ZQNEF3?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "מאקרו",
    "d": "07.12.2026",
    "eff": {
-    "CEG": "±",
-    "BE": "±",
-    "VRT": "±"
+    "SOFI": "±",
+    "HOOD": "±"
    },
-   "impact": "קונסטליישן אנרג׳י (CEG), בלום אנרג׳י (BE) וורטיב (VRT) נחשפות לשינוי בתנאי הביקוש והעלויות של מרכזי הנתונים, כשחלקן עשויות ליהנות ממודלי אספקת חשמל ישירה.",
-   "k": 2026120761,
-   "macro": "צמיחת מרכזי הנתונים לשירותי AI מחזקת את הדיון הציבורי והרגולטורי על צריכת החשמל והעלויות לצרכנים.",
-   "src": "Yahoo",
-   "sum": "הקונגרס האמריקאי אישר חקיקה שמטרתה להטיל על מרכזי נתונים אחריות לעלויות החשמל הגוברות שלהם. ההחלטה עשויה להשפיע על עלויות התפעול של מפעילי מרכזי הנתונים ועל ביקוש לפתרונות אנרגיה.",
+   "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית ולעלות ההלוואות; רובינהוד (HOOD) מושפעת מאווירת המסחר והשקעות הפרטיים.",
+   "k": 2026120767,
+   "macro": "ציפיות מנוגדות למדיניות הריבית מגבירות את התנודתיות בשוקי המניות.",
+   "src": "Reuters",
+   "sum": "סיטי צופה כי הפד יעלה את הריבית בדצמבר ובינואר ויוריד אותה שלוש פעמים ב-2027. המגמה משקפת שינוי בציפיות לגבי מדיניות הריבית האמריקאית.",
    "t": [
-    "CEG",
-    "BE",
-    "VRT"
+    "SOFI",
+    "HOOD"
    ],
-   "title": "הקונגרס אישר חקיקה שתטיל על מרכזי נתונים אחריות לעלויות החשמל הגוברות שלהם",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONmpseWd6aVdGRlA1ak5UY3VzODB4YjJFX2tWZkFENGRWRDVPUm5IVWJDMFBPRGhOOHNjeGtrWlphbHlYaXEtc0NjcjNiVVZkcTVyQXo2blhXc0c2ZHBOQlI4VHhiUVlKbWc0ckt3Y1ZMLVJqaGZOcm16VFg2X1RwYXA3bUJZSG16NjEyQWZqSVVSOTdibGVKVFIyWU40bDE4WktReQ?oc=5",
+   "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXRIVGlWdVYxNUxHUkV4REZjZW9aS2hTcEE2OUtYb3g4ckFHRFY0VmJ1NFdxb1V1N3RCU3NEaUdIYzA1ZVJ3RXBnc0hQSGtTOGR2dk1MZWpsZURzQk9CX2JfRzk1OWNlOUJtRkdIRm82OEszMk5ZUVdMYU9hOE51cDJGd3VZYUFEVk5lOGtKNHBvdjlod3FXYU9sVndYZkJUQkhiZTVRUHpuSnJ6Q3dqNXBfZ0NzSzFvVVFv?oc=5",
    "auto": true
   }
  ]

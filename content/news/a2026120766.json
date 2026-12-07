@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "07.12.2026",
+ "eff": {
+  "ANT": "-",
+  "GOOG": "±",
+  "MSFT": "±"
+ },
+ "impact": "אנתרופיק (ANT), שאינה נסחרת בבורסה אך מופיעה בתיק כמעקב, חשופה ללחץ תמחור; אלפבית (GOOG) ומיקרוסופט (MSFT) עשויות להיות מושפעות מהתחרות במודלים.",
+ "k": 2026120766,
+ "macro": "תחרות מודלי AI סיניים בעלויות נמוכות מעלה לחץ על התמחור של מודלים אמריקאיים.",
+ "src": "TIKR.com",
+ "sum": "מודל Qwen4 של עליבאבא השתווה ל-Claude Sonnet 5.5 של אנתרופיק במשימות חשבונאות, בעלות של כ-1/167 מהמחיר. אנתרופיק נסחרת כעת בשווי גבוה ממטא, לפי דיווח נפרד.",
+ "t": [
+  "ANT",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "קוון 4 של עליבאבא השתווה ל-Claude Sonnet 5.5 בחשבונאות בעלות של 1/167 מהמחיר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZ1hjdXJGQ1RJeWVTZXZ3YnlWblN0MU5FeEdTSjI4SmZwY0p2U0llMm0tLTBGT3FVc2Y1c1hmNHpoWjIzSG1sTjFGOEwwb1dWQng2OTAzZ1A5QVplNGZGQXRZN0dJVUpkdzMwZHo2ZUxWY2RmVGo4ZjNXem02Qng3cW1pLW1UOXZGOF9sT0dZc2tZbVluMThQVFQ2T2QtQzR0cDlQNC1WSnp4OXd0cC1Ec2JnM3RYeV9uTDhBQWdRa0ZQNEF3?oc=5",
+ "auto": true
+}

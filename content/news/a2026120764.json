@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "MU": "+"
+ },
+ "impact": "סנדיסק (SNDK) נהנית מפחות תחרות בשוק ה-NAND למובייל; מיקרון (MU) מזיזה את המשאבים שלה לשוק ה-AI.",
+ "k": 2026120764,
+ "macro": "מעבר של יצרניות זיכרון לשוק מרכזי הנתונים משקף את עוצמת הביקוש לזיכרון לתשתיות AI.",
+ "src": "Yahoo Finance",
+ "sum": "המנכ\"ל סנג'יי מהרוטרה אמר כי מיקרון כמעט יצאה לגמרי משוק ה-NAND למובייל. מיקרון ממוקדת כעת בכונני SSD למרכזי נתונים של AI.",
+ "t": [
+  "SNDK",
+  "MU"
+ ],
+ "title": "מיקרון יוצאת כמעט לגמרי משוק ה-NAND למובייל ומתמקדת בשוק מרכזי הנתונים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbC1xU1Q2OFc2T2hwYmcyUHFqQjVsZ2VBR3NsbmNHZFZRSTVBTGpXTk5iVXRmNXRoSVhqeW1WMFNvem9tT3BEMzRzMGI5NmpwTS1KVl9YVUJaMHNSbk1LeUpTcFlHWS1DQUpTclRYenpMNXV0TVZ0WXNCTC1Rb3dQeDd2WTVsNW8zSHYtbl9LOU9EaXZobTFUa0hjQQ?oc=5",
+ "auto": true
+}
