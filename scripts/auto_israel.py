@@ -292,23 +292,32 @@ UNK = re.compile(r"^(\w+): מספרים שאינם בעובדות: (.+)$")
 def scrub_unknown(cand, errs):
     """ניסיון אחרון: כשהפסילה היא רק על מספרים שאינם בעובדות — מוחקים את המשפטים שמכילים אותם (לא מתקנים מספר).
     מחזיר טיוטה חדשה או None (שגיאה מסוג אחר, הכותרת, או פרק שהתרוקן)."""
-    bad = {}
+    bad, quotes = {}, {}
     for e in errs:
         m = UNK.match(e)
-        if not m or m.group(1) not in IDS:
+        if m and m.group(1) in IDS:
+            bad.setdefault(m.group(1), set()).update(x.strip() for x in m.group(2).split(","))
+            continue
+        # 07.12.2026: גם שגיאת כיוון או של העורך השני — אם היא מצטטת את המשפט השגוי, מוחקים את המשפט
+        sec = e.split(":", 1)[0].strip()
+        q = [x.strip() for x in re.findall(r"['‘’׳]([^'‘’׳]{8,})['‘’׳]", e)]
+        if sec not in IDS or not q:
             return None
-        bad.setdefault(m.group(1), set()).update(x.strip() for x in m.group(2).split(","))
-    if not bad or not isinstance(cand, dict):
+        quotes.setdefault(sec, []).extend(re.sub(r"\s+", " ", x)[:30] for x in q)
+    if not quotes and not bad:
+        return None
+    if not isinstance(cand, dict):
         return None
     out = json.loads(json.dumps(cand, ensure_ascii=False))
     for sec in out.get("sections") or []:
-        nums = bad.get(sec.get("id"))
-        if not nums:
+        nums, qs = bad.get(sec.get("id")) or set(), quotes.get(sec.get("id")) or []
+        if not nums and not qs:
             continue
         paras = []
         for para in re.findall(r"<p>(.*?)</p>", sec.get("html", ""), flags=re.S):
             sents = re.split(r"(?<=[.!?])\s+", para.strip())
-            keep = [x for x in sents if not any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", x) for n in nums)]
+            keep = [x for x in sents if not any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", x) for n in nums)
+                    and not any(qq in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)) for qq in qs)]
             if keep:
                 paras.append("<p>" + " ".join(keep) + "</p>")
         if not paras:
