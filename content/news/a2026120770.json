@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "MU": "+",
+  "SNDK": "±",
+  "000660": "±"
+ },
+ "impact": "מיקרון (MU) מושפעת ישירות; המהלך נוגע גם למניות הזיכרון בתיק כמו סנדיסק (SNDK) ו-SK הייניקס (000660), שמתחרות בשוק ה-NAND.",
+ "k": 2026120770,
+ "macro": "הביקוש לזיכרון ולאחסון של מרכזי נתונים הופך לנושא מרכזי בענף השבבים, בזמן שהשוק מתמודד עם תנודתיות בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון טכנולוגיה מודיעה על יציאה משוק ה-NAND למובייל והתמקדות בכונני SSD למרכזי נתונים של AI. המניה נסחרה ב-727.08 דולר אחרי ירידה של 4.47% ביום המסחר האחרון שצוין.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מיקרון עוזבת את שוק ה-NAND למובייל ומתמקדת בכונני SSD למרכזי נתונים של AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2EwM3pDN1Q3a1JDUWVOZnJyTTJuWXhDQVA1QzRTSHZlMkpNOXFaU0ZWMEFSRm5nR1J3RENFUG1vaEg1ZU9ZR0tlT1ZkVGpXSnJfWDM4TUJaTjJndy1ibDM0bGZzWDJUNmM5YXptQXhMcWxVNHZHQTlYOWpjZFl2bHpoWF9UTlFLeHFtbkx2X0hNMmhreFNPamVFQk9fN1E?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T08:39+02:00",
+  "generated": "2026-12-07T09:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2735,
+    "input_tokens": 1266,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3904,
+    "output_tokens": 1509,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,46 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2902,
+    "input_tokens": 21731,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3782,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 618,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 378,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 21573,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2481,
+    "output_tokens": 2709,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,7 +37,7 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
+  "rejected": 0,
   "items": 317,
   "il_items": {
    "LUMI": 4,
@@ -80,7 +48,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 6,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -94,135 +62,131 @@
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "ענן",
    "d": "07.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "NVDA": "+"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "קורוויב (CRWV) חשופה לסיכון שהדור החדש של שבבי אנבידיה יפחית את ערכם של שבבים קודמים בתשתיות ענן ה-AI; נביוס (NBIS) נחשפת לאותו חשש.",
-   "k": 2026120762,
-   "macro": "התקדמות טכנולוגית מהירה בשבבי AI מעלה שאלות לגבי אורך חיי השימוש ותמחור תשתיות הענן הניאו-ענן.",
-   "src": "TIKR.com",
-   "sum": "הכלכלן הבכיר של טראמפ תיאר את שבב ה-Feynman של אנבידיה כמהיר פי 100 מדור Blackwell. מניית קורוויב נסחרה ב-47.94 דולר לאחר ירידה של 12.23% ביום המסחר האחרון שנרשם (04.12).",
+   "impact": "קורוויב (CRWV) נמצאת במוקד; הגיוס וביקורת על המודל משפיעים על חברות ניאו-ענן ותשתיות AI נוספות בתיק, כמו נביוס (NBIS).",
+   "k": 2026120768,
+   "macro": "השוק בוחן את עלות המימון של תשתיות ה-AI בזמן שהמשקיעים מטילים ספק בתמחור מניות ענן ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "סמנכ״לית הכספים של קורוויב הגנה על מודל מימון ענן ה-AI, לאחר גיוס של 4.3 מיליארד דולר, ואמרה שהחברה השקיעה שנים בפיתוח המודל והוכחתו. המניה נסחרה ב-47.94 דולר אחרי ירידה של 12.23% ביום המסחר האחרון שצוין.",
    "t": [
     "CRWV",
-    "NBIS",
-    "NVDA"
+    "NBIS"
    ],
-   "title": "הכלכלן הבכיר של טראמפ: שבב Feynman של אנבידיה מהיר פי 100 מ-Blackwell",
+   "title": "סמנכ\"לית הכספים של קורוויב מגינה על מודל המימון לאחר גיוס של 4.3 מיליארד דולר",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQby10VTRpWXZlS1RyMVhaR2Y4dE9oeHNkOWhnWDRIeGY4dEdhT29tSWoyTWxueUF1dkZ2aHlWeUZ6bXZzZ0FfRXlDUUhWeUJkb1RWMzdHNHh6NFQ3NWxueU10ZmdkUVdTYzZHMG80TDhCblFiT1JlQW1uR0JtZmNyQ0ViV2s1TEVoeHBrT1ozTWFzSy15YlZ3LXR3MDZRWUtDSnFoYlhBZm1QcTRwQWxtNnl0SzFwMUozejNoNGJNWXdfcGpSMHlSR2JaMDkzS2V1?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb2lPU3NDRnlUZWlYa25nWWUzY0liNVdaN1lRMjl6RDRQVU5DbzVqUF9mNnFvdjZrZ2VjRllkSHlaVk5IT3dIT3JRVHh1azdtX1ZBR3E1dnNVc2d6b0hDNGZDRFRRdlBfQy1oem5yczlmUjJpeGgxWEV4WklRVmE0TnJDWkJtYjdYaGJRR3NzTXBxUjNZN3ozUnlB?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
-    "NVDA": "+",
-    "MU": "±",
-    "000660": "±"
+    "AVGO": "±",
+    "TSM": "±"
    },
-   "impact": "אנבידיה (NVDA) מושפעת ישירות מהדיווח; מיקרון (MU) ו-SK hynix (000660) מושפעות ממגמה רחבה של תנודתיות במניות השבבים.",
-   "k": 2026120763,
-   "macro": "החקירה הרגולטורית סביב אנבידיה ממשיכה להשפיע על מצב הרוח במניות ה-AI ועל הערכת סיכוני הייצוא לסין.",
-   "src": "ביזפורטל",
-   "sum": "משרד המשפטים האמריקאי מסר כי אין ראיות לכך שג'נסן הואנג או אנבידיה ביצעו פשע, אם כי החקירה נמשכת. המניה זינקה בכ-5% בעקבות הדיווח.",
+   "impact": "ברודקום (AVGO) נמצאת במרכז העניין; הדוח צפוי להשפיע גם על טי-אס-אם-סי (TSM) ועל מניות השבבים הקשורות לביקוש ל-AI בתיק.",
+   "k": 2026120769,
+   "macro": "המשקיעים ממתינים לדוחות השבבים ולהחלטת הפד בזמן שהשווקים מתנודדים סביב נושא ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום צפויה לפרסם את דוחותיה ב-9 בדצמבר, ודיווחים מציינים ביקוש לשבבי AI בפוקוס. המניה נסחרה ב-317.18 דולר אחרי ירידה של 7.82% ביום המסחר האחרון שצוין.",
    "t": [
-    "NVDA",
-    "MU",
-    "000660"
+    "AVGO",
+    "TSM"
    ],
-   "title": "מניית אנבידיה מזנקת ב-5% לאחר שמשרד המשפטים אמר שאין ראיות נגד הואנג",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53VXZFdUszSkFSNS12eHlZM3A2Qy1sUmRxY3ZKQVJEVEsyY2psVTNZeVV5S3pVZXAtdmUzVlJzdTlPZkpiWXFhdENzbVcyQTVpR1I2Xy0tR2FmOUVwWFo2STVuSTRIRnZvb1pPTA?oc=5",
+   "title": "ברודקום תדווח ב-9 בדצמבר; ההיסטוריה מראה מה המניה עושה בחודש שאחרי דוח דצמבר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNR0NTUzN3MHRzZnZuWFBWLVdxZXR1SUEyNl9tUkVGbHg2eWdtOS1maTRlMy1mUFUwcnJPT0JHUmFzcHBOUVJuWG5Obkp0elpnSno3eUs4QmVBdkVIZ21Sb0lKeEcyMGIweE40cFBya1FpSU05NWwtWlZOYy1BcXptWURWMUd6cWtyZE1PMFhKNU1nV19WcmxORU1Oaw?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "07.12.2026",
    "eff": {
-    "SNDK": "+",
-    "MU": "+"
+    "MU": "+",
+    "SNDK": "±",
+    "000660": "±"
    },
-   "impact": "סנדיסק (SNDK) נהנית מפחות תחרות בשוק ה-NAND למובייל; מיקרון (MU) מזיזה את המשאבים שלה לשוק ה-AI.",
-   "k": 2026120764,
-   "macro": "מעבר של יצרניות זיכרון לשוק מרכזי הנתונים משקף את עוצמת הביקוש לזיכרון לתשתיות AI.",
+   "impact": "מיקרון (MU) מושפעת ישירות; המהלך נוגע גם למניות הזיכרון בתיק כמו סנדיסק (SNDK) ו-SK הייניקס (000660), שמתחרות בשוק ה-NAND.",
+   "k": 2026120770,
+   "macro": "הביקוש לזיכרון ולאחסון של מרכזי נתונים הופך לנושא מרכזי בענף השבבים, בזמן שהשוק מתמודד עם תנודתיות בתחום.",
    "src": "Yahoo Finance",
-   "sum": "המנכ\"ל סנג'יי מהרוטרה אמר כי מיקרון כמעט יצאה לגמרי משוק ה-NAND למובייל. מיקרון ממוקדת כעת בכונני SSD למרכזי נתונים של AI.",
+   "sum": "מיקרון טכנולוגיה מודיעה על יציאה משוק ה-NAND למובייל והתמקדות בכונני SSD למרכזי נתונים של AI. המניה נסחרה ב-727.08 דולר אחרי ירידה של 4.47% ביום המסחר האחרון שצוין.",
    "t": [
+    "MU",
     "SNDK",
-    "MU"
+    "000660"
    ],
-   "title": "מיקרון יוצאת כמעט לגמרי משוק ה-NAND למובייל ומתמקדת בשוק מרכזי הנתונים",
+   "title": "מיקרון עוזבת את שוק ה-NAND למובייל ומתמקדת בכונני SSD למרכזי נתונים של AI",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbC1xU1Q2OFc2T2hwYmcyUHFqQjVsZ2VBR3NsbmNHZFZRSTVBTGpXTk5iVXRmNXRoSVhqeW1WMFNvem9tT3BEMzRzMGI5NmpwTS1KVl9YVUJaMHNSbk1LeUpTcFlHWS1DQUpTclRYenpMNXV0TVZ0WXNCTC1Rb3dQeDd2WTVsNW8zSHYtbl9LOU9EaXZobTFUa0hjQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2EwM3pDN1Q3a1JDUWVOZnJyTTJuWXhDQVA1QzRTSHZlMkpNOXFaU0ZWMEFSRm5nR1J3RENFUG1vaEg1ZU9ZR0tlT1ZkVGpXSnJfWDM4TUJaTjJndy1ibDM0bGZzWDJUNmM5YXptQXhMcWxVNHZHQTlYOWpjZFl2bHpoWF9UTlFLeHFtbkx2X0hNMmhreFNPamVFQk9fN1E?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "אנרגיה",
    "d": "07.12.2026",
    "eff": {
-    "MSFT": "±",
-    "CRWV": "-"
+    "BE": "±",
+    "CEG": "±"
    },
-   "impact": "מיקרוסופט (MSFT) וקורוויב (CRWV) חשופות לשינוי בקצב ההוצאות על תשתיות מרכזי נתונים.",
-   "k": 2026120765,
-   "macro": "ירידה צפויה בהשקעות התשתית מעלה חשש להאטה בשוק שבבי ומרכזי הנתונים בטווח הארוך.",
-   "src": "ביזפורטל",
-   "sum": "על פי דיווח, ספקיות מחשוב ה-AI צפויות להוציא כ-40% פחות על מרכזי נתונים עד 2030. הדיווח מעלה שאלות לגבי קצב ההשקעות בתשתיות.",
-   "t": [
-    "MSFT",
-    "CRWV"
-   ],
-   "title": "ספקיות מחשוב ה-AI יוציאו כ-40% פחות על מרכזי נתונים עד 2030",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xUU9QaEdJNWZqWEpLQnJKbWJFOE90TXZEUGxvYmJhSFRUOWt2MmM4bUFPUlpxMWdXS1dEek1mazJOUWh1OC1hb2stOGJTUjhaSW5NcUJaNmtwRTc2VnVEd3BNNlFPd3I0bEtaUw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "07.12.2026",
-   "eff": {
-    "ANT": "-",
-    "GOOG": "±",
-    "MSFT": "±"
-   },
-   "impact": "אנתרופיק (ANT), שאינה נסחרת בבורסה אך מופיעה בתיק כמעקב, חשופה ללחץ תמחור; אלפבית (GOOG) ומיקרוסופט (MSFT) עשויות להיות מושפעות מהתחרות במודלים.",
-   "k": 2026120766,
-   "macro": "תחרות מודלי AI סיניים בעלויות נמוכות מעלה לחץ על התמחור של מודלים אמריקאיים.",
-   "src": "TIKR.com",
-   "sum": "מודל Qwen4 של עליבאבא השתווה ל-Claude Sonnet 5.5 של אנתרופיק במשימות חשבונאות, בעלות של כ-1/167 מהמחיר. אנתרופיק נסחרת כעת בשווי גבוה ממטא, לפי דיווח נפרד.",
-   "t": [
-    "ANT",
-    "GOOG",
-    "MSFT"
-   ],
-   "title": "קוון 4 של עליבאבא השתווה ל-Claude Sonnet 5.5 בחשבונאות בעלות של 1/167 מהמחיר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZ1hjdXJGQ1RJeWVTZXZ3YnlWblN0MU5FeEdTSjI4SmZwY0p2U0llMm0tLTBGT3FVc2Y1c1hmNHpoWjIzSG1sTjFGOEwwb1dWQng2OTAzZ1A5QVplNGZGQXRZN0dJVUpkdzMwZHo2ZUxWY2RmVGo4ZjNXem02Qng3cW1pLW1UOXZGOF9sT0dZc2tZbVluMThQVFQ2T2QtQzR0cDlQNC1WSnp4OXd0cC1Ec2JnM3RYeV9uTDhBQWdRa0ZQNEF3?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "07.12.2026",
-   "eff": {
-    "SOFI": "±",
-    "HOOD": "±"
-   },
-   "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית ולעלות ההלוואות; רובינהוד (HOOD) מושפעת מאווירת המסחר והשקעות הפרטיים.",
-   "k": 2026120767,
-   "macro": "ציפיות מנוגדות למדיניות הריבית מגבירות את התנודתיות בשוקי המניות.",
+   "impact": "בלום אנרג׳י (BE) מושפעת מהביקוש לחשמל ולאנרגיה חלופית; מניות אנרגיה אחרות בתיק, כמו קונסטליישן אנרג׳י (CEG), עשויות להיות רגישות לאותו הקשר.",
+   "k": 2026120771,
+   "macro": "מחירי האנרגיה העולמיים והתלות באירופה ובאסיה ב-LNG ובפחם משפיעים על הביקוש לחשמל ולתשתיות אנרגיה.",
    "src": "Reuters",
-   "sum": "סיטי צופה כי הפד יעלה את הריבית בדצמבר ובינואר ויוריד אותה שלוש פעמים ב-2027. המגמה משקפת שינוי בציפיות לגבי מדיניות הריבית האמריקאית.",
+   "sum": "דיווחים מציינים שאירופה משנה את תוכנית הגז לחורף שלה, ואסיה פונה לפחם כשאירופה נאלצת לקנות LNG יקר. המניה של בלום אנרג׳י (BE) נסחרה ב-215.51 דולר אחרי ירידה של 5.14%.",
    "t": [
-    "SOFI",
-    "HOOD"
+    "BE",
+    "CEG"
    ],
-   "title": "סיטי צופה העלאות ריבית של הפד בדצמבר ובינואר, ושלוש הורדות ריבית ב-2027",
+   "title": "אירופה משכתבת את תוכנית הגז לחורף, והאסיינים פונים לפחם בשל LNG יקר",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXRIVGlWdVYxNUxHUkV4REZjZW9aS2hTcEE2OUtYb3g4ckFHRFY0VmJ1NFdxb1V1N3RCU3NEaUdIYzA1ZVJ3RXBnc0hQSGtTOGR2dk1MZWpsZURzQk9CX2JfRzk1OWNlOUJtRkdIRm82OEszMk5ZUVdMYU9hOE51cDJGd3VZYUFEVk5lOGtKNHBvdjlod3FXYU9sVndYZkJUQkhiZTVRUHpuSnJ6Q3dqNXBfZ0NzSzFvVVFv?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNmV1dnRrb1hneEFXWGpRWElzcVNnTkhUZ0hoVnJkS2R5NjloLTI1N2pnbGVoU29jZ0pCRjRiQ3pyYmlNVHl3RHBpd19OSEF4N1hZOTBqR3lNR1I0ZDVSYzh2cFFPMXBUdXp3dURyNnh4TEs3eVZfOUQ2dXNxUFRxTWdMMDNpekxPNTFERGdtN0VPTWt0MUFrcFllTXhCMW1laVhkRXdTZVY0SXBUcklnaDdhY3RsanFBZ2c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "07.12.2026",
+   "eff": {
+    "GOOG": "±",
+    "AMZN": "±",
+    "ANT": "±"
+   },
+   "impact": "גוגל (GOOG) ואמזון (AMZN) קשורות לשוק ה-AI; אנתרופיק (ANT) נוגעת ישירות לנושא. השהיית המחקר עשויה להשפיע על ציפיות לגבי קצב פיתוח ה-AI.",
+   "k": 2026120772,
+   "macro": "הרגולציה והביטחון הלאומי נכנסים יותר ויותר לענף ה-AI והקריפטוגרפיה, בזמן שהשוק מודאג מתנודות בביטקוין ובמניות טכנולוגיה.",
+   "src": "Yahoo",
+   "sum": "על פי דיווח, אנתרופיק, OpenAI וגוגל השהו מחקר קריפטוגרפיה מבוסס בינה מלאכותית לבקשת ממשל טראמפ. הכותרת מדגישה את הנושא ביחד עם התחזית הביטחונית של הממשל.",
+   "t": [
+    "GOOG",
+    "AMZN",
+    "ANT"
+   ],
+   "title": "אנתרופיק, OpenAI וגוגל משהות מחקר קריפטוגרפיה מבוסס AI לבקשת ממשל טראמפ, על פי דיווח",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMVVyOWlPUjVKNEdrbnNTc3FxYVI5akNHc1E1VENKQnBpbHplS0dzVFI4T3hmVlpOam1YbVlXWm9TT1J3VS1Ta1Z5OEZFdVdNSkw2eThsNUZRYV9UZHAxSVZZelQ0b1p2V0VVZlBUbTBvSk1xM2txRTVyY2tYdld3RTJNVURXN3VvZmZLbi0zUU9BaVd0cWw0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "07.12.2026",
+   "eff": {
+    "BE": "±"
+   },
+   "impact": "בלום אנרג׳י (BE) עלולה להיות מושפעת ממחירי הגז, שמשפיעים על עלות הדלק וכדאיות תפעול תחנות הכוח שלה.",
+   "k": 2026120773,
+   "macro": "שוק האנרגיה העולמי מושפע מהיצע וביקוש בארה״ב ובאירופה, מה שמשפיע על תמחור חשמל ותשתיות אנרגיה.",
+   "src": "Investing.com India",
+   "sum": "מחירי הגז הטבעי ירדו על רקע תפוקה אמריקאית קרובה לשיא, מזג אוויר מתון ומלאי גבוה, לפי דיווח של Kedia Advisory. מניית בלום אנרג׳י (BE) נסחרה ב-215.51 דולר אחרי ירידה של 5.14%.",
+   "t": [
+    "BE"
+   ],
+   "title": "הגז הטבעי צונח על רקע תפוקה אמריקאית כמעט שיא, מזג אוויר מתון ומלאי שופע",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOb2hkMHB3c0lXcnMtOU00bnRPTGN0bGFjQjlMM2xpSUNLRUR0ZXFuVGd1OXUyM0FiMU12QWo5ekRNQlliY2lQb0VJYTBmbWlzWjVaZzd3MlZFV1NtTnNOX19VWWRsc0lXZ2xGeG5Sd0gyUzhELUFnd3AwMWFlbUx0NFV4czc4SktZTDNQbU9nbEIyTHhsUk5hdDV6RDhPNFZ3MlNpRFJMTjhMdC1jbjc5SVRRM3pUaHlBT0ZoVXRUSWo5ZzZJMXlNMEw0ajBSRUU?oc=5",
    "auto": true
   }
  ]
