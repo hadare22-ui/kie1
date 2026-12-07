@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "AVGO": "-",
+  "MU": "-"
+ },
+ "impact": "אנבידיה (NVDA) ו-TSMC (TSM) מושפעות ישירות, ובעקיפין גם מניות השבבים והתשתיות האחרות בתיק.",
+ "k": 2026120794,
+ "macro": "המשקיעים זהירים לקראת החלטת הפד והשפעתה על מניות צמיחה, בעוד חששות מביקוש ל-AI מכבידים על הסקטור.",
+ "src": "גלובס",
+ "sum": "המסחר באירופה נפתח בירידות, ובטייוואן נרשמה צניחה בעקבות ירידת אנבידיה. מניית אנבידיה נסגרה בירידה של 7.81% בסוף המסחר האחרון.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO",
+  "MU"
+ ],
+ "title": "ירידות בפתיחת המסחר באירופה; אנבידיה הפילה את הבורסה בטייוואן",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4YXFPZS1FWmNvUy0zUllHYXpuVW9YeG9LSkhuWFFMSmJhQWdieFJIVjZ2WGN0OHY1S2VJcUREY0ZNOFJEUHRBZXl2YVhVTjkzN1BGTE8ycE9xMkVYZnBpODVhVnVYaXhU?oc=5",
+ "auto": true
+}
