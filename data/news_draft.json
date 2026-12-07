@@ -1,11 +1,44 @@
 {
  "log": {
-  "generated": "2026-12-07T12:17+02:00",
+  "generated": "2026-12-07T12:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 626,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 371,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 26174,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2567,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
-  "items": 335,
+  "items": 337,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -24,9 +57,139 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 6,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "ענן",
+   "d": "07.12.2026",
+   "eff": {
+    "CRWV": "-"
+   },
+   "impact": "קורוויב (CRWV) נמצאת במרכז הסיכון, ותלותה של השותפה בה מעלה שאלות על יכולת הביצוע וההון של הענן הניאו.",
+   "k": 2026120774,
+   "macro": "השוק בוחן בחשדנות את מודל המימון של ספקיות תשתיות ה-AI, בעיקר לנוכח הוצאות הון גבוהות.",
+   "src": "TIKR.com",
+   "sum": "אד זיטרון מזהיר שאפלייד דיגיטל קשורה קיומית לקורוויב, ושהיא זקוקה לכ-10 מיליארד דולר כדי לבנות את המתקן עבור מטא. קורוויב כבר נסחרת בירידה חדה, כשמניתה נסוגה ב-12.23% ביום המסחר האחרון שנרשם.",
+   "t": [
+    "CRWV"
+   ],
+   "title": "אפלייד דיגיטל תלויה בקורוויב, והזקוקה ל-10 מיליארד דולר לבניית מתקן מטא",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbE9JUEFHcUN2NkVKV0dBcUUtVi1OTWFxYmlzdUxtMlVmR1pRaWFhUXQ5THhtcklPcTJYTUlaMHB4WG44REdVWE9zTUQweWlIaW1GaHYyUlJPZldXbWhtZE1Fc1BKWGg4TjJFQkp6OHpkTTNXaXJreXprbGx5YU1mN1dkbTY2a1NkQ0puemI2UWwyOHIzazFzR2lMN3N6aHFHSU9iTUplOHdMdkxldlN2ZlRVSjJmQzFEVmU0VWNsWDZVcDVXQWRKVWdkOA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "07.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±"
+   },
+   "impact": "אנבידיה (NVDA) עומדת במרכז הכותרות, וההשפעה מתפשטת לשאר מניות השבבים והתשתיות בתיק כשהשוק רגיש לנושא.",
+   "k": 2026120775,
+   "macro": "הסביבה הרגולטורית בארה\"ב והגבלות הייצוא על שבבי AI ממשיכות להשפיע על תמחור הסקטור כולו.",
+   "src": "Yahoo Finance",
+   "sum": "מנכ\"ל אנבידיה ג'נסן הואנג חוזר לוושינגטון על רקע סיכונים רגולטוריים ופוליטיים סביב החברה. מניית אנבידיה ירדה ב-7.81% ביום המסחר האחרון שנרשם.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU"
+   ],
+   "title": "ג'נסן הואנג חוזר לוושינגטון בזמן שסיכוני אנבידיה מרחפים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaWxGaU1HMEhMVXZmQWpzWnBmUXAwNWI1bTJ0c29aWXJpOFBFVzNlV1pmT2xsLXlIQThNd3RGV2RlY01uQW1tNGRZeXZ5S3Vud2I4T1loM2FrSWlZU1hKRWlpY1RxdFdzeTIyTUVYR3FxNXJCcnQ4MjBrMU9YZUFCOFcwOXl6cDJ2SV9SSC1oaGpjdjNMQ2NCdm9SR21KSjkwcWJkMg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "07.12.2026",
+   "eff": {
+    "TSM": "+",
+    "NVDA": "+"
+   },
+   "impact": "טי-אס-אם-סי (TSM) נהנית מהיתרון התפעולי, ובמקביל היא רלוונטית לאנבידיה כלקוחה ולספקית המרכזית של השבבים.",
+   "k": 2026120776,
+   "macro": "הדומיננטיות של טי-אס-אם-סי בייצור השבבים המתקדמים נשארת מרכזית בדיון על שרשרת האספקה העולמית.",
+   "src": "TIKR.com",
+   "sum": "SemiAnalysis מעריכה שטי-אס-אם-סי מגיעה לנקודת איזון already ברמת ניצולת של 25% ושיש לה יתרון תחרותי עצום. מניית החברה נסוגה ב-4.69% ביום המסחר האחרון שנרשם.",
+   "t": [
+    "TSM",
+    "NVDA"
+   ],
+   "title": "טי-אס-אם-סי נמצאת בנקודת איזון already ב-25% ניצולת, לפי SemiAnalysis",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNUVmb0Foci1oTi1zOHFucXZVem5PQ3ppSjhiclZFbkhjWkRKendzU2N1VnNmekdBT2w1c2lDb2VpLVZva1BkVHVJSENBdVRQR2ZndEFnS2ZDRXRiU2VPd3MyZ1NoQWh2aXBjbXlSS0lsWUxleUJhNDVzQVRHbTJId2NQMUEtOUhwUmhUTWZtQ3JidHpyMnRuNm52a1BLYmdFcVR5ckpCTDdfZUJ0T2ZPVG5veUdSRS04NnNmeHF0b0dZVUxBU3kwXzRaQXROOUxLbENNQnV3OUlDdE4zdVlFVm13NDdsN1FaZW9YYXZwa0tCbF93WTJRag?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "07.12.2026",
+   "eff": {
+    "MU": "-",
+    "000660": "-",
+    "SNDK": "±"
+   },
+   "impact": "מיקרון (MU), SK Hynix (000660) ו-SanDisk (SNDK) נחשפות ללחץ תחרותי ולעלויות גבוהות יותר בשוק הזיכרון.",
+   "k": 2026120777,
+   "macro": "שוק הזיכרון נמצא תחת מתח בין ביקוש AI חזק לבין תחרות גוברת ושינויים בשרשרת האספקה.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מצביעים על כך שסמסונג ו-SK Hynix עשויות לעמוד בפני עלויות חלקים גבוהות יותר, בעוד מתחרה סינית מובילה בהערכות תשואת זיכרון AI. מניית מיקרון נסוגה ב-4.47% ומניית SK Hynix ב-5.77% ביום המסחר האחרון שנרשם.",
+   "t": [
+    "MU",
+    "000660",
+    "SNDK"
+   ],
+   "title": "מתחרה סינית של מיקרון מובילה בהערכות תשואת זיכרון AI",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSU9Cc2RBbnRDZnQ1Qjh4OHl4NVhzT2oyMmxWa2dSX3R4eTZjbFJIYjAtcW9LMzViSmZZa0lvMEdSeTcwRnJjNVByWWtpQzR0UGpsM1BwYVlYRGVrSW5Fb3UtQ3pNVjFIcUo4Ml9ZdUFPTTYwQUZKMTUwQndMREM5eFRuY1hTcThjOFFIWXBrWVpmdUxMNmE2WA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "07.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "CoreWeave (CRWV) ו-Nebius (NBIS) מושפעות ישירות מההערכה המחודשת של היקף ההוצאה על תשתיות ענן AI.",
+   "k": 2026120778,
+   "macro": "הציפיות להאטה בהוצאות ההון של ספקיות ה-AI משפיעות על כלל מגזר הענן הניאו.",
+   "src": "Yahoo Finance",
+   "sum": "מורגן סטנלי מציינת ש-CoreWeave ו-Nebius עשויות להרוויח בכל שלושת תרחישי ה-AI, אך תחזית ההוצאה על ענני ניאו ירדה ב-40%. מניית קורוויב נסוגה ב-12.23% ומניית נביוס ב-11.49% ביום המסחר האחרון שנרשם.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "מורגן סטנלי: CRWV ו-NBIS עשויות להרוויח בשלושת תרחישי ה-AI, תחזית ההוצאה על ענני ניאו יורדת ב-40%",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNYWdlamdibDY4ZzJqcDFMWnpzMU5idElOdWo5WldER1NDRDRjaG9yVkhJVE1zajFXY3RNZ3I2eGlSOXZYZlVmNTMzcTZtQlNWQ2FVY0VkREdqN1NaZFdCS2pBNGxWZ1dXU2ZxaE95Ty1oYjBCd2FLRUEzRVpfQXptM2htMHR5bHBJcXZZTm93?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "07.12.2026",
+   "eff": {
+    "GOOG": "±",
+    "AMZN": "±"
+   },
+   "impact": "אלפבית (GOOG) ואמזון (AMZN) משתתפות בתחרות על מודלי AI מתקדמים, וההגבלה הרגולטורית עשויה להשפיע על תוכניות המחקר שלהן.",
+   "k": 2026120779,
+   "macro": "הרגולציה על AI וביטחון סייבר הופכת לנושא מרכזי במדיניות האמריקאית.",
+   "src": "כלכליסט",
+   "sum": "לאחר שחברות OpenAI ואנתרופיק איתרו חולשות בהצפנת האינטרנט, ארה\"ב שוקלת להגביל את מחקר ה-AI בתחום. אנתרופיק נמצאת בפני הנפקה ותכננה כניסה למדד נאסד\"ק 100.",
+   "t": [
+    "GOOG",
+    "AMZN"
+   ],
+   "title": "אחרי ש-OpenAI ואנתרופיק מצאו חולשות בהצפנה: ארה\"ב שוקלת להגביל את מחקר ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpTjU1by1mMjFXRzZibnN1ZjlIZWhrRWMyMnFfb2lSOVB3M1F6TDltTkc5NXB6Z0NMODB0Xy1ORW56dlg3SkxPX25wdFRnX3BDR0tURkhXaFRwWWVsUXJCM0pRNUhCcHdOUnZN?oc=5",
+   "auto": true
+  }
+ ]
 }
