@@ -1067,7 +1067,8 @@ class AutoIsrael(unittest.TestCase):
     def test_verifier_confirmations_are_not_errors(self):
         out = [{"section": "equities", "problem": "ת״א 35: עלייה שבועית 6.34% – תואם."},
                {"section": "rates", "problem": "הדולר-שקל ירד ב-1.8% בשבוע, אך הסקירה מציינת עלייה"},
-               {"section": "geo", "problem": "אין סתירה; תקין."}]
+               {"section": "geo", "problem": "אין סתירה; תקין."},
+               {"section": "macro", "verdict": "תקין", "problem": "צמיחה 8.0% לעומת 17.2% — נכון, אבל הניסוח תקין"}]
         errs = self.ai.verify_review(self.good, "{}", None, "m", fake_verify=lambda: out)
         self.assertEqual(len(errs), 1); self.assertIn("rates", errs[0])
 
