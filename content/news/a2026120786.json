@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "MU": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA) נפגעת ישירות מהורדת היעד ומהחשש מהגבלות על משלוחי שבבים; גם מיקרון ו-TSM מושפעות מהסנטימנט הרחב בשבבים.",
+ "k": 2026120786,
+ "macro": "הסיכון הרגולטורי והמתח הגיאופוליטי סביב שבבי AI ממשיכים להכביד על מניות השבבים בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "Citi הורידה את מחיר היעד של אנבידיה ב-20% בעקבות חששות בנושא הממשל התאגידי והגבלות על שבבי AI. המניה ירדה ב-7.81% ביום האחרון ל-138.81 דולר.",
+ "t": [
+  "NVDA",
+  "MU",
+  "TSM"
+ ],
+ "title": "Citi מורידה את מחיר היעד של אנבידיה ב-20% בשל חששות ממבנה הממשל ומגבלות על שבבי AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWE93X2lYeFhOVWdKWnFuRzJLOG9nUUVqLUU4TUhQUWoxNnJXOFNKdDlHZmZzMERtaTNocjBuclZISElJaTVWREZMZ2VxM3BfcnFmT2FHbjNCTk93Q3IwZWx5NWZyQ3l0TjhQSmwwN0NMa25tR3luck4zZm9sOHh2T0Qxa1UyNmUySUdDcEVVQS1zV3hBc0ktSGVQSkVJSm43MkxzMHd2RVhnaHc5LWUzTm0yYmtNNWhGN1d1Y2RlYWlaNjJhTE9mdXJIc3A3U1lDSlpCRWNpWFYtNlpPTzFhRXVNTm0?oc=5",
+ "auto": true
+}

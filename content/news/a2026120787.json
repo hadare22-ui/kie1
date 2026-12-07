@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "07.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "-",
+  "NVDA": "-"
+ },
+ "impact": "הירידה בטכנולוגיה באירופה ובעולם משפיעה על מניות הענק הטכנולוגיות בתיק, במיוחד על אלה עם חשיפה לביקוש AI.",
+ "k": 2026120787,
+ "macro": "השוק ממתין להחלטת הפד, כשהציפיות לעליית ריבית בדצמבר מלחיצות את מניות הצמיחה.",
+ "src": "Yahoo Finance",
+ "sum": "מדדי המניות באירופה נסחרים בירידה קלה, כשהטכנולוגיה משמשת כמשקל כבד לירידה. המשקיעים ממתינים לנתוני התוצר ולהחלטת הפד.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "NVDA"
+ ],
+ "title": "מניות אירופה נסוגות לקראת נתוני תוצ״ג והחלטת הפד, בהובלת הטכנולוגיה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMGZzZzRIOXlDS2FXcnRwNVBHdFM5cFpzWHpvNXVQNXhUUXdQODZzS2tCQjhQQ2FZNWJ2YkoxYUVHbUFsWGgtVGVXbnIzT3ZJVzNWcnlCQzVobUh1X1BHMDRzaENQeURBbnJKVDl1c3RMUXBVMkkxcXkxSlZwYXVNX2o3cFF3RG1RYkM1X1Nsc1hVandEWUg4WWtyaVY?oc=5",
+ "auto": true
+}

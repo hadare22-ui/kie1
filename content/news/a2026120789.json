@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרון (MU) נפגעת מהורדת הדירוג ומתחזית DRAM מוחלשת; מניות הזיכרון האחרות בתיק עשויות לחוות לחץ דומה.",
+ "k": 2026120789,
+ "macro": "מחזור הזיכרון מושפע מביקוש AI אך גם מסיכוני היצע ותמחור, והשוק מתמחר את הכפילות הזו בתנודתיות גבוהה.",
+ "src": "Investing.com UK",
+ "sum": "Bernstein ו-Societe Generale הורידו את דירוג המניה של מיקרון בשל תחזית DRAM חלשה יותר. מניית מיקרון נסחרה ב-727.08 דולר לאחר ירידה של 4.47%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "Bernstein ו-SocGen מורידים את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSFBYV3Ixckk4eWlIWFg0NUw0SDFrMDhIRVRiUnhMd2xPVUJPSHhSbjd1ak5YSWJLVy1McEdRQXFWWWs0VkcwY1pMRVM0ekcwV2tZd2dMdDVGLXBFMlFGV0l1Y0k1ckp4MDZtYmdPQTgxUnpCSTdMNHlTQmlQb1N3VnRINHFhQnJzYno4bXVJNkkxaHVhczQzV0swTng1RnRnWmJfMlpWZkEyV2JUbjZxamluMGUwM0lNSk1DbmV4b3ZGem5uWm9lQnExSQ?oc=5",
+ "auto": true
+}

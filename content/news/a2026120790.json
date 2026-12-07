@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "NVDA": "±"
+ },
+ "impact": "נביוס (NBIS) וקורוויב (CRWV) חשופות לאילוצי מימון ולחץ על הביקוש לתשתיות; מניות תשתית ה-AI בכללותן עלולות להיפגע.",
+ "k": 2026120790,
+ "macro": "הגבלות הייצוא על שבבים מעצבות מחדש את שרשרת האספקה והמימון העולמית לתשתיות AI.",
+ "src": "Investing.com",
+ "sum": "בעקבות הגבלות שבבים חדשות של ארה״ב, בנקים מהדקים את הפיקוח על מימון מרכזי נתונים ל-AI באסיה. נביוס נסחרה ב-101.65 דולר לאחר ירידה של 11.49%.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "NVDA"
+ ],
+ "title": "הגבלות שבבים חדשות של ארה״ב מביאות להידוק הפיקוח של הבנקים על מימון מרכזי נתונים באסיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbENxTWxNN0NOcmZPVFlucUM1Z1Q2TTI3X1pDVVYyOEtaQ0E3Q2JCRGhnN190bmdXNUU1Yko4YlA2bWNBa1Y2dnc0YkxQTWlhYV9LUE5PNzA1ajVsWVFRWHdLUk9Odlc4TGdXNmtILV9DbTNpbDVDanVkZzA3SWVfSjVEZXdocFdMUUd2eDlIRDJQV1dzMEd4aGJxWGc3VHg4WnktWnJqaDVXSVBEaF9WbFJzNERoUzdNcGtJVVQwODVJY3o0WnVpMVBkTldWdENQWEE?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T12:50+02:00",
+  "generated": "2026-12-07T13:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1209,
+    "input_tokens": 2664,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1319,
+    "output_tokens": 3355,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23844,
+    "input_tokens": 632,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2770,
+    "output_tokens": 349,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23310,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2491,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,12 +54,12 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 336,
+  "items": 316,
   "il_items": {
    "LUMI": 4,
-   "POLI": 0,
+   "POLI": 6,
    "DSCT": 2,
-   "MZTF": 1,
+   "MZTF": 3,
    "FIBI": 2,
    "HARL": 2,
    "PHOE": 0,
@@ -62,107 +78,49 @@
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
+    "NVDA": "-",
     "MU": "-",
-    "SNDK": "-",
-    "000660": "-"
+    "TSM": "-"
    },
-   "impact": "מיקרון (MU) עצמה מושפעת ישירות, וכן מניות הזיכרון ושבבי ה-AI בתיק — SNDK ו-SK hynix (000660) — שכן תחזית DRAM חלשה משפיעה על כלל שוק הזיכרונות.",
-   "k": 2026120780,
-   "macro": "החשש מהאטה בשוק הזיכרונות מתרחש לצד חשש רחב יותר בסקטור ה-AI, לנוכח שאלות על מודל ההכנסות של מעבדי AI וענני הניאו.",
-   "src": "Investing.com",
-   "sum": "בנק ברנשטיין וסוסייטה ז'נרל הורידו את דירוג המניה של מיקרון, בשל תחזית מוחלשת לשוק זיכרונות ה-DRAM. המניה נסחרה ב-727.08 דולר לאחר ירידה של 4.47% ביום המסחר הקודם.",
+   "impact": "אנבידיה (NVDA) נפגעת ישירות מהורדת היעד ומהחשש מהגבלות על משלוחי שבבים; גם מיקרון ו-TSM מושפעות מהסנטימנט הרחב בשבבים.",
+   "k": 2026120786,
+   "macro": "הסיכון הרגולטורי והמתח הגיאופוליטי סביב שבבי AI ממשיכים להכביד על מניות השבבים בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "Citi הורידה את מחיר היעד של אנבידיה ב-20% בעקבות חששות בנושא הממשל התאגידי והגבלות על שבבי AI. המניה ירדה ב-7.81% ביום האחרון ל-138.81 דולר.",
    "t": [
+    "NVDA",
     "MU",
-    "SNDK",
-    "000660"
+    "TSM"
    ],
-   "title": "ברנשטיין וסוסייטה ז'נרל מורידות את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5JZG1CdnRWRVhldmd4aEdxSEtNQTNTampiYnp0SnJleGNNVG5lNlBHbFBUR25rUlp5VE82UEZuTEhQMkpudUhpdjIwUTJxTlVZN2dxNW1rbDZjeTJ3aGpMXzFhWnRiTm9HN3FLWTZKdVZFVWxZ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "07.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD), החשופה לפעילות בקריפטו, עשויה להיפגע מירידות בביטקוין; החשש מהצפנה משפיע גם על השוק הרחב של חברות הטכנולוגיה והענן.",
-   "k": 2026120781,
-   "macro": "הדיון הרגולטורי והטכנולוגי סביב סיכוני מחשוב קוונטי לאבטחת מידע מתגבר, והשוק מתמחר מחדש חברות סייבר מול נכסים דיגיטליים.",
-   "src": "The Jerusalem Post",
-   "sum": "ביטקוין ירד לאחרונה מתחת לרמות מרכזיות על רקע חששות קוונטיים ביחס לאבטחת הצפנה, בעוד מניות חברות הסייבר זינקו. מנכ\"ל Binance כינה את הסיכון הקוונטי הקרוב \"שמועות חסרות בסיס\".",
-   "t": [
-    "HOOD"
-   ],
-   "title": "סוף עידן הקריפטו? המכה שהפילה את ביטקוין – והעלתה את מניות הסייבר",
+   "title": "Citi מורידה את מחיר היעד של אנבידיה ב-20% בשל חששות ממבנה הממשל ומגבלות על שבבי AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5QS1Z1NFZHVHVCcXZvNWhEWkNNUWVsVFBVd1d5clZNR2g2RG5sZ19TUnJPVnVYN25jVGFvSWRuODhLZVVXdHk1aDFQNVN0TnJjbEhQYWZWQjNKZ0pEX25uQTVTa01pWTE2ZGNYSVY0NjNVUTh6NFk0Yg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWE93X2lYeFhOVWdKWnFuRzJLOG9nUUVqLUU4TUhQUWoxNnJXOFNKdDlHZmZzMERtaTNocjBuclZISElJaTVWREZMZ2VxM3BfcnFmT2FHbjNCTk93Q3IwZWx5NWZyQ3l0TjhQSmwwN0NMa25tR3luck4zZm9sOHh2T0Qxa1UyNmUySUdDcEVVQS1zV3hBc0ktSGVQSkVJSm43MkxzMHd2RVhnaHc5LWUzTm0yYmtNNWhGN1d1Y2RlYWlaNjJhTE9mdXJIc3A3U1lDSlpCRWNpWFYtNlpPTzFhRXVNTm0?oc=5",
    "auto": true
   },
   {
    "cat": "מאקרו",
    "d": "07.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
-    "MRVL": "±",
-    "SOFI": "±"
+    "MSFT": "-",
+    "GOOG": "-",
+    "NVDA": "-"
    },
-   "impact": "אנבידיה (NVDA) היא המניה המרכזית באירוע, וההשפעה נוגעת גם לסוחרי השבבים והתשתיות בתיק — AVGO, TSM, MRVL וכן SOFI בשל רגישות לריבית.",
-   "k": 2026120782,
-   "macro": "ההחלטה הקרובה של הפד והעונה של דוחות שבבי ה-AI מעצבות את מצב הרוח של השוק כולו.",
-   "src": "Reuters",
-   "sum": "השווקים נרגעו לאחר ירידות, בזמן שהמשקיעים נוהגים בזהירות לפני דוחות אנבידיה והחלטת הפד. מניית אנבידיה נסחרה ב-138.81 דולר לאחר ירידה של 7.81% ביום המסחר הקודם.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MRVL",
-    "SOFI"
-   ],
-   "title": "המניות נרגעות כשהזהירות שוררת לפני דוחות אנבידיה ופגישת הפד",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "07.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "VRT": "-",
-    "CEG": "-",
-    "BE": "-",
-    "NVDA": "-",
-    "AVGO": "-",
-    "MRVL": "-",
-    "MU": "-"
-   },
-   "impact": "קורוויב ונביוס מושפעות ישירות מההאטה בהוצאות; חברות התשתית והחשמל — VRT, CEG, BE — עשויות להיפגע מביקוש נמוך יותר להקמת מרכזי נתונים, וכן שבבי AI כמו NVDA ו-AVGO.",
-   "k": 2026120783,
-   "macro": "השוק מטמיע חשש מהאטה בהשקעות התשתית של בינה מלאכותית, לאחר תקופה ארוכה של צמיחה חדה.",
+   "impact": "הירידה בטכנולוגיה באירופה ובעולם משפיעה על מניות הענק הטכנולוגיות בתיק, במיוחד על אלה עם חשיפה לביקוש AI.",
+   "k": 2026120787,
+   "macro": "השוק ממתין להחלטת הפד, כשהציפיות לעליית ריבית בדצמבר מלחיצות את מניות הצמיחה.",
    "src": "Yahoo Finance",
-   "sum": "על פי דיווח, ספקיות מחשוב ה-AI מסוג Neocloud צפויות להוציא כ-40% פחות על מרכזי נתונים עד 2030. מניות CoreWeave (CRWV) ו-Nebius (NBIS) נסחרו ב-47.94 ו-101.65 דולר לאחר ירידות של כ-12% ו-11% ביום המסחר הקודם.",
+   "sum": "מדדי המניות באירופה נסחרים בירידה קלה, כשהטכנולוגיה משמשת כמשקל כבד לירידה. המשקיעים ממתינים לנתוני התוצר ולהחלטת הפד.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "VRT",
-    "CEG",
-    "BE",
-    "NVDA",
-    "AVGO",
-    "MRVL",
-    "MU"
+    "MSFT",
+    "GOOG",
+    "NVDA"
    ],
-   "title": "ספקיות מחשוב AI מסוג Neocloud צפויות לצמצם הוצאות ב-40% בשל קשיים במרכזי הנתונים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ2Z1bDVXSnVJSHdYNWxHbk9xLVNqZUN1YXRwUTR6TFNCVU5KWnVVckZzbFlvemMtNTI5ZXpSM2QzSmt3RHhHclFBY19udWMzT2RBZFNvb0pLNlRFbzZOZXhHUXdFbGc2UXdpXzNnemxEUmFEV1hQN1ZuN3pyQ0tIUjhTTXVicXp2YzdYTUFTSGJ3THB1amtRblhLZHo?oc=5",
+   "title": "מניות אירופה נסוגות לקראת נתוני תוצ״ג והחלטת הפד, בהובלת הטכנולוגיה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMGZzZzRIOXlDS2FXcnRwNVBHdFM5cFpzWHpvNXVQNXhUUXdQODZzS2tCQjhQQ2FZNWJ2YkoxYUVHbUFsWGgtVGVXbnIzT3ZJVzNWcnlCQzVobUh1X1BHMDRzaENQeURBbnJKVDl1c3RMUXBVMkkxcXkxSlZwYXVNX2o3cFF3RG1RYkM1X1Nsc1hVandEWUg4WWtyaVY?oc=5",
    "auto": true
   },
   {
@@ -171,40 +129,88 @@
    "eff": {
     "MSFT": "-",
     "AMZN": "±",
-    "ANT": "±"
+    "GOOG": "±"
    },
-   "impact": "מיקרוסופט (MSFT), שמשקיעה ב-OpenAI, עלולה להיפגע מחשש זה; אמזון (AMZN) וקבוצת Anthropic (ANT) מושפעות מהתמחור היחסי בין השחקנים בענף.",
-   "k": 2026120784,
-   "macro": "הדיון על תמחור חברות ה-AI הפרטיות והציבוריות והשפעתו על ההשקעות של ענקיות הטכנולוגיה נמשך.",
-   "src": "TIKR.com",
-   "sum": "אנליסט ההשקעות גאווין בייקר טען כי מימון OpenAI יהפוך לקשה יותר אם Anthropic תגיע לשווי של 3 טריליון דולר. לפי הדיווח, המצב מהווה בעיה למיקרוסופט.",
+   "impact": "מיקרוסופט (MSFT) חשופה להשקעתה ב-OpenAI ולהתחייבותה לתשתיות AI, כך שהאטה בצמיחה של השותפה משפיעה ישירות על התזה שלה.",
+   "k": 2026120788,
+   "macro": "הדיון על כדאיות השקעות ה-AI הענקיות מתעצם, וזה מעמיד ענקיות הענן תחת לחץ גם בימים שהשוק הרחב מתאושש.",
+   "src": "Yahoo Finance",
+   "sum": "מניית מיקרוסופט ירדה ב-3.66% ביום האחרון ל-450 דולר, בעוד השוק עולה. המשקיעים מייחסים את הירידה לחשש מהאטה בצמיחת OpenAI.",
    "t": [
     "MSFT",
     "AMZN",
-    "ANT"
+    "GOOG"
    ],
-   "title": "גאווין בייקר: OpenAI תהיה \"קשה למימון במידה רופפת\" אם Anthropic תגיע ל-3 טריליון דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZjJTOEI3eEVYWjN4c25JNjhHTEdOQzUyZ3p6bzZtZ2dYQlJlQjFIOUJWRFNFLUxUVExsbVN4d2FDV0JiRENJNkRvZkgzbTZQbmNMRmJuWEV6UDFsRHFCYS00X1ZMc090U1ZKQkdTZDQ2RkhMczBOYTM3b09nRUtLNUh2Yzk2VFZMM2tuc0dsTVFzczZWU0xsaWpLeERud0cyVkIwWF9mSTJMZE5OVl9oYUpkN0lyblVxcnZPNjVRakpYLTl1TFFjMnFKR20wUE1jbk1R?oc=5",
+   "title": "מניית מיקרוסופט נופלת בחדות כשהשוק עולה; החשש: האטה ב-OpenAI",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZnMwRGlXOHNZcGVROVp1TnhyaVZnbDJZX1U5aDF4bWdQNXhSUDFsOVlPS2duZndONE84Nm1WOWROTVNFaWFGSHJmdllORmdPUWgxSURzQ1g1VkdTNmQtZjE3b2R2SW5XT3ZkZF9YNmFTQ0hTaXFJVjRZU0ZyY0t1TTlKT0o3RjdJSEIwMFVRYk9JQWozazZQNHVpN1c0YzJtaWp4bDA5S0lIby1zdUNqTXVmbmtiVkVVdlRZS1h0OUI2QQ?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "זיכרון",
    "d": "07.12.2026",
    "eff": {
-    "GOOG": "±"
+    "MU": "-",
+    "SNDK": "-",
+    "000660": "-"
    },
-   "impact": "אלפבית (GOOG), הבעלים של וויימו, מושפעת מהפער בין השווי לביצוע התפעולי של היחידה.",
-   "k": 2026120785,
-   "macro": "שוק הרכב האוטונומי מתמודד עם שאלות על קצב האימוץ והרווחיות לאורך זמן.",
-   "src": "ביזפורטל",
-   "sum": "חברת הרובוטקסי וויימו מוערכת בכ-126 מיליארד דולר, אך קצב ההתרחבות שלה נתקע. הדיווח מתמקד בפער בין השווי לבין צמיחה תפעולית.",
+   "impact": "מיקרון (MU) נפגעת מהורדת הדירוג ומתחזית DRAM מוחלשת; מניות הזיכרון האחרות בתיק עשויות לחוות לחץ דומה.",
+   "k": 2026120789,
+   "macro": "מחזור הזיכרון מושפע מביקוש AI אך גם מסיכוני היצע ותמחור, והשוק מתמחר את הכפילות הזו בתנודתיות גבוהה.",
+   "src": "Investing.com UK",
+   "sum": "Bernstein ו-Societe Generale הורידו את דירוג המניה של מיקרון בשל תחזית DRAM חלשה יותר. מניית מיקרון נסחרה ב-727.08 דולר לאחר ירידה של 4.47%.",
    "t": [
-    "GOOG"
+    "MU",
+    "SNDK",
+    "000660"
    ],
-   "title": "וויימו שווה 126 מיליארד דולר, אבל ההתרחבות של הרובוטקסי נתקעת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE94QXRwVl9pc2ZHeklEei1EeG1QWFF1OGZvZGVQUkJORXUxYjBQZFpLOGRyNVFmZG0tX1JfSk1ETjVZbGJUNndqMUpZYWQweGlsQnRoWWJlSHVRV0E4Ui1CaEQySFpDb2ZZMGwxNQ?oc=5",
+   "title": "Bernstein ו-SocGen מורידים את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSFBYV3Ixckk4eWlIWFg0NUw0SDFrMDhIRVRiUnhMd2xPVUJPSHhSbjd1ak5YSWJLVy1McEdRQXFWWWs0VkcwY1pMRVM0ekcwV2tZd2dMdDVGLXBFMlFGV0l1Y0k1ckp4MDZtYmdPQTgxUnpCSTdMNHlTQmlQb1N3VnRINHFhQnJzYno4bXVJNkkxaHVhczQzV0swTng1RnRnWmJfMlpWZkEyV2JUbjZxamluMGUwM0lNSk1DbmV4b3ZGem5uWm9lQnExSQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "07.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "NVDA": "±"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) חשופות לאילוצי מימון ולחץ על הביקוש לתשתיות; מניות תשתית ה-AI בכללותן עלולות להיפגע.",
+   "k": 2026120790,
+   "macro": "הגבלות הייצוא על שבבים מעצבות מחדש את שרשרת האספקה והמימון העולמית לתשתיות AI.",
+   "src": "Investing.com",
+   "sum": "בעקבות הגבלות שבבים חדשות של ארה״ב, בנקים מהדקים את הפיקוח על מימון מרכזי נתונים ל-AI באסיה. נביוס נסחרה ב-101.65 דולר לאחר ירידה של 11.49%.",
+   "t": [
+    "NBIS",
+    "CRWV",
+    "NVDA"
+   ],
+   "title": "הגבלות שבבים חדשות של ארה״ב מביאות להידוק הפיקוח של הבנקים על מימון מרכזי נתונים באסיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbENxTWxNN0NOcmZPVFlucUM1Z1Q2TTI3X1pDVVYyOEtaQ0E3Q2JCRGhnN190bmdXNUU1Yko4YlA2bWNBa1Y2dnc0YkxQTWlhYV9LUE5PNzA1ajVsWVFRWHdLUk9Odlc4TGdXNmtILV9DbTNpbDVDanVkZzA3SWVfSjVEZXdocFdMUUd2eDlIRDJQV1dzMEd4aGJxWGc3VHg4WnktWnJqaDVXSVBEaF9WbFJzNERoUzdNcGtJVVQwODVJY3o0WnVpMVBkTldWdENQWEE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "07.12.2026",
+   "eff": {
+    "SOFI": "-",
+    "HOOD": "±"
+   },
+   "impact": "סופי (SOFI) נחשפת לסיכון רגולטורי על תמחור ההלוואות שלה, וזה עלול לפגוע בפוטנציאל הרווחיות של הפעילות האישית.",
+   "k": 2026120791,
+   "macro": "הפוליטיקה של הריביות והנגישות לאשראי הופכת לנושא מרכזי, במיוחד על רקע התמחור הגבוה של ריביות הפד.",
+   "src": "TIKR.com",
+   "sum": "סופי מציינת ריבית של 12.8% על הלוואותיה האישיות, בזמן שטראמפ מבקש להגביל ריביות כרטיסי אשראי לתקרה של 10%. מניית סופי נסחרה ב-12.94 דולר לאחר ירידה של 4.01%.",
+   "t": [
+    "SOFI",
+    "HOOD"
+   ],
+   "title": "הלוואות האישיות של סופי מניבות 12.8%; טראמפ מבקש להגביל ריביות כרטיסי אשראי ל-10%",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWDdYSmpIRkwtM09UUmZydmRHdjFnYXBCX19saE15Rm5XbDJ4T3NuUXROTkQzYXRfM2lJSGFSMnVwUjBWWXVlUzRUOW43WVh2RUZBb29aUW1mcDZFYWdWYjB5M1A3MDUzX3F3RUhvX2J3Z01qVTFQWEMwb01iRFlnUVpZa0tPX0dYUHFpWVlFcWFVZlNidDVNY0M1ZG1yUjR0RVVtd3FJM09vM20tamZzNkVsTUhuQm94eHQ2bjRIQ202UUhNMjBkRjRQUi1zVXN1UVVUTjBR?oc=5",
    "auto": true
   }
  ]
