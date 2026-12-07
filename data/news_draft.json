@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T07:25+02:00",
+  "generated": "2026-12-07T08:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2939,
+    "input_tokens": 1418,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4535,
+    "output_tokens": 1665,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3178,
+    "input_tokens": 544,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4187,
+    "output_tokens": 221,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,46 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2617,
+    "input_tokens": 18615,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3538,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 618,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 357,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 20755,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2201,
+    "output_tokens": 2526,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -86,153 +54,151 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 315,
+  "items": 305,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
-   "DSCT": 1,
+   "DSCT": 2,
    "MZTF": 1,
    "FIBI": 2,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 0,
+   "MGDL": 5,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 0
+   "NWMD": 1
   },
   "main_items": 6,
-  "pruned": [
-   "n2026112698.json",
-   "n2026112697.json",
-   "n2026112699.json"
-  ]
+  "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "ענן",
    "d": "07.12.2026",
    "eff": {
-    "NVDA": "±",
-    "TSM": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "אנבידיה ו-Lam Research (שרשרת ציוד הייצור והשבבים) חשופות לאילוץ באספקת הוופלים, ולמגמת הירידה במניות ציוד הייצור.",
-   "k": 2026120750,
-   "macro": "מחסור בתשתיות ייצור השבבים ממשיך להעמיד לחץ על שרשרת האספקה של תעשיית ה-AI.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל TSMC אמר ללקוחות שאין לו עוד וופלים לחלוק, בעוד מניית Lam Research ירדה ב-11% במהלך החודש האחרון.",
+   "impact": "מניות קורוויב (CRWV) ונביוס (NBIS) נחשפות להשוואת מחירי שכירות GPU מול SpaceX, מה שעשוי להשפיע על תמחור השירותים שלהן.",
+   "k": 2026120756,
+   "macro": "הדיון על מחירי תשתיות ה-AI מתרחש על רקע חששות רחבים בשוק מסביב להכנסות ומחירי שבבי ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "אילון מאסק טען שהצעות השכירות של SpaceX ל-GPU גבוהות במיוחד, בעוד שהמחירים שגובות CoreWeave ונביוס מוצגים כהשוואה. נביוס ירדה כ-11% ביום המסחר האחרון שבנתוני המחירים.",
    "t": [
-    "NVDA",
-    "TSM"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מנכ״ל TSMC ללקוחות: ״אין לי עוד וופלים לחלוק״; מניית Lam Research ירדה ב-11% בחודש",
+   "title": "מאסק מכנה את הצעות השכירות של SpaceX ל-GPU ״מגוחכות במחיר״",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeEFjWlE1bzNTeFVEbDljRVZfZXFoRjE4T09tS1B0X0VsUnJnOEtwdV91OWxNRUFjVVRQOElWRWVaaUpsTmJob3NpdUVTR3NuZko4OHJvMWlPRmkxc1g3a1dqY2JsNGg0LTBGNG1icElCaDV1SHcyTWFGQXdWbVdRNFNId3lRZnNpckRjSWI2Wk5aRUxtSENNZ0t2aGItSllBWVNpZlJXc0VrUVRnTzU4VnRzcEdiSkhHNXZiM0FLMlA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTFIwcUM0bVVKZHZNUUw5bjVXLW1FdVVab0oyV3dsLTk4bTB2a1ZwZXRjZnZtX1RhWVZVVmhNZlJGb2hqbC0tTjZnQlI2OUNPNllJQ0NfcWxja1lnTkhaNW1SU052QW5yT2diLW5BVHg0QzJCQWxKa1AzSW14blF1emVlOHQtTER3OV9TQm5sTGNqVmlC?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "מאקרו",
+   "d": "07.12.2026",
+   "eff": {
+    "SOFI": "±"
+   },
+   "impact": "סופי (SOFI), כחברת פינטק הנשענת על עלויות מימון, רגישה במיוחד לשינויי ריבית ולציפיות לגביהן.",
+   "k": 2026120757,
+   "macro": "הציפיות לריבית בארה״ב משפיעות על מניות הצמיחה והטכנולוגיה כולן, ושוק ההון מתמחר כעת תרחישי העלאה מול הורדה.",
+   "src": "Yahoo Finance",
+   "sum": "מארק זנדי, כלכלן הראשי של Moody's, הזהיר מטעות חמורה של הפד בהעלאת ריבית צפויה. הנתונים בשוק מגלים שהימורי העלאת הריבית של הפד מתקררים לפי דיווח Reuters על הרופי.",
+   "t": [
+    "SOFI"
+   ],
+   "title": "מארק זנדי מ-Moody's מזהיר מ״טעות חמורה״ לפני העלאת ריבית צפויה בפד",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZ3Zya3VaZ0JKblZkMF9PZnlsbGVTTjh2MUE0RDJLX1JtZEZuLV83Zkc2UDVKTk1xSEpZV2hGV1drTkpGVkVXcUVITGZxNVZVdTFFR0lONjZUTldpc3EzSmJCblNKTU9VbkhTSlRnS2w1dEVac3luR3VQNktZT1dWZ2tOUlBvM1pQN0pYTkJwWG9ESDlXeGtqeWlLNU0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
     "NVDA": "-",
-    "MU": "±",
-    "MRVL": "±"
+    "AVGO": "±",
+    "MU": "±"
    },
-   "impact": "אנבידיה נחשפת לסיכון רגולטורי ופוליטי מתמשך, וגם מניות הזיכרון (מיקרון, SK hynix) ו-Marvell רגישות להתפתחויות בהגבלות הייצוא.",
-   "k": 2026120751,
-   "macro": "הרגולציה האמריקאית על יצוא שבבים לסין והשלכותיה הפוליטיות נשארות גורם לא ודאי בשוק השבבים.",
-   "src": "Reuters",
-   "sum": "חברי קונגרס בארה״ב העלו שאלות על מידת הפיקוח של מזכיר המסחר לוטניק בהקשר להפרשת אנבידיה, שבמרכזה חשש לציות לייצוא שבבים.",
+   "impact": "אנבידיה (NVDA) היא המרכיב המרכזי בחשיפת התיק לשבבי AI, וכל עיכוב בדיווח עשוי להגביר את הלחץ על המניה ועל מניות השבבים האחרות.",
+   "k": 2026120758,
+   "macro": "סיכון הדיווח מתווסף לתנודתיות רחבה במניות ה-AI ולשאלות סביב ביקוש לשבבים בשוק העולמי.",
+   "src": "The Motley Fool",
+   "sum": "דיווחים מצביעים על כך שאנבידיה צפויה לא לעמוד במועד הגשת דוח ה-10-Q הרבעוני, מה שמוסיף לחששות המשקיעים בעקבות פרשיית החקירה סביב החברה. המניה נסחרה ב-138.81 דולר לאחר ירידה של 7.81% ביום המסחר האחרון שבנתוני המחירים.",
    "t": [
     "NVDA",
-    "MU",
-    "MRVL"
+    "AVGO",
+    "MU"
    ],
-   "title": "חברי קונגרס מטילים ספק בפיקוח של לוטניק על רקע הפרשת אנבידיה",
+   "title": "אנבידיה צפויה להחמיץ את מועד הגשת דוח ה-10-Q; מה קרה בפעם הקודמת ב-2006",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZk50UVlkMmtXZTNDRG00Q1ZDbXIySVlVa25xS0pibldsZEVXaFV5bnFnOEMxMEY2MC1qcWRtWElrZVdPZUdsVW0tc09GM1RiT0o3dGwwdGlzZ05jV2s4SlREbXVkZC1QM21jczZVNW1oQ0JEbzc2OWhrSURqRS1ZbFNQdnVuSDZxNVZBejJ3aF9IMlp6cVRVVGZaZmdzdzdmR1NDZW1yTERVODRUUGFiZV90QQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "07.12.2026",
-   "eff": {
-    "SNDK": "-"
-   },
-   "impact": "סנדיסק חשופה לתחרות מוגברת בשוק ה-NAND, לאחר שהכניסה של Kioxia לבורסה האמריקאית מחזקת מתחרה ישירה.",
-   "k": 2026120752,
-   "macro": "שוק הזיכרון נותר תנודתי, עם מתחרים שמגייסים הון ומתחזקים בשוק הציבורי האמריקאי.",
-   "src": "Investing.com",
-   "sum": "מניות Kioxia זינקו בעקבות תוכנית רכישה עצמית בסך 13.7 מיליארד דולר ותוכניות לרישום בבורסה האמריקאית.",
-   "t": [
-    "SNDK"
-   ],
-   "title": "מניות Kioxia מזנקות בעקבות רכישה עצמית של 13.7 מיליארד דולר ותוכניות לרישום בארה״ב",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV052YmJuVXlEZEtUSENDOXoyN2FIenNxc3pfdF83QmpLSGhTVmx1TG5LZ1BmcDNBUnlvaS1TUDVLRGdnWW9MRloxVTJ6UlVjMmtDbkhGaFEzZEZuc2dRRjFoUG12ZWlOVkd2c0lsLTdGSGtLbzBoU21MendHdzNVeWIxWktTMmtvZmZmd3V6VEctM2k2NFJnWTdfa2t1c3pKaVdwZWM0SDFxZi1uUmxmd2N3?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "07.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד חשופה לתנודות במחירי הקריפטו ולתחזית ההכנסות ממסחר בנכסים דיגיטליים.",
-   "k": 2026120753,
-   "macro": "הקשר בין איומי ה-AI על ההצפנה לשוק הקריפטו הפך לגורם מרכזי בתנודתיות הנכסים הדיגיטליים.",
-   "src": "CNBC",
-   "sum": "ביטקוין התאושש מעל 46,000 דולר, לאחר שמעבדות AI הרגיעו את החשש מפגיעה בהצפנה, אך המסחר צפוי להישאר תנודתי.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין מתאושש מעל 46,000 דולר; מעבדות AI מרגיעות את חשש ההצפנה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkHSAXtBVV95cUxPSVhyeFNKZUZ5a19Fbm90RWFkTS1CT04zcDBvTjh5YzZYZmdNNF81MHRnLWlic1M5NHpHVDdyV2JGRHJWSC1BOVFVYlpPQ1FuN0thaXVmSUhnX2ZvQkp2bGhfUDZ4MWtVOFZhbXJjXzRXeGpFLVhIdlQ3OWs?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "07.12.2026",
-   "eff": {
-    "HOOD": "+"
-   },
-   "impact": "רובינהוד, המוכרת את עצמה כפלטפורמת מסחר נגישה, נהנית ממגמה של הרחבת שעות המסחר לקהל הקמעונאי.",
-   "k": 2026120754,
-   "macro": "ההרחבה של שעות המסחר משנה את מבנה הנזילות והתמחור בשוק האמריקאי.",
-   "src": "Reuters",
-   "sum": "מניות ארה״ב מתחילות לסחור 23 שעות ביממה, צעד שמגדיל את נגישות המשקיעים לשוק מחוץ לשעות המסחר הרגילות.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "מסחר של 23 שעות בוול סטריט: שינוי מבני שנכנס לתוקף",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSjNrUmhFM3BNZmhxLU51THZNZl9DckdMbzB0YUF0QlN6N0F2WklrRU56Y2I4RUc5cFhRRzNMQlVaQU1lZmczNDd1UEk2LXUwS0ZQeVdJZFNHeFZhNzBXTEo0OHQ0b2x2SkxncGJBNDQybTg4UUZyTS1Ta3NIWEFPZDB0RGk5SmlNMTBncQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQVN6ZlZCUWZsR2tCU0tDSnJmLW15WHJJNXFuVDR2SnhuVGNWWlhUbHdwUzdfRW44dDNtcncxaFppYUNTZlhiamRaWkdpUVFLcmNzVnBTa2pZY0Z2YmVWZUN6R3RNanh6TXNueWhrZ3dqal9fel92dkNWeVJ1bjFzSmZKT2pVdmMwT2MzRFRfOGpwWllxUl9kbWxjWWx3Njh1WnBzNXZVRmZ2TzVJUjNUc1I4RjBWVUo3Y0steU80YWVvOHJnd2h4OGNR?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
-    "AVGO": "-",
-    "TSM": "-"
+    "NVDA": "±"
    },
-   "impact": "ברודקום ו-TSMC (הזוכות מביקוש לשבבי AI מותאמים) חשופות להשפעה מהאטה אפשרית בהכנסות לקוחות ה-AI.",
-   "k": 2026120755,
-   "macro": "החשש מתזמון ההכנסות של חברות ה-AI הגדולות מערער את תחזיות הביקוש בשרשרת השבבים כולה.",
-   "src": "Yahoo Finance",
-   "sum": "מניות Broadcom ירדו לאחר דיווחים על הכנסות OpenAI שמשפיעות על ביקוש לשבבי AI, ועל חשש רגולטורי; המניה נפלה בכ-7.82% ביום המסחר האחרון.",
+   "impact": "אנבידיה (NVDA) נמצאת במרכז ההתפתחות, ולהמשך החקירה השפעה על אמון המשקיעים בחברה ובהנהלתה.",
+   "k": 2026120759,
+   "macro": "פרשיית החקירה משתלבת בלחץ רגולטורי רחב על חברות השבבים והבינה המלאכותית בארה״ב.",
+   "src": "CNBC",
+   "sum": "היועץ המשפטי האמריקאי טוד בלאנש אמר שאין עדות לכך שג׳נסן הואנג או אנבידיה ביצעו פשע, אך החקירה ממשיכה. הדבר מגיע לאחר שבוע של כותרות קשות סביב החברה.",
    "t": [
-    "AVGO",
-    "TSM"
+    "NVDA"
    ],
-   "title": "מניות Broadcom יורדות על רקע ביקוש ל-AI ודאגות רגולטוריות",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSmoyVERGYXpyOE5Wb1dkNEVQcXFjVkVWd1VuVmFKQWxSNlhGY0Q5Wk1CTUpzQWVQUTVPM3VZUWx3ZlV3dmlnOEphd0pUTUJFcnpIWVE4Ymhxc2hOY3c2MllMaUVXeUhVLWM0V3pITnpJZUZPTzhrYUhZcldqWmxaeXJWQTQ5TWlVY0wzeE9jcElGcmpGUUE2Nl8wRXc?oc=5",
+   "title": "היועץ המשפטי: אין עדות לכך שהואנג או אנבידיה ביצעו פשע, אך החקירה נמשכת",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWXJITkI5LW9FVXpMUWEyNGdJelFwM0gwblp4eTdJRUlyY0ktc2xManVtRkVPZl9QZF9XdVZ6WWdIbzF4al9qYXFVZ1JZbTZiOWZWVjNpTDFRY21QUG5PT3YyNzVfNGhPMDlGNVF6TE9UU3l5c2ZEUlRCemJ3YXBrX0pTeHdITWd2dzNYWEtIbTlnTC1ka2NOelNBN2pFbHNmUkgwZjJfdWXSAa4BQVVfeXFMT3FsMVROOTdzM1hsdXN4dlBnam5vQmYzdnUwa1BkVERzQTc5Y244amRGTVdnbVIzNlFWcXQ3YUJtUXhTa2lXYkVuaGptc1drTGNnRzNIYW9zQVlSNFVkYUVmaG50NEE4VVR1S0FwcDFhOWY3eVlZdVRxSUVZOXhJckkyNE5RYXdlaEg2WElVSElhX0R0WjQ3aXlUcTg1REp6SHZYUXJxNUNJZXBDU0ln?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "07.12.2026",
+   "eff": {
+    "GOOG": "+"
+   },
+   "impact": "אלפבית (GOOG) מרחיבה את יכולות הבינה המלאכותית שלה במוצרי הפלטפורמה, מה שמחזק את מיצובה בתחום ה-AI.",
+   "k": 2026120760,
+   "macro": "התחרות בין ענקיות הטכנולוגיה על מודלי AI ממשיכה להתעצם, במיוחד בתחום המוצרים הצרכניים והארגוניים.",
+   "src": "Yahoo Tech",
+   "sum": "גוגל השיקה עדכון ל-Gemini 4 Live Translate שמקצר את העיכוב המורגש בשיחות Google Meet מתורגמות. המניה לא נכללה בנתוני המחירים לתאריך זה.",
+   "t": [
+    "GOOG"
+   ],
+   "title": "Gemini 4 Live Translate מצמצם את העיכוב בשיחות Google Meet מתורגמות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORWRXdGFULUJvTmVjYTZQbFNVc2RpbmduTkUxSDluTDFaLUNsVVg4TmFBXzdUUnBscG9yUXNLZ1BWWm5ZRS16WGtMV1pCOHFBbnpmWmhvQklSMnhXYXhYQjlhYXl5QkhaT0d5cEJHeVdhekFJNDVWcUJkWExkRXJlV29RdVhRSk9SV25LNV9B?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "07.12.2026",
+   "eff": {
+    "CEG": "±",
+    "BE": "±",
+    "VRT": "±"
+   },
+   "impact": "קונסטליישן אנרג׳י (CEG), בלום אנרג׳י (BE) וורטיב (VRT) נחשפות לשינוי בתנאי הביקוש והעלויות של מרכזי הנתונים, כשחלקן עשויות ליהנות ממודלי אספקת חשמל ישירה.",
+   "k": 2026120761,
+   "macro": "צמיחת מרכזי הנתונים לשירותי AI מחזקת את הדיון הציבורי והרגולטורי על צריכת החשמל והעלויות לצרכנים.",
+   "src": "Yahoo",
+   "sum": "הקונגרס האמריקאי אישר חקיקה שמטרתה להטיל על מרכזי נתונים אחריות לעלויות החשמל הגוברות שלהם. ההחלטה עשויה להשפיע על עלויות התפעול של מפעילי מרכזי הנתונים ועל ביקוש לפתרונות אנרגיה.",
+   "t": [
+    "CEG",
+    "BE",
+    "VRT"
+   ],
+   "title": "הקונגרס אישר חקיקה שתטיל על מרכזי נתונים אחריות לעלויות החשמל הגוברות שלהם",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONmpseWd6aVdGRlA1ak5UY3VzODB4YjJFX2tWZkFENGRWRDVPUm5IVWJDMFBPRGhOOHNjeGtrWlphbHlYaXEtc0NjcjNiVVZkcTVyQXo2blhXc0c2ZHBOQlI4VHhiUVlKbWc0ckt3Y1ZMLVJqaGZOcm16VFg2X1RwYXA3bUJZSG16NjEyQWZqSVVSOTdibGVKVFIyWU40bDE4WktReQ?oc=5",
    "auto": true
   }
  ]
