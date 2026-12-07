@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה ו-Lam Research (שרשרת ציוד הייצור והשבבים) חשופות לאילוץ באספקת הוופלים, ולמגמת הירידה במניות ציוד הייצור.",
+ "k": 2026120750,
+ "macro": "מחסור בתשתיות ייצור השבבים ממשיך להעמיד לחץ על שרשרת האספקה של תעשיית ה-AI.",
+ "src": "TIKR.com",
+ "sum": "מנכ״ל TSMC אמר ללקוחות שאין לו עוד וופלים לחלוק, בעוד מניית Lam Research ירדה ב-11% במהלך החודש האחרון.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "מנכ״ל TSMC ללקוחות: ״אין לי עוד וופלים לחלוק״; מניית Lam Research ירדה ב-11% בחודש",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeEFjWlE1bzNTeFVEbDljRVZfZXFoRjE4T09tS1B0X0VsUnJnOEtwdV91OWxNRUFjVVRQOElWRWVaaUpsTmJob3NpdUVTR3NuZko4OHJvMWlPRmkxc1g3a1dqY2JsNGg0LTBGNG1icElCaDV1SHcyTWFGQXdWbVdRNFNId3lRZnNpckRjSWI2Wk5aRUxtSENNZ0t2aGItSllBWVNpZlJXc0VrUVRnTzU4VnRzcEdiSkhHNXZiM0FLMlA?oc=5",
+ "auto": true
+}

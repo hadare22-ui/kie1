@@ -1,17 +1,81 @@
 {
  "log": {
-  "generated": "2026-12-06T23:24+02:00",
+  "generated": "2026-12-07T07:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 25703,
+    "input_tokens": 2939,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2318,
+    "output_tokens": 4535,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4187,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2617,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3538,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 618,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 357,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 20755,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2201,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,100 +84,155 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "items batch 0: no valid JSON in model output"
-  ],
+  "errors": [],
   "rejected": 0,
   "items": 315,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 1,
    "MZTF": 1,
    "FIBI": 2,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 6,
+   "MGDL": 0,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 1
+   "NWMD": 0
   },
-  "main_items": 3,
-  "pruned": []
+  "main_items": 6,
+  "pruned": [
+   "n2026112698.json",
+   "n2026112697.json",
+   "n2026112699.json"
+  ]
  },
  "main": [
   {
-   "cat": "ענן",
-   "d": "06.12.2026",
+   "cat": "שבבים",
+   "d": "07.12.2026",
    "eff": {
-    "AMZN": "+",
-    "GOOG": "+",
-    "MSFT": "-"
+    "NVDA": "±",
+    "TSM": "±"
    },
-   "impact": "אמזון ואלפאבית נהנות מהמגמה לפי הכותרת, ומיקרוסופט נמצאת בלחץ בתחום התוכנה.",
-   "k": 2026120746,
-   "macro": "המעבר למודלים פתוחים מסמן שינוי במבנה שוק הבינה המלאכותית ובתחרות בין הענקיות.",
+   "impact": "אנבידיה ו-Lam Research (שרשרת ציוד הייצור והשבבים) חשופות לאילוץ באספקת הוופלים, ולמגמת הירידה במניות ציוד הייצור.",
+   "k": 2026120750,
+   "macro": "מחסור בתשתיות ייצור השבבים ממשיך להעמיד לחץ על שרשרת האספקה של תעשיית ה-AI.",
    "src": "TIKR.com",
-   "sum": "מנכ״ל AWS העריך כי בין 50 ל-90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות. מניית מיקרוסופט נסחרה ב-450 דולר לאחר ירידה של 3.66% ביום המסחר הקודם.",
+   "sum": "מנכ״ל TSMC אמר ללקוחות שאין לו עוד וופלים לחלוק, בעוד מניית Lam Research ירדה ב-11% במהלך החודש האחרון.",
    "t": [
-    "AMZN",
-    "GOOG",
-    "MSFT"
+    "NVDA",
+    "TSM"
    ],
-   "title": "מנכ״ל AWS: 50 עד 90% מעומסי העבודה יעברו למודלים בעלי משקולות פתוחות",
+   "title": "מנכ״ל TSMC ללקוחות: ״אין לי עוד וופלים לחלוק״; מניית Lam Research ירדה ב-11% בחודש",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeEFjWlE1bzNTeFVEbDljRVZfZXFoRjE4T09tS1B0X0VsUnJnOEtwdV91OWxNRUFjVVRQOElWRWVaaUpsTmJob3NpdUVTR3NuZko4OHJvMWlPRmkxc1g3a1dqY2JsNGg0LTBGNG1icElCaDV1SHcyTWFGQXdWbVdRNFNId3lRZnNpckRjSWI2Wk5aRUxtSENNZ0t2aGItSllBWVNpZlJXc0VrUVRnTzU4VnRzcEdiSkhHNXZiM0FLMlA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "07.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "MU": "±",
+    "MRVL": "±"
+   },
+   "impact": "אנבידיה נחשפת לסיכון רגולטורי ופוליטי מתמשך, וגם מניות הזיכרון (מיקרון, SK hynix) ו-Marvell רגישות להתפתחויות בהגבלות הייצוא.",
+   "k": 2026120751,
+   "macro": "הרגולציה האמריקאית על יצוא שבבים לסין והשלכותיה הפוליטיות נשארות גורם לא ודאי בשוק השבבים.",
+   "src": "Reuters",
+   "sum": "חברי קונגרס בארה״ב העלו שאלות על מידת הפיקוח של מזכיר המסחר לוטניק בהקשר להפרשת אנבידיה, שבמרכזה חשש לציות לייצוא שבבים.",
+   "t": [
+    "NVDA",
+    "MU",
+    "MRVL"
+   ],
+   "title": "חברי קונגרס מטילים ספק בפיקוח של לוטניק על רקע הפרשת אנבידיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZk50UVlkMmtXZTNDRG00Q1ZDbXIySVlVa25xS0pibldsZEVXaFV5bnFnOEMxMEY2MC1qcWRtWElrZVdPZUdsVW0tc09GM1RiT0o3dGwwdGlzZ05jV2s4SlREbXVkZC1QM21jczZVNW1oQ0JEbzc2OWhrSURqRS1ZbFNQdnVuSDZxNVZBejJ3aF9IMlp6cVRVVGZaZmdzdzdmR1NDZW1yTERVODRUUGFiZV90QQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "07.12.2026",
+   "eff": {
+    "SNDK": "-"
+   },
+   "impact": "סנדיסק חשופה לתחרות מוגברת בשוק ה-NAND, לאחר שהכניסה של Kioxia לבורסה האמריקאית מחזקת מתחרה ישירה.",
+   "k": 2026120752,
+   "macro": "שוק הזיכרון נותר תנודתי, עם מתחרים שמגייסים הון ומתחזקים בשוק הציבורי האמריקאי.",
+   "src": "Investing.com",
+   "sum": "מניות Kioxia זינקו בעקבות תוכנית רכישה עצמית בסך 13.7 מיליארד דולר ותוכניות לרישום בבורסה האמריקאית.",
+   "t": [
+    "SNDK"
+   ],
+   "title": "מניות Kioxia מזנקות בעקבות רכישה עצמית של 13.7 מיליארד דולר ותוכניות לרישום בארה״ב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOV052YmJuVXlEZEtUSENDOXoyN2FIenNxc3pfdF83QmpLSGhTVmx1TG5LZ1BmcDNBUnlvaS1TUDVLRGdnWW9MRloxVTJ6UlVjMmtDbkhGaFEzZEZuc2dRRjFoUG12ZWlOVkd2c0lsLTdGSGtLbzBoU21MendHdzNVeWIxWktTMmtvZmZmd3V6VEctM2k2NFJnWTdfa2t1c3pKaVdwZWM0SDFxZi1uUmxmd2N3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "07.12.2026",
+   "eff": {
+    "HOOD": "±"
+   },
+   "impact": "רובינהוד חשופה לתנודות במחירי הקריפטו ולתחזית ההכנסות ממסחר בנכסים דיגיטליים.",
+   "k": 2026120753,
+   "macro": "הקשר בין איומי ה-AI על ההצפנה לשוק הקריפטו הפך לגורם מרכזי בתנודתיות הנכסים הדיגיטליים.",
+   "src": "CNBC",
+   "sum": "ביטקוין התאושש מעל 46,000 דולר, לאחר שמעבדות AI הרגיעו את החשש מפגיעה בהצפנה, אך המסחר צפוי להישאר תנודתי.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "ביטקוין מתאושש מעל 46,000 דולר; מעבדות AI מרגיעות את חשש ההצפנה",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQ0ZOaUxkOUcwc1ZJQVVsd3puOHU3c3dRT2FQWTU4QWQ0VWZ0UVRPMDJac3FuT05KbGZSYnlPc1JhSmRUWjdKclRfM2dpRW1XVDZIR2RreE5VOTVTUS1lcXNab3h3NGVwTkktUm1Kc3RPeWJha1h5amhhRWdCcFdGaFZhSUxkb2hCbWxOVGRlblNWSU82V0R0b0FDYlBDaTRxSzNGX1hLLXRPN0d0WHZwNkxWZDEwX3FYZ05DVzEtRi0?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkHSAXtBVV95cUxPSVhyeFNKZUZ5a19Fbm90RWFkTS1CT04zcDBvTjh5YzZYZmdNNF81MHRnLWlic1M5NHpHVDdyV2JGRHJWSC1BOVFVYlpPQ1FuN0thaXVmSUhnX2ZvQkp2bGhfUDZ4MWtVOFZhbXJjXzRXeGpFLVhIdlQ3OWs?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "07.12.2026",
+   "eff": {
+    "HOOD": "+"
+   },
+   "impact": "רובינהוד, המוכרת את עצמה כפלטפורמת מסחר נגישה, נהנית ממגמה של הרחבת שעות המסחר לקהל הקמעונאי.",
+   "k": 2026120754,
+   "macro": "ההרחבה של שעות המסחר משנה את מבנה הנזילות והתמחור בשוק האמריקאי.",
+   "src": "Reuters",
+   "sum": "מניות ארה״ב מתחילות לסחור 23 שעות ביממה, צעד שמגדיל את נגישות המשקיעים לשוק מחוץ לשעות המסחר הרגילות.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "מסחר של 23 שעות בוול סטריט: שינוי מבני שנכנס לתוקף",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSjNrUmhFM3BNZmhxLU51THZNZl9DckdMbzB0YUF0QlN6N0F2WklrRU56Y2I4RUc5cFhRRzNMQlVaQU1lZmczNDd1UEk2LXUwS0ZQeVdJZFNHeFZhNzBXTEo0OHQ0b2x2SkxncGJBNDQybTg4UUZyTS1Ta3NIWEFPZDB0RGk5SmlNMTBncQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "06.12.2026",
+   "d": "07.12.2026",
    "eff": {
-    "TSM": "-",
-    "AVGO": "±",
-    "NVDA": "±"
+    "AVGO": "-",
+    "TSM": "-"
    },
-   "impact": "TSMC, ברודקום ואנבידיה מושפעות מהחשש לפגיעה בביקוש ובמכירות לסין.",
-   "k": 2026120747,
-   "macro": "מתחי הסחר בין ארה״ב לסין ממשיכים להעיב על שרשרת אספקת השבבים הגלובלית.",
-   "src": "TIKR.com",
-   "sum": "מניית TSMC ירדה 26% משיא אוקטובר, והמכירות של נובמבר שיתפרסמו בשבוע הבא ייבחנו את השפעת ההגבלות הסיניות. המניה נסחרה ב-358.41 דולר לאחר ירידה של 4.69%.",
-   "t": [
-    "TSM",
-    "AVGO",
-    "NVDA"
-   ],
-   "title": "TSMC ירדה 26% משיאה; מכירות נובמבר יראו אם ההגבלות הסיניות פגעו",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUUREb3F6WjEwcjVwZmE4V21UdDhyTFU4UG1TX0pCa3hwbTBLUkFlQ1BFeTZDdmtvMTdtN3A2ZWxDTVJ6WFota0ZkV0lQX2pCaGVjRExnd2ZnX0Z1N1BVMS1OZWgzQVp3azlicnZVanE1ZUpTMzBwREg1UnJ2bVZ5akJkZHJGWUFCc0dmRVA3cHJMZ3cxTmpRWlA1RjIycFB0QWplS2dCMHRIVVps?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "06.12.2026",
-   "eff": {
-    "CRWV": "±",
-    "NBIS": "±",
-    "NVDA": "-"
-   },
-   "impact": "קורוויב ונביוס עשויות ליהנות מזמינות אשראי, אך מושפעות מהחשש לעלויות ולעיכובים בשבבים.",
-   "k": 2026120748,
-   "macro": "האשראי לתשתיות AI נשאר נגיש, בעוד מגבלות הייצוא מכבידות על שרשרת האספקה.",
+   "impact": "ברודקום ו-TSMC (הזוכות מביקוש לשבבי AI מותאמים) חשופות להשפעה מהאטה אפשרית בהכנסות לקוחות ה-AI.",
+   "k": 2026120755,
+   "macro": "החשש מתזמון ההכנסות של חברות ה-AI הגדולות מערער את תחזיות הביקוש בשרשרת השבבים כולה.",
    "src": "Yahoo Finance",
-   "sum": "מלווים כמו Macquarie ממשיכים לממן מרכזי נתונים של AI למרות הגבלות השבבים. מניית קורוויב נסחרה ב-47.94 דולר לאחר ירידה של 12.23%.",
+   "sum": "מניות Broadcom ירדו לאחר דיווחים על הכנסות OpenAI שמשפיעות על ביקוש לשבבי AI, ועל חשש רגולטורי; המניה נפלה בכ-7.82% ביום המסחר האחרון.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "NVDA"
+    "AVGO",
+    "TSM"
    ],
-   "title": "Macquarie ומלווים נוספים תומכים במרכזי נתונים של AI כשההגבלות על שבבים פוגעות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWTBSOFpEYlI4SnRUalJUYWdmTzdMalhPVXdHbndlWE8zSzlZd2pMVERHYkp6UjNPVjV6bktLSl9CRmRMNUJlOEJBMldoMWJDSllURlBFbnNEem42VG1kRktQd0ltdDVTbUlxbzBXVU9qVnJyR3RNc08wa2N1WlpLRTc1VW1OTVl2WG9ab3JLdExwY1pmenhYTW1wenNFUThmcXZWXw?oc=5",
+   "title": "מניות Broadcom יורדות על רקע ביקוש ל-AI ודאגות רגולטוריות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSmoyVERGYXpyOE5Wb1dkNEVQcXFjVkVWd1VuVmFKQWxSNlhGY0Q5Wk1CTUpzQWVQUTVPM3VZUWx3ZlV3dmlnOEphd0pUTUJFcnpIWVE4Ymhxc2hOY3c2MllMaUVXeUhVLWM0V3pITnpJZUZPTzhrYUhZcldqWmxaeXJWQTQ5TWlVY0wzeE9jcElGcmpGUUE2Nl8wRXc?oc=5",
    "auto": true
   }
  ]

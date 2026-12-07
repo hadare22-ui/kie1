@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "AVGO": "-",
+  "TSM": "-"
+ },
+ "impact": "ברודקום ו-TSMC (הזוכות מביקוש לשבבי AI מותאמים) חשופות להשפעה מהאטה אפשרית בהכנסות לקוחות ה-AI.",
+ "k": 2026120755,
+ "macro": "החשש מתזמון ההכנסות של חברות ה-AI הגדולות מערער את תחזיות הביקוש בשרשרת השבבים כולה.",
+ "src": "Yahoo Finance",
+ "sum": "מניות Broadcom ירדו לאחר דיווחים על הכנסות OpenAI שמשפיעות על ביקוש לשבבי AI, ועל חשש רגולטורי; המניה נפלה בכ-7.82% ביום המסחר האחרון.",
+ "t": [
+  "AVGO",
+  "TSM"
+ ],
+ "title": "מניות Broadcom יורדות על רקע ביקוש ל-AI ודאגות רגולטוריות",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSmoyVERGYXpyOE5Wb1dkNEVQcXFjVkVWd1VuVmFKQWxSNlhGY0Q5Wk1CTUpzQWVQUTVPM3VZUWx3ZlV3dmlnOEphd0pUTUJFcnpIWVE4Ymhxc2hOY3c2MllMaUVXeUhVLWM0V3pITnpJZUZPTzhrYUhZcldqWmxaeXJWQTQ5TWlVY0wzeE9jcElGcmpGUUE2Nl8wRXc?oc=5",
+ "auto": true
+}
