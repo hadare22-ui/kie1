@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "TSM": "±",
+  "MRVL": "±",
+  "SOFI": "±"
+ },
+ "impact": "אנבידיה (NVDA) היא המניה המרכזית באירוע, וההשפעה נוגעת גם לסוחרי השבבים והתשתיות בתיק — AVGO, TSM, MRVL וכן SOFI בשל רגישות לריבית.",
+ "k": 2026120782,
+ "macro": "ההחלטה הקרובה של הפד והעונה של דוחות שבבי ה-AI מעצבות את מצב הרוח של השוק כולו.",
+ "src": "Reuters",
+ "sum": "השווקים נרגעו לאחר ירידות, בזמן שהמשקיעים נוהגים בזהירות לפני דוחות אנבידיה והחלטת הפד. מניית אנבידיה נסחרה ב-138.81 דולר לאחר ירידה של 7.81% ביום המסחר הקודם.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MRVL",
+  "SOFI"
+ ],
+ "title": "המניות נרגעות כשהזהירות שוררת לפני דוחות אנבידיה ופגישת הפד",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרון (MU) עצמה מושפעת ישירות, וכן מניות הזיכרון ושבבי ה-AI בתיק — SNDK ו-SK hynix (000660) — שכן תחזית DRAM חלשה משפיעה על כלל שוק הזיכרונות.",
+ "k": 2026120780,
+ "macro": "החשש מהאטה בשוק הזיכרונות מתרחש לצד חשש רחב יותר בסקטור ה-AI, לנוכח שאלות על מודל ההכנסות של מעבדי AI וענני הניאו.",
+ "src": "Investing.com",
+ "sum": "בנק ברנשטיין וסוסייטה ז'נרל הורידו את דירוג המניה של מיקרון, בשל תחזית מוחלשת לשוק זיכרונות ה-DRAM. המניה נסחרה ב-727.08 דולר לאחר ירידה של 4.47% ביום המסחר הקודם.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "ברנשטיין וסוסייטה ז'נרל מורידות את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5JZG1CdnRWRVhldmd4aEdxSEtNQTNTampiYnp0SnJleGNNVG5lNlBHbFBUR25rUlp5VE82UEZuTEhQMkpudUhpdjIwUTJxTlVZN2dxNW1rbDZjeTJ3aGpMXzFhWnRiTm9HN3FLWTZKdVZFVWxZ?oc=5",
+ "auto": true
+}
