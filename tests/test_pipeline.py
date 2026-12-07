@@ -1063,6 +1063,8 @@ class AutoIsrael(unittest.TestCase):
         self.assertTrue(log["attempts"][-1].get("scrubbed"))
         self.assertIsNone(self.ai.scrub_unknown(bad, ["כותרת: מספרים שאינם בעובדות: 1.5"]))
         self.assertIsNone(self.ai.scrub_unknown(bad, ["equities: חסרה פסקה"]))
+        q = self.ai.scrub_unknown(bad, ["equities: כיוון שגוי: 'הפער הוא 0.66 נקודות' — בנתונים ירידה"])
+        self.assertNotIn("0.66", [x for x in q["sections"] if x["id"] == "equities"][0]["html"])
 
     def test_verifier_confirmations_are_not_errors(self):
         out = [{"section": "equities", "problem": "ת״א 35: עלייה שבועית 6.34% – תואם."},
