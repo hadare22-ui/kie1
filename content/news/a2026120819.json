@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "07.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "ANT": "-",
+  "AVGO": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) ואנתרופיק (ANT) נפגעות מהפחתת הביקוש הקמעונאי; ברודקום (AVGO) ו-TSM נסחרות בירידה מקבילה.",
+ "k": 2026120819,
+ "macro": "זהירות משקיעים סביב מניות ה-AI מחזקת את התנודתיות בשוק השבבים לקראת אירועים מאקרו.",
+ "src": "Yahoo Finance",
+ "sum": "נתוני מסחר מראים כי משקיעים פרטיים חצו את רכישות אנבידיה בחצי ואת רכישות אנתרופיק ב-70%. אנבידיה ירדה ב-6.17% ביום המסחר האחרון ונסחרת סביב 130.25 דולר.",
+ "t": [
+  "NVDA",
+  "ANT",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "משקיעים פרטיים מקטינים רכישות של אנבידיה ואנתרופיק",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYWExQlcxMVBkZnFmWHZNUTlVZXVCc3BCdkhaQ0c4bkpFTXh2R3MxWHk1TXU2LUwweGk5WUp5cXZoUTdpZ2xkcXpKZE5sNTNHRDBKS0JhMTgtUENfb2xKazVBTW1qc1F5R2VWTWFDN2dzUHFoaHIyYnI4emNyeG5Dc0Q2VFNabXJ3aGdNLUN2andpeE92bnBRaWYyb01qdS1TcDQ5UVBkQXpxM08xYW5GR3VHWjhLZEp5RkFaNmt0UFFlbUx3?oc=5",
+ "auto": true
+}
