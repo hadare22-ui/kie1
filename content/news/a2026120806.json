@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "07.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-"
+ },
+ "impact": "מיקרון וסנדיסק חשופות לתחזית של שיא מחירי DRAM ו-NAND, וה-SK Hynix מושפעת מאותו סיכון.",
+ "k": 2026120806,
+ "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה לנוכח דיווחים סותרים על הביקוש והמחירים.",
+ "src": "TIKR.com",
+ "sum": "ברנשטיין הורידה את המלצתה על מיקרון וטענה שהיתרון כבר מתומחר; מיקרון צנחה ב-10%. באותו שבוע צנחה סנדיסק ב-12% לאחר אזהרה ששיא מחירי הזיכרון צפוי בתוך 6-12 חודשים.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "ברנשטיין מורידה את דירוג מיקרון; סנדיסק צונחת על חשש משיא מחירי הזיכרון",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYjM4ekZ6QWZhLXNJVEswLTcwUkdTb3RiMVN0XzVmVi1DRkNvUlp1UjNqNVNWT0VnWDhtekFtaXJ1MHMtbnROLS1MVURIaWxLSndmS3VLV3hZTnpNaEZmR1pDd2dlZ3IwS1dkY0dXd1hobFhuSmhIazB6TDV3WFJzYjB6MnRncmhCdERkdXl6cEJndjQtZjNaai1rOFJMYnR5eVV6MkRoYnN1N1R4LVdKSHNjajU1NXZYSncxWjlXMV9uV2puSHdPS25mNXpMQTVPSzNlOEFIR29wRlZ5?oc=5",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "07.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "CoreWeave ונביוס נחשפות לעלות ההון ולדילול, וגם לשאלה אם המחיר כבר משקף את הצמיחה.",
+ "k": 2026120809,
+ "macro": "חברות הניאו-ענן נחבטות בשוק בשל חששות מההאטה בהכנסות OpenAI ומעלות המימון.",
+ "src": "Investing.com",
+ "sum": "CoreWeave מתמחרת הנפקת הון בסך 3 מיליארד דולר כדי לממן את צבר ההזמנות עד 2027, לאחר גיוס נוסף שמדווח בכותרות. בשבוע האחרון ירדה המניה כ-12% לפי מחירי הבורסה.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "CoreWeave מתמחרת הנפקת הון של 3 מיליארד דולר לצורך מימון צבר ההזמנות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQk81d1RvdERhelVUV2ZrVmx3SS1pWWZxdHUzY3BGbVN6bzlIM2tneUFXbld4c24tSFJ6RGp3d0VEanRjT2hhVV9DY20tVXpTVGhuRWs4NlJhWkJId1ptbXUtYkY3Zjg4OVg2dTlHQWdFQXVSRHFyUUZuOU9RY3lBeVFETXN1OENBcEplUXpUdjVhRnB2X1k3ZGJTVGJSazNUMHU0VjM2ODlJNEZMSUU5S3JpUF9hLVp4OW9UTlYzRGRkU2RmLUVN?oc=5",
+ "auto": true
+}

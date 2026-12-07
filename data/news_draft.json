@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-07T16:24+02:00",
+  "generated": "2026-12-07T17:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3026,
+    "input_tokens": 3076,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4083,
+    "output_tokens": 4320,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2214,
+    "input_tokens": 2493,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3080,
+    "output_tokens": 3288,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 543,
+    "input_tokens": 598,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 192,
+    "output_tokens": 289,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 25662,
+    "input_tokens": 29260,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2575,
+    "output_tokens": 2228,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,9 +68,11 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item rejected: מיזוג טסלה-ספייסX בוטל; מיקרוסופט נפגעת מהאטה ב-OpenAI ['320']"
+  ],
   "rejected": 0,
-  "items": 319,
+  "items": 309,
   "il_items": {
    "LUMI": 4,
    "POLI": 6,
@@ -89,77 +91,33 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "תוכנה",
-   "d": "07.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "NVDA": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הדיון, שכן השקעתה ב-OpenAI והמשך השותפות הטכנולוגית תלויים באופן שבו החברה מתמחרת את מודלי הבינה המלאכותית.",
-   "k": 2026120799,
-   "macro": "השוק עוקב מקרוב אחר מידת התלות של ענקיות הענן בשחקניות הבינה המלאכותית הגדולות, בעיקר על רקע חששות מהאטה בהכנסות OpenAI.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל מיקרוסופט סאטיה נדלה ציין שהשאלה המרכזית כעת היא שווי האינטליגנציה לכל משימה, בהקשר של הגידור האסטרטגי של החברה מול OpenAI. מניית מיקרוסופט ירדה ב-3.66% בסשן האחרון.",
-   "t": [
-    "MSFT",
-    "NVDA"
-   ],
-   "title": "נדלה: השאלה כעת היא כמה אינטליגנציה המשימה שווה — כך מגדרת מיקרוסופט את סיכוניה מול OpenAI",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPaW1UQzhwbExVMWYtQmQ5Nk9nU0lQeWpzTlI3OGVqbGVJUjAwNldBdkdaT2tkbGdIeGdxUjRYUGRkUl9oc3ZSTUx4cE1GX2szaVhLd3F3VWc5OG1MSExJQk5sR0dRVEtNbnd5UDYxbWdPTmliWTJ2Zzg2b3l6aEJ6cHpRYmtodDR2RFlqVGMxV0NZb1RDNzgzcDI3TUVHbU5xWmNUZDQ2Z19xZkRPM2J3OXpzOV9vbnliNWpRRVBFMmphQTYzUHdsbkt4RWQwMDg2MmxyNEZUWk9FMnkxU1VHUG5QaTg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "07.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "+",
-    "AVGO": "+"
-   },
-   "impact": "TSMC (TSM) נהנית מיתרון עלויות שמחזק את מעמדה כספקית השבבים המובילה לענקיות ה-AI, ומשפיעה ישירות על אנבידיה (NVDA) וברודקום (AVGO) שתלויות בייצורה.",
-   "k": 2026120800,
-   "macro": "שרשרת האספקה של השבבים נותרת מרכזית בדיון על בינה מלאכותית, בעוד השוק מתמודד עם תנודתיות במניות השבבים.",
-   "src": "TIKR.com",
-   "sum": "לפי הערכת SemiAnalysis, TSMC מגיעה לנקודת איזון כבר ברמת ניצולת של 25%, מה שמעיד על יתרון תפעולי משמעותי. מניית TSMC ירדה ב-4.69% בסשן האחרון.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "SemiAnalysis: TSMC מגיעה לנקודת איזון already ב-25% ניצולת",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNVR0UkJBYjNzRDhGTG5iMm9qX1kwbFFwZE5JaW5TNjI2MFB2WlE5bWN6Rk9fLUtHMHJLRUE4Q1EtR011ZjlkOXpjVzE5SHNIb0JSdjliSm1oMnJ5S0JiNFktLVJYVFFCSFA2MXVCZENFeVBXV1diOWRuOW9oS0ZQYjBKODU2dndyYTBCWWZBNEo5RmJCaW9uekdaX0duTVRsMU5ETE9Sc1JmRlc0c0N6WVI2bXhfOGY0dW5iaklPcTRwTEItSUFVZVh5T20xbGZMTTVj?oc=5",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "07.12.2026",
    "eff": {
     "NVDA": "-",
-    "MU": "-",
     "AVGO": "-",
-    "TSM": "-"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "אנבידיה (NVDA), מיקרון (MU), ברודקום (AVGO) וTSMC (TSM) מושפעות מהירידה הרחבה בסקטור, כאשר מיקרון נפגעת במיוחד מההורדה.",
-   "k": 2026120801,
-   "macro": "סקטור השבבים מתמודד עם תנודתיות גבוהה ועם חשש ממיצוי מחזור הביקוש לשבבי AI.",
-   "src": "Yahoo Finance",
-   "sum": "מניות השבבים נסחרו בירידות, כאשר אנבידיה הובילה את הירידה לאחר שמיקרון קיבלה הורדת דירוג. מניית אנבידיה ירדה ב-7.81% ומיקרון ב-4.47% בסשן האחרון.",
+   "impact": "אנבידיה, ברודקום, CoreWeave ונביוס נחשפות לחשש מממשל ותאימות, ו-Citi מזהירה מ\"עומס ממשל ותאימות\".",
+   "k": 2026120805,
+   "macro": "לחץ רגולטורי ופיקוח על שבבי AI מוסיפים לתנודתיות בענף.",
+   "src": "TIKR.com",
+   "sum": "דיווח מאוחר של אנבידיה על הדוח הרבעוני הפך לנקודת לחץ. על פי הכותרות, אנבידיה צנחה ב-7% ו-Coherent צנחה ב-9% בעקבות החשש.",
    "t": [
     "NVDA",
-    "MU",
     "AVGO",
-    "TSM"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מניות השבבים נחלשות: אנבידיה מובילה את הירידות לאחר הורדת דירוג של מיקרון",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcEdETFVqbnRSOG1HV3VoejA5TjZFMkFucm5qejNhb1FQdWZINFBUUm1EUFVIWGZFX1pQV3o5elg0OE1ReGtXVlFNWjQ0RDAtSGpLNU5Za2ZOblEzM1F2UjZkLWk3SE1Ea3FoYlg1VnRWeTlMdzl4VFE1OEgwMmM4cUYzOTNka0Y5Y0ZqUlhjbmtNaFcyUlk0cjN4QmdDWG4tQXZVUmNRYUZuOFBlVldpSQ?oc=5",
+   "title": "אנבידיה מאחרת בדוח 10-Q; הדיווח המאוחר מעלה שאלות ממשל",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQWkhkUEJ5MWlsTW1QWkFVTnlJOUl5NEJTWlpjc3VtcFVmWHc5dER6ZVlMSW5tNHBHbTVObndVX3pkSGNMeWJYVkYwanJwWGkxX2hNUzRuWjlzVjFWS3NfLUxTNmtTand1SnJydzdJN1Nuci1adlVUS3o5QXE2bk1vZGJ4Qk5FeEJ3NVkwQW9sZUFMVFhkRmZoSXpUcGU3Ui1CY3RtODZTczdDUDQxaUtyNml3cUZJZ09Qc3dZYUVOZERHT3phUWh5aU8yYXFqTU41MTRjaTk5RXNVdmJLeFFud2VsaDF3aHFBQnAzRnFYQTlwLXFzbHo3THpfOEhlQQ?oc=5",
    "auto": true
   },
   {
@@ -167,22 +125,60 @@
    "d": "07.12.2026",
    "eff": {
     "MU": "-",
-    "000660": "-",
-    "SNDK": "±"
+    "SNDK": "-"
    },
-   "impact": "מיקרון (MU) נפגעת ישירות מההורדה, ומניות זיכרון נוספות בתיק כמו SK hynix (000660) עשויות לחוש בהשפעה דומה.",
-   "k": 2026120802,
-   "macro": "מחזור הזיכרון הוא מרכיב מרכזי בהשקעות התשתית של ענקיות הבינה המלאכותית, וכל שינוי בתחזית ה-DRAM משפיע על הסקטור כולו.",
-   "src": "Investing.com",
-   "sum": "Bernstein SocGen הורידה את דירוג המניה של מיקרון בשל תחזית מוחלשת לשבבי DRAM. מניית מיקרון ירדה ב-4.47% בסשן האחרון.",
+   "impact": "מיקרון וסנדיסק חשופות לתחזית של שיא מחירי DRAM ו-NAND, וה-SK Hynix מושפעת מאותו סיכון.",
+   "k": 2026120806,
+   "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה לנוכח דיווחים סותרים על הביקוש והמחירים.",
+   "src": "TIKR.com",
+   "sum": "ברנשטיין הורידה את המלצתה על מיקרון וטענה שהיתרון כבר מתומחר; מיקרון צנחה ב-10%. באותו שבוע צנחה סנדיסק ב-12% לאחר אזהרה ששיא מחירי הזיכרון צפוי בתוך 6-12 חודשים.",
    "t": [
     "MU",
-    "000660",
     "SNDK"
    ],
-   "title": "Bernstein SocGen מורידה את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
+   "title": "ברנשטיין מורידה את דירוג מיקרון; סנדיסק צונחת על חשש משיא מחירי הזיכרון",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNS1MaGpZM1h1cEFpZkdtSl9kdVcyUXRZVmhyR2ExZzcyR1c5MkRYd25qSTRaejdTY1JGREZnUzNvNU44M0I1cExHVmtsemIxQ285OUJMWDRGcXRzak82eXNMZjVNeEZpTFFJSnBDanU5QTExcS0wdVZqRkh1TjROejlWNGhNSXd0Yl92LWF0Q1I4cTViVnU4Vl83ejFkQ012ZlVicDZaUzVaeFlsdkFrRnU4RFJ3RDBEWnlnSTA1dDBwRzBRRm5WT29R?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYjM4ekZ6QWZhLXNJVEswLTcwUkdTb3RiMVN0XzVmVi1DRkNvUlp1UjNqNVNWT0VnWDhtekFtaXJ1MHMtbnROLS1MVURIaWxLSndmS3VLV3hZTnpNaEZmR1pDd2dlZ3IwS1dkY0dXd1hobFhuSmhIazB6TDV3WFJzYjB6MnRncmhCdERkdXl6cEJndjQtZjNaai1rOFJMYnR5eVV6MkRoYnN1N1R4LVdKSHNjajU1NXZYSncxWjlXMV9uV2puSHdPS25mNXpMQTVPSzNlOEFIR29wRlZ5?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "07.12.2026",
+   "eff": {
+    "GOOG": "+"
+   },
+   "impact": "אלפבית עשויה ליהנות משולי רווח משופרים בשירותי ה-AI שלה.",
+   "k": 2026120807,
+   "macro": "הורדת עלויות מודלי AI היא מגמה רחבה בענף, שיכולה להשפיע על מחירי השירות לכלל השחקנים.",
+   "src": "Yahoo Finance",
+   "sum": "לפי SemiAnalysis, גוגל הפחיתה את עלות Gemini Neon ל-445 דולר למיליארד טוקנים של קלט, לעומת 1,129 דולר קודם.",
+   "t": [
+    "GOOG"
+   ],
+   "title": "אלפבית מקצצת את עלות Gemini: חדשות טובות לשולי הרווח",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYVZ6ZF9tUTJhS3dTVkt0cFFBMXJ5V24zWjUybEtULWVpSXdQcTJVUXlPZFVKOFRRTEQyU2ktNFlicFR2LXVtYzhjX3B2UHBoZUloRHVUV0hEZDQwZWpyZWJ1OTkxTkppMVYwc1BoZF9jX3RiTnhtSE9NYmVhSnhyWVdDclp2dW5LTUxzWlM3SGpwd1hUTkdwOXR4YXdScW50bGc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "07.12.2026",
+   "eff": {
+    "AVGO": "-",
+    "MRVL": "-"
+   },
+   "impact": "ברודקום ומרוול חשופות לחשש מהמימון ומהביקוש לשבבי AI מותאמים אישית.",
+   "k": 2026120808,
+   "macro": "הדיווחים על הכנסות OpenAI מטלטלים את שוק שבבי ה-AI ואת מניות התשתית כולה.",
+   "src": "Investing.com Canada",
+   "sum": "StoneX הורידה את מחיר היעד של ברודקום ל-425 דולר בשל חששות מהמימון של תחום ה-AI. ברודקום נפלה ב-5% בעקבות דיווח על הכנסות OpenAI שמשפיעות על שבבי ה-AI.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "StoneX מורידה את מחיר היעד של ברודקום בשל חשש ממימון ה-AI",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWkxOQ2liOVNTSlB1bThLWVRjWTVDeXI2ck5MVVV0TFNpVVBIa2E4S2tMRG5KMVo3ZEhHV3dmV1R6TzRpR2owWHZhUk9scEFyaFZlQ3hwN1dadW1qTUdVbVFmTHJEdDlMRVVSOFRES01xMGhEVWF2Wk1RR1U4NTlxSWx1eXF0eGl1MWV3Vzh2ekFKb0JuUm1CTE1TalhjSndkU2VaQ21vNEF3aU9IaHU3SHR0MmFHMk8yUW5VM2NCU1RrdDY5SlE?oc=5",
    "auto": true
   },
   {
@@ -192,37 +188,18 @@
     "CRWV": "±",
     "NBIS": "±"
    },
-   "impact": "CoreWeave (CRWV) ונביוס (NBIS), כחברות תשתית ענן ה-AI, מושפעות ממהלכי המימון ומתחושת המשקיעים לגבי יכולתן לממן את ההרחבה.",
-   "k": 2026120803,
-   "macro": "מחירי מניות הניאו-ענן נדחקו מטה על רקע חששות מתמחור הצמיחה והיקף ההון הנדרש להרחבת תשתיות ה-AI.",
-   "src": "Yahoo! Finance Canada",
-   "sum": "CoreWeave הודיעה על קידום אסטרטגיית מימון שמטרתה לממן את צבר ההזמנות הקיים עד 2027. המניה נפגעה לאחר הגשת רישום מדף מעורבת, והמניה צנחה ב-12.23% בסשן האחרון.",
+   "impact": "CoreWeave ונביוס נחשפות לעלות ההון ולדילול, וגם לשאלה אם המחיר כבר משקף את הצמיחה.",
+   "k": 2026120809,
+   "macro": "חברות הניאו-ענן נחבטות בשוק בשל חששות מההאטה בהכנסות OpenAI ומעלות המימון.",
+   "src": "Investing.com",
+   "sum": "CoreWeave מתמחרת הנפקת הון בסך 3 מיליארד דולר כדי לממן את צבר ההזמנות עד 2027, לאחר גיוס נוסף שמדווח בכותרות. בשבוע האחרון ירדה המניה כ-12% לפי מחירי הבורסה.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "CoreWeave מקדמת אסטרטגיית מימון למימון צבר ההזמנות הקיים עד 2027",
+   "title": "CoreWeave מתמחרת הנפקת הון של 3 מיליארד דולר לצורך מימון צבר ההזמנות",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOOVBfazZEbDJIZEwyTUVTWWE3OUFEeGdoeGpZYk9STF82RmRkS05FWHlDSm81UDlIalc0azF1S0Zxb1p3SGNOQTFzczNxUHVZeVFYZkktMHY0d0hkRXlCZlhEY2JyMHRPU3ZLXy1YQTlkM1ZERFkwcnpGZjU2VjZqR3RpT3lXVG5wTDJRUHVXUnpZdFNwR1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "07.12.2026",
-   "eff": {
-    "GOOG": "-"
-   },
-   "impact": "אלפבית (GOOG) נחשפת לסיכון משפטי ורגולטורי בתחום החינוך, שעשוי להשפיע על האימוץ המסחרי של מוצרי Gemini.",
-   "k": 2026120804,
-   "macro": "הרגולציה על הבינה המלאכותית מתחזקת בארה״ב, ושחקנים גדולים נדרשים להתמודד עם תביעות ציבוריות לצד הזירה העסקית.",
-   "src": "Yahoo",
-   "sum": "הורים מ-8 מדינות בארה״ב הגישו תביעה נגד גוגל בטענה להטמעה בכפייה של בינה מלאכותית בבתי הספר. מניית גוגל ירדה ב-2.08% בסשן האחרון.",
-   "t": [
-    "GOOG"
-   ],
-   "title": "הורים מ-8 מדינות תובעים את גוגל בשל הטמעת בינה מלאכותית בכפייה בבתי הספר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOeFdhUzJKVkdJdjBfTVU3UzVLUGVpZTBLMkVzRFdkT3ZJZkQ4SlJpalkzRHI1Ym1qVDl2dHpUUkQzeEhlWWVubFdNdV9KZkNkbUQxZVpwVjhGdnF3ZG4wLTlCZ3NqUC1YVE52U19Tam9aQndFOGtsOFBrdkV0RE1GYUp4eHhxT1hjVTNZd1R0Y1c?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQk81d1RvdERhelVUV2ZrVmx3SS1pWWZxdHUzY3BGbVN6bzlIM2tneUFXbld4c24tSFJ6RGp3d0VEanRjT2hhVV9DY20tVXpTVGhuRWs4NlJhWkJId1ptbXUtYkY3Zjg4OVg2dTlHQWdFQXVSRHFyUUZuOU9RY3lBeVFETXN1OENBcEplUXpUdjVhRnB2X1k3ZGJTVGJSazNUMHU0VjM2ODlJNEZMSUU5S3JpUF9hLVp4OW9UTlYzRGRkU2RmLUVN?oc=5",
    "auto": true
   }
  ]
