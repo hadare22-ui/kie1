@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "08.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "CRWV": "-",
+  "NBIS": "±"
+ },
+ "impact": "הדוח המאוחר והבדיקות מוסיפים לחוסר הוודאות סביב אנבידיה, והשפעה עקיפה על ספקיות הענן והשבבים הקשורות.",
+ "k": 2026120862,
+ "macro": "הרגולציה על שבבי AI והחשש מהאטה בביקוש לתשתיות דוחפים את השוק לזהירות לקראת דוחות וההחלטה על הריבית.",
+ "src": "CNBC",
+ "sum": "אנבידיה מדווחת על עיכוב בהגשת דוח ה-10-Q והתמודדות עם בדיקות ציות אמריקאיות, לאחר שהמניה ירדה ב-5.72% ביום המסחר האחרון לפי הנתונים.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה מתמודדת עם לחץ כפול: בדיקות ציות וחשש מעיכוב בדוח הרבעוני",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQV1BRYzJrMXM4UnN3emtZNmV0QWREZVAyOUtrclNZVXhrS0JVV1E0QkFWQnBBWVcwN3lhbGZuczdhdDk0bVhLclh0dHA2OThON3lRYlozYVNtZ2k2OEJiUWVnSVBLVk9yYXRnSDlMbW1jcHN1YlpTMVJPVTZYR2x1dtIBhgFBVV95cUxQckJ5ckhMTEdJZXZuUG9SSVl3bGIyN1hjUW1FbjM5RllxcTZ3VUhVNnhrWXNFUmxZTlpqcDd5YXlxUjN2NnBCdktJMnc5X0J5TW1hSDV3a2pTTk1pc0tHb2lNRlJRM3B2SV9DWUY4ZnVQNTV1RGFjV3VGTnhtbThvVXBQejlldw?oc=5",
+ "auto": true
+}
