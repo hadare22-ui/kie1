@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T19:24+02:00",
+  "generated": "2026-12-08T20:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2992,
+    "input_tokens": 2974,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4374,
+    "output_tokens": 3771,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2503,
+    "input_tokens": 1525,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3441,
+    "output_tokens": 2035,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30645,
+    "input_tokens": 30550,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2755,
+    "output_tokens": 2718,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,8 +53,8 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items": 320,
+  "rejected": 1,
+  "items": 321,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -73,88 +73,71 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 4,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "זיכרון",
    "d": "08.12.2026",
    "eff": {
-    "MSFT": "±"
+    "SNDK": "±",
+    "MU": "±",
+    "000660": "±"
    },
-   "impact": "מיקרוסופט (MSFT) חשופה ישירות להשקעתה בחברה, וכל האטה בצמיחת OpenAI נוגעת להערכות לגבי הכנסותיה מענן Azure.",
-   "k": 2026120892,
-   "macro": "החשש מהאטה בהכנסות חברות ה-AI מעורר ספקות גם לגבי היקפי ההשקעות בתשתיות בענף כולו.",
-   "src": "TIKR.com",
-   "sum": "דיווח מציין כי ההכנסות השנתיות של OpenAI נעצרו סביב 50 מיליארד דולר. מניית מיקרוסופט עלתה ב-1.90% ביום המסחר האחרון (07.12).",
-   "t": [
-    "MSFT"
-   ],
-   "title": "שעון העצר של OpenAI מתקרב לסיומו, וההכנסות השנתיות נעצרות על 50 מיליארד דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPQ0tzUkJjYkI3cjJJRGxYekEyM1hMNGlWa0tJMlJod0JyUllHeXQ0MXFVdFRLVkZpNW9mcjNpZ1FzRVBRSXMwVjhXRVVaamhLUUtXVWU2NDNjdjl0QzdlY3dVV1NpZUxyMThhWFYtRlNfSW1YUVhURlZKSmVVcm03NHNpLUthZUxWVm1kOU1LWXBncUFnNmZOVUE1R2lONG1pY1l6bDJpS2xhZmc0QzZEbVNSbVp4cm43MWVUZ3ZzN2FYWDhWRjFRUEFkZ2lzc05TYlRPajd5bzlFTTd5bzlCMG5JSHJGQUxoZGc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אבטחה",
-   "d": "08.12.2026",
-   "eff": {
-    "IBM": "+"
-   },
-   "impact": "IBM (IBM) ממצבת את עצמה כספקית מוביל בתחום אבטחת המידע הקוונטית, תחום שצפוי לגדול עם הדרישה להגנה מפני מחשבים קוונטיים.",
-   "k": 2026120893,
-   "macro": "הדאגה מפני איומים קוונטיים על ההצפנה הנוכחית הופכת לנושא מרכזי בשוק הסייבר והפיננסים.",
-   "src": "Investing.com",
-   "sum": "IBM תארח סדרת אירועים לארגונים שתעסוק בהצפנה פוסט-קוונטית. מניית IBM ירדה ב-0.93% ב-07.12.",
-   "t": [
-    "IBM"
-   ],
-   "title": "IBM מארחת סדרת אירועים לארגונים בנושא הצפנה פוסט-קוונטית",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ubGpfemVuamVFbTZCWDU3bHNrMC1ZOGNfWWRxQmFWVW5YLWNnRDZNQ3FRcXFvdVd2Q1l6bDZaMERwQXYweHJQWjNRZGo4bTJXVFBnYmtpMVpXR2ktdUlfejNyN2hEcEpSY2ZoUlRpeWE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "08.12.2026",
-   "eff": {
-    "PLTR": "+"
-   },
-   "impact": "פלנטיר (PLTR) עשויה להרחיב את חשיפתה לחוזים ביטחוניים ממשלתיים, אם תזכה בתפקיד המוביל.",
-   "k": 2026120894,
-   "macro": "הוצאות הביטחון הגוברות בעולם מגדילות את הביקוש לפתרונות נתונים ובינה מלאכותית לממשלות.",
+   "impact": "סנדיסק (SNDK) נהנית מהביקוש למרכזי נתונים, אך נחשפת לחולשה בשוק הצרכני.",
+   "k": 2026120896,
+   "macro": "שוק הזיכרון ממשיך להיות מוצף בתנודתיות בין ביקוש AI חזק לחולשה במוצרי צריכה.",
    "src": "Yahoo Finance",
-   "sum": "פלנטיר שואפת לתפקיד מוביל בתוכנית מימון הגנה לאוקראינה בהיקף של כמיליארד דולר. המניה ירדה ב-0.20% ב-07.12.",
+   "sum": "סנדיסק מרוויחה מביקוש חזק מצד מרכזי נתונים של בינה מלאכותית, בזמן שמכירותיה לצרכנים מתמתנות. המניה ירדה ב-11.35% ביום המסחר האחרון לפי הנתונים.",
    "t": [
-    "PLTR"
+    "SNDK",
+    "MU",
+    "000660"
    ],
-   "title": "פלנטיר טכנולוגיות (PLTR) שואפת לתפקיד מוביל במימון ההגנה של אוקראינה בסך מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZ1RkYlZodXhQaUZQc2dUM0MxR0llME81dDZxSC1RSjh0UVVhbjhwOURjcHdJc3RuUXZ5YnFRM19kelBKUEpzRU45LWFCNGY0ZGZHaUVxV2VOVjJCaTVzSDZDTTgxeVJkdjlNYi0tblloeHpvcmR0V09yb2NEZHpLUkhwYWVqYkhMVnlFZmVIdUlZandKRjI1amxfdHh0cmM?oc=5",
+   "title": "סנדיסק נהנית מביקוש של מרכזי נתונים בעוד המכירות לצרכנים נחלשות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQnhaYi02Vzg2b2x3M2RWM1k2alJnU25iTVU4ekZ5NTVndlFVTktzRFRqdlREMl96UDE4QnF0UDRIQUZrMnExdnlod1ZteUtFN2ZVTFMzSllsR3ZJOW1ocW9mU0ROYmRFOUx5LVBveGRQb3pkVENqcXdubktueUhQTjlnaXF1MEhPQXJGZFhfem1wY0x5aVE?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "ענן",
    "d": "08.12.2026",
    "eff": {
-    "BE": "±",
-    "CEG": "±",
-    "VRT": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לחשמל נקי ממרכזי נתונים, אך החשש ממימון מרכזי הנתונים מעמיד את המניה בסיכון.",
-   "k": 2026120895,
-   "macro": "מימון מרכזי הנתונים הוא נקודת לחץ מרכזית בשוק ה-AI, והשפעתו עוברת לספקי האנרגיה.",
-   "src": "Yahoo Finance Singapore",
-   "sum": "מניית בלום אנרג׳י זוכה לתשומת לב בעקבות הצעה של SpaceX להקמת מרכז נתונים, אך ירדה ב-9.39% ב-07.12 לאחר דיווחים על מכירת חלקי הלוואות של מרכזי נתונים של אורקל.",
+   "impact": "CoreWeave (CRWV) נשענת על גיוס ההון כדי לממן את צבר ההזמנות שלה, ובמקביל המשקיעים מתמודדים עם ירידה חדה במניה השנה.",
+   "k": 2026120897,
+   "macro": "חברות תשתית AI ממשיכות לגייס הון בשוקי ההון בעוד השוק בוחן מחדש את התמחור שלהן.",
+   "src": "Yahoo Finance",
+   "sum": "CoreWeave ביצעה הנפקת מניות בסך 3 מיליארד דולר, ו-ARK של קתי ווד הוסיפה את המניה לתיקיה. המניה עלתה 2% ביום ההנפקה, אך ירדה 36% מתחילת השנה.",
    "t": [
-    "BE",
-    "CEG",
-    "VRT"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "בלום אנרג׳י בתנודתיות: הצעה של SpaceX למרכז נתונים מול דיווחי מכירת הלוואות של אורקל",
+   "title": "קתי ווד הוסיפה את CoreWeave בעת הנפקת מניות בסך 3 מיליארד דולר",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObURmZjBFVlNnN3AxSTktNDYyV0R2U2Z1dmY0V0xOS3BUdE5DQlVENklvSHp1blV6UUxzc1lwLVA5dHFhcy03VFY4T0loU0E2X21ZcnVMa1VnbWN3NG1zbkhUbk9IUHprc1RsckY4NUdLWlY2Y3RPSnp2TEtiTXJkNWtaUlVkZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVmZCLXBUX3RucmdDeUMzeHhWWDhEZUQzNjU3WVYtRHk0M0FHcEcwellQRC1tTkZrS1YwZTI4Y1k0blRId2tRRkJmOHBKVGYxZlBEdFFKeURxT2N3Tlp3a0p4TGRrZU1WanRqRGh2NE5PeTBDTmxSNHEyNkJBRTVQbEFtM0pGQTBkM0ZWR01lbVFVd3F0VGVKN04zUUtmZTRl?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "MRVL": "+"
+   },
+   "impact": "מרוול (MRVL) מציגה את העסקה כחיובית לרווחיות, בעוד השוק עדיין מתמחר חשש מהאטה בביקוש לשבבי AI מותאמים.",
+   "k": 2026120898,
+   "macro": "המגזר שואף לשילוב בין הזדמנות AI לבין לחץ על התמחור ועל תזרים המזומנים.",
+   "src": "Yahoo Finance",
+   "sum": "לומנטום ומרוול מציגות את עסקתן כמניבה חיסכון בעלויות בהיקף של כמיליארד דולר ומצביעות על ביקוש ל-AI כמנוע הצמיחה. מניית מרוול ירדה ב-3.42% ביום המסחר האחרון.",
+   "t": [
+    "MRVL"
+   ],
+   "title": "לומנטום ומרוול מגינות על העסקה ומצביעות על חיסכון בעלויות של מיליארד דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNejY0UFhzSURMLWlnV0g5bC0wNDlYSDFNcFg1LTgyaHVMVFdTWWtqSjV3bEZzcUR4Q1ZyQktsSU5tRjVRWmJtMmxkY0FRV1JtR0d5WmstZW1jY2MtUjBIaHFRZkliZUtPS181YWpEbUwtblRXLS0zLWVOQ1psSVN5ckRNM1o3MG5LTlN2RXBCZG5vZk9XcjJrZDBRcVJ5blE?oc=5",
    "auto": true
   }
  ]
