@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T12:24+02:00",
+  "generated": "2026-12-08T13:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1682,
+    "input_tokens": 2932,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1915,
+    "output_tokens": 3977,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 536,
+    "input_tokens": 1234,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 189,
+    "output_tokens": 1308,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29239,
+    "input_tokens": 29748,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2241,
+    "output_tokens": 2632,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,12 +54,12 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 323,
+  "items": 310,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 5,
+   "MZTF": 6,
    "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
@@ -71,134 +71,100 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 1
+   "NWMD": 0
   },
-  "main_items": 6,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "CRWV": "±"
-   },
-   "impact": "קורוויב (CRWV) נמצאת בלב הדיון על היקף ההשקעות במרכזי הנתונים, ואורקל מושפעת מאותה מגמה.",
-   "k": 2026120866,
-   "macro": "הדיון על היקף ההשקעות בתשתיות בינה מלאכותית ממשיך להעסיק את השוק.",
-   "src": "TIKR.com",
-   "sum": "אילון מאסק אמר שפרויקטי מרכזי הנתונים מפוזרים מאוד, בעוד קורוויב ואורקל ממשיכות בבנייה. מניית קורוויב נסחרה ב-45.23 דולר ביום המסחר האחרון, בירידה של 5.65%.",
-   "t": [
-    "CRWV"
-   ],
-   "title": "מאסק: פרויקטי מרכזי הנתונים מפוזרים עד כדי כך שקשה לחוש בהם, וקורוויב ואורקל ממשיכות לבנות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONkJsWEl5SUtXdGNvOTB1WnBNUzlRQ0ZVaXAzYjdLVWVzeWd5WWxTRlJYczZObjFSbnZad0ZxUUN3TmVTSnl2bkxlOVIwcEhFZ29oQ3ZIbWdpRjUzWE1obW94aFQ1WmFLVFl3TUUyRXotWkhQcThiVTAtSGNHbmVMWUcyRmRLUWxHOVExbFBFMjhIR29vazhnMVE2bV9Mczk1dTBDMmVWcU1rcldURnFIQzlzZ1U0aFNaTEJKM0RwWXFyZDdadG1EVmhUSUl0QU5tTXZOamtRVQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±"
-   },
-   "impact": "אנבידיה (NVDA) נמצאת תחת לחץ רגולטורי בנושא ציות לייצוא שבבים, וטי-אס-אם-סי (TSM) מושפעת מאותם סיכוני שרשרת אספקה.",
-   "k": 2026120867,
-   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה להשפיע על מגזר השבבים.",
-   "src": "ביזפורטל",
-   "sum": "עורך דינה של אנבידיה אמר בעדות שהחשש המוקדם ביותר להסטת שבבים לסין נגע לסופר מיקרו, והחברה חסמה עסקאות מסוימות. מניית אנבידיה נסחרה ב-130.87 דולר, בירידה של 5.72%.",
-   "t": [
-    "NVDA",
-    "TSM"
-   ],
-   "title": "אנבידיה חסמה עסקאות של סופר מיקרו מחשש שהשבבים יגיעו לסין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FNjQ2UW5BajU1Zjl3ektHVTVxTk1fQ09KaC1OLVBVT3ZHaWNwSzlCSGpod242Y3J6VEQ3dk42d1F5d085NmVJWkRjRGNSSFZMWDZKeWJrX3dZeFdUM3gtQnpnQjFCSnZYZk9Eeg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) נחשפת לסיכוני ממשל תאגידי ולהליכים משפטיים שעלולים לעלות למשקיעים.",
-   "k": 2026120868,
-   "macro": "החשש מסיכוני ממשל ורגולציה משפיע על מניות הבינה המלאכותית בכלל.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על \"הסכם סודי\" של אנבידיה עם סין ותביעת בעלי מניות הורידו את המניה. מניית אנבידיה נסחרה ב-130.87 דולר ביום המסחר האחרון.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "\"הסכם סודי\" של אנבידיה ותביעת בעלי מניות מורידים את המניה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVDd4SnJ0aTNMam5NVzlWMGlBM19vZFV5Ql80TnBnLUV6QW1vMUw5VkpzLUZxUnRuUUtFTnExNVVPTnpYbFVIUF9hTmlUeFlBRTg0ZDc1OEFPRGdlVXBUM2xGUERFLURWSkpFb1o3ZW5YNV8wSlVOUUZnaGthaXZIUHg0M1dkMHlIX1p1UzZDanE4WUtHRkxQa0g4WDlXRWtXT1pNcnhNNnZ5UGxmM1puT0xhTHM2OFZfR2dwbm1R?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "MRVL": "-",
-    "AVGO": "-",
-    "NVDA": "-"
-   },
-   "impact": "מרוול (MRVL) וגם מניות שבבי ה-AI האחרות בתיק מושפעות מחשש להאטה בביקוש.",
-   "k": 2026120869,
-   "macro": "הירידות במגזר השבבים מעידות על רגישות גבוהה של השוק לסימני האטה בבינה המלאכותית.",
-   "src": "TIKR.com",
-   "sum": "מניית מרוול ירדה ב-4% כשחשש מהאטה בבינה המלאכותית מאריך את מכירות מגזר השבבים. מניית מרוול נסחרה ב-146.71 דולר, בירידה של 3.42%.",
-   "t": [
-    "MRVL",
-    "AVGO",
-    "NVDA"
-   ],
-   "title": "מרוול צנחה ב-4% כאשר חששות מהאטה בבינה מלאכותית מאריכים את מכירות השבבים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSDVVWjAwQmtFVFIzTlZ4NzdrM1lmaVJ4NFA0ZUc4cFVTMzNEY3V0eS11Vm1STFhfcUJSMVFGRV9nYWRrZGgtaW1qQnRUTXlPVGhxZUlxTXFNbTFlc19YSVJ4SjhleHZtclEzQ3ZVRGE4dDZRNUs4VTN4amVMSDVZS3luV3JiWl9ILUQ3S0NHM1NDUQ?oc=5",
-   "auto": true
-  },
-  {
    "cat": "זיכרון",
    "d": "08.12.2026",
    "eff": {
+    "000660": "-",
     "MU": "-",
-    "SNDK": "-",
-    "000660": "-"
+    "SNDK": "-"
    },
-   "impact": "מיקרון (MU) וסנדיסק (SNDK) הושפעו ישירות מההגרעה, וכך גם אס-קיי הייניקס (000660) שחשופה למחירי זיכרון DRAM.",
-   "k": 2026120870,
-   "macro": "הציפיות לשיא במחירי הזיכרון מטילות ספק בהמשך הצמיחה של מגזר הזיכרון.",
+   "impact": "אס-קיי הייניקס מושפעת ישירות, ומיקרון ומנפיקות זיכרון נוספות בתיק נחשפות לאותה מגמה של לחץ על מחירי הזיכרון.",
+   "k": 2026120872,
+   "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה, כשהמשקיעים שוקלים האם שיא מחירי ה-DRAM כבר מאחורינו.",
    "src": "Investing.com",
-   "sum": "ברנשטיין הורידה את המלצתה על מיקרון, ומניית החברה צנחה. מניית מיקרון נסחרה ב-678.12 דולר, בירידה של 6.73%, ומניית סנדיסק נסחרה ב-90.83 דולר, בירידה של 11.35%.",
+   "sum": "ברנשטיין הורידה את יעדי המחיר של מניות סמסונג, אס-קיי הייניקס ו-CXMT, בעקבות תחזית מוחלשת לשוק זיכרון ה-DRAM. מניית אס-קיי הייניקס נסחרה בירידה של 5.78% ביום המסחר האחרון שנרשם (07.12).",
    "t": [
+    "000660",
     "MU",
-    "SNDK",
-    "000660"
+    "SNDK"
    ],
-   "title": "מניית מיקרון צונחת: הגרעה חדה מברנשטיין מכבידה על המסחר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIbVlhVlJTb0ZrZF9tZ2lHWUNHeEljX1ZTd0ZVY0lIVUp1cVBzME55RlViaTljNFRIdWlHVHpUS2JLLVY1YndWS0RyZTR1dTdZMXRTbW16X2lIZVNwM0ZISUNJaU9KWENTTmozRE50Q2ZNR3l4SGxV?oc=5",
+   "title": "ברנשטיין מורידה יעדי מחיר למניות סמסונג, אס-קיי הייניקס ו-CXMT",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmFGRFNPX3U3dFlJaXpkaTQ2QzBfR0d0b2lpYjJvM1ZEOUJqNTlmVzVxUlpGVDRaWlc1MW00SG5WSy1oYk82QUl6Yk9ON0pPMTFtdXM5VDZ3OTc0VzZObkl1Mk9ncmVWQ2E5TlJXa2tOMnVrVjRVOWxvM0JPZ0Z2SFBud3M1TDB5aEFWX1I5QTc5OGUxMC1ZdXM5cnpGVTJ0OGZzLWtPRnh1SHg1RzRRUXFqSXNjbTlrWllnLU40eHl6aUxx?oc=5",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "שבבים",
    "d": "08.12.2026",
    "eff": {
-    "000660": "-"
+    "NVDA": "±",
+    "SNDK": "±",
+    "MU": "±"
    },
-   "impact": "אס-קיי הייניקס (000660) חשופה ישירות למגמת הזהירות במגזר הזיכרון הקוריאני.",
-   "k": 2026120871,
-   "macro": "החשש מהאטה בבינה המלאכותית משפיע על שווקי המניות באסיה ובארה״ב כאחד.",
-   "src": "Investing.com India",
-   "sum": "JPMorgan הפחיתה בכ-42% את יעד מדד קוספי בשל חששות הקשורים לבינה מלאכותית. אס-קיי הייניקס נסחרה ב-124.67 דולר ביום המסחר האחרון, בירידה של 5.78%.",
+   "impact": "אנבידיה נמצאת במוקד חקירת ייצוא השבבים, וההתפתחות משפיעה על סנטימנט המשקיעים במניה ובשרשרת האספקה שלה.",
+   "k": 2026120873,
+   "macro": "מתחים רגולטוריים סביב ייצוא שבבי AI לסין ממשיכים להכביד על ענף השבבים כולו.",
+   "src": "Reuters",
+   "sum": "עורך הדין של אנבידיה טען בעדותו בפני הקונגרס כי החברה הסינית מגה-ספיד לא עוררה דגלים אדומים בבדיקת הלקוח, כשנשאלה השאלה על הסטת שבבים לסין. מניית אנבידיה נסחרה בירידה של 5.72% ביום המסחר האחרון שנרשם (07.12).",
    "t": [
-    "000660"
+    "NVDA",
+    "SNDK",
+    "MU"
    ],
-   "title": "JPMorgan מפחיתה ב-42% את יעד מדד קוספי הקוריאני בשל חששות בנושא בינה מלאכותית",
+   "title": "עורך דינם של אנבידיה: מגה-ספיד לא הניף דגלים אדומים במהלך בדיקת הלקוח",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTFlDZVhaOTZzM1lFbHJieTZZS0ZxbktQUnVhbGxEZDMtMVM5WmJWZGlpeHpMZXRkNUJIS0RxVmZ2WjZxaU5YMk1POUEzNlB0N1pKWTVYUzZXdHVCOWRuRG5XcFZMRDdaMndydHV5aFlJMkpjRTc2VGtvcGtfTzV0ZVU0WENzNHpkQ3BGanA0d1lGbmZFSW85Ukh6dVpjZnZJaDdydjl4SXdzR2NZM1doekIwWl9HUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "TSM": "±",
+    "NVDA": "±",
+    "AVGO": "±"
+   },
+   "impact": "טי-אס-אם-סי היא ספקית מרכזית של שבבים לענקיות ה-AI, ולכן גידול ההשקעות והיכולת להחזיר אותן משפיעים על התכנון של לקוחותיה בתיק.",
+   "k": 2026120874,
+   "macro": "ההשקעה הגוברת בייצור שבבים בארה״ב ובעולם מעלה שאלות על תשואה לאורך זמן בענף הסמיקונדקטור.",
+   "src": "Yahoo Finance",
+   "sum": "הכתבה בוחנת האם טי-אס-אם-סי תוכל לשמור על קצב הצמיחה הקשור ל-AI בזמן שההשקעות הכספיות שלה בייצור גדלות. המניה נסחרה בירידה של 4.91% ביום המסחר האחרון שנרשם (07.12).",
+   "t": [
+    "TSM",
+    "NVDA",
+    "AVGO"
+   ],
+   "title": "האם טי-אס-אם-סי תשמור על צמיחת ה-AI מול גידול ההשקעות שלה?",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZWFKSFc5ZHNOdFpQSU16RkNncS1uNmNIeWZxa29ZTG92ZDk1TGlCSERoQUE2RXcwUkFlaXQ2YXV0UmhwNVlUUHB4ZXMtWGdUdHgwc3dmUHB6bWVuTWdCTndqbEhKSDdOSGxNdTc0U1lZRmR6NWR1Nm9FaXpCOEhhZkZ3RVBXZUUyTFNtMFB5c0Q?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "MRVL": "±",
+    "AVGO": "±"
+   },
+   "impact": "מרוול ו-Broadcom מתחרות בשוק השבבים המותאמים, וההתפתחות מעלה את השאלה לגבי יציבות הביקוש אצל לקוחות ה-AI.",
+   "k": 2026120875,
+   "macro": "לקוחות ענקיות הענן מעבירים חלק מהעומסים לפתרונות פנימיים, מה שמשנה את מאזן הכוחות בשוק השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "הכתבה בוחנת האם הביקוש לשבבי AI מותאמים אישית יתורגם לצמיחה מתמשכת עבור מרוול. המניה נסחרה בירידה של 3.42% ביום המסחר האחרון שנרשם (07.12).",
+   "t": [
+    "MRVL",
+    "AVGO"
+   ],
+   "title": "האם מרוול תצליח להפוך את הביקוש ל-AI מותאם אישית לצמיחה מתמשכת?",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdk9TUGEycHFVN2ljLUdmZjhZdmV2eEF2WUFpN1NPU2sxUWtib0QzU1d2MTVNSmhKdTVGcmptNC1wQjVtNk1ScUx5ZW1aX2ljWWV6NXRKLXNIUjFjU190WlFBcW9xaldXOTVkRjN4OUdHSzgyMTU5aTZEcmppRFRheklxMm03VC1YcmN2Rlc4MlFCNUgyTXc?oc=5",
    "auto": true
   }
  ]
