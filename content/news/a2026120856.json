@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "08.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ואנתרופיק (ANT) רגישות לנרטיב הכנסות ה-AI של OpenAI, ומניית מיקרוסופט ירדה בחדות בתקופה האחרונה.",
+ "k": 2026120856,
+ "macro": "השוק עדיין בוחן כמה ההשקעות בתשתיות AI מתרגמות להכנסות ממשיות.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הדיווחים, שרה פרייר דוחה את הטענה שההכנסות של OpenAI מאטות. הנושא מעורר שאלות לגבי ההשקעות הגדולות בתחום.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT"
+ ],
+ "title": "המנכ״לית הפיננסית של OpenAI, שרה פרייר, מתנגדת לנרטיב של האטה בהכנסות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0lBNmxNQjdEekMwZmVZQTVnQVBaZWd6YzFISXBJRmt2QkhLVC10cy01eUdIeE9FamdVRmczaEZoTmpfUlZNUnJRcm10SUpFd1kzLURvRUFhWnZRSXVsUjVTUGRyeW1UWVZDR3dydTFOZlVNaEpjNlpfTDNfVkQzX0lvbWc5cUdmNlZ2amFWRmhZazdwOTdtRDY2M3h1Zw?oc=5",
+ "auto": true
+}
