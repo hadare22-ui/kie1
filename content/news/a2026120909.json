@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "08.12.2026",
+ "eff": {
+  "000660": "+",
+  "MU": "+",
+  "SNDK": "±"
+ },
+ "impact": "אס-קיי הייניקס (000660) נהנית מהמעבר לשוק ה-AI בעל רווחיות גבוהה יותר; מיקרון (MU) וסנדיסק (SNDK) רלוונטיות להקשר של שוק הזיכרון.",
+ "k": 2026120909,
+ "macro": "שוק הזיכרון מוסט בהדרגה לעבר זיכרונות HBM וכונני SSD למרכזי נתונים, על חשבון מוצרים לצרכן.",
+ "src": "Yahoo Finance",
+ "sum": "אס-קיי הייניקס תפסיק את ייצור שבבי הזיכרון לטלפונים בנפח 24GB עד 2027, כדי להקצות יותר קיבולת לשבבי AI. המניה עלתה ב-3.30% ל-128.79 דולר.",
+ "t": [
+  "000660",
+  "MU",
+  "SNDK"
+ ],
+ "title": "אס-קיי הייניקס מפסיקה את שבבי הזיכרון לטלפונים ב-24GB ומעדיפה AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZzBQRlhxa0IwZzh4dlVoMW92OE9LcUd4aHYwaDN5WUsyZ3ZTcWhDQWlTWXZHNC1UODZMalZCY2R5SzJ3ZTd6eXB1ZVZ4d0lWZEphdVk0LXJzOUxtVWZkcWVOekhxY2xwVkpybmM1anR2dmpiX2dScUtOMWNFNlAtclR6N2Q5aGVaYnBrQ0paNThBUnZX?oc=5",
+ "auto": true
+}

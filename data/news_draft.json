@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T21:10+02:00",
+  "generated": "2026-12-08T21:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2753,
+    "input_tokens": 1663,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4016,
+    "output_tokens": 2211,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2663,
+    "input_tokens": 31224,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3697,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2830,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3734,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2520,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3542,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30852,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2422,
+    "output_tokens": 2430,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,27 +37,27 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items": 322,
+  "rejected": 4,
+  "items": 321,
   "il_items": {
    "LUMI": 6,
-   "POLI": 0,
+   "POLI": 6,
    "DSCT": 2,
-   "MZTF": 0,
-   "FIBI": 0,
+   "MZTF": 6,
+   "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
-   "TASE": 0,
+   "MGDL": 4,
+   "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 0
+   "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -115,97 +67,122 @@
    "eff": {
     "MSFT": "±"
    },
-   "impact": "מיקרוסופט עשויה להיות מושפעת מרגולציה מחמירה על פיתוח ושחרור מודלי AI, בעוד שההצהרה מסמנת עמדה יזומה של החברה מול הרגולטורים.",
-   "k": 2026120899,
-   "macro": "הדיון הרגולטורי סביב בינה מלאכותית מתגבר, והאיחוד האירופי מהדק בד בבד את כללי התחרות על ענקיות הטק.",
-   "src": "Reuters",
-   "sum": "נשיא מיקרוסופט ברד סמית קורא לחייב בדיקות בטיחות למודלי AI מתקדמים, ואמר כי היכולות התפתחו מהר יותר מהבטיחות. לדבריו, על הממשל להיות מסוגל לחסום מודלים מסוכנים.",
+   "impact": "מיקרוסופט (MSFT) מושפעת ישירות, שכן החברה מעצבת את הדרישות הרגולטוריות לתחום שבו היא משקיעה בכבדות; המניה עלתה ב-3.33% ל-473.82 דולר.",
+   "k": 2026120904,
+   "macro": "הדיון הרגולטורי סביב בטיחות AI מתחמם, ומשפיע על כלל חברות התשתית והמודלים בתיק.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרוסופט פרסמה מסגרת חדשה שבה היא מבקשת שלממשל תהיה סמכות לעצור שחרור של מודלי AI מסוכנים. נשיא החברה ברד סמית טוען שיכולות ה-AI הקדימו את נושאי הבטיחות.",
    "t": [
     "MSFT"
    ],
-   "title": "נשיא מיקרוסופט קורא לחובת בדיקות בטיחות למודלי AI מתקדמים",
+   "title": "מיקרוסופט קוראת לממשל להיות מסוגל לחסום מודלי AI \"מסוכנים\"",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNWNncW1XMlBmZUZIQjFST3JVNHI0eDU1Wkl5YS0tSk5OTzA1MWFXUHAxMWhYRGpZUVJnTkJtYlluM1RHcURMN3NHbUEzcFVVY1RmUXVVR1BoZ3RjcDRuUXJkYWg0VVpMRGF4SGVJSlllT0VzWHBZUFNhSzlBQmFGWkZaMElOUzZCOG5JaVEyQWFNbWp6VV96ZF9sNjdhX2xTQkI4RmREOVdYTm5JQld3VEtIQnAwbVhrTnBiUm93?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNGFPSmVNVy1ta0pXc01GcXczdTIzMkFoN0tNam1UcXJydGN0d014Sm5IYWhuWkZMakJVVi1CdE5zekFYbEJwM1NhMmVOUG5fZFpha0VzYVB4dUhBeWVaTmZKZm5BUEVyLVdyYnpEMi12bHZTQ0ljd3NOZHF2Ry1RdWstOHczYnlUa0doOHg0QWFFbmhNS0hhU0swM3ZfUnE3dTB5djMwOWMxM3dZUTNBeGdtRXRoTUh4OVVRdnA5NXVwQQ?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "אנרגיה",
    "d": "08.12.2026",
    "eff": {
-    "MSFT": "-",
-    "AMZN": "-",
-    "GOOG": "-"
+    "BE": "+",
+    "CEG": "±"
    },
-   "impact": "אמזון ומיקרוסופט נדרשות להתאים את שירותי הענן והפלטפורמות שלהן לרגולציה האירופית, מה שעשוי להגדיל עלויות ציות. אלפבית מוזכרת כחברה שנתונה לאותו משטר.",
-   "k": 2026120900,
-   "macro": "הרגולציה האירופית על הענקיות הטכנולוגיות מתהדקת, במקביל לדיון העולמי על פיקוח על AI.",
-   "src": "Reuters",
-   "sum": "האיחוד האירופי הורה לאמזון ולמיקרוסופט לציית לכללי שומרי הסף (Gatekeeper) של רגולציית השווקים הדיגיטליים. ההחלטה מחייבת את החברות לעמוד בדרישות תחרות ושקיפות בשירותי הענן שלהן.",
+   "impact": "בלום אנרג'י (BE) נהנית מהזרז הפוטנציאלי, אך נסחרת בירידה ביום המסחר האחרון; קונסטליישן אנרג'י (CEG) נוגעת באותו נושא של אספקת חשמל לענן.",
+   "k": 2026120905,
+   "macro": "צוואר הבקבוק בהספקת החשמל למרכזי נתונים הופך לנושא מרכזי בשוק ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים על הצעה של SpaceX למרכז נתונים מעלים את בלום אנרג'י כזרז פוטנציאלי לביקוש לאנרגיה מבוססת תאי דלק בתחום ה-AI. המניה ירדה ב-3.71% ביום האחרון ל-188.03 דולר.",
    "t": [
-    "MSFT",
-    "AMZN",
-    "GOOG"
+    "BE",
+    "CEG"
    ],
-   "title": "אמזון ומיקרוסופט הורו לציית לכללי שומר הסף של האיחוד האירופי",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa25VNVRiQ25vMXkzUjBYMVZXZTBXZ3RVdzlUMVJJWU41anljSExhSlpvWlk2bEstcjFHNWM2STFqVV81Y1hnUzRJVnpTWDlDcDVCNmpma1dGLW81MjhIbmVXYUxaTUJmRzV0clpWQW5QQUVGX0Frem16WXg3Y0ZrbG1NcGRqYThIMXNpRmJCN0xrbUxhakdNZE1IZHpwLURCUHBwSDhYN0Q2a1JT?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "קוונטי",
-   "d": "08.12.2026",
-   "eff": {
-    "IBM": "+"
-   },
-   "impact": "יבמ נהנית מהעניין בתחום המחשוב הקוונטי והצפנה פוסט-קוונטית, וההעלאה במחירי היעד מחזקת את הסנטימנט סביבה.",
-   "k": 2026120901,
-   "macro": "החשש מהשפעת מחשוב קוונטי על ההצפנה הקיימת הופך לנושא מרכזי בשוק הטכנולוגיה.",
-   "src": "ביזפורטל",
-   "sum": "מניית יבמ זינקה ב-6% לקראת יום הקוונטים, ושני בנקים השקעה העלו את מחיר היעד שלה ל-300 דולר. המניה נסחרת כיום בכ-282.55 דולר.",
-   "t": [
-    "IBM"
-   ],
-   "title": "יבמ קופצת ב-6% לקראת יום הקוונטים, ושני בנקים מעלים את מחיר היעד ל-300 דולר",
+   "title": "בלום אנרג'י נהנית מהצעה של SpaceX למרכז נתונים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xRnRhUm1XbVAtMnBzcm5PX0tLdFYzdHNwYXgwWS1sRDBHWXZ2UUsxWWhoTmoybHF4TDd1eU85NVZmek50ZjhQeWEtdnZZa3Jkcl9ibDJxVV9EUmxhTFJlYjJ5dEFLd3JHVmlnbElQQkM?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "הפרשה מעמיקה את החשש מסיכוני ציות ביצוא שבבים לסין, ומוסיפה לחץ רגולטורי על אנבידיה, שמניתה נסחרת על 130.99 דולר.",
-   "k": 2026120902,
-   "macro": "מגבלות היצוא האמריקאיות לסין ממשיכות להשפיע על שרשרת האספקה של שבבי ה-AI.",
-   "src": "AP News",
-   "sum": "כתב אישום אמריקאי מאשים מנכ״ל סיני שפעל מטעם מגאספיד בהסטת שבבי AI של אנבידיה לסין. אנבידיה עצמה לא נאשמה בכתב האישום.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "ארה״ב מאשימה מנכ״ל סיני בהסטת שבבי אנבידיה לסין דרך מגאספיד",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTDNPaEhQcG1ja3ZhSEdiUmlDb1MwZnVaeU5tU1F2RFFzeG04LVJtckJBSjdaYk9kTFhLMGVpRTdKNXY1T1hFWG5FRHpsbUdVbzE3RmlfVnFURnUybWZ4NXBNSjdrdzVPREZPTlY0VUtsT3JiMXhyNFVQakUtT0tHclhaR0NUZXd1NEtNVmYycFJmVkFrYkFxOElTb1E?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "08.12.2026",
    "eff": {
-    "AVGO": "±"
+    "NVDA": "-",
+    "MU": "±",
+    "TSM": "±"
    },
-   "impact": "ברודקום נהנית מביקוש חזק לשבבי AI מותאמים אישית, אך הקצב והאספקה הם הסיכון המרכזי לקראת הדוחות.",
-   "k": 2026120903,
-   "macro": "הביקוש לשבבי AI נשאר המנוע המרכזי של צמיחת תעשיית השבבים, לצד חששות מהאטה במימון ה-AI.",
-   "src": "ביזפורטל",
-   "sum": "ברודקום מכוונת להכפיל את הכנסותיה משבבי AI, לקראת דוחות הרבעון הרביעי. השוק בוחן האם שרשרת האספקה תוכל לעמוד בביקוש. המניה נסחרת כיום בכ-308.46 דולר.",
+   "impact": "אנבידיה (NVDA) נמצאת במוקד הפרשה, והמניה נסחרת סביב 130.99 דולר לאחר רצף ירידות; מיקרון (MU) ותיקי השבבים הרחבים עלולים להיות מושפעים מהגבלות ייצוא נוספות.",
+   "k": 2026120906,
+   "macro": "מתיחות הייצוא בין ארה\"ב לסין ממשיכה להשפיע על שרשרת האספקה של שבבי AI.",
+   "src": "גלובס",
+   "sum": "ארה\"ב הגישה כתב אישום נגד מנכ\"ל סיני בטענה לקשירת קשר להסטת טכנולוגיית אנבידיה לסין. פרשה זו ממשיכה להסתבך עם חקירות נוספות סביב אנבידיה.",
    "t": [
-    "AVGO"
+    "NVDA",
+    "MU",
+    "TSM"
    ],
-   "title": "ברודקום מכוונת להכפלת הכנסות ה-AI. האם האספקה תעמוד בקצב?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBEMGFJZkg4Um5TNlB0U2o0X1o1a3lsckJXUUlMQjRiNE8xQV96ZlRBYWJwenp2cEtFQzc0YnFHbUdNU3JuVTE5dVhOWkJjcmtOMVllaFRkUlpvYlRtc2hUU0dNZVRFbVIxVmhRZVhwMGs?oc=5",
+   "title": "ארה\"ב מאשימה מנכ\"ל סיני בסיוע להברחת שבבי אנבידיה לסין דרך מגאספיד",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CUFlJX2xHSEpjTGplQWlyTFdIWXVPc0xkZ3M3R19CTWx4VWpfdGdTZTZrUkNZLW5HRXVHdFhSZFpXNURCbThPeG1wRk5aUjI4M3BfeExFbldfUk5FcHRmZ1NLREFXaEhT?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "QCOM": "+"
+   },
+   "impact": "קוואלקום (QCOM) נהנית מהרחבת נוכחותה בשבבי הרכב; המניה עלתה ב-0.24% ל-156.30 דולר.",
+   "k": 2026120907,
+   "macro": "בינה מלאכותית שרצה על המכשיר (edge AI) הופכת לתחום צמיחה נוסף מעבר לענן.",
+   "src": "Yahoo Autos",
+   "sum": "Cerence AI וקוואלקום הודיעו על הטמעה של טכנולוגיית AI generative הפועלת על המכשיר ברכבי ייצור. מדובר בשותפות טכנולוגית עם הגעה לשוק בפועל.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "קוואלקום: Cerence AI ו-Qualcomm מטמיעות AI על המכשיר ברכבי ייצור",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVWlvemNLcGFSaUlKajlOZHlFRy14ZV9XMWRMZ0NoUVEtTTN2clU4NXhmT3lvVDUyeU9ScVlyZkNPRk8yQ3JPaGxsbEJnS1JJaVNLUERQTGhnYThueGhwVnM5cDJ6MUJNckxkamtGYTQ4cUgzS3R5MGxYVkk0Wl9yUVNldHUwZEVvM3NfM0ZlaWRaYmRNU1pWYWJraW5zbDM0eWc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "08.12.2026",
+   "eff": {
+    "PLTR": "+"
+   },
+   "impact": "פלנטיר (PLTR) נסחרת ב-183.51 דולר בעליה של 3.35%; הקשר לביטחון ולממשל הופך אותה לרגישה לתקציבי הגנה.",
+   "k": 2026120908,
+   "macro": "תקציבי הביטחון והמימון לתחום ה-AI במגזר הציבורי ממשיכים להוות מנוע לתחום התוכנה.",
+   "src": "Investing.com",
+   "sum": "מניית פלנטיר טכנולוגיות עלתה בחדות במסחר היום, לאחר דיווחים על מהלכים בתחום ההגנה. במקביל נמסר כי פיטר ת'יל רכש מניות בהיקף של 122 מיליון דולר בנובמבר.",
+   "t": [
+    "PLTR"
+   ],
+   "title": "פלנטיר זינקה: מניית החברה טסה במסחר של היום",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcG1BeklfMzM4Q0xkZ3RtZDMwSzhOS0xWV2hNZGtZNHJOZjdiWGpEVHRvUHBMX2c5RjYzY01IZUtxQmo2eUlYeGFfWGhFMjViRU1JWVEwWTNvY2VGTmU5bjdQUUMyS24wOGwycmYyYmxqQTJ4VFhnNG5OYW1KbHFUOWRHYTF3N1RuM1RYdUt5NUdLS1dwTWtoTWlqbzNjNDk2Tm5wM01wWUVNSUdURXh3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "08.12.2026",
+   "eff": {
+    "000660": "+",
+    "MU": "+",
+    "SNDK": "±"
+   },
+   "impact": "אס-קיי הייניקס (000660) נהנית מהמעבר לשוק ה-AI בעל רווחיות גבוהה יותר; מיקרון (MU) וסנדיסק (SNDK) רלוונטיות להקשר של שוק הזיכרון.",
+   "k": 2026120909,
+   "macro": "שוק הזיכרון מוסט בהדרגה לעבר זיכרונות HBM וכונני SSD למרכזי נתונים, על חשבון מוצרים לצרכן.",
+   "src": "Yahoo Finance",
+   "sum": "אס-קיי הייניקס תפסיק את ייצור שבבי הזיכרון לטלפונים בנפח 24GB עד 2027, כדי להקצות יותר קיבולת לשבבי AI. המניה עלתה ב-3.30% ל-128.79 דולר.",
+   "t": [
+    "000660",
+    "MU",
+    "SNDK"
+   ],
+   "title": "אס-קיי הייניקס מפסיקה את שבבי הזיכרון לטלפונים ב-24GB ומעדיפה AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZzBQRlhxa0IwZzh4dlVoMW92OE9LcUd4aHYwaDN5WUsyZ3ZTcWhDQWlTWXZHNC1UODZMalZCY2R5SzJ3ZTd6eXB1ZVZ4d0lWZEphdVk0LXJzOUxtVWZkcWVOekhxY2xwVkpybmM1anR2dmpiX2dScUtOMWNFNlAtclR6N2Q5aGVaYnBrQ0paNThBUnZX?oc=5",
    "auto": true
   }
  ]
