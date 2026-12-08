@@ -1,0 +1,21 @@
+{
+ "cat": "פינטק",
+ "d": "08.12.2026",
+ "eff": {
+  "SOFI": "±",
+  "HOOD": "±"
+ },
+ "impact": "סופי (SOFI) עשויה להיות מושפעת ישירות מכל הגבלה רגולטורית על ריביות אשראי, שכן המודל העסקי שלה מבוסס על הלוואות אישיות.",
+ "k": 2026120850,
+ "macro": "הדיון על תקרות ריבית מתחדד בזמן שהפד צפוי להעלות ריבית השבוע, מה שמעלה את מחיר האשראי לצרכנים.",
+ "src": "TIKR.com",
+ "sum": "הריבית על ההלוואה האישית המרכזית של סופי עומדת על 12.8%. במקביל, הנשיא טראמפ מבקש להגביל ריביות כרטיסי אשראי לתקרה של 10%.",
+ "t": [
+  "SOFI",
+  "HOOD"
+ ],
+ "title": "סופי: הלוואה אישית מרכזית נושאת ריבית של 12.8%, וטראמפ מבקש להגביל ריביות כרטיסי אשראי ל-10%",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNY2RPTF9NSmdMNE51aVd4MXloNV9KS2RlVXFfRk9oQVY4V2ZmSmQwaHYzNWlOTXNfMS1lRk1PSWliOWc3V3BJTGJualdyZmFDYV9ldEJrU28tNVFQbEZTUVg4T0stTTJEMElfY2Z4QzZIOHZudnNlZmFXaER2czcyMzI0d3laX3BVLTgwenl3WXN2QVdtNnU2OFAtR29DY3lEOVNJTGREU192cWdnWTd5dQ?oc=5",
+ "auto": true
+}
