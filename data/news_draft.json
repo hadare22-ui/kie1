@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T18:24+02:00",
+  "generated": "2026-12-08T19:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2850,
+    "input_tokens": 2992,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3895,
+    "output_tokens": 4374,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30508,
+    "input_tokens": 2503,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2933,
+    "output_tokens": 3441,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 30645,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2755,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 317,
+  "items": 320,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -57,39 +73,65 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 3,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "תוכנה",
    "d": "08.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AVGO": "+",
-    "TSM": "+",
-    "MU": "±",
-    "000660": "±",
-    "QCOM": "±",
-    "MRVL": "±"
+    "MSFT": "±"
    },
-   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix, קוואלקום ומרוול — חשיפה לתמהיל הביקוש ולהגבלות הייצוא לסין.",
-   "k": 2026120889,
-   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכות לעצב מחדש את שרשרת האספקה של שבבי ה-AI.",
-   "src": "CNBC",
-   "sum": "על פי דיווח CNBC, ספקי השבבים של אנבידיה מעדיפים לתעדף עסקאות מול מרכזי נתונים בארה״ב, בעקבות הגבלות סין שפוגעות בהיקף המכירות לשם. הדיווח מתאר שינוי בתמהיל הלקוחות מול הביקוש הגלובלי.",
+   "impact": "מיקרוסופט (MSFT) חשופה ישירות להשקעתה בחברה, וכל האטה בצמיחת OpenAI נוגעת להערכות לגבי הכנסותיה מענן Azure.",
+   "k": 2026120892,
+   "macro": "החשש מהאטה בהכנסות חברות ה-AI מעורר ספקות גם לגבי היקפי ההשקעות בתשתיות בענף כולו.",
+   "src": "TIKR.com",
+   "sum": "דיווח מציין כי ההכנסות השנתיות של OpenAI נעצרו סביב 50 מיליארד דולר. מניית מיקרוסופט עלתה ב-1.90% ביום המסחר האחרון (07.12).",
    "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "000660",
-    "QCOM",
-    "MRVL"
+    "MSFT"
    ],
-   "title": "ספקי שבבי אנבידיה מעדיפים עסקאות מרכזי נתונים בארה״ב בעוד הגבלות סין פוגעות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1KVUhKWlpadXBRTFhjb3dtYTRSVjl5b2dsS1V6eS1fUWJRbzMwV0xMSHNCandJV0VlZW01WDJsVXFpRGh5cjgxZnZQU1RQNzM0SDVGaU5tRDJtbHJlbUs1Yklqci1zSDVqYnFqdFVROW5GbEZNRUFGSTNLSG7SAYIBQVVfeXFMUGoyeFNWMVlVdkQ5NGlzNlZMNjZjRDdMVEp5Y3gwVU5scjlLOVJWcnB0LUNkemRCYWdxdTZMaVlxU2x3LVJHNGY4SzdEek92NFdwczFKa25oQ0VwaDNQWkJnUmh6cVlmSzZZYWwwRk1ybld4YVh1NE9QVkpCOHBvVXAxZw?oc=5",
+   "title": "שעון העצר של OpenAI מתקרב לסיומו, וההכנסות השנתיות נעצרות על 50 מיליארד דולר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPQ0tzUkJjYkI3cjJJRGxYekEyM1hMNGlWa0tJMlJod0JyUllHeXQ0MXFVdFRLVkZpNW9mcjNpZ1FzRVBRSXMwVjhXRVVaamhLUUtXVWU2NDNjdjl0QzdlY3dVV1NpZUxyMThhWFYtRlNfSW1YUVhURlZKSmVVcm03NHNpLUthZUxWVm1kOU1LWXBncUFnNmZOVUE1R2lONG1pY1l6bDJpS2xhZmc0QzZEbVNSbVp4cm43MWVUZ3ZzN2FYWDhWRjFRUEFkZ2lzc05TYlRPajd5bzlFTTd5bzlCMG5JSHJGQUxoZGc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אבטחה",
+   "d": "08.12.2026",
+   "eff": {
+    "IBM": "+"
+   },
+   "impact": "IBM (IBM) ממצבת את עצמה כספקית מוביל בתחום אבטחת המידע הקוונטית, תחום שצפוי לגדול עם הדרישה להגנה מפני מחשבים קוונטיים.",
+   "k": 2026120893,
+   "macro": "הדאגה מפני איומים קוונטיים על ההצפנה הנוכחית הופכת לנושא מרכזי בשוק הסייבר והפיננסים.",
+   "src": "Investing.com",
+   "sum": "IBM תארח סדרת אירועים לארגונים שתעסוק בהצפנה פוסט-קוונטית. מניית IBM ירדה ב-0.93% ב-07.12.",
+   "t": [
+    "IBM"
+   ],
+   "title": "IBM מארחת סדרת אירועים לארגונים בנושא הצפנה פוסט-קוונטית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ubGpfemVuamVFbTZCWDU3bHNrMC1ZOGNfWWRxQmFWVW5YLWNnRDZNQ3FRcXFvdVd2Q1l6bDZaMERwQXYweHJQWjNRZGo4bTJXVFBnYmtpMVpXR2ktdUlfejNyN2hEcEpSY2ZoUlRpeWE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "08.12.2026",
+   "eff": {
+    "PLTR": "+"
+   },
+   "impact": "פלנטיר (PLTR) עשויה להרחיב את חשיפתה לחוזים ביטחוניים ממשלתיים, אם תזכה בתפקיד המוביל.",
+   "k": 2026120894,
+   "macro": "הוצאות הביטחון הגוברות בעולם מגדילות את הביקוש לפתרונות נתונים ובינה מלאכותית לממשלות.",
+   "src": "Yahoo Finance",
+   "sum": "פלנטיר שואפת לתפקיד מוביל בתוכנית מימון הגנה לאוקראינה בהיקף של כמיליארד דולר. המניה ירדה ב-0.20% ב-07.12.",
+   "t": [
+    "PLTR"
+   ],
+   "title": "פלנטיר טכנולוגיות (PLTR) שואפת לתפקיד מוביל במימון ההגנה של אוקראינה בסך מיליארד דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZ1RkYlZodXhQaUZQc2dUM0MxR0llME81dDZxSC1RSjh0UVVhbjhwOURjcHdJc3RuUXZ5YnFRM19kelBKUEpzRU45LWFCNGY0ZGZHaUVxV2VOVjJCaTVzSDZDTTgxeVJkdjlNYi0tblloeHpvcmR0V09yb2NEZHpLUkhwYWVqYkhMVnlFZmVIdUlZandKRjI1amxfdHh0cmM?oc=5",
    "auto": true
   },
   {
@@ -97,43 +139,22 @@
    "d": "08.12.2026",
    "eff": {
     "BE": "±",
-    "CEG": "±"
+    "CEG": "±",
+    "VRT": "±"
    },
-   "impact": "בלום אנרג׳י נהנית מביקוש לחשמל מבוסס תאי דלק למרכזי נתונים של AI; בלום אנרג׳י צנחה 9% באחד הדיווחים ברחבי השוק.",
-   "k": 2026120890,
-   "macro": "הביקוש לחשמל ממרכזי נתונים של AI הופך את תשתיות האנרגיה לחלק מרכזי בנרטיב ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "מניית בלום אנרג׳י מושכת תשומת לב בעקבות הצעה להקמת מרכז נתונים של SpaceX. הכותרות אינן מפרטות את היקף ההצעה.",
+   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לחשמל נקי ממרכזי נתונים, אך החשש ממימון מרכזי הנתונים מעמיד את המניה בסיכון.",
+   "k": 2026120895,
+   "macro": "מימון מרכזי הנתונים הוא נקודת לחץ מרכזית בשוק ה-AI, והשפעתו עוברת לספקי האנרגיה.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "מניית בלום אנרג׳י זוכה לתשומת לב בעקבות הצעה של SpaceX להקמת מרכז נתונים, אך ירדה ב-9.39% ב-07.12 לאחר דיווחים על מכירת חלקי הלוואות של מרכזי נתונים של אורקל.",
    "t": [
     "BE",
-    "CEG"
+    "CEG",
+    "VRT"
    ],
-   "title": "מדוע מניית Bloom Energy זוכה לתשומת לב בעקבות הצעה של SpaceX למרכז נתונים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbFl5eGJDZHVfdW1XRVRvZENnUG5lTEM5c3o2dXB3di1ZNlBSeUdlTThSd1pGTFMyMUhCZUxSS3Q2dUh4V05mVDlTRndaZzVjU0NBU2F6TkxDU01UUTZFeTQyclRhYWxiTVZSd1ktVmQ0S0s5UFpXN0pvcTd0cExYbWY3Tm1MekZQOGZTbW5kMjR6NXBwOWEyOUtUdUlIZ1drN0E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "NBIS": "-",
-    "CRWV": "-",
-    "MSFT": "±"
-   },
-   "impact": "נביוס וקורוויב חשופות ישירות לעיכובים; מיקרוסופט חשופה לסיכון בעסקת הענן מול נביוס.",
-   "k": 2026120891,
-   "macro": "ספקיות מחשוב ה-AI מתמודדות עם אתגרי תזמון ומימון בבניית מרכזי הנתונים.",
-   "src": "TIKR.com",
-   "sum": "דיווח מציין כי פרויקטי ״הענן הניאו״ התעכבו, ומיקרוסופט מחזיקה בעסקה של 17.4 מיליארד דולר עם נביוס שתלויה בפרויקטים אלה. במקביל דווח על קיצוץ בתחזית ההוצאות על ענני ניאו ב-40% ועל ירידות במניות נביוס וקורוויב.",
-   "t": [
-    "NBIS",
-    "CRWV",
-    "MSFT"
-   ],
-   "title": "פרויקטי ״הענן הניאו״ ״התעכבו״; למיקרוסופט עסקה של 17.4 מיליארד דולר עם נביוס התלויה בהם",
+   "title": "בלום אנרג׳י בתנודתיות: הצעה של SpaceX למרכז נתונים מול דיווחי מכירת הלוואות של אורקל",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYm5PMkFmaXFGd0JjQnNnN3NuTHl5cEd1YXhVcmJCeUFFVnVGSWQ4V0hpRGZsLXBWeEFQc3FTUE9VcHBCMVg5VjRPNFNHdXVJVHFBdnVxdzY4eFprM3JXUDVtV05kd0doZjM1U2FyNkx1TDRmZjBjV3Uwc19JMVBJa3c4YWJicktvSF9wNWxFendsdExvbGpmWllkV0tPbHY5VWh1Q0c2M0JmUnh5VnRuUTlXX1YwX2M?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObURmZjBFVlNnN3AxSTktNDYyV0R2U2Z1dmY0V0xOS3BUdE5DQlVENklvSHp1blV6UUxzc1lwLVA5dHFhcy03VFY4T0loU0E2X21ZcnVMa1VnbWN3NG1zbkhUbk9IUHprc1RsckY4NUdLWlY2Y3RPSnp2TEtiTXJkNWtaUlVkZw?oc=5",
    "auto": true
   }
  ]

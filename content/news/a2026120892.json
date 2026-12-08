@@ -1,0 +1,19 @@
+{
+ "cat": "תוכנה",
+ "d": "08.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) חשופה ישירות להשקעתה בחברה, וכל האטה בצמיחת OpenAI נוגעת להערכות לגבי הכנסותיה מענן Azure.",
+ "k": 2026120892,
+ "macro": "החשש מהאטה בהכנסות חברות ה-AI מעורר ספקות גם לגבי היקפי ההשקעות בתשתיות בענף כולו.",
+ "src": "TIKR.com",
+ "sum": "דיווח מציין כי ההכנסות השנתיות של OpenAI נעצרו סביב 50 מיליארד דולר. מניית מיקרוסופט עלתה ב-1.90% ביום המסחר האחרון (07.12).",
+ "t": [
+  "MSFT"
+ ],
+ "title": "שעון העצר של OpenAI מתקרב לסיומו, וההכנסות השנתיות נעצרות על 50 מיליארד דולר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPQ0tzUkJjYkI3cjJJRGxYekEyM1hMNGlWa0tJMlJod0JyUllHeXQ0MXFVdFRLVkZpNW9mcjNpZ1FzRVBRSXMwVjhXRVVaamhLUUtXVWU2NDNjdjl0QzdlY3dVV1NpZUxyMThhWFYtRlNfSW1YUVhURlZKSmVVcm03NHNpLUthZUxWVm1kOU1LWXBncUFnNmZOVUE1R2lONG1pY1l6bDJpS2xhZmc0QzZEbVNSbVp4cm43MWVUZ3ZzN2FYWDhWRjFRUEFkZ2lzc05TYlRPajd5bzlFTTd5bzlCMG5JSHJGQUxoZGc?oc=5",
+ "auto": true
+}

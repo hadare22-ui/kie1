@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "08.12.2026",
+ "eff": {
+  "BE": "±",
+  "CEG": "±",
+  "VRT": "±"
+ },
+ "impact": "בלום אנרג׳י (BE) נהנית מביקוש לחשמל נקי ממרכזי נתונים, אך החשש ממימון מרכזי הנתונים מעמיד את המניה בסיכון.",
+ "k": 2026120895,
+ "macro": "מימון מרכזי הנתונים הוא נקודת לחץ מרכזית בשוק ה-AI, והשפעתו עוברת לספקי האנרגיה.",
+ "src": "Yahoo Finance Singapore",
+ "sum": "מניית בלום אנרג׳י זוכה לתשומת לב בעקבות הצעה של SpaceX להקמת מרכז נתונים, אך ירדה ב-9.39% ב-07.12 לאחר דיווחים על מכירת חלקי הלוואות של מרכזי נתונים של אורקל.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "בלום אנרג׳י בתנודתיות: הצעה של SpaceX למרכז נתונים מול דיווחי מכירת הלוואות של אורקל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObURmZjBFVlNnN3AxSTktNDYyV0R2U2Z1dmY0V0xOS3BUdE5DQlVENklvSHp1blV6UUxzc1lwLVA5dHFhcy03VFY4T0loU0E2X21ZcnVMa1VnbWN3NG1zbkhUbk9IUHprc1RsckY4NUdLWlY2Y3RPSnp2TEtiTXJkNWtaUlVkZw?oc=5",
+ "auto": true
+}
