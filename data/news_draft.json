@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T15:24+02:00",
+  "generated": "2026-12-08T16:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3049,
+    "input_tokens": 3047,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3861,
+    "output_tokens": 4054,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2095,
+    "input_tokens": 1484,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2955,
+    "output_tokens": 2026,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 544,
+    "input_tokens": 546,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 190,
+    "output_tokens": 203,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30257,
+    "input_tokens": 30229,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2653,
+    "output_tokens": 2986,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,15 +69,15 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items": 314,
+  "rejected": 0,
+  "items": 319,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
    "FIBI": 3,
-   "HARL": 2,
+   "HARL": 0,
    "PHOE": 0,
    "CLIS": 6,
    "MGDL": 4,
@@ -89,8 +89,49 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 0,
+  "main_items": 2,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "QCOM": "-"
+   },
+   "impact": "קוואלקום (QCOM) — הלחץ בתחום הרכב עלול לפגוע בצמיחה של החטיבה לשבבי רכב.",
+   "k": 2026120882,
+   "macro": "הלחץ התחרותי והתנודתיות בענף השבבים ממשיכים להשפיע על מניות הסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "דיווח על לחץ גובר על קוואלקום בתחום שבבי הרכב. המניה נסחרה ב-155.93 דולר ביום המסחר האחרון לאחר ירידה של 3.73%.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "קוואלקום מתמודדת עם לחץ גובר בשבבי רכב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUndtSVpSNXJMeERHZHBWb3pSWldTVy1uR2dwcHYxSzgyWHhnaWl2SjBZME1oWm5QZWtJMm9iTHo4YnNVVm9PblFWdWpVN1ZvMjJ2UWl4SXp0ck45Zml5Tk40X3lRQ3BqT0ZjT0U1Yk9lb2xWeGw4SzFSRk5aV0lhbUdLWmhwaHN4bHo1Wkx3eFJsN2M5N0hoMFRESF8?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "08.12.2026",
+   "eff": {
+    "GOOG": "+",
+    "AVGO": "±"
+   },
+   "impact": "אלפבית (GOOG) — הפחתת העלויות צפויה לשפר את שולי הרווח במוצרי ה-AI. ברודקום (AVGO) מושפעת מהפחתת העלויות בשרשרת השבבים.",
+   "k": 2026120883,
+   "macro": "הורדת עלויות מודלי AI מהווה מגמה רחבה בענף, שמשפיעה על התמחור והרווחיות של ספקי הענן.",
+   "src": "TIKR.com",
+   "sum": "לפי SemiAnalysis, גוגל הפחיתה משמעותית את עלות ה-Gemini Neon למיליארד טוקני קלט. אלפבית נסחרה ב-283.98 דולר ביום המסחר האחרון.",
+   "t": [
+    "GOOG",
+    "AVGO"
+   ],
+   "title": "גוגל הפחיתה את עלות Gemini Neon ל-445 דולר מ-1,129 דולר למיליארד טוקני קלט",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQalIwSTQ0S3gzOS0xVFd0ZFZLbVdkV2RvME03SmV3NnBxX09xVThDai1KU1RnNTBLd0JfZmo1bk1ScVpZZVV0RFVlSklaQ01leTFqWkRxSk5RZFUzYW1VblVqVmVlbnZ3WURDX1JkMFU3RU5jd1F2VkpCY3N4bUFxaWUyc0FKMlFkX0wtX1doUy1ZZzNXeUZjM2J5QlFOa2xiQ09pYW44OHV5NVpwb0JEc0NFQnVwbFo2dm5ZNU55OFBuVlB2ekU2MUpkMUlVamVqTFZkYmtnZWVVblJLM3Fn?oc=5",
+   "auto": true
+  }
+ ]
 }
