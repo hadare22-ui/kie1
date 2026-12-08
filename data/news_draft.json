@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T14:24+02:00",
+  "generated": "2026-12-08T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2896,
+    "input_tokens": 3049,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3815,
+    "output_tokens": 3861,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1434,
+    "input_tokens": 2095,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1617,
+    "output_tokens": 2955,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30333,
+    "input_tokens": 544,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2478,
+    "output_tokens": 190,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 30257,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2653,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,12 +70,12 @@
   ],
   "errors": [],
   "rejected": 1,
-  "items": 327,
+  "items": 314,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 5,
+   "MZTF": 6,
    "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
@@ -73,133 +89,8 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה נמצאת במרכז העניין, וסופר מיקרו מוזכרת כגורם שנבדק בסוגיית הציות.",
-   "k": 2026120876,
-   "macro": "סוגיית הפיקוח על ייצוא שבבי AI לסין נותרת נושא רגולטורי מרכזי שמשפיע על שרשרת האספקה של הענף.",
-   "src": "CNBC",
-   "sum": "בעדות שמסר עורך הדין של אנבידיה, צוין כי החשש המוקדם ביותר בנוגע להסטת שבבים לסין נגע ככל הנראה לסופר מיקרו. הדיון נוגע לחקירה הנמשכת בנושא ייצוא השבבים.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "עורך הדין של אנבידיה: החשש המוקדם ביותר להסטת שבבים לסין נגע כנראה לסופר מיקרו",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTTVaaGlCNDJjTEgwTjBIdVQ4RFVEM1RCcXhYYUt3WGFrRDF3VEtDVHVRZU00aFFhencwTFN5TXR3Y2hUTlkwa1h6cjZCQVlvRXhpVWNUbnN4NkVzME1ucDRoTkZ5dW1tc0c0dWhvOGtnSWY3NURvYWFvc3M2TzNnUEZjaHExLWtkcC13UUhtd19VQlVCMTFZQ2xobW1oa3RvTExHQ2V30gGrAUFVX3lxTE1ieVFYRWtJTVNRbkpoajRrRXVGQnVXNkxFNzNVTXFHZlJjOXJySVo3QTdzT2NqbE5wMVRiZmtCSVdzQWdfLUtOOHFvaDk1MWhRSFhvY1JOb2F0S3UwdWp1UXA3a3VQbjQyODBkYzkxQXNia3FWMmlMNlkzTzB0N2ZHLWIwdmxPdVdwSHRhTTdoaUgwUmJwTV9CUlhVNGd2NThVVXR3Qm81d2Riaw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "TSM": "±",
-    "NVDA": "±"
-   },
-   "impact": "TSMC נמצאת במרכז הפער בין ההצהרות הפוליטיות להשקעה בפועל, ו-NVIDIA מושפעת משרשרת הייצור המקומי שלה.",
-   "k": 2026120877,
-   "macro": "מדיניות ההחזרת ייצור השבבים לארה\"ב נשארת שנויה במחלוקת בין הממשל לחברות.",
-   "src": "TIKR.com",
-   "sum": "שר המסחר לוטניק אמר כי מחצית מהביקוש האמריקאי תיבנה בארה\"ב, אך TSMC מציינת כי היקף ההשקעה נשאר 265 מיליארד דולר ולא 365 מיליארד כפי שטען הנשיא טראמפ. הפער בין ההצהרות מעלה שאלות לגבי היקף הייצור המקומי.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "לוטניק: \"50% מהביקוש שלנו\" ייבנה בארה\"ב; TSMC עדיין מדברת על 265 מיליארד דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZEZ3Mjh1X1NwVFMzdThvVGlYdFdtOEtjVDJJbnVwaUlTT0F3OUNwSzlrZTM4TGp3SlVYSFF6Q0N2RkNOZ3lpR3ctVEItbFFKT2Nwd0FiejRsQXAtZHBPbEhKb1BWRFVuQm5qT2xVRXVYY2JFZnkzY3FxYm9zbS1OTENyYU1TV3h5aXpLMHhMZFp6NXpWblVOM3dJNzdkc3JBVXVPaEJkb0N4ejhwdzE4Nlp5dy1FdUxkUklKTEo2TFVqS2ozRGJtNGlSSXotLVlpbzFRbTdNMlRlWkVIblNfaFQxSkZtQUtlZk1MVEFNaUdjblpvLW9tYw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "08.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "000660": "-"
-   },
-   "impact": "מיקרון, סנדיסק ואס-קיי הייניקס נסחרות בירידה משותפת עקב החשש משיא במחירי הזיכרון.",
-   "k": 2026120878,
-   "macro": "ענף הזיכרון נמצא בתנודתיות גבוהה בעקבות תחזיות מחירים סותרות לשבבי DRAM ו-NAND.",
-   "src": "Yahoo Finance",
-   "sum": "מניית מיקרון ירדה ב-6.73% ל-678.12 דולר ביום המסחר האחרון שנרשם (07.12). הירידה מתיישבת עם אזהרות ברנשטיין על מחירי ה-DRAM וצניחה רחבה במניות הזיכרון.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "מדוע מניית מיקרון ירדה היום",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcVFsV0JsMXdNRDZOeENvX05ZSzgtVlBsQTBhMEFwV0FocUV2SE1aSmpxdVh5YVhpV0V6dDJ1Wk1lT2JZZHlVbTYwSTJ3bjl3QjA1ZGlYR2VtU0JHRWhuR1hMQWkzWE9pb2hCVlpNUG5qMHY4b3FTLXUxSVprd2UwNUpTOU1NWjZCanlFV2hMWnVnVExHNE80?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "08.12.2026",
-   "eff": {
-    "BE": "±"
-   },
-   "impact": "בלום אנרג'י, שמספקת תאי דלק למרכזי נתונים, נסחרת בתנודתיות לאור השפעת מחירי האנרגיה על עלויות הפעילות והביקוש לחלופות.",
-   "k": 2026120879,
-   "macro": "שוק האנרגיה העולמי נע בין עודף היצע לחששות גיאופוליטיים, והדבר משפיע על עלויות החשמל למרכזי הנתונים.",
-   "src": "Yahoo Finance UK",
-   "sum": "מחירי הגז הטבעי באירופה ירדו ב-3.5% על רקע תחזיות לעודף היצע עולמי ואותות לדיאלוג עם איראן. במקביל, האיחוד האירופי נתפס כמי שבוחר בזמן מוזר להטיל קוביות על אספקת הגז.",
-   "t": [
-    "BE"
-   ],
-   "title": "מחירי הגז הטבעי באירופה ירדו ב-3.5% על רקע תחזיות לעודף היצע עולמי",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbERTZzRyekQ5S2xtd1h1dS1ydmQzVTN2eEZRTk9rX0xBZS05ZTJDZkZHYV9LRER2U0lmSUJtVk5yUmVEbnJ1d0VQWEgydlJrbTduMm5nNXc3SkkxWWk1QUVtWVZqc01YcjR2R2h3OGVRSENwSEp1RXYtaDBqTktYSWVXYjlhVlVZ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "08.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "ANT": "±"
-   },
-   "impact": "מיקרוסופט נחשפת ישירות להשקעתה ב-OpenAI, ואנתרופיק נתפסת כחלק ממגמת השוק של מודלי AI.",
-   "k": 2026120880,
-   "macro": "הספק בין הוצאות ענק על תשתיות AI לבין הכנסות בפועל הופך לנושא מרכזי בשוק הטכנולוגיה.",
-   "src": "TIKR.com",
-   "sum": "ההכנסה השנתית של OpenAI נעצרה על כ-50 מיליארד דולר לפי הדיווח, ובתגובה נשאלות שאלות לגבי צמיחתה. המניה של מיקרוסופט ירדה במסחר האחרון במהלך היום שבו פורסם הדיווח.",
-   "t": [
-    "MSFT",
-    "ANT"
-   ],
-   "title": "שעון הזמן של OpenAI נגמר בזמן שההכנסה השנתית שלה נעצרת על 50 מיליארד דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOSE1KV2hyZWFkeS1paEdmZG1FWFFXWUFzc0dnYlp6STZYdmlXZlJRTDBROFM2aGlyUGdiUnUxcEt5SFBFWnBMam1UbGpWWVVlR1drcWxHdjdSTmJoN0hGcVpwdV9WTVdfc3Etb3FrR1ZUQzEzTHZ1VjBuOEtpemc5V0F6SmU4TVhjSnpSZ3kyY2Nia3BFc2hFS2lTbG5nNHZkQTBNcVVfQ1I0MVZWVXpBNjlLWFk5NTVSVVNLWDVUYTZOc1FRUmFEdER5eXNVRkQzUklfVVZwZVJKYTlxWm45UGk1NWdOVVhodERTVnhMdnJWZVowUTRCWXJrVDFRQTVCQTgyWUZaU3lMOS1nbUhN?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "CoreWeave ו-Nebius נפגעות ישירות מהקיצוץ בתחזיות ההוצאה על ניאו-ענן, ואפלייד דיגיטל חשופה דרך חוזי הקמה מול CoreWeave.",
-   "k": 2026120881,
-   "macro": "הספק לגבי קצב בניית מרכזי הנתונים לבינה מלאכותית מגביר את הרגישות של מניות הענן לחדשות על ביקוש.",
-   "src": "Yahoo Finance",
-   "sum": "לפי בלומברג, תחזית ההוצאה על ענן ה-AI נחתכה בכ-515 מיליארד דולר, ומניות CoreWeave ו-Nebius נסוגו בחדות. CoreWeave ירדה ב-5.65% ו-Nebius ב-7.81% ביום המסחר האחרון שנרשם (07.12).",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave, Nebius ו-IREN נסוגות לאחר שתחזית הוצאות ענן ה-AI נחתכה ב-515 מיליארד דולר",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVTQ4VVFOOEVxbE5zQU9HME5idFNUUlcyaFZFc05YUmtwb0NMbE9VU2VtRnhhUmxHdWVubE5vd1Jya1c4QmsyM3BwRWV6TFdjXzhXQmwyc21LMC1hVnNSVjFMR3k3TEk0WDctVXNtRTlNSVA0LXBpV0dPUTNjWHRSWDRFLXF4dnBUaTcxOXI3WVhrSzVfejFOcGZ3?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
