@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "08.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "TSM": "±",
+  "AVGO": "±"
+ },
+ "impact": "המניה במרכז הוויכוח הפוליטי והמשפטי סביב הייצוא לסין; ההגנה הפומבית מצד הנשיא עשויה לתמוך במניה, אך אי-הוודאות נשארת.",
+ "k": 2026120912,
+ "macro": "סקטור השבבים מחפש כיוון לאחר תקופה של לחצים רגולטוריים ותנודתיות במחירי מניות ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה נסחרת בתנודתיות לאחר ארבעה ימי ירידה רצופים, בזמן שהנשיא טראמפ מגן על החברה וסקטור השבבים מנסה להתאושש. המניה נסחרת כעת בסביבות 131 דולר (+0.09% ביום).",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO"
+ ],
+ "title": "מניית אנבידיה מתנודדת לאחר רצף של ארבעה ימי ירידות, בזמן שטראמפ מגן על החברה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
+ "auto": true
+}
