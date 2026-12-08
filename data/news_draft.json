@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T23:24+02:00",
+  "generated": "2026-12-08T23:35+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2859,
+    "input_tokens": 2484,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4128,
+    "output_tokens": 3569,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2138,
+    "input_tokens": 32271,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3020,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 32310,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2707,
+    "output_tokens": 2716,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 321,
+  "items": 319,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -78,116 +62,114 @@
  },
  "main": [
   {
+   "cat": "ענן",
+   "d": "08.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±",
+    "BE": "+"
+   },
+   "impact": "קורוויב (CRWV) נהנית מביטחון מימוני, אך השוק עדיין שואל אם המימון הכבד מכביד על הרווחיות. נביוס (NBIS) וביל אנרג'י (BE) מושפעות מאותו נרטיב של תשתיות AI.",
+   "k": 2026120921,
+   "macro": "הביקוש לתשתיות מחשוב AI ממשיך לדחוף חברות ענן ניאו לגייס הון בהיקפים גבוהים, בזמן שהמשקיעים בוחנים את עלות המימון מול הצמיחה.",
+   "src": "ביזפורטל",
+   "sum": "קורוויב הודיעה על חבילת מימון בהיקף 9.5 מיליארד דולר שנועדה לגבות את צבר ההזמנות שלה עד 2027. המניה נסחרה ב-44.87 דולר, בירידה של 0.80% ביום האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "BE"
+   ],
+   "title": "קורוויב מבטיחה מימון לצבר ההזמנות עד 2027 בחבילה של 9.5 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JMXVaMXpINmVOeHY3UjNRcXE4dWFTNWVyTTBFWi1XMG9JekU2cHRHWDdqRkY4YkdFeUdzVE5OR0hScWxiWkxyYXpZd1RGR0xlRUpyOC1jaWFiWVg0cjU3WVJKLXBZV3NnamlDNjY5UXo?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "08.12.2026",
+   "eff": {
+    "IBM": "+",
+    "ANT": "±",
+    "MSFT": "±"
+   },
+   "impact": "IBM מרוויחה מהביקוש הצפוי לשדרוג אבטחה ארגוני. לאנתרופיק (ANT) ולמיקרוסופט (MSFT) יש חשיפה עקיפה לנושא ההצפנה והאבטחה בבינה מלאכותית.",
+   "k": 2026120922,
+   "macro": "האיומים הקוונטיים על הצפנה הופכים לנושא ניהולי דחוף, והארגונים מתחילים לתכנן מעבר לתקני הצפנה חדשים.",
+   "src": "TIKR.com",
+   "sum": "מניית IBM זינקה ב-6.76% ונסחרה ב-286.19 דולר, לאחר שאנליסט הדגיש את מעמדה בשדרוג ההצפנה הפוסט-קוונטי. החברה מארחת סדרת אירועים לארגונים בנושא זה.",
+   "t": [
+    "IBM",
+    "ANT",
+    "MSFT"
+   ],
+   "title": "מניית IBM זינקה ב-6% בעקבות שדרוג ההצפנה: \"השיחה הראשונה שארגונים יעשו תהיה ל-IBM\"",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNNS1tZ0RnazUxeHIwMWtCWk8yNHJfMFByd3RpUEliZWhXVjFxYmx3Nkd4TlpxcFRXb2w3dHJqNTlCc04wWjA1SnN4OXVkTlpNZFh6d1JHSTJGN1VqUHhGcDVpUThQNFRRcDRVcUlRSjFQN3NPVUlmV2UxWjNoT2Q4aGhYZTdHNFpRdzY5d1lSODRhaXVnQTRYOVpySkNvM1FNRkNXNVVrNl9nOFZnd21qYnBqN1hJNGtPb3BXUGRQNnFjLVhienpiNE8xcFRXUzY2Q2RnNWFQRThISHp1RG5EbmhNZTZJdVhNNGh2OTlxYThrQQ?oc=5",
+   "auto": true
+  },
+  {
    "cat": "רגולציה",
    "d": "08.12.2026",
    "eff": {
-    "NVDA": "-",
-    "CRWV": "±",
-    "NBIS": "±"
+    "MSFT": "±",
+    "ANT": "-",
+    "NVDA": "±"
    },
-   "impact": "אנבידיה נחשפת לסיכון רגולטורי וציות בשוק הסיני; ספקיות ענן ה-AI כמו קורוויב ונביוס נחשפות לאותה סביבה רגולטורית של שבבי AI.",
-   "k": 2026120916,
-   "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתחדד, וההגבלות על שבבי AI הופכות לחלק מרכזי מהשיח על התשתיות העולמיות.",
-   "src": "CNBC",
-   "sum": "ארה\"ב הגישה כתב אישום נגד מנכ\"ל סיני בטענה לקשירת קשר להעברת טכנולוגיית אנבידיה לסין בניגוד לבקרות הייצוא. אנבידיה נמצאת במרכז הפרשה, והמניה נסחרה ב-130.99 דולר (+0.09% ביום האחרון).",
+   "impact": "מיקרוסופט (MSFT) עומדת במרכז הדיון הרגולטורי על בטיחות AI. אנתרופיק (ANT) ואנבידיה (NVDA) עשויות להיות מושפעות מהחשש מרגולציה מוגברת.",
+   "k": 2026120923,
+   "macro": "הדיון הציבורי והרגולטורי על מודלי AI מתקדמים מתחזק, וממשלות שוקלות מסגרות בטיחות מחייבות.",
+   "src": "כלכליסט",
+   "sum": "ברד סמית, נשיא מיקרוסופט, הזהיר כי יכולות הבינה המלאכותית הקדימו את מנגנוני הבטיחות. מניית מיקרוסופט נסחרה ב-476.88 דולר, בעלייה של 3.99%.",
    "t": [
-    "NVDA",
+    "MSFT",
+    "ANT",
+    "NVDA"
+   ],
+   "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92a0tqbjQ0RkYzeldVZW5jTHM3VE96dXJmVWw0MGs4MGRzX19QbWJwTWxoUUlwWDRWVlZZclBGaG5Db1ljSzkzc3F1bUMybWhDbmhaXzhHbEp5dENEN3MxMHJ3SU1XNmZtaHlYVw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "08.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "קורוויב (CRWV) נמצאת תחת לחץ ביקורתי בנוגע לכלכלת היחידה שלה. נביוס (NBIS) חשופה לאותו נרטיב של ענני ניאו.",
+   "k": 2026120924,
+   "macro": "השוק בוחן מחדש את הכלכלה של חברות תשתית AI, לנוכח עלויות ההון והצורך בהכנסות מוכחות.",
+   "src": "TIKR.com",
+   "sum": "המשקיע ג'ים צ'נוס טען כי קורוויב מוציאה כ-4 דולר כדי להוסיף דולר אחד של הכנסה, וכי הלוואות זולות יותר אינן פותרות בעיה זו. המניה נסחרה ב-44.87 דולר.",
+   "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "מנכ\"ל סיני הואשם בקשירת קשר להסטת טכנולוגיית אנבידיה לסין",
+   "title": "ג'ים צ'נוס: קורוויב מוציאה \"כ-4 דולר\" כדי להוסיף דולר הכנסה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qNG5wS3gydk9sWHlJampoX3RDNnlDVEJZUF9pLUZfeHBXdkdsTFM2bVJkUlpOSGEwTFJnTE15U0dVbXVPWWJnakdHenVLQWpFeEhnTnBqcVB3bkN2Q2JXbS11b1h3TTVkOXI1ejhTQi3SAXZBVV95cUxQMDA1U3poZmhfTzZtcUtkOHNRWVlPWWNQLW5GdVdBMmVqTGJ2ejFyNUUwc2p5czFqcmlEMHk0VzdFUktLR3UyRHRGdHBmaEVHX2RoMDVrNzEzLThhTmNhUEhvc2pRdFJCRnpmMnpyNXRQZFlsV2FB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQWlQ0VHEzM09Xd242c1ZlSDh4Qmc5bmNPd2tXWmNWVkhSQXZQU2hiaHJHai1iRVIyb05DSl91c2hMVmpHZWhxQUJCSkRROC1kZjY3M1JXWkRGM3ZieXpQak0yVGNka1ByLXdLdHlfaEIyU2xmRVh0dEpSYUM3ZjJndUJvOWtjRkk1ZzZrU1U3S3JCY2VkRmFCWDhfdkpUWTJvb3VDMDZVXzlWcmJDdTg5ZnctTk9sV1JkaDZ3RUc3YjNrT3hBMjNqREFqY093cWtNbzZlRlBld2RIWnJ4SkQyaDh2dnotYVl4RXZ2ZUZONDc5YlZPWnI4OQ?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "פינטק",
    "d": "08.12.2026",
    "eff": {
-    "MRVL": "+",
-    "AMZN": "+",
-    "NVDA": "-"
+    "HOOD": "+",
+    "SOFI": "+"
    },
-   "impact": "מרוול מציגה מוצרים חדשים לתשתיות AI בזמן שהמתחרות מתמודדות עם שינוי בהתנהגות הרוכשים; אמזון נשארת שחקנית מרכזית בביקוש לשבבים מותאמים.",
-   "k": 2026120917,
-   "macro": "הביקוש לשבבי AI מותאמים אישית ולקישוריות מהירה ממשיך להתרחב, עם שינוי בכוחות השוק בין ספקי השבבים הגדולים לשחקנים מתמחים.",
+   "impact": "רובינהוד (HOOD) עשויה להרוויח מהרחבת שעות המסחר ומהגברת הפעילות. סופי (SOFI) חשופה לאותה מגמת פלטפורמות מסחר דיגיטליות.",
+   "k": 2026120925,
+   "macro": "הרחבת שעות המסחר בוול סטריט מציינת שינוי מבני בשוק ההון, עם השלכות על נפח המסחר ופלטפורמות הברוקראז'.",
    "src": "TIKR.com",
-   "sum": "ניתוח בתקשורת הפיננסית טוען כי מודל ה-Trainium של אמזון, שמסתמך על שבבים פנימיים בלבד, עשוי להועיל יותר לספקיות הקישוריות מאשר לאנבידיה. מרוול השיקה במקביל קו כבלים אקטיבי חדש לתשתיות AI.",
+   "sum": "סקוט גלוויי טען כי סוחרים שפעילים בשעות הלילה אינם משקיעים ממש, ושיום המסחר המורחב של 23 שעות בוול סטריט משרת את רובינהוד. מניית רובינהוד נסחרה ב-69.38 דולר, בעלייה קלה של 0.42%.",
    "t": [
-    "MRVL",
-    "AMZN",
-    "NVDA"
+    "HOOD",
+    "SOFI"
    ],
-   "title": "Credo ומרוול: מודל ה-Trainium בלבד של אמזון מגדיל את ההזדמנות לספקיות הקישוריות",
+   "title": "סקוט גלוויי: סוחרי השעה 2 לפנות בוקר \"לא משקיעים\"; יום המסחר של 23 שעות בוול סטריט חדשות טובות לרובינהוד",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS1l3WWd5c3ZOTkY4NmtwSEdwaGpKU1otWmhlVmtsb0Z1SzVqR2JuUEhPMHh1MVl3WUNUdWt3Z19GT1U3U2FNSDVjSHNWV2FCU1FyS0s3SGtzTDRlbm1IaURjMzJqVGtqVnAxZ1ZUaUtLUERUY01OaTZRTVFXM1VnaGc4RW1fS1dIdGMxZmVvbzFyQ1ROWTJhTkVTZ0RHQWlFVFg1NFppclk?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "AVGO": "±",
-    "MRVL": "±"
-   },
-   "impact": "ברודקום היא המוקד המרכזי של הדוחות הקרובים בתחום שבבי ה-AI המותאמים; גם מרוול נסחרת בהקשר דומה ביחס לביקוש לשבבים מותאמים.",
-   "k": 2026120918,
-   "macro": "השוק בוחן האם הצמיחה המרשימה בתחום ה-AI תתורגם לרווחים בפועל בזמן שההשקעות בתשתיות נמשכות.",
-   "src": "Yahoo Finance",
-   "sum": "האנליסטים צופים כי ברודקום תציג כמעט הכפלה של המכירות והרווח ברבעון הרביעי, כשהשאלה היא אם המניה תתעלם מהחולשה בתעשיית ה-AI. המניה נסחרה ב-308.46 דולר (-0.57%).",
-   "t": [
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "לקראת דוחות הרבעון הרביעי של ברודקום: האנליסטים צופים כמעט הכפלה במכירות וברווח",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdlRGUDdiU21iTmh1QWR1ZWdNRGhOaWpHaDdLX3otbUJWOTA0MlM2WXlBWXp0bjVmekttWjhiNkhPM0psenNES3A3eWtnTTNVUGtNamk3TzFNVWZveTJ2T1FwOG9BTUlObXNrRVBCUC11dW05UEp2aTR0LVVUMUFxVTJKb0ZhZ2JTcjFNcjNhbmFlNW5iNDI5a0s2d2doUktvdUE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "08.12.2026",
-   "eff": {
-    "VRT": "+",
-    "BE": "+",
-    "CEG": "+"
-   },
-   "impact": "ורטיב מרחיבה את היכולת לספק תשתיות חשמל וקירור למרכזי נתונים של AI, תחום שבו גם בלום אנרג'י וקונסטליישן אנרג'י פעילות.",
-   "k": 2026120919,
-   "macro": "הביקוש העולמי למרכזי נתונים ולתשתיות חשמל ממשיך לגדול, וההשקעות בייצור מקומי מתרחבות בכמה אזורים.",
-   "src": "Yahoo Finance",
-   "sum": "ורטיב פתחה מפעל ייצור שני באיחוד האמירויות וצופה גידול של 120% בקיבולת ה-PowerBar האזורית. המניה נסחרה ב-176.39 דולר (+0.93%).",
-   "t": [
-    "VRT",
-    "BE",
-    "CEG"
-   ],
-   "title": "ורטיב פותחת מפעל ייצור שני באיחוד האמירויות ומרחיבה את הקיבולת האזורית",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2xuT04wblRMSTdiTFN6NGpQTmtxZTNLX1N4ZU0wOFRwbE00VFlGV1dMU25URmNQQzE5T29JelptTjlHa0JYNjZpYWtOdXFIeWFkenROeGdoS21TNEN6cUM5b3RlYXZ6ZHhLenNON0sxa2pYeFU5QUxDTGFVZFJkRHpmVTlQYlhtbVRhQ1EyeFVXLXp3YlNWVHNheDcyQnc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "TSM": "+",
-    "AVGO": "±",
-    "NVDA": "±"
-   },
-   "impact": "TSMC מחזקת את מעמדה כשחקנית מרכזית בייצור שבבים מתקדמים בארה\"ב; המניה נהנית מביקוש יציב מלקוחות גדולים, כמו גם מאנבידיה וברודקום.",
-   "k": 2026120920,
-   "macro": "ההעברה של ייצור השבבים המתקדם לארה\"ב נמשכת, והתלות של השוק בטייוואן ממשיכה להעסיק את הרגולטורים.",
-   "src": "Yahoo Finance",
-   "sum": "טים קוק אמר כי אפל היא \"הלקוחה הראשונה והגדולה ביותר\" של TSMC Arizona, מה שמבטיח את אספקת השבבים שלה. מניית TSMC נסחרה ב-339.55 דולר (-0.37%).",
-   "t": [
-    "TSM",
-    "AVGO",
-    "NVDA"
-   ],
-   "title": "טים קוק: אפל היא הלקוחה הראשונה והגדולה ביותר של TSMC Arizona",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObURXdFNldWhDNFFiYjU1LU1hY0h0YkswZFBlYUhCU3RoTEJmVFNxdUxNSHhWRzhUQm5tUkhUdktpczhUNmlXSDY2b3dJVFpYX3N0SU9yakJnUjV5S09mcGI0dmR4Mi13dm50ampqSmgyXzZlR28zVENDcDFfSE53OFpsMGF3WkdFT3pSaUczSndRYnRGZ21IRHg4X0ctZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPU2VSX3NSczU1T3lvbHRwOGJMYy1wUDVJVGxIejc2b1FoRlQ4MDBUekVFME40YlRPQXlkenhrUkdVTEczeWZ6LXh6emJxN1pnQjc0YnJoSF8zRDZkVjNNREpUWW5sQzZvTTJ4a1JhTWo1NXloc0UtZWJ1ZGFCbktRQkc4cUw4OXJwY3N3Y1N0eFdFSzZ6RjI3c3hXZkFnTDcyeHhTellHRnFBcUdjcnZpay1kbHFjSUJYMnFqMTR3YW5JbEpXdGh5ZzN3?oc=5",
    "auto": true
   }
  ]

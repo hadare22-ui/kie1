@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "08.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "ANT": "-",
+  "NVDA": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) עומדת במרכז הדיון הרגולטורי על בטיחות AI. אנתרופיק (ANT) ואנבידיה (NVDA) עשויות להיות מושפעות מהחשש מרגולציה מוגברת.",
+ "k": 2026120923,
+ "macro": "הדיון הציבורי והרגולטורי על מודלי AI מתקדמים מתחזק, וממשלות שוקלות מסגרות בטיחות מחייבות.",
+ "src": "כלכליסט",
+ "sum": "ברד סמית, נשיא מיקרוסופט, הזהיר כי יכולות הבינה המלאכותית הקדימו את מנגנוני הבטיחות. מניית מיקרוסופט נסחרה ב-476.88 דולר, בעלייה של 3.99%.",
+ "t": [
+  "MSFT",
+  "ANT",
+  "NVDA"
+ ],
+ "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92a0tqbjQ0RkYzeldVZW5jTHM3VE96dXJmVWw0MGs4MGRzX19QbWJwTWxoUUlwWDRWVlZZclBGaG5Db1ljSzkzc3F1bUMybWhDbmhaXzhHbEp5dENEN3MxMHJ3SU1XNmZtaHlYVw?oc=5",
+ "auto": true
+}
