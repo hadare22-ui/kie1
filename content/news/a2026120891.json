@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "08.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "MSFT": "±"
+ },
+ "impact": "נביוס וקורוויב חשופות ישירות לעיכובים; מיקרוסופט חשופה לסיכון בעסקת הענן מול נביוס.",
+ "k": 2026120891,
+ "macro": "ספקיות מחשוב ה-AI מתמודדות עם אתגרי תזמון ומימון בבניית מרכזי הנתונים.",
+ "src": "TIKR.com",
+ "sum": "דיווח מציין כי פרויקטי ״הענן הניאו״ התעכבו, ומיקרוסופט מחזיקה בעסקה של 17.4 מיליארד דולר עם נביוס שתלויה בפרויקטים אלה. במקביל דווח על קיצוץ בתחזית ההוצאות על ענני ניאו ב-40% ועל ירידות במניות נביוס וקורוויב.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "MSFT"
+ ],
+ "title": "פרויקטי ״הענן הניאו״ ״התעכבו״; למיקרוסופט עסקה של 17.4 מיליארד דולר עם נביוס התלויה בהם",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYm5PMkFmaXFGd0JjQnNnN3NuTHl5cEd1YXhVcmJCeUFFVnVGSWQ4V0hpRGZsLXBWeEFQc3FTUE9VcHBCMVg5VjRPNFNHdXVJVHFBdnVxdzY4eFprM3JXUDVtV05kd0doZjM1U2FyNkx1TDRmZjBjV3Uwc19JMVBJa3c4YWJicktvSF9wNWxFendsdExvbGpmWllkV0tPbHY5VWh1Q0c2M0JmUnh5VnRuUTlXX1YwX2M?oc=5",
+ "auto": true
+}

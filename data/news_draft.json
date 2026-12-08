@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T17:24+02:00",
+  "generated": "2026-12-08T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2910,
+    "input_tokens": 2850,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4208,
+    "output_tokens": 3895,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1392,
+    "input_tokens": 30508,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1736,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30152,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2468,
+    "output_tokens": 2933,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 319,
+  "items": 317,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -73,115 +57,83 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
-   "d": "08.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "-",
-    "000660": "-"
-   },
-   "impact": "סנדיסק עצמה נמצאת במוקד, וכן מיקרון ואס-קיי הייניקס שמושפעות מאותה מגמה בשוק הזיכרון.",
-   "k": 2026120884,
-   "macro": "מחירי הזיכרון מובילים את מחזור הביקוש ל-AI, וסימני האטה בהם משפיעים על כלל מניות השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "מניית סנדיסק נסחרה ב-90.83 דולר לאחר ירידה של 11.35% ביום 07.12, בעקבות אזהרת ברנשטיין על שיא מחירי הזיכרון בתוך 6–12 חודשים. הכתבה בוחנת את צפי המניה לחודשים הקרובים.",
-   "t": [
-    "SNDK",
-    "MU",
-    "000660"
-   ],
-   "title": "סנדיסק (SNDK) איבדה את התנופה – מה צפוי בחודשים הקרובים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNai1Ta1RuNDI2Mk5ORHpJbmMwcDhGVW5kSUY3RlhXMTRPaU9qZ3psOFc2amdVOEMxak1XcWNVVXVwMlhRaFFMOF9lc3NhVjg4a0xGbUZrQks4ckctV1FKRUI4eGZzS3c1ZTJscHRnQVNpMXpLYnlaMTNOZ3JPVEZMM3FZMTV6UGFidlluYjBJYkgzNWJRaWE5bm5SQQ?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "08.12.2026",
    "eff": {
-    "AVGO": "±",
+    "NVDA": "±",
+    "AVGO": "+",
+    "TSM": "+",
+    "MU": "±",
+    "000660": "±",
+    "QCOM": "±",
     "MRVL": "±"
    },
-   "impact": "ברודקום היא המניה המרכזית בשבוע; מרוול, שמתחרה באותו שוק שבבי ה-AI המותאמים אישית, נמצאת באותה קבוצה.",
-   "k": 2026120885,
-   "macro": "דוחות הרווחים של ענקיות השבבים הם מדד מרכזי לזרימת ההשקעות בתשתיות AI ולבריאות הענף כולו.",
-   "src": "Investing.com India",
-   "sum": "ברודקום צפויה לדווח על הרבעון הרביעי ב-9 בדצמבר, כשמשקיעים ממתינים לנתוני הביקוש לשבבי AI. מניית ברודקום נסחרה ב-310.22 דולר לאחר ירידה של 2.19% ביום 07.12.",
+   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix, קוואלקום ומרוול — חשיפה לתמהיל הביקוש ולהגבלות הייצוא לסין.",
+   "k": 2026120889,
+   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכות לעצב מחדש את שרשרת האספקה של שבבי ה-AI.",
+   "src": "CNBC",
+   "sum": "על פי דיווח CNBC, ספקי השבבים של אנבידיה מעדיפים לתעדף עסקאות מול מרכזי נתונים בארה״ב, בעקבות הגבלות סין שפוגעות בהיקף המכירות לשם. הדיווח מתאר שינוי בתמהיל הלקוחות מול הביקוש הגלובלי.",
    "t": [
+    "NVDA",
     "AVGO",
+    "TSM",
+    "MU",
+    "000660",
+    "QCOM",
     "MRVL"
    ],
-   "title": "הדוחות המרכזיים לשבוע: ברודקום, אדובי ועוד",
+   "title": "ספקי שבבי אנבידיה מעדיפים עסקאות מרכזי נתונים בארה״ב בעוד הגבלות סין פוגעות",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNczhRZm9rM1NySG11MlM2dU9iRUZCaXBUVkhOWm1EaUU5TDNKV0ZtenRDbnpVYTZENHF4STBHUWNQS0JHenluNVMtOTZ1eEJ6ekx5cGlxRmhUYWdGWHBUNEE4VmVGa2VDM1FMWXg3aVJiV0NRcmNaR1R2Z1hGd3dndXAwOWprQmdXUXh3ZkQxQ3pwZlUwWEpvQ01zeWhDeGxmU2dBOUYxamdwSlpyS3U0bFYwVTAwbHQ1OGExUkxPZjBTUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1KVUhKWlpadXBRTFhjb3dtYTRSVjl5b2dsS1V6eS1fUWJRbzMwV0xMSHNCandJV0VlZW01WDJsVXFpRGh5cjgxZnZQU1RQNzM0SDVGaU5tRDJtbHJlbUs1Yklqci1zSDVqYnFqdFVROW5GbEZNRUFGSTNLSG7SAYIBQVVfeXFMUGoyeFNWMVlVdkQ5NGlzNlZMNjZjRDdMVEp5Y3gwVU5scjlLOVJWcnB0LUNkemRCYWdxdTZMaVlxU2x3LVJHNGY4SzdEek92NFdwczFKa25oQ0VwaDNQWkJnUmh6cVlmSzZZYWwwRk1ybld4YVh1NE9QVkpCOHBvVXAxZw?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכן",
+   "cat": "אנרגיה",
    "d": "08.12.2026",
    "eff": {
-    "AMZN": "±"
+    "BE": "±",
+    "CEG": "±"
    },
-   "impact": "אמזון (AMZN) נחשפת לסיכון השקעה כושלת בתוכן; ההשפעה על המניה מוגבלת לרוב, בשל גודל החברה.",
-   "k": 2026120886,
-   "macro": "השקעות תוכן ענק של ענקיות הטק נבחנות מחדש על רקע לחץ על תשואת ההשקעות.",
-   "src": "כלכליסט",
-   "sum": "על פי כתבת כלכליסט, אמזון השקיעה למעלה מ-130 מיליון דולר ביוצרת התוכן \"פליבג\" אך הפיקה כמעט ללא סדרות. מניית אמזון נסחרה ב-255.26 דולר ביום 07.12.",
+   "impact": "בלום אנרג׳י נהנית מביקוש לחשמל מבוסס תאי דלק למרכזי נתונים של AI; בלום אנרג׳י צנחה 9% באחד הדיווחים ברחבי השוק.",
+   "k": 2026120890,
+   "macro": "הביקוש לחשמל ממרכזי נתונים של AI הופך את תשתיות האנרגיה לחלק מרכזי בנרטיב ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית בלום אנרג׳י מושכת תשומת לב בעקבות הצעה להקמת מרכז נתונים של SpaceX. הכותרות אינן מפרטות את היקף ההצעה.",
    "t": [
-    "AMZN"
+    "BE",
+    "CEG"
    ],
-   "title": "אמזון מהמרת על יוצרת \"פליבג\" – 130 מיליון דולר כמעט ללא סדרות",
+   "title": "מדוע מניית Bloom Energy זוכה לתשומת לב בעקבות הצעה של SpaceX למרכז נתונים",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0zSkV5cV9Sd0hMc3Z2X0Z5aHVHVTVFOWJxWnRxNzMxQ0RUcHRvU2lhcWowR0puNF94YVB4bWU2RFlPdjhoa1JLYkdDVV9ybFZTZGtVZVM5WFJKUjdwS2hILUJ3?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbFl5eGJDZHVfdW1XRVRvZENnUG5lTEM5c3o2dXB3di1ZNlBSeUdlTThSd1pGTFMyMUhCZUxSS3Q2dUh4V05mVDlTRndaZzVjU0NBU2F6TkxDU01UUTZFeTQyclRhYWxiTVZSd1ktVmQ0S0s5UFpXN0pvcTd0cExYbWY3Tm1MekZQOGZTbW5kMjR6NXBwOWEyOUtUdUlIZ1drN0E?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "ענן",
    "d": "08.12.2026",
    "eff": {
-    "MSFT": "±",
-    "AMZN": "±",
-    "GOOG": "±"
+    "NBIS": "-",
+    "CRWV": "-",
+    "MSFT": "±"
    },
-   "impact": "מיקרוסופט (MSFT) ואמזון (AMZN) נדרשות להתאים את שירותי הענן שלהן לדרישות הרגולטוריות באירופה, מה שעשוי להגדיל עלויות ציות.",
-   "k": 2026120887,
-   "macro": "הרגולציה האירופית על ענקיות הטק מתהדקת, ומשפיעה על חלוקת השוק בין ספקי הענן הגדולים.",
-   "src": "Yahoo",
-   "sum": "האיחוד האירופי הורה לאמזון ולמיקרוסופט לציית לכללי \"שומר הסף\" לענקיות הטק. מניית מיקרוסופט עלתה ב-1.90% ביום 07.12 לרמה של 458.57 דולר.",
-   "t": [
-    "MSFT",
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "האיחוד האירופי מהדק את הרגולציה על שירותי הענן של אמזון ומיקרוסופט",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRXhTczBEajhWUVBJeXVyX0ZVMExNVS1UT1pkUUJxMklQcUpJdFA1RmxyWGtIWTE2QWlNdFFhTWh2NGRQYkJVbVVEcjRzOXhwSFZkT1ZjYTRXeG1xbVRHREJERHB0TktISWdXRzRHYkJOdFZxTThVbEVQbndMWU5GUmRiUFpvbWRSOTlCZDYyX1BQQ2VzQ2F2VXU5SUc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "TSM": "±",
-    "NVDA": "±"
-   },
-   "impact": "טי-אס-אם-סי (TSM) נמצאת במרכז הפער בין הצהרות הממשל להשקעה בפועל; אנבידיה (NVDA) עשויה להיות מושפעת מהעברת ייצור לארה״ב.",
-   "k": 2026120888,
-   "macro": "מדיניות הייצור המקומי בארה״ב והגבלות השבבים מעצבות מחדש את שרשרת האספקה העולמית.",
+   "impact": "נביוס וקורוויב חשופות ישירות לעיכובים; מיקרוסופט חשופה לסיכון בעסקת הענן מול נביוס.",
+   "k": 2026120891,
+   "macro": "ספקיות מחשוב ה-AI מתמודדות עם אתגרי תזמון ומימון בבניית מרכזי הנתונים.",
    "src": "TIKR.com",
-   "sum": "שר המסחר לוטניק טען כי 50% מהביקוש של ארה״ב ייבנה במקומות בארה״ב, בעוד TSMC ממשיכה לדבר על השקעה של 265 מיליארד דולר ולא 365 מיליארד כפי שנטען. מניית TSM נסחרה ב-340.80 דולר לאחר ירידה של 4.91% ביום 07.12.",
+   "sum": "דיווח מציין כי פרויקטי ״הענן הניאו״ התעכבו, ומיקרוסופט מחזיקה בעסקה של 17.4 מיליארד דולר עם נביוס שתלויה בפרויקטים אלה. במקביל דווח על קיצוץ בתחזית ההוצאות על ענני ניאו ב-40% ועל ירידות במניות נביוס וקורוויב.",
    "t": [
-    "TSM",
-    "NVDA"
+    "NBIS",
+    "CRWV",
+    "MSFT"
    ],
-   "title": "לוטניק: \"50% מהביקוש שלנו\" ייבנה בארה״ב; TSMC מדברת על 265 מיליארד דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdVNsRk5qV0Vzb1pMRF8tZXUydVJrckExYlhmOHNRSTF0U2U2SVI5ZGd2SmdIWTVZQzM5ZzRuNmxNaWo1NDNJYnpMZzhldG1iR2Uxd2JlUWM1VDVXeC1GbFBiTWJYQS11MFZwS0JjR2VtVl96clkzQkxyQTN2TFd5UVNBMDNiTjFTRF9JY2RIdGdwbURNZ2JOQ3NNVjlqVUNoS2lzdTRtbVVXOFdJbTdfQWpaY0gxMFBsNWtoUG55Qkc1dw?oc=5",
+   "title": "פרויקטי ״הענן הניאו״ ״התעכבו״; למיקרוסופט עסקה של 17.4 מיליארד דולר עם נביוס התלויה בהם",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYm5PMkFmaXFGd0JjQnNnN3NuTHl5cEd1YXhVcmJCeUFFVnVGSWQ4V0hpRGZsLXBWeEFQc3FTUE9VcHBCMVg5VjRPNFNHdXVJVHFBdnVxdzY4eFprM3JXUDVtV05kd0doZjM1U2FyNkx1TDRmZjBjV3Uwc19JMVBJa3c4YWJicktvSF9wNWxFendsdExvbGpmWllkV0tPbHY5VWh1Q0c2M0JmUnh5VnRuUTlXX1YwX2M?oc=5",
    "auto": true
   }
  ]
