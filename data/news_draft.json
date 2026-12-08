@@ -1,62 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-08T09:24+02:00",
+  "generated": "2026-12-08T10:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 856,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 715,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 522,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 179,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 28497,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2279,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: טי-אס-אם-סי מוסיפה 100 מיליארד דולר להשקעה במפעל באריזונה ['100']"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items": 318,
+  "items": 320,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -75,112 +24,9 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "תוכנה",
-   "d": "08.12.2026",
-   "eff": {
-    "MSFT": "+",
-    "NVDA": "+"
-   },
-   "impact": "מיקרוסופט (MSFT) ואנבידיה (NVDA) עשויות להפיק תועלת ישירה מהמהלך, בעוד OpenAI פחות רלוונטית לתיק הציבורי.",
-   "k": 2026120855,
-   "macro": "השוק ממשיך לעקוב אחר ההתרחבות של מערכות AI מסחריות ואחר שיתופי הפעולה בין השחקנים הגדולים בתחום.",
-   "src": "Reuters",
-   "sum": "לפי דיווח Reuters, שלוש החברות מקימות קונסורציום שמטרתו להפוך סוכני בינה מלאכותית לתואמי פעולה זה עם זה. המהלך נועד להקל על מעבר בין מערכות שונות.",
-   "t": [
-    "MSFT",
-    "NVDA"
-   ],
-   "title": "אנבידיה, OpenAI ומיקרוסופט מקימות קונסורציום לשיפור סוכני AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOc3RJUlU5eUV5YkNyVmMxTUVyd2FYOUh4SE1IVXp1bm9RMlB0OHQxRFJjVG1tbU9hbXBLb1JQc3ZseVBzU2p2WThsR2s5bHlIM2xNSEZMeDBYaGhvT0RUV2Q2MTU1elByb1FaWVA2QlExN2hxWU1Fc2pwS0FYLUNCWG5uTHdlUk1nQ1FOT211UTFxYU5YOURMNE94aGp6NjAyZE1xeFM3NFFQck1Fb3d4T1lGUHRKTVVsMENLNktfckM?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "08.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "GOOG": "±",
-    "ANT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ואנתרופיק (ANT) רגישות לנרטיב הכנסות ה-AI של OpenAI, ומניית מיקרוסופט ירדה בחדות בתקופה האחרונה.",
-   "k": 2026120856,
-   "macro": "השוק עדיין בוחן כמה ההשקעות בתשתיות AI מתרגמות להכנסות ממשיות.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הדיווחים, שרה פרייר דוחה את הטענה שההכנסות של OpenAI מאטות. הנושא מעורר שאלות לגבי ההשקעות הגדולות בתחום.",
-   "t": [
-    "MSFT",
-    "GOOG",
-    "ANT"
-   ],
-   "title": "המנכ״לית הפיננסית של OpenAI, שרה פרייר, מתנגדת לנרטיב של האטה בהכנסות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0lBNmxNQjdEekMwZmVZQTVnQVBaZWd6YzFISXBJRmt2QkhLVC10cy01eUdIeE9FamdVRmczaEZoTmpfUlZNUnJRcm10SUpFd1kzLURvRUFhWnZRSXVsUjVTUGRyeW1UWVZDR3dydTFOZlVNaEpjNlpfTDNfVkQzX0lvbWc5cUdmNlZ2amFWRmhZazdwOTdtRDY2M3h1Zw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "08.12.2026",
-   "eff": {
-    "BE": "+",
-    "CEG": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לחשמל מ-AI, אך מניתה תנודתית מאוד ביחס לשאר התיק.",
-   "k": 2026120857,
-   "macro": "צריכת החשמל של מרכזי הנתונים הופכת לגורם מרכזי בתכנון אנרגיה ובהשקעות תשתית.",
-   "src": "Yahoo Finance",
-   "sum": "הצעה להקמת מרכז נתונים של SpaceX מושכת את תשומת הלב למניית בלום אנרג׳י. המניה ירדה ב-9.39% ביום המסחר האחרון, לפי נתוני המחיר.",
-   "t": [
-    "BE",
-    "CEG"
-   ],
-   "title": "מדוע מניית בלום אנרג׳י זוכה לתשומת לב בעקבות הצעה להקמת מרכז נתונים של SpaceX",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNc2dNQ0JrMkFjcVh6c0hFUGYtSGVyeDZpQWlvV1Y3M2hFQ2VjU0lvUXlzQW5VZ25CYzhyZ0VmZTBEdjRzMzBzSEp1NUdzb0xKeExmU0V3TzVfclItN0RVekdodjlfSHNZeVQ1c3UxZzBSN29WakQtWDBnUVNESUxkVlF4enU0VG1xZ09pcjQ3S0hnUHJGTGI5ZS1yaw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "08.12.2026",
-   "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) תלויה במידה רבה בהצלחת שותפותה עם OpenAI, ולכן כל שינוי בנרטיב נוגע ישירות למניה.",
-   "k": 2026120858,
-   "macro": "השוק בוחן את התשואה על השקעות ה-AI של ענקיות הטכנולוגיה, בעיקר לאור הוצאות ההון הגדלות.",
-   "src": "Yahoo Finance",
-   "sum": "מאמר מציג את השאלה כיצד חששות מצמיחת OpenAI משפיעים על המשקיעים במיקרוסופט. מניית מיקרוסופט עלתה ב-1.90% ביום המסחר האחרון.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "כיצד חששות לגבי צמיחת OpenAI ישפיעו על משקיעי מיקרוסופט (MSFT)",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTEtlaVducW13YWwxYm5OYXZlajdtbUxLNlBkajE5OVdpYlIyanNadFVXRlZ6R1J6b2VaWTNaVGRSS2ZncGE2TUhDMlNNemZfWXh3R3NEZndIeWpOTk9hS2JjajVDZWF6M0IzT3lkMHJVa0JKdkhiTnJ4bDN5eXQ1a2M4c0UtQzh5WDdSc0NaNnVDMVpkYTk5cktmMUw1eUpuWl9kTGM1OA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "08.12.2026",
-   "eff": {
-    "AMZN": "-"
-   },
-   "impact": "אמזון (AMZN) עשויה לחוות עיכוב או ביטול של הרחבת תשתית לוגיסטית בעיר חשובה.",
-   "k": 2026120859,
-   "macro": "רגולציה מקומית על פעילות מחסנים וכוח אדם מתרחבת בערים גדולות בארה״ב.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח, אמזון שוקלת לבטל את תוכניות המחסן שלה בניו יורק בשל הצעת חוק שמקדם ראש העירייה ממדאני. ביל אקמן הגיב כי מדובר בצעד שיהיה רע.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "אמזון עשויה לבטל את תוכניות המחסן בניו יורק בשל הצעת החוק של ממדאני",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNHNGbFVQcGNQbHI2ZEtuQlhsckR6Z1NIUUIzXzZLbnZjeW5obm04cDhTS2M5QXkwd1lyT2txTlpBUUpXNDM4R2M2WTlDVmRFM3k1d2tPb3JTRWlLRFZ6ZzI0U2hLaXBVS0ZHZ3VpZ2FhSGRoUkprLWNnU0RKZlFhVURjbU42aGdFWGc0aVhlNk4tUlNEVG1uajdKc2pMZw?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
