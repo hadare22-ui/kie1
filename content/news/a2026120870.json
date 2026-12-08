@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "08.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרון (MU) וסנדיסק (SNDK) הושפעו ישירות מההגרעה, וכך גם אס-קיי הייניקס (000660) שחשופה למחירי זיכרון DRAM.",
+ "k": 2026120870,
+ "macro": "הציפיות לשיא במחירי הזיכרון מטילות ספק בהמשך הצמיחה של מגזר הזיכרון.",
+ "src": "Investing.com",
+ "sum": "ברנשטיין הורידה את המלצתה על מיקרון, ומניית החברה צנחה. מניית מיקרון נסחרה ב-678.12 דולר, בירידה של 6.73%, ומניית סנדיסק נסחרה ב-90.83 דולר, בירידה של 11.35%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מניית מיקרון צונחת: הגרעה חדה מברנשטיין מכבידה על המסחר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIbVlhVlJTb0ZrZF9tZ2lHWUNHeEljX1ZTd0ZVY0lIVUp1cVBzME55RlViaTljNFRIdWlHVHpUS2JLLVY1YndWS0RyZTR1dTdZMXRTbW16X2lIZVNwM0ZISUNJaU9KWENTTmozRE50Q2ZNR3l4SGxV?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T11:24+02:00",
+  "generated": "2026-12-08T12:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1621,
+    "input_tokens": 1682,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1946,
+    "output_tokens": 1915,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -27,7 +27,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 157,
+    "output_tokens": 189,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28631,
+    "input_tokens": 29239,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2378,
+    "output_tokens": 2241,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,14 +53,14 @@
    }
   ],
   "errors": [],
-  "rejected": 2,
-  "items": 320,
+  "rejected": 0,
+  "items": 323,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 4,
-   "FIBI": 2,
+   "MZTF": 5,
+   "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
@@ -78,24 +78,43 @@
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "ענן",
    "d": "08.12.2026",
    "eff": {
-    "MSFT": "+",
-    "NVDA": "+"
+    "CRWV": "±"
    },
-   "impact": "מיקרוסופט ואנבידיה מושפעות ישירות, שכן שתיהן מעורבות ביוזמה. המהלך עשוי לחזק את מעמדן בשרשרת ערך ה-AI.",
-   "k": 2026120860,
-   "macro": "המירוץ לסטנדרטים בתחום סוכני ה-AI מעצב מחדש את מערכת היחסים בין ספקי התשתית לבין מעבדות המודלים.",
-   "src": "ביזפורטל",
-   "sum": "אנבידיה, מיקרוסופט ו-OpenAI מקימות לפי הדיווחים קונסורציום שמטרתו להקל על המעבר בין סוכני בינה מלאכותית. מטרת היוזמה היא להפחית חסמים טכנולוגיים בין הפלטפורמות.",
+   "impact": "קורוויב (CRWV) נמצאת בלב הדיון על היקף ההשקעות במרכזי הנתונים, ואורקל מושפעת מאותה מגמה.",
+   "k": 2026120866,
+   "macro": "הדיון על היקף ההשקעות בתשתיות בינה מלאכותית ממשיך להעסיק את השוק.",
+   "src": "TIKR.com",
+   "sum": "אילון מאסק אמר שפרויקטי מרכזי הנתונים מפוזרים מאוד, בעוד קורוויב ואורקל ממשיכות בבנייה. מניית קורוויב נסחרה ב-45.23 דולר ביום המסחר האחרון, בירידה של 5.65%.",
    "t": [
-    "MSFT",
-    "NVDA"
+    "CRWV"
    ],
-   "title": "אנבידיה, מיקרוסופט ו-OpenAI רוצות להקל על המעבר בין סוכני AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1rUkh5dnZTSGpYUHo2N25WNDNMbnMzeW5aN0MtSG5qZlFtdzIxMGdXdHBOc1lMa0lpdTM4cjlnUEFtZW5XOHRHcUxsVFVzMTdOYlkyRG5KanpxR3RKQzFVek9jX00zVUd1?oc=5",
+   "title": "מאסק: פרויקטי מרכזי הנתונים מפוזרים עד כדי כך שקשה לחוש בהם, וקורוויב ואורקל ממשיכות לבנות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONkJsWEl5SUtXdGNvOTB1WnBNUzlRQ0ZVaXAzYjdLVWVzeWd5WWxTRlJYczZObjFSbnZad0ZxUUN3TmVTSnl2bkxlOVIwcEhFZ29oQ3ZIbWdpRjUzWE1obW94aFQ1WmFLVFl3TUUyRXotWkhQcThiVTAtSGNHbmVMWUcyRmRLUWxHOVExbFBFMjhIR29vazhnMVE2bV9Mczk1dTBDMmVWcU1rcldURnFIQzlzZ1U0aFNaTEJKM0RwWXFyZDdadG1EVmhUSUl0QU5tTXZOamtRVQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "±"
+   },
+   "impact": "אנבידיה (NVDA) נמצאת תחת לחץ רגולטורי בנושא ציות לייצוא שבבים, וטי-אס-אם-סי (TSM) מושפעת מאותם סיכוני שרשרת אספקה.",
+   "k": 2026120867,
+   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה להשפיע על מגזר השבבים.",
+   "src": "ביזפורטל",
+   "sum": "עורך דינה של אנבידיה אמר בעדות שהחשש המוקדם ביותר להסטת שבבים לסין נגע לסופר מיקרו, והחברה חסמה עסקאות מסוימות. מניית אנבידיה נסחרה ב-130.87 דולר, בירידה של 5.72%.",
+   "t": [
+    "NVDA",
+    "TSM"
+   ],
+   "title": "אנבידיה חסמה עסקאות של סופר מיקרו מחשש שהשבבים יגיעו לסין",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FNjQ2UW5BajU1Zjl3ektHVTVxTk1fQ09KaC1OLVBVT3ZHaWNwSzlCSGpod242Y3J6VEQ3dk42d1F5d085NmVJWkRjRGNSSFZMWDZKeWJrX3dZeFdUM3gtQnpnQjFCSnZYZk9Eeg?oc=5",
    "auto": true
   },
   {
@@ -104,103 +123,82 @@
    "eff": {
     "NVDA": "-"
    },
-   "impact": "אנבידיה נחשפת לסיכון משפטי ורגולטורי משמעותי, שעלול להשפיע על אמון המשקיעים במניה.",
-   "k": 2026120861,
-   "macro": "בדיקות הממשל על פעילות ענקיות השבבים בסין מתעצמות, והחשש מסנקציות ומהאטה בייצוא מלחיץ את שוק השבבים.",
-   "src": "וואלה",
-   "sum": "הוגשה תביעה נגד אנבידיה שטוענת כי הסתרת מידע משקיעים עלתה להם 290 מיליארד דולר. במקביל, עורך הדין של החברה סתר לכאורה את ג'נסן הואנג בעדותו בנושא חסימת מכירות לחברת מגה-ספיד.",
+   "impact": "אנבידיה (NVDA) נחשפת לסיכוני ממשל תאגידי ולהליכים משפטיים שעלולים לעלות למשקיעים.",
+   "k": 2026120868,
+   "macro": "החשש מסיכוני ממשל ורגולציה משפיע על מניות הבינה המלאכותית בכלל.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים על \"הסכם סודי\" של אנבידיה עם סין ותביעת בעלי מניות הורידו את המניה. מניית אנבידיה נסחרה ב-130.87 דולר ביום המסחר האחרון.",
    "t": [
     "NVDA"
    ],
-   "title": "תביעת ענק נגד אנבידיה: הסתרת הרומן עלתה למשקיעים 290 מיליארד דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBXNkl2OFVuVHcxODd3a2VBYjZ2bmpIRjB4RU0wMS14YzNrLW1BdmZIZnRqUE1ReWd2cGVmMFZGNjF5akcyeF9MdjBZTGFiejJLcGc?oc=5",
+   "title": "\"הסכם סודי\" של אנבידיה ותביעת בעלי מניות מורידים את המניה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVDd4SnJ0aTNMam5NVzlWMGlBM19vZFV5Ql80TnBnLUV6QW1vMUw5VkpzLUZxUnRuUUtFTnExNVVPTnpYbFVIUF9hTmlUeFlBRTg0ZDc1OEFPRGdlVXBUM2xGUERFLURWSkpFb1o3ZW5YNV8wSlVOUUZnaGthaXZIUHg0M1dkMHlIX1p1UzZDanE4WUtHRkxQa0g4WDlXRWtXT1pNcnhNNnZ5UGxmM1puT0xhTHM2OFZfR2dwbm1R?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "08.12.2026",
    "eff": {
-    "NVDA": "-",
-    "CRWV": "-",
-    "NBIS": "±"
+    "MRVL": "-",
+    "AVGO": "-",
+    "NVDA": "-"
    },
-   "impact": "הדוח המאוחר והבדיקות מוסיפים לחוסר הוודאות סביב אנבידיה, והשפעה עקיפה על ספקיות הענן והשבבים הקשורות.",
-   "k": 2026120862,
-   "macro": "הרגולציה על שבבי AI והחשש מהאטה בביקוש לתשתיות דוחפים את השוק לזהירות לקראת דוחות וההחלטה על הריבית.",
-   "src": "CNBC",
-   "sum": "אנבידיה מדווחת על עיכוב בהגשת דוח ה-10-Q והתמודדות עם בדיקות ציות אמריקאיות, לאחר שהמניה ירדה ב-5.72% ביום המסחר האחרון לפי הנתונים.",
+   "impact": "מרוול (MRVL) וגם מניות שבבי ה-AI האחרות בתיק מושפעות מחשש להאטה בביקוש.",
+   "k": 2026120869,
+   "macro": "הירידות במגזר השבבים מעידות על רגישות גבוהה של השוק לסימני האטה בבינה המלאכותית.",
+   "src": "TIKR.com",
+   "sum": "מניית מרוול ירדה ב-4% כשחשש מהאטה בבינה המלאכותית מאריך את מכירות מגזר השבבים. מניית מרוול נסחרה ב-146.71 דולר, בירידה של 3.42%.",
    "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS"
+    "MRVL",
+    "AVGO",
+    "NVDA"
    ],
-   "title": "אנבידיה מתמודדת עם לחץ כפול: בדיקות ציות וחשש מעיכוב בדוח הרבעוני",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQV1BRYzJrMXM4UnN3emtZNmV0QWREZVAyOUtrclNZVXhrS0JVV1E0QkFWQnBBWVcwN3lhbGZuczdhdDk0bVhLclh0dHA2OThON3lRYlozYVNtZ2k2OEJiUWVnSVBLVk9yYXRnSDlMbW1jcHN1YlpTMVJPVTZYR2x1dtIBhgFBVV95cUxQckJ5ckhMTEdJZXZuUG9SSVl3bGIyN1hjUW1FbjM5RllxcTZ3VUhVNnhrWXNFUmxZTlpqcDd5YXlxUjN2NnBCdktJMnc5X0J5TW1hSDV3a2pTTk1pc0tHb2lNRlJRM3B2SV9DWUY4ZnVQNTV1RGFjV3VGTnhtbThvVXBQejlldw?oc=5",
+   "title": "מרוול צנחה ב-4% כאשר חששות מהאטה בבינה מלאכותית מאריכים את מכירות השבבים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSDVVWjAwQmtFVFIzTlZ4NzdrM1lmaVJ4NFA0ZUc4cFVTMzNEY3V0eS11Vm1STFhfcUJSMVFGRV9nYWRrZGgtaW1qQnRUTXlPVGhxZUlxTXFNbTFlc19YSVJ4SjhleHZtclEzQ3ZVRGE4dDZRNUs4VTN4amVMSDVZS3luV3JiWl9ILUQ3S0NHM1NDUQ?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "08.12.2026",
    "eff": {
-    "SNDK": "-",
     "MU": "-",
+    "SNDK": "-",
     "000660": "-"
    },
-   "impact": "סנדיסק, מיקרון ואס-קיי הייניקס מושפעות ישירות מחשש לשיא מחירים בשוק הזיכרון והורדת הדירוגים.",
-   "k": 2026120863,
-   "macro": "מגזר השבבים כולו נסחר בזהירות, בזמן שמשקיעים מתכוננים לאירועים מאקרו וממתינים לתוצאות הפד.",
-   "src": "Yahoo Finance",
-   "sum": "מניית סנדיסק צנחה ב-11.35% ומיקרון ירדה ב-6.73%, לאחר שברנשטיין צפתה שיא במחירי זיכרון DRAM בתוך 6–12 חודשים והורידה את המלצתה למיקרון. אס-קיי הייניקס ירדה ב-5.78%.",
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) הושפעו ישירות מההגרעה, וכך גם אס-קיי הייניקס (000660) שחשופה למחירי זיכרון DRAM.",
+   "k": 2026120870,
+   "macro": "הציפיות לשיא במחירי הזיכרון מטילות ספק בהמשך הצמיחה של מגזר הזיכרון.",
+   "src": "Investing.com",
+   "sum": "ברנשטיין הורידה את המלצתה על מיקרון, ומניית החברה צנחה. מניית מיקרון נסחרה ב-678.12 דולר, בירידה של 6.73%, ומניית סנדיסק נסחרה ב-90.83 דולר, בירידה של 11.35%.",
    "t": [
-    "SNDK",
     "MU",
+    "SNDK",
     "000660"
    ],
-   "title": "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSU5IOTQydWVOdU5BVHNoUF9rS3paMTVDaDNVcGlnRGRRRGRHcU4xNXMtVDJ3ZTdtdHB6SVJVdm1oZ3pkbTh6ejhBUXlCRnFRYUh0NDRmU3paZ2VIYWg0NFhuY0toUDJiTDBibjVKQ01CWlVJd0xhOHRfZWFFVEJCUDQ2cVFBQ0NyeGg4aE1JS2RkZw?oc=5",
+   "title": "מניית מיקרון צונחת: הגרעה חדה מברנשטיין מכבידה על המסחר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIbVlhVlJTb0ZrZF9tZ2lHWUNHeEljX1ZTd0ZVY0lIVUp1cVBzME55RlViaTljNFRIdWlHVHpUS2JLLVY1YndWS0RyZTR1dTdZMXRTbW16X2lIZVNwM0ZISUNJaU9KWENTTmozRE50Q2ZNR3l4SGxV?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "מאקרו",
    "d": "08.12.2026",
    "eff": {
-    "MU": "+"
+    "000660": "-"
    },
-   "impact": "מיקרון נהנית מהמהלך, שמעביר מסר של ביטחון הנהלה ומגביל את היצע המניות החופשי.",
-   "k": 2026120864,
-   "macro": "חברות השבבים מנסות לאזן בין השקעה בתשתיות AI לבין החזרת הון לבעלי המניות בתקופת תנודתיות.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון יכולה להתחיל ביום רביעי ברכישה עצמית של מניות בהיקף של עד 35 מיליארד דולר, מהלך שעשוי לתמוך במחיר המניה בתקופה של לחץ.",
+   "impact": "אס-קיי הייניקס (000660) חשופה ישירות למגמת הזהירות במגזר הזיכרון הקוריאני.",
+   "k": 2026120871,
+   "macro": "החשש מהאטה בבינה המלאכותית משפיע על שווקי המניות באסיה ובארה״ב כאחד.",
+   "src": "Investing.com India",
+   "sum": "JPMorgan הפחיתה בכ-42% את יעד מדד קוספי בשל חששות הקשורים לבינה מלאכותית. אס-קיי הייניקס נסחרה ב-124.67 דולר ביום המסחר האחרון, בירידה של 5.78%.",
    "t": [
-    "MU"
+    "000660"
    ],
-   "title": "מיקרון מתחילה לרכוש חזרה מניות בהיקף של עד 35 מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSmxPcUd1dWJPZ3hmOGlsazIzYnA3MDFRdGhVSDUtY2gxSjdSc0J0a2ZkTTNOV0hRLTV3bHNlUEFxSENYN3Y0dEdpYXFTYkEyeTBEMGFMbV9iajViQkRyVEdIajN6T2ZraHdka2VDTm0yeUFIalRSbkt6WXJFaWNNOTNDSmlMVTFnVEpzUHVvd3lJakJmVUtR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "קורוויב ונביוס מושפעות ישירות מחשש להאטה בהוצאות הניאו-ענן, והמגזר כולו נחשף ללחץ מכירות.",
-   "k": 2026120865,
-   "macro": "הדיון על כדאיות ההשקעה בתשתיות AI מתעצם, והשוק בוחן אם המחירים כבר משקפים את הצמיחה הצפויה.",
-   "src": "Yahoo Finance",
-   "sum": "מניות קורוויב, נביוס ואירן ירדו בחדות לאחר קיצוץ בתחזית ההוצאות על ענני ניאו. קורוויב ירדה ב-5.65% ונביוס ב-7.81% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב מובילה את הירידות בקבוצת מניות ה-AI החשופות למכירה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQekxfZWx2R3Z2MVNmTk1hS0kxQ0pTNXM1VkotWlpYRV9LMEJMcUdwYmpGWDlUVEt5WTI0ZnVsLWRycnM1UWJjcEg3MUw1RWU2TWdwalJ6VTNHT29DZUtWQlV4TXRpMXR3c0t4cUFmRDc3TnlERFEyRXZKcTB5N3JfRFNmR2ZIN3dNeHZCcWtMR2NTZHBhNXBRX3JSSQ?oc=5",
+   "title": "JPMorgan מפחיתה ב-42% את יעד מדד קוספי הקוריאני בשל חששות בנושא בינה מלאכותית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTFlDZVhaOTZzM1lFbHJieTZZS0ZxbktQUnVhbGxEZDMtMVM5WmJWZGlpeHpMZXRkNUJIS0RxVmZ2WjZxaU5YMk1POUEzNlB0N1pKWTVYUzZXdHVCOWRuRG5XcFZMRDdaMndydHV5aFlJMkpjRTc2VGtvcGtfTzV0ZVU0WENzNHpkQ3BGanA0d1lGbmZFSW85Ukh6dVpjZnZJaDdydjl4SXdzR2NZM1doekIwWl9HUQ?oc=5",
    "auto": true
   }
  ]
