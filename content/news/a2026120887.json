@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "08.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואמזון (AMZN) נדרשות להתאים את שירותי הענן שלהן לדרישות הרגולטוריות באירופה, מה שעשוי להגדיל עלויות ציות.",
+ "k": 2026120887,
+ "macro": "הרגולציה האירופית על ענקיות הטק מתהדקת, ומשפיעה על חלוקת השוק בין ספקי הענן הגדולים.",
+ "src": "Yahoo",
+ "sum": "האיחוד האירופי הורה לאמזון ולמיקרוסופט לציית לכללי \"שומר הסף\" לענקיות הטק. מניית מיקרוסופט עלתה ב-1.90% ביום 07.12 לרמה של 458.57 דולר.",
+ "t": [
+  "MSFT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "האיחוד האירופי מהדק את הרגולציה על שירותי הענן של אמזון ומיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRXhTczBEajhWUVBJeXVyX0ZVMExNVS1UT1pkUUJxMklQcUpJdFA1RmxyWGtIWTE2QWlNdFFhTWh2NGRQYkJVbVVEcjRzOXhwSFZkT1ZjYTRXeG1xbVRHREJERHB0TktISWdXRzRHYkJOdFZxTThVbEVQbndMWU5GUmRiUFpvbWRSOTlCZDYyX1BQQ2VzQ2F2VXU5SUc?oc=5",
+ "auto": true
+}
