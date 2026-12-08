@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "08.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "000660": "-"
+ },
+ "impact": "מיקרון, סנדיסק ואס-קיי הייניקס נסחרות בירידה משותפת עקב החשש משיא במחירי הזיכרון.",
+ "k": 2026120878,
+ "macro": "ענף הזיכרון נמצא בתנודתיות גבוהה בעקבות תחזיות מחירים סותרות לשבבי DRAM ו-NAND.",
+ "src": "Yahoo Finance",
+ "sum": "מניית מיקרון ירדה ב-6.73% ל-678.12 דולר ביום המסחר האחרון שנרשם (07.12). הירידה מתיישבת עם אזהרות ברנשטיין על מחירי ה-DRAM וצניחה רחבה במניות הזיכרון.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מדוע מניית מיקרון ירדה היום",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcVFsV0JsMXdNRDZOeENvX05ZSzgtVlBsQTBhMEFwV0FocUV2SE1aSmpxdVh5YVhpV0V6dDJ1Wk1lT2JZZHlVbTYwSTJ3bjl3QjA1ZGlYR2VtU0JHRWhuR1hMQWkzWE9pb2hCVlpNUG5qMHY4b3FTLXUxSVprd2UwNUpTOU1NWjZCanlFV2hMWnVnVExHNE80?oc=5",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "אנרגיה",
+ "d": "08.12.2026",
+ "eff": {
+  "BE": "±"
+ },
+ "impact": "בלום אנרג'י, שמספקת תאי דלק למרכזי נתונים, נסחרת בתנודתיות לאור השפעת מחירי האנרגיה על עלויות הפעילות והביקוש לחלופות.",
+ "k": 2026120879,
+ "macro": "שוק האנרגיה העולמי נע בין עודף היצע לחששות גיאופוליטיים, והדבר משפיע על עלויות החשמל למרכזי הנתונים.",
+ "src": "Yahoo Finance UK",
+ "sum": "מחירי הגז הטבעי באירופה ירדו ב-3.5% על רקע תחזיות לעודף היצע עולמי ואותות לדיאלוג עם איראן. במקביל, האיחוד האירופי נתפס כמי שבוחר בזמן מוזר להטיל קוביות על אספקת הגז.",
+ "t": [
+  "BE"
+ ],
+ "title": "מחירי הגז הטבעי באירופה ירדו ב-3.5% על רקע תחזיות לעודף היצע עולמי",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbERTZzRyekQ5S2xtd1h1dS1ydmQzVTN2eEZRTk9rX0xBZS05ZTJDZkZHYV9LRER2U0lmSUJtVk5yUmVEbnJ1d0VQWEgydlJrbTduMm5nNXc3SkkxWWk1QUVtWVZqc01YcjR2R2h3OGVRSENwSEp1RXYtaDBqTktYSWVXYjlhVlVZ?oc=5",
+ "auto": true
+}
