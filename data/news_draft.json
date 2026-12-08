@@ -1,70 +1,21 @@
 {
  "log": {
-  "generated": "2026-12-08T08:24+02:00",
+  "generated": "2026-12-08T08:40+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2414,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3334,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 573,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 228,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 28384,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2316,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items": 319,
+  "items": 317,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 0,
+   "MZTF": 5,
    "FIBI": 2,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 4,
+   "MGDL": 5,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -73,87 +24,9 @@
    "AZRG": 0,
    "NWMD": 1
   },
-  "main_items": 4,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "AVGO": "±"
-   },
-   "impact": "ברודקום (AVGO) מוצגת כמניה שהמחיר שלה נמוך ביחס לממוצע ההיסטורי של המכפיל, מה שעשוי לרמוז על פער מתמחור.",
-   "k": 2026120851,
-   "macro": "השוק בוחן את תמחור מניות השבבים והבינה המלאכותית על רקע חששות לגבי קצב ההשקעות בתשתיות AI.",
-   "src": "TIKR.com",
-   "sum": "מאמר דעה מציין כי מכפיל רווח של 16 היה מחזיר את מניית ברודקום לכ-482 דולר, בעוד הממוצע ל-5 שנים עומד על 24. המניה נסחרה לאחרונה ב-310.22 דולר, בירידה של 2.19% בזמן האחרון.",
-   "t": [
-    "AVGO"
-   ],
-   "title": "ברודקום נסחרת בזול היסטורית ביחס לרווחים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQV3hVRkpsMi1uUkZ3ZmJOVUVSS1ItYXNpT2N2RXhRUzRTczZWc3NqYUs4YnNKQ09QSGwtM1RGQTgybU9pVC1QcjhqTmVQb3JzVGtGejZSM1dQTWxaNWNfY0FaaWRCMFNGQm5BSlRQdFJ1eXFaWnExRE1IZ3ZSaGZvcGJwMDVMSUFkNE1ocWhvM3ZGNXRremk3UjdGZGJUenBzM2tOeTZkVG9qYXMzdFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון (AMZN) נהנית מהמלצה חיובית שמדגישה את AWS כמנוע צמיחה.",
-   "k": 2026120852,
-   "macro": "הדגש של הוול סטריט על חברות ענן המשלבות בינה מלאכותית ממשיך לעמוד במרכז תשומת הלב.",
-   "src": "Investing.com",
-   "sum": "בית ההשקעות סטיפל פתח סיקור של מניית אמזון בהמלצת קנייה, בזכות צמיחת AWS והחשיפה לבינה מלאכותית. המניה נסחרה ב-255.26 דולר, בעלייה קלה של 0.29%.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "סטיפל מתחילה לסקר את אמזון בהמלצת קנייה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPX3RnTlhpRGtQdUY0R0pFdVBtMXdNejhLTG9ONndQWUZ2eTJ5eVJ2MTJjZDVFcFFTcUlHRkxjYnhMNmpleWtJRDFHVXNSX1AzVk91eEt1UjF2bDZCVmY4MEtXM0lKMm5PNGMzYjlDQU1IY1k1czBIa2V5aXJyOC1pX3N6R3ZHd2FwSEh3N19xaU5VenF2UEFyaU13ZW82ZmJfdUVkYXU5WXBvbWp4cVhtcmtIMTlQdFU3ajEyRi1USGtJS0VEUFBReldNem5aclU?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) נחשפת לסיכוני רגולציה ולהגבלות ייצוא, שמשפיעים על היקף הפעילות בסין.",
-   "k": 2026120853,
-   "macro": "מתחים רגולטוריים בין ארה״ב לסין ממשיכים להשפיע על שרשרת האספקה של השבבים.",
-   "src": "Reuters",
-   "sum": "פורסמו מסקנות מעדותו של עורך הדין של אנבידיה בנוגע למכירות שבבים לסין. המניה נסחרה ב-130.87 דולר לאחר ירידה של 5.72% ביום המסחר האחרון.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "עדותו של עורך דין אנבידיה על מכירות שבבים לסין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNclNLckZyVHhYbU5rVWVPNjFVNWYtbXA4VW1xUGdDNnRPeGJCTElWWEpvSG1YNHhDRDJLLTk3OWVxRFg5QS1uWDJMUFFFZ0laeGFuVVRyOERRN3cwd0cxU19vaHVBcV9WSWtKZ01mNGhiUEVEVXZORUF1Nmdha0xYRHpPaTBzQi1aVl9Qa01MSzNwbEpSU2VVOFl6MVlTWW5G?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "08.12.2026",
-   "eff": {
-    "TSM": "-",
-    "NVDA": "-"
-   },
-   "impact": "TSMC (TSM) ומניות השבבים הרחבות נתונות ללחץ מכירות בעקבות הירידה בסקטור ה-AI.",
-   "k": 2026120854,
-   "macro": "הזהירות בשוק לפני הודעות רבעוניות והחלטות ריבית מכבידה על מניות טכנולוגיה.",
-   "src": "Yahoo Finance",
-   "sum": "מניות אסיה נסחרו באופן מעורב לאחר שמניית אנבידיה וחברות AI נוספות משכו את וול סטריט כלפי מטה. מניית TSMC נסחרה ב-340.80 דולר לאחר ירידה של 4.91%.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "מניות אסיה מעורבות לאחר ירידה של מניות AI בוול סטריט",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWTlqdnYxaVVrdzJzck9QV3JpVEhhRnBCRGcxRWpmS2RQY1hKVFd1NXhZempHdkpOcVBvc0dfRWFFWFBwbHZUMVhMRG45QjNNcmpXQ1VQaXNFOEJTR0RpS044dVZoeEdYU3N6b0diWU9wT200alRPRmc4MFp1MlZ2dkdGNGNwNFo5OE52QmZnamRYY2VaTFA3Rml2ZjVUUTJRdGx2STBB?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
