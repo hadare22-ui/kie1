@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "08.12.2026",
+ "eff": {
+  "VRT": "+",
+  "BE": "+",
+  "CEG": "+"
+ },
+ "impact": "ורטיב מרחיבה את היכולת לספק תשתיות חשמל וקירור למרכזי נתונים של AI, תחום שבו גם בלום אנרג'י וקונסטליישן אנרג'י פעילות.",
+ "k": 2026120919,
+ "macro": "הביקוש העולמי למרכזי נתונים ולתשתיות חשמל ממשיך לגדול, וההשקעות בייצור מקומי מתרחבות בכמה אזורים.",
+ "src": "Yahoo Finance",
+ "sum": "ורטיב פתחה מפעל ייצור שני באיחוד האמירויות וצופה גידול של 120% בקיבולת ה-PowerBar האזורית. המניה נסחרה ב-176.39 דולר (+0.93%).",
+ "t": [
+  "VRT",
+  "BE",
+  "CEG"
+ ],
+ "title": "ורטיב פותחת מפעל ייצור שני באיחוד האמירויות ומרחיבה את הקיבולת האזורית",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2xuT04wblRMSTdiTFN6NGpQTmtxZTNLX1N4ZU0wOFRwbE00VFlGV1dMU25URmNQQzE5T29JelptTjlHa0JYNjZpYWtOdXFIeWFkenROeGdoS21TNEN6cUM5b3RlYXZ6ZHhLenNON0sxa2pYeFU5QUxDTGFVZFJkRHpmVTlQYlhtbVRhQ1EyeFVXLXp3YlNWVHNheDcyQnc?oc=5",
+ "auto": true
+}

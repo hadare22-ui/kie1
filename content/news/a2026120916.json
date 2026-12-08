@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "08.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה נחשפת לסיכון רגולטורי וציות בשוק הסיני; ספקיות ענן ה-AI כמו קורוויב ונביוס נחשפות לאותה סביבה רגולטורית של שבבי AI.",
+ "k": 2026120916,
+ "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתחדד, וההגבלות על שבבי AI הופכות לחלק מרכזי מהשיח על התשתיות העולמיות.",
+ "src": "CNBC",
+ "sum": "ארה\"ב הגישה כתב אישום נגד מנכ\"ל סיני בטענה לקשירת קשר להעברת טכנולוגיית אנבידיה לסין בניגוד לבקרות הייצוא. אנבידיה נמצאת במרכז הפרשה, והמניה נסחרה ב-130.99 דולר (+0.09% ביום האחרון).",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מנכ\"ל סיני הואשם בקשירת קשר להסטת טכנולוגיית אנבידיה לסין",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qNG5wS3gydk9sWHlJampoX3RDNnlDVEJZUF9pLUZfeHBXdkdsTFM2bVJkUlpOSGEwTFJnTE15U0dVbXVPWWJnakdHenVLQWpFeEhnTnBqcVB3bkN2Q2JXbS11b1h3TTVkOXI1ejhTQi3SAXZBVV95cUxQMDA1U3poZmhfTzZtcUtkOHNRWVlPWWNQLW5GdVdBMmVqTGJ2ejFyNUUwc2p5czFqcmlEMHk0VzdFUktLR3UyRHRGdHBmaEVHX2RoMDVrNzEzLThhTmNhUEhvc2pRdFJCRnpmMnpyNXRQZFlsV2FB?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T22:24+02:00",
+  "generated": "2026-12-08T23:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2876,
+    "input_tokens": 2859,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3888,
+    "output_tokens": 4128,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 607,
+    "input_tokens": 2138,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 339,
+    "output_tokens": 3020,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 530,
+    "input_tokens": 32310,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 156,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 31725,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2495,
+    "output_tokens": 2707,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -80,7 +64,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 4,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -89,7 +73,7 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -97,120 +81,113 @@
    "cat": "רגולציה",
    "d": "08.12.2026",
    "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט עצמה, כשחקנית מרכזית בפיתוח מודלי AI, עשויה להיות כפופה למסגרת רגולטורית מחמירה יותר, מה שעלול להשפיע על קצב ההשקות שלה.",
-   "k": 2026120910,
-   "macro": "הדיון הרגולטורי על בטיחות AI מתגבר בוושינגטון ובאירופה, ומשפיע על כלל חברות הטכנולוגיה הגדולות.",
-   "src": "ביזפורטל",
-   "sum": "נשיא מיקרוסופט ברד סמית קורא למסגרת רגולטורית שתאפשר לממשל לחסום שחרור של מודלי AI שייחשבו מסוכנים. הקריאה מגיעה על רקע טענה כי יכולות ה-AI הקדימו את נושאי הבטיחות.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "מיקרוסופט מבקשת מהקונגרס סמכות לעצור שחרור של מודלי AI מסוכנים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DUGZ4Tld0ODRiRE5FTV9xTzlsTlNUY1djaThMLWlYbGh1emJGRVI4dWpDZzYyTzZLYWYwdU5VN3JBZ0EyNTI3MDVzRGxndDBObTFSZ1pKVUtIM3V0YWFEdURUMTUyV01L?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה נמצאת במרכז הסיכון הרגולטורי והמשפטי; ההתפתחויות עלולות להשפיע על יחסי החברה עם הרשויות האמריקאיות ועל גישתה לשוק הסיני.",
-   "k": 2026120911,
-   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה להכביד על שרשרת אספקת השבבים העולמית.",
-   "src": "YNET",
-   "sum": "אנבידיה ממשיכה להיות מעורבת בפרשות הקשורות להעברת שבבים לסין, לאחר שמנכ״ל סיני הואשם בקשירת קשר להסטת טכנולוגיית החברה לסין ובהמשך שמות נוספים עולים בחקירה.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "עובדי החברה של המאהבת - והקשר למודיעין הסיני: אנבידיה ממשיכה להסתבך",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WdUZLYWtid3h6UkFEcmJ3SUpyN3VzcjlSTkJQM1B0YjAxanlWVk9JbFNBUE1yMlQ5bm9HRlUydHJaR1h4UFNBQkEyZ0NEZWJqdjdzMWZWTGFZdw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "08.12.2026",
-   "eff": {
-    "NVDA": "±",
-    "TSM": "±",
-    "AVGO": "±"
-   },
-   "impact": "המניה במרכז הוויכוח הפוליטי והמשפטי סביב הייצוא לסין; ההגנה הפומבית מצד הנשיא עשויה לתמוך במניה, אך אי-הוודאות נשארת.",
-   "k": 2026120912,
-   "macro": "סקטור השבבים מחפש כיוון לאחר תקופה של לחצים רגולטוריים ותנודתיות במחירי מניות ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה נסחרת בתנודתיות לאחר ארבעה ימי ירידה רצופים, בזמן שהנשיא טראמפ מגן על החברה וסקטור השבבים מנסה להתאושש. המניה נסחרת כעת בסביבות 131 דולר (+0.09% ביום).",
-   "t": [
-    "NVDA",
-    "TSM",
-    "AVGO"
-   ],
-   "title": "מניית אנבידיה מתנודדת לאחר רצף של ארבעה ימי ירידות, בזמן שטראמפ מגן על החברה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZW1BZWFpbjl3SXFSMU9LcDRRbU5GbUdtc1I4X2MxZU5XNlBuZ25vOE1PUFJ6b0tZQW0tX2RNaGpONW9TLUh1bFQxV3JmX2JXaGQ1NWlHd2N6QzdoR0x2c1JxOTlpSGpyWEstbzY5M05GdXp3UzB1TG9wUU5UX2w1OFpuUkFkTDhJWWZ6NVR6dTgxbHJJQTQxelFiVUZqZU1MVlRWOTgydGZkWlRHOG1wTTBsaVQ5a0JyY0hJbzFQY19NaERaWFlwaWYycjJVLUFObktJbmcyRFlXaXJkUFFGMw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
+    "NVDA": "-",
     "CRWV": "±",
     "NBIS": "±"
    },
-   "impact": "קורוויב ונביוס, כחברות Neocloud, חשופות לביקורת על יעילות ההשקעות והעלות לכל דולר הכנסה; הגיוס מוסיף דילול אפשרי למשקיעים הקיימים.",
-   "k": 2026120913,
-   "macro": "הדיון הרחב בשוק על יכולתם של ספקי תשתיות ה-AI לתרגם השקעות להכנסות ולהחזר הון.",
-   "src": "TIKR.com",
-   "sum": "הכתב מציין ביקורת של המשקיע ג׳ים שנוס על תוכניות ההשקעה של חברות ענן ה-AI החדשות (Neocloud), וכי קורוויב השלימה בכל זאת גיוס הון של 3 מיליארד דולר, כאשר המניה נסחרת סביב 45 דולר (+0.51%).",
+   "impact": "אנבידיה נחשפת לסיכון רגולטורי וציות בשוק הסיני; ספקיות ענן ה-AI כמו קורוויב ונביוס נחשפות לאותה סביבה רגולטורית של שבבי AI.",
+   "k": 2026120916,
+   "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתחדד, וההגבלות על שבבי AI הופכות לחלק מרכזי מהשיח על התשתיות העולמיות.",
+   "src": "CNBC",
+   "sum": "ארה\"ב הגישה כתב אישום נגד מנכ\"ל סיני בטענה לקשירת קשר להעברת טכנולוגיית אנבידיה לסין בניגוד לבקרות הייצוא. אנבידיה נמצאת במרכז הפרשה, והמניה נסחרה ב-130.99 דולר (+0.09% ביום האחרון).",
    "t": [
+    "NVDA",
     "CRWV",
     "NBIS"
    ],
-   "title": "ג'ים שנוס שואל מדוע תוכניות ההשקעות של חברות ה-Neocloud אינן מואצות. קורוויב גייסה בכל זאת 3 מיליארד דולר",
+   "title": "מנכ\"ל סיני הואשם בקשירת קשר להסטת טכנולוגיית אנבידיה לסין",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWlFqNk9CNXNCUmxFZFN4STBsc1BnTWp3ZGdvOHpvRHJiQjktNnlsN2hHMWRzWmw2WnZDRW9tdkRCQWVKeEdMLVhXLS1nZGdtRWdUVzBzV0w2UzktcGxwc3hvVE9oV09zcVpPMFQxU25lUERFb2hEbWVlanl5ak5XeTQ5R2ZmbmNiUmJzQlIxSUZ6QUdhXy1lV2JRYy12VFZrNHdrS1BjMjFSNzFnWjY1UkFGQUxRSmlXWHp3U3ZOSDlmYUE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "08.12.2026",
-   "eff": {
-    "CRWV": "±"
-   },
-   "impact": "הנפקת מניות בהיקף משמעותי מדללת את הבעלים הקיימים, אך הפרמיה משקפת ביקוש חזק מצד המשקיעים; המניה נסחרת כ-45 דולר.",
-   "k": 2026120914,
-   "macro": "חברות תשתית AI ממשיכות לגייס הון בהיקפים גדולים כדי לעמוד בביקוש לחישוב ובמימון ההתרחבות.",
-   "src": "Yahoo! Finance Canada",
-   "sum": "קורוויב מתמחרת הנפקת מניות בהיקף של 3 מיליארד דולר בפרמיה של 25%, במסגרת מאמציה לממן את צבר ההזמנות הגדול שלה.",
-   "t": [
-    "CRWV"
-   ],
-   "title": "קורוויב (CRWV) מתמחרת הנפקת מניות בהיקף 3 מיליארד דולר בפרמיה של 25%",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQR3o4ZHF0VEI5YnZNemxWLUJkaWV4WkFSNVUxUHprbi1WTGdwWEtmUnFTbHAwZmNhR0JtREV4eldHWlJJLUk5bUVoOUxpalRzZnhSdkNDTEFCbkIyeWJsUUItdnUxNUdWT2ZFT2pmS1Z4REQ0MTB5azM3TzVMbDU2Q19NQk1qZXM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qNG5wS3gydk9sWHlJampoX3RDNnlDVEJZUF9pLUZfeHBXdkdsTFM2bVJkUlpOSGEwTFJnTE15U0dVbXVPWWJnakdHenVLQWpFeEhnTnBqcVB3bkN2Q2JXbS11b1h3TTVkOXI1ejhTQi3SAXZBVV95cUxQMDA1U3poZmhfTzZtcUtkOHNRWVlPWWNQLW5GdVdBMmVqTGJ2ejFyNUUwc2p5czFqcmlEMHk0VzdFUktLR3UyRHRGdHBmaEVHX2RoMDVrNzEzLThhTmNhUEhvc2pRdFJCRnpmMnpyNXRQZFlsV2FB?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "08.12.2026",
    "eff": {
-    "TSM": "+"
+    "MRVL": "+",
+    "AMZN": "+",
+    "NVDA": "-"
    },
-   "impact": "טי-אס-אם-סי, כיצרנית השבבים של אפל, עשויה לתרום מכך בעקיפין דרך היקפי הייצור; ההשפעה נשארת תיאורטית בשלב זה.",
-   "k": 2026120915,
-   "macro": "שוק המכשירים הניידים נשען על מחזורי השקה חדשים, והחברות מחפשות צמיחה מחוץ לשוק הבסיסי.",
-   "src": "Yahoo Finance",
-   "sum": "לפי חברת המחקר TrendForce, השקת אייפון מתקפל עשויה לסייע להגדיל את חדירת אפל לשוק בשנת 2027. הדיווח מתייחס להשפעה על הביקוש לרכיבים ולייצור.",
+   "impact": "מרוול מציגה מוצרים חדשים לתשתיות AI בזמן שהמתחרות מתמודדות עם שינוי בהתנהגות הרוכשים; אמזון נשארת שחקנית מרכזית בביקוש לשבבים מותאמים.",
+   "k": 2026120917,
+   "macro": "הביקוש לשבבי AI מותאמים אישית ולקישוריות מהירה ממשיך להתרחב, עם שינוי בכוחות השוק בין ספקי השבבים הגדולים לשחקנים מתמחים.",
+   "src": "TIKR.com",
+   "sum": "ניתוח בתקשורת הפיננסית טוען כי מודל ה-Trainium של אמזון, שמסתמך על שבבים פנימיים בלבד, עשוי להועיל יותר לספקיות הקישוריות מאשר לאנבידיה. מרוול השיקה במקביל קו כבלים אקטיבי חדש לתשתיות AI.",
    "t": [
-    "TSM"
+    "MRVL",
+    "AMZN",
+    "NVDA"
    ],
-   "title": "מכשיר האייפון המתקפל של אפל עשוי לסייע להגדלת חדירת השוק ב-2027, לפי TrendForce",
+   "title": "Credo ומרוול: מודל ה-Trainium בלבד של אמזון מגדיל את ההזדמנות לספקיות הקישוריות",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRU5Mcm5zSEJQX21DZWFYREIxS2FhRXA4U2RIb3hSRkFqcmVGTmItSHc2bHIxVmRhUzJHdjVQOXhwYnpRVTR4YjR3enZyMmJ5MERDTWxNZmFxWDNVbkFrWm5JMUxCRkNhSzNGLXk3RnRkU0JJXzhJYVg0RVlnN0kwUzAzOU9iOVBQMjhvMFJBcGY3eXZYRTM4T1pR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS1l3WWd5c3ZOTkY4NmtwSEdwaGpKU1otWmhlVmtsb0Z1SzVqR2JuUEhPMHh1MVl3WUNUdWt3Z19GT1U3U2FNSDVjSHNWV2FCU1FyS0s3SGtzTDRlbm1IaURjMzJqVGtqVnAxZ1ZUaUtLUERUY01OaTZRTVFXM1VnaGc4RW1fS1dIdGMxZmVvbzFyQ1ROWTJhTkVTZ0RHQWlFVFg1NFppclk?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום היא המוקד המרכזי של הדוחות הקרובים בתחום שבבי ה-AI המותאמים; גם מרוול נסחרת בהקשר דומה ביחס לביקוש לשבבים מותאמים.",
+   "k": 2026120918,
+   "macro": "השוק בוחן האם הצמיחה המרשימה בתחום ה-AI תתורגם לרווחים בפועל בזמן שההשקעות בתשתיות נמשכות.",
+   "src": "Yahoo Finance",
+   "sum": "האנליסטים צופים כי ברודקום תציג כמעט הכפלה של המכירות והרווח ברבעון הרביעי, כשהשאלה היא אם המניה תתעלם מהחולשה בתעשיית ה-AI. המניה נסחרה ב-308.46 דולר (-0.57%).",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "לקראת דוחות הרבעון הרביעי של ברודקום: האנליסטים צופים כמעט הכפלה במכירות וברווח",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdlRGUDdiU21iTmh1QWR1ZWdNRGhOaWpHaDdLX3otbUJWOTA0MlM2WXlBWXp0bjVmekttWjhiNkhPM0psenNES3A3eWtnTTNVUGtNamk3TzFNVWZveTJ2T1FwOG9BTUlObXNrRVBCUC11dW05UEp2aTR0LVVUMUFxVTJKb0ZhZ2JTcjFNcjNhbmFlNW5iNDI5a0s2d2doUktvdUE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "08.12.2026",
+   "eff": {
+    "VRT": "+",
+    "BE": "+",
+    "CEG": "+"
+   },
+   "impact": "ורטיב מרחיבה את היכולת לספק תשתיות חשמל וקירור למרכזי נתונים של AI, תחום שבו גם בלום אנרג'י וקונסטליישן אנרג'י פעילות.",
+   "k": 2026120919,
+   "macro": "הביקוש העולמי למרכזי נתונים ולתשתיות חשמל ממשיך לגדול, וההשקעות בייצור מקומי מתרחבות בכמה אזורים.",
+   "src": "Yahoo Finance",
+   "sum": "ורטיב פתחה מפעל ייצור שני באיחוד האמירויות וצופה גידול של 120% בקיבולת ה-PowerBar האזורית. המניה נסחרה ב-176.39 דולר (+0.93%).",
+   "t": [
+    "VRT",
+    "BE",
+    "CEG"
+   ],
+   "title": "ורטיב פותחת מפעל ייצור שני באיחוד האמירויות ומרחיבה את הקיבולת האזורית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2xuT04wblRMSTdiTFN6NGpQTmtxZTNLX1N4ZU0wOFRwbE00VFlGV1dMU25URmNQQzE5T29JelptTjlHa0JYNjZpYWtOdXFIeWFkenROeGdoS21TNEN6cUM5b3RlYXZ6ZHhLenNON0sxa2pYeFU5QUxDTGFVZFJkRHpmVTlQYlhtbVRhQ1EyeFVXLXp3YlNWVHNheDcyQnc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "08.12.2026",
+   "eff": {
+    "TSM": "+",
+    "AVGO": "±",
+    "NVDA": "±"
+   },
+   "impact": "TSMC מחזקת את מעמדה כשחקנית מרכזית בייצור שבבים מתקדמים בארה\"ב; המניה נהנית מביקוש יציב מלקוחות גדולים, כמו גם מאנבידיה וברודקום.",
+   "k": 2026120920,
+   "macro": "ההעברה של ייצור השבבים המתקדם לארה\"ב נמשכת, והתלות של השוק בטייוואן ממשיכה להעסיק את הרגולטורים.",
+   "src": "Yahoo Finance",
+   "sum": "טים קוק אמר כי אפל היא \"הלקוחה הראשונה והגדולה ביותר\" של TSMC Arizona, מה שמבטיח את אספקת השבבים שלה. מניית TSMC נסחרה ב-339.55 דולר (-0.37%).",
+   "t": [
+    "TSM",
+    "AVGO",
+    "NVDA"
+   ],
+   "title": "טים קוק: אפל היא הלקוחה הראשונה והגדולה ביותר של TSMC Arizona",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObURXdFNldWhDNFFiYjU1LU1hY0h0YkswZFBlYUhCU3RoTEJmVFNxdUxNSHhWRzhUQm5tUkhUdktpczhUNmlXSDY2b3dJVFpYX3N0SU9yakJnUjV5S09mcGI0dmR4Mi13dm50ampqSmgyXzZlR28zVENDcDFfSE53OFpsMGF3WkdFT3pSaUczSndRYnRGZ21IRHg4X0ctZw?oc=5",
    "auto": true
   }
  ]
