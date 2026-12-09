@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "09.12.2026",
+ "eff": {
+  "IBM": "+",
+  "AMZN": "±",
+  "MSFT": "±"
+ },
+ "impact": "IBM נהנית מהשותפות והתנועה החיובית במניה; MSFT ו-AMZN מתחרות בתחום הענן והאבטחה ועשויות לחוש בלחץ תחרותי.",
+ "k": 2026121007,
+ "macro": "הדרישה לאבטחה פוסט-קוונטית ולפתרונות AI ארגוניים מתגברת, ומעמידה את ענקיות הענן והתוכנה בתחרות גוברת.",
+ "src": "Yahoo Finance",
+ "sum": "IBM ו-AWS הודיעו על הקמת קבוצת שינוי משותפת המתמקדת ב-AI ארגוני ובאבטחה פוסט-קוונטית. מניית IBM זינקה ב-6.76% בסגירה האחרונה הידועה, ל-286.19 דולר.",
+ "t": [
+  "IBM",
+  "AMZN",
+  "MSFT"
+ ],
+ "title": "IBM ו-AWS מקימות קבוצת שינוי משותפת ל-AI ארגוני ואבטחה פוסט-קוונטית",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVHZKRUdUbGtDQ0NFbG5QTGNRMVQtMUJENlVWWjNRRm5mb2lidmJoc0tpWG1ia2NpM1pEcEJsYnAwWmIyYzl1cjlkTVRscF9aTXk3RG5vcV9xN3FmTWpCYW1XLWY4V2o4Y3FXVXYtb2YwUHNLUEU0R2FHRFNHdFlwZkt5V2tFNnQ1SWczb3pmdUJyNHlCbHUyYXBzX2x4a0trVDYzZg?oc=5",
+ "auto": true
+}

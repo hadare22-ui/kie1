@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "09.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "±"
+ },
+ "impact": "CRWV ו-NBIS נהנות ממשקיעים שחוזרים לענני הניאו; מניית NBIS נסחרת בשלילה ביחס לאחרון ידוע.",
+ "k": 2026121003,
+ "macro": "ההנפקה מעידה על התלות של חברות הענן בשוק ההון כדי לממן את תוכניות ההשקעה במרכזי הנתונים.",
+ "src": "Investing.com",
+ "sum": "מניית CoreWeave נסחרת בעליות היום, לאחר שחברת הענן ניגשה להנפקת הון בהיקף 3 מיליארד דולר לצורך מימון צבר ההזמנות. מניית CoreWeave ירדה ב-0.80% בסגירה האחרונה הידועה לנו.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית CoreWeave מזנקת בעקבות חדשות על הנפקה ומימון",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONUh0NGVlR2pENmVWMVI3S3VZOGJDeFFuTTQwMWVya19qeE5iR05Nc25aRG5Uenhnb0gwWF9sS0U1X1lzWXZYdnZyallpLUFNcTJtMVMyU3djTzZaNUFxYjQtTkdPUV9Cd2ZtWk5zYldhb3ZOdUpTcUxtYTB6MzFfMzVDZnAwd3Fic3k0Q1owNVFrdU5VZG93cnp6WVFYVkdu?oc=5",
+ "auto": true
+}
