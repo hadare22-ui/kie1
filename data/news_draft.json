@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T14:24+02:00",
+  "generated": "2026-12-09T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2997,
+    "input_tokens": 2771,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4109,
+    "output_tokens": 3823,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1358,
+    "input_tokens": 924,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1588,
+    "output_tokens": 924,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29839,
+    "input_tokens": 614,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2496,
+    "output_tokens": 282,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 30089,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2190,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,13 +70,13 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 320,
+  "items": 319,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
-   "FIBI": 3,
+   "FIBI": 4,
    "HARL": 3,
    "PHOE": 1,
    "CLIS": 6,
@@ -73,54 +89,46 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 3,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "מאקרו",
    "d": "09.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AVGO": "±",
-    "MU": "±",
-    "QCOM": "±",
-    "MRVL": "±"
+    "SOFI": "±"
    },
-   "impact": "אנבידיה, ברודקום, מיקרון, קוואלקום ומרוול עשויות להיות מושפעות מהשינוי בהוצאות ההון ומהגבלות הייצוא לסין.",
-   "k": 2026120988,
-   "macro": "מתיחות הסחר בין ארה״ב לסין ממשיכה לעצב את שרשרת האספקה והביקוש בתעשיית השבבים הגלובלית.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים מצביעים על כך שבקרות הייצוא של סין משנות את דפוסי ההוצאה על מפעלי שבבים, עם שלוש מניות שבבים אמריקאיות במוקד המעקב. ב-prices אין נתון מספרי ישיר על התגובה במניות אלו בעקבות הכתבה.",
+   "impact": "סופי (SOFI) רגישה במיוחד לשינויים בריבית ולמדיניות האשראי, והשיח הפוליטי סביב הריבית משפיע ישירות על הערכת השווי שלה.",
+   "k": 2026120991,
+   "macro": "הלחץ הפוליטי על הפד מגביר אי-ודאות לגבי כיוון הריבית, בדיוק בשבוע שבו השוק ממתין להחלטה.",
+   "src": "CNBC",
+   "sum": "נטלי הארפ, יועצת של הנשיא טראמפ, שלחה מייל לחברי מועצת הפד ודרשה הפחתות ריבית. בו בזמן הפד צפוי להעלות ריבית השבוע לפי הדיווחים.",
    "t": [
-    "NVDA",
-    "AVGO",
-    "MU",
-    "QCOM",
-    "MRVL"
+    "SOFI"
    ],
-   "title": "שבבי ארה״ב תחת לחץ: בקרות הייצוא של סין משנות את הוצאות ההון של מפעלי הייצור",
+   "title": "יועצת טראמפ דורשת מהפד הפחתות ריבית",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNHRlZ21hTG5PQ0pxaUNEakN6ODd3bnlWM0dIU2h3TUxqUzV4RkJOQkxOcXZlQWNlMkZwcGltRW9UeUhsNVk1Smo1LUttdS1aXy00aFFjZld2RHdFOHUyVjIyTHBzRkFvOFk2dFo0R1VyWnRaWEtLOGZxcUJRRnB3UExYd0RzblJwQ3FjblMxb0Q?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWUZBdUZyY1ItU1JHYUJPMnVxQVU3aGFKbVN2bk9RU2xQTGw5OXFuVUdFbS1NNlYtN1RlNm43eDBSTHhGVlJMckZ3MFhMdVJHZFhGS0gwRU9GbDUxRFA5VF9WQnZYMDIxQjFMZjg5UUxCeGRKYS1JX2phM1JfSU9wcXIwMGJYZ21EYUlLSDBKazZpWFhUa3ZuXzVFN0RDWGUyaEgtck9lWmZDRUtvYzRTSXRtZWJkMVNzbUVfUGdB?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "פינטק",
    "d": "09.12.2026",
    "eff": {
-    "NVDA": "-"
+    "HOOD": "-"
    },
-   "impact": "אנבידיה נמצאת במוקד הסיכון, והחשש מפגיעה בדירוג עלול להשפיע על עלות החוב ועל אמון המשקיעים.",
-   "k": 2026120989,
-   "macro": "בדיקות רגולטוריות והגבלות ייצוא על שבבי AI מעלות את רמת אי-הוודאות סביב החברה ומגזר השבבים.",
-   "src": "CNBC",
-   "sum": "דיווחים מעלים חשש שדירוג האשראי של אנבידיה עשוי להיפגע בעקבות השערורייה סביב מנכ״ל החברה ג׳נסן הואנג. ב-prices, מניית אנבידיה ירדה ב-0.77% ל-129.86 דולר.",
+   "impact": "רובינהוד (HOOD), שפעילותה מושפעת ישירות ממחזורי הקריפטו והמסחר הקמעונאי, נחשפת לדינמיקה הזו.",
+   "k": 2026120992,
+   "macro": "הפער בין מחזיקים ותיקים לקונים חדשים מדגים את רגישות שוק הקריפטו לתנודתיות ולסנטימנט הקמעונאי.",
+   "src": "Yahoo Finance",
+   "sum": "על פי נתוני השוק, מחזיקי ביטקוין הוותיקים נשארו בשקט בזמן שקונים מהשנים 2024-2025 מכרו בקריסה.",
    "t": [
-    "NVDA"
+    "HOOD"
    ],
-   "title": "דירוג האשראי של אנבידיה בסיכון: השערורייה סביב ג׳נסן הואנג מתעמקת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SOXJkUHB1Tlh3TmM5MTByZnA5QjVCbURQeGJPSXZ2amVWSmRKdmZaXzNaTWNHbjBRQTRxVFVCdmQyVGJyMGpKZ180b3kybDJKbm12YzBtN1BMSWVUOTR6QlBpdFBtcG9WQUFDX05sNjhXWjllRjB0bTln0gF_QVVfeXFMT3E1R3dhQ1JnSnA5cnJRWVlLbmwyMXVoU1Q0RW42bEhLVUZSRDhsUTRJcGx3VTg3dW9UUTZTUkhoTkhMY1RMMTJzUk5ibDNsbF9sbVlTVEx1Q1Vac3hNd1NjRkpXQnZtTGNrMlcxeGpHSm1ybVZLVWpLUFMzLWp1RQ?oc=5",
+   "title": "מחזיקי ביטקוין ותיקים נשארו מחוץ לשוק בזמן הקריסה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUjlBaUZKMmdxZGJvUm1YdWFOaXh3S3RzU2RGaTlsdGljOWZHZnUwOW9LcW9JclVDS1E2T0pNRGUtUVlJdXpOdTVzNXRESW9wNmM1bWFXT0hrcUNDeFA2OVQ3eUg0YzRVMjFhT3BmRS03VDc2S2x6WVBiRVlJSzZlQkNtV2d3TTJjbUppMkRqdTE5ZDRVdjljU2lxd0tzRUVy?oc=5",
    "auto": true
   },
   {
@@ -129,17 +137,80 @@
    "eff": {
     "HOOD": "+"
    },
-   "impact": "רובינהוד מושפעת ממגוון מקורות הכנסה — כרטיס האשראי מהווה גידור מול תנודתיות הקריפטו.",
-   "k": 2026120990,
-   "macro": "הירידה בשוק הקריפטו מעלה את חשיבות הכנסות הבנקאות והתשלומים כבסיס יציב יותר לחברות הפינטק.",
+   "impact": "רובינהוד (HOOD) נהנית בדרך כלל מהגברת הפעילות הקמעונאית, כלומר מהכנסות עמלות ומסחר גבוהים יותר.",
+   "k": 2026120993,
+   "macro": "תנודתיות מוגברת בשוק האג״ח משקפת אי-ודאות לגבי מדיניות הריבית, בשבוע של החלטת הפד.",
    "src": "Yahoo Finance",
-   "sum": "המנכ״ל ולד טנב הודיע שכרטיס רובינהוד עם תשואה של 3% חצה מיליון מחזיקים, בעוד שוק הקריפטו נמצא בירידה חדה. מניית רובינהוד נסחרה ב-69.38 דולר עם עלייה קלה של 0.42%.",
+   "sum": "תנודתיות שוק האג״ח מעלה את נפחי המסחר, ומשקיעים קמעונאיים מתמקדים בשלוש מניות מובילות.",
    "t": [
     "HOOD"
    ],
-   "title": "רובינהוד מדווחת על מיליון מחזיקי כרטיס בתוכנית 3%, בזמן שהקריפטו צונח",
+   "title": "תנודתיות באג״ח מעלה את נפחי המסחר הקמעונאי",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUlZ5VW91RDJiMjQ5LWgtZGlTaFgzajQxRTB4Y3VJWi1sLWxmMmhoWHlBZ19ObDRJLUVlU3JjVmZhWG5mM1RYaGFBUk9teVRKU1R2UHJhb3NEQ1JHdUxjLU1XZk9QSnF3ckRodFgwcXRPb3J5SG44SnJadzQyNVpDVmJZR3psc2I5a2xDaHdoT1dnYU01M0pJTzhtd24xdw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQU0o4Zy1OR25ZRXUtaFpJWHFFR18tZ2tYczQzN2RCN3ZEXzdYNFJuV21sTmNZaFJMajJhT184NTJ3c3VkUkdEaS16UjFsdFhMRjlDOUZ0bTRrb1YtOWp3MkhSOUdLbmgtYmVtM2RNanMxWWhUdnNDZ0tjck92U1RaQTBPZzY5OEdwUUJIUUUtWlRrSW83Y0JoZGJXSlNSaWxZ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "09.12.2026",
+   "eff": {
+    "GOOG": "+",
+    "AMZN": "+",
+    "NVDA": "±",
+    "VRT": "±"
+   },
+   "impact": "אלפבית (GOOG) ואמזון (AMZN) מוגדרות כמרוויחות מהתרחיש הזה, שכן תשואה משופרת על ההשקעות בתשתיות AI תומכת בערכן.",
+   "k": 2026120994,
+   "macro": "השאלה אם ההשקעה העצומה בתשתיות AI תניב תשואות הולכת להפוך לנושא מרכזי בשוק התוכנה והענן.",
+   "src": "TIKR.com",
+   "sum": "לפי מייקל מאובוסין, הקונצנזוס בשוק צופה שהתשואות של ענקיות הענן יחזרו להתאושש עד 2028.",
+   "t": [
+    "GOOG",
+    "AMZN",
+    "NVDA",
+    "VRT"
+   ],
+   "title": "הקונצנזוס צופה התאוששות בתשואות ההיפרסקיילרים עד 2028",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQanBFZ1UyR2RUUXpxQVBZMlRKakFHelRLTEVLcHhGczZhVDFNUU9LcGF1eXFLTDdZbU4wbFViWk5VbVJKR19hVDJiZVJVNFlpc0lIczI3N2RmWF9mYm5BODFKc1BWamdhQUpkNGlyRW1MVWQ0WGtGanYweTE2Tk5sOU41elVKLS00MVZERURKNnhPQjlWUHpuSGItX0lBcDdJek1OcUlVaEVZbzJZU2E2dF9iNmhqdWsyLUFsRkVQSFpCTEpFVm9NTkwxYUVUdGVhMDJpVkFDUQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "MU": "±"
+   },
+   "impact": "מיקרון (MU) עשויה להיות מושפעת מהתחרות הטכנולוגית הזו בשוק זיכרונות ה-AI, אך מהצעד עשוי להרוויח גם הזיכרון כמרכיב מרכזי במערכות.",
+   "k": 2026120995,
+   "macro": "תחרות בטכנולוגיות זיכרון AI מדגישה את חשיבות הזיכרון כצוואר בקבוק בתשתיות הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "על פי דיווחים, SK Hynix שואפת לפתח זיכרון AI שיוכל לבצע חלק מהחישובים שמבצע כיום GPU. מניית SK Hynix עלתה ב-2.47% ביום המסחר האחרון.",
+   "t": [
+    "MU"
+   ],
+   "title": "SK Hynix שואפת לזיכרון AI שיבצע חלק מחישובי ה-GPU",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdkhGajBhTDJoMmdzQ3JvUzk2RndHaDJkUmVUSk9yNVk5c09kVDQxUVFxTElaaEEyeld4QzVKUG5mMU81c1ZuQzN0Uk5aT3VGZmJxNUhlVWl1LS1tTUhhQlc2R2QwR1hZQmJfbGhQYnowSGV3TndIRTd6RHFVU1k2U2Q2R2dRdENZZF8yY3A2MXU0RWpLZ3c0NDlGQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "SNDK": "+"
+   },
+   "impact": "סנדיסק (SNDK) מחזקת את מעמדה בתחום זיכרון הפלאש, אך ההשפעה הישירה על המניה תלויה בביקוש ובמחירים בשוק ה-NAND.",
+   "k": 2026120996,
+   "macro": "התקדמות טכנולוגית בזיכרון פלאש מגדילה את הקיבולת והצפיפות, מה שמשפיע על מחזור המחירים בענף.",
+   "src": "Investing.com UK",
+   "sum": "Kioxia וסנדיסק הציגו טכנולוגיית זיכרון פלאש QLC מדור תשיעי. מניית סנדיסק נסחרה ב-89.60 דולר לאחר ירידה של 1.35% ביום המסחר האחרון.",
+   "t": [
+    "SNDK"
+   ],
+   "title": "Kioxia וסנדיסק חושפות טכנולוגיית QLC מדור תשיעי",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNHFVLWRrdGY4amNrTVVvZE1yb0pXNmpySS05OE9jV1AxeG5pMGg4cTVVc3BsTzVEb2NpN3J5Z1VieVJuZlVNdVdZOERRbllOQ0FlOFp0VmI0aGYyWmlJbnZPMlRmYlMySWdEaXkteTFWWGN2UW8zal9yZEVxc3Y2TjNGRE5VcFhkZXVJSllXWHpSbnBtUGp3c1VDM2pRX2FMcWRXS0ZraDh6UXVnRXl2aEstdWg1Z3Y1YlRrWlln?oc=5",
    "auto": true
   }
  ]

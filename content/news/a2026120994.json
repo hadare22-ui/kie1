@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "09.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "AMZN": "+",
+  "NVDA": "±",
+  "VRT": "±"
+ },
+ "impact": "אלפבית (GOOG) ואמזון (AMZN) מוגדרות כמרוויחות מהתרחיש הזה, שכן תשואה משופרת על ההשקעות בתשתיות AI תומכת בערכן.",
+ "k": 2026120994,
+ "macro": "השאלה אם ההשקעה העצומה בתשתיות AI תניב תשואות הולכת להפוך לנושא מרכזי בשוק התוכנה והענן.",
+ "src": "TIKR.com",
+ "sum": "לפי מייקל מאובוסין, הקונצנזוס בשוק צופה שהתשואות של ענקיות הענן יחזרו להתאושש עד 2028.",
+ "t": [
+  "GOOG",
+  "AMZN",
+  "NVDA",
+  "VRT"
+ ],
+ "title": "הקונצנזוס צופה התאוששות בתשואות ההיפרסקיילרים עד 2028",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQanBFZ1UyR2RUUXpxQVBZMlRKakFHelRLTEVLcHhGczZhVDFNUU9LcGF1eXFLTDdZbU4wbFViWk5VbVJKR19hVDJiZVJVNFlpc0lIczI3N2RmWF9mYm5BODFKc1BWamdhQUpkNGlyRW1MVWQ0WGtGanYweTE2Tk5sOU41elVKLS00MVZERURKNnhPQjlWUHpuSGItX0lBcDdJek1OcUlVaEVZbzJZU2E2dF9iNmhqdWsyLUFsRkVQSFpCTEpFVm9NTkwxYUVUdGVhMDJpVkFDUQ?oc=5",
+ "auto": true
+}
