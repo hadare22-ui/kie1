@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T18:24+02:00",
+  "generated": "2026-12-09T19:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3221,
+    "input_tokens": 3048,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4405,
+    "output_tokens": 4116,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2945,
+    "input_tokens": 1855,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4074,
+    "output_tokens": 2404,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1640,
+    "input_tokens": 30784,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2070,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30682,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2510,
+    "output_tokens": 2632,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 342,
+  "items": 331,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -89,151 +73,8 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 6,
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "ענן",
-   "d": "09.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "±"
-   },
-   "impact": "CRWV ו-NBIS נהנות ממשקיעים שחוזרים לענני הניאו; מניית NBIS נסחרת בשלילה ביחס לאחרון ידוע.",
-   "k": 2026121003,
-   "macro": "ההנפקה מעידה על התלות של חברות הענן בשוק ההון כדי לממן את תוכניות ההשקעה במרכזי הנתונים.",
-   "src": "Investing.com",
-   "sum": "מניית CoreWeave נסחרת בעליות היום, לאחר שחברת הענן ניגשה להנפקת הון בהיקף 3 מיליארד דולר לצורך מימון צבר ההזמנות. מניית CoreWeave ירדה ב-0.80% בסגירה האחרונה הידועה לנו.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "מניית CoreWeave מזנקת בעקבות חדשות על הנפקה ומימון",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONUh0NGVlR2pENmVWMVI3S3VZOGJDeFFuTTQwMWVya19qeE5iR05Nc25aRG5Uenhnb0gwWF9sS0U1X1lzWXZYdnZyallpLUFNcTJtMVMyU3djTzZaNUFxYjQtTkdPUV9Cd2ZtWk5zYldhb3ZOdUpTcUxtYTB6MzFfMzVDZnAwd3Fic3k0Q1owNVFrdU5VZG93cnp6WVFYVkdu?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "+",
-    "GOOG": "+"
-   },
-   "impact": "אנבידיה עשויה לספוג לחץ תחרותי מצד שבבי ה-TPU; ברודקום, שמפתחת שבבי מותאמים עבור ענקיות הענן, עשויה להרוויח מהמגמה.",
-   "k": 2026121004,
-   "macro": "השוק המותאם אישית לשבבי AI מתרחב, ומתחרים מצמצמים את הפער מול המובילה בתחום.",
-   "src": "TIKR.com",
-   "sum": "לפי SemiAnalysis, שבב TPUv7 של גוגל מציג יחס ביצועים למחיר גבוה ב״יותר מ-2.3 פעמים״ מ-GB200 של Nvidia. אנבידיה נסחרת במחיר 129.86 דולר בסגירה האחרונה, בירידה של 0.77%.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "GOOG"
-   ],
-   "title": "שבב TPUv7 של גוגל עולה על GB200 של Nvidia ביחס ביצועים למחיר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNaExBNk9RRlB3QTJQb1R0SWFKOUo3OHZEYUY0cmRtN2QtYnVDT2xUbS1LYVhtZEVXT3R2eUJUd3Q3dTQ2U1dsNlYxTlRDajFUUVdlSWZfdUloWENtU1VrcDNWdC1PTWg0VUVXcEZmUDk4Q2pBNkxvdktLd2l1M1hmb3RsZU10dFB0Y1Rhakg5OHZyYXFuZGFfbHQ0WC1QQVpNWEVyS2VWOVpPZ29IYzczU21JcjZySU12bmY3RUpaWGpqYWhDTHlFOTZwTmQtZC1hemR0RE5qQU5RY2tmMW5JTnhMYW5ic1VkRV9rSHZjc1RvUHFTeWFTeXQzejd3TDMt?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "000660": "-",
-    "QCOM": "-",
-    "MRVL": "-"
-   },
-   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix ו-Qualcomm עשויות להיפגע ממגבלות ייצוא נוספות לסין.",
-   "k": 2026121005,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של השבבים.",
-   "src": "Reuters",
-   "sum": "בית הנבחרים האמריקאי צפוי לדון בחוק שיכלול מגבלות טכנולוגיות חדשות על סין, על רקע הפרשת אנבידיה. ההפרשה עשויה להשפיע על מכירות שבבים לשוק הסיני.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "000660",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "בית הנבחרים צפוי לדון בחוק חדש עם מגבלות שבבים נוספות על סין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdTlmVWN6MFZYQnpsb2pfSGlnd3phbi1wWXdRa3laYmYzV0dCZVg1dEZvdHZwMG1kMUtWZ05jMjhJa2dhVzJxS2xMalJ5SUFkZUVCcHNKNjBUZlhfeGk4cUU2LUl5Rl9OV214d2RncDBXSDAwdDE4OE5Kc2haN0Iya3d0RkVhU3VIQzA5N08yeGZXM2p3VWJsM3JyOHVCN1V1ZUJUZGZUSENKekZ1N3c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "09.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "000660": "+"
-   },
-   "impact": "מיקרון וסנדיסק נהנות מהערכה חיובית למחזור הזיכרונות; SK Hynix עשויה להיות מושפעת באותו כיוון.",
-   "k": 2026121006,
-   "macro": "הביקוש לזיכרון לבינה מלאכותית ממשיך לדחוף את מחירי ה-DRAM, אף שהאנליסטים חלוקים לגבי משך המחזור.",
-   "src": "TIKR.com",
-   "sum": "RBC צופה שמחזור העלייה במחירי זיכרון DRAM יימשך עוד 4-5 רבעונים, ומניית מיקרון זינקה בעקבות הדיווח. בסגירה האחרונה הידועה מניית מיקרון ירדה ב-1.91% ל-665.15 דולר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "RBC: מחזור העלייה במחירי DRAM יימשך עוד 4-5 רבעונים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSjdhdy1EY08xZWhGUEdzUENxZUxHblhWNWFORkt1VlBwTXNCOUh3Nzc3cF9GaDNRcVY3dEhJMVVJTEFQWmU5Sk5yMS1kMk5aU2FyOTJkc1lSWmtiYXVSNE9mWnVqSmJBOEYxU1hFbUxXSWpfam5mUWZsSHFDblgwRUYwMU9iYnhLY0pEVXNFWjd3Q2ZEZlFIdE1TSUV2RjdyY3lQOXloVGRfYzczYjZBUnhfVzY3Ul9lY1VEcHBqaWYtaHlmTi14WmRuYnNLaEZT?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "09.12.2026",
-   "eff": {
-    "IBM": "+",
-    "AMZN": "±",
-    "MSFT": "±"
-   },
-   "impact": "IBM נהנית מהשותפות והתנועה החיובית במניה; MSFT ו-AMZN מתחרות בתחום הענן והאבטחה ועשויות לחוש בלחץ תחרותי.",
-   "k": 2026121007,
-   "macro": "הדרישה לאבטחה פוסט-קוונטית ולפתרונות AI ארגוניים מתגברת, ומעמידה את ענקיות הענן והתוכנה בתחרות גוברת.",
-   "src": "Yahoo Finance",
-   "sum": "IBM ו-AWS הודיעו על הקמת קבוצת שינוי משותפת המתמקדת ב-AI ארגוני ובאבטחה פוסט-קוונטית. מניית IBM זינקה ב-6.76% בסגירה האחרונה הידועה, ל-286.19 דולר.",
-   "t": [
-    "IBM",
-    "AMZN",
-    "MSFT"
-   ],
-   "title": "IBM ו-AWS מקימות קבוצת שינוי משותפת ל-AI ארגוני ואבטחה פוסט-קוונטית",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVHZKRUdUbGtDQ0NFbG5QTGNRMVQtMUJENlVWWjNRRm5mb2lidmJoc0tpWG1ia2NpM1pEcEJsYnAwWmIyYzl1cjlkTVRscF9aTXk3RG5vcV9xN3FmTWpCYW1XLWY4V2o4Y3FXVXYtb2YwUHNLUEU0R2FHRFNHdFlwZkt5V2tFNnQ1SWczb3pmdUJyNHlCbHUyYXBzX2x4a0trVDYzZg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "09.12.2026",
-   "eff": {
-    "MU": "+",
-    "000660": "+"
-   },
-   "impact": "מיקרון מושפעת לטובה מפוטנציאל ביקוש חדש לזיכרון HBM; SK Hynix עשויה ליהנות מאותה מגמה.",
-   "k": 2026121008,
-   "macro": "פרויקטים חלליים ורשתות מסיביות עשויים להוסיף מקור ביקוש לזיכרון מתקדם מעבר לשוק מרכזי הנתונים.",
-   "src": "TIKR.com",
-   "sum": "לפי iM Securities, רשת הלוויינים Starmind של SpaceX עשויה לדרוש 480 מיליון יחידות HBM. מניית מיקרון נסחרה בירידה של 1.91% בסגירה האחרונה הידועה.",
-   "t": [
-    "MU",
-    "000660"
-   ],
-   "title": "רשת הלוויינים Starmind של SpaceX עשויה לדרוש 480 מיליון יחידות HBM",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcG03M3h2NDM4RUgzcDVXR2RJSnhFbTBwOEg1UUlteDlpNTdXS29MMHNZU2RnangyUTNQX3dYX2xPRERiVlNPZ2ttZFB6MVJXZHh1bmhxaVRBT1Z3U3dTNG83NWQ2MWotWWlOY1hhLUstb1JFWVk1VUxsVmVobWZaRV9yeHdxMzJDelVOTkFyQVdmS1A4aGtfcW5kdy1ZMlA5WGFBTXZBV1JOcDV6dW1vZVY5dTBjTHlpXzJiei1scHFITVpOSnlqX3VuRTI?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
