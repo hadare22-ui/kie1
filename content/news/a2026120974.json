@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "09.12.2026",
+ "eff": {
+  "MU": "+",
+  "000660": "+",
+  "SNDK": "+"
+ },
+ "impact": "מיקרון (MU), SK Hynix (000660) ו-Sandisk (SNDK) נהנות מעליית מחירי הזיכרון, אך חלק מהמשקיעים מודאגים משיא מחירים מוקדם.",
+ "k": 2026120974,
+ "macro": "מחזור הזיכרון ל-AI מביא לעליות מחירים בשוק הזיכרון, עם שאלות לגבי קיימות המגמה.",
+ "src": "Yahoo Finance",
+ "sum": "סמסונג העלתה את עלויות ה-DRAM, בהמשך למגמת עליות המחירים בשוק הזיכרון. מיקרון נסחרת ב-665.15 דולר לאחר ירידה של 1.91%.",
+ "t": [
+  "MU",
+  "000660",
+  "SNDK"
+ ],
+ "title": "סמסונג מעלה את עלויות ה-DRAM כשהעלאות מחירי הזיכרון ממשיכות",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdUVCc2MxQ045eUQ3LVR5TENOeU4zS2taS043a01wcXAyYjhJOWZpNkp3WGR5c3N0ZWVhcDFzdEhHNFJVMlRjZmVaZF9tZHFsbnhlSnZwS2cyS2dWdU45ZkFRak91dktNTmlGcTVRTV9xMUkwb3BIYnhYV21YLTVuNmhNR2JLX0F4LTQ4Y2lNUzI0VXVseDJtZA?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T08:39+02:00",
+  "generated": "2026-12-09T09:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1309,
+    "input_tokens": 1192,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1744,
+    "output_tokens": 1487,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28463,
+    "input_tokens": 28977,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2360,
+    "output_tokens": 2164,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,11 +36,9 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: האם הגבלות על ריבית כרטיסי אשראי ישנו את התזה במניית סופי? ['12.8']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items": 315,
+  "items": 314,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -50,7 +48,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 4,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -59,7 +57,7 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -68,102 +66,125 @@
    "d": "09.12.2026",
    "eff": {
     "CRWV": "±",
-    "NBIS": "±"
+    "NBIS": "±",
+    "BE": "±"
    },
-   "impact": "קורוויב (CRWV) במרכז הכתבה, והגיוס ודאי מעניין את נביוס (NBIS) שפועלת באותו מודל עסקי.",
-   "k": 2026120966,
-   "macro": "הדיון על יעילות ההשקעות בתשתית ה-AI ועל מימונה נמשך, והשוק עוקב אחרי יכולת החברות לגייס הון בלי להחליש את התזה.",
-   "src": "TIKR.com",
-   "sum": "ג'ים צ'אנוס העלה שאלה מדוע תוכניות ההשקעות ההוניות של חברות הניאו-ענן אינן מואצות, בעוד קורוויב גייסה בכל זאת 3 מיליארד דולר. מניית קורוויב נסחרה ב-44.87 דולר בסוף המסחר, ירידה של 0.80%.",
+   "impact": "קורוויב (CRWV) נמצאת במרכז הדיון; נביוס (NBIS) וביל אנרג׳י (BE) נחשפות לאותו נושא של מימון הקמת מרכזי נתונים.",
+   "k": 2026120971,
+   "macro": "ההשקעות בתשתיות AI ממשיכות להיות תלויות בשוקי ההון והאשראי, והשוק בוחן את עלות המימון.",
+   "src": "Yahoo Finance",
+   "sum": "קורוויב מקדמת מהלך מימון בהיקף של 9.5 מיליארד דולר לצורך מימון צבר ההזמנות שלה. המניה ירדה ב-0.80% ל-44.87 דולר.",
    "t": [
     "CRWV",
-    "NBIS"
+    "NBIS",
+    "BE"
    ],
-   "title": "קורוויב גייסה 3 מיליארד דולר למרות שאלות על קצב ההשקעות של חברות הניאו-ענן",
+   "title": "קורוויב מגייסת מימון של 9.5 מיליארד דולר — האם זה מרגיע את חששות המימון?",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYmFGZjRzVHhZQWZaemVpU3p3bm1YVzBlMWNFNWp5ZGhUZzMyZGNsZ3RMV0RpNUlpalVaVURRVkQ3dkxzOGtuenFnNzdsYXZqX3c0Z3d3WHVreDlGWDNKcVM4c0M1WVoxUFN1MkRWaDNLczV6bjVhZUlPa19DRmcxXzk4eGhWRk9DSE5ZbmM4QUUydF9KeENZUXlGOXAzTVRmNWxzVC1aYWxhalZsVm9YVzFBcHp6anVuX3dac0tRbHNFZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORHVLam40VHZDd3R0MVY1WEUyU01RN3owaVpBZlhjRHo5cFlPMDJib3lmUGlhT0dDempOa2hUOFNJS0p0RXV3eV9WSVN4RThRTmhWajFwcnZWb2FiNXRyTmlOS0dDWE1kRkdKWDM1bUFyS0hhZ1VRSWItZzItTkxyenM1REhXc0daa0F6TGdEOUEwOV9uLWRfakJn?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "ענן",
    "d": "09.12.2026",
    "eff": {
-    "MU": "-",
-    "000660": "-"
+    "CRWV": "±"
    },
-   "impact": "מיקרון (MU) ו-SK הייניקס (000660) חשופות ישירות למגמת הקוספי ולחששות מזיכרונות ה-AI.",
-   "k": 2026120967,
-   "macro": "החשש מהאטה במחזור הזיכרונות ומשינויים בדירוגי אנליסטים מכביד על מדדי השבבים בקוריאה ובארה״ב.",
-   "src": "ביזפורטל",
-   "sum": "מדד הקוספי איבד 1.1% לאחר שסיטי קיצצה את יעדו, ומיקרון ירדה ב-2% במסחר הלילי. מניית מיקרון נסחרה ב-665.15 דולר בסוף המסחר, ירידה של 1.91%.",
+   "impact": "קורוויב (CRWV) — עניין מוסדי מוגבר; השפעה עקיפה על מניות ה-AI החשופות לענן הניאו.",
+   "k": 2026120972,
+   "macro": "זרימת ההון המוסדי למניות תשתית ה-AI נבחנת לצד חששות מהאטה בהוצאות הענן.",
+   "src": "Yahoo Finance",
+   "sum": "גורם מסחר מוערך הגדיל את אחזקותיו במניית קורוויב לאחר הימור ראשון שלא צלח. המניה נסחרת סביב 44.87 דולר.",
    "t": [
-    "MU",
-    "000660"
+    "CRWV"
    ],
-   "title": "הקוספי נחלש ב-1.1% אחרי קיצוץ היעד של סיטי; מיקרון יורדת במסחר הלילי",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1obS1oNHNnMDBTZ1d2T1pNNHBOY0ZrRlp3WkFHcDBSZldGNXVramVYVGNLc0ZMTm5kX1NTbFhVTzV6MDhESzhVM2NUZV90VExDRU5VSl81LXk1OEZaa2FBb1l2ajgzUFpTUk14V1JFQ24?oc=5",
+   "title": "חברת מסחר סודית מגדילה אחזקה במניית קורוויב לאחר הימור ראשון שנכשל",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPazV6cjRzai1EZTBES3RieklVZGdCTEVlOEY1R0hBRGhmVmRqNWVGaUZjblBMbmUwLUhFdFdZMUpQZVQ4cURxUW0zRlRGVnh6QjdKV1ZxdUFXR0FpTXJsdVNhN2FzRjFhZkhwOGZOVHB2Wk1mMG9vRHlPMjVkbGxnMURseG9IcC16MW9MZmZZMFYzdnJJcGtGSHowWUkyUGxF?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "09.12.2026",
    "eff": {
-    "MRVL": "±",
-    "AVGO": "±"
+    "MRVL": "+"
    },
-   "impact": "מרוול (MRVL) נהנית מהמעבר ל-Ethernet, אך חשופה לתחרות; ברודקום (AVGO) נמצאת באותו שוק קישוריות.",
-   "k": 2026120968,
-   "macro": "שוק קישוריות ה-AI מתחרה ומתרחב, ומשקיעים בוחנים אם הביקוש ימשיך לתרגם לצמיחה מתמשכת.",
-   "src": "Yahoo Finance Singapore",
-   "sum": "מרוול הציגה כבלים מתחרים שמתיימרים לטווח AEC הארוך ביותר בתעשייה, וקרדו ירדה ב-6% בעקבות כך. מניית מרוול נסחרה ב-146.79 דולר, עלייה קלה של 0.05%.",
-   "t": [
-    "MRVL",
-    "AVGO"
-   ],
-   "title": "מרוול נסחרת ביוקר אחרי המעבר לרשתות Ethernet ל-AI; קרדו צונחת ב-6%",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQVpZeXBOdEFnRUZCeDNtNXQ1ZV9hVndUWld6eEgtb0lUXzNBaTFGUTVSM0RpeTJtdDZtWHpSNzdvY1QzdGRISEdQcWt5VTlLTUJkOG1GTEs4WEh6MW9RZUZ2WWJHV19RMG5tWFlmWmZjNlR0WWdDQjgxS3h5TE8xZkpQa0hSZTA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "09.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון (AMZN) עשויה לרכוש נכס ישראלי משמעותי; ענייני הרכישה נוגעים לחברות התשתית של הענן.",
-   "k": 2026120969,
-   "macro": "מיזוגים ורכישות בתחום הטכנולוגיה והסייבר ממשיכים להתרחש בישראל ובעולם.",
-   "src": "וואלה",
-   "sum": "על פי דיווח, אמזון מנהלת מגעים לרכישת חברת דקארט הישראלית בשווי של כ-7 מיליארד דולר. מניית אמזון נסחרה ב-259.43 דולר, עלייה של 1.63%.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "דיווח: אמזון במגעים לרכישת דקארט הישראלית בכ-7 מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1HdXNqQ0FTbmF6RlI4NkR1TVdXV0E0a3R0MjJvZlVaeW10Rml6VnZROGpnNl84eUdUZmdBaWFnY3lZeHFOOV9qZHpXMVBxT1N3aGc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "09.12.2026",
-   "eff": {
-    "PLTR": "+",
-    "MSFT": "±"
-   },
-   "impact": "פלנטיר (PLTR) נהנית מהנרטיב של AI ארגוני, וחברות תוכנה נוספות בתיק עשויות להיות מושפעות מהתחרות בתחום.",
-   "k": 2026120970,
-   "macro": "הביקוש לתשתיות נתונים ו-AI בארגונים נמשך, אך השוק מתמחר בזהירות את קצב הצמיחה.",
+   "impact": "מרוול (MRVL) נהנית מהרחבת מוצרי הקישוריות; קרדו (לא בתיק) נפגעה — השפעה על התחרות בקישוריות ל-AI.",
+   "k": 2026120973,
+   "macro": "תחרות בתשתיות הקישוריות של מרכזי נתונים מתגברת ככל שהביקוש ל-AI גדל.",
    "src": "Yahoo Finance",
-   "sum": "תשתית נתונים דינמית ממקמת את פלנטיר כעמוד שדרה מרכזי ל-AI הארגוני. מניית פלנטיר נסחרה ב-184.42 דולר, עלייה של 3.86%.",
+   "sum": "מרוול השיקה כבלי AEC שמציגה כ״טווח הארוך ביותר בתעשייה״, ומניית קרדו ירדה בכ-6%. מרוול נסחרת ב-146.79 דולר.",
    "t": [
-    "PLTR",
+    "MRVL"
+   ],
+   "title": "קרדו צונחת ב-6% לאחר השקת כבלים מתחרים של מרוול",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQblJ6YnFiTnktMlNNbVpXWGNNYVhzQlFOdERSMVpoNldySU1qZm5CNG5RQzhCM3pNVDBjVm1iUzA3cnlsb2dTdEc1blRIb25yWGpfRmktSmhNWGplM2Q4RUF6azhFcGs3T3AxRGtzRGt3WlJKRy16aHdBVU10bDk3eGYxekpWUDhscHJiakJ1SkxPSHBHeTYwRkx6RQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "MU": "+",
+    "000660": "+",
+    "SNDK": "+"
+   },
+   "impact": "מיקרון (MU), SK Hynix (000660) ו-Sandisk (SNDK) נהנות מעליית מחירי הזיכרון, אך חלק מהמשקיעים מודאגים משיא מחירים מוקדם.",
+   "k": 2026120974,
+   "macro": "מחזור הזיכרון ל-AI מביא לעליות מחירים בשוק הזיכרון, עם שאלות לגבי קיימות המגמה.",
+   "src": "Yahoo Finance",
+   "sum": "סמסונג העלתה את עלויות ה-DRAM, בהמשך למגמת עליות המחירים בשוק הזיכרון. מיקרון נסחרת ב-665.15 דולר לאחר ירידה של 1.91%.",
+   "t": [
+    "MU",
+    "000660",
+    "SNDK"
+   ],
+   "title": "סמסונג מעלה את עלויות ה-DRAM כשהעלאות מחירי הזיכרון ממשיכות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdUVCc2MxQ045eUQ3LVR5TENOeU4zS2taS043a01wcXAyYjhJOWZpNkp3WGR5c3N0ZWVhcDFzdEhHNFJVMlRjZmVaZF9tZHFsbnhlSnZwS2cyS2dWdU45ZkFRak91dktNTmlGcTVRTV9xMUkwb3BIYnhYV21YLTVuNmhNR2JLX0F4LTQ4Y2lNUzI0VXVseDJtZA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "09.12.2026",
+   "eff": {
+    "SOFI": "-",
+    "HOOD": "±"
+   },
+   "impact": "סופי (SOFI) חשופה להכנסות ממלוות אישיות; רובינהוד (HOOD) נבחנת לצד הפיננסים הדיגיטליים.",
+   "k": 2026120975,
+   "macro": "הרגולציה על ריביות צרכניות עשויה להשפיע על מודלים של הלוואות דיגיטליות ועל המרווחים של הבנקים.",
+   "src": "Yahoo! Finance Canada",
+   "sum": "מוצע להגביל ריביות על כרטיסי אשראי ל-10%, ונבחנת השפעתו על סופי. מניית סופי עלתה ב-3.07% ל-13.08 דולר.",
+   "t": [
+    "SOFI",
+    "HOOD"
+   ],
+   "title": "האם הגבלות על ריביות כרטיסי אשראי ישנו את התזה למניית סופי?",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNamRyWDQxWG9ndlVKQjFoV1I1akkzaFVhU2xVWWl2UVVRaHBBZEFhbDNkNGRzYVZZdGEweVgzTFNXYnI3ODB6S283eHlLaV9YNjdSQlJZbENfVGF5cE52NUUtS25sbUtZWG9jeTRNOHVuQjQyaFNDNHhXakVvMU5vYU9R?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "09.12.2026",
+   "eff": {
+    "AMZN": "-",
+    "MSFT": "-"
+   },
+   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) — סיכוני ציות ועלויות רגולטוריות באירופה.",
+   "k": 2026120976,
+   "macro": "הרגולציה הדיגיטלית האירופית ממשיכה להתרחב ומשפיעה על ענקיות הענן.",
+   "src": "CNBC",
+   "sum": "האיחוד האירופי מהדק את הרגולציה על שירותי הענן של אמזון ומיקרוסופט. מניית אמזון עלתה ב-1.63% ל-259.43 דולר ומיקרוסופט ב-3.99% ל-476.88 דולר.",
+   "t": [
+    "AMZN",
     "MSFT"
    ],
-   "title": "פלנטיר (PLTR) ממוקמת כעמוד השדרה של ה-AI הארגוני בתשתית הנתונים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdHl3MkM4eEdja1lDRXhtYUgzR2ZVQXJDT1d2M1BUTmpuVmRlbEFrMEpQempoNk82azU2bEdweFVPUU4zbTlSTDFKVFJNdTFIdE9SU3NyWjc0VWhCNlFaUXQ3dmJvTW9meHpaX213cjJ2RlprbGw0ZzRDV3NEcEROYS14NVZkZ3d2eGUwRmxpTjlTdzVqTWpITVdsSjB6cDg2X0pmcUIzYVFqU0g1a3J3?oc=5",
+   "title": "אמזון ומיקרוסופט מתבקשות לציית לכללי שומר הסף של האיחוד האירופי",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE41dFBoX0hoeWNfSGttX0tWNUZtZloxZ09wamN5SVE4cG9WYmo1bzJLa2R5WU1fNmZNeFVhWGJXblRsZXRXdVBPT3RPOFRqQ1d2aTF1YUFKN0NyS2R6ejg4b3FhbE9ONHY4SC1nZDZkNDAtdE9y0gF6QVVfeXFMTnlYd0YxSnBfeW5CZzdNWEpLM0QtOFYzYm9fV0hNa21JbnZ4VUNPa0k2MmVQak1CalE4amkwWDlRQ3dtVlF4VTE0VW56a2ZjdXdtX0hMcmYxZGZKcEtnaEpudV94ZDNYRWo3Q1QtWUVHTElWNHNldnRuVHc?oc=5",
    "auto": true
   }
  ]

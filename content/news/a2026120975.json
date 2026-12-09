@@ -1,0 +1,21 @@
+{
+ "cat": "פינטק",
+ "d": "09.12.2026",
+ "eff": {
+  "SOFI": "-",
+  "HOOD": "±"
+ },
+ "impact": "סופי (SOFI) חשופה להכנסות ממלוות אישיות; רובינהוד (HOOD) נבחנת לצד הפיננסים הדיגיטליים.",
+ "k": 2026120975,
+ "macro": "הרגולציה על ריביות צרכניות עשויה להשפיע על מודלים של הלוואות דיגיטליות ועל המרווחים של הבנקים.",
+ "src": "Yahoo! Finance Canada",
+ "sum": "מוצע להגביל ריביות על כרטיסי אשראי ל-10%, ונבחנת השפעתו על סופי. מניית סופי עלתה ב-3.07% ל-13.08 דולר.",
+ "t": [
+  "SOFI",
+  "HOOD"
+ ],
+ "title": "האם הגבלות על ריביות כרטיסי אשראי ישנו את התזה למניית סופי?",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNamRyWDQxWG9ndlVKQjFoV1I1akkzaFVhU2xVWWl2UVVRaHBBZEFhbDNkNGRzYVZZdGEweVgzTFNXYnI3ODB6S283eHlLaV9YNjdSQlJZbENfVGF5cE52NUUtS25sbUtZWG9jeTRNOHVuQjQyaFNDNHhXakVvMU5vYU9R?oc=5",
+ "auto": true
+}
