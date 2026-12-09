@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T19:24+02:00",
+  "generated": "2026-12-09T20:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3048,
+    "input_tokens": 2981,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4116,
+    "output_tokens": 3860,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1855,
+    "input_tokens": 1343,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2404,
+    "output_tokens": 1483,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30784,
+    "input_tokens": 30560,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2632,
+    "output_tokens": 2310,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -73,8 +73,91 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 0,
+  "main_items": 4,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "תוכנה",
+   "d": "09.12.2026",
+   "eff": {
+    "MSFT": "+"
+   },
+   "impact": "מיקרוסופט (MSFT) — המלצה אנליטית חיובית שמחזקת את הציפייה לתרומת ה-AI לרווחיות החברה.",
+   "k": 2026121009,
+   "macro": "המשך הדיון בשאלת היקף ההשקעות בתשתיות AI ומידת התשואה להן בשוק הטכנולוגיה.",
+   "src": "Investing.com India",
+   "sum": "Tigress Financial העלתה את יעד המחיר של מיקרוסופט ל-710 דולר, בנימוק של צמיחה בתחום ה-AI. המניה נסחרה ב-476.88 דולר לאחר עלייה של 3.99% במסחר האחרון.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "Tigress Financial מעלה את יעד המחיר של מיקרוסופט ל-710 דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaGRVVkJBZnd2Z3o5UlhXZUVvUWUxSldmX2M1NXI2VGlPRjZCbXh1dWlweml3OUY3UHVucm1uZk1mRmlxcDNHZDh0SWQ5VEtxT3c5TXlvTVJENUU3Y3Bpekx5WVFxdkFmUFlTN0VsQUhZbTA2cFhGZ0MxRXhhSGR5RFNneGtYXzB1cVVxX1FpOWdjR3Z0OVpYcnVpWVBfaG14LWdRWmlwUnY4QVdFMFZzbHRScGVIOU5YbW04MlNTMGpDbXg1cjQzNGJ4VjRvWVMtWlQ0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "09.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום (AVGO) ומרוול (MRVL) — תלויות בהיקף הביקוש לשבבי AI ולקישוריות של מרכזי נתונים, ולכן הדוח והתחזית צפויים להשפיע על המניות.",
+   "k": 2026121010,
+   "macro": "הספקנות סביב הוצאות ההון של ספקי הענן הגדולים משפיעה על כלל מניות השבבים והתשתיות.",
+   "src": "CNBC",
+   "sum": "ברודקום (AVGO) צפויה לפרסם דוחות רבעון, בעוד המשקיעים בוול סטריט הופכים ספקניים יותר לגבי קצב בניית תשתיות הבינה המלאכותית. המניה נסחרה ב-312.04 דולר לאחר שינוי של 0.59%.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "ברודקום צפויה לדווח על רווחים בזמן ש-וול סטריט מתייחסת בספקנות גוברת לבניית תשתיות ה-AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3UnN2VTZLeXRBVkY1MG5lRkRxUndVcEhsNjF0cU4xU25zaXBvTnVzQ0VCcFNieGQ5NmtGM1NscXR6OWNxQ3g1N05EUXlhYjJVZjFpY2I0UDFzWmdRV1FDQTBfeTdGOS0xcUhxRUxjWlVVaUtyR1lWTHVSQ1hPeE3SAYQBQVVfeXFMTTVncmRXZ3lFNDdBQndEb1llNEJMaXVwMmpaem9TU2VlZjlnc2ZaNVRQQ1pvaU1SZEdhbnN5NzRjRGoyWFdCcHpRcEdqZnpzYzU5dS0yZE1mLUZHZjJkN2luOU5qUDltR08yMVVyU3BWc25JX2Q3SFpuWXlSS25DYWlfdmNx?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "09.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) — חשופות לאותם חששות בדבר היקף ההשקעה של לקוחות הענן בתשתיות AI.",
+   "k": 2026121011,
+   "macro": "הדאגה מקצב השקעות הענן של הפלטפורמות הגדולות מטילה צל על חברות הניאו-ענן.",
+   "src": "TIKR.com",
+   "sum": "מניית Applied Digital ירדה ב-16% במהלך השבוע בשל חששות מהיקף ההוצאות על תשתיות AI. בתיק, מניית נביוס (NBIS) נסחרה ב-92.54 דולר לאחר ירידה של 1.25%.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "Applied Digital ירדה ב-16% בשבוע על רקע חששות מהוצאות AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObmx3Vk5XQU9lcm94dF9TN3lUbDFnbWFtUnhqdXJEanphLWJES291SEFoaTZTRWhMb1RVTlZwV01qbjNxVExZNWhsTE1KdC1KajJWd05URVZiYXZrRDFycXp4cS1ycWppd3dISUxmZ1JFcExkYVRIS3l4aHRhelYxLVNoUnVlZzdMZGFVcl94andOTlVLMVN6VF9NOW13NEhrc0xtLVdEbzJOZDlmTVowSy1hdFZBcjQ5dFlF?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "MU": "-",
+    "SNDK": "-"
+   },
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) — התחזית החלשה למחירי DRAM עלולה להשפיע על רווחיות שתי החברות.",
+   "k": 2026121012,
+   "macro": "מחירי הזיכרון נמצאים במרכז הדיון לגבי שיא מחזור העלייה בתחום.",
+   "src": "TIKR.com",
+   "sum": "Bernstein וסוסייטה ז'נרל הורידו את דירוג מיקרון על רקע תחזית מוחלשת למחירי DRAM. מניית מיקרון נסחרה ב-665.15 דולר לאחר ירידה של 1.91%.",
+   "t": [
+    "MU",
+    "SNDK"
+   ],
+   "title": "Bernstein ו-SocGen מורידות את דירוג מיקרון על רקע תחזית DRAM מוחלשת",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSVFLeXRvN1dqbFZscExHVWNYOWI4U01rYnh1N3JuVnhZVUw2TklieHZYRzhxb04wcmRKVGhncTV5aUVCRTRUZVAxb2lueXdkd0JQWUZFVWtTSnAta01maGdaSktCMTFlMWdfOVI2QXU3NC12WkllNEltTjVtY09HNVhBbmF0dGc4Sy1zMjlMTlZzcTBub1BGOVBMb3B2Vzc3?oc=5",
+   "auto": true
+  }
+ ]
 }
