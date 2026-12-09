@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "09.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-"
+ },
+ "impact": "האישומים מעמידים את אנבידיה ואת שרשרת אספקת השבבים במוקד הביקורת הרגולטורית, בעוד מניות כמו TSM נחשפות להחמרת הפיקוח על יצוא לסין.",
+ "k": 2026120983,
+ "macro": "המתח הטכנולוגי בין ארה״ב לסין מתעצם וצפוי להמשיך להשפיע על מגבלות היצוא של שבבי AI.",
+ "src": "The Jerusalem Post",
+ "sum": "משרד המשפטים האמריקאי מאשים מנהל סיני בהסטת שבבי אנבידיה לסין דרך Megaspeed, והוא נטען כמי שעבד יחד עם החברה לשם כך. העניין מתפתח במקביל לחקירה נוספת שמתנהלת נגד אנבידיה.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "ארה״ב מאשימה עסקן סיני בהסטת שבבי אנבידיה לסין",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ZckpNTGNIMzNyUEVYcEZEcXc5cUZJb0s1NHY1eXlRYklIQS1aZm5YZ2piRnBtNm5PQWVfd012dnlnVUdmTmJXSWg2Y0diTTVHbmNjM3BnUC1UaEZPRHlF?oc=5",
+ "auto": true
+}
