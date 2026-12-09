@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T13:24+02:00",
+  "generated": "2026-12-09T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2903,
+    "input_tokens": 2997,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4035,
+    "output_tokens": 4109,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1105,
+    "input_tokens": 1358,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1118,
+    "output_tokens": 1588,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29866,
+    "input_tokens": 29839,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2418,
+    "output_tokens": 2496,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 317,
+  "items": 320,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -73,8 +73,74 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 0,
+  "main_items": 3,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "שבבים",
+   "d": "09.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "MU": "±",
+    "QCOM": "±",
+    "MRVL": "±"
+   },
+   "impact": "אנבידיה, ברודקום, מיקרון, קוואלקום ומרוול עשויות להיות מושפעות מהשינוי בהוצאות ההון ומהגבלות הייצוא לסין.",
+   "k": 2026120988,
+   "macro": "מתיחות הסחר בין ארה״ב לסין ממשיכה לעצב את שרשרת האספקה והביקוש בתעשיית השבבים הגלובלית.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מצביעים על כך שבקרות הייצוא של סין משנות את דפוסי ההוצאה על מפעלי שבבים, עם שלוש מניות שבבים אמריקאיות במוקד המעקב. ב-prices אין נתון מספרי ישיר על התגובה במניות אלו בעקבות הכתבה.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "MU",
+    "QCOM",
+    "MRVL"
+   ],
+   "title": "שבבי ארה״ב תחת לחץ: בקרות הייצוא של סין משנות את הוצאות ההון של מפעלי הייצור",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNHRlZ21hTG5PQ0pxaUNEakN6ODd3bnlWM0dIU2h3TUxqUzV4RkJOQkxOcXZlQWNlMkZwcGltRW9UeUhsNVk1Smo1LUttdS1aXy00aFFjZld2RHdFOHUyVjIyTHBzRkFvOFk2dFo0R1VyWnRaWEtLOGZxcUJRRnB3UExYd0RzblJwQ3FjblMxb0Q?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "09.12.2026",
+   "eff": {
+    "NVDA": "-"
+   },
+   "impact": "אנבידיה נמצאת במוקד הסיכון, והחשש מפגיעה בדירוג עלול להשפיע על עלות החוב ועל אמון המשקיעים.",
+   "k": 2026120989,
+   "macro": "בדיקות רגולטוריות והגבלות ייצוא על שבבי AI מעלות את רמת אי-הוודאות סביב החברה ומגזר השבבים.",
+   "src": "CNBC",
+   "sum": "דיווחים מעלים חשש שדירוג האשראי של אנבידיה עשוי להיפגע בעקבות השערורייה סביב מנכ״ל החברה ג׳נסן הואנג. ב-prices, מניית אנבידיה ירדה ב-0.77% ל-129.86 דולר.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "דירוג האשראי של אנבידיה בסיכון: השערורייה סביב ג׳נסן הואנג מתעמקת",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SOXJkUHB1Tlh3TmM5MTByZnA5QjVCbURQeGJPSXZ2amVWSmRKdmZaXzNaTWNHbjBRQTRxVFVCdmQyVGJyMGpKZ180b3kybDJKbm12YzBtN1BMSWVUOTR6QlBpdFBtcG9WQUFDX05sNjhXWjllRjB0bTln0gF_QVVfeXFMT3E1R3dhQ1JnSnA5cnJRWVlLbmwyMXVoU1Q0RW42bEhLVUZSRDhsUTRJcGx3VTg3dW9UUTZTUkhoTkhMY1RMMTJzUk5ibDNsbF9sbVlTVEx1Q1Vac3hNd1NjRkpXQnZtTGNrMlcxeGpHSm1ybVZLVWpLUFMzLWp1RQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "09.12.2026",
+   "eff": {
+    "HOOD": "+"
+   },
+   "impact": "רובינהוד מושפעת ממגוון מקורות הכנסה — כרטיס האשראי מהווה גידור מול תנודתיות הקריפטו.",
+   "k": 2026120990,
+   "macro": "הירידה בשוק הקריפטו מעלה את חשיבות הכנסות הבנקאות והתשלומים כבסיס יציב יותר לחברות הפינטק.",
+   "src": "Yahoo Finance",
+   "sum": "המנכ״ל ולד טנב הודיע שכרטיס רובינהוד עם תשואה של 3% חצה מיליון מחזיקים, בעוד שוק הקריפטו נמצא בירידה חדה. מניית רובינהוד נסחרה ב-69.38 דולר עם עלייה קלה של 0.42%.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "רובינהוד מדווחת על מיליון מחזיקי כרטיס בתוכנית 3%, בזמן שהקריפטו צונח",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUlZ5VW91RDJiMjQ5LWgtZGlTaFgzajQxRTB4Y3VJWi1sLWxmMmhoWHlBZ19ObDRJLUVlU3JjVmZhWG5mM1RYaGFBUk9teVRKU1R2UHJhb3NEQ1JHdUxjLU1XZk9QSnF3ckRodFgwcXRPb3J5SG44SnJadzQyNVpDVmJZR3psc2I5a2xDaHdoT1dnYU01M0pJTzhtd24xdw?oc=5",
+   "auto": true
+  }
+ ]
 }
