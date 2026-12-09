@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T16:24+02:00",
+  "generated": "2026-12-09T17:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3119,
+    "input_tokens": 2865,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3982,
+    "output_tokens": 3611,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2095,
+    "input_tokens": 1949,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2875,
+    "output_tokens": 2719,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 525,
+    "input_tokens": 532,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 157,
+    "output_tokens": 174,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 30330,
+    "input_tokens": 30617,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2168,
+    "output_tokens": 2278,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,7 +70,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 321,
+  "items": 333,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -89,131 +89,8 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 6,
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-"
-   },
-   "impact": "אנבידיה וטי-אס-אם-סי עלולות להיפגע מהגבלות נוספות על מכירות שבבי AI לסין.",
-   "k": 2026120997,
-   "macro": "המתח בין וושינגטון לבייג'ינג בתחום השבבים ממשיך להתעצם ומעצב את שרשרת האספקה הגלובלית.",
-   "src": "Yahoo Finance",
-   "sum": "חברי הקונגרס פועלים להחמרת בקרות הייצוא של שבבים לסין, על רקע הביקורת הגוברת על אנבידיה.",
-   "t": [
-    "NVDA",
-    "TSM"
-   ],
-   "title": "הקונגרס מתקדם להחמרת בקרות הייצוא של שבבים לסין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbXJBY2RXcDUzTGpsX2lHSnhtX1hlaVN4N0owZk1CZWt4SnNESG5aRTlSandUSXVHZlN6c1l3NGU2RHIzUTdldXF6ZVFOSTN1R3o5OHhIYUtBMU9YemJwRzNJallncWFCZlQ1MkwydzJpYWF2ZHprZ1N2ZlVqWE1WdWFPU2k1VHJRaWhsbTNBWnJpaUd3bEt6bldWM190dnhTM1BHb216b015eGt0YTVoMTlOZHRJelRYNThZb1ZOMl92ckhxZTE0SjBqS3l5ci1vNEVIRG5QYVNDZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "09.12.2026",
-   "eff": {
-    "MU": "±"
-   },
-   "impact": "SK Hynix, המרכיבה חלק מהמדד, מושפעת מההערכה המוחלשת לסקטור; הקשר לחשש מ-AI מעמיק את הזהירות.",
-   "k": 2026120998,
-   "macro": "הורדות היעדים בקוריאה מצביעות על חשש רחב יותר מהאטה במחזור הזיכרון מונע ה-AI.",
-   "src": "CNBC",
-   "sum": "סיטי הפחיתה משמעותית את יעד מדד הקוספי הקוריאני, שמרכיב מרכזי בו הם ענקיות שבבי הזיכרון, אך שומרת על פוטנציאל עלייה של יותר מ-40%.",
-   "t": [
-    "MU"
-   ],
-   "title": "סיטי הורידה בחדות את יעד הקוספי, אך עדיין רואה פוטנציאל עלייה של מעל 40%",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sX1NXTFlsRThnek13M18zeU5OYVZiN2h5RXRkZEZIb2I1UVZ5OTJpYTF5dTJsM3d0OHhJbm5WdF96dndJSUhkbkpJRTdaWWZWeS1IbFpVWGs4amI4U2FkdGVsRzk3VWk4WWtYcjZrT1I?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "09.12.2026",
-   "eff": {
-    "SNDK": "+",
-    "MU": "±"
-   },
-   "impact": "סנדיסק עשויה להרוויח מהמיצוב בתחום ה-inference; מיקרון ו-SK Hynix נבחנות לגבי תחרות מטכנולוגיה חדשה.",
-   "k": 2026120999,
-   "macro": "שוק הזיכרון עובר שינויים טכנולוגיים מהירים שמשפיעים על מיקום הספקים בשרשרת ה-AI.",
-   "src": "TIKR.com",
-   "sum": "מנכ\"ל Sandisk הציג זיכרון להסקת מסקנות (inference) שלטענתו צפוף פי 10 מ-HBM, ושאל אם זה מאיים על SK Hynix.",
-   "t": [
-    "SNDK",
-    "MU"
-   ],
-   "title": "מנכ״ל Sandisk מציג זיכרון להסקת מסקנות עם צפיפות גבוהה פי 10 מ-HBM",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNekJDUWhfTUY0U1l3SkxwaEUyS3BIYWp0NEUzanRUS0c4S29rNEdMaWRWWTVoenE3R21UOUFCRXZOajZaRm5tenJuazU0UDEtZDRsZlNaeFFpa0lIeHNRME1mX05QeGpiZVBEeE1Sdmo0dzhlbTJkb3F0Y2RyLVhRTHJZendibFlISXFpZmVNZE5LbVB5UWFKb1RrbW4wZDlMVWxmeUdoUjFsNnNjY2VPRU9CTXBMUWFOQWtIMXNoT3hHd1lsMmZsSm9COXBSVkFNbjNoN0N2SGZNSlF6UXhhblo2cVd1bXZmY0xKcw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "צרכני",
-   "d": "09.12.2026",
-   "eff": {
-    "TSM": "+"
-   },
-   "impact": "TSMC, כספקית שבבי אפל, עשויה להפיק תועלת יחסית מהמחזור; הפער בין הכנסה ליחידות מעיד על מחיר ממוצע גבוה יותר.",
-   "k": 2026121000,
-   "macro": "הביקוש לטלפונים הפרימיום מחזק את ההכנסות גם כשהנפח יורד, בתקופה של לחץ בשוק הצרכני.",
-   "src": "Yahoo Finance",
-   "sum": "הכנסות האייפון של אפל עלו ב-17%, למרות ירידה במספר היחידות שנשלחו.",
-   "t": [
-    "TSM"
-   ],
-   "title": "הכנסות האייפון של אפל זינקו ב-17% למרות ירידה במספר המכירות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNmllckE3aUJWdUhwNWdJUkJFb29FTkxSNWRURXE3RU1GbFd4Vk1mYW4zUGxWekw4Ny1DeVJnbnYxSW44YTBjNXA4OWRvRVk0TXo0ZzUzV1ZxVW1ROHhLcUptMFhNQm9xekk0anhqUndYR0xsS0xBRTBfNVo4Wjk4M1dndjFOQTh1YUk3S0MxSVV3ekFON1FKOEllVQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "09.12.2026",
-   "eff": {
-    "IBM": "+",
-    "AMZN": "+"
-   },
-   "impact": "IBM נהנית מהשותפות ומהביקוש לשירותי הצפנה פוסט-קוונטית; ל-AWS משמעות בהרחבת הפלטפורמה לארגונים.",
-   "k": 2026121001,
-   "macro": "הארגונים מכינים את עצמם לשינוי ההצפנה הנדרש בעידן הקוונטום, מה שמעניק תנופה לספקי אבטחה ותשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "IBM ו-AWS השיקו קבוצת טרנספורמציה חדשה שתסייע לארגונים להרחיב סוכני AI מוסמכים ולהתכונן לסיכוני מחשוב קוונטי. מניית IBM זינקה ב-6.76% ביום המסחר האחרון.",
-   "t": [
-    "IBM",
-    "AMZN"
-   ],
-   "title": "IBM ו-AWS משיקות קבוצת טרנספורמציה לסוכני AI מוסמכים ולהכנה לסיכוני קוונטום",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNb0pnTXBKREo3OS1EbnFQYmlSYURkai0ycUlaM0JCekV0THNLd1JQZndHZ0x4ME4tTW9aLUlnVWY1R25OZXBRTURzb3pyemMtTWE3eDdfMUdHMlVLZFFpdVJLYkYwbHdDdkhFTHJFSDRsWTB5WXZ6Vms0eVRPbzZQU1ZQcXFWY05TeHVoMVl5d0Fmb09HVi1zR1p1UWZ4aTBJ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "09.12.2026",
-   "eff": {
-    "SOFI": "-",
-    "HOOD": "±"
-   },
-   "impact": "סופי והוד (רובינהוד) רגישות לריבית: העלאה משפיעה על עלויות ההלוואות של סופי ועל מחזורי המסחר של רובינהוד.",
-   "k": 2026121002,
-   "macro": "המדיניות המוניטרית המהודקת נמשכת והשווקים ממתינים לאותות לגבי המסלול העתידי של הריבית.",
-   "src": "Reuters",
-   "sum": "הפד צפוי להכריז על העלאת ריבית לצד תחזיות מעודכנות לקובעי המדיניות, בהקשר של עליות ריבית שכבר נרשמו.",
-   "t": [
-    "SOFI",
-    "HOOD"
-   ],
-   "title": "הפד צפוי להכריז על העלאת ריבית ועל תחזיות מעודכנות לקובעי המדיניות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
