@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "09.12.2026",
+ "eff": {
+  "SOFI": "±"
+ },
+ "impact": "סופי (SOFI) חשופה ישירות לריבית, כחברה המציעה הלוואות אישיות ומשכנתאות; העלאה נוספת עשויה להשפיע על עלויות המימון ועל ביקוש ההלוואות שלה.",
+ "k": 2026121013,
+ "macro": "המשך מדיניות ההידוק של הפד מעלה לחץ על שוקי ההון ועל מניות הצמיחה בתיק.",
+ "src": "AP News",
+ "sum": "הפדרל ריזרב העלה את הריבית פה אחד ואותת על העלאות נוספות בהמשך. תשואות אגרות החוב של האוצר נסוגו בעקבות ההודעה.",
+ "t": [
+  "SOFI"
+ ],
+ "title": "הפד העלה ריבית פה אחד וזיהה הכוונה להעלאות נוספות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMHJGODlsSE4xOHZmVGRKVzEyODYxNTY1VmhhV2Z0ZDFOcGFDeGpxcnU1V0hEUmFESHViX0FFcjRjUDNKSlBPSlR1ZFctekFUcU5RS3IwZmZGdFlOeWNidC1BVFJTTVd4eEtPRm03WExzWWFMZkt6ZFRSWDhfUE1mMGtBTHRGNnlTaXhGZXVITEVVcnZfT2NVTzZNX0F2UQ?oc=5",
+ "auto": true
+}
