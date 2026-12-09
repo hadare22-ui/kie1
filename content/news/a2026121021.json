@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "09.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "NVDA": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) – סיכון רגולטורי ותדמיתי; אנבידיה (NVDA) וגוגל (GOOG) עשויות להיות מושפעות מהדיון הרגולטורי סביב מודלי AI מתקדמים.",
+ "k": 2026121021,
+ "macro": "הדיון הרגולטורי סביב בטיחות AI מתעצם בארה״ב ובאירופה, מה שעלול להשפיע על קצב הפיתוח והפריסה.",
+ "src": "YNET",
+ "sum": "נשיא מיקרוסופט, בראד סמית', הזהיר כי הבינה המלאכותית חומקת משליטה אנושית, וקרא לחובת בדיקות בטיחות למודלים מתקדמים. מניית מיקרוסופט נסחרת בירידה של 3.98%.",
+ "t": [
+  "MSFT",
+  "NVDA",
+  "GOOG"
+ ],
+ "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GVjlncWN5TXNOQUYwUXBmWTdEVFNCdmNwRER2bTN5TldkWnM1dG94T1Z2Y3lwSGQ2OHlQZ05fZmt5UXpKQ1JWOHRmRW5LOFU2ZVRHZmluYXdJOS1vUUxEb0hyTFBkNWVxSWc?oc=5",
+ "auto": true
+}

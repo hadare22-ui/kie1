@@ -1,0 +1,19 @@
+{
+ "cat": "אבטחת סייבר",
+ "d": "09.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) – סיכון תדמיתי ורגולטורי, ועלויות תיקון ואבטחה.",
+ "k": 2026121017,
+ "macro": "ההתגברות על איומי סייבר מעלה את חשיבות האבטחה הארגונית בשוק התוכנה והענן.",
+ "src": "Reuters",
+ "sum": "הרשויות בבריטניה הזהירו מניצול פעיל של פגם אבטחה קריטי בתוכנה של מיקרוסופט. מניית החברה נסחרת בירידה של 3.98% במסחר.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "בריטניה מזהירה משימוש פעיל בפגם קריטי בתוכנה של מיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMHpsYjdMMm1KSGplUmtKUUZ6a2JkeUkzSWM4b3Y1UXBlU3hKcDQwOWRKazFxNTh5WWpCb05IU2cxaDQ5VGcxOU9YSkRNN09NWjVQU1h2MkFmQ1NydkZYejcxb3dFS0xBM0hOM19qTGFHb0hVLVFQM0hHQ0E2S1FWZTd6WDJLTmFyXzlOeHgwSXd0NkZwS29wZ19YZlRnSlRvdzNrcXdn?oc=5",
+ "auto": true
+}

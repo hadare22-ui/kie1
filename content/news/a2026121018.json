@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "09.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "קורוויב (CRWV) – נהנית מההמלצה החיובית לאחר ירידות חדות באחרונה; נביוס (NBIS) מושפעת מאותה תזה של ביקוש ענן AI.",
+ "k": 2026121018,
+ "macro": "סנטימנט הזהירות סביב הוצאות ה-AI ממשיך להשפיע על מניות תשתיות הענן.",
+ "src": "Yahoo Finance",
+ "sum": "Canaccord פתחה בסיקור של CoreWeave בהמלצת קנייה וטענה שמשקיעים צריכים 'להיכנס להנחות שהפחד יצר'. המניה עלתה ב-3% ונסחרת כעת ב-46.94 דולר (+4.61% ביום).",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "Canaccord פתחה בהמלצת קנייה ל-CoreWeave; המניה עולה ב-3%",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUXQ0dmFtemdub0EyUS1LSk14S1JhYkU4WmFGUkJDQjRtRDk1cHplWFVHVDZXQ1FVTnJ2cWNjN0t1d2xOZ3ItZnpxYjNhV1J5WU50T3AxMlNFVWVORmxENGlZdmIxUVBxOFFqZ1VrdXJPa0dUUWw3T3huOGRtNExmNHE4dVFvaVZaVUYzSWQ5SmhxZVFOZGFGZXNVWlRXQkFn?oc=5",
+ "auto": true
+}

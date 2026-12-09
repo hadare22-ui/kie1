@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T23:24+02:00",
+  "generated": "2026-12-09T23:35+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2861,
+    "input_tokens": 2600,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3776,
+    "output_tokens": 3527,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 527,
+    "input_tokens": 2626,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 211,
+    "output_tokens": 3799,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 566,
+    "input_tokens": 2647,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 230,
+    "output_tokens": 3832,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 31545,
+    "input_tokens": 700,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2447,
+    "output_tokens": 486,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 29918,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2405,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,7 +86,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 334,
+  "items": 332,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -87,10 +103,141 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 4
+   "NWMD": 3
   },
-  "main_items": 0,
+  "main_items": 6,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "אבטחת סייבר",
+   "d": "09.12.2026",
+   "eff": {
+    "MSFT": "-"
+   },
+   "impact": "מיקרוסופט (MSFT) – סיכון תדמיתי ורגולטורי, ועלויות תיקון ואבטחה.",
+   "k": 2026121017,
+   "macro": "ההתגברות על איומי סייבר מעלה את חשיבות האבטחה הארגונית בשוק התוכנה והענן.",
+   "src": "Reuters",
+   "sum": "הרשויות בבריטניה הזהירו מניצול פעיל של פגם אבטחה קריטי בתוכנה של מיקרוסופט. מניית החברה נסחרת בירידה של 3.98% במסחר.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "בריטניה מזהירה משימוש פעיל בפגם קריטי בתוכנה של מיקרוסופט",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMHpsYjdMMm1KSGplUmtKUUZ6a2JkeUkzSWM4b3Y1UXBlU3hKcDQwOWRKazFxNTh5WWpCb05IU2cxaDQ5VGcxOU9YSkRNN09NWjVQU1h2MkFmQ1NydkZYejcxb3dFS0xBM0hOM19qTGFHb0hVLVFQM0hHQ0E2S1FWZTd6WDJLTmFyXzlOeHgwSXd0NkZwS29wZ19YZlRnSlRvdzNrcXdn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "09.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "קורוויב (CRWV) – נהנית מההמלצה החיובית לאחר ירידות חדות באחרונה; נביוס (NBIS) מושפעת מאותה תזה של ביקוש ענן AI.",
+   "k": 2026121018,
+   "macro": "סנטימנט הזהירות סביב הוצאות ה-AI ממשיך להשפיע על מניות תשתיות הענן.",
+   "src": "Yahoo Finance",
+   "sum": "Canaccord פתחה בסיקור של CoreWeave בהמלצת קנייה וטענה שמשקיעים צריכים 'להיכנס להנחות שהפחד יצר'. המניה עלתה ב-3% ונסחרת כעת ב-46.94 דולר (+4.61% ביום).",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "Canaccord פתחה בהמלצת קנייה ל-CoreWeave; המניה עולה ב-3%",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUXQ0dmFtemdub0EyUS1LSk14S1JhYkU4WmFGUkJDQjRtRDk1cHplWFVHVDZXQ1FVTnJ2cWNjN0t1d2xOZ3ItZnpxYjNhV1J5WU50T3AxMlNFVWVORmxENGlZdmIxUVBxOFFqZ1VrdXJPa0dUUWw3T3huOGRtNExmNHE4dVFvaVZaVUYzSWQ5SmhxZVFOZGFGZXNVWlRXQkFn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "09.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "TSM": "+",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום (AVGO) – המשך צמיחה בשבבי AI; TSMC (TSM) מושפעת כספקית ייצור לשבבי AI; קוואלקום (QCOM) ומרוול (MRVL) נמצאות בתחרות חלקית בתחום הקישוריות.",
+   "k": 2026121019,
+   "macro": "הביקוש לתשתיות AI ממשיך להיות מנוע הצמיחה המרכזי בסקטור השבבים.",
+   "src": "Reuters",
+   "sum": "ברודקום עקפה את תחזיות הרווחים וההכנסות לרבעון וחזתה הכנסות לרבעון הראשון מעל ההערכות, בשל ביקוש חזק לשבבי AI. המניה עלתה ב-1.39% ל-316.37 דולר.",
+   "t": [
+    "AVGO",
+    "TSM",
+    "MRVL"
+   ],
+   "title": "ברודקום חוזה הכנסות לרבעון הראשון מעל הערכות, בשל ביקוש לבינה מלאכותית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMW5fSF8xNjdVcFVUTUFKbEhHbUNTNnRWRXNxR3F1NTk4SllBd2Z0T05WMlhPTVMzNDhNNXBQSzVER3hNTXhQNEc3aGpNQjhIRjlwR3BvSFNpLXJ1c1JYc2ZfSGxDU2Q4VnZBUk1pcDBiRXE1c1drSEM5UFhabmRKRDB6YW9ld1VtdUd0T2RWeWxBVWZDcm16M042MGhRWWZSR1Fwc3Z1V1VxdEV5YmFzVA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "SNDK": "-",
+    "MU": "±",
+    "000660": "-"
+   },
+   "impact": "סנדיסק (SNDK) ומיקרון (MU) – חשיפה ישירה למחירי הזיכרון; אס-קיי הייניקס (000660) מושפעת מאותה מגמה בשוק הזיכרון.",
+   "k": 2026121020,
+   "macro": "שינוי במחירי DRAM ו-NAND משפיע על רווחיות יצרניות הזיכרון ועל תחזיות המגזר.",
+   "src": "ביזפורטל",
+   "sum": "ברנשטיין הזהירה משיא קרוב במחירי הזיכרון, ומניות הזיכרון ירדו בחדות. סנדיסק צנחה ב-12% במסחר לפי הדיווחים, בעוד מיקרון נסחרת כעת ב-739.08 דולר (+11.11% ביום).",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBtcWY4T1lnX281cEtGdTlQVmtRaVVGM084ak9HOG5QdnVOYnc0VkJfUE1PMDU2WjVGRUszR3pLTmd4QjJrMUszOXpnTENmNG9ydjZaR19XQWg0Y3I4dHN1WkpJWlNRNl9UTW1fUHdvYXk?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "09.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "NVDA": "±",
+    "GOOG": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) – סיכון רגולטורי ותדמיתי; אנבידיה (NVDA) וגוגל (GOOG) עשויות להיות מושפעות מהדיון הרגולטורי סביב מודלי AI מתקדמים.",
+   "k": 2026121021,
+   "macro": "הדיון הרגולטורי סביב בטיחות AI מתעצם בארה״ב ובאירופה, מה שעלול להשפיע על קצב הפיתוח והפריסה.",
+   "src": "YNET",
+   "sum": "נשיא מיקרוסופט, בראד סמית', הזהיר כי הבינה המלאכותית חומקת משליטה אנושית, וקרא לחובת בדיקות בטיחות למודלים מתקדמים. מניית מיקרוסופט נסחרת בירידה של 3.98%.",
+   "t": [
+    "MSFT",
+    "NVDA",
+    "GOOG"
+   ],
+   "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GVjlncWN5TXNOQUYwUXBmWTdEVFNCdmNwRER2bTN5TldkWnM1dG94T1Z2Y3lwSGQ2OHlQZ05fZmt5UXpKQ1JWOHRmRW5LOFU2ZVRHZmluYXdJOS1vUUxEb0hyTFBkNWVxSWc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "09.12.2026",
+   "eff": {
+    "CEG": "±",
+    "BE": "±"
+   },
+   "impact": "קונסטליישן אנרג׳י (CEG) ובלום אנרג׳י (BE) – חשיפה לביקוש לחשמל ממרכזי נתונים ולתשתיות אנרגיה לענן.",
+   "k": 2026121022,
+   "macro": "הביקוש הגובר לחשמל ממרכזי נתונים ממשיך להיות נושא מרכזי בסקטור האנרגיה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית Constellation Energy (CEG) ירדה ב-10.3% מאז דוח הרווחים האחרון, ונסחרת כיום ב-242.32 דולר (+0.92% ביום). בלום אנרג׳י (BE) נסחרת ב-193.59 דולר.",
+   "t": [
+    "CEG",
+    "BE"
+   ],
+   "title": "Constellation Energy ירדה ב-10.3% מאז דוח הרווחים האחרון",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaE8wOUlodmVKbnBBMi04bGhvNTFUejdjVVk3X1IyT3ozS0NhcU9ycFBRUnZIMUlIRUotWnVVdC1YY05vNUNMVTA3ZENkbGItX2JIclhCSksxMWpJbnBDWU1SdjhvQjV5VEpKR0V5TnhHdjRqeVJpQTBNVmJwOGpfSTlLb2NmS3RGYjhnd05GeFFSUHdYRTN4WXlUNUdVZ09PTE03M3NPRWdFQQ?oc=5",
+   "auto": true
+  }
+ ]
 }

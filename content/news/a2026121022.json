@@ -1,0 +1,21 @@
+{
+ "cat": "אנרגיה",
+ "d": "09.12.2026",
+ "eff": {
+  "CEG": "±",
+  "BE": "±"
+ },
+ "impact": "קונסטליישן אנרג׳י (CEG) ובלום אנרג׳י (BE) – חשיפה לביקוש לחשמל ממרכזי נתונים ולתשתיות אנרגיה לענן.",
+ "k": 2026121022,
+ "macro": "הביקוש הגובר לחשמל ממרכזי נתונים ממשיך להיות נושא מרכזי בסקטור האנרגיה.",
+ "src": "Yahoo Finance",
+ "sum": "מניית Constellation Energy (CEG) ירדה ב-10.3% מאז דוח הרווחים האחרון, ונסחרת כיום ב-242.32 דולר (+0.92% ביום). בלום אנרג׳י (BE) נסחרת ב-193.59 דולר.",
+ "t": [
+  "CEG",
+  "BE"
+ ],
+ "title": "Constellation Energy ירדה ב-10.3% מאז דוח הרווחים האחרון",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaE8wOUlodmVKbnBBMi04bGhvNTFUejdjVVk3X1IyT3ozS0NhcU9ycFBRUnZIMUlIRUotWnVVdC1YY05vNUNMVTA3ZENkbGItX2JIclhCSksxMWpJbnBDWU1SdjhvQjV5VEpKR0V5TnhHdjRqeVJpQTBNVmJwOGpfSTlLb2NmS3RGYjhnd05GeFFSUHdYRTN4WXlUNUdVZ09PTE03M3NPRWdFQQ?oc=5",
+ "auto": true
+}
