@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "09.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "MSFT": "±"
+ },
+ "impact": "נביוס (NBIS) ו-קורוויב (CRWV) חשופות לאותו מגמה של הרחבה מוגבלת בהוצאה על תשתיות AI; מיקרוסופט (MSFT) תלויה בחלקה בהסכמי ענן עם נביוס.",
+ "k": 2026120964,
+ "macro": "שוק ענני ה-AI הניאו נמצא בתהליך של בחינה מחדש של קצב ההשקעות, בעקבות עלויות מימון גבוהות וחשש מהאטה.",
+ "src": "Yahoo Finance",
+ "sum": "מניית נביוס איבדה כ-61% מערכה בשלושת החודשים האחרונים, בעקבות ירידה בתחזיות להוצאות על ענני ניאו. המניה נסחרת כיום סביב 92.54 דולר לאחר תנודתיות חדה.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "MSFT"
+ ],
+ "title": "מניית נביוס צנחה ב-61% בשלושה חודשים: לקנות, להחזיק או למכור?",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPenA5SWNkU3V1b0tLUG9JclNwSXhGQ2xxaE9kSXQ4cXlmMTJIWVI4Wmh4eVFQZUlNM1E5NlpuaXlSbkNXOVQ3aFl1djljOVVrUzVVRGdRQ0hoNTVqenBCYURLZnNnOHlvV1IxUm12UElTX2hoYUw0MXppdHFISG1ZQzZQcmxkMTkyUldWRVVmZGhSeW12?oc=5",
+ "auto": true
+}

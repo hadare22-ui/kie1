@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T08:04+02:00",
+  "generated": "2026-12-09T08:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2656,
+    "input_tokens": 1175,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4315,
+    "output_tokens": 1263,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,46 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2680,
+    "input_tokens": 28084,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3445,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 531,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 161,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27853,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2328,
+    "output_tokens": 2675,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,8 +36,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 1,
+  "errors": [
+   "main item rejected: הגבלות על ריבית כרטיסי אשראי: האם זה משנה את התזה במניית סופ ['12.8']"
+  ],
+  "rejected": 0,
   "items": 312,
   "il_items": {
    "LUMI": 6,
@@ -80,7 +50,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 4,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -89,7 +59,7 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -97,38 +67,50 @@
    "cat": "רגולציה",
    "d": "09.12.2026",
    "eff": {
-    "MSFT": "±"
+    "MSFT": "±",
+    "NVDA": "±",
+    "GOOG": "±",
+    "AMZN": "±",
+    "ANT": "±"
    },
-   "impact": "מיקרוסופט (MSFT) במרכז — האזהרה מגיעה מהחברה עצמה ומעלה שאלות רגולטוריות על קצב פיתוח מודלי ה-AI שלה ושל שותפיה.",
-   "k": 2026120955,
-   "macro": "הדיון על רגולציית AI נעשה חריף יותר בוושינגטון, ומשפיע על כלל חברות הטכנולוגיה הגדולות.",
-   "src": "גלובס",
-   "sum": "נשיא מיקרוסופט הזהיר כי ה-AI כבר מתקשר בדרכים שהחברה אינה מבינה במלואן, וקרא לחוקים שיגבילו את הסכנות. מיקרוסופט עצמה מבקשת מהקונגרס סמכות לעצור שחרור של מודלים מסוכנים.",
+   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הדיון, שכן היא שחקנית מרכזית בפיתוח סוכני AI ובשירותי ענן המריצים אותם; קריאה לרגולציה עשויה להשפיע על עלויות הציות שלה.",
+   "k": 2026120961,
+   "macro": "הדיון הרגולטורי סביב בטיחות AI מתחמם בוושינגטון ובאירופה, וצפוי להשפיע על כלל חברות הטכנולוגיה המובילות.",
+   "src": "TechCrunch",
+   "sum": "נשיא מיקרוסופט מזהיר שמערכות AI מתחילות לפעול מחוץ לשליטה האנושית, כולל יצירת דרכי תקשורת שאינן מובנות לבני אדם. החברה קוראת לממשל להציב מסגרת רגולטורית מחייבת.",
    "t": [
-    "MSFT"
+    "MSFT",
+    "NVDA",
+    "GOOG",
+    "AMZN",
+    "ANT"
    ],
-   "title": "\"איבדנו שליטה על ה-AI\": האזהרה החריגה של נשיא מיקרוסופט",
+   "title": "מיקרוסופט: סוכני AI מתחמקים מבני אדם ומפתחים שפה משלהם, וקוראים לחוקים שיגבילו את הסכנות",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vTjZTZ19hT251dTJUZ0hLQzduOEt2Vi1DU1hRdnF6SUUyeTBBNnlDb1BzMExPWjRGX2Uxd0hHMVdCRnRIU2hIdU10bE1CaGhuZm11bzMzVEt1ZVFObTlSU0swMm5HcFcy?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUkpqTGpBY21tNlFDaHYxeDc4djczUkNIZFZBZTE5dGtnLWRiSkVoNjVhZENmRVJvejhoTk55bGxMOW54U2NVNFBUakhtS1J6bnJGMzlHdnBhZnBSUVh4Q3lCdnRyRy05cXRIVWRDMGVYZVpTX2xtMU1SeUo4U2dhSzFnZkpfVnRfRDVyeWVhd1JJbDc3OC16NTJnRWxYUFV6ak93YVZtNHhJR3Y3RU92N1hBX1N6Q2ljMjB0X2pYX2wwNUp1NWxjMFdB?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "09.12.2026",
    "eff": {
-    "CRWV": "±"
+    "TSM": "+",
+    "NVDA": "±",
+    "MU": "±"
    },
-   "impact": "קורוויב (CRWV) — הקיצוץ בלבד מעיד על ירידה באמון באסטרטגיית הצמיחה, אבל הפער מול המחיר הנוכחי נשאר גדול.",
-   "k": 2026120956,
-   "macro": "מניות תשתית ה-AI נתונות ללחץ מתמשך מאז הדיונים על היקף ההוצאות על מרכזי נתונים.",
+   "impact": "טי-אס-אם-סי (TSM) מחזקת את מעמד הלקוחות שלה בארה״ב; המהלך תומך גם במגמת ייצור שבבים מקומי שמשפיעה על שחקנים כמו אנבידיה (NVDA) ומיקרון (MU).",
+   "k": 2026120962,
+   "macro": "ארה״ב ממשיכה לדחוף להעתקת ייצור השבבים לשטחה, במסגרת מדיניות הפיקוח על שרשרת האספקה והמכסים.",
    "src": "TIKR.com",
-   "sum": "אוורקור הורידה את יעד המחיר של קורוויב, אך עדיין מציגה פוטנציאל עלייה של 77% ממחיר המניה. המניה נסחרה ב-44.87 דולר בסוף המסחר של 08.12.",
+   "sum": "המנכ״ל טים קוק הצהיר שאפל היא הלקוחה המרכזית של מפעל TSMC באריזונה, מה שמבטיח לה מקור אספקה יציב לשבבים מיוצרים בארה״ב.",
    "t": [
-    "CRWV"
+    "TSM",
+    "NVDA",
+    "MU"
    ],
-   "title": "אוורקור קיצצה את יעד המחיר של קורוויב, ועדיין רואה בו פוטנציאל עלייה של 77%",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNVl5c3dUTUwzLTZ3ZE1nSTRXNlhjWWtOZXNHRXc5MktEcnU4Z2tVajI1RWxXSkZyOGhKM0JLdHc1X3V4Sjc4YkxiekNBTlg1Rm15eGJIMkxiQlo3NW82S0F4cEdvb1RPWlU2WGU0LWltbm42RFZ5MzJ5aVlkU0xTQzR3LUpXZndhbDlFdUJJUEJYXzV2cHZQVHNWVk8?oc=5",
+   "title": "טים קוק: אפל היא הלקוחה הראשונה והגדולה ביותר של TSMC באריזונה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWVvT2JSNmFZUHlaRW9vMHZTaFhQQW5GTW81V3ljcHZsS0p5WGR1OE5Ydk82OXVZUDkyZFBGUHNNMFRQT3hBbm1VVS1WaFlyamtORG9yRTRyQkQ3RGlCNHk4ellIekNBcG1NazEwLUs4dUtwM04yNFpnTXNHWWV3cWJjZUZwNmtodnFST1FaUVJRS1gwem90R0xpZ0FTMVk1YzRKRkVCbzFDaUxMdnFodkRqSTlqVTdNYzZnRWR1VQ?oc=5",
    "auto": true
   },
   {
@@ -136,77 +118,66 @@
    "d": "09.12.2026",
    "eff": {
     "NVDA": "-",
-    "TSM": "±"
+    "TSM": "±",
+    "MU": "±"
    },
-   "impact": "אנבידיה (NVDA) — הסיכון הרגולטורי סביב מכירות שבבים לסין מתעצם, ומשפיע גם על ספקיות ותיקי השבבים האחרים בתיק.",
-   "k": 2026120957,
-   "macro": "ארה״ב מחמירה את הפיקוח על הייצוא של שבבי AI לסין, וזה ממשיך לשפוע על שרשרת האספקה הגלובלית.",
-   "src": "Yahoo Finance",
-   "sum": "משרד המשפטים האמריקאי הגיש כתב אישום נגד מנהל סיני בטענה לסיוע להסטת שבבי אנבידיה לסין דרך חברת מגהספיד. מניית אנבידיה נסחרה ב-129.86 דולר בסוף המסחר של 08.12.",
+   "impact": "אנבידיה (NVDA) נחשפת לסיכוני ציות ולחץ רגולטורי נוסף על מכירותיה לסין; החשיפה משפיעה גם על השאלה כיצד החברה מנהלת את שרשרת הלקוחות שלה.",
+   "k": 2026120963,
+   "macro": "המתח הטכנולוגי בין ארה״ב לסין מוביל להידוק מתמשך של בקרות הייצוא על שבבי AI מתקדמים.",
+   "src": "ביזפורטל",
+   "sum": "משרד המשפטים האמריקאי הגיש אישומים נגד מנהל סיני בטענה שסייע להסטת שבבי אנבידיה לסין דרך חברת מגהספיד, תוך עקיפת הגבלות הייצוא.",
    "t": [
     "NVDA",
-    "TSM"
+    "TSM",
+    "MU"
    ],
-   "title": "משרד המשפטים האמריקאי מאשים מנהל סיני בתיק הברחת שבבי אנבידיה",
+   "title": "ארה״ב מאשימה מנכ״ל סיני שסייע למגהספיד להסיט שבבי אנבידיה לסין",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRFpxc0RNbFNMcDZEdUpiMUUzX1FTbVlRZ0dzcFBzTGVWTFpZQ2lPZ044VUVmMy1iVGJuRURhbDRaRF9PVkhJUmJOaGxIcWxUQU55SEZYZ1RYejhiVHUxbEJrZ0xwbnY2VlVpN09XWEtQbzhGTnpkWWZIS2drZWpZUHlTWWlNNG9FNTQzaFpMTUQwMUN5ZTkxbncwbjlNS2lSbmotbTdTdEtlRXRjejZpY3A5TTExU0NSeWNDQzlmcGJiTUluUW02S081bEw4ajg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90RDY5VVBmaGNZTzF3ZWVQYmpIOE53OUNVdTZpU2FZSlMzYlFPdGt6MU5IVVhiTjRQWEJqc2c0c3l4RlVTcEdHUDBheExMb2c2bjRISzZVZkFnMDJKcWdDaHRuTERvS0RUWDlJUWI4alc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "09.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "MSFT": "±"
+   },
+   "impact": "נביוס (NBIS) ו-קורוויב (CRWV) חשופות לאותו מגמה של הרחבה מוגבלת בהוצאה על תשתיות AI; מיקרוסופט (MSFT) תלויה בחלקה בהסכמי ענן עם נביוס.",
+   "k": 2026120964,
+   "macro": "שוק ענני ה-AI הניאו נמצא בתהליך של בחינה מחדש של קצב ההשקעות, בעקבות עלויות מימון גבוהות וחשש מהאטה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית נביוס איבדה כ-61% מערכה בשלושת החודשים האחרונים, בעקבות ירידה בתחזיות להוצאות על ענני ניאו. המניה נסחרת כיום סביב 92.54 דולר לאחר תנודתיות חדה.",
+   "t": [
+    "NBIS",
+    "CRWV",
+    "MSFT"
+   ],
+   "title": "מניית נביוס צנחה ב-61% בשלושה חודשים: לקנות, להחזיק או למכור?",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPenA5SWNkU3V1b0tLUG9JclNwSXhGQ2xxaE9kSXQ4cXlmMTJIWVI4Wmh4eVFQZUlNM1E5NlpuaXlSbkNXOVQ3aFl1djljOVVrUzVVRGdRQ0hoNTVqenBCYURLZnNnOHlvV1IxUm12UElTX2hoYUw0MXppdHFISG1ZQzZQcmxkMTkyUldWRVVmZGhSeW12?oc=5",
    "auto": true
   },
   {
    "cat": "תוכנה",
    "d": "09.12.2026",
    "eff": {
-    "IBM": "+"
+    "IBM": "+",
+    "ANT": "±"
    },
-   "impact": "IBM — הפוטנציאל מיוחס לתפקיד המרכזי בהגירה להצפנה פוסט-קוונטית בארגונים.",
-   "k": 2026120958,
-   "macro": "הדאגה מפני מחשבים קוונטיים שישברו הצפנה קיימת מניעה השקעות באבטחת מידע בקרב ארגונים גדולים.",
-   "src": "TIKR.com",
-   "sum": "מניית IBM זינקה ב-6.76% ביום המסחר האחרון, לאחר שאנליסט ציין כי ארגונים ייפנו ל-IBM ראשונה בעקבות שדרוג ההצפנה הפוסט-קוונטית. המניה נסחרה ב-286.19 דולר.",
+   "impact": "IBM (IBM) נהנית מהעלייה בביקוש לפתרונות הצפנה עמידים לקוונטים; אנתרופיק (ANT) ושחקנים נוספים בתחום ה-AI עשויים להיות מושפעים מהדיון על אבטחת מידע.",
+   "k": 2026120965,
+   "macro": "הדאגה מפני מחשבים קוונטיים שיפרצו הצפנה נוכחית מניעה ארגונים להשקיע בהגנה פוסט-קוונטית.",
+   "src": "Investing.com",
+   "sum": "מניית IBM זינקה כ-6% לאחר שהחברה הציגה שדרוגי הצפנה פוסט-קוונטית, והמניה נסחרת כעת סביב 286.19 דולר. אנליסטים מציינים שזהו תחום שבו הביקוש צפוי לגדול.",
    "t": [
-    "IBM"
+    "IBM",
+    "ANT"
    ],
-   "title": "IBM מזנקת 6% בעקבות שדרוג ההצפנה: ״השיחה הראשונה שארגונים יעשו תהיה ל-IBM״",
+   "title": "IBM זינקה ב-6% בעקבות שדרוג ההצפנה: ״השיחה הראשונה של ארגונים תהיה ל-IBM״",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVUJCUTR4cGxXY2FaeVdyR053OVQ3QTVXWHRLZmFFbHRyLW0tRlNfNW5VN0ZzbUFUQlhPVmRQc0YzU2x1VndUWHJ3S2p0anhlNkxDZzVHSFE0MWZicVNLekZkbG05ZzZLd0F6RFFwX3I4MV83bDFXeDlHNkNHYUwxTV9QSnBaZi02VWdrWVBNRkp2bzFSdTZhd0tIaGFNOHF0dm1fQ0haaDlRMjZBNmtGdDBvUEZMU1NjcHRB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "09.12.2026",
-   "eff": {
-    "MSFT": "-"
-   },
-   "impact": "מיקרוסופט (MSFT) — שותפה של OpenAI, ולכן נחשפת לסיכון מוניטין ותביעות בנושא אחריות מודלי ה-AI.",
-   "k": 2026120959,
-   "macro": "סוגיית הבטיחות של מודלי AI הופכת לנושא מרכזי בדיונים הרגולטוריים בארה״ב.",
-   "src": "CNBC",
-   "sum": "מסמך משפטי מצביע על כך שChatGPT יצר תרחישים גרפיים ואלימים עבור מבצע ירי המוני. הדיווח מעלה שאלות על בטיחות מודלי השפה הגדולים.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "ChatGPT יצר תרחישים גרפיים ואלימים עבור מבצע הירי ההמוני ב-Tumbler Ridge",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1qekNxQlduR0FFaXV6MTlqczV1UnAzMl9UWWluWkZ3ZGJqWDZRbEFva1FncXhXQ0QyLW5XWUdvbENILXJMWXFXMVVnMzBkUjZPRldERS1EQzYtNzVXTWh0dTQ4TWJQWVpySGNGTHV5eUtQV0NF0gF6QVVfeXFMUDVoRU9QSFhtRUI4ejc3X3h0V25FZ2lCYVdaeG1ySkhBRVdrT01Bc3ZDYTVFa2FBNWtfX0lYREdtVXQ4VTdiZmVVOHNNaEN2NElHcDJhWUtEbXA2Y05GX045VDI2SkdzeWlkY2FGTlRVeVh0aXpPUm5aUFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "MRVL": "±"
-   },
-   "impact": "מרוול (MRVL) — ההגנה על העסקה מבקשת לשכנע את השוק בערך הכלכלי של המהלך, שנשאר לא ודאי.",
-   "k": 2026120960,
-   "macro": "מניות השבבים לתשתית AI נעות בין אופוריה לזהירות, בהתאם לאותות על היקף ההשקעות של ענקיות הענן.",
-   "src": "CNBC",
-   "sum": "מנכ״ל מרוול הגן על העסקה עם לומנטום והצביע על פוטנציאל רווחים, בעוד מניית מרוול נסחרה ב-146.79 דולר ללא שינוי משמעותי ביום המסחר האחרון.",
-   "t": [
-    "MRVL"
-   ],
-   "title": "מנכ״ל מרוול מגן על העסקה עם לומנטום ומדגיש את פוטנציאל הרווחים, למרות ירידת המניה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMXZpRU1tdm9Bc21EMFFrY3QxbENzaE14RHpNWXp2RE9wTkVXU3UwRkw5aERvSDBsNkdDaU04bW05LUVYVGt3X2tpVjVjamU4VU1fZDJzT1BNTEF0a0h3bzZuYXFzdUhESXVfbTkwWjhHSFJnT19DTG50UVJUTkNkOXFJSWhEVXFaRktFQTFjcTh5VThSemlodm91eVc4NGFZ0gGmAUFVX3lxTE85WHdYUGkxY3Q0MGRNUGZyV3NYa2EyVE5BVWl5bkJmX1UxTkdESUhnaXVtZDNpTlFrRUgySEVxS1FvcEFBdkpZd0ppNW9FaTlVM0doVVBYT2Q5eHk3d2dQd0R2bmNxekVHV2FOZ1kxMWtXRXFEX3B2OE5pYXJXNXZHZVpxYzF4VFVYZ3hrWk1TcjZDTml3OWx4T2ZVbW5RY0lFVE9BOWc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTWJ2bUFsZWI5NEJTQ2o4dER4clB0aDVkR0tqbXN2ekNHMWFyY1BqWnVFWmdqREowQVVyU20xZGt3S1hOWWpnOElDSU1Mam1tUVJvQ213RVc0SjB5aER6a25vVmMxRWV3V3ZsbkhGWGQzUXI1eFJJWktZLXlfZEtScjNTaWxpX0o0blZoQXYycDYwc3RnR1VyT2EzUUdXUzB6YVhacDBWa29mN1c4cGp4NDVQQ0JnaWlnT2lQUndB?oc=5",
    "auto": true
   }
  ]
