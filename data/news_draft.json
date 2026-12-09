@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T09:24+02:00",
+  "generated": "2026-12-09T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1192,
+    "input_tokens": 2871,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1487,
+    "output_tokens": 4001,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28977,
+    "input_tokens": 949,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2164,
+    "output_tokens": 951,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 898,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 797,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 29230,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2128,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,15 +70,15 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 314,
+  "items": 311,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
    "FIBI": 3,
-   "HARL": 2,
-   "PHOE": 0,
+   "HARL": 3,
+   "PHOE": 1,
    "CLIS": 6,
    "MGDL": 4,
    "TASE": 2,
@@ -57,134 +89,107 @@
    "AZRG": 0,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
-   "d": "09.12.2026",
-   "eff": {
-    "CRWV": "±",
-    "NBIS": "±",
-    "BE": "±"
-   },
-   "impact": "קורוויב (CRWV) נמצאת במרכז הדיון; נביוס (NBIS) וביל אנרג׳י (BE) נחשפות לאותו נושא של מימון הקמת מרכזי נתונים.",
-   "k": 2026120971,
-   "macro": "ההשקעות בתשתיות AI ממשיכות להיות תלויות בשוקי ההון והאשראי, והשוק בוחן את עלות המימון.",
-   "src": "Yahoo Finance",
-   "sum": "קורוויב מקדמת מהלך מימון בהיקף של 9.5 מיליארד דולר לצורך מימון צבר ההזמנות שלה. המניה ירדה ב-0.80% ל-44.87 דולר.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "BE"
-   ],
-   "title": "קורוויב מגייסת מימון של 9.5 מיליארד דולר — האם זה מרגיע את חששות המימון?",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORHVLam40VHZDd3R0MVY1WEUyU01RN3owaVpBZlhjRHo5cFlPMDJib3lmUGlhT0dDempOa2hUOFNJS0p0RXV3eV9WSVN4RThRTmhWajFwcnZWb2FiNXRyTmlOS0dDWE1kRkdKWDM1bUFyS0hhZ1VRSWItZzItTkxyenM1REhXc0daa0F6TGdEOUEwOV9uLWRfakJn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "09.12.2026",
-   "eff": {
-    "CRWV": "±"
-   },
-   "impact": "קורוויב (CRWV) — עניין מוסדי מוגבר; השפעה עקיפה על מניות ה-AI החשופות לענן הניאו.",
-   "k": 2026120972,
-   "macro": "זרימת ההון המוסדי למניות תשתית ה-AI נבחנת לצד חששות מהאטה בהוצאות הענן.",
-   "src": "Yahoo Finance",
-   "sum": "גורם מסחר מוערך הגדיל את אחזקותיו במניית קורוויב לאחר הימור ראשון שלא צלח. המניה נסחרת סביב 44.87 דולר.",
-   "t": [
-    "CRWV"
-   ],
-   "title": "חברת מסחר סודית מגדילה אחזקה במניית קורוויב לאחר הימור ראשון שנכשל",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPazV6cjRzai1EZTBES3RieklVZGdCTEVlOEY1R0hBRGhmVmRqNWVGaUZjblBMbmUwLUhFdFdZMUpQZVQ4cURxUW0zRlRGVnh6QjdKV1ZxdUFXR0FpTXJsdVNhN2FzRjFhZkhwOGZOVHB2Wk1mMG9vRHlPMjVkbGxnMURseG9IcC16MW9MZmZZMFYzdnJJcGtGSHowWUkyUGxF?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "09.12.2026",
    "eff": {
-    "MRVL": "+"
+    "AVGO": "+"
    },
-   "impact": "מרוול (MRVL) נהנית מהרחבת מוצרי הקישוריות; קרדו (לא בתיק) נפגעה — השפעה על התחרות בקישוריות ל-AI.",
-   "k": 2026120973,
-   "macro": "תחרות בתשתיות הקישוריות של מרכזי נתונים מתגברת ככל שהביקוש ל-AI גדל.",
+   "impact": "ברודקום (AVGO) נהנית מהדגשת פוטנציאל הצמיחה בתחום שבבי ה-AI והרשתות, ויש לה משקל מרכזי בתיק.",
+   "k": 2026120977,
+   "macro": "השוק ממשיך לתמחר את תשתיות הבינה המלאכותית כמנוע הצמיחה המרכזי של חברות הטכנולוגיה הגדולות.",
    "src": "Yahoo Finance",
-   "sum": "מרוול השיקה כבלי AEC שמציגה כ״טווח הארוך ביותר בתעשייה״, ומניית קרדו ירדה בכ-6%. מרוול נסחרת ב-146.79 דולר.",
+   "sum": "אנליסטית Cantor העניקה לברודקום יעד מחיר של 600 דולר, תוך שהיא מצביעה על זרז נסתר שעשוי לתמוך בעלייה. המניה נסחרת כיום סביב 312 דולר.",
    "t": [
-    "MRVL"
+    "AVGO"
    ],
-   "title": "קרדו צונחת ב-6% לאחר השקת כבלים מתחרים של מרוול",
+   "title": "Cantor מעריכה 600 דולר לברודקום והזרז שמאחוריו",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQblJ6YnFiTnktMlNNbVpXWGNNYVhzQlFOdERSMVpoNldySU1qZm5CNG5RQzhCM3pNVDBjVm1iUzA3cnlsb2dTdEc1blRIb25yWGpfRmktSmhNWGplM2Q4RUF6azhFcGs3T3AxRGtzRGt3WlJKRy16aHdBVU10bDk3eGYxekpWUDhscHJiakJ1SkxPSHBHeTYwRkx6RQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbTB1RzdGXzN5emNnU3V1VktDR0llSFRKOWoxMTJMMVFKVXZNVWE4Qk1lRHVKSm9tZjdqaXpXVEtwaXVQeXlsUjFaWEE3d3F3d3hNdFQtZWcyNDh3UTZINGlNemUtR1M3dV8tSzdsZkUxdTVaWTR2T1NMVjVBRnByWjlPbUR4TTZSdUpHa0hkVGhQTUtEQmw3dXM0c0M?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "ענן",
    "d": "09.12.2026",
    "eff": {
-    "MU": "+",
-    "000660": "+",
-    "SNDK": "+"
+    "NBIS": "+"
    },
-   "impact": "מיקרון (MU), SK Hynix (000660) ו-Sandisk (SNDK) נהנות מעליית מחירי הזיכרון, אך חלק מהמשקיעים מודאגים משיא מחירים מוקדם.",
-   "k": 2026120974,
-   "macro": "מחזור הזיכרון ל-AI מביא לעליות מחירים בשוק הזיכרון, עם שאלות לגבי קיימות המגמה.",
+   "impact": "נביוס (NBIS) נהנית משותפות אסטרטגית שמרחיבה את נוכחותה בשוק שירותי ה-AI לארגונים.",
+   "k": 2026120978,
+   "macro": "הביקוש הארגוני לפתרונות הפקת AI מאובטחים ממשיך לגדול, במקביל לתחרות הגוברת בשוק הענן הניאו.",
    "src": "Yahoo Finance",
-   "sum": "סמסונג העלתה את עלויות ה-DRAM, בהמשך למגמת עליות המחירים בשוק הזיכרון. מיקרון נסחרת ב-665.15 דולר לאחר ירידה של 1.91%.",
+   "sum": "Cloudflare ונביוס הודיעו על שיתוף פעולה שמטרתו לפשט ולאבטח את הפקת מודלי ה-AI בקרב ארגונים. המניה של נביוס נסחרת סביב 92.54 דולר.",
    "t": [
-    "MU",
-    "000660",
-    "SNDK"
+    "NBIS"
    ],
-   "title": "סמסונג מעלה את עלויות ה-DRAM כשהעלאות מחירי הזיכרון ממשיכות",
+   "title": "Cloudflare ונביוס משתפות פעולה לפישוט ואבטחה של הפקת AI לארגונים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdUVCc2MxQ045eUQ3LVR5TENOeU4zS2taS043a01wcXAyYjhJOWZpNkp3WGR5c3N0ZWVhcDFzdEhHNFJVMlRjZmVaZF9tZHFsbnhlSnZwS2cyS2dWdU45ZkFRak91dktNTmlGcTVRTV9xMUkwb3BIYnhYV21YLTVuNmhNR2JLX0F4LTQ4Y2lNUzI0VXVseDJtZA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSDEzSzhVRDZsNms5eUxLcWw0UlhlQnN3dE03V1A4eVdLSVpjX0VHVGlUZk1Eb0V1R2dMYkZhT2duUEVhMkNtLWRLYUVWTG5PaFhyZGJIXy1xLTB0S0prVWNhSTkwLXB0SHRQdHdOZko5S28zenI5UDhYM00zYnlvbldSYXp5YXREWmh6ZXFlbVVKNi1kMXBIOFFwY3ROaWNOY3hya05ucUQ?oc=5",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "אנרגיה",
    "d": "09.12.2026",
    "eff": {
-    "SOFI": "-",
-    "HOOD": "±"
+    "BE": "-",
+    "CRWV": "-",
+    "NBIS": "±"
    },
-   "impact": "סופי (SOFI) חשופה להכנסות ממלוות אישיות; רובינהוד (HOOD) נבחנת לצד הפיננסים הדיגיטליים.",
-   "k": 2026120975,
-   "macro": "הרגולציה על ריביות צרכניות עשויה להשפיע על מודלים של הלוואות דיגיטליות ועל המרווחים של הבנקים.",
-   "src": "Yahoo! Finance Canada",
-   "sum": "מוצע להגביל ריביות על כרטיסי אשראי ל-10%, ונבחנת השפעתו על סופי. מניית סופי עלתה ב-3.07% ל-13.08 דולר.",
+   "impact": "בלום אנרג'י (BE) ונביוס וקורוויב (CRWV) חשופות לחששות מהמימון של פרויקטי מרכזי הנתונים.",
+   "k": 2026120979,
+   "macro": "שאלות המימון סביב תשתיות ה-AI מעלות זהירות בשוק ומשפיעות על חברות הקשורות לאנרגיה ולענן.",
+   "src": "TIKR.com",
+   "sum": "לפי הדיווח, חלק ממלווי אורקל בוחנים מכירה של חלקים מהלוואות למרכזי נתונים בהיקף 18 מיליארד דולר, והדבר הוביל לירידה של 7% במניית בלום אנרג'י.",
    "t": [
-    "SOFI",
-    "HOOD"
+    "BE",
+    "CRWV",
+    "NBIS"
    ],
-   "title": "האם הגבלות על ריביות כרטיסי אשראי ישנו את התזה למניית סופי?",
+   "title": "בלום אנרג'י צונחת ב-7% כשמלווי אורקל מבקשים למכור חלקים מהלוואות מרכזי נתונים בהיקף 18 מיליארד דולר",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNamRyWDQxWG9ndlVKQjFoV1I1akkzaFVhU2xVWWl2UVVRaHBBZEFhbDNkNGRzYVZZdGEweVgzTFNXYnI3ODB6S283eHlLaV9YNjdSQlJZbENfVGF5cE52NUUtS25sbUtZWG9jeTRNOHVuQjQyaFNDNHhXakVvMU5vYU9R?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcDdCbzVQNmY2VFJneVpCcEo1M1BmTnJEeE9TSUVGVVpDS2xaV0xONlVmN3h4WnNjZWJWWVVyLUt1UDVCN0NwY0VBNlNHN2M5bXY5b3VqZm83b2RmZ0NFOTdJRVU4VGZTR25jRDVKcGltSGtfd2cwNWpnbXNkM0lEeTVNLUI5STRCdG1vTFU5WkhsS3BoUFNzalQ4QTJLS3Y5TFpoTkdFdHV4QU0xVTVWMlI4WEhVUzNka0tGdkRn?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "תשתיות",
    "d": "09.12.2026",
    "eff": {
-    "AMZN": "-",
-    "MSFT": "-"
+    "VRT": "+"
    },
-   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) — סיכוני ציות ועלויות רגולטוריות באירופה.",
-   "k": 2026120976,
-   "macro": "הרגולציה הדיגיטלית האירופית ממשיכה להתרחב ומשפיעה על ענקיות הענן.",
-   "src": "CNBC",
-   "sum": "האיחוד האירופי מהדק את הרגולציה על שירותי הענן של אמזון ומיקרוסופט. מניית אמזון עלתה ב-1.63% ל-259.43 דולר ומיקרוסופט ב-3.99% ל-476.88 דולר.",
+   "impact": "ורטיב (VRT), המתמחה בתשתיות קירור וחשמל למרכזי נתונים, נהנית מאותו מגמת ביקוש.",
+   "k": 2026120980,
+   "macro": "הוצאות התשתית סביב מרכזי הנתונים ממשיכות להתרחב ומזינות ענפי תשתית רחבים.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "חברת EMCOR דיווחה על זינוק של 130% במכירות המערכות המכניות שלה למרכזי נתונים, בדגש על הביקוש הגובר לתשתיות AI.",
    "t": [
-    "AMZN",
-    "MSFT"
+    "VRT"
    ],
-   "title": "אמזון ומיקרוסופט מתבקשות לציית לכללי שומר הסף של האיחוד האירופי",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE41dFBoX0hoeWNfSGttX0tWNUZtZloxZ09wamN5SVE4cG9WYmo1bzJLa2R5WU1fNmZNeFVhWGJXblRsZXRXdVBPT3RPOFRqQ1d2aTF1YUFKN0NyS2R6ejg4b3FhbE9ONHY4SC1nZDZkNDAtdE9y0gF6QVVfeXFMTnlYd0YxSnBfeW5CZzdNWEpLM0QtOFYzYm9fV0hNa21JbnZ4VUNPa0k2MmVQak1CalE4amkwWDlRQ3dtVlF4VTE0VW56a2ZjdXdtX0hMcmYxZGZKcEtnaEpudV94ZDNYRWo3Q1QtWUVHTElWNHNldnRuVHc?oc=5",
+   "title": "מכירות המערכות המכניות של EMCOR במרכזי נתונים זינקו ב-130%",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWWY1Qk56UklIdTZra1RzMFNKQmtPcnNBZzJQNWpJVHo1MF9NZFNKQzB5NFplWlJWTEEzUFZlYTVjTnBUdHp0M0RxcXhINS1hLUl3d1NYdk0wdXlkZ1hoaXVqcW9LbTFqOEVqaklWcTlmUWFETktvOFJybFJCcmhPMkNaWUxvS21oci1iQw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "09.12.2026",
+   "eff": {
+    "BE": "±"
+   },
+   "impact": "בלום אנרג'י (BE) עשויה להיות מושפעת מתנודתיות בשוקי האנרגיה ומעלויות הדלק.",
+   "k": 2026120981,
+   "macro": "שוקי האנרגיה העולמיים נותרו רגישים להיצע, לביקוש ולמזג האוויר באירופה ובאסיה.",
+   "src": "Yahoo Finance",
+   "sum": "מלאי הגז באירופה נסוג, מה שמותיר את היבשת חשופה יותר לתנודתיות במחירי הגז הנוזלי (LNG).",
+   "t": [
+    "BE"
+   ],
+   "title": "נסיגה במלאי הגז באירופה מותירה את היבשת חשופה למחירי LNG",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOTVNZlpkWVNXSzFYd0p0VEpxMVJiVG4xR1hQa2NOeUxyc0Y5QjU5dXVCZFNoaUtETkZ0QW5TNnlNV21JVHI5cU9zRDdWS3RaOVJWSEdxZzVRLUZiNXFFX0ZxRUNHc0NqUTZJSTFOY240cTMwLXAtLUxRY0lqLXZZZ2hwbW81Z3B5bTZTYjBMSQ?oc=5",
    "auto": true
   }
  ]
