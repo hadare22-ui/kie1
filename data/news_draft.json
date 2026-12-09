@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-08T23:35+02:00",
+  "generated": "2026-12-09T07:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2484,
+    "input_tokens": 3146,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3569,
+    "output_tokens": 4291,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,78 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 32271,
+    "input_tokens": 3012,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2716,
+    "output_tokens": 3940,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2773,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4135,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1722,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2419,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 528,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 28212,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2273,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,8 +101,8 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items": 319,
+  "rejected": 1,
+  "items": 317,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -55,121 +119,111 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 2
+   "NWMD": 0
   },
   "main_items": 5,
-  "pruned": []
+  "pruned": [
+   "n2026112899.json"
+  ]
  },
  "main": [
   {
-   "cat": "ענן",
-   "d": "08.12.2026",
+   "cat": "תוכנה",
+   "d": "09.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "±",
-    "BE": "+"
+    "MSFT": "±"
    },
-   "impact": "קורוויב (CRWV) נהנית מביטחון מימוני, אך השוק עדיין שואל אם המימון הכבד מכביד על הרווחיות. נביוס (NBIS) וביל אנרג'י (BE) מושפעות מאותו נרטיב של תשתיות AI.",
-   "k": 2026120921,
-   "macro": "הביקוש לתשתיות מחשוב AI ממשיך לדחוף חברות ענן ניאו לגייס הון בהיקפים גבוהים, בזמן שהמשקיעים בוחנים את עלות המימון מול הצמיחה.",
-   "src": "ביזפורטל",
-   "sum": "קורוויב הודיעה על חבילת מימון בהיקף 9.5 מיליארד דולר שנועדה לגבות את צבר ההזמנות שלה עד 2027. המניה נסחרה ב-44.87 דולר, בירידה של 0.80% ביום האחרון.",
+   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הדיון בשל החשיפה הגדולה שלה ל-OpenAI ולמודלי ה-AI שלה.",
+   "k": 2026120950,
+   "macro": "הדיון הרגולטורי סביב בטיחות בינה מלאכותית מתחזק, ומעלה את הסיכוי לרגולציה מחמירה יותר על מפתחי מודלים.",
+   "src": "וואלה",
+   "sum": "נשיא מיקרוסופט ברד סמית אמר שיכולות ה-AI הקדימו את הבטיחות, ותיאר מסגרת חדשה להתמודדות עם הסיכונים. המניה עלתה ב-3.99% ביום האחרון.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "BE"
+    "MSFT"
    ],
-   "title": "קורוויב מבטיחה מימון לצבר ההזמנות עד 2027 בחבילה של 9.5 מיליארד דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JMXVaMXpINmVOeHY3UjNRcXE4dWFTNWVyTTBFWi1XMG9JekU2cHRHWDdqRkY4YkdFeUdzVE5OR0hScWxiWkxyYXpZd1RGR0xlRUpyOC1jaWFiWVg0cjU3WVJKLXBZV3NnamlDNjY5UXo?oc=5",
+   "title": "מיקרוסופט מזהירה: ה-AI כבר מתקשר בדרכים שאיננו מבינים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9SUWRvZnpGUnhDMmNPSUFOYWNyZVc1eWVrT29yTVZqM3RGQV9DWDVRT0w5NXduSE5kZGdnZmg1dHRHalJSWnlfR3FXeDJ1UTIwdVNQYmJUOXFRSURB?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
-   "d": "08.12.2026",
+   "cat": "AI",
+   "d": "09.12.2026",
    "eff": {
-    "IBM": "+",
-    "ANT": "±",
-    "MSFT": "±"
+    "ANT": "±"
    },
-   "impact": "IBM מרוויחה מהביקוש הצפוי לשדרוג אבטחה ארגוני. לאנתרופיק (ANT) ולמיקרוסופט (MSFT) יש חשיפה עקיפה לנושא ההצפנה והאבטחה בבינה מלאכותית.",
-   "k": 2026120922,
-   "macro": "האיומים הקוונטיים על הצפנה הופכים לנושא ניהולי דחוף, והארגונים מתחילים לתכנן מעבר לתקני הצפנה חדשים.",
-   "src": "TIKR.com",
-   "sum": "מניית IBM זינקה ב-6.76% ונסחרה ב-286.19 דולר, לאחר שאנליסט הדגיש את מעמדה בשדרוג ההצפנה הפוסט-קוונטי. החברה מארחת סדרת אירועים לארגונים בנושא זה.",
+   "impact": "אנתרופיק (ANT) עצמה נסחרת בבורסה, ומציבה שאלה על השווי שבשוק לחברות AI צעירות.",
+   "k": 2026120951,
+   "macro": "מאמצי הממשל האמריקאי לשלוט בפיתוח מודלי AI מעלים את רמת אי-הוודאות הרגולטורית בתחום כולו.",
+   "src": "Yahoo Finance",
+   "sum": "אסטרטג צופה שמניית אנתרופיק, שזינקה לאחר ההנפקה, עשויה להתקרב לתקרת שווי. החברה מתמודדת גם עם דיווחים על הגבלת שימוש ב-Claude בשיטות לפריצת הצפנה.",
    "t": [
-    "IBM",
+    "ANT"
+   ],
+   "title": "מדוע מניית אנתרופיק עשויה להגיע ל\"תקרת שווי\" לאחר העליות שלאחר ההנפקה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQeEVWTHdZOHNjSmdMMlRlbHpmakxQSWtmeG1iSVBpZVA2ZlhHS2NnZkdrYWFWWkUyVFdpWTRoam1kRFJBRkJRejVFcFVIVlpSZTdtQ05sQ0JFNGFXZTBMM3p3THRqNzVYSjAwVW51MVZGaXF0V1BpRkJtcjRGR1RRNXJmczROcU1VaEh1Nl8tUW9JaFpOVkY0TENUZEtrQXpzWGd5MFZ0MkhBWncyZFZfeHFzNVN3YXZVZ3BENUFuaEN2NHRvS3J5WktFUF96NXhoX1JxT3lNd1Nua28?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "09.12.2026",
+   "eff": {
+    "ANT": "-",
+    "MSFT": "-"
+   },
+   "impact": "אנתרופיק (ANT) ומיקרוסופט (MSFT) נחשפות להחמרה באבטחת המודלים ולדרישות ציות נוספות.",
+   "k": 2026120952,
+   "macro": "AI הופך לנושא ביטחוני מרכזי, והממשל מגביר את הפיקוח על פיתוח ושימוש במודלים מתקדמים.",
+   "src": "ביזפורטל",
+   "sum": "סוכנות הביטחון האמריקאית NSA הזהירה כי שירותי מודיעין זרים מנסים לגשת למודלים של חברות AI. אנתרופיק מנעה במקביל שימוש ב-Claude לפריצת הצפנה.",
+   "t": [
     "ANT",
     "MSFT"
    ],
-   "title": "מניית IBM זינקה ב-6% בעקבות שדרוג ההצפנה: \"השיחה הראשונה שארגונים יעשו תהיה ל-IBM\"",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNNS1tZ0RnazUxeHIwMWtCWk8yNHJfMFByd3RpUEliZWhXVjFxYmx3Nkd4TlpxcFRXb2w3dHJqNTlCc04wWjA1SnN4OXVkTlpNZFh6d1JHSTJGN1VqUHhGcDVpUThQNFRRcDRVcUlRSjFQN3NPVUlmV2UxWjNoT2Q4aGhYZTdHNFpRdzY5d1lSODRhaXVnQTRYOVpySkNvM1FNRkNXNVVrNl9nOFZnd21qYnBqN1hJNGtPb3BXUGRQNnFjLVhienpiNE8xcFRXUzY2Q2RnNWFQRThISHp1RG5EbmhNZTZJdVhNNGh2OTlxYThrQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "08.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "ANT": "-",
-    "NVDA": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) עומדת במרכז הדיון הרגולטורי על בטיחות AI. אנתרופיק (ANT) ואנבידיה (NVDA) עשויות להיות מושפעות מהחשש מרגולציה מוגברת.",
-   "k": 2026120923,
-   "macro": "הדיון הציבורי והרגולטורי על מודלי AI מתקדמים מתחזק, וממשלות שוקלות מסגרות בטיחות מחייבות.",
-   "src": "כלכליסט",
-   "sum": "ברד סמית, נשיא מיקרוסופט, הזהיר כי יכולות הבינה המלאכותית הקדימו את מנגנוני הבטיחות. מניית מיקרוסופט נסחרה ב-476.88 דולר, בעלייה של 3.99%.",
-   "t": [
-    "MSFT",
-    "ANT",
-    "NVDA"
-   ],
-   "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
+   "title": "ה-NSA מזהירה ששירותי מודיעין זרים מנסים להשיג את המודלים של חברות ה-AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92a0tqbjQ0RkYzeldVZW5jTHM3VE96dXJmVWw0MGs4MGRzX19QbWJwTWxoUUlwWDRWVlZZclBGaG5Db1ljSzkzc3F1bUMybWhDbmhaXzhHbEp5dENEN3MxMHJ3SU1XNmZtaHlYVw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sZXRGVW5qVEdYSHZORjJaczE4MGcwUnlHMFpnZU5pc1hjMHA0MVllVTJ6WXNMdUo0MndWX1lsV3hpenNiSkRoa1MyRld1ODhyamdNM3d2V2tGMUZSZnlWVHZCRHNzYWlzcUt4VEJxWEg?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
-   "d": "08.12.2026",
+   "d": "09.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
+    "AMZN": "+",
+    "MSFT": "-"
    },
-   "impact": "קורוויב (CRWV) נמצאת תחת לחץ ביקורתי בנוגע לכלכלת היחידה שלה. נביוס (NBIS) חשופה לאותו נרטיב של ענני ניאו.",
-   "k": 2026120924,
-   "macro": "השוק בוחן מחדש את הכלכלה של חברות תשתית AI, לנוכח עלויות ההון והצורך בהכנסות מוכחות.",
-   "src": "TIKR.com",
-   "sum": "המשקיע ג'ים צ'נוס טען כי קורוויב מוציאה כ-4 דולר כדי להוסיף דולר אחד של הכנסה, וכי הלוואות זולות יותר אינן פותרות בעיה זו. המניה נסחרה ב-44.87 דולר.",
+   "impact": "אמזון (AMZN) נהנית מהערכה חיובית לפלח הענן שלה, בעוד מיקרוסופט (MSFT) מתמודדת עם תחרות מוגברת.",
+   "k": 2026120953,
+   "macro": "תחרות הענן בין ההיפרסקיילרים הופכת למרכזית בחלוקת הרווחים של גל ה-AI.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "דויטשה בנק מעריך ש-AWS של אמזון משתקמת ומחזירה את יתרונה בתחום הבינה המלאכותית, לאחר תקופה של פיגור יחסי.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "AMZN",
+    "MSFT"
    ],
-   "title": "ג'ים צ'נוס: קורוויב מוציאה \"כ-4 דולר\" כדי להוסיף דולר הכנסה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQWlQ0VHEzM09Xd242c1ZlSDh4Qmc5bmNPd2tXWmNWVkhSQXZQU2hiaHJHai1iRVIyb05DSl91c2hMVmpHZWhxQUJCSkRROC1kZjY3M1JXWkRGM3ZieXpQak0yVGNka1ByLXdLdHlfaEIyU2xmRVh0dEpSYUM3ZjJndUJvOWtjRkk1ZzZrU1U3S3JCY2VkRmFCWDhfdkpUWTJvb3VDMDZVXzlWcmJDdTg5ZnctTk9sV1JkaDZ3RUc3YjNrT3hBMjNqREFqY093cWtNbzZlRlBld2RIWnJ4SkQyaDh2dnotYVl4RXZ2ZUZONDc5YlZPWnI4OQ?oc=5",
+   "title": "Deutsche Bank: AWS מחזירה לעצמה את היתרון שלה בתחום ה-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPM1VrYmdrOVRZeGUzVU40cUt4RUk0UUhUSUdmbVhmMjlLOVJocEttRmFSV0xvRUd0Rmw3bUdRY18xWVR6M1ZTY2NCRWVNdzV0aWJyX3Y3aU9mdG1sRkVOdmJhX3Y4UU15NzZGSy1lX3NvaHVpeklBZ0NTVENrVUlsYkZZVllCcVBrNm5N?oc=5",
    "auto": true
   },
   {
-   "cat": "פינטק",
-   "d": "08.12.2026",
+   "cat": "שבבים",
+   "d": "09.12.2026",
    "eff": {
-    "HOOD": "+",
-    "SOFI": "+"
+    "NVDA": "-"
    },
-   "impact": "רובינהוד (HOOD) עשויה להרוויח מהרחבת שעות המסחר ומהגברת הפעילות. סופי (SOFI) חשופה לאותה מגמת פלטפורמות מסחר דיגיטליות.",
-   "k": 2026120925,
-   "macro": "הרחבת שעות המסחר בוול סטריט מציינת שינוי מבני בשוק ההון, עם השלכות על נפח המסחר ופלטפורמות הברוקראז'.",
-   "src": "TIKR.com",
-   "sum": "סקוט גלוויי טען כי סוחרים שפעילים בשעות הלילה אינם משקיעים ממש, ושיום המסחר המורחב של 23 שעות בוול סטריט משרת את רובינהוד. מניית רובינהוד נסחרה ב-69.38 דולר, בעלייה קלה של 0.42%.",
+   "impact": "אנבידיה (NVDA) עלולה לספוג לחץ נוסף בשל חשש להסטת השבבים שלה לסין.",
+   "k": 2026120954,
+   "macro": "הרגולציה על ייצוא שבבים מחמירה, והמתח הגיאופוליטי בין ארה״ב לסין משפיע על שרשרת האספקה של מוליכים למחצה.",
+   "src": "CNBC",
+   "sum": "על פי דיווחים, מנהלים של חברת Megaspeed קשורים לסוכנות ריגול סינית, בזמן שארה״ב הגישה אישומים בהסטת שבבים. אנבידיה מעורבת בפרשה דרך תביעות על מכירות לסין.",
    "t": [
-    "HOOD",
-    "SOFI"
+    "NVDA"
    ],
-   "title": "סקוט גלוויי: סוחרי השעה 2 לפנות בוקר \"לא משקיעים\"; יום המסחר של 23 שעות בוול סטריט חדשות טובות לרובינהוד",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPU2VSX3NSczU1T3lvbHRwOGJMYy1wUDVJVGxIejc2b1FoRlQ4MDBUekVFME40YlRPQXlkenhrUkdVTEczeWZ6LXh6emJxN1pnQjc0YnJoSF8zRDZkVjNNREpUWW5sQzZvTTJ4a1JhTWo1NXloc0UtZWJ1ZGFCbktRQkc4cUw4OXJwY3N3Y1N0eFdFSzZ6RjI3c3hXZkFnTDcyeHhTellHRnFBcUdjcnZpay1kbHFjSUJYMnFqMTR3YW5JbEpXdGh5ZzN3?oc=5",
+   "title": "מנהלים של Megaspeed מקושרים לסוכנות ריגול סינית, ארה״ב מגישה אישומים בהסטת שבבים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRm9teFZOMko3MlJtSm5ZZFp6b3JISmVhTGxOLUVEWkp3X01mdmxfaVU1QmJvZm1HXzZzLWhKWlRja0RtVG1Xck1fTDY3U3d1WmYzT2swOExtR3Nrb3ZNLVJVRWR1VjA3UEdoRk92N050ZXpGV0EySEZZNFJaNFNUM1p6NHDSAYoBQVVfeXFMT05iSDRoYWlCbk1qQjExQWliMmJLeWVQaGdSUGN2U2pZcjkwb2VxTDBCT2xXamNRNUhwRG81Q0dUa0s5V05nUTE3eHZLdHpvT0VyUUJxdlAwTHRoMGpSTU91ajZJYVRtcWZ6SnZSUTNMNThjTGlKc282ak1LaW16RXlUcGtPQ3RqNFV3?oc=5",
    "auto": true
   }
  ]

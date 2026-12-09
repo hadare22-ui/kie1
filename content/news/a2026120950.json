@@ -1,0 +1,19 @@
+{
+ "cat": "תוכנה",
+ "d": "09.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) נמצאת במרכז הדיון בשל החשיפה הגדולה שלה ל-OpenAI ולמודלי ה-AI שלה.",
+ "k": 2026120950,
+ "macro": "הדיון הרגולטורי סביב בטיחות בינה מלאכותית מתחזק, ומעלה את הסיכוי לרגולציה מחמירה יותר על מפתחי מודלים.",
+ "src": "וואלה",
+ "sum": "נשיא מיקרוסופט ברד סמית אמר שיכולות ה-AI הקדימו את הבטיחות, ותיאר מסגרת חדשה להתמודדות עם הסיכונים. המניה עלתה ב-3.99% ביום האחרון.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "מיקרוסופט מזהירה: ה-AI כבר מתקשר בדרכים שאיננו מבינים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9SUWRvZnpGUnhDMmNPSUFOYWNyZVc1eWVrT29yTVZqM3RGQV9DWDVRT0w5NXduSE5kZGdnZmg1dHRHalJSWnlfR3FXeDJ1UTIwdVNQYmJUOXFRSURB?oc=5",
+ "auto": true
+}

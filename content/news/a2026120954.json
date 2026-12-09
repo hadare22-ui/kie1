@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "09.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) עלולה לספוג לחץ נוסף בשל חשש להסטת השבבים שלה לסין.",
+ "k": 2026120954,
+ "macro": "הרגולציה על ייצוא שבבים מחמירה, והמתח הגיאופוליטי בין ארה״ב לסין משפיע על שרשרת האספקה של מוליכים למחצה.",
+ "src": "CNBC",
+ "sum": "על פי דיווחים, מנהלים של חברת Megaspeed קשורים לסוכנות ריגול סינית, בזמן שארה״ב הגישה אישומים בהסטת שבבים. אנבידיה מעורבת בפרשה דרך תביעות על מכירות לסין.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "מנהלים של Megaspeed מקושרים לסוכנות ריגול סינית, ארה״ב מגישה אישומים בהסטת שבבים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRm9teFZOMko3MlJtSm5ZZFp6b3JISmVhTGxOLUVEWkp3X01mdmxfaVU1QmJvZm1HXzZzLWhKWlRja0RtVG1Xck1fTDY3U3d1WmYzT2swOExtR3Nrb3ZNLVJVRWR1VjA3UEdoRk92N050ZXpGV0EySEZZNFJaNFNUM1p6NHDSAYoBQVVfeXFMT05iSDRoYWlCbk1qQjExQWliMmJLeWVQaGdSUGN2U2pZcjkwb2VxTDBCT2xXamNRNUhwRG81Q0dUa0s5V05nUTE3eHZLdHpvT0VyUUJxdlAwTHRoMGpSTU91ajZJYVRtcWZ6SnZSUTNMNThjTGlKc282ak1LaW16RXlUcGtPQ3RqNFV3?oc=5",
+ "auto": true
+}
