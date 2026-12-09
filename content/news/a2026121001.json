@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "09.12.2026",
+ "eff": {
+  "IBM": "+",
+  "AMZN": "+"
+ },
+ "impact": "IBM נהנית מהשותפות ומהביקוש לשירותי הצפנה פוסט-קוונטית; ל-AWS משמעות בהרחבת הפלטפורמה לארגונים.",
+ "k": 2026121001,
+ "macro": "הארגונים מכינים את עצמם לשינוי ההצפנה הנדרש בעידן הקוונטום, מה שמעניק תנופה לספקי אבטחה ותשתיות.",
+ "src": "Yahoo Finance",
+ "sum": "IBM ו-AWS השיקו קבוצת טרנספורמציה חדשה שתסייע לארגונים להרחיב סוכני AI מוסמכים ולהתכונן לסיכוני מחשוב קוונטי. מניית IBM זינקה ב-6.76% ביום המסחר האחרון.",
+ "t": [
+  "IBM",
+  "AMZN"
+ ],
+ "title": "IBM ו-AWS משיקות קבוצת טרנספורמציה לסוכני AI מוסמכים ולהכנה לסיכוני קוונטום",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNb0pnTXBKREo3OS1EbnFQYmlSYURkai0ycUlaM0JCekV0THNLd1JQZndHZ0x4ME4tTW9aLUlnVWY1R25OZXBRTURzb3pyemMtTWE3eDdfMUdHMlVLZFFpdVJLYkYwbHdDdkhFTHJFSDRsWTB5WXZ6Vms0eVRPbzZQU1ZQcXFWY05TeHVoMVl5d0Fmb09HVi1zR1p1UWZ4aTBJ?oc=5",
+ "auto": true
+}
