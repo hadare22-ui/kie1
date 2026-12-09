@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T11:24+02:00",
+  "generated": "2026-12-09T12:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1330,
+    "input_tokens": 2870,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1609,
+    "output_tokens": 3727,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29132,
+    "input_tokens": 2309,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2337,
+    "output_tokens": 2969,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 544,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 167,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 29599,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2539,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +70,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 315,
+  "items": 316,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -55,131 +87,10 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 2
+   "NWMD": 3
   },
-  "main_items": 6,
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "MU": "±"
-   },
-   "impact": "אנבידיה נמצאת במרכז הסיכונים; ההשפעה הישירה על ספקיות ומשתמשות בשבבים כמו TSM ו-MU תלויה בהתפתחות החקירה.",
-   "k": 2026120982,
-   "macro": "הקשר רגולטורי מתהדק סביב הפצת שבבי AI לסין, וזה מוסיף לחץ על שרשרת האספקה של הסקטור כולו.",
-   "src": "גלובס",
-   "sum": "אנבידיה מתמודדת עם מספר הליכים: הואשם מנהל סיני בהסטת שבבים לסין דרך Megaspeed, ודווח על תביעה חדשה נגדה ועל עדות של עורך דינה. בנוסף, עולים חששות ממבנה הממשל והגשת דוח 10-Q מאוחר, והמניה נסחרה ב-129.86 דולר בירידה של 0.77%.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU"
-   ],
-   "title": "הצרות של אנבידיה נמשכות: חקירה, התחקיר ומהנדסי מיקנעם בתמונה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yb3pxSDdSLXNwTi1OVy0wYy1zSGRpVlk0VFhLeXBOUDR4SG83ZWxwWTVTYW1qOGhXcWY0T0x1U0x2SXRXN1psQ0VoNDZZYzlaUC1ZQUo4dk5pVTRXQlhFYkR4ZmxMbWZr?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-"
-   },
-   "impact": "האישומים מעמידים את אנבידיה ואת שרשרת אספקת השבבים במוקד הביקורת הרגולטורית, בעוד מניות כמו TSM נחשפות להחמרת הפיקוח על יצוא לסין.",
-   "k": 2026120983,
-   "macro": "המתח הטכנולוגי בין ארה״ב לסין מתעצם וצפוי להמשיך להשפיע על מגבלות היצוא של שבבי AI.",
-   "src": "The Jerusalem Post",
-   "sum": "משרד המשפטים האמריקאי מאשים מנהל סיני בהסטת שבבי אנבידיה לסין דרך Megaspeed, והוא נטען כמי שעבד יחד עם החברה לשם כך. העניין מתפתח במקביל לחקירה נוספת שמתנהלת נגד אנבידיה.",
-   "t": [
-    "NVDA",
-    "TSM"
-   ],
-   "title": "ארה״ב מאשימה עסקן סיני בהסטת שבבי אנבידיה לסין",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ZckpNTGNIMzNyUEVYcEZEcXc5cUZJb0s1NHY1eXlRYklIQS1aZm5YZ2piRnBtNm5PQWVfd012dnlnVUdmTmJXSWg2Y0diTTVHbmNjM3BnUC1UaEZPRHlF?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה חשופה לעמדת רגולטורים ולסיכון לגבי הפצת שבבים; ספקיות אחרות בשרשרת עשויות לספוג השלכות מדיניות.",
-   "k": 2026120984,
-   "macro": "ההידוק הרגולטורי על יצוא טכנולוגיה לסין הוא מגמה רחבה שמשפיעה על כלל תעשיית השבבים.",
-   "src": "Reuters",
-   "sum": "על פי כתב אישום שפורסם, מנכ״ל סיני עבד עם החברה Megaspeed כדי להסיט טכנולוגיית אנבידיה לסין. אנבידיה נסחרה ב-129.86 דולר בירידה קלה של 0.77% ביום המסחר האחרון.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "ארה״ב טוענת שמנכ״ל סיני עבד עם Megaspeed להסטת טכנולוגיית אנבידיה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "09.12.2026",
-   "eff": {
-    "VRT": "±"
-   },
-   "impact": "ורטיב עשויה להיות מושפעת מהאצת פרויקטי מרכזי הנתונים, אך ההתנגדות הציבורית עלולה להאט חלק מההתרחבות.",
-   "k": 2026120985,
-   "macro": "בניית תשתיות ה-AI נתקלת בלחץ ציבורי ורגולטורי שמוסיף עלויות וזמנים לפרויקטים.",
-   "src": "Yahoo",
-   "sum": "מטא מוותרת על הסכמי סודיות לפרויקטים של בניית מרכזי נתונים ל-AI, בעקבות התנגדות קהילתית גוברת לפרויקטים חשאיים. ורטיב (VRT) מוזכרת כחברה שנחשפת לתחום מרכזי הנתונים.",
-   "t": [
-    "VRT"
-   ],
-   "title": "מטא מוותרת על הסכמי סודיות בבניית מרכזי נתונים לבינה מלאכותית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX05td1pNWkQwbjRGYWR4NWNpY3lwSWhJVDVXTnowdnNoMjZVU0F5a3FKaXh1MzlRc0VQR3ZxYUN1Ulg5MDk1TW5xejJHejNPNE15d2g0dkw4dldxa1h6VHlFbXJFRWgyRkJyMVBJSkliVTJRdl9VV1lqVzNBcGx5S1VtbERrS0k?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "09.12.2026",
-   "eff": {
-    "SOFI": "±"
-   },
-   "impact": "סופי (SOFI) רגישה במיוחד לתנאי הריבית, ולכן השינוי במדיניות הפד מהווה גורם מרכזי עבורה.",
-   "k": 2026120986,
-   "macro": "מדיניות המוניטרית נשארת הגורם המרכזי שמשפיע על תשואות המניות הטכנולוגיות והפיננסיות.",
-   "src": "Reuters",
-   "sum": "על פי דיווחי הכלכלה, הפד מתמודד עם החלטה רגישה לקראת פגישתו, לאחר סדרת העלאות ריבית. השווקים נכנסו לזהירות לפני ההחלטה.",
-   "t": [
-    "SOFI"
-   ],
-   "title": "וול סטריט: הפד הולך על חבל דק בנושא הריבית לאחר העלאות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQ1pJVUVtNUNpMUhlN1ljVF9adF9nVlNVNXMtYjdBWTdOSm9FY2Y4SGFFQVJtQ0oyVExZVEM4VlBhSndsWkcwM2R0QU5lQmItQ2k4LW1Jd0dBSnI3RDVsSDB2Wjd5VXduNjc1SVp6VTBFUmxlZkd6UDNSLUYzSTVNSHJjSVdqUWNoby1XbDdYUzZwd0RyR3lna3JYQTY4cFFPbWFz?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "09.12.2026",
-   "eff": {
-    "SOFI": "±"
-   },
-   "impact": "סופי (SOFI) מושפעת ישירות מהחלטת הריבית, בשל מודל ההלוואות והפיננסים שלה.",
-   "k": 2026120987,
-   "macro": "הזהירות בשווקים משקפת את הרגישות הגבוהה לכל רמז על מסלול הריבית בארה״ב.",
-   "src": "Yahoo Finance Australia",
-   "sum": "השווקים באירופה נפתחו בזהירות לקראת החלטת הפד על הריבית. סופי (SOFI) נסחרה ב-13.08 דולר בעלייה של 3.07%.",
-   "t": [
-    "SOFI"
-   ],
-   "title": "שווקים בזמן אמת: לונדון נפתחת בזהירות לפני החלטת הפד על הריבית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdnRtUDZtWXAtbUVEOUdiOFpJWEZfWmxmT2YxbjNGZkZzcEs5dng4bWJvT3hmWFFUQWFhWmFuSVBIa0VQcmJndS1LeHY1TWdaLVlxTGFnaVpWTWs2UFJidGhkX3FFY281bHFWXzc5dXlJLXJPQ25JYmY4YmEzM1RlUkN3ZHhjV1pGOVdB?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
