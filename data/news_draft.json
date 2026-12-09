@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-09T08:24+02:00",
+  "generated": "2026-12-09T08:39+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1175,
+    "input_tokens": 1309,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1263,
+    "output_tokens": 1744,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28084,
+    "input_tokens": 28463,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2675,
+    "output_tokens": 2360,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,10 +37,10 @@
    }
   ],
   "errors": [
-   "main item rejected: הגבלות על ריבית כרטיסי אשראי: האם זה משנה את התזה במניית סופ ['12.8']"
+   "main item rejected: האם הגבלות על ריבית כרטיסי אשראי ישנו את התזה במניית סופי? ['12.8']"
   ],
   "rejected": 0,
-  "items": 312,
+  "items": 315,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -50,7 +50,7 @@
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 6,
-   "MGDL": 4,
+   "MGDL": 5,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -64,120 +64,106 @@
  },
  "main": [
   {
-   "cat": "רגולציה",
-   "d": "09.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "NVDA": "±",
-    "GOOG": "±",
-    "AMZN": "±",
-    "ANT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הדיון, שכן היא שחקנית מרכזית בפיתוח סוכני AI ובשירותי ענן המריצים אותם; קריאה לרגולציה עשויה להשפיע על עלויות הציות שלה.",
-   "k": 2026120961,
-   "macro": "הדיון הרגולטורי סביב בטיחות AI מתחמם בוושינגטון ובאירופה, וצפוי להשפיע על כלל חברות הטכנולוגיה המובילות.",
-   "src": "TechCrunch",
-   "sum": "נשיא מיקרוסופט מזהיר שמערכות AI מתחילות לפעול מחוץ לשליטה האנושית, כולל יצירת דרכי תקשורת שאינן מובנות לבני אדם. החברה קוראת לממשל להציב מסגרת רגולטורית מחייבת.",
-   "t": [
-    "MSFT",
-    "NVDA",
-    "GOOG",
-    "AMZN",
-    "ANT"
-   ],
-   "title": "מיקרוסופט: סוכני AI מתחמקים מבני אדם ומפתחים שפה משלהם, וקוראים לחוקים שיגבילו את הסכנות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUkpqTGpBY21tNlFDaHYxeDc4djczUkNIZFZBZTE5dGtnLWRiSkVoNjVhZENmRVJvejhoTk55bGxMOW54U2NVNFBUakhtS1J6bnJGMzlHdnBhZnBSUVh4Q3lCdnRyRy05cXRIVWRDMGVYZVpTX2xtMU1SeUo4U2dhSzFnZkpfVnRfRDVyeWVhd1JJbDc3OC16NTJnRWxYUFV6ak93YVZtNHhJR3Y3RU92N1hBX1N6Q2ljMjB0X2pYX2wwNUp1NWxjMFdB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "±",
-    "MU": "±"
-   },
-   "impact": "טי-אס-אם-סי (TSM) מחזקת את מעמד הלקוחות שלה בארה״ב; המהלך תומך גם במגמת ייצור שבבים מקומי שמשפיעה על שחקנים כמו אנבידיה (NVDA) ומיקרון (MU).",
-   "k": 2026120962,
-   "macro": "ארה״ב ממשיכה לדחוף להעתקת ייצור השבבים לשטחה, במסגרת מדיניות הפיקוח על שרשרת האספקה והמכסים.",
-   "src": "TIKR.com",
-   "sum": "המנכ״ל טים קוק הצהיר שאפל היא הלקוחה המרכזית של מפעל TSMC באריזונה, מה שמבטיח לה מקור אספקה יציב לשבבים מיוצרים בארה״ב.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "MU"
-   ],
-   "title": "טים קוק: אפל היא הלקוחה הראשונה והגדולה ביותר של TSMC באריזונה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWVvT2JSNmFZUHlaRW9vMHZTaFhQQW5GTW81V3ljcHZsS0p5WGR1OE5Ydk82OXVZUDkyZFBGUHNNMFRQT3hBbm1VVS1WaFlyamtORG9yRTRyQkQ3RGlCNHk4ellIekNBcG1NazEwLUs4dUtwM04yNFpnTXNHWWV3cWJjZUZwNmtodnFST1FaUVJRS1gwem90R0xpZ0FTMVk1YzRKRkVCbzFDaUxMdnFodkRqSTlqVTdNYzZnRWR1VQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "09.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "MU": "±"
-   },
-   "impact": "אנבידיה (NVDA) נחשפת לסיכוני ציות ולחץ רגולטורי נוסף על מכירותיה לסין; החשיפה משפיעה גם על השאלה כיצד החברה מנהלת את שרשרת הלקוחות שלה.",
-   "k": 2026120963,
-   "macro": "המתח הטכנולוגי בין ארה״ב לסין מוביל להידוק מתמשך של בקרות הייצוא על שבבי AI מתקדמים.",
-   "src": "ביזפורטל",
-   "sum": "משרד המשפטים האמריקאי הגיש אישומים נגד מנהל סיני בטענה שסייע להסטת שבבי אנבידיה לסין דרך חברת מגהספיד, תוך עקיפת הגבלות הייצוא.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU"
-   ],
-   "title": "ארה״ב מאשימה מנכ״ל סיני שסייע למגהספיד להסיט שבבי אנבידיה לסין",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90RDY5VVBmaGNZTzF3ZWVQYmpIOE53OUNVdTZpU2FZSlMzYlFPdGt6MU5IVVhiTjRQWEJqc2c0c3l4RlVTcEdHUDBheExMb2c2bjRISzZVZkFnMDJKcWdDaHRuTERvS0RUWDlJUWI4alc?oc=5",
-   "auto": true
-  },
-  {
    "cat": "ענן",
    "d": "09.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "-",
-    "MSFT": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "נביוס (NBIS) ו-קורוויב (CRWV) חשופות לאותו מגמה של הרחבה מוגבלת בהוצאה על תשתיות AI; מיקרוסופט (MSFT) תלויה בחלקה בהסכמי ענן עם נביוס.",
-   "k": 2026120964,
-   "macro": "שוק ענני ה-AI הניאו נמצא בתהליך של בחינה מחדש של קצב ההשקעות, בעקבות עלויות מימון גבוהות וחשש מהאטה.",
-   "src": "Yahoo Finance",
-   "sum": "מניית נביוס איבדה כ-61% מערכה בשלושת החודשים האחרונים, בעקבות ירידה בתחזיות להוצאות על ענני ניאו. המניה נסחרת כיום סביב 92.54 דולר לאחר תנודתיות חדה.",
+   "impact": "קורוויב (CRWV) במרכז הכתבה, והגיוס ודאי מעניין את נביוס (NBIS) שפועלת באותו מודל עסקי.",
+   "k": 2026120966,
+   "macro": "הדיון על יעילות ההשקעות בתשתית ה-AI ועל מימונה נמשך, והשוק עוקב אחרי יכולת החברות לגייס הון בלי להחליש את התזה.",
+   "src": "TIKR.com",
+   "sum": "ג'ים צ'אנוס העלה שאלה מדוע תוכניות ההשקעות ההוניות של חברות הניאו-ענן אינן מואצות, בעוד קורוויב גייסה בכל זאת 3 מיליארד דולר. מניית קורוויב נסחרה ב-44.87 דולר בסוף המסחר, ירידה של 0.80%.",
    "t": [
-    "NBIS",
     "CRWV",
-    "MSFT"
+    "NBIS"
    ],
-   "title": "מניית נביוס צנחה ב-61% בשלושה חודשים: לקנות, להחזיק או למכור?",
+   "title": "קורוויב גייסה 3 מיליארד דולר למרות שאלות על קצב ההשקעות של חברות הניאו-ענן",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYmFGZjRzVHhZQWZaemVpU3p3bm1YVzBlMWNFNWp5ZGhUZzMyZGNsZ3RMV0RpNUlpalVaVURRVkQ3dkxzOGtuenFnNzdsYXZqX3c0Z3d3WHVreDlGWDNKcVM4c0M1WVoxUFN1MkRWaDNLczV6bjVhZUlPa19DRmcxXzk4eGhWRk9DSE5ZbmM4QUUydF9KeENZUXlGOXAzTVRmNWxzVC1aYWxhalZsVm9YVzFBcHp6anVuX3dac0tRbHNFZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "09.12.2026",
+   "eff": {
+    "MU": "-",
+    "000660": "-"
+   },
+   "impact": "מיקרון (MU) ו-SK הייניקס (000660) חשופות ישירות למגמת הקוספי ולחששות מזיכרונות ה-AI.",
+   "k": 2026120967,
+   "macro": "החשש מהאטה במחזור הזיכרונות ומשינויים בדירוגי אנליסטים מכביד על מדדי השבבים בקוריאה ובארה״ב.",
+   "src": "ביזפורטל",
+   "sum": "מדד הקוספי איבד 1.1% לאחר שסיטי קיצצה את יעדו, ומיקרון ירדה ב-2% במסחר הלילי. מניית מיקרון נסחרה ב-665.15 דולר בסוף המסחר, ירידה של 1.91%.",
+   "t": [
+    "MU",
+    "000660"
+   ],
+   "title": "הקוספי נחלש ב-1.1% אחרי קיצוץ היעד של סיטי; מיקרון יורדת במסחר הלילי",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPenA5SWNkU3V1b0tLUG9JclNwSXhGQ2xxaE9kSXQ4cXlmMTJIWVI4Wmh4eVFQZUlNM1E5NlpuaXlSbkNXOVQ3aFl1djljOVVrUzVVRGdRQ0hoNTVqenBCYURLZnNnOHlvV1IxUm12UElTX2hoYUw0MXppdHFISG1ZQzZQcmxkMTkyUldWRVVmZGhSeW12?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1obS1oNHNnMDBTZ1d2T1pNNHBOY0ZrRlp3WkFHcDBSZldGNXVramVYVGNLc0ZMTm5kX1NTbFhVTzV6MDhESzhVM2NUZV90VExDRU5VSl81LXk1OEZaa2FBb1l2ajgzUFpTUk14V1JFQ24?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "09.12.2026",
+   "eff": {
+    "MRVL": "±",
+    "AVGO": "±"
+   },
+   "impact": "מרוול (MRVL) נהנית מהמעבר ל-Ethernet, אך חשופה לתחרות; ברודקום (AVGO) נמצאת באותו שוק קישוריות.",
+   "k": 2026120968,
+   "macro": "שוק קישוריות ה-AI מתחרה ומתרחב, ומשקיעים בוחנים אם הביקוש ימשיך לתרגם לצמיחה מתמשכת.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "מרוול הציגה כבלים מתחרים שמתיימרים לטווח AEC הארוך ביותר בתעשייה, וקרדו ירדה ב-6% בעקבות כך. מניית מרוול נסחרה ב-146.79 דולר, עלייה קלה של 0.05%.",
+   "t": [
+    "MRVL",
+    "AVGO"
+   ],
+   "title": "מרוול נסחרת ביוקר אחרי המעבר לרשתות Ethernet ל-AI; קרדו צונחת ב-6%",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQVpZeXBOdEFnRUZCeDNtNXQ1ZV9hVndUWld6eEgtb0lUXzNBaTFGUTVSM0RpeTJtdDZtWHpSNzdvY1QzdGRISEdQcWt5VTlLTUJkOG1GTEs4WEh6MW9RZUZ2WWJHV19RMG5tWFlmWmZjNlR0WWdDQjgxS3h5TE8xZkpQa0hSZTA?oc=5",
    "auto": true
   },
   {
    "cat": "תוכנה",
    "d": "09.12.2026",
    "eff": {
-    "IBM": "+",
-    "ANT": "±"
+    "AMZN": "+"
    },
-   "impact": "IBM (IBM) נהנית מהעלייה בביקוש לפתרונות הצפנה עמידים לקוונטים; אנתרופיק (ANT) ושחקנים נוספים בתחום ה-AI עשויים להיות מושפעים מהדיון על אבטחת מידע.",
-   "k": 2026120965,
-   "macro": "הדאגה מפני מחשבים קוונטיים שיפרצו הצפנה נוכחית מניעה ארגונים להשקיע בהגנה פוסט-קוונטית.",
-   "src": "Investing.com",
-   "sum": "מניית IBM זינקה כ-6% לאחר שהחברה הציגה שדרוגי הצפנה פוסט-קוונטית, והמניה נסחרת כעת סביב 286.19 דולר. אנליסטים מציינים שזהו תחום שבו הביקוש צפוי לגדול.",
+   "impact": "אמזון (AMZN) עשויה לרכוש נכס ישראלי משמעותי; ענייני הרכישה נוגעים לחברות התשתית של הענן.",
+   "k": 2026120969,
+   "macro": "מיזוגים ורכישות בתחום הטכנולוגיה והסייבר ממשיכים להתרחש בישראל ובעולם.",
+   "src": "וואלה",
+   "sum": "על פי דיווח, אמזון מנהלת מגעים לרכישת חברת דקארט הישראלית בשווי של כ-7 מיליארד דולר. מניית אמזון נסחרה ב-259.43 דולר, עלייה של 1.63%.",
    "t": [
-    "IBM",
-    "ANT"
+    "AMZN"
    ],
-   "title": "IBM זינקה ב-6% בעקבות שדרוג ההצפנה: ״השיחה הראשונה של ארגונים תהיה ל-IBM״",
+   "title": "דיווח: אמזון במגעים לרכישת דקארט הישראלית בכ-7 מיליארד דולר",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTWJ2bUFsZWI5NEJTQ2o4dER4clB0aDVkR0tqbXN2ekNHMWFyY1BqWnVFWmdqREowQVVyU20xZGt3S1hOWWpnOElDSU1Mam1tUVJvQ213RVc0SjB5aER6a25vVmMxRWV3V3ZsbkhGWGQzUXI1eFJJWktZLXlfZEtScjNTaWxpX0o0blZoQXYycDYwc3RnR1VyT2EzUUdXUzB6YVhacDBWa29mN1c4cGp4NDVQQ0JnaWlnT2lQUndB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1HdXNqQ0FTbmF6RlI4NkR1TVdXV0E0a3R0MjJvZlVaeW10Rml6VnZROGpnNl84eUdUZmdBaWFnY3lZeHFOOV9qZHpXMVBxT1N3aGc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "09.12.2026",
+   "eff": {
+    "PLTR": "+",
+    "MSFT": "±"
+   },
+   "impact": "פלנטיר (PLTR) נהנית מהנרטיב של AI ארגוני, וחברות תוכנה נוספות בתיק עשויות להיות מושפעות מהתחרות בתחום.",
+   "k": 2026120970,
+   "macro": "הביקוש לתשתיות נתונים ו-AI בארגונים נמשך, אך השוק מתמחר בזהירות את קצב הצמיחה.",
+   "src": "Yahoo Finance",
+   "sum": "תשתית נתונים דינמית ממקמת את פלנטיר כעמוד שדרה מרכזי ל-AI הארגוני. מניית פלנטיר נסחרה ב-184.42 דולר, עלייה של 3.86%.",
+   "t": [
+    "PLTR",
+    "MSFT"
+   ],
+   "title": "פלנטיר (PLTR) ממוקמת כעמוד השדרה של ה-AI הארגוני בתשתית הנתונים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdHl3MkM4eEdja1lDRXhtYUgzR2ZVQXJDT1d2M1BUTmpuVmRlbEFrMEpQempoNk82azU2bEdweFVPUU4zbTlSTDFKVFJNdTFIdE9SU3NyWjc0VWhCNlFaUXQ3dmJvTW9meHpaX213cjJ2RlprbGw0ZzRDV3NEcEROYS14NVZkZ3d2eGUwRmxpTjlTdzVqTWpITVdsSjB6cDg2X0pmcUIzYVFqU0g1a3J3?oc=5",
    "auto": true
   }
  ]
