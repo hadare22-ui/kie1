@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "09.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) — הסיכון הרגולטורי סביב מכירות שבבים לסין מתעצם, ומשפיע גם על ספקיות ותיקי השבבים האחרים בתיק.",
+ "k": 2026120957,
+ "macro": "ארה״ב מחמירה את הפיקוח על הייצוא של שבבי AI לסין, וזה ממשיך לשפוע על שרשרת האספקה הגלובלית.",
+ "src": "Yahoo Finance",
+ "sum": "משרד המשפטים האמריקאי הגיש כתב אישום נגד מנהל סיני בטענה לסיוע להסטת שבבי אנבידיה לסין דרך חברת מגהספיד. מניית אנבידיה נסחרה ב-129.86 דולר בסוף המסחר של 08.12.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "משרד המשפטים האמריקאי מאשים מנהל סיני בתיק הברחת שבבי אנבידיה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRFpxc0RNbFNMcDZEdUpiMUUzX1FTbVlRZ0dzcFBzTGVWTFpZQ2lPZ044VUVmMy1iVGJuRURhbDRaRF9PVkhJUmJOaGxIcWxUQU55SEZYZ1RYejhiVHUxbEJrZ0xwbnY2VlVpN09XWEtQbzhGTnpkWWZIS2drZWpZUHlTWWlNNG9FNTQzaFpMTUQwMUN5ZTkxbncwbjlNS2lSbmotbTdTdEtlRXRjejZpY3A5TTExU0NSeWNDQzlmcGJiTUluUW02S081bEw4ajg?oc=5",
+ "auto": true
+}
