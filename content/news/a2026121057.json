@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "MU": "+",
+  "000660": "±"
+ },
+ "impact": "סנדיסק ומיקרון מושפעות ישירות מהמגמה; SK Hynix עשויה לחוות לחץ תחרותי בתחום ה-HBM בהמשך.",
+ "k": 2026121057,
+ "macro": "ביקוש הזיכרון לבינה מלאכותית מניע את שוק השבבים, בזמן שהמחירים בשוק הזיכרון הרחב נתונים לתנודתיות.",
+ "src": "Yahoo Finance",
+ "sum": "מניית מיקרון זינקה ב-11.11% ל-739.08 דולר, וסנדיסק עלתה 4.26% ל-93.42 דולר. מנכ״ל סנדיסק הציג זיכרון הסקה עם צפיפות גבוהה פי 10 מ-HBM, כשהחברה מדגישה חוזי רצפה עם שולי רווח גולמי של לפחות 80%.",
+ "t": [
+  "SNDK",
+  "MU",
+  "000660"
+ ],
+ "title": "סנדיסק ומיקרון מובילות עליות ומכירות בזיכרון, בזמן שמנכ״ל סנדיסק מציג זיכרון הסקה חדש",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWEM3VzZnOTUzSFBOTFpNZXVlRlNVbHN3NVg5azZrcEJqS1JUZWhFVmdPQWRMQjFIV1lNclY1SUxPWG1oek9ZVUFGZFMxUV9VWVZsMmJtdUpmbHhkRW1QTW1lRGhPM0Z5SFVleEEwTXEydWs2Q1hqdWp5T29CN2g1aEVzTHNmdXlhUnR2OUVNSzlXY0ZKaVNKYVRnVDJhazhNRWJ0dTVJbmJ1Zw?oc=5",
+ "auto": true
+}
