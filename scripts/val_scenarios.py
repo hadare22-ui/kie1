@@ -2,7 +2,9 @@
 טיוטה לניתוח (עדיין לא באתר). נתונים: יאהו פייננס (תחזיות רווח והכנסות — נמוך/ממוצע/גבוה, מכפילים, יעדים); כללים: config/valuation.json.
 
 שיטות (לכל תרחיש אותן שיטות, עם ההנחות של התרחיש):
-  eps_dcf  — היוון תזרים לבעלי המניות: רווח צפוי לשנה הבאה × יחס המרה לתזרים, 5 שנות צמיחה + 5 שנות דעיכה, ערך סופי.
+  fcf_dcf  — היוון תזרים חופשי לבעלי המניות (שלב 2): תזרים מפעילות פחות השקעות הון פחות תגמול במניות (ממוצע משוקלל של 3 שנים), צמיחה לפי התרחיש
+             (5 שנים + 5 שנות דעיכה לצמיחה סופית), היוון בעלות ההון, ועוד מזומן נטו למניה. בבנקים/ביטוח — מכפיל הון מוצדק.
+  eps_dcf  — גיבוי בלבד כשאין תזרים חופשי תקין: רווח צפוי × יחס המרה לתזרים, אותה מתכונת היוון.
   peg      — מכפיל רווח מותאם צמיחה: PEG של המתחרות (רבעון תחתון/חציון/עליון) × צמיחת הרווח של החברה × רווח צפוי.
   pe       — מכפיל רווח צפוי של המתחרות (רבעון תחתון/חציון/עליון) × רווח צפוי (נמוך/ממוצע/גבוה).
   bank     — מכפיל הון מוצדק מתשואה צפויה על ההון (רווח צפוי ÷ הון למניה) + מכפיל ההון של המתחרות.
@@ -15,6 +17,7 @@ import math
 import pathlib
 import statistics
 import sys
+from datetime import date as dt_date
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
@@ -34,8 +37,16 @@ USD_REPORTERS = {"NICE", "TEVA", "ICL", "ESLT", "NWMD"}
 #    = רווח נמוך × מכפיל מעט נמוך, ואופטימי = רווח גבוה × מכפיל מעט גבוה.
 #  * היוון: בכל תרחיש אותו רווח מוקטן, צמיחה ×[0.8,1,1.2] (תקרה G_CAP), היוון ±0.5%, צמיחה סופית ≤ min(TG, ריבית חסרת סיכון), דעיכה ל-5 שנים.
 #  * חברות "growth" (בלי רווח צפוי): ממוצע יעדי האנליסטים ± K_GROWTH מהמרחק ליעד הנמוך/הגבוה של בתי השקעות מזוהים.
+# ---- שלב 2: שווי הוגן משוקלל-הסתברות ----------------------------------------------------------------------------
+#  * לכל שיטה: תוחלת E = 0.25·פסימי + 0.5·ריאלי + 0.25·אופטימי (probs ב-config/val_weights.json).
+#  * שיטות מאוחדות במשקלים לפי המודל (config/val_weights.json; ברירת מחדל: pe 0.5, fcf_dcf 0.3, houses 0.2 — בנקים: bank/pb 0.4+0.4, houses 0.2;
+#    growth: an 0.6, pe/fcf 0.4). שיטה חסרה → המשקלים של השאר מנורמלים. houses = חציון יעדי בתי ההשקעות מ-120 הימים האחרונים,
+#    אחרי המרת דולר/אגורות למטבע המסחר וסינון חריגים 0.25x–6x; בארה״ב — הקונצנזוס; אין כלל → ממשיכים בלי.
+#  * fair = תוחלת הערבוב, והוא מתייחס ל-12 החודשים הקרובים (ev12 = fair; אותו מספר בכל מקום). upside = fair ÷ מחיר − 1.
+#  * implied_g: צמיחת התזרים (או הרווח) ל-5 שנים שהמחיר הנוכחי מגלם, בהינתן עלות ההון והצמיחה הסופית; sens: טבלת רגישות 3×3 לשיטה המובילה.
 # שער איכות (validate) לפני כתיבה: כישלון → נשמר התרחיש התקין הקודם והסיבה נכנסת ל-warnings.
 K_EPS, K_MULT, K_GROWTH, K_PB = 0.7, 0.5, 0.6, 0.5
+TODAY = None  # בבדיקות — תאריך קבוע
 USDILS = 3.3  # מתעדכן ב-main משער הדולר
 MULT_BAND = (0.85, 1.20)
 G_CAP = 0.18
@@ -48,7 +59,15 @@ try:
     ANALYSTS = json.loads((ROOT / "content" / "val" / "analysts.json").read_text(encoding="utf-8"))
 except Exception:  # noqa: BLE001
     ANALYSTS = {}
-LABEL = {"eps_dcf": "היוון תזרים לפי תחזית הרווח", "pe": "מכפיל רווח צפוי מול המתחרות", "bank": "מכפיל הון מוצדק",
+try:
+    WCFG = json.loads((ROOT / "config" / "val_weights.json").read_text(encoding="utf-8"))
+except Exception:  # noqa: BLE001
+    WCFG = {"probs": [0.25, 0.5, 0.25], "house_max_age_days": 120, "weights": {"default": {"pe": 0.5, "fcf_dcf": 0.3, "eps_dcf": 0.15, "houses": 0.2}}}
+PROBS = WCFG.get("probs") or [0.25, 0.5, 0.25]
+COE_MIN = 0.08
+FCF_EPS_MAX = 2.5  # יחס מקסימלי בין בסיס התזרים לבסיס הרווח — מעבר לזה התזרים לא מייצג, מוותרים על fcf_dcf
+SBC_FALLBACK = 0.03  # אין נתון תגמול במניות — מנכים 3% מהתזרים כדילול
+LABEL = {"fcf_dcf": "היוון תזרים חופשי", "houses": "יעדי בתי ההשקעות", "eps_dcf": "היוון תזרים לפי תחזית הרווח", "pe": "מכפיל רווח צפוי מול המתחרות", "bank": "מכפיל הון מוצדק",
          "pb": "מכפיל הון מול המתחרות", "nav": "שווי נכסי נטו (EPRA)", "an": "טווח יעדי האנליסטים"}
 
 
@@ -191,6 +210,16 @@ def Y(sym):
     return _C[sym]
 
 
+def CF(sym):
+    """דוח תזרים שנתי (עד 4 שנים) של הסימול, או None."""
+    import yfinance as yf
+    try:
+        d = yf.Ticker(sym).cashflow
+        return d if d is not None and not d.empty else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def est(df, row, col):
     try:
         return f(df.loc[row, col])
@@ -228,6 +257,197 @@ def dcf_ps(c1, g, r, years=5, fade=5, tg=None):
     return pv + c * (1 + TG_) / (r - TG_) / (1 + r) ** len(rates)
 
 
+def _cf_row(cf, names):
+    for n in names:
+        try:
+            if n in cf.index:
+                return cf.loc[n]
+        except Exception:  # noqa: BLE001
+            return None
+    return None
+
+
+def fcf_ccy_ok(pcur, fcur):
+    """אפשר להמיר את תזרים הדוחות למטבע המסחר: אותו מטבע, אגורות↔שקלים, או דוחות בדולר (נסחר בשקלים — לפי שער הדולר)."""
+    if not fcur or fcur == pcur:
+        return True
+    return (fcur == "ILS" and pcur == "ILA") or fcur == "USD" and pcur in ("ILA", "ILS", "USD")
+
+
+def fcf_series(cf):
+    """תזרים חופשי שנתי לבעלי המניות (הכול, לא למניה), מהחדש לישן, עד 3 שנים: תזרים מפעילות + השקעות הון (שלילי) − תגמול במניות.
+    חסר נתון תגמול → מנכים SBC_FALLBACK מהתזרים החיובי (דילול). חסר תזרים מפעילות/השקעות → שורת Free Cash Flow של יאהו."""
+    if cf is None:
+        return []
+    try:
+        cols = list(cf.columns)
+    except Exception:  # noqa: BLE001
+        return []
+    ocf, cap, fr, sb = _cf_row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]), _cf_row(cf, ["Capital Expenditure"]), \
+        _cf_row(cf, ["Free Cash Flow"]), _cf_row(cf, ["Stock Based Compensation"])
+    out = []
+    for c in cols[:3]:
+        o, k = f(ocf[c]) if ocf is not None else None, f(cap[c]) if cap is not None else None
+        if o is not None and k is not None:
+            v = o - abs(k)
+        else:
+            v = f(fr[c]) if fr is not None else None
+        if v is None:
+            continue
+        s = f(sb[c]) if sb is not None else None
+        v = v - abs(s) if s is not None else (v * (1 - SBC_FALLBACK) if v > 0 else v)
+        out.append(v)
+    return out
+
+
+def fcf_normalize(series, cyclical=False):
+    """תזרים בסיס מנורמל מסדרה (חדש→ישן): ממוצע משוקלל 50/30/20 (חברה מחזורית: ממוצע פשוט). השנה האחרונה שלילית, או בסיס ≤0 → None (מדלגים על השיטה).
+    תנודתי (סטיית תקן > 60% מהממוצע) ולא עולה בעקביות → הנמוך מבין הממוצע המשוקלל, הפשוט והחציון."""
+    xs = [x for x in series if x is not None]
+    if not xs or xs[0] <= 0:
+        return None
+    w = [1.0] * len(xs) if cyclical else [0.5, 0.3, 0.2][:len(xs)]
+    base = sum(a * b for a, b in zip(xs, w)) / sum(w)
+    mean = sum(xs) / len(xs)
+    if not cyclical and len(xs) >= 2 and all(xs[i] >= xs[i + 1] for i in range(len(xs) - 1)):
+        return xs[0]  # תזרים עולה בעקביות — הממוצע המשוקלל מפגר אחרי הצמיחה; לוקחים את השנה האחרונה
+    if len(xs) >= 2 and mean > 0:
+        cv = statistics.pstdev(xs) / abs(mean)
+        rising = all(xs[i] >= xs[i + 1] for i in range(len(xs) - 1))
+        if cv > 0.6 and not rising:
+            base = min(base, mean, statistics.median(xs))
+    return base if base > 0 else None
+
+
+def fcf_dcf_scen(base_ps, gsc, c3, tg, netcash_ps=0.0, r=1.0):
+    """[פסימי, ריאלי, אופטימי] — היוון תזרים חופשי למניה: שנה 1 = בסיס × (1+g), צמיחה g בשנים 2–5, דעיכה ל-tg, ערך סופי, ועוד מזומן נטו."""
+    return [(dcf_ps(base_ps * (1 + gsc[i]), gsc[i], c3[i], tg=tg) + netcash_ps) * r for i in range(3)]
+
+
+def implied_growth(price_ps, c0, coe, tg, netcash_ps=0.0, lo=-0.5, hi=1.0):
+    """צמיחה שנתית (שנים 1–5, אחר כך דעיכה ל-tg) שהמחיר מגלם: פותר dcf_ps(c0·(1+g), g, coe, tg) + מזומן נטו = מחיר, בחיתוך חצייה. מחוץ לטווח → None."""
+    if not price_ps or not c0 or c0 <= 0:
+        return None
+    tgt = price_ps - netcash_ps
+    val = lambda g: dcf_ps(c0 * (1 + g), g, coe, tg=tg)  # noqa: E731
+    if tgt <= 0 or val(lo) > tgt or val(hi) < tgt:
+        return None
+    a, b = lo, hi
+    for _ in range(80):
+        m = (a + b) / 2
+        if val(m) < tgt:
+            a = m
+        else:
+            b = m
+    g = (a + b) / 2
+    return None if g - lo < 0.002 or hi - g < 0.002 else g  # נצמד לגבול הפותר — לא אמין
+
+
+def expected(v, probs=None):
+    p = probs or PROBS
+    return sum(p[i] * v[i] for i in range(3))
+
+
+def weights_for(model, cfg=None):
+    W = (cfg or WCFG).get("weights") or {}
+    return W.get(model) or W.get("default") or {}
+
+
+def blend_methods(M, model, cfg=None):
+    """M: {שיטה: [פסימי, ריאלי, אופטימי]} → (תרחישים משוקללים, שווי הוגן, משקלים מנורמלים). שיטה בלי משקל במודל לא נכנסת; אין כלום → None."""
+    w = {k: x for k, x in weights_for(model, cfg).items() if k in M and x > 0}
+    tot = sum(w.values())
+    if not tot:
+        return None
+    w = {k: x / tot for k, x in w.items()}
+    scen = [sum(w[k] * M[k][i] for k in w) for i in range(3)]
+    return scen, expected(scen, (cfg or WCFG).get("probs")), w
+
+
+def parse_date(s):
+    import datetime as dt
+    try:
+        d, m, y = (int(x) for x in str(s).split("."))
+        return dt.date(y, m, d)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def houses_component(notes, cons, px, today, market, src_ta, usdils, fx_us=1.0, max_age=None, prefer_cons=False):
+    """רכיב 'בתי השקעות': [נמוך, חציון, גבוה] סימטרי סביב החציון (כך שהתוחלת = החציון) במטבע המסחר, או None.
+    notes: יעדים עם תאריך dd.mm.yyyy; רק מ-max_age הימים האחרונים. ישראל: סימול דולרי (src לא .TA) → כל היעדים בדולר ומוכפלים ב-fx_us; סימול .TA: יעד עם usd=True
+    מוכפל בשער הדולר, ויעד גדול פי 20+ מהמחיר נחשב אגורות (÷100). סינון חריגים 0.25x–6x מהקונצנזוס (או מהחציון). קונצנזוס (כבר במטבע המסחר) — כשאין יעדים טריים
+    (בארה״ב קודם כל קונצנזוס)."""
+    max_age = max_age or WCFG.get("house_max_age_days", 120)
+
+    def fresh(d):
+        dd = parse_date(d)
+        return dd is None or (today - dd).days <= max_age
+
+    def sym(lo, med, hi):
+        d = min(med - lo, hi - med) if hi > lo else 0
+        d = d if d > 0 else 0.1 * med
+        return [med - d, med, med + d]
+
+    def from_cons():
+        if cons and cons.get("avg") and fresh(cons.get("date")):
+            lo, hi = cons.get("low") or cons["avg"], cons.get("high") or cons["avg"]
+            return sym(lo, cons["avg"], hi)
+        return None
+
+    if prefer_cons:
+        c = from_cons()
+        if c:
+            return c
+    seen, vals = set(), []
+    for n in notes or []:
+        t = n.get("target")
+        if not isinstance(t, (int, float)) or t <= 0 or not fresh(n.get("date")) or parse_date(n.get("date")) is None:
+            continue
+        key = (n.get("date"), round(float(t), 1))
+        if key in seen:
+            continue
+        seen.add(key)
+        if market == "il":
+            if not src_ta:
+                t = t * fx_us
+            elif n.get("usd"):
+                t = t * usdils
+            elif px and t > 20 * px:
+                t = t / 100  # אגורות
+        vals.append(float(t))
+    if vals:
+        ref = (cons or {}).get("avg") or statistics.median(vals)
+        vals = clean_targets(vals, ref)
+    if vals:
+        med = statistics.median(vals)
+        return sym(min(vals), med, max(vals)) if len(vals) >= 2 else [med * 0.9, med, med * 1.1]
+    return from_cons() if not prefer_cons else None
+
+
+def sens_grid(kind, g, p):
+    """טבלת רגישות 3×3 לשיטה המובילה: שורות = צמיחה (בסיס ±3 נק׳ אחוז), עמודות = מכפיל (×0.85/1/1.15) או היוון (±1%).
+    p: pe → {eps, mult, r}; fcf_dcf/eps_dcf → {base_ps, coe, tg, netcash_ps, r}; bank → {bv, roe, coe}. התא האמצעי = שווי הבסיס של השיטה."""
+    gs = [max(g - 0.03, -0.05), g, g + 0.03]
+    if kind == "pe":
+        cols = [p["mult"] * k for k in (0.85, 1.0, 1.15)]
+        v = [[p["eps"] * (1 + x) / (1 + g) * m * p["r"] for m in cols] for x in gs]
+        ck, cl = "mult", [round(c, 1) for c in cols]
+    elif kind in ("fcf_dcf", "eps_dcf"):
+        cols = [p["coe"] - 0.01, p["coe"], p["coe"] + 0.01]
+        v = [[(dcf_ps(p["base_ps"] * (1 + x), x, c, tg=p["tg"]) + p.get("netcash_ps", 0.0)) * p["r"] for c in cols] for x in gs]
+        ck, cl = "disc", [round(c * 100, 1) for c in cols]
+    elif kind == "bank":
+        cols = [p["coe"] - 0.01, p["coe"], p["coe"] + 0.01]
+        v = [[p["bv"] * max(p["roe"] * (1 + x) / (1 + g) - TG, 0.0) / (max(c, TG + 0.01) - TG) for c in cols] for x in gs]
+        ck, cl = "disc", [round(c * 100, 1) for c in cols]
+    else:
+        return None
+    if not all(isinstance(x, float) and math.isfinite(x) and x > 0 for row in v for x in row):
+        return None
+    return {"kind": kind, "ck": ck, "rows": [round(x * 100, 1) for x in gs], "cols": cl, "v": [[round(x, 2) for x in row] for row in v]}
+
+
 def model_of(cfg):
     return cfg.get("model")
 
@@ -237,7 +457,9 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     p_src = f(info.get("currentPrice") or info.get("regularMarketPrice"))
     if cfg["src"].endswith(".TA") and info.get("currency") in ("ILA", "ILS") and p_src and p_src > site_px * 20:
         p_src /= 100  # אגורות
-    r = site_px / p_src if p_src else 1.0  # מטבע הדוחות/המקור → מטבע המסחר באתר (דואליות: ≈ שער הדולר)
+    if not p_src:
+        raise ValueError("אין מחיר מהמקור (כשל זמני בנתוני יאהו)")
+    r = site_px / p_src  # מטבע הדוחות/המקור → מטבע המסחר באתר (דואליות: ≈ שער הדולר)
     usd_tase = cfg["src"].endswith(".TA") and info.get("financialCurrency") == "USD"
     if usd_tase:
         r = usdils  # רווח בדולר, מחיר בשקלים
@@ -245,7 +467,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     rf = rf_us if rep_usd else rf_il
     erp = 0.045 if rep_usd else 0.055
     beta = 0.67 * min(max(f(info.get("beta")) or 1.0, 0.5), 2.0) + 0.33  # בטא מתוקנת (בלום) — נוטה ל-1
-    coe = rf + beta * erp
+    coe = max(rf + beta * erp, COE_MIN)  # רצפה — בטא נמוכה מאוד (NICE ~0.04) נותנת היוון נמוך מדי
     eps1, eps0 = trio_from(ee, "+1y"), est(ee, "0y", "avg")
     fe_, te_ = f(info.get("forwardEps")), f(info.get("trailingEps"))
     if not eps1 and ((fe_ and fe_ > 0) or (te_ and te_ > 0)) and model_of(cfg) not in ("growth",):
@@ -260,11 +482,13 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     g_rev = est(re_, "+1y", "growth")
     res = {"t": t, "market": market, "model": model_of(cfg), "price": site_px, "sym": "₪" if market == "il" else "$", "methods": {}, "notes": []}
     M = res["methods"]
+    SENS = {}  # פרמטרים לטבלת הרגישות לפי שיטה
     if g_eps is not None and g_rev is not None:
         g_real = (g_eps + 2 * g_rev) / 3  # הכנסות במשקל כפול — רווח של שנה אחת קופצני
     else:
         g_real = g_eps if g_eps is not None else g_rev if g_rev is not None else 0.05
     g_real = min(max(g_real, 0.02), 0.30)
+    g_pre = g_real  # צמיחה צפויה לפני תקרת G_CAP — להשוואה מול הצמיחה שהמחיר מגלם
     g_real = min(g_real, G_CAP) if model_of(cfg) != "growth" else g_real
     gsc = [g_real * 0.8, g_real, g_real * 1.2]  # צמיחה עקבית לתרחיש (לא ×0.5 / ×1.4)
     res["g"] = [round(x, 3) for x in gsc]
@@ -286,6 +510,13 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
             res["bvps"] = round(bv * r, 2)
             res["coe3"] = c3
             res["roe"] = [round(x, 3) for x in roe]
+            SENS["bank"] = {"bv": bv * r, "roe": roe[1], "coe": c3[1]}
+            e0 = est(ee, "0y", "avg")
+            c0 = e0 if e0 and e0 > 0 else eps1[1] / (1 + gsc[1])
+            ig = implied_growth(site_px / r, c0 * 0.85, c3[1], min(TG, rf))
+            res["implied_g"] = round(ig, 4) if ig is not None else None
+            res["g_base"] = round(g_pre, 4)
+            res["impl_basis"] = "eps"
         pbs = [f(Y(p)[0].get("priceToBook")) for p in peers_for(t, cfg, CURATED)]
         q = q3([x for x in pbs if x and 0.2 < x < 6])
         if q and bv:
@@ -300,12 +531,33 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
                 gsc[:] = [0.0, TG, 0.04]
                 res["g"] = gsc[:]
                 res["notes"].append("חברה מחזורית: רווח ממוצע מחזור = 50%/65%/85% מהרווח הצפוי לשנה הבאה")
-            ni = f(info.get("netIncomeToCommon"))
-            if fcf is not None and ni and ni > 0 and fcf < 0.5 * ni:  # השקעות הון חריגות — תזרים לא מייצג, בלי היוון
-                res["notes"].append("השקעות הון חריגות (תזרים חופשי נמוך ממחצית הרווח) — בלי היוון תזרים")
+            tg = min(TG, rf)  # צמיחה סופית לא עולה על הריבית חסרת הסיכון
+            sh = f(info.get("impliedSharesOutstanding")) or f(info.get("sharesOutstanding"))
+            if not fcf_ccy_ok(info.get("currency"), info.get("financialCurrency")):
+                sh = None  # דוחות במטבע שלישי (למשל TWD מול מחיר בדולר) — אין המרה אמינה, בלי היוון תזרים
+            ser = fcf_series(CF(cfg["src"])) if sh else []
+            base_fcf = fcf_normalize(ser, cyclical=(model == "cyclical")) if ser else None
+            nc_ps = ((f(info.get("totalCash")) or 0) - (f(info.get("totalDebt")) or 0)) / sh if sh else 0.0
+            e0 = est(ee, "0y", "avg")
+            c0 = e0 if e0 and e0 > 0 else eps1[1] / (1 + gsc[1])
+            if base_fcf and eps1[1] > 0:
+                rr = eps1[1] / (base_fcf / sh * (1 + gsc[1]))
+                if rr > FCF_EPS_MAX or rr < 1 / FCF_EPS_MAX:
+                    res.setdefault("warn", []).append(f"בסיס התזרים החופשי רחוק פי {max(rr, 1 / rr):.1f} מבסיס הרווח — הוסר היוון התזרים")
+                    base_fcf = None
+            if base_fcf:
+                M["fcf_dcf"] = fcf_dcf_scen(base_fcf / sh, gsc, c3, tg, nc_ps, r)
+                SENS["fcf_dcf"] = {"base_ps": base_fcf / sh, "coe": coe, "tg": tg, "netcash_ps": nc_ps, "r": r}
+                ig = implied_growth(site_px / r, base_fcf / sh, coe, tg, nc_ps)
+                res["impl_basis"] = "fcf"
             else:
-                tg = min(TG, rf)  # צמיחה סופית לא עולה על הריבית חסרת הסיכון
-                M["eps_dcf"] = [dcf_ps(base[i] * conv, gsc[i], c3[i], tg=tg) * r for i in range(3)]
+                if not ser:  # אין נתוני תזרים בכלל — גיבוי: היוון לפי הרווח. תזרים שלילי/תנודתי מדי — מדלגים על השיטה
+                    M["eps_dcf"] = [dcf_ps(base[i] * conv, gsc[i], c3[i], tg=tg) * r for i in range(3)]
+                    SENS["eps_dcf"] = {"base_ps": c0 * conv, "coe": coe, "tg": tg, "netcash_ps": 0.0, "r": r}
+                ig = implied_growth(site_px / r, c0 * conv, coe, tg)
+                res["impl_basis"] = "eps"
+            res["implied_g"] = round(ig, 4) if ig is not None else None
+            res["g_base"] = round(gsc[1] if model == "cyclical" else g_pre, 4)
             res["coe"] = round(coe, 3)
             pes, pegs = [], []
             for p in peers_for(t, cfg, CURATED):
@@ -344,6 +596,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
                 res["pe_mult"] = [round(x, 1) for x in mq]
                 eb = base if model == "cyclical" else es
                 M["pe"] = [eb[i] * mq[i] * r for i in range(3)]
+                SENS["pe"] = {"eps": eb[1], "mult": mq[1], "r": r}
                 res["eps"] = [round(eb[i] * r, 3) for i in range(3)]
 
         elif False:
@@ -385,19 +638,35 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
             del M[k]
         else:
             M[k] = [round(x, 2) for x in v]
-    for k_ in [k_ for k_ in M if k_ != "eps_dcf"]:
-        M[k_] = compress(sorted(M[k_]), RATIO_MAX.get(model, RATIO_MAX["default"]))
-    d = M.get("eps_dcf")
-    if d and (min(d) <= 0 or max(d) / min(d) > RATIO_MAX.get(model, RATIO_MAX["default"])):
-        res["notes"].append("היוון נפסל (טווח רחב מדי)")
-        del M["eps_dcf"]
-    if M:
-        core = {k: v for k, v in M.items() if k != "eps_dcf"} or M  # היוון — בדיקה נוספת, לא בממוצע התרחישים
-        res["scen"] = [round(statistics.mean(v[i] for v in core.values()), 2) for i in range(3)]
-        res["fair"] = res["scen"]
+    cap_ = RATIO_MAX.get(model, RATIO_MAX["default"])
+    for k_ in [k_ for k_ in M if k_ not in ("eps_dcf", "fcf_dcf")]:
+        M[k_] = compress(sorted(M[k_]), cap_)
+    for k_ in ("fcf_dcf", "eps_dcf"):
+        d = M.get(k_)
+        if d and (min(d) <= 0 or max(d) / min(d) > cap_):
+            res["notes"].append("היוון נפסל (טווח רחב מדי)")
+            del M[k_]
+    if "fcf_dcf" in M:
+        M.pop("eps_dcf", None)  # גיבוי רק כשאין תזרים חופשי
+    hz = houses_component(AN.get("notes"), res.get("cons"), site_px, TODAY or dt_date.today(), market, cfg["src"].endswith(".TA"), usdils, fx_us=r,
+                          prefer_cons=(market == "us"))
+    if hz and 0.05 < hz[1] / site_px < 20:
+        M["houses"] = [round(x, 2) for x in hz]
+    bl = blend_methods(M, model)
+    if bl:
+        scen, fair, w = bl
+        res["scen"] = [round(x, 2) for x in scen]
+        res["fair"] = round(fair, 2)  # שווי הוגן ל-12 החודשים הקרובים (תוחלת משוקללת)
+        res["ev12"] = res["fair"]
+        res["upside"] = round((fair / site_px - 1) * 100, 1)
         res["spread"] = round(res["scen"][2] / res["scen"][0], 2) if res["scen"][0] > 0 else None
-        res["upside"] = round((res["scen"][1] / site_px - 1) * 100, 1)
-        res["methods"] = [{"kind": k, "label": LABEL.get(k, k) + (" (בדיקה נוספת)" if k == "eps_dcf" and len(core) < len(M) else ""), "v": v} for k, v in M.items()]
+        res["weights"] = {k: round(x, 3) for k, x in w.items()}
+        res["methods"] = [{"kind": k, "label": LABEL.get(k, k), "v": v, "e": round(expected(v), 2), "w": round(w.get(k, 0), 3)} for k, v in M.items() if k in w]
+        main = max((k for k in ("fcf_dcf", "pe", "bank", "eps_dcf") if k in w and k in SENS), key=lambda k: w[k], default=None)
+        if main:
+            sg = sens_grid(main, gsc[1], SENS[main])
+            if sg:
+                res["sens"] = sg
     lo, mean, hi, n = (f(info.get(k)) for k in ("targetLowPrice", "targetMeanPrice", "targetHighPrice", "numberOfAnalystOpinions"))
     if mean:  # יעדים במטבע הסימול: בת״א באגורות → שקלים; דואליות בדולר → שקלים לפי יחס המחירים
         ta = cfg["src"].endswith(".TA")
@@ -415,6 +684,8 @@ def gate_all(out, prev, warnings):
         if not v.get("scen"):
             continue
         errs = validate(v)
+        if not errs and v.get("fair") and v.get("price") and not 0.4 <= v["fair"] / v["price"] <= 2.5:
+            warnings.append(f"{t}: שווי הוגן {v['fair']} רחוק מהמחיר {v['price']} (פי {v['fair'] / v['price']:.2f})")
         if not errs:
             continue
         old = prev.get(t)
@@ -451,12 +722,14 @@ def main():
             try:
                 out[t] = company(t, cfg, market, src[t]["px"]["last"], rf_us, rf_il, fx)
             except Exception as e:  # noqa: BLE001
-                out[t] = {"t": t, "error": str(e)[:200]}
+                out[t] = prev.get(t) if prev.get(t, {}).get("scen") else {"t": t, "error": str(e)[:200]}  # כשל זמני — נשמר התרחיש הקודם
+                if out[t].get("scen"):
+                    warnings.append(f"{t}: {str(e)[:80]} — נשמר התרחיש הקודם")
     import datetime as dt
     out = gate_all(out, prev, warnings)
     ok = {t: v for t, v in out.items() if v.get("scen")}
     OUT.write_text(json.dumps({"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "usdils": fx, "rf_us": rf_us, "rf_il": rf_il,
-                               "version": 2, "warnings": warnings, "items": ok, "missing": [f"{t}: {v.get('error') or '; '.join(v.get('notes', []))}" for t, v in out.items() if t not in ok]},
+                               "version": 3, "warnings": warnings, "items": ok, "missing": [f"{t}: {v.get('error') or '; '.join(v.get('notes', []))}" for t, v in out.items() if t not in ok]},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for w in warnings:
         print("WARN", w)
