@@ -401,7 +401,7 @@ def run(model, key, F, now, fake=None, fake_verify=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
-    ap.add_argument("--model", default=os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")
+    ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or "claude-sonnet-5-5")  # 10.12.2026: מודל חזק — Haiku טעה במספרים ובכיוונים והסקירה נפסלה
     a = ap.parse_args(argv)
     now = dt.datetime.now(IL)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
