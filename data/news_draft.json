@@ -1,14 +1,15 @@
 {
  "log": {
-  "generated": "2026-12-10T17:23+02:00",
+  "generated": "2026-12-10T17:49+02:00",
   "model": "claude-haiku-5-5",
   "usage": [],
   "errors": [
-   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtGxyBBEH1kEH2awzk1M\"}",
-   "main: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtGy7wmrFm68RHLcZ2Su\"}"
+   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJw7XPyQixzBcdn2LaK\"}",
+   "items batch 1: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJw7ad9UCVhycLivabV\"}",
+   "main: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJwGVA4GuMofmN5okRY\"}"
   ],
   "rejected": 0,
-  "items": 362,
+  "items": 350,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
