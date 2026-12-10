@@ -51,6 +51,10 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "מחקר לכל מניה" -- python3 scripts/collect_research.py --out data/research.json
+      - name: Earnings vs estimates (SEC XBRL actuals + Yahoo consensus) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python3 scripts/run_step.py "דוחות מול ציפיות" -- python3 scripts/collect_earnings.py
       - name: Super-investors (SEC 13F, quarterly) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
