@@ -88,7 +88,14 @@
     "Section 232",
     "tariff",
     "Treasury market",
-    "capital requirements"
+    "capital requirements",
+    "\\bFOMC\\b",
+    "Federal Open Market Committee",
+    "monetary policy",
+    "discount rate",
+    "economic projections",
+    "stress test",
+    "Federal Reserve Board (finaliz|propos|invites|requests)"
    ],
    "wide_agencies": [
     "securities-and-exchange-commission",

@@ -1571,6 +1571,20 @@ class RegulationTracking(unittest.TestCase):
         self.assertEqual(its[0]["kind"], "press")
         self.assertEqual(self.cr.default_status(its[0], self.TODAY), "הודעה")
 
+    def test_fed_items_survive_build_as_market_wide(self):
+        # פריטי הפד נשארו בלי מניה ובלי ביטוי כלל-שוקי ונחתכו ב-build; עכשיו FOMC/ריבית/כללים עוברים, אישורי בקשות לא
+        fed = next(r for r in self.cfg["markets"]["us"]["rss"] if r["name"] == "Fed")
+        xml = self.FED_XML.replace("</channel>", "").replace("</rss>", "")
+        xml += ("<item><title>Minutes of the Federal Open Market Committee, October 27-28, 2026</title><link>https://www.federalreserve.gov/m1.htm</link>"
+                "<description>Minutes</description><pubDate>Wed, 18 Nov 2026 19:00:00 GMT</pubDate></item></channel></rss>")
+        its = self.cr.rss_items(xml, fed["name"], fed["agency"], "us", fed.get("keep"))
+        out = self.cr.build(its, self.cfg, self.TODAY)["us"]
+        titles = " | ".join(i["title"] for i in out)
+        self.assertIn("FOMC statement", titles)
+        self.assertIn("Minutes of the Federal Open Market Committee", titles)
+        self.assertIn("finalizes rule", titles)
+        self.assertNotIn("approval of application", titles)
+
     def test_config_covers_every_portfolio_and_israel_stock(self):
         meta = json.loads((ROOT / "content/site/meta.json").read_text(encoding="utf-8"))["portfolio"]
         il = json.loads((ROOT / "config/israel.json").read_text(encoding="utf-8"))["stocks"]
