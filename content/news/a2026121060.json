@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "CoreWeave ונביוס, שתיהן חשופות לתשתיות ענן AI ונסחרות בתנודתיות גבוהה, מושפעות מהמסר האופטימי.",
+ "k": 2026121060,
+ "macro": "השוק עדיין מתמודד עם חששות מהמימון והוצאות ההון של חברות הניאו-ענן.",
+ "src": "CNBC",
+ "sum": "ג'ים קרמר אמר ב-CNBC כי מניית CoreWeave יכולה להתאושש ל-60 דולר; המניה נסחרה ב-46.94 דולר אחרי עלייה של 4.61% ביום המסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "ג'ים קרמר: CoreWeave יכולה לחזור ל-60 דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNGFIOHRMZlQ2YzNyOTRPRm1wVDBmdW5GaENuSTRpb1BDRktUTkdQbmtNUXRJdmRlTlJRbEg5bXpOLWxnWXR3S2FpdTBFSGJuZ0VkTXBEblpvaFVrLVFDalFWYmhFbGg1QkctUG1tM0JjcFNNaHBWZXhRN1NrS2xkZXZseWJtNmZnYVJ3MGFGMWRUR2N5Njk3eXFER2RQc0lnSDNkbzJjcDVpQUdF?oc=5",
+ "auto": true
+}

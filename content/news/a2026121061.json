@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "AVGO": "+",
+  "TSM": "+",
+  "MRVL": "±"
+ },
+ "impact": "ברודקום עצמה מושפעת חיובית; ההצלחה בשבבי AI רלוונטית גם ל-TSMC ולמרוול כספקיות או מתחרות בשוק התשתיות.",
+ "k": 2026121061,
+ "macro": "ביקוש הבינה המלאכותית ממשיך להניע את רבעוני שבבי הרשת והמחשוב בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסטים משבחים את דוח הרבעון של ברודקום, שעקף את הציפיות לרבעון הנוכחי; המניה עלתה ב-1.39% ל-316.37 דולר.",
+ "t": [
+  "AVGO",
+  "TSM",
+  "MRVL"
+ ],
+ "title": "אנליסטים משבחים את דוח ברודקום שעקף ציפיות",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOXVSQlhRQzhfSmg3M3M3VlR6dG1SRUoxaWs0ZmQ1WGMxRnZUZlJmUmlBcURxN09VWFdiVk11SFE5M25GY2pxVi11bzdoT3Jza0RCemxFQklvbWk4ZF9pcU1WRzc2R0ZUdlJrY3FLcDdSRUlTd05FbVAtNnV2eGhDVFdGbmRIRkc5M1FGZ2VuSTFrOHdKUE5pLXI3M214OUpneWJrZnZ2bXo5UQ?oc=5",
+ "auto": true
+}

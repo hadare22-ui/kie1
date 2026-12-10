@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T08:24+02:00",
+  "generated": "2026-12-10T08:39+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2531,
+    "input_tokens": 2730,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3900,
+    "output_tokens": 3645,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 554,
+    "input_tokens": 2637,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 185,
+    "output_tokens": 3953,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 26719,
+    "input_tokens": 726,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2803,
+    "output_tokens": 625,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 26553,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2211,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +70,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 333,
+  "items": 332,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -73,7 +89,7 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 3,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -81,50 +97,94 @@
    "cat": "ענן",
    "d": "10.12.2026",
    "eff": {
-    "NBIS": "+",
-    "MSFT": "+",
-    "CRWV": "±"
+    "MSFT": "-",
+    "AMZN": "-",
+    "GOOG": "-"
    },
-   "impact": "נביוס ומיקרוסופט מושפעות ישירות מהרחבת הקיבולת; קורוויב, כשחקנית ניאו-ענן נוספת, מושפעת מאותה מגמה.",
-   "k": 2026121056,
-   "macro": "הביקוש לקיבולת חישוב ל-AI ממשיך להתרחב, ומוקדי הענן הגדולים מתחייבים להתחייבויות ארוכות טווח.",
-   "src": "TIKR.com",
-   "sum": "נביוס הרחיבה את הקיבולת שהיא מספקת למיקרוסופט עד 2027, לפי דיווח TIKR. במקביל, מאסק טען ש-GPU נחשבים רק כאשר הם מחוברים ופועלים בפועל. המניה זינקה ב-8.19% ביום האחרון ל-100.11 דולר.",
+   "impact": "מיקרוסופט עצמה מושפעת ישירות; ירידתה משפיעה גם על מניות ענן ובינה מלאכותית אחרות בתיק כמו אמזון וגוגל.",
+   "k": 2026121059,
+   "macro": "מגמת ירידה בחברות הענן והבינה המלאכותית מתחזקת לנוכח חששות מהוצאות ההון בתחום.",
+   "src": "ביזפורטל",
+   "sum": "מניית מיקרוסופט ירדה בכ-4% ל-457.89 דולר במסחר האחרון, בירידה החדה ביותר שלה מאז יוני.",
    "t": [
-    "NBIS",
     "MSFT",
-    "CRWV"
+    "AMZN",
+    "GOOG"
    ],
-   "title": "נביוס הרחיבה את קיבולת מיקרוסופט עד 2027 בזמן שמאסק מדגיש את חשיבות ה-GPU המחוברים בפועל",
+   "title": "מניית מיקרוסופט נופלת בכ-4%, הירידה הגדולה ביותר מאז יוני",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51X1IzMVBxcjdGbkdkWElKN0NPSGowX0ZuRkJMdmE1WDNmZGc5SWJyVzBiZ0xXU1ZEOE1kZy1BUHRDWUlzd0s2VERDaDNCOW9DU2NmQWdyMlhFcmxWQ3EzTkEwdFdLakF4U3p4bQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "10.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "CoreWeave ונביוס, שתיהן חשופות לתשתיות ענן AI ונסחרות בתנודתיות גבוהה, מושפעות מהמסר האופטימי.",
+   "k": 2026121060,
+   "macro": "השוק עדיין מתמודד עם חששות מהמימון והוצאות ההון של חברות הניאו-ענן.",
+   "src": "CNBC",
+   "sum": "ג'ים קרמר אמר ב-CNBC כי מניית CoreWeave יכולה להתאושש ל-60 דולר; המניה נסחרה ב-46.94 דולר אחרי עלייה של 4.61% ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "ג'ים קרמר: CoreWeave יכולה לחזור ל-60 דולר",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQY1VhQmQ1UnhueVFyYy1HVmpnNDFHWFg5Z1VMd0VUeFFVb3QwbUQ2UlI4OHV6bFhkV3dOLWZaSU1CRkZSbmxHRDFsSTNaYkRYeWM1RkZneGtHZGIyOExrdVRoR0dDMnpNclAtcGt3bVdTREhvdWkzN2swQjBFcXVoYnZCTVh6TWp0M0cwMld6VTJpWGI5VEZydkhXZHRsQnBBS3lkV3JjMTZfWWExWVZSY2JPc3g3MjJoNTIzb2h4VExDeU9fRWk1dHZEVWFPR3pJUzZZNm5Tbl9WODNuNFJoQUVFQ3NuVGprd0h5MjFLMmV4b3dMZmRwWU04OS0?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNGFIOHRMZlQ2YzNyOTRPRm1wVDBmdW5GaENuSTRpb1BDRktUTkdQbmtNUXRJdmRlTlJRbEg5bXpOLWxnWXR3S2FpdTBFSGJuZ0VkTXBEblpvaFVrLVFDalFWYmhFbGg1QkctUG1tM0JjcFNNaHBWZXhRN1NrS2xkZXZseWJtNmZnYVJ3MGFGMWRUR2N5Njk3eXFER2RQc0lnSDNkbzJjcDVpQUdF?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "TSM": "+",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום עצמה מושפעת חיובית; ההצלחה בשבבי AI רלוונטית גם ל-TSMC ולמרוול כספקיות או מתחרות בשוק התשתיות.",
+   "k": 2026121061,
+   "macro": "ביקוש הבינה המלאכותית ממשיך להניע את רבעוני שבבי הרשת והמחשוב בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטים משבחים את דוח הרבעון של ברודקום, שעקף את הציפיות לרבעון הנוכחי; המניה עלתה ב-1.39% ל-316.37 דולר.",
+   "t": [
+    "AVGO",
+    "TSM",
+    "MRVL"
+   ],
+   "title": "אנליסטים משבחים את דוח ברודקום שעקף ציפיות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOXVSQlhRQzhfSmg3M3M3VlR6dG1SRUoxaWs0ZmQ1WGMxRnZUZlJmUmlBcURxN09VWFdiVk11SFE5M25GY2pxVi11bzdoT3Jza0RCemxFQklvbWk4ZF9pcU1WRzc2R0ZUdlJrY3FLcDdSRUlTd05FbVAtNnV2eGhDVFdGbmRIRkc5M1FGZ2VuSTFrOHdKUE5pLXI3M214OUpneWJrZnZ2bXo5UQ?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "10.12.2026",
    "eff": {
-    "SNDK": "+",
+    "000660": "+",
     "MU": "+",
-    "000660": "±"
+    "SNDK": "+"
    },
-   "impact": "סנדיסק ומיקרון מושפעות ישירות מהמגמה; SK Hynix עשויה לחוות לחץ תחרותי בתחום ה-HBM בהמשך.",
-   "k": 2026121057,
-   "macro": "ביקוש הזיכרון לבינה מלאכותית מניע את שוק השבבים, בזמן שהמחירים בשוק הזיכרון הרחב נתונים לתנודתיות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית מיקרון זינקה ב-11.11% ל-739.08 דולר, וסנדיסק עלתה 4.26% ל-93.42 דולר. מנכ״ל סנדיסק הציג זיכרון הסקה עם צפיפות גבוהה פי 10 מ-HBM, כשהחברה מדגישה חוזי רצפה עם שולי רווח גולמי של לפחות 80%.",
+   "impact": "SK Hynix (000660) ומיקרון (MU) מושפעות ישירות מתנועת מחירי הזיכרון; סנדיסק (SNDK) נהנית מאותו מומנטום בשוק הזיכרון.",
+   "k": 2026121062,
+   "macro": "מחירי הזיכרון ממשיכים לעלות לנוכח ביקוש מרכזי הנתונים לזיכרון AI.",
+   "src": "Investing.com",
+   "sum": "מניות SK Hynix ו-Samsung זינקו בעקבות עליית מיקרון ב-11.11% ל-739.08 דולר ודוחות ברודקום החזקים.",
    "t": [
-    "SNDK",
+    "000660",
     "MU",
-    "000660"
+    "SNDK"
    ],
-   "title": "סנדיסק ומיקרון מובילות עליות ומכירות בזיכרון, בזמן שמנכ״ל סנדיסק מציג זיכרון הסקה חדש",
+   "title": "מניות SK Hynix ו-Samsung עולות בעקבות עליית מיקרון ודוחות ברודקום",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWEM3VzZnOTUzSFBOTFpNZXVlRlNVbHN3NVg5azZrcEJqS1JUZWhFVmdPQWRMQjFIV1lNclY1SUxPWG1oek9ZVUFGZFMxUV9VWVZsMmJtdUpmbHhkRW1QTW1lRGhPM0Z5SFVleEEwTXEydWs2Q1hqdWp5T29CN2g1aEVzTHNmdXlhUnR2OUVNSzlXY0ZKaVNKYVRnVDJhazhNRWJ0dTVJbmJ1Zw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbFpkTFhaQzBTMUFramNVcDdDV2d3c2h3VkZOTXQtaHQ1NTZmVXdPLXh4dVpQMjF5UVZTZWFWQ010dUhjNlFwOWJoVHB6ZnlidjhYb1NYdXFZNXJJR2tPUnhlS1p1N1c4Z3ZHRkpXbGw2MG0yeS16NkhSNHExckVmc2NHNUFhTlZKZkNHeVk0RDNPcDNBLTY5SmhuRVJ0M3EyZksxZ0FYYnVLZUR0XzlnMDdQXzE1MHRRc1F5d3g3Y1hSaGM?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
     "NVDA": "-",
@@ -132,20 +192,39 @@
     "CRWV": "±",
     "NBIS": "±"
    },
-   "impact": "אנבידיה מושפעת ישירות מהסיכון המשפטי והרגולטורי; TSMC ונביוס ו-CoreWeave עשויות להיות מושפעות מהשלכות על ייצור ומכירות שבבים.",
-   "k": 2026121058,
-   "macro": "בקרות היצוא של ארה״ב לסין מחריפות, והמתח הרגולטורי משפיע על כלל שרשרת אספקת השבבים.",
-   "src": "CNBC",
-   "sum": "אנבידיה הורידה את שכר מנכ״לה ג׳נסן הואנג ל-1 דולר בזמן שהחברה מפרטת הליכים משפטיים הולכים וגדלים. דיווחים מצביעים על חקירה בנוגע להסטת שבבים לסין, ואנבידיה נתפסת בעיני חלק מהציבור בחוסר אמון.",
+   "impact": "אנבידיה (NVDA) מושפעת ישירות מהסיכון המשפטי והרגולטורי; השערורייה סביב הסטת שבבים לסין נוגעת גם ל-TSMC, CoreWeave ונביוס כלקוחות או שותפות.",
+   "k": 2026121063,
+   "macro": "מתיחות הרגולציה על ייצוא שבבים לסין מתעצמת, ומשפיעה על שרשרת האספקה של שבבי ה-AI.",
+   "src": "Reuters",
+   "sum": "אנבידיה הודיעה על קיצוץ שכרו של מנכ״ל החברה ג׳נסן הואנג ל-1 דולר, במקביל לפירוט הליכים משפטיים הולכים וגדלים נגד החברה.",
    "t": [
     "NVDA",
     "TSM",
     "CRWV",
     "NBIS"
    ],
-   "title": "אנבידיה מתמודדת עם לחץ משפטי ורגולטורי הולך וגובר, והמנכ״ל מוריד את שכרו ל-1 דולר",
+   "title": "אנבידיה מורידה את שכרו של הואנג ל-1 דולר בזמן שמתרבים ההליכים המשפטיים",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaFFOMXdJUjM2S19TOVZpSEx1c1R2SjdJUDFDYjlpdFQzcWkyNE1qUVp5dW1rU05UeEdvQUwyd2htc0hONmc2SjhEY2hyOGxZWldvX05mNGdDWXdXQTI4dHh4bFRaY3V3WVpmdEFhRVEycFZUQ1psb1dOUGI5dGhMdExB0gGHAUFVX3lxTE9IMjJ2TFdSc1NVNWtvZV8yLWNuOWZMTEgyM3k2RDVhMS1tM3dUa3ZmNUExdlZzcGFHTUoyUWlnU1lDSlZyWXpWc1NRS0gzZDBKQ3lIUDFFRVVPVy1kb3FBc1lrLXh1elpaaXgzYmNwZF9VUmVvV1Qya19IZV9URThHR0UtSzJKSQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "M&A",
+   "d": "10.12.2026",
+   "eff": {
+    "AMZN": "±"
+   },
+   "impact": "אמזון (AMZN) עשויה להרחיב את פעילותה הישראלית ומושפעת מהעסקה הפוטנציאלית; הדיווח עדיין לא מאושר.",
+   "k": 2026121064,
+   "macro": "חברות הטכנולוגיה הגדולות ממשיכות במהלכי רכש בתחומי הבינה המלאכותית והענן.",
+   "src": "כלכליסט",
+   "sum": "לפי דיווח בכלכליסט, אמזון מנהלת מגעים לרכישת חברת דקארט הישראלית בהיקף של כ-7 מיליארד דולר.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "דיווח: אמזון במגעים לרכישת דקארט הישראלית בכ-7 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LeE14ZTFaMUFqbG51aWNBek1OdnliN3ZhVUhBRGZubndPWE4xdERIa0NPaHlmYkRlMnhaMXVUbUhqRjZHMmlrX2Z0dGFiSzlOM2JmMGpFZ09tTUNSdnQ4dDdkR1hyWm9uNWQ0?oc=5",
    "auto": true
   }
  ]
