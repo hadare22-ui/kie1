@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "אנבידיה נסחרת ב-132.82 דולר (+2.28%) ביום המסחר האחרון, אך הסיכון המשפטי והרגולטורי עשוי להכביד על המניה ועל מניות הענן והשבבים הקשורות אליה, כמו קורוויב ונביוס.",
+ "k": 2026121080,
+ "macro": "לחץ רגולטורי וחקירות סביב העברת שבבי AI לסין מעמיקים את הסיכון הכללי בסקטור הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "אנבידיה הגישה את דוח ה-10-Q שלה באיחור, ובו מופיעות \"תביעות ייצוגיות מרובות\" הקשורות ל-Megaspeed. שכרו של ג׳נסן הואנג ירד לדולר אחד.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה מגישה דוח רבעוני מאוחר וחושפת תביעות ייצוגיות הקשורות ל-Megaspeed",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNRHNIaUcwd2ZVNjdoZnozSHJIbWRmRHBLX0FmVXJBY1M1TXpZMHNvbGZzSjI3cGEzc0Y5WmF2blZTbTgxMlQzbklvRkF5VXdWQlZzU2xOYm9SMnlRT1BvSDY4YUJ0eHdSdVVFYXlrLVR5QURiSnlsdVR0bnpmdlV3aEFfakNLMFBMN0ZzTUFMMzI5dmNOUzA3UEhNMFhLc1p0djZyam1LYWZ5NjJRMWxPREtVcnlrY1o2Rng2eFVNMUxSc0JJb3AtcHVLUUF6WFdIdm54b3IzbU1XT2ZUV0x6Q252ajU2Qlc0S0htTnZEbFpjOWxheU1LcGYxTzhfWGhuUzRMekFmdG4?oc=5",
+ "auto": true
+}

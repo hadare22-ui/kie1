@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "TSM": "+",
+  "NVDA": "+",
+  "AVGO": "+"
+ },
+ "impact": "TSMC נסחרת ב-341.43 דולר (+1.12%). המספרים החזקים תומכים במיצוב החברה כספקית מרכזית לאנבידיה, לאפל ולברודקום.",
+ "k": 2026121083,
+ "macro": "הביקוש לתשתיות AI ממשיך להניע את שרשרת האספקה של השבבים, גם כשהמניות מתנדנדות.",
+ "src": "ביזפורטל",
+ "sum": "מכירות TSMC בנובמבר זינקו ב-64%, אך המניה המשיכה לרדת לפי הדיווחים. הביקוש לשבבי AI נותר חזק.",
+ "t": [
+  "TSM",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "הכנסות TSMC זינקו ב-64% בנובמבר בעקבות הביקוש לשבבי AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1sWDhXTmdNMDdaQmowNWRiUkRRUkI3VE9qNEd0cWp6WjVSTXRCUDFralU5M1JLU2prRUNhWElGVXo1ZVhBdUVxY09jUHdwMXNKN2RYOC0ycEZuWWtGaE9fZm40eXVLQ0xL?oc=5",
+ "auto": true
+}

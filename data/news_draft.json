@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T11:24+02:00",
+  "generated": "2026-12-10T11:58+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2120,
+    "input_tokens": 2737,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2732,
+    "output_tokens": 3893,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 27743,
+    "input_tokens": 2803,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2483,
+    "output_tokens": 3840,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 984,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 903,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 711,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 539,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 28172,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2431,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +86,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 344,
+  "items": 357,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -48,7 +96,7 @@
    "HARL": 3,
    "PHOE": 1,
    "CLIS": 6,
-   "MGDL": 3,
+   "MGDL": 6,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
@@ -57,48 +105,75 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 3,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "MSFT": "±"
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±",
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "מיקרוסופט (MSFT) — צמצום כוח אדם במרכז המחקר והפיתוח בישראל עשוי להשפיע על תכנית ההשקעות והעלויות של החברה.",
-   "k": 2026121077,
-   "macro": "צמצומים בחברות טכנולוגיה גדולות מתרחשים במקביל לתנודתיות בשוק התוכנה ולשאלות על החזר ההשקעה בבינה מלאכותית.",
-   "src": "כלכליסט",
-   "sum": "מיקרוסופט מפטרת עשרות עובדים במרכז הפיתוח שלה בישראל. המניה ירדה בכ-4% ביום המסחר האחרון ל-457.89 דולר.",
+   "impact": "אנבידיה נסחרת ב-132.82 דולר (+2.28%) ביום המסחר האחרון, אך הסיכון המשפטי והרגולטורי עשוי להכביד על המניה ועל מניות הענן והשבבים הקשורות אליה, כמו קורוויב ונביוס.",
+   "k": 2026121080,
+   "macro": "לחץ רגולטורי וחקירות סביב העברת שבבי AI לסין מעמיקים את הסיכון הכללי בסקטור הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "אנבידיה הגישה את דוח ה-10-Q שלה באיחור, ובו מופיעות \"תביעות ייצוגיות מרובות\" הקשורות ל-Megaspeed. שכרו של ג׳נסן הואנג ירד לדולר אחד.",
    "t": [
-    "MSFT"
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מיקרוסופט מפטרת עשרות עובדים במרכז הפיתוח בישראל",
+   "title": "אנבידיה מגישה דוח רבעוני מאוחר וחושפת תביעות ייצוגיות הקשורות ל-Megaspeed",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85Sm9JZTcwVy1ud1EyLXpqeFhJM1liQzVLTlhaWi15WWJLcWwzbEZRVkhwUm54Q3pOeGtldXd4TmZuaXFEUGNJZWJWN1JlYjctVW1qV3U4ZFRDdFc3SlphVGpraE5SNnNvcUVj?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNRHNIaUcwd2ZVNjdoZnozSHJIbWRmRHBLX0FmVXJBY1M1TXpZMHNvbGZzSjI3cGEzc0Y5WmF2blZTbTgxMlQzbklvRkF5VXdWQlZzU2xOYm9SMnlRT1BvSDY4YUJ0eHdSdVVFYXlrLVR5QURiSnlsdVR0bnpmdlV3aEFfakNLMFBMN0ZzTUFMMzI5dmNOUzA3UEhNMFhLc1p0djZyam1LYWZ5NjJRMWxPREtVcnlrY1o2Rng2eFVNMUxSc0JJb3AtcHVLUUF6WFdIdm54b3IzbU1XT2ZUV0x6Q252ajU2Qlc0S0htTnZEbFpjOWxheU1LcGYxTzhfWGhuUzRMekFmdG4?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "רגולציה",
    "d": "10.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "±"
+    "AMZN": "-"
    },
-   "impact": "נביוס (NBIS) נהנית מהמלצה חיובית של בית השקעות; במקביל, מניות ניאו-ענן אחרות כמו CRWV נסחרות בתנודתיות גבוהה.",
-   "k": 2026121078,
-   "macro": "ענף הניאו-ענן נתון לדיון על יכולת המימון של ההרחבות, ולכן המלצות אנליסטים משפיעות במיוחד על המניות בסקטור.",
-   "src": "TIKR.com",
-   "sum": "Canaccord קבעה יעד מחיר של 190 דולר לנביוס, והאנליסט קינגסלי קריין כתב שביקוש הבינה המלאכותית ״אמיתי וממשיך להתרחב״. המניה זינקה ביום המסחר האחרון ל-100.11 דולר.",
+   "impact": "אמזון נסחרת ב-257.55 דולר (-0.72%). אם החוק יעבור, רשת המשלוחים העירונית שלה עשויה לעמוד בפני עלויות תפעול נוספות.",
+   "k": 2026121081,
+   "macro": "רגולציה עירונית על לוגיסטיקה והעסקה מתרחבת ומשפיעה על ענקיות הקמעונאות והמשלוחים.",
+   "src": "CNBC",
+   "sum": "הצעת חוק משלוחים בניו יורק, בתמיכת ממדאני, צפויה לעלות להצבעה בשבוע הבא, ומכוונת לרשת המשלוחים של אמזון בעיר.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "AMZN"
    ],
-   "title": "נביוס מזנקת 6% לאחר יעד של 190 דולר מ-Canaccord",
+   "title": "הצעת חוק המשלוחים של ממדאני, התומך באמזון, תעלה להצבעה בשבוע הבא",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQ0dGNW9HWTJtQUhUUUhxd3dJUXJGNXR5ckJLNVZuMWJZdEYwSEdmWk1UZkZJYk1ROS1nY085Wl9vZTF1UVRPVzBZUXhkV3JUcHBFTUlRYnkxalh3WHVXb3QyQmp6aG56TmFqdTB0WFJpLTRTR21nRjdTMWxzTEVwUE530gGHAUFVX3lxTE15dWFhel9wRWQ1aE52RjR0RXhNTDVFRm9xcmxqb1l1cjhKY003SmFCRWp0WXp3eWQ0R3EtWURxcTQtNWxVeGZTZ2hrSjhMN3d0REFNT3lxb0EwV3ZEbkowSHRfUGUyaVlkTlowZ20xQndJVXUyWnNkU2tzOXB5Tkk4eWJPcUEySQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "10.12.2026",
+   "eff": {
+    "IBM": "+",
+    "AMZN": "+"
+   },
+   "impact": "IBM נסחרת ב-283.59 דולר (-0.91%). השותפות עם AWS מחזקת את מיצובה של IBM בשוק ה-AI הארגוני ובהכנה לאבטחה פוסט-קוונטית.",
+   "k": 2026121082,
+   "macro": "הביקוש הארגוני לבינה מלאכותית מאורגנת ולאבטחה קוונטית ממשיך להתרחב בקרב הספקים הגדולים.",
+   "src": "Investing.com",
+   "sum": "IBM ו-AWS הודיעו על השקת קבוצת שינוי משותפת שמטרתה לקדם סוכני AI ארגוניים מוסמכים ולהכין ארגונים לסיכוני קוונטום באבטחה.",
+   "t": [
+    "IBM",
+    "AMZN"
+   ],
+   "title": "IBM ו-AWS משיקות קבוצה משותפת לבינה מלאכותית ארגונית ואבטחת קוונטום",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQc2twaXVPeFVLSXM4SmUtUXg4cndYdW1DSUt4WHRBZHhIN2o3UDgxMXFXOVphRnB5VjJnc0U1OU44aFExMXpUVGxaemZLU2pZdjlBM2pCSVNaT1A5TFhqTFA4YlU2N3o4OHhPUGlVeGt5X0FYYjhSV2JXUkhiU2ppLWVlV01Zc2JJcExxVGJpU0lyRGNBaXFZU205WVF4eHlWYzRXZmY5dUx6dkhaRDh0Y2pxWGc0NkNQWlE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNc2pqc0tDOU5RVEZvMV9rZGdXT05fWEk1dzZ1LWotU1MtZHU2Xy10eW9ZTEZjUFhVZ3oydElsWUFJOHhqNDB6dnpxTGZwZFVKZngzY3J3b05nM2VjLWJRRklUR01Kak9UeTBSZ2k4cTU?oc=5",
    "auto": true
   },
   {
@@ -109,19 +184,61 @@
     "NVDA": "+",
     "AVGO": "+"
    },
-   "impact": "TSMC (TSM) — צמיחת המכירות מחזקת את תזת הביקוש לשבבי AI, וכך גם לאנבידיה (NVDA) וברודקום (AVGO) שתלויות בייצור שלה.",
-   "k": 2026121079,
-   "macro": "הביקוש לשבבי AI נשאר חזק, אך שאלות על תמחור והקצאת הון מכבידות על מניות השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "הכנסות TSMC בנובמבר זינקו ב-64% בזכות הביקוש החזק לשבבי AI, אך המניה נמשכת בירידה. מחיר המניה ב-prices: 341.43 דולר, עלייה של 1.12% ביום האחרון.",
+   "impact": "TSMC נסחרת ב-341.43 דולר (+1.12%). המספרים החזקים תומכים במיצוב החברה כספקית מרכזית לאנבידיה, לאפל ולברודקום.",
+   "k": 2026121083,
+   "macro": "הביקוש לתשתיות AI ממשיך להניע את שרשרת האספקה של השבבים, גם כשהמניות מתנדנדות.",
+   "src": "ביזפורטל",
+   "sum": "מכירות TSMC בנובמבר זינקו ב-64%, אך המניה המשיכה לרדת לפי הדיווחים. הביקוש לשבבי AI נותר חזק.",
    "t": [
     "TSM",
     "NVDA",
     "AVGO"
    ],
-   "title": "מכירות TSMC בנובמבר זינקו ב-64%, אך המניה ממשיכה לרדת",
+   "title": "הכנסות TSMC זינקו ב-64% בנובמבר בעקבות הביקוש לשבבי AI",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdjd2OWw0dDBkVkNQbEtTX2JrSXVVMjhFQ1FqaldQZ2NkcHB6YmRfYy0ydHFUWFdBU0U2YllBcWI4c0ZKbkRzMmJrWGFzMlBmRTJISmU4eFFkcUtvOWJRNTlUMW5ZZlQzbndfUm95dGlpNWFsMWVzSmJoMVh1Y0Vyd1RaaGVyWWFfbHJYQm8wUFZCNUN2U1NaQg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1sWDhXTmdNMDdaQmowNWRiUkRRUkI3VE9qNEd0cWp6WjVSTXRCUDFralU5M1JLU2prRUNhWElGVXo1ZVhBdUVxY09jUHdwMXNKN2RYOC0ycEZuWWtGaE9fZm40eXVLQ0xL?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "MRVL": "+"
+   },
+   "impact": "מרוול נסחרת ב-153.88 דולר (+4.83%). ההגנה על העסקה עשויה להרגיע משקיעים בנוגע לתזת הצמיחה, לצד חשש מירידת המניה.",
+   "k": 2026121084,
+   "macro": "הרחבת הקישוריות והאופטיקה בתשתיות AI היא מגמה מרכזית שמשפיעה על מיזוגים וחלוקת הרווחים בסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "מרוול טכנולוגי צופה צמיחה בתחום הבינה המלאכותית עד 2028 ומגינה על הסינרגיות של עסקת לומנטום בהיקף 11 מיליארד דולר, לאחר ירידה במניה.",
+   "t": [
+    "MRVL"
+   ],
+   "title": "מרוול רואה צמיחה בבינה מלאכותית עד 2028 ומגינה על עסקת לומנטום בהיקף 11 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONC01WGw3UFBzdzAzSjdBZF9CU3h2V01JYmxyZDVLVmNsdFp1bGlhMlMzQllaU1o4R0swcXBteU1ZWElWczI2bHI2UGRDenhEbzN3NndxaHF1bWs3aGY3SnMzbTJYekx0d09vZmNoOXVJdzI5REx2MFNXUGtZZ0NXVV9hSjY2a1dZZDN0QzhaRU5ENFYtTXROU0NOVTFlQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "10.12.2026",
+   "eff": {
+    "SNDK": "±",
+    "MU": "±",
+    "000660": "±"
+   },
+   "impact": "סנדיסק ומיקרון, שנסחרת ב-739.08 דולר (+11.11%), תלויות במחזור מחירי הזיכרון; אזהרה על שיא עלולה להכביד על המניות.",
+   "k": 2026121085,
+   "macro": "מחזור מחירי הזיכרון ממשיך להיות גורם מרכזי בתנודתיות של מניות הזיכרון בוול סטריט.",
+   "src": "Yahoo Finance",
+   "sum": "לאחר אזהרות על שיא אפשרי במחירי זיכרון NAND ו-DRAM, מתעוררת שאלה אם סנדיסק נסחרת בתמחור נמוך. סנדיסק נסחרת ב-93.42 דולר (+4.26%).",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "האם סנדיסק בתמחור נמוך לאחר אזהרות על שיא במחירי NAND ו-DRAM?",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1Q3UGFPdEkweXlwWmE3OXhwUXd2WVk3YlVKd0FUQW5YY0hKS2pCM3I5QUdtaXc3RGhRdzd3aTdzTDh6ZVhNVXZBLTl2MHdvY0JkX1B6Qy1OQjVYdHNVMHZId3NmbHZXNEVHWVI2VDV0NDY5a2NpTFl4TV94d2ZqM25YWVhrdjFFTWszVE04YUptZUZBSUVxdVZ2SVgya3E2cGNfb1FQMEhrUQ?oc=5",
    "auto": true
   }
  ]
