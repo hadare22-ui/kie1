@@ -303,7 +303,7 @@ def scrub_unknown(cand, errs):
         q = [x.strip() for x in re.findall(r"['‘’׳]([^'‘’׳]{8,})['‘’׳]", e)]
         if sec not in IDS or not q:
             return None
-        quotes.setdefault(sec, []).extend(re.sub(r"\s+", " ", x)[:30] for x in q)
+        quotes.setdefault(sec, []).extend(re.sub(r"\s+", "", re.sub(r"^\S{1,2}\s", "", x))[:20] for x in q)  # בלי רווחים ובלי שארית מילה בתחילת הציטוט
     if not quotes and not bad:
         return None
     if not isinstance(cand, dict):
@@ -317,7 +317,7 @@ def scrub_unknown(cand, errs):
         for para in re.findall(r"<p>(.*?)</p>", sec.get("html", ""), flags=re.S):
             sents = re.split(r"(?<=[.!?])\s+", para.strip())
             keep = [x for x in sents if not any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d])", x) for n in nums)
-                    and not any(qq in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)) for qq in qs)]
+                    and not any(qq in re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", x)) for qq in qs)]
             if keep:
                 paras.append("<p>" + " ".join(keep) + "</p>")
         if not paras:
@@ -364,10 +364,13 @@ def run(model, key, F, now, fake=None, fake_verify=None):
             log["attempts"].append({"errors": errs, "scrubbed": True})
             if not errs:
                 out = sc
-    if not out and last and cand is not None:  # 10.12.2026: פרק שהעורך השני מצא בו טעות בלי ציטוט — הפרק יורד, השאר מתפרסם (לפחות 4 מ-6)
-        flagged = {e.split(":", 1)[0].strip() for e in (log["attempts"][-1]["errors"] or [])}
+    dr0, flagged = (sc if 'sc' in locals() and sc is not None else cand), set()
+    for _r in range(3):  # 10.12.2026: פרק שנמצאה בו טעות — הפרק יורד, השאר מתפרסם (לפחות 4 מ-6), עד 3 סבבים
+        if out or not last or cand is None:
+            break
+        flagged |= {e.split(":", 1)[0].strip() for e in (log["attempts"][-1]["errors"] or [])}
         if flagged and flagged <= set(IDS) and len(IDS) - len(flagged) >= 4:
-            dr = dict(cand, sections=[x for x in cand.get("sections") or [] if x.get("id") not in flagged])
+            dr = dict(dr0, sections=[x for x in dr0.get("sections") or [] if x.get("id") not in flagged])
             errs = validate(dr, F, facts_json, min_secs=4)
             if not errs and (fake_verify or (key and not fake)):
                 v = verify_review(dr, facts_json, key, model, fake_verify)
@@ -375,6 +378,8 @@ def run(model, key, F, now, fake=None, fake_verify=None):
             log["attempts"].append({"errors": errs, "dropped": sorted(flagged)})
             if not errs:
                 out = dr
+        else:
+            break
     if out:
         titles = dict(SECTIONS)
         dates = [v.get("date") for v in F["indices"].values() if v.get("date")]
