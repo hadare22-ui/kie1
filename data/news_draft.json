@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T13:28+02:00",
+  "generated": "2026-12-10T13:37+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1911,
+    "input_tokens": 1536,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2363,
+    "output_tokens": 1861,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29055,
+    "input_tokens": 28747,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2303,
+    "output_tokens": 2577,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 362,
+  "items": 359,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -57,8 +57,118 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 0,
+  "main_items": 5,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "תוכנה",
+   "d": "10.12.2026",
+   "eff": {
+    "MSFT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) נמצאת בלב הדיון הרגולטורי על בטיחות AI, והתוכנית עשויה להשפיע על אופן פריסת מוצרי הבינה המלאכותית שלה.",
+   "k": 2026121101,
+   "macro": "הדיון על רגולציית AI מתחזק בוושינגטון ובאירופה, וחברות הטכנולוגיה מנסות לעצב את הכללים בעצמן לפני שייכפו עליהן.",
+   "src": "Axios",
+   "sum": "בראד סמית׳, נשיא מיקרוסופט, חשף בראיון ל-Axios תוכנית שנועדה למנוע תאונה הנובעת מבינה מלאכותית. מיקרוסופט מציבה את הנושא במרכז השיח הרגולטורי סביב מודלי AI מתקדמים.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "בראד סמית׳ ממיקרוסופט חושף תוכנית למניעת תאונת בינה מלאכותית",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNV0ZUQ1RwMXZaanRrQ0w2MTdXY1RIbjBQUjJqMWRfYWRYNUttX0lEdEhETEEwekhiT1JMNF9YUWJkbzV2amxpVURTV19QZFFRV0JGU1g2bV9rOHg4NGR2UU5LSjF3RmNGeUJPYWtzYWdqSFd4dFBxaGFwMWlhdzRqYlJwRGx3OVFBRExwTEZmUEN4Rms4bU02X3pWbExEcm5pY0JYR1BwZ2o3b00?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "NVDA": "+",
+    "MRVL": "+"
+   },
+   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבי AI; המניה מושפעת גם מתחזיות הבינה המלאכותית של חברות הענן. אנבידיה (NVDA) ומרוול (MRVL) נמצאות באותו מגזר.",
+   "k": 2026121102,
+   "macro": "הוצאות ההון של ספקי הענן הגדולים על תשתיות AI ממשיכות להניע את מניות השבבים.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "מניית ברודקום עלתה לאחר דוחות שעקפו את הציפיות בהכנסות וברווחים, והתחזית לרבעון הבא הייתה חזקה. הצמיחה מונעת על ידי ביקוש לשבבי AI.",
+   "t": [
+    "AVGO",
+    "NVDA",
+    "MRVL"
+   ],
+   "title": "ברודקום מזנקת לאחר תחזית חזקה והפתעה בהכנסות וברווחים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0FJTm9VMG1SRGN1TlpwSHR5c1pFTEQtZjRhRWxBZVJWTzVBSzQ4bFN4R2tuNWFGVGV5Y0NXV2FOMkVjbTRQQldtS1hlZVBzVk1jMW4tcU9hRDE0WTFxdXMyYlhzazFGeVhhaThiSUU5WlNtVTh4NDBUOU41aEVxb3NMaHFoZjVQVndHQTZvQUpSc1lCUGJnTEdrd2V1enR1aG5IaGZBdmZuSEp0aXFybWo4UDhzdw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "10.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "-"
+   },
+   "impact": "סנדיסק (SNDK) נהנית מיחס המחירים החיובי ל-NAND, ואילו מיקרון (MU) מושפעת לרעה יחסית מאותה הדינמיקה.",
+   "k": 2026121103,
+   "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה על רקע ביקוש AI, והמחירים משתנים בין קטגוריות הזיכרון השונות.",
+   "src": "TechCrunch",
+   "sum": "מנכ״ל סנדיסק אמר שמחירי דראם צפויים להיות גבוהים פי 20 עד 40 ממחירי NAND. הדבר נחשב חיובי לסנדיסק ופחות חיובי למיקרון.",
+   "t": [
+    "SNDK",
+    "MU"
+   ],
+   "title": "מנכ״ל Sandisk: דראם יקר פי 20 עד 40 מ-NAND, והשפעה שונה על סנדיסק ומיקרון",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWHV0ZTJvWk9UbEZLTW9KUGxjR21kck1Bak85N1BSSk8tcDVrSjFTZEdQV0hVV1MyS2ROc3A1Z3dlakt6SXo2bWpoQzluRWljS0llWnB3aEt4dkE2OWVpVFpUbzlXMV8yRWgwNjZwV0FlYVJvZnMwcUZ6U0tFR1ZLNWVYUkxBSlBfZ3c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "10.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "VRT": "-"
+   },
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעו מהחשש מעיכוב בפרויקטים ומאתגרי מימון. ורטיב (VRT) מושפעת מהשהיית פרויקטי תשתית.",
+   "k": 2026121104,
+   "macro": "סיכוני המימון והעיכובים בבניית מרכזי הנתונים מעלים שאלות על קצב ההשקעות בתשתיות AI.",
+   "src": "Yahoo Finance",
+   "sum": "חברת נסקייל השהתה פרויקט מרכז נתונים חשוב במערב וירג׳יניה עבור אנת׳רופיק, והדבר הוביל לירידות במניות חברות הניאו-ענן אחרי שעות המסחר.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "VRT"
+   ],
+   "title": "נסקייל משהה מרכז נתונים במערב וירג׳יניה עבור אנת׳רופיק ומניות הניאו-ענן נופלות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeGk1dlNTeFVaM0NCZ19KN01CeHZnSV8xRl9jNVZsM1YtZFJROGtSVVpES3BwSFFBdklIR1F1SnYwekdVVTNRZExCNWp5bWxjdV8tZTI0V2oxci1KajdiVmtaX0xFRHRScHZJZ1JOb09PRHUtZnpEUXdqLUZvRElOVTdaRHBrZG9WSXNxajNGWklPRDZhLUk4eDRB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±"
+   },
+   "impact": "אנבידיה (NVDA) נמצאת בלחץ כפול מדיווחי הרגולציה והמשבר בהנהלה. הדבר משפיע גם על מניות השבבים הקשורות לשוק ה-AI.",
+   "k": 2026121105,
+   "macro": "השוק עוקב בזהירות אחר סיכוני הממשל התאגידי והרגולציה סביב מוליכים למחצה וייצוא שבבים לסין.",
+   "src": "כלכליסט",
+   "sum": "אנבידיה הוסיפה לגורמי הסיכון בדוח 10-Q המתעכב את אובדן המנכ״ל ג׳נסן הואנג והחקירות הרגולטוריות. ג׳נסן הואנג התפטר מתפקיד המנכ״ל לפי הדיווחים, והמניה ירדה בהתאם.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM"
+   ],
+   "title": "אנבידיה מוסיפה לגורמי הסיכון בדוח המתעכב: אובדן ג׳נסן הואנג וחקירות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8wWElZRjcyQ204LVlCbXVSNG5PYTJ6QzBrVTQzSGR1Um9kbHQyM080TGNicEtnalQzSGtsVWZBUm1MM2Z5a2poeHV6dmx5TVhrX3Z0dTg2YkJWcmlxbTRRelVvQlp2OG5neno0?oc=5",
+   "auto": true
+  }
+ ]
 }

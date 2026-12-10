@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "VRT": "-"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעו מהחשש מעיכוב בפרויקטים ומאתגרי מימון. ורטיב (VRT) מושפעת מהשהיית פרויקטי תשתית.",
+ "k": 2026121104,
+ "macro": "סיכוני המימון והעיכובים בבניית מרכזי הנתונים מעלים שאלות על קצב ההשקעות בתשתיות AI.",
+ "src": "Yahoo Finance",
+ "sum": "חברת נסקייל השהתה פרויקט מרכז נתונים חשוב במערב וירג׳יניה עבור אנת׳רופיק, והדבר הוביל לירידות במניות חברות הניאו-ענן אחרי שעות המסחר.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "VRT"
+ ],
+ "title": "נסקייל משהה מרכז נתונים במערב וירג׳יניה עבור אנת׳רופיק ומניות הניאו-ענן נופלות",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeGk1dlNTeFVaM0NCZ19KN01CeHZnSV8xRl9jNVZsM1YtZFJROGtSVVpES3BwSFFBdklIR1F1SnYwekdVVTNRZExCNWp5bWxjdV8tZTI0V2oxci1KajdiVmtaX0xFRHRScHZJZ1JOb09PRHUtZnpEUXdqLUZvRElOVTdaRHBrZG9WSXNxajNGWklPRDZhLUk4eDRB?oc=5",
+ "auto": true
+}
