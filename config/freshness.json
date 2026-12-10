@@ -1,0 +1,552 @@
+{
+ "_note": "טבלת ציפיות טריות — scripts/freshness.py. generated = שעות מקסימום לחותמת הקובץ (סיווג auto). rules = תאריך הנתון עצמו: trading = ימי מסחר (tol = כמה ימי מסחר פיגור מותר מעבר לסשן האחרון שהושלם), age = ימים מקסימום מתאריך הנתון (סוף תקופה לחודש/רבעון), newest = התאריך החדש ביותר ברשימה, horizon = חייב להיות אירוע עתידי ברשימה, future = תאריך עתידי שלא עבר. הסף כבר כולל את שיהוי הפרסום הרגיל של המקור (CPI חודשי ~45-50 יום, רבעוני ~120, 13F ~140). חג חסר בלוח = התראה שגויה אחת, לא החמצה.",
+ "freq_days": {
+  "D": 5,
+  "W": 10,
+  "M": 50,
+  "Q": 120,
+  "A": 500
+ },
+ "calendar": {
+  "us": [
+   "2026-01-01",
+   "2026-01-19",
+   "2026-02-16",
+   "2026-04-03",
+   "2026-05-25",
+   "2026-06-19",
+   "2026-07-03",
+   "2026-09-07",
+   "2026-11-26",
+   "2026-12-25",
+   "2027-01-01",
+   "2027-01-18",
+   "2027-02-15",
+   "2027-03-26",
+   "2027-05-31",
+   "2027-06-18",
+   "2027-07-05",
+   "2027-09-06",
+   "2027-11-25",
+   "2027-12-24"
+  ],
+  "il": [
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-28",
+   "2026-10-05",
+   "2027-03-23",
+   "2027-04-22",
+   "2027-04-28",
+   "2027-05-12",
+   "2027-06-11"
+  ],
+  "weekday": []
+ },
+ "files": {
+  "data/stocks.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "tickers.*.pxDate",
+     "market": "us",
+     "tol": 0,
+     "overrides": {
+      "000660": {
+       "market": "weekday",
+       "tol": 2
+      }
+     }
+    }
+   ]
+  },
+  "data/indices.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "items.*.date",
+     "market": "us",
+     "tol": 0,
+     "overrides": {
+      "TA35": {
+       "market": "il"
+      },
+      "TA125": {
+       "market": "il"
+      },
+      "TA90": {
+       "market": "il"
+      },
+      "TABANKS": {
+       "market": "il"
+      },
+      "TAINS": {
+       "market": "il"
+      },
+      "TATECH": {
+       "market": "il"
+      },
+      "TAFIN": {
+       "market": "il"
+      },
+      "N225": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "KOSPI": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "TWII": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "STOXX50": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "DAX": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "FTSE": {
+       "market": "weekday",
+       "tol": 2
+      }
+     }
+    }
+   ]
+  },
+  "data/index_drivers.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "items.*.date",
+     "market": "us",
+     "tol": 0,
+     "overrides": {
+      "TA35": {
+       "market": "il"
+      },
+      "TA125": {
+       "market": "il"
+      },
+      "TA90": {
+       "market": "il"
+      },
+      "TABANKS": {
+       "market": "il"
+      },
+      "TAINS": {
+       "market": "il"
+      },
+      "TATECH": {
+       "market": "il"
+      },
+      "TAFIN": {
+       "market": "il"
+      },
+      "N225": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "KOSPI": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "TWII": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "STOXX50": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "DAX": {
+       "market": "weekday",
+       "tol": 2
+      },
+      "FTSE": {
+       "market": "weekday",
+       "tol": 2
+      }
+     }
+    }
+   ]
+  },
+  "data/index_profiles.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "items.*.date",
+     "max_days": 4
+    }
+   ]
+  },
+  "data/fx.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "items.*.date",
+     "market": "weekday",
+     "tol": 1,
+     "overrides": {
+      "USDILS_BOI": {
+       "kind": "age",
+       "max_days": 5
+      }
+     }
+    }
+   ]
+  },
+  "data/rates.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "us.date",
+     "market": "us",
+     "tol": 1
+    },
+    {
+     "kind": "trading",
+     "path": "us_live.*.date",
+     "market": "us",
+     "tol": 1
+    },
+    {
+     "kind": "age",
+     "path": "fred.*.date",
+     "max_days": 6
+    }
+   ]
+  },
+  "data/israel.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "trading",
+     "path": "tickers.*.pxDate",
+     "market": "il",
+     "tol": 0
+    },
+    {
+     "kind": "future",
+     "path": "tickers.*.earn_next",
+     "grace": 7,
+     "level": "low"
+    },
+    {
+     "kind": "age",
+     "path": "tickers.*.div.ex",
+     "max_days": 400,
+     "level": "low"
+    }
+   ]
+  },
+  "data/research.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "future",
+     "path": "tickers.*.earnings.next",
+     "grace": 7,
+     "level": "low"
+    },
+    {
+     "kind": "age",
+     "path": "tickers.*.earnings.history.0.0",
+     "max_days": 135,
+     "level": "low"
+    }
+   ]
+  },
+  "data/valuation.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "items.*.cons.date",
+     "max_days": 150,
+     "cls": "manual",
+     "level": "low"
+    }
+   ]
+  },
+  "data/company_news.json": {
+   "generated": 40,
+   "rules": []
+  },
+  "data/company_news_il.json": {
+   "generated": 40,
+   "rules": []
+  },
+  "data/alerts.json": {
+   "generated": 40,
+   "rules": []
+  },
+  "data/status.json": {
+   "generated": 40,
+   "rules": []
+  },
+  "data/hotnews.json": {
+   "generated": 3,
+   "rules": [
+    {
+     "kind": "newest",
+     "path": "days",
+     "field": "date",
+     "max_days": 4
+    }
+   ]
+  },
+  "data/hotnews_il.json": {
+   "generated": 3,
+   "rules": [
+    {
+     "kind": "newest",
+     "path": "days",
+     "field": "date",
+     "max_days": 4
+    }
+   ]
+  },
+  "data/regulation.json": {
+   "generated": 30,
+   "rules": [
+    {
+     "kind": "newest",
+     "path": "markets.*",
+     "field": "pub",
+     "max_days": 14,
+     "level": "low"
+    },
+    {
+     "kind": "horizon",
+     "path": "upcoming",
+     "field": "date",
+     "min_ahead": 0,
+     "level": "low"
+    }
+   ]
+  },
+  "data/israel_macro.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "items.*.asof",
+     "max_days": 50,
+     "freq_key": "freq",
+     "overrides": {
+      "biz_debt_gdp": {
+       "force_max": 190
+      },
+      "hh_debt_gdp": {
+       "force_max": 190
+      },
+      "nonres_eq": {
+       "force_max": 190
+      }
+     }
+    },
+    {
+     "kind": "horizon",
+     "path": "calendar.boi",
+     "min_ahead": 0,
+     "level": "low"
+    }
+   ]
+  },
+  "data/macro_world.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "countries.*.policy.date",
+     "max_days": 75
+    },
+    {
+     "kind": "age",
+     "path": "countries.*.cpi.period",
+     "max_days": 100
+    },
+    {
+     "kind": "age",
+     "path": "countries.*.y10.period",
+     "max_days": 50
+    },
+    {
+     "kind": "age",
+     "path": "countries.*.y10.date",
+     "max_days": 6
+    },
+    {
+     "kind": "age",
+     "path": "de10.date",
+     "max_days": 6
+    },
+    {
+     "kind": "age",
+     "path": "ea10.date",
+     "max_days": 6
+    },
+    {
+     "kind": "age",
+     "path": "il_curve.period",
+     "max_days": 50
+    },
+    {
+     "kind": "horizon",
+     "path": "calendar",
+     "field": "d",
+     "min_ahead": 0,
+     "level": "low"
+    }
+   ]
+  },
+  "data/israel_review.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "asof",
+     "max_days": 4
+    }
+   ]
+  },
+  "data/company_weekly.json": {
+   "generated": 192,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "date",
+     "max_days": 8,
+     "cls": "auto"
+    }
+   ]
+  },
+  "data/company_weekly_il.json": {
+   "generated": 192,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "date",
+     "max_days": 8,
+     "cls": "auto"
+    }
+   ]
+  },
+  "data/superinvestors.json": {
+   "generated": 40,
+   "rules": [
+    {
+     "kind": "age",
+     "path": "funds.*.period",
+     "max_days": 140
+    }
+   ]
+  },
+  "content/val/analysts.json": {
+   "rules": [
+    {
+     "kind": "newest",
+     "path": "*",
+     "collect": [
+      "notes.*.date",
+      "consensus.date"
+     ],
+     "max_days": 120,
+     "label": "יעדי אנליסטים"
+    }
+   ]
+  },
+  "content/val/*.json": {
+   "rules": [
+    {
+     "kind": "age",
+     "path": "asof",
+     "max_days": 120
+    },
+    {
+     "kind": "age",
+     "path": "built",
+     "max_days": 120
+    }
+   ]
+  },
+  "content/site/outlook.json": {
+   "rules": [
+    {
+     "kind": "age",
+     "path": "updated",
+     "max_days": 45
+    },
+    {
+     "kind": "age",
+     "path": "us.*.date",
+     "max_days": 120
+    },
+    {
+     "kind": "age",
+     "path": "eu.*.date",
+     "max_days": 120
+    },
+    {
+     "kind": "age",
+     "path": "asia.*.date",
+     "max_days": 120
+    },
+    {
+     "kind": "age",
+     "path": "il.*.date",
+     "max_days": 120
+    }
+   ]
+  },
+  "content/site/houses.json": {
+   "rules": [
+    {
+     "kind": "age",
+     "path": "asof",
+     "max_days": 45
+    }
+   ]
+  },
+  "content/site/meta.json": {
+   "rules": [
+    {
+     "kind": "age",
+     "path": "updated",
+     "max_days": 4,
+     "cls": "auto"
+    }
+   ]
+  },
+  "content/site/brief.json": {
+   "rules": [
+    {
+     "kind": "age",
+     "path": "date",
+     "max_days": 4,
+     "cls": "auto"
+    }
+   ]
+  },
+  "content/site/events.json": {
+   "rules": [
+    {
+     "kind": "horizon",
+     "path": "list",
+     "field": "d",
+     "min_ahead": 1
+    }
+   ]
+  }
+ }
+}
