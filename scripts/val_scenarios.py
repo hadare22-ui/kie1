@@ -373,11 +373,34 @@ def parse_date(s):
         return None
 
 
+RECENT_DAYS = 60
+RECENT_MIN = 3
+
+
+def recent_notes(notes, today, days=RECENT_DAYS):
+    """יעדים תקפים (ייחודיים לפי תאריך+יעד) שפורסמו ב-days הימים האחרונים."""
+    seen, out = set(), []
+    for n in notes or []:
+        t, dd = n.get("target"), parse_date(n.get("date"))
+        if not isinstance(t, (int, float)) or t <= 0 or dd is None or not 0 <= (today - dd).days <= days:
+            continue
+        key = (n.get("date"), round(float(t), 1))
+        if key not in seen:
+            seen.add(key)
+            out.append(n)
+    return out
+
+
 def houses_component(notes, cons, px, today, market, src_ta, usdils, fx_us=1.0, max_age=None, prefer_cons=False):
     """רכיב 'בתי השקעות': [נמוך, חציון, גבוה] סימטרי סביב החציון (כך שהתוחלת = החציון) במטבע המסחר, או None.
     notes: יעדים עם תאריך dd.mm.yyyy; רק מ-max_age הימים האחרונים. ישראל: סימול דולרי (src לא .TA) → כל היעדים בדולר ומוכפלים ב-fx_us; סימול .TA: יעד עם usd=True
     מוכפל בשער הדולר, ויעד גדול פי 20+ מהמחיר נחשב אגורות (÷100). סינון חריגים 0.25x–6x מהקונצנזוס (או מהחציון). קונצנזוס (כבר במטבע המסחר) — כשאין יעדים טריים
     (בארה״ב קודם כל קונצנזוס)."""
+    if max_age is None and len(recent_notes(notes, today)) >= RECENT_MIN:
+        # גל עדכוני יעדים: הקונצנזוס מתעכב — חציון היעדים מ-60 הימים האחרונים במקום ממוצע הקונצנזוס
+        h = houses_component(recent_notes(notes, today), cons, px, today, market, src_ta, usdils, fx_us, max_age=RECENT_DAYS, prefer_cons=False)
+        if h:
+            return h
     max_age = max_age or WCFG.get("house_max_age_days", 120)
 
     def fresh(d):

@@ -2142,3 +2142,116 @@ class FairValueStage2(unittest.TestCase):
         self.assertTrue(vs.fcf_ccy_ok("ILA", "USD"))  # דוחות בדולר, מחיר בשקלים — לפי שער הדולר
         self.assertTrue(vs.fcf_ccy_ok("USD", None))
         self.assertFalse(vs.fcf_ccy_ok("USD", "TWD"))  # מטבע שלישי — אין המרה אמינה
+
+
+class ValScoreStage3(unittest.TestCase):
+    """ציון אטרקטיביות: רכיבי משנה, ביטחון, דירוג, וכלל חציון בתי ההשקעות הטריים."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sc = load_module("val_score")
+        cls.vs = load_module("val_scenarios")
+        cls.today = dt.date(2026, 12, 10)
+
+    def test_houses_recent_median_beats_stale_consensus(self):
+        vs, today = self.vs, self.today
+        N = lambda t, d: {"target": t, "date": d}  # noqa: E731
+        cons = {"avg": 1570, "low": 800, "high": 3000, "date": "05.12.2026"}
+        notes = [N(1100, "03.12.2026"), N(1300, "03.12.2026"), N(775, "04.12.2026"), N(1500, "01.09.2026")]
+        h = vs.houses_component(notes, cons, 730.0, today, "us", False, 3.3, prefer_cons=True)
+        self.assertEqual(h[1], 1100)  # חציון של 3 הטריים, לא הקונצנזוס 1570 ולא היעד הישן
+        # פחות משלושה טריים → קונצנזוס כמו קודם
+        h2 = vs.houses_component(notes[:2] + [N(1500, "01.09.2026")], cons, 730.0, today, "us", False, 3.3, prefer_cons=True)
+        self.assertEqual(h2[1], 1570)
+        # בדיוק 60 יום נספר, 61 לא
+        old = [N(100, "11.10.2026"), N(110, "11.10.2026"), N(120, "10.10.2026")]
+        self.assertEqual(len(vs.recent_notes(old, today)), 2)
+
+    def test_value_mapping(self):
+        sc = self.sc
+        v, ex = sc.value_score(20.0, 0.02, 0.10)  # 20% + 2% - 10% = 12%
+        self.assertAlmostEqual(ex, 12.0)
+        self.assertAlmostEqual(v, (12 + 30) / 70 * 100)
+        self.assertEqual(sc.value_score(-50, 0, 0.1)[0], 0)
+        self.assertEqual(sc.value_score(80, 0, 0.08)[0], 100)
+        self.assertIsNone(sc.value_score(None, 0, 0.1)[0])
+
+    def test_quality_percentile_and_financial_bands(self):
+        sc = self.sc
+        uni = {"roe": [0.05, 0.10, 0.20, 0.30, 0.40], "opm": [0.1, 0.2, 0.3, 0.4, 0.5], "opm_trend": [-0.05, 0, 0.05, 0.1, 0.2], "lev": [-1, 0, 1, 2, 3], "fcf_conv": [0.5, 0.8, 1.0, 1.2, 1.5]}
+        best = {"roe": 0.40, "opm": 0.5, "opm_old": 0.3, "lev": -1, "fcf_conv": 1.5}
+        worst = {"roe": 0.05, "opm": 0.1, "opm_old": 0.3, "lev": 3, "fcf_conv": 0.5}
+        qb, nb, tb = sc.quality_score("dcf", best, uni)
+        qw, _, _ = sc.quality_score("dcf", worst, uni)
+        self.assertTrue(qb > 85 and qw < 15 and nb == tb == 5)
+        # מדד חסר - משקללים מחדש מהקיימים
+        q1, n1, _ = sc.quality_score("dcf", {"roe": 0.40}, uni)
+        self.assertEqual(n1, 1)
+        self.assertAlmostEqual(q1, 90.0)
+        # יקום קטן מדי - אין אחוזון
+        self.assertIsNone(sc.quality_score("dcf", best, {"roe": [0.1, 0.2]})[0])
+        # בנק: טווחים מוחלטים (ROE 5%->0, 18%->100; הון/נכסים 4%->0, 10%->100)
+        qf, nf, _ = sc.quality_score("bank", {"roe": 0.115, "eq_assets": 0.07}, {})
+        self.assertAlmostEqual(qf, 50.0)
+        self.assertEqual(nf, 2)
+
+    def test_trend_components(self):
+        sc, today = self.sc, self.today
+        self.assertAlmostEqual(sc.revisions_score({"d30": 0.10, "d90": 0.10}), 100)
+        self.assertAlmostEqual(sc.revisions_score({"d30": -0.2, "d90": -0.1}), 0)
+        self.assertIsNone(sc.revisions_score(None))
+        rows = [{"eps_surprise": 3}, {"eps_surprise": -1}, {"eps_surprise": 5}, {"eps_surprise": 2}, {"eps_surprise": -9}]
+        self.assertEqual(sc.surprise_score(rows), 75.0)  # רק 4 אחרונים
+        self.assertIsNone(sc.surprise_score([{"eps_surprise": 1}]))
+        notes = [{"date": "01.12.2026", "target": 110, "prev": 100}, {"date": "02.12.2026", "target": 90, "prev": 100}, {"date": "03.12.2026", "target": 120, "prev": 100},
+                 {"date": "01.06.2026", "target": 50, "prev": 100}, {"date": "04.12.2026", "target": 100, "prev": None}]
+        s, n = sc.house_change_score(notes, today)
+        self.assertEqual(n, 3)
+        self.assertAlmostEqual(s, 200 / 3)
+        t, found, exp = sc.trend_score(None, None, notes, today)
+        self.assertEqual((found, exp), (1, 3))
+
+    def test_risk_lower_is_better(self):
+        sc = self.sc
+        calm = {"vol": 0.15, "mdd": 0.05, "beta": 0.6, "lev": 0.0}
+        wild = {"vol": 0.70, "mdd": 0.50, "beta": 2.0, "lev": 4.0}
+        self.assertEqual(sc.risk_score("dcf", calm)[0], 100)
+        self.assertEqual(sc.risk_score("dcf", wild)[0], 0)
+        self.assertEqual(sc.risk_score("bank", {"vol": 0.3, "eq_assets": 0.12})[1], 2)
+        r = sc.risk_from_closes([100, 110, 99, 105] * 20)
+        self.assertTrue(r["vol"] > 0 and abs(r["mdd"] - 0.10) < 1e-9)
+        self.assertEqual(sc.risk_from_closes([100, 101]), {})
+
+    def test_total_and_rating_thresholds(self):
+        sc = self.sc
+        self.assertAlmostEqual(sc.total_score({"value": 100, "quality": 0, "trend": None, "risk": None}), 100 * 40 / 65)
+        self.assertAlmostEqual(sc.total_score({"value": 50, "quality": 50, "trend": 50, "risk": 50}), 50)
+        self.assertIsNone(sc.total_score({"value": None, "quality": 80, "trend": 80, "risk": 80}))
+        self.assertIsNone(sc.total_score({"value": 80, "quality": None, "trend": None, "risk": None}))
+        for s, r in ((65, "אטרקטיבית"), (64.9, "הוגנת"), (45, "הוגנת"), (44.9, "יקרה"), (0, "יקרה"), (100, "אטרקטיבית")):
+            self.assertEqual(sc.rating_of(s), r)
+
+    def test_confidence_rules(self):
+        sc = self.sc
+        rich = ["pe", "fcf_dcf", "houses"]
+        self.assertEqual(sc.confidence(rich, 5, 0, 0.9), "גבוהה")
+        self.assertEqual(sc.confidence(rich, 1, 1, 0.5), "בינונית")
+        self.assertEqual(sc.confidence(rich, 0, 2, 0.1), "נמוכה")  # 2 נקודות בלבד
+        # שיטה אחת, או רק בתי השקעות/טווח אנליסטים - לכל היותר נמוכה, גם כשהכול אחר מצוין
+        self.assertEqual(sc.confidence(["pe"], 9, 0, 1.0), "נמוכה")
+        self.assertEqual(sc.confidence(["houses", "an"], 9, 0, 1.0), "נמוכה")
+        self.assertEqual(sc.confidence(["houses"], 9, 0, 1.0), "נמוכה")
+
+    def test_sentence_and_score_item(self):
+        sc, today = self.sc, self.today
+        self.assertIn("אך", sc.sentence({"value": 80, "quality": 70, "trend": 50, "risk": 20}))
+        self.assertIn("מאוזן", sc.sentence({"value": 50, "quality": 55, "trend": 52, "risk": 60}))
+        self.assertEqual(sc.sentence({"value": 50, "quality": None, "trend": None, "risk": None}), "")
+        item = {"model": "dcf", "upside": 25.0, "coe": 0.09, "methods": [{"kind": "pe", "w": 0.5}, {"kind": "fcf_dcf", "w": 0.3}, {"kind": "houses", "w": 0.2}]}
+        raw = {"roe": 0.3, "opm": 0.4, "opm_old": 0.3, "lev": 0, "fcf_conv": 1.1, "vol": 0.25, "mdd": 0.2, "beta": 1.1, "div_yield": 0.01, "rev": {"d30": 0.02, "d90": 0.05}}
+        uni = {"roe": [0.1, 0.2, 0.3, 0.4, 0.05], "opm": [0.1, 0.2, 0.4, 0.5, 0.3], "opm_trend": [0, 0.1, -0.1, 0.05, 0.02], "lev": [0, 1, 2, 3, 4], "fcf_conv": [0.5, 0.9, 1.1, 1.3, 0.2]}
+        notes = [{"date": "01.12.2026", "target": 120, "prev": 100, "house": "x"}] * 3
+        s = sc.score_item("X", item, raw, uni, [{"eps_surprise": 2}, {"eps_surprise": 1}], notes, [], today)
+        self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "יקרה"))
+        self.assertEqual(set(("value", "quality", "trend", "risk", "conf", "txt")) - set(s), set())
+        self.assertIsNone(sc.score_item("X", dict(item, upside=None), raw, uni, None, None, [], today))
