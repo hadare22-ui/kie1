@@ -699,6 +699,11 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     return res
 
 
+def usable_prev(old):
+    """תרחיש קודם שאפשר לחזור אליו: בפורמט הנוכחי (fair סקלרי) בלבד — פורמט ישן (fair רשימה) מתעלמים."""
+    return bool(old) and bool(old.get("scen")) and not isinstance(old.get("fair"), (list, tuple))
+
+
 def gate_all(out, prev, warnings):
     """שער איכות לכל מניה. נכשלה → התרחיש התקין הקודם (אם עובר את השער) והסיבה ל-warnings; ההערות הפנימיות (warn) עוברות ל-warnings."""
     for t, v in list(out.items()):
@@ -707,12 +712,12 @@ def gate_all(out, prev, warnings):
         if not v.get("scen"):
             continue
         errs = validate(v)
-        if not errs and v.get("fair") and v.get("price") and not 0.4 <= v["fair"] / v["price"] <= 2.5:
+        if not errs and isinstance(v.get("fair"), (int, float)) and v.get("price") and not 0.4 <= v["fair"] / v["price"] <= 2.5:
             warnings.append(f"{t}: שווי הוגן {v['fair']} רחוק מהמחיר {v['price']} (פי {v['fair'] / v['price']:.2f})")
         if not errs:
             continue
         old = prev.get(t)
-        keep = old is not None and not validate(old)
+        keep = usable_prev(old) and not validate(old)
         warnings.append(f"{t}: {'; '.join(errs)} — " + ("נשמר התרחיש הקודם" if keep else "אין תרחיש קודם תקין, הוסר"))
         if keep:
             out[t] = old
@@ -745,7 +750,7 @@ def main():
             try:
                 out[t] = company(t, cfg, market, src[t]["px"]["last"], rf_us, rf_il, fx)
             except Exception as e:  # noqa: BLE001
-                out[t] = prev.get(t) if prev.get(t, {}).get("scen") else {"t": t, "error": str(e)[:200]}  # כשל זמני — נשמר התרחיש הקודם
+                out[t] = prev.get(t) if usable_prev(prev.get(t)) else {"t": t, "error": str(e)[:200]}  # כשל זמני — נשמר התרחיש הקודם
                 if out[t].get("scen"):
                     warnings.append(f"{t}: {str(e)[:80]} — נשמר התרחיש הקודם")
     import datetime as dt

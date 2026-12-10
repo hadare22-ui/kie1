@@ -119,7 +119,9 @@ def trend_score(rev, rows, notes, today, cfg=None):
 def risk_score(model, raw, cfg=None):
     r = (cfg or SC)["risk"]
     lev = band(raw.get("eq_assets"), *r["fin_eq_assets"]) if fin_kind(model) else band(raw.get("lev"), *r["lev"])
-    parts = [band(raw.get("vol"), *r["vol"]), band(raw.get("mdd"), *r["mdd"]), band(raw.get("beta"), *r["beta"]), lev]
+    b = raw.get("beta")
+    b = None if b is None or b < r["beta_min"] else min(b, r["beta_max"])  # בטא חסרה/נמוכה מדי לא אמינה — מתעלמים ומשקללים מחדש
+    parts = [band(raw.get("vol"), *r["vol"]), band(raw.get("mdd"), *r["mdd"]), band(b, *r["beta"]), lev]
     return avg(parts), sum(p is not None for p in parts), len(parts)
 
 
@@ -182,6 +184,9 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
     if coe is None and isinstance(item.get("coe3"), list) and item["coe3"]:
         coe = item["coe3"][len(item["coe3"]) // 2]
     v, ex = value_score(item.get("upside"), raw.get("div_yield"), coe, cfg)
+    kinds = [m["kind"] for m in item.get("methods") or [] if m.get("w", 1) > 0]
+    if v is not None and (len(set(kinds)) <= 1 or not set(kinds) - {"houses", "an"}):
+        v = min(v, cfg["value"].get("single_method_cap", 60))  # שווי שנשען על שיטה אחת / בתי השקעות בלבד
     q, qn, qt = quality_score(model, raw, uni, cfg)
     tr, tn, tt = trend_score(raw.get("rev"), earn_rows, notes, today, cfg)
     rk, rn, rt = risk_score(model, raw, cfg)
@@ -195,7 +200,6 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
         d = _pd(n.get("date"))
         if d and 0 <= (today - d).days <= cfg["confidence"]["recent_note_days"] and n.get("target"):
             n_recent += 1
-    kinds = [m["kind"] for m in item.get("methods") or [] if m.get("w", 1) > 0]
 
     def r(x):
         return None if x is None else round(x)

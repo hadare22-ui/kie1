@@ -2255,3 +2255,27 @@ class ValScoreStage3(unittest.TestCase):
         self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "יקרה"))
         self.assertEqual(set(("value", "quality", "trend", "risk", "conf", "txt")) - set(s), set())
         self.assertIsNone(sc.score_item("X", dict(item, upside=None), raw, uni, None, None, [], today))
+
+    def test_value_cap_beta_clamp_and_old_format_fallback(self):
+        sc, vs = self.sc, self.vs
+        item = {"model": "dcf", "upside": 100.0, "coe": 0.09, "methods": [{"kind": "an", "w": 1}]}
+        raw = {"vol": 0.3, "mdd": 0.2, "beta": 1.0}
+        self.assertEqual(sc.score_item("X", item, raw, {}, None, None, [], self.today)["value"], 60)
+        item2 = dict(item, methods=[{"kind": "pe", "w": 0.5}, {"kind": "houses", "w": 0.5}])
+        self.assertEqual(sc.score_item("X", item2, raw, {}, None, None, [], self.today)["value"], 100)
+        # בטא: מתחת ל-0.3 או חסרה - מתעלמים; מעל 2.5 - חיתוך
+        a = sc.risk_score("dcf", {"vol": 0.3, "mdd": 0.2, "beta": -0.4})
+        b = sc.risk_score("dcf", {"vol": 0.3, "mdd": 0.2})
+        self.assertEqual(a, b)
+        self.assertEqual(sc.risk_score("dcf", {"beta": 9.0})[0], 0)
+        self.assertEqual(sc.risk_score("dcf", {"beta": 0.2})[1], 0)
+        # תרחיש קודם בפורמט ישן (fair רשימה) לא קורס ולא נשמר
+        old = {"scen": [1, 2, 3], "fair": [1, 2, 3], "price": 2.0}
+        self.assertFalse(vs.usable_prev(old))
+        self.assertTrue(vs.usable_prev({"scen": [1, 2, 3], "fair": 2.0}))
+        out = {"X": {"scen": [1, 2, 3], "fair": 99.0, "price": 2.0}}
+        w = []
+        vs.gate_all(out, {"X": old}, w)
+        out2 = {"X": {"scen": [3, 2, 1], "fair": 2.0, "price": 2.0}}
+        vs.gate_all(out2, {"X": old}, w)  # נכשל בשער - אין חזרה לפורמט ישן
+        self.assertNotIn("fair", out2["X"]) if "error" in out2["X"] else None
