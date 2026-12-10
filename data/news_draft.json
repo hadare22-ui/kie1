@@ -1,58 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-10T17:19+02:00",
+  "generated": "2026-12-10T17:23+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2793,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4031,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2686,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3724,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 30315,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2157,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
+  "usage": [],
+  "errors": [
+   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtGxyBBEH1kEH2awzk1M\"}",
+   "main: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtGy7wmrFm68RHLcZ2Su\"}"
   ],
-  "errors": [],
   "rejected": 0,
   "items": 362,
   "il_items": {
@@ -73,118 +27,8 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 5,
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "AVGO": "±",
-    "MRVL": "-"
-   },
-   "impact": "ברודקום (AVGO) עצמה נמצאת במרכז הידיעה, וגם מרוול (MRVL) מוזכרת כחלק מאותה אזהרה.",
-   "k": 2026121132,
-   "macro": "האזהרות מגיעות בתקופה שבה משקיעים מבחינים בין חברות שמרוויחות מביקוש ל-AI לבין אלו שנתפסות ביוקר.",
-   "src": "Yahoo Finance",
-   "sum": "שני גורמים בוול סטריט הוציאו אזהרה למניית ברודקום, בעוד שהמניה זינקה ב-4.93% ביום המסחר האחרון ל-331.97 דולר.",
-   "t": [
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "ברודקום מקבלת אזהרה כפולה מוול סטריט",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONGRKSkt3dGF0Nno5cTg4WnJrbjZNVkN3V250UzdmVXZmVThraERISFJNNTdBbmJaRnh5ZUEtbGk1bk1RT2pHTTRXam95bTEwamgyMWFiRGdFTkdtV0NiNGFjamhtZ3ZQS1M1SVg2UFl5V2JrSUR3dEcwT1Bqamw3LXVXR3JsWFlZbEJ1VXJtTzMybDl1Ty1rX09Hc2Y?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "TSM": "-",
-    "NVDA": "-"
-   },
-   "impact": "TSMC (TSM) ומניות שבבי ה-AI בתיק, בהן אנבידיה (NVDA), חשופות לאותו דיון על תמחור ורווחים עתידיים.",
-   "k": 2026121133,
-   "macro": "הדיון על תמחור מניות הטכנולוגיה מתנהל לצד העלאת הריבית של הפד והחשש מהאטה בהשקעות ב-AI.",
-   "src": "TIKR.com",
-   "sum": "מניית TSMC ירדה ב-12% בחודש האחרון, ולפי מייק וילסון ממורגן סטנלי מניות השבבים תמחרו כמעט ללא צמיחה ברווחים עתידיים.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "TSMC וחברות שבבים בלחץ: מורגן סטנלי מזהירה מתמחור גבוה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNSVRIR1diNnBETWJOVG9iSS1VTGRrbGFZZWNPM2NuZll3dW96SVZXZnJqLTZ3SGpMUnNDekhhTjZ2ZlNzZERmSVBiTG5aT0xfWWFwcFVRbVJqZ0FkLUhRLWxOYTBpT3Q0dmo1cFFPZGoxbE9LVUhlV1l1MFpKejVsVjFmQUcxV0pkUGRmZXJHMnk3UHhrUERBZ3UtdThuVmVqN3I4TjViU2Z0akg5YVFTeDl1WUJGdXZGbGN4LUF5bnRHTXhMTm54bGpHQlIyR01FNVg5WjZSbXVzQ1RjdklJOFFVcHV4Q3V6amdfc29XVlRNSlFtdlg2SWFnb0FXdXRPdDYyOV84WUNHdkdKVjg2WHplWmRXWVhFODlOcWpfQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "AVGO": "±",
-    "GOOG": "±",
-    "NVDA": "±"
-   },
-   "impact": "ברודקום (AVGO) תלויה בציפיות הגבוהות לדוח, וגוגל (GOOG) ואנבידיה (NVDA) הן גורמים משפיעים על הביקוש לשבבי AI.",
-   "k": 2026121134,
-   "macro": "המשקיעים ממתינים לדוחות ולהחלטות הפד בתקופה של תנודתיות בשוק הטכנולוגיה.",
-   "src": "Yahoo Finance",
-   "sum": "אסטרטג שוק מציין שמניית ברודקום מתמודדת עם רף רווחים גבוה, ומחפש בהירות לגבי ההשפעה של גוגל ואנבידיה על החברה.",
-   "t": [
-    "AVGO",
-    "GOOG",
-    "NVDA"
-   ],
-   "title": "מניית ברודקום מול רף רווחים גבוה לקראת הדוח",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUXlzMW15bXJhTXhweVF5eXhHME5RaDNSaVBOT2JsMGotcGJzZXJKdkpCM2JaWjJBRk5OSUxMUldkM0tMMEtIbl9WRUFtTGNoaGVuTjJobFBXOEVWLXdYaGFTTEdORnpuOUdqS3JQNmQxNUttcVdUUFFnVGlnRGgwNjBRZjVmMnpnc25La2V5QXBVdTZ4RTlvaVZ2VQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "10.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "±"
-   },
-   "impact": "סנדיסק (SNDK) חשופה ישירות למחירי NAND, ומיקרון (MU) מושפעת מהמגמה הרחבה בשוק הזיכרון. סנדיסק ירדה ב-4.39% ביום האחרון.",
-   "k": 2026121135,
-   "macro": "מחירי הזיכרון הם מדד מרכזי לביקוש לתשתיות AI ולמחזור ההשקעות בשוק השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "מחירי NAND ירדו לראשונה בשנתיים על בסיס חודשי, בעוד זיכרון ה-AI שומר על יציבות יחסית.",
-   "t": [
-    "SNDK",
-    "MU"
-   ],
-   "title": "מחירי NAND רושמים ירידה חודשית ראשונה בשנתיים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNc1RhY29xTHBOdnk4UDdVeDdKOVFtTkUzQUF2czY5OEdtdWFlWXgzTmhZdHV5RTJfSmg3QjV3MDF5TnRuVGVQeUxOc09sYWNQdEd2SWc3T1RIdHZNM2VlZlBfckMwM3BzbGN3eW9jam9lSV9za0tRT21KVGx6UENybi1YZnVXN2JmdGtjZTFpTWhNakJOZkE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "10.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "AMZN": "±"
-   },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות מהשהיית פרויקטי ענן ה-AI, ואמזון (AMZN) מוזכרת כשותפה בסביבה זו.",
-   "k": 2026121136,
-   "macro": "השהיות בפרויקטי תשתית מעלות שאלות על קצב השקעות הענן הכולל ועל מימון חברות הניאו-ענן.",
-   "src": "TechCrunch",
-   "sum": "מרכז הנתונים של Nscale שנועד לשרת את Anthropic מושהה בעקבות צמצום הוצאות אצל אנבידיה, ומניות הניאו-ענן נפלו.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "AMZN"
-   ],
-   "title": "מרכז הנתונים של Nscale עבור Anthropic מושהה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcE1pZ21zTXpmQWtFMlR5U0pYVzVmb0oya3g0OHgzOTNyNzM3R1I3UmoxbmpNSHM3UjNuaGRfMnpnTldfSkprWDRXYm14d1J4ZFpSRkl5Q25HdV9UTllMSVE2RXJXTkk4eTVBMGlyeGxlZjZjaVF3d1BES1A4eXIxRlBXYXFjeFpQc0pjdGZKUDd0aUhUVnFZR1MtMXlOeVZJ?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
