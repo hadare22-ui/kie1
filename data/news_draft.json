@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T12:42+02:00",
+  "generated": "2026-12-10T13:13+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2005,
+    "input_tokens": 1148,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2421,
+    "output_tokens": 1219,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28428,
+    "input_tokens": 600,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2787,
+    "output_tokens": 313,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 28853,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2488,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 356,
+  "items": 359,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -49,7 +65,7 @@
    "PHOE": 1,
    "CLIS": 6,
    "MGDL": 6,
-   "TASE": 2,
+   "TASE": 0,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
@@ -62,70 +78,26 @@
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "±"
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±"
    },
-   "impact": "נביוס (NBIS) היא המושפעת הישירה; ירידה חדה בשבועות האחרונים נבחנת מחדש לאור הערכה אנליטית חיובית, והחשיפה לקורוויב (CRWV) ולחברות ה״ניאו-ענן״ האחרות ממשיכה להיות רגישה לאותם תנאי מימון.",
-   "k": 2026121091,
-   "macro": "מניות תשתית ה-AI נותרות תחת לחץ מתמשך בשל חששות מהמימון והוצאות ההון של הענן, ואנליסטים מחפשים נקודות כניסה לאחר הירידות.",
-   "src": "TIKR.com",
-   "sum": "קאנאקורד פתחה בסיקור של נביוס עם יעד מחיר של 190 דולר ומצביעה על כך שמכירות המניה במהלך הזמן האחרון הובילו לתמחור שגוי. המניה נסחרת כיום סביב 100 דולר, אחרי זינוק של 8.19% ביום המסחר האחרון.",
-   "t": [
-    "NBIS",
-    "CRWV"
-   ],
-   "title": "קאנאקורד מעריכה ש״ירידת נביוס הייתה מוגזמת״ ומציבה יעד של 190 דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVNCckFqRGtnbUh1OTljRk1Jc2paN1BsMFNsVUlhZkFiem1lU0o5QmY3OXpEZG5mREVxTWtORHdQTjBfLVQ2bXBnWFFjeVg5M3dySG5nbHRVTWdUSmRBYWlCWjNKOXRLSFV3eERydVBLSTJ5cERWV21hVTYtTE1SN3R3bkN5a2tRZnc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "10.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "VRT": "-",
-    "NVDA": "±"
-   },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעות ישירות מחשש למימון; ורטיב (VRT) רגישה להאטה בבניית מרכזי הנתונים שהם לקוחותיה.",
-   "k": 2026121092,
-   "macro": "סיכוני המימון של תשתית ה-AI הופכים למוקד הדאגה בוול סטריט, לצד שאלות על קצב ההוצאות של ספקי הענן הגדולים.",
-   "src": "Yahoo Finance",
-   "sum": "מניות ה״ניאו-קלאוד״ ירדו לאחר שאנבידיה הזהירה כי תנאי שוק שליליים עלולים להגביל מימון לחברות אלו. ההתראה מגיעה במקביל לדיווחים על עיכובים בפרויקטים גדולים של ענן AI.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "VRT",
-    "NVDA"
-   ],
-   "title": "קורוויב, IREN ונביוס נסוגות לאחר אזהרת אנבידיה מסיכוני מימון לחברות ניאו-ענן",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQVE5S3hncnRlZHE5c0VKOUYtcUVWcWNZLVZjLTVnWHZSTGQ1QVVyZG9SZEpUcUZnSjBabFEwdEgzV2lOTldFVEVoV1VqTEZqbjdlRlI2TUNpOXJ4eTdWM1RrSDcyUWczcTYxM1JaNzdGNmRmeFg4TUtlcUdDWENrN1pmRllRc0hKangzWHdBVEtIdk5l?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "10.12.2026",
-   "eff": {
-    "VRT": "-",
-    "CRWV": "-"
-   },
-   "impact": "ורטיב (VRT) רגישה לעיכובים בבניית מרכזי הנתונים; קורוויב (CRWV) מושפעת מאותו לחץ על מימון הניאו-ענן.",
-   "k": 2026121093,
-   "macro": "עיכובי מימון בפרויקטי מרכזי נתונים מעלים שאלות על קצב ההשקעות בתשתית ה-AI בשנים הקרובות.",
+   "impact": "אנבידיה עצמה מושפעת ישירות; ההשלכות נוגעות גם לחברות שרשרת האספקה והמחשוב בתיק.",
+   "k": 2026121096,
+   "macro": "הלחץ הרגולטורי על ייצוא שבבים לסין והמתח סביב ממשל התאגידים מעלים את רמת הסיכון בסקטור ה-AI.",
    "src": "Reuters",
-   "sum": "חברת Nscale הודיעה על השהיה זמנית של העבודה בקמפוס בינה מלאכותית במערב וירג׳יניה עקב עיכובים במימון. במקביל דווח על דחייה של פרויקט של 45 מיליארד דולר עם אנת׳רופיק, ומניית Aker ירדה בעקבות ההשהיה.",
+   "sum": "אנבידיה הגישה את דוח ה-10-Q שלה באיחור, ובו הוסיפה גורמי סיכון חדשים הכוללים אפשרות לאובדן ג'נסן הואנג וחקירות רגולטוריות, לצד הפחתת שכרו של המנכ״ל ל-1 דולר. המניה נסחרה ב-132.82 דולר לאחר עלייה של 2.28%.",
    "t": [
-    "VRT",
-    "CRWV"
+    "NVDA",
+    "AVGO",
+    "TSM"
    ],
-   "title": "Nscale משהה זמנית את העבודה בקמפוס ה-AI במערב וירג׳יניה בשל עיכובי מימון",
+   "title": "אנבידיה מתעכבת בדיווח הרבעוני ומוסיפה גורמי סיכון: אובדן ג'נסן הואנג וחקירות",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFdwQ1hZNjZFSll1OGNwYk90MmV5YnRPX25YMkJjTG5EWXdQSjdqekJocWQwS2ZYbXJVUHN5bXdla1dlbkdBOVdmd0tfSWU2a2tHeEJvMHdPQUM0bHVmajJEQXB6NjlaVUpJb1BoaGh1RF9TU3Y5MkxJazhpcTlNVThxSXV1eUc5LUVnSWQyZ1NkWXJfZmFOWWR5WlhqWVg4R2pxU01KNWctZ2JaYnAxMmppTmZTVFhDN2ZNNw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ3pDeXFxM09md2dYWTlIeXdoS2VZVFF2cWFHOXo3STRMTC1wb3kzVk5OUmVEd3pEVV9IY2ItclcyYjh6VGFnRjJtbXljZDVlTUtvdmpFaGJrY2pLNGNZTDNJRkRuZWJFbDJMWFZxNmo5N0doM0I2aTJSNFMyeTVaa0F3WmFQRUxDd1hMR2JuMzBlRkVpTmpaVW1oN0s0MUhUa1RYbHBHdkJLU0U?oc=5",
    "auto": true
   },
   {
@@ -133,22 +105,22 @@
    "d": "10.12.2026",
    "eff": {
     "SNDK": "+",
-    "MU": "±",
-    "000660": "±"
+    "MU": "+",
+    "000660": "+"
    },
-   "impact": "סנדיסק (SNDK) נהנית מביקוש לפלאש לדאטה סנטרים; מיקרון (MU) חשופה יותר לחולשה בתמחור ה-DRAM.",
-   "k": 2026121094,
-   "macro": "מחזור הזיכרון בשוק ה-AI מתגבש לתוך עליית מחירים מובנית בפלאש ובזיכרון דינמי, בזמן שביקוש הצרכנים מתרכך.",
+   "impact": "סנדיסק נהנית מהמעבר של הביקוש לכיוון מרכזי נתונים; מיקרון וה-SK Hynix נחשבות לחברות זיכרון מקבילות.",
+   "k": 2026121097,
+   "macro": "הביקוש לזיכרון לבינה מלאכותית ממשיך לשנות את מבנה שוק הזיכרון העולמי.",
    "src": "TIKR.com",
-   "sum": "מנכ״ל סנדיסק אמר כי עלות ה-DRAM גבוהה פי 20 עד 40 מזו של NAND, ולקוחות מודים שהעריכו בחסר את כמות ה-NAND הנדרשת להסקה. המניה עלתה ב-4.26% ביום המסחר האחרון ומיקרון זינקה ב-11.11%.",
+   "sum": "מנכ״ל סנדיסק צופה שמרכזי נתונים יהוו בתוך שנתיים כ-60% משוק הפלאש, בעוד חשיבות הטלפונים פוחתת. המניה עלתה ב-4.26% ל-93.42 דולר.",
    "t": [
     "SNDK",
     "MU",
     "000660"
    ],
-   "title": "מנכ״ל סנדיסק: דראם יקר פי 20 עד 40 מ-NAND; חדשות טובות לסנדיסק, פחות למיקרון",
+   "title": "סנדיסק צופה שמרכזי נתונים יהוו כ-60% מהשוק תוך שנתיים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM1ViazNPOGV5U3ZDb1A1Q3NPcWN4ZXVPekZMLXpwVmtmV0xDYVRyTTBYRF9CYnJEQ01UbmF6ZkQ3SUlvekwzcFBiR3BSQ0VYdDd0VElSYXVzLVZPT25saE5GaVVVMHd4MFdxdVdmUnAtcXZXemQ4dzJ0N19WeTRYRGZOd0plZktyMUpMRktXWVo3RUZ4MUpLeHB6NVdmNWFvQWc2TXo5NkphMndBbi1qTFgtT2laS201QTRtWXdXVQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcno2UzVNQmlFZzhjNjRFbTVqMmJGdVhqbUtBeW9hT29pVzNTUmpyMXpjVmNQeElpWTlGam0xNTU4S0dLeThXTzY2cXUtNS1mSVhUVmZ0RUVvbUVqVkVJNEJvT1NTNzV6aUlOTERnczI1VnZqbFZtM1Zzb2VEemlvaW9oeEdXOEVITDlCdVpwNnh0SXhicUVRb3BuOFNmbnh2eXVxYkFqem5rLV9BWTZ2X1BPUl8yb2FVd1poNF9Td3hIUQ?oc=5",
    "auto": true
   },
   {
@@ -156,22 +128,62 @@
    "d": "10.12.2026",
    "eff": {
     "AVGO": "+",
-    "MRVL": "+",
-    "NVDA": "±"
+    "MRVL": "±"
    },
-   "impact": "ברודקום (AVGO) נהנית ישירות מהביקוש לשבבי AI; קישורי רשת ושבבים קשורים כמו מרוול (MRVL) נבחנים מחדש לאור ההערכות לצמיחה.",
-   "k": 2026121095,
-   "macro": "הוצאות ההון של ספקי הענן הגדולים ממשיכות להניע את שרשרת שבבי ה-AI, אף שחששות מהוצאות ומימון נותרים.",
+   "impact": "ברודקום מושפעת ישירות מתחזית ה-AI; מרוול וקרדו נחשבות לחברות קישוריות מקבילות בתחום.",
+   "k": 2026121098,
+   "macro": "ההשקעות של ספקי הענן הגדולים בתשתיות AI ממשיכות לגדול ותומכות בביקוש לשבבי רשת ומחשוב.",
    "src": "Investing.com",
-   "sum": "מניית ברודקום עלתה לאחר דוח שהוביל לתחזית הכנסות גבוהה מהצפוי, בזכות ביקוש לשבבי AI. BMO שמרה על יעד המחיר של 575 דולר והעלתה את תחזית הכנסות ה-AI.",
+   "sum": "BMO שמרה על יעד המחיר של ברודקום ב-575 דולר לאחר שהחברה העלתה את תחזית הכנסות ה-AI. המניה עלתה ב-1.39% ל-316.37 דולר.",
    "t": [
     "AVGO",
-    "MRVL",
-    "NVDA"
+    "MRVL"
    ],
-   "title": "ברודקום מזנקת לאחר תחזית חזקה מהצפוי בזכות צמיחה בשבבי AI",
+   "title": "BMO שומרת על יעד המחיר של ברודקום ב-575 דולר בעקבות העלאת תחזית הכנסות ה-AI",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUmJDSTN4b0E1UzVNOWpLUjdzdEw1Y2VJYW4yMXEtY2xGYURMa3dWZGQzTHFFY3BJTkFtWHQtdlA2ZHktcXkyUDJGTWR6bG50TTBYb3lGQldoTFFBVnhjTW40T2ltOEFXU2RMVVdCNWhrc2FCZ3ZpMXpEbENNeDFXUVF1WGtyVEZydUF5WE9rNW5YWUFjNjFLWHNyRDZaNmc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5CZ001bEVndWFxRDdEaGVHLUZTTjE3ZWVIUEltbHFvQ29XTm1KdURrVnUydFpLb2RJOXVqN095SWUzNlM1azVUQ1MzUGFfUTcyZWF0ZmhqT0NnMjR1aGJOV2ZUa3lJT19jbTUwNzhheHplQUhC?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "10.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "קורוויב ונביוס חשופות לתנאי המימון והחוב; עליות המניות האחרונות נשענות על גיוסי הון והסכמים חדשים.",
+   "k": 2026121099,
+   "macro": "תלות בהון חיצוני ובשיעורי ריבית גבוהים מעלה את הרגישות של חברות התשתית לסביבה המאקרו.",
+   "src": "Yahoo Finance",
+   "sum": "פורסם הסבר לסיכוני המימון של חברות הניאו-ענן, בהן קורוויב ונביוס. קורוויב עלתה ב-4.61% ל-46.94 דולר ונביוס ב-8.19% ל-100.11 דולר לאחר סגירת עסקה של 3 מיליארד דולר.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "הוסברו סיכוני המימון של חברות הניאו-ענן: קורוויב, נביוס, IREN ואפלייד דיגיטל",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUEw0eVhBa2xHdjl4Y01FZ2N6aERLOE15dWk3UFRFcmJ5LXRlRVozZ3htcGRiSFIwdnVmRUVXYWNzQ0ZjcExudWt2THQwcXVXYVVyTHg3Tm5IOGxJOEpHRXdZRHFDeElyM0dXNmJHU1djYUpPSHdBS2FzdUVITFZadkRhNjNtbVBtUng1elpITC1sdEM1ZUhXMXMxdE11YWR6MXhPaXZMcy1zUE0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "MRVL": "+",
+    "AVGO": "+"
+   },
+   "impact": "מרוול מושפעת מהעסקה ומתחזית הצמיחה; קרדו נחשבת למתחרה ישירה בתחום הקישוריות ל-AI.",
+   "k": 2026121100,
+   "macro": "המעבר לרשתות Ethernet והביקוש לקישוריות מהירה ממשיכים לעצב את השוק של שבבי הרשת ל-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מרוול צופה צמיחה בתחום ה-AI עד 2028 ומגינה על עסקת לומנטום בהיקף 11 מיליארד דולר, תוך הדגשת חיסכון בעלויות. המניה עלתה ב-4.83% ל-153.88 דולר, אך בהמשך השבוע נרשמו לחצי מכירות.",
+   "t": [
+    "MRVL",
+    "AVGO"
+   ],
+   "title": "מרוול מציגה תוכנית צמיחה ב-AI עד 2028 ומגינה על עסקת לומנטום",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdHc1d0hSU3dFOEJuUEpRVEFvdURieHVWNlZua0dkS3J6OUhUaFdqY1kzbnV3ZEhmeUNJWFlLdDZhMFd1WC1qdWV5ZE8tZ1lfSFA3LW5FLXJyWnVSUHZ1NklYNF9ZSnpMa2djRllXZGI3ZHkwbVR3VElzSlp5a0ZueGxZV1RNZ0hiTF9uNDRIN0RfSkRMSTYxUV9YRnFqMEk?oc=5",
    "auto": true
   }
  ]

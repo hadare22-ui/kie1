@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "קורוויב ונביוס חשופות לתנאי המימון והחוב; עליות המניות האחרונות נשענות על גיוסי הון והסכמים חדשים.",
+ "k": 2026121099,
+ "macro": "תלות בהון חיצוני ובשיעורי ריבית גבוהים מעלה את הרגישות של חברות התשתית לסביבה המאקרו.",
+ "src": "Yahoo Finance",
+ "sum": "פורסם הסבר לסיכוני המימון של חברות הניאו-ענן, בהן קורוויב ונביוס. קורוויב עלתה ב-4.61% ל-46.94 דולר ונביוס ב-8.19% ל-100.11 דולר לאחר סגירת עסקה של 3 מיליארד דולר.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "הוסברו סיכוני המימון של חברות הניאו-ענן: קורוויב, נביוס, IREN ואפלייד דיגיטל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUEw0eVhBa2xHdjl4Y01FZ2N6aERLOE15dWk3UFRFcmJ5LXRlRVozZ3htcGRiSFIwdnVmRUVXYWNzQ0ZjcExudWt2THQwcXVXYVVyTHg3Tm5IOGxJOEpHRXdZRHFDeElyM0dXNmJHU1djYUpPSHdBS2FzdUVITFZadkRhNjNtbVBtUng1elpITC1sdEM1ZUhXMXMxdE11YWR6MXhPaXZMcy1zUE0?oc=5",
+ "auto": true
+}
