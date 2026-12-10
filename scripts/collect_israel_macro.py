@@ -162,7 +162,7 @@ def item(key, he, unit, freq, d, v, src, url, prev=None, prev_d=None, chg_u="pp"
     if prev is not None:
         o["prev"] = round(prev, nd)
         o["prev_date"] = label(freq, prev_d)
-        o["chg"] = round((v / prev - 1) * 100, 2) if chg_u == "%" else round(v - prev, nd)
+        o["chg"] = round((v / prev - 1) * 100, 2) if chg_u == "%" else round(round(v, nd) - round(prev, nd), nd)  # שינוי מהערכים המעוגלים — 3.06→3.1 מול 3.01→3.0 = +0.1, לא 0.0
         o["chg_u"] = chg_u
     o.update(extra)
     return key, o
