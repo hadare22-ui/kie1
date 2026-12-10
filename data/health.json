@@ -1,28 +1,28 @@
 {
- "generated": "2026-12-10T23:38+02:00",
+ "generated": "2026-12-10T23:47+02:00",
  "ok": false,
  "critical": [
   "10 החדשות החמות: 17 ידיעות בלי הסבר בעברית — מודל: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credit",
-  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"CreditExhausted: API 400: {\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"invalid_request_error\\\",\\\"message\\\":\\\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\\\"},\\\"request_id\\\":\\\"req_011ChtmYVjdh975Z1SaWeXF6\\\"}\"]}]",
+  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"CreditExhausted: API 400: {\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"invalid_request_error\\\",\\\"message\\\":\\\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\\\"},\\\"request_id\\\":\\\"req_011ChtnBPPfczdVuRQiwbwZi\\\"}\"]}]",
   "טריות data/israel_review.json [איסוף חוזר יתקן]: generated Noneh>40h",
   "נגמרו הקרדיטים ב-API של Anthropic — הטקסטים באתר לא מתעדכנים"
  ],
  "minor": [
   "חדשות ישראל: 18 ידיעות בלי הסבר בעברית — מודל: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credit",
-  "רגולציה — מקורות שנכשלו: הסבר: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"; הסבר: API 400: {\"type\":\"error\",\"error\":{\"t",
-  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmXFKS4vWA6rARVdkyZ\"}; items batch 1: API 400: {\"type\":\"error\",",
-  "סקירת ישראל — נפסלה, נשארה הקודמת: CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYWvpWCi6dvayVsdqH\"}",
+  "רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden; news רשות ניירות ערך: HTTP Error 429: Too Many Requests; הסבר: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Pleas",
+  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}; items batch 1: API 400: {\"type\":\"error\",",
+  "סקירת ישראל — נפסלה, נשארה הקודמת: CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnBQkH4YbgvEtX9ksoC\"}",
   "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (149 ימים>120)"
  ],
  "issues": [
   "חשוב: 10 החדשות החמות: 17 ידיעות בלי הסבר בעברית — מודל: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credit",
-  "חשוב: התדריך האחרון נוצר מתבנית: [{\"errors\": [\"CreditExhausted: API 400: {\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"invalid_request_error\\\",\\\"message\\\":\\\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\\\"},\\\"request_id\\\":\\\"req_011ChtmYVjdh975Z1SaWeXF6\\\"}\"]}]",
+  "חשוב: התדריך האחרון נוצר מתבנית: [{\"errors\": [\"CreditExhausted: API 400: {\\\"type\\\":\\\"error\\\",\\\"error\\\":{\\\"type\\\":\\\"invalid_request_error\\\",\\\"message\\\":\\\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\\\"},\\\"request_id\\\":\\\"req_011ChtnBPPfczdVuRQiwbwZi\\\"}\"]}]",
   "חשוב: טריות data/israel_review.json [איסוף חוזר יתקן]: generated Noneh>40h",
   "חשוב: נגמרו הקרדיטים ב-API של Anthropic — הטקסטים באתר לא מתעדכנים",
   "משני: חדשות ישראל: 18 ידיעות בלי הסבר בעברית — מודל: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credit",
-  "משני: רגולציה — מקורות שנכשלו: הסבר: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"; הסבר: API 400: {\"type\":\"error\",\"error\":{\"t",
-  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmXFKS4vWA6rARVdkyZ\"}; items batch 1: API 400: {\"type\":\"error\",",
-  "משני: סקירת ישראל — נפסלה, נשארה הקודמת: CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYWvpWCi6dvayVsdqH\"}",
+  "משני: רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden; news רשות ניירות ערך: HTTP Error 429: Too Many Requests; הסבר: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Pleas",
+  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}; items batch 1: API 400: {\"type\":\"error\",",
+  "משני: סקירת ישראל — נפסלה, נשארה הקודמת: CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnBQkH4YbgvEtX9ksoC\"}",
   "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (149 ימים>120)"
  ],
  "info": {
@@ -32,7 +32,7 @@
   "age_h_rates": 0.1,
   "age_h_research": 0.1,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.3,
+  "age_h_hotnews": 0.4,
   "news_days": 10,
   "news_items": 305,
   "news_main": 0,
@@ -51,8 +51,8 @@
   "content_sectors_days": 0,
   "api_credit": {
    "ok": false,
-   "at": "2026-12-10T21:38:46+00:00",
-   "msg": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYWvpWCi6dvayVsdqH\"}"
+   "at": "2026-12-10T21:47:07+00:00",
+   "msg": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnBQkH4YbgvEtX9ksoC\"}"
   }
  },
  "freshness": {
