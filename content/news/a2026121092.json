@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "VRT": "-",
+  "NVDA": "±"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעות ישירות מחשש למימון; ורטיב (VRT) רגישה להאטה בבניית מרכזי הנתונים שהם לקוחותיה.",
+ "k": 2026121092,
+ "macro": "סיכוני המימון של תשתית ה-AI הופכים למוקד הדאגה בוול סטריט, לצד שאלות על קצב ההוצאות של ספקי הענן הגדולים.",
+ "src": "Yahoo Finance",
+ "sum": "מניות ה״ניאו-קלאוד״ ירדו לאחר שאנבידיה הזהירה כי תנאי שוק שליליים עלולים להגביל מימון לחברות אלו. ההתראה מגיעה במקביל לדיווחים על עיכובים בפרויקטים גדולים של ענן AI.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "VRT",
+  "NVDA"
+ ],
+ "title": "קורוויב, IREN ונביוס נסוגות לאחר אזהרת אנבידיה מסיכוני מימון לחברות ניאו-ענן",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQVE5S3hncnRlZHE5c0VKOUYtcUVWcWNZLVZjLTVnWHZSTGQ1QVVyZG9SZEpUcUZnSjBabFEwdEgzV2lOTldFVEVoV1VqTEZqbjdlRlI2TUNpOXJ4eTdWM1RrSDcyUWczcTYxM1JaNzdGNmRmeFg4TUtlcUdDWENrN1pmRllRc0hKangzWHdBVEtIdk5l?oc=5",
+ "auto": true
+}
