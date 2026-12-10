@@ -1341,6 +1341,25 @@ function ilStockTable() {
   }).join('');
   return '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>מחיר</th>' + RET_TH + '<th>מהשיא (52ש׳)</th><th>טווח 52 שבועות</th></tr></thead><tbody>' + body + '</tbody></table></div>';
 }
+/* דיבידנדים ודוחות קרובים — data/israel.json (div: תשואה ל-12 חודשים והדיבידנדים האחרונים; earn_next: מועד משוער) · יאהו פייננס. אין נתונים — החלק לא מוצג. */
+function ilDMY(x) { var m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(x || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }
+function ilExtraBlock() {
+  var T = ilT(), keys = Object.keys(T).filter(function (t) { return lqBase('il', t); });
+  var dv = keys.filter(function (t) { var d = T[t].div; return d && okN(d.yield) && d.yield > 0 && d.yield <= 20 && d.last && d.last.length; })
+    .sort(function (a, b) { return T[b].div.yield - T[a].div.yield; });
+  var today = new Date(); today.setHours(0, 0, 0, 0); var hz = new Date(today.getTime() + 90 * 864e5);
+  var er = keys.map(function (t) { return [t, ilDMY(T[t].earn_next)]; }).filter(function (x) { return x[1] && x[1] >= today && x[1] <= hz; })
+    .sort(function (a, b) { return a[1] - b[1]; });
+  if (!dv.length && !er.length) return '';
+  var h = '<section class="block cs" id="il-ex"><div class="sec-h"><span class="idx">◇</span><h2>דיבידנדים ודוחות קרובים</h2></div>';
+  if (dv.length) h += '<h3>דיבידנדים — 12 החודשים האחרונים</h3><div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>תשואת דיבידנד</th><th>דיבידנד אחרון (₪)</th><th>תאריך אקס</th></tr></thead><tbody>' +
+    dv.map(function (t) { var d = T[t].div; return '<tr><td><a class="mono" href="#il-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(T[t].he || '') + '</td><td>' + N(d.yield.toFixed(2) + '%') + '</td><td>' + N(f2(d.last[0].a)) + '</td><td>' + N(esc(d.last[0].d)) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p class="note">תשואה = סך הדיבידנדים ב-12 החודשים האחרונים לחלק במחיר הנוכחי · יאהו פייננס</p>';
+  if (er.length) h += '<h3>דוחות קרובים</h3><div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>מועד משוער</th><th>בעוד</th></tr></thead><tbody>' +
+    er.map(function (x) { var t = x[0], n = Math.round((x[1] - today) / 864e5); return '<tr><td><a class="mono" href="#il-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(T[t].he || '') + '</td><td>' + N(esc(T[t].earn_next)) + '</td><td>' + (n === 0 ? 'היום' : 'בעוד ' + n + ' ימים') + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p class="note">המועדים משוערים · יאהו פייננס</p>';
+  return h + '</section>';
+}
 function idxCards(keys) {
   return keys.filter(function (k) { return lqBase('idx', k); }).map(function (k) {
     return '<a class="panel idx-card" href="#idx-' + k.toLowerCase() + '"><div class="mono" style="color:var(--cyan);font-weight:700">' + k + '</div><h3>' + IDXM[k] + '</h3><div class="idx-c-v"><b>' + LQ('idx', k, 'px') + '</b>' + LQ('idx', k, 'd1') + '</div>' + sparkMini(idxI()[k].spark) + '</a>';
@@ -1366,6 +1385,7 @@ function macroTiles() {
   if (ok('il_2y')) { var y2 = M.il_2y; tile('אג״ח ממשלתי — 2 שנים', mVal(y2, 2), 'ממוצע ' + esc(y2.date) + (mChg(y2, 2, 1) ? ' · ' + mChg(y2, 2, 1) : '')); }
   if (ok('trade_bal')) { var t = M.trade_bal; tile('מאזן סחר — מיליארד $', mSgn(t.v, 2), esc(t.date) + (ok('exports') && ok('imports') ? ' · יצוא ' + N(M.exports.v.toFixed(2)) + ' · יבוא ' + N(M.imports.v.toFixed(2)) : '') + (okN(t.prev) ? ' · קודם ' + N(mSgn(t.prev, 2)) : '')); }
   if (ok('be_5y')) { var b = M.be_5y; tile('ציפיות אינפלציה — 5 שנים', mVal(b, 2), 'גלומות · ממוצע ' + esc(b.date) + (mChg(b, 2, 1) ? ' · ' + mChg(b, 2, 1) : '')); }
+  if (ok('nonres_eq')) { var nr = M.nonres_eq; tile('תושבי חוץ — מניות בישראל, מיליארד $', mSgn(nr.v, 1), esc(nr.date) + ' · תנועה נטו' + (okN(nr.prev) ? ' · ' + esc(nr.prev_date || '') + ': ' + N(mSgn(nr.prev, 1)) : '')); }
   if (!out.length) return '';
   return '<h3 class="mac-h">מאקרו — הנתונים הרשמיים</h3><div class="grid g4 mac">' + out.join('') + '</div><p class="note">בנק ישראל · הלשכה המרכזית לסטטיסטיקה' + (IL_MACRO.generated ? ' · נאסף ' + rDate(IL_MACRO.generated) : '') + '</p>';
 }
@@ -1428,16 +1448,16 @@ function ilDeepBlock() {
     ((D.sources || []).length ? '<details class="srcs"><summary>מקורות</summary><ol>' + D.sources.map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol></details>' : '') + '</section>';
 }
 function vIsrael() {
-  var rev = ilReview(), sect = ilSectBlock(), debt = ilDebtBlock(), deep = ilDeepBlock();
+  var rev = ilReview(), sect = ilSectBlock(), debt = ilDebtBlock(), deep = ilDeepBlock(), ex = ilExtraBlock();
   var nav = [['il-ov', 'סקירה']].concat(rev ? [['il-rev', 'סקירת השוק']] : []).concat(sect ? [['il-sect', 'מדדי ענף ואג״ח']] : []).concat([['il-news', 'חדשות חמות'], ['il-st', 'מניות']])
-    .concat(debt ? [['il-debt', 'ריבית, חוב וגירעון']] : []).concat(deep ? [['il-deep', 'השוק לעומק']] : []).concat([['il-ix', 'מדדים']]);
+    .concat(ex ? [['il-ex', 'דיבידנדים ודוחות']] : []).concat(debt ? [['il-debt', 'ריבית, חוב וגירעון']] : []).concat(deep ? [['il-deep', 'השוק לעומק']] : []).concat([['il-ix', 'מדדים']]);
   var ixT = idxTable(IDX_IL_MAIN), st = ilStockTable(), cards = idxCards(IDX_IL_MAIN), cardsUS = idxCards(IDX_US);
   return '<div class="hero"><div class="eyebrow">ישראל · בורסת תל אביב</div><h1>ישראל — <span class="hl">מדדים ומניות</span></h1></div>' +
     '<nav class="subnav" aria-label="בעמוד זה">' + nav.map(function (x) { return '<a href="#israel" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>' +
     '<section class="block cs" id="il-ov"><div class="sec-h"><span class="idx">01</span><h2>סקירה</h2></div>' + (ixT || noData('מדדי תל אביב')) + fxTiles() + srcNote(window.IDX_DATA && IDX_DATA.generated) + macroTiles() + '</section>' +
     rev + outlookBlock('il') + sect +
     '<section class="block cs" id="il-news"><div id="il-hot" class="lv-wrap"></div></section>' +
-    '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' + debt + deep +
+    '<section class="block cs" id="il-st"><div class="sec-h"><span class="idx">02</span><h2>מניות</h2><span class="note">מחירים בשקלים</span></div>' + (st || noData('מניות')) + srcNote(window.IL_DATA && IL_DATA.generated) + '</section>' + ex + debt + deep +
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
     (cards ? '<h3>ישראל</h3><div class="grid g4">' + cards + '</div>' : '') + (cardsUS ? '<h3>ארה״ב</h3><div class="grid g4">' + cardsUS + '</div>' : '') + (cards || cardsUS ? '' : noData('מדדים')) + '</section>';
 }
@@ -1467,7 +1487,9 @@ function ilMarket(c, k) {
   var parts = [['בשבוע', lqR(px, 'w')], ['בחודש', lqR(px, 'm')], ['מתחילת השנה', lqR(px, 'ytd')], ['ב-12 חודשים', lqR(px, 'y1')]].filter(function (p) { return p[1] != null; });
   var x = c.he + ' — ' + lqWhen(q) + ': ' + f2(px.last) + ' ₪' + (okN(px.d1) ? ' (' + P(px.d1) + ' ביום)' : '') + '. ' + (parts.length ? 'שינוי ' + parts.map(function (p) { return p[0] + ' ' + P(p[1]); }).join(', ') + '. ' : '');
   if (w && okN(w[0]) && okN(w[1])) x += 'המחיר ' + P(pct(px.last, w[1])) + ' מהשיא של 52 השבועות (' + f2(w[1]) + ' ₪) ו-' + P(pct(px.last, w[0])) + ' מהשפל (' + f2(w[0]) + ' ₪).';
-  return '<p>' + x + ' <span class="note">(יאהו פייננס)</span></p>';
+  var dv = q.b.div, dl = '';
+  if (dv && okN(dv.yield) && dv.yield > 0 && dv.yield <= 20 && dv.last && dv.last.length) dl = '<p>דיבידנד: תשואה של ' + N(dv.yield.toFixed(2) + '%') + ' ב-12 החודשים האחרונים; הדיבידנד האחרון ' + N(f2(dv.last[0].a)) + ' ₪ (תאריך אקס ' + N(esc(dv.last[0].d)) + ')' + (dv.last.length > 1 ? ', ולפניו ' + dv.last.slice(1).map(function (x) { return N(f2(x.a)) + ' ₪ (' + N(esc(x.d)) + ')'; }).join(', ') : '') + '. <span class="note">(יאהו פייננס)</span></p>';
+  return '<p>' + x + ' <span class="note">(יאהו פייננס)</span></p>' + dl;
 }
 /* הערכת שווי — data/valuation.json (scripts/valuation.py: חישוב בקוד מקלט עם מקורות, content/val). המרווח מהשווי מתעדכן עם המחיר החי. */
 function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && !V.scen && V.fair) V.scen = V.fair;

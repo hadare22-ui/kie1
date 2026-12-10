@@ -11,6 +11,8 @@
     PS   MOF_DEF_NO_CREDIT_Q_N          גירעון הממשלה הכולל (ללא אשראי) — סכום 4 רבעונים אחרונים
     PS   DEF_TOTAL_R_GDP_A              גירעון הממשלה הרחבה, % תוצר — שנתי
     DEBT_AGG CRA_OUT_0186_R_GDP / CRA_OUT_0204_R_GDP   חוב המגזר העסקי / משקי הבית לתוצר (רבעוני)
+    BOP  BOP_N47210N3_Q                 השקעות תושבי חוץ בישראל בניירות ערך סחירים — מניות, תנועה נטו (רבעוני, מיליוני $;
+                                        חיובי = כניסת הון, שלילי = יציאה). בבנק ישראל אין סדרה חודשית לתושבי חוץ במניות
     LBM  UE_R_M_SA                      שיעור אבטלה מנוכה עונתיות (סקר כוח אדם של הלמ״ס, בהפצת בנק ישראל —
                                         בממשק הסדרות של הלמ״ס הסדרה החודשית נעצרה בדצמבר 2025)
   הלשכה המרכזית לסטטיסטיקה:
@@ -43,12 +45,12 @@ CBS_IDX = "https://api.cbs.gov.il/index/data/price?id={id}&format=json&last={n}"
 CBS_SER = "https://apis.cbs.gov.il/series/data/list?id={id}&format=json&download=false&lang=he&last={n}"
 SRC_BOI, SRC_CBS = "בנק ישראל", "הלשכה המרכזית לסטטיסטיקה"
 MAX_AGE = {"D": 7, "M": 75, "Q": 150, "A": 550}
-MAX_AGE_KEY = {"biz_debt_gdp": 260, "hh_debt_gdp": 260}  # חוב לתוצר מתפרסם בפיגור של כשני רבעונים  # ימים מסוף התקופה
+MAX_AGE_KEY = {"biz_debt_gdp": 260, "hh_debt_gdp": 260, "nonres_eq": 200}  # חוב לתוצר מתפרסם בפיגור של כשני רבעונים  # ימים מסוף התקופה
 RANGE = {"boi_rate": (0, 15), "cpi_m": (-3, 3), "cpi_12m": (-5, 20), "unemp": (1, 20), "gdp_q": (-40, 60),
          "exports": (1, 30), "imports": (1, 40), "trade_bal": (-25, 15), "il_2y": (0, 15), "il_5y": (0, 15),
          "il_10y": (0, 15), "be_5y": (-5, 15), "usdils_boi": (2, 6), "eurils_boi": (2, 6),
          "exp_1y": (-5, 15), "spf_1y": (-5, 15), "be_10y": (-5, 15), "deficit_12m": (-400, 100), "deficit_gg_gdp": (-20, 10),
-         "biz_debt_gdp": (20, 200), "hh_debt_gdp": (10, 150), "curve_full": (0, 15)}
+         "biz_debt_gdp": (20, 200), "hh_debt_gdp": (10, 150), "curve_full": (0, 15), "nonres_eq": (-40, 40)}
 
 
 def http_get(url):
@@ -340,12 +342,22 @@ def b_debt(get):
         yield item(key, he, "%", f, d, v, SRC_BOI, url, prev=pa and pa[2], prev_d=pa and pa[1], nd=1, note="שינוי מול שנה קודם")
 
 
+def b_nonres(get):
+    """השקעות תושבי חוץ בישראל במניות סחירות — תנועה נטו ברבעון (מאזן התשלומים, בנק ישראל), במיליארדי $."""
+    code = "BOP_N47210N3_Q"
+    url = BOI + "BOP/1.0/" + code + "?format=csv&lastNObservations=4"
+    pts = parse_boi_csv(get(url)).get(code, [])
+    (f, d, v), p = last2(pts)
+    yield item("nonres_eq", "תושבי חוץ — השקעה נטו במניות בישראל", "מיליארד $", f, d, v / 1000, SRC_BOI, url,
+               prev=p and p[2] / 1000, prev_d=p and p[1], nd=2, note="תנועה נטו ברבעון; שלילי = יציאת הון")
+
+
 SOURCES = {"boi_rate": b_rate, "fx": b_fx, "curve": b_curve, "unemp": b_unemp, "cpi": c_cpi, "gdp": c_gdp, "trade": c_trade,
-           "curve_full": b_curve_full, "expect": b_expect, "fiscal": b_fiscal, "debt": b_debt}
+           "curve_full": b_curve_full, "expect": b_expect, "fiscal": b_fiscal, "debt": b_debt, "nonres": b_nonres}
 EXPECTED = {"boi_rate": ["boi_rate"], "fx": ["usdils_boi", "eurils_boi"], "curve": ["il_2y", "il_5y", "il_10y", "be_5y"],
             "unemp": ["unemp"], "cpi": ["cpi_m", "cpi_12m"], "gdp": ["gdp_q"], "trade": ["exports", "imports", "trade_bal"],
             "curve_full": ["curve_full"], "expect": ["exp_1y", "spf_1y", "be_10y"], "fiscal": ["deficit_12m", "deficit_gg_gdp"],
-            "debt": ["biz_debt_gdp", "hh_debt_gdp"]}
+            "debt": ["biz_debt_gdp", "hh_debt_gdp"], "nonres": ["nonres_eq"]}
 
 
 def validate(key, o, today, lag_mult=1):
