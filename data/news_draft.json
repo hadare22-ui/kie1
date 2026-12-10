@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T16:35+02:00",
+  "generated": "2026-12-10T17:19+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2469,
+    "input_tokens": 2793,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3262,
+    "output_tokens": 4031,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29657,
+    "input_tokens": 2686,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2748,
+    "output_tokens": 3724,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 30315,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2157,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +54,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 350,
+  "items": 362,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -57,7 +73,7 @@
    "AZRG": 0,
    "NWMD": 3
   },
-  "main_items": 7,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -65,21 +81,65 @@
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "AVGO": "+",
-    "MRVL": "+"
+    "AVGO": "±",
+    "MRVL": "-"
    },
-   "impact": "ברודקום (AVGO) נהנית ישירות מהתחזית המוגדלת, ומרוול (MRVL) נמצאת באותו מגזר של שבבי רשת ותשתית AI.",
-   "k": 2026121125,
-   "macro": "הביקוש לשבבי AI ממשיך להתרחב במרכזי הנתונים של הענקיות הטכנולוגיות, ומחזק את ענף השבבים כולו.",
-   "src": "ביזפורטל",
-   "sum": "ברודקום העלתה את תחזית הכנסותיה משבבי ה-AI לשנה הבאה ל-125 מיליארד דולר. המניה עלתה ב-2.59% ל-324.56 דולר.",
+   "impact": "ברודקום (AVGO) עצמה נמצאת במרכז הידיעה, וגם מרוול (MRVL) מוזכרת כחלק מאותה אזהרה.",
+   "k": 2026121132,
+   "macro": "האזהרות מגיעות בתקופה שבה משקיעים מבחינים בין חברות שמרוויחות מביקוש ל-AI לבין אלו שנתפסות ביוקר.",
+   "src": "Yahoo Finance",
+   "sum": "שני גורמים בוול סטריט הוציאו אזהרה למניית ברודקום, בעוד שהמניה זינקה ב-4.93% ביום המסחר האחרון ל-331.97 דולר.",
    "t": [
     "AVGO",
     "MRVL"
    ],
-   "title": "ברודקום מעלה את תחזית שבבי ה-AI לשנה הבאה ל-125 מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9NWWtOQjI2aW5yZ01TcXk0VEYxXzNRb3JyVk9zNGFfNjR2a29MZFd2YVpOV1N4aHNGWWNYdTk0UXlwcE5DYkZkVXU4R3VybVRRazBpUy1GYURSeTRFdTVTNHB0WEhGa1JNNHdxUw?oc=5",
+   "title": "ברודקום מקבלת אזהרה כפולה מוול סטריט",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONGRKSkt3dGF0Nno5cTg4WnJrbjZNVkN3V250UzdmVXZmVThraERISFJNNTdBbmJaRnh5ZUEtbGk1bk1RT2pHTTRXam95bTEwamgyMWFiRGdFTkdtV0NiNGFjamhtZ3ZQS1M1SVg2UFl5V2JrSUR3dEcwT1Bqamw3LXVXR3JsWFlZbEJ1VXJtTzMybDl1Ty1rX09Hc2Y?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "TSM": "-",
+    "NVDA": "-"
+   },
+   "impact": "TSMC (TSM) ומניות שבבי ה-AI בתיק, בהן אנבידיה (NVDA), חשופות לאותו דיון על תמחור ורווחים עתידיים.",
+   "k": 2026121133,
+   "macro": "הדיון על תמחור מניות הטכנולוגיה מתנהל לצד העלאת הריבית של הפד והחשש מהאטה בהשקעות ב-AI.",
+   "src": "TIKR.com",
+   "sum": "מניית TSMC ירדה ב-12% בחודש האחרון, ולפי מייק וילסון ממורגן סטנלי מניות השבבים תמחרו כמעט ללא צמיחה ברווחים עתידיים.",
+   "t": [
+    "TSM",
+    "NVDA"
+   ],
+   "title": "TSMC וחברות שבבים בלחץ: מורגן סטנלי מזהירה מתמחור גבוה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNSVRIR1diNnBETWJOVG9iSS1VTGRrbGFZZWNPM2NuZll3dW96SVZXZnJqLTZ3SGpMUnNDekhhTjZ2ZlNzZERmSVBiTG5aT0xfWWFwcFVRbVJqZ0FkLUhRLWxOYTBpT3Q0dmo1cFFPZGoxbE9LVUhlV1l1MFpKejVsVjFmQUcxV0pkUGRmZXJHMnk3UHhrUERBZ3UtdThuVmVqN3I4TjViU2Z0akg5YVFTeDl1WUJGdXZGbGN4LUF5bnRHTXhMTm54bGpHQlIyR01FNVg5WjZSbXVzQ1RjdklJOFFVcHV4Q3V6amdfc29XVlRNSlFtdlg2SWFnb0FXdXRPdDYyOV84WUNHdkdKVjg2WHplWmRXWVhFODlOcWpfQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "GOOG": "±",
+    "NVDA": "±"
+   },
+   "impact": "ברודקום (AVGO) תלויה בציפיות הגבוהות לדוח, וגוגל (GOOG) ואנבידיה (NVDA) הן גורמים משפיעים על הביקוש לשבבי AI.",
+   "k": 2026121134,
+   "macro": "המשקיעים ממתינים לדוחות ולהחלטות הפד בתקופה של תנודתיות בשוק הטכנולוגיה.",
+   "src": "Yahoo Finance",
+   "sum": "אסטרטג שוק מציין שמניית ברודקום מתמודדת עם רף רווחים גבוה, ומחפש בהירות לגבי ההשפעה של גוגל ואנבידיה על החברה.",
+   "t": [
+    "AVGO",
+    "GOOG",
+    "NVDA"
+   ],
+   "title": "מניית ברודקום מול רף רווחים גבוה לקראת הדוח",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUXlzMW15bXJhTXhweVF5eXhHME5RaDNSaVBOT2JsMGotcGJzZXJKdkpCM2JaWjJBRk5OSUxMUldkM0tMMEtIbl9WRUFtTGNoaGVuTjJobFBXOEVWLXdYaGFTTEdORnpuOUdqS3JQNmQxNUttcVdUUFFnVGlnRGgwNjBRZjVmMnpnc25La2V5QXBVdTZ4RTlvaVZ2VQ?oc=5",
    "auto": true
   },
   {
@@ -87,125 +147,43 @@
    "d": "10.12.2026",
    "eff": {
     "SNDK": "-",
-    "MU": "-",
-    "000660": "-"
+    "MU": "±"
    },
-   "impact": "סנדיסק (SNDK) ומיקרון (MU) נפגעות ישירות מהחשש לתחזית DRAM מוחלשת, ואס-קיי הייניקס (000660) מושפעת מאותה מגמה בענף.",
-   "k": 2026121126,
-   "macro": "הענף מתמודד עם שאלות על המשך מחזור העלייה במחירי הזיכרון בזמן שההשקעות בתשתיות AI נמשכות.",
-   "src": "TIKR.com",
-   "sum": "מניות הזיכרון ירדו לאחר אזהרת ברנשטיין מירידה צפויה בביקוש ל-DRAM, כשסנדיסק ירדה ב-2.25% ומיקרון ב-0.87%. ברנשטיין ו-SocGen הורידו את דירוג מיקרון.",
+   "impact": "סנדיסק (SNDK) חשופה ישירות למחירי NAND, ומיקרון (MU) מושפעת מהמגמה הרחבה בשוק הזיכרון. סנדיסק ירדה ב-4.39% ביום האחרון.",
+   "k": 2026121135,
+   "macro": "מחירי הזיכרון הם מדד מרכזי לביקוש לתשתיות AI ולמחזור ההשקעות בשוק השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "מחירי NAND ירדו לראשונה בשנתיים על בסיס חודשי, בעוד זיכרון ה-AI שומר על יציבות יחסית.",
    "t": [
     "SNDK",
-    "MU",
-    "000660"
+    "MU"
    ],
-   "title": "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין",
+   "title": "מחירי NAND רושמים ירידה חודשית ראשונה בשנתיים",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeElhU3A4VkhQNlNYOFRNaTJDV3FYUXVrNkFyNXJIR2IwY1I4T1dqeXBvV1h3dWVMYXpEUHVPdUwzYWVwdzBzcWM0NGJ4aDQtX3FFQVkxUlliSVVvRmxXcklJVXphVFpJT0o5Q0NfUThhQ3hfd1VOT1R2UFhscGdxemxKck9ZUE9OYWh3TWFwaGF4RE9NTUgyX3REVjZuNGFNQkNKc3Boaw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNc1RhY29xTHBOdnk4UDdVeDdKOVFtTkUzQUF2czY5OEdtdWFlWXgzTmhZdHV5RTJfSmg3QjV3MDF5TnRuVGVQeUxOc09sYWNQdEd2SWc3T1RIdHZNM2VlZlBfckMwM3BzbGN3eW9jam9lSV9za0tRT21KVGx6UENybi1YZnVXN2JmdGtjZTFpTWhNakJOZkE?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "ענן",
    "d": "10.12.2026",
    "eff": {
-    "SNDK": "±"
-   },
-   "impact": "סנדיסק (SNDK) מציגה ביקוש חזק מצד ספקי הענן הגדולים, מה שעשוי לתמוך ברווחיות גם בזמן שמניות הזיכרון נחלשות.",
-   "k": 2026121127,
-   "macro": "מרכזי הנתונים הפכו למנוע הביקוש המרכזי לזיכרון, בזמן שהענף נתון ללחץ מחירים.",
-   "src": "TIKR.com",
-   "sum": "ה-CFO של סנדיסק אמר כי שלושה היפרסקיילרים אמריקאים כבר חתמו על הסכמים, וכי 96% מהביטים מופנים לקרדיטים העליונים. המניה ירדה ב-2.25% ל-91.32 דולר.",
-   "t": [
-    "SNDK"
-   ],
-   "title": "סנדיסק: שלושה היפרסקיילרים אמריקאים חתמו, 96% מהביטים הולכים לקרדיטים העליונים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS1ZwTFY3QTBFWnEyejRMcTFYZnRreUpGcVp6aGFlVWp5RlJjc18yS3BTbTRKa2ZNOGswOG9jSkVSRjlRTjVoQTVCWVRYUjFGM1RHNnhWeXZFaGpKZTczcVktdjhoNlNjWnBSMGdNQlBUejhqazN1NWU4V19yZkNNY2ptQ0s4U0pIVXZfWlVPMi1JRXNqelRyRmNjUm5GQ0YwSFZXa0dvQVpMOEduYy1JaG42dDNlQ2lvenI5NENn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) נמצאת בלחץ כפול של חקירות רגולטוריות והחלפת הנהגה, ומניות ה-AI וה-GPU בתיק עשויות להיות מושפעות מאי-הוודאות.",
-   "k": 2026121128,
-   "macro": "החברה מתמודדת עם בדיקות ציות בזמן שחששות מסיכוני ביקושי AI מתרחבים בשוק.",
-   "src": "TIKR.com",
-   "sum": "דווח כי ג׳נסן הואנג התפטר מתפקיד מנכ״ל אנבידיה, כשקולט קרס מכהנת כמנכ״לית זמנית. המניה נסחרה ב-130.75 דולר לאחר ירידה של 1.56%.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "אנבידיה: ג׳נסן הואנג התפטר מתפקיד מנכ״ל החברה, המניה צוללת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOamRwdkwxNmhpOXF0TjlUX3A0aEdUTGhINlJidFZyUGxTYzNJNGI5bXpKRzhiX0tRVlFoMFVQYkE3ck9xd2FCTE40R05Ddlg1eU40eHdBTWJ4czhYVGduM0xqWWFNd2NtSHVFb29ENXZxbXE1N2ZUX2Rpd2Nfc2NGVlotS0lkbUZXSkUzNk5seDY5ZFhjR2xoZ0QxcWxidWMtSFNvOF9PaFRkZHdYVDRSLWprMWw3NTRFbWNMTVBSX3A5blktUDM3bUtyWXRMTGxKSFB4REFWYkI2ZnNTZEd2VDlkR3U3RzlmUFdtczl3VGNGc3d1LXp2cw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "10.12.2026",
-   "eff": {
-    "SOFI": "±",
     "CRWV": "-",
-    "NBIS": "-"
+    "NBIS": "-",
+    "AMZN": "±"
    },
-   "impact": "סופי (SOFI) רגישה במיוחד לעלויות ההלוואות והריבית, וחברות צמיחה טכנולוגיות בתיק נתונות ללחץ מהעלאת הריבית.",
-   "k": 2026121129,
-   "macro": "המדיניות המוניטרית המחמירה מכבידה על הערכות השווי של חברות צמיחה ועל עלויות המימון של חברות תשתית ה-AI.",
-   "src": "Investing.com",
-   "sum": "הפד העלה את הריבית פה אחד וזיהה כוונה להעלאות נוספות, בעוד משקיעים מתכוננים לסיכוני צמיחה. תשואות אגרות החוב נסוגו לאחר ההכרזה.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות מהשהיית פרויקטי ענן ה-AI, ואמזון (AMZN) מוזכרת כשותפה בסביבה זו.",
+   "k": 2026121136,
+   "macro": "השהיות בפרויקטי תשתית מעלות שאלות על קצב השקעות הענן הכולל ועל מימון חברות הניאו-ענן.",
+   "src": "TechCrunch",
+   "sum": "מרכז הנתונים של Nscale שנועד לשרת את Anthropic מושהה בעקבות צמצום הוצאות אצל אנבידיה, ומניות הניאו-ענן נפלו.",
    "t": [
-    "SOFI",
     "CRWV",
-    "NBIS"
+    "NBIS",
+    "AMZN"
    ],
-   "title": "הפד העלה ריבית פה אחד וזיהה הכוונה להעלאות נוספות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2aTAxazY5Q1ZWYVU3cEEyX0gzc2dDQklaZS1WTXVhMWZ0MmxHTWhzaUZSRm54eFFNeHRxajNod2FTUnlIb2hmMDltcHYxTHA1NUoxUnB5TS1LWUItM0NfWV84Yzd4bTlZVnRjbC12N3U?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "10.12.2026",
-   "eff": {
-    "BE": "+",
-    "CEG": "+",
-    "VRT": "+"
-   },
-   "impact": "Bloom Energy (BE) נהנית מביקוש לפתרונות אנרגיה למרכזי נתונים, ואנרגיה למרכזי נתונים גם רלוונטית למניות כמו Constellation Energy (CEG) ו-Vertiv (VRT).",
-   "k": 2026121130,
-   "macro": "צריכת החשמל של מרכזי נתונים לבינה מלאכותית הופכת לאחד הגורמים המרכזיים בביקוש לאנרגיה ותשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "SpaceX מתכננת להזין מרכז נתונים בטקסס באמצעות תאי דלק של Bloom Energy. המניה ירדה ב-1.54% ל-190.62 דולר.",
-   "t": [
-    "BE",
-    "CEG",
-    "VRT"
-   ],
-   "title": "SpaceX מתכננת להזין מרכז נתונים בטקסס בתאי דלק של Bloom",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQXBoUUExVng4OFl3cTM1eTVXdHdMUUpzQzN4RXV3dmtlUExKMkJhc3BlTjl1UE1oTXE3UWpqbHViWUMyYnZJRHROalptQ3VsMUJPSzVlV18tc0E4ZE5rdkJCMzhtSU5EQVFzSkN1Y0NuS2wtNEV3M2pDbUpqMk90bTc5VFlwSmF5WklvdmdfWQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "MRVL": "±"
-   },
-   "impact": "מרוול (MRVL) נמצאת בלחץ מכירות לצד הגנה ניהולית, והיא מושפעת גם מהתחרות בשוק הקישוריות והאופטיקה לתשתיות AI.",
-   "k": 2026121131,
-   "macro": "הרגש בשוק ה-AI משתנה במהירות, וחברות שבבים מרכזיות מתמודדות עם תנודתיות גבוהה בתמחור.",
-   "src": "Yahoo Finance Singapore",
-   "sum": "משקיעים מוכרים את מניית מרוול, בעוד מנכ״ל החברה מגן על ההמשך. המניה נסחרה ב-151.03 דולר לאחר ירידה של 1.85%.",
-   "t": [
-    "MRVL"
-   ],
-   "title": "המשקיעים בורחים ממרוול, אבל המנכ״ל שלה לא",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSTJZQWVwY0F5WlNFZFZmYTNGU2RXZVlLSlVKSDU1cnFObFlXZ0hQc2M5RkJMcmRpZXJUZVF2YTZrTVBrSWxUajQ5Wm9ELWJ1ejFHc2ZxczkxWnRRYkIxbDcyMmhwLXRha01DZmhqY1NFOW9VU2tPLWI3eGhtdlMyNE5TWFdmRzJMWU1F?oc=5",
+   "title": "מרכז הנתונים של Nscale עבור Anthropic מושהה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcE1pZ21zTXpmQWtFMlR5U0pYVzVmb0oya3g0OHgzOTNyNzM3R1I3UmoxbmpNSHM3UjNuaGRfMnpnTldfSkprWDRXYm14d1J4ZFpSRkl5Q25HdV9UTllMSVE2RXJXTkk4eTVBMGlyeGxlZjZjaVF3d1BES1A4eXIxRlBXYXFjeFpQc0pjdGZKUDd0aUhUVnFZR1MtMXlOeVZJ?oc=5",
    "auto": true
   }
  ]

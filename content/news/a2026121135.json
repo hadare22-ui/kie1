@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "±"
+ },
+ "impact": "סנדיסק (SNDK) חשופה ישירות למחירי NAND, ומיקרון (MU) מושפעת מהמגמה הרחבה בשוק הזיכרון. סנדיסק ירדה ב-4.39% ביום האחרון.",
+ "k": 2026121135,
+ "macro": "מחירי הזיכרון הם מדד מרכזי לביקוש לתשתיות AI ולמחזור ההשקעות בשוק השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "מחירי NAND ירדו לראשונה בשנתיים על בסיס חודשי, בעוד זיכרון ה-AI שומר על יציבות יחסית.",
+ "t": [
+  "SNDK",
+  "MU"
+ ],
+ "title": "מחירי NAND רושמים ירידה חודשית ראשונה בשנתיים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNc1RhY29xTHBOdnk4UDdVeDdKOVFtTkUzQUF2czY5OEdtdWFlWXgzTmhZdHV5RTJfSmg3QjV3MDF5TnRuVGVQeUxOc09sYWNQdEd2SWc3T1RIdHZNM2VlZlBfckMwM3BzbGN3eW9jam9lSV9za0tRT21KVGx6UENybi1YZnVXN2JmdGtjZTFpTWhNakJOZkE?oc=5",
+ "auto": true
+}

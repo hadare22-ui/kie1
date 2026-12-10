@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T16:37+02:00",
+ "generated": "2026-12-10T17:21+02:00",
  "ok": true,
  "critical": [],
  "minor": [
@@ -23,10 +23,10 @@
   "age_h_rates": 0.1,
   "age_h_research": 0.1,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.2,
+  "age_h_hotnews": 1.0,
   "news_days": 10,
-  "news_items": 350,
-  "news_main": 7,
+  "news_items": 362,
+  "news_main": 5,
   "news_rejected": 0,
   "brief_source": "model",
   "content_bonds_days": 0,

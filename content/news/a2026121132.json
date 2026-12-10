@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "MRVL": "-"
+ },
+ "impact": "ברודקום (AVGO) עצמה נמצאת במרכז הידיעה, וגם מרוול (MRVL) מוזכרת כחלק מאותה אזהרה.",
+ "k": 2026121132,
+ "macro": "האזהרות מגיעות בתקופה שבה משקיעים מבחינים בין חברות שמרוויחות מביקוש ל-AI לבין אלו שנתפסות ביוקר.",
+ "src": "Yahoo Finance",
+ "sum": "שני גורמים בוול סטריט הוציאו אזהרה למניית ברודקום, בעוד שהמניה זינקה ב-4.93% ביום המסחר האחרון ל-331.97 דולר.",
+ "t": [
+  "AVGO",
+  "MRVL"
+ ],
+ "title": "ברודקום מקבלת אזהרה כפולה מוול סטריט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONGRKSkt3dGF0Nno5cTg4WnJrbjZNVkN3V250UzdmVXZmVThraERISFJNNTdBbmJaRnh5ZUEtbGk1bk1RT2pHTTRXam95bTEwamgyMWFiRGdFTkdtV0NiNGFjamhtZ3ZQS1M1SVg2UFl5V2JrSUR3dEcwT1Bqamw3LXVXR3JsWFlZbEJ1VXJtTzMybDl1Ty1rX09Hc2Y?oc=5",
+ "auto": true
+}

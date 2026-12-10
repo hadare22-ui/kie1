@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "TSM": "-",
+  "NVDA": "-"
+ },
+ "impact": "TSMC (TSM) ומניות שבבי ה-AI בתיק, בהן אנבידיה (NVDA), חשופות לאותו דיון על תמחור ורווחים עתידיים.",
+ "k": 2026121133,
+ "macro": "הדיון על תמחור מניות הטכנולוגיה מתנהל לצד העלאת הריבית של הפד והחשש מהאטה בהשקעות ב-AI.",
+ "src": "TIKR.com",
+ "sum": "מניית TSMC ירדה ב-12% בחודש האחרון, ולפי מייק וילסון ממורגן סטנלי מניות השבבים תמחרו כמעט ללא צמיחה ברווחים עתידיים.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "TSMC וחברות שבבים בלחץ: מורגן סטנלי מזהירה מתמחור גבוה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNSVRIR1diNnBETWJOVG9iSS1VTGRrbGFZZWNPM2NuZll3dW96SVZXZnJqLTZ3SGpMUnNDekhhTjZ2ZlNzZERmSVBiTG5aT0xfWWFwcFVRbVJqZ0FkLUhRLWxOYTBpT3Q0dmo1cFFPZGoxbE9LVUhlV1l1MFpKejVsVjFmQUcxV0pkUGRmZXJHMnk3UHhrUERBZ3UtdThuVmVqN3I4TjViU2Z0akg5YVFTeDl1WUJGdXZGbGN4LUF5bnRHTXhMTm54bGpHQlIyR01FNVg5WjZSbXVzQ1RjdklJOFFVcHV4Q3V6amdfc29XVlRNSlFtdlg2SWFnb0FXdXRPdDYyOV84WUNHdkdKVjg2WHplWmRXWVhFODlOcWpfQQ?oc=5",
+ "auto": true
+}
