@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import sys
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -172,8 +173,21 @@ for p in sorted((ROOT / "content/site").glob("*.json")):
 if old:
     low("עמודים שלא עודכנו מעל 8 ימים: " + ", ".join(f"{k} ({v})" for k, v in old.items()))
 
+# טריות לפי תאריך הנתון של כל סדרה (config/freshness.json, scripts/freshness.py): auto = איסוף חוזר יתקן, source = המקור לא פרסם, manual = תוכן
+fr = {}
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import freshness
+    fr = freshness.evaluate(now=now, root=ROOT)
+    # חותמות generated של שבעת הקבצים שנבדקו למעלה כבר דווחו שם
+    fc, fl = freshness.summarize(fr, skip_generated={f"data/{x}.json" for x in ("stocks", "indices", "fx", "rates", "research", "company_news", "hotnews")})
+    critical.extend(fc)
+    minor.extend(fl)
+except Exception as e:  # noqa: BLE001 — בדיקת טריות לא מפילה את הדוח
+    low(f"בדיקת טריות נכשלה: {e}")
+
 issues = [f"חשוב: {x}" for x in critical] + [f"משני: {x}" for x in minor]
-rep = {"generated": now.isoformat(timespec="minutes"), "ok": not critical, "critical": critical, "minor": minor, "issues": issues, "info": info}
+rep = {"generated": now.isoformat(timespec="minutes"), "ok": not critical, "critical": critical, "minor": minor, "issues": issues, "info": info, "freshness": fr}
 (ROOT / "data/health.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(rep, ensure_ascii=False, indent=1))
 for i in issues:

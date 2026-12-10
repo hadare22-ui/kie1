@@ -1358,6 +1358,111 @@ class DirectNewsPaywallDigest(unittest.TestCase):
             self.assertEqual(self.cn.digest_days({day: items}, {}, log), {})  # נכשל בבדיקות — מוסתר
         self.assertEqual(self.cn.digest_days({day: items[:2]}, {}, log), {})  # פחות משלוש ידיעות מוסברות
 
+class TestFreshness(unittest.TestCase):
+    """בדיקת טריות לפי תאריך הנתון (scripts/freshness.py) — תאריכים סינתטיים, בלי רשת."""
+    fr = load_module("freshness")
+    IL = fr.IL
+
+    def now(self, y, m, d, h=12):
+        return dt.datetime(y, m, d, h, 0, tzinfo=self.IL)
+
+    def run_cfg(self, files, docs, now, cal=None):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            for f, doc in docs.items():
+                (root / f).parent.mkdir(parents=True, exist_ok=True)
+                (root / f).write_text(json.dumps(doc), encoding="utf-8")
+            cfg = {"calendar": cal or {"us": ["2026-11-26"], "il": []}, "files": files}
+            return self.fr.evaluate(now=now, root=root, cfg=cfg)
+
+    def test_parse_formats(self):
+        p = self.fr.parse_date
+        self.assertEqual(p("09.12.2026"), dt.date(2026, 12, 9))
+        self.assertEqual(p("11.2026"), dt.date(2026, 11, 30))
+        self.assertEqual(p("רבעון 3 2026"), dt.date(2026, 9, 30))
+        self.assertEqual(p("2026-12-10"), dt.date(2026, 12, 10))
+        self.assertIsNone(p("abc")); self.assertIsNone(p(None))
+
+    def test_trading_day_lag_skips_weekend_and_us_holiday(self):
+        f = {"data/s.json": {"rules": [{"kind": "trading", "path": "t.*.pxDate", "market": "us", "tol": 0}]}}
+        # שני 30.11.2026 בבוקר — הסשן האחרון: שישי 27.11 (חמישי 26.11 חג, אז 27.11 הוא יום מסחר)
+        r = self.run_cfg(f, {"data/s.json": {"t": {"A": {"pxDate": "27.11.2026"}, "B": {"pxDate": "25.11.2026"}}}}, self.now(2026, 11, 30))
+        self.assertEqual([s["path"] for s in r["stale"]], ["t.B.pxDate"])
+        # יום ראשון — סופ"ש לא נספר: שישי עדכני
+        r = self.run_cfg(f, {"data/s.json": {"t": {"A": {"pxDate": "27.11.2026"}}}}, self.now(2026, 11, 29))
+        self.assertEqual(r["stale"], [])
+        # יום אחרי חג: 27.11 מחר, הסשן האחרון 25.11 (26.11 חג) — לא מתריע על 25.11
+        r = self.run_cfg(f, {"data/s.json": {"t": {"A": {"pxDate": "25.11.2026"}}}}, self.now(2026, 11, 27))
+        self.assertEqual(r["stale"], [])
+
+    def test_override_market_and_tolerance(self):
+        f = {"data/s.json": {"rules": [{"kind": "trading", "path": "t.*.pxDate", "market": "us", "tol": 0,
+                                         "overrides": {"K": {"market": "weekday", "tol": 2}}}]}}
+        r = self.run_cfg(f, {"data/s.json": {"t": {"K": {"pxDate": "08.12.2026"}, "U": {"pxDate": "08.12.2026"}}}}, self.now(2026, 12, 10))
+        self.assertEqual([s["path"] for s in r["stale"]], ["t.U.pxDate"])  # K: פיגור יום אחד בתוך הסבילות
+
+    def test_freq_based_age_monthly_not_flagged_but_overdue_is(self):
+        f = {"data/m.json": {"rules": [{"kind": "age", "path": "items.*.asof", "max_days": 50, "freq_key": "freq"}]}}
+        doc = {"items": {"cpi": {"freq": "M", "asof": "2026-10-31"},        # 40 יום — פרסום חודשי רגיל, אין התראה
+                         "cpi_old": {"freq": "M", "asof": "2026-09-30"},    # 71 יום — באיחור
+                         "gdp": {"freq": "Q", "asof": "2026-06-30"},        # 163 > 120
+                         "gdp_ok": {"freq": "Q", "asof": "2026-09-30"},
+                         "rate": {"freq": "D", "asof": "2026-12-08"}}}
+        r = self.run_cfg(f, {"data/m.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual(sorted(s["path"] for s in r["stale"]), ["items.cpi_old.asof", "items.gdp.asof"])
+        self.assertTrue(all(s["cls"] == "source" and s["level"] == "crit" for s in r["stale"]))
+
+    def test_stale_generated_is_auto_and_hides_item_alerts(self):
+        f = {"data/s.json": {"generated": 40, "rules": [{"kind": "trading", "path": "t.*.pxDate", "market": "us"}]}}
+        doc = {"generated": "2026-12-06T08:00+02:00", "t": {"A": {"pxDate": "04.12.2026"}}}
+        r = self.run_cfg(f, {"data/s.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual([(s["path"], s["cls"]) for s in r["stale"]], [("generated", "auto")])
+        self.assertEqual(r["stale"][0]["level"], "crit")  # יותר מפי 2 מהסף — self-heal לא הספיק
+        self.assertEqual(r["counts"]["auto"], 1)
+        # פיגור קל בלבד — רק low
+        doc["generated"] = "2026-12-08T12:00+02:00"  # 48 שעות, סף 40
+        r = self.run_cfg(f, {"data/s.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual(r["stale"][0]["level"], "low")
+
+    def test_fresh_generated_with_stale_item_is_source_crit(self):
+        f = {"data/s.json": {"generated": 40, "rules": [{"kind": "trading", "path": "t.*.pxDate", "market": "us"}]}}
+        doc = {"generated": "2026-12-10T08:00+02:00", "t": {"A": {"pxDate": "01.12.2026"}}}
+        r = self.run_cfg(f, {"data/s.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual([(s["cls"], s["level"]) for s in r["stale"]], [("source", "crit")])
+
+    def test_content_items_are_manual_low_and_newest_of_collect(self):
+        f = {"content/a.json": {"rules": [{"kind": "newest", "path": "*", "collect": ["notes.*.date", "consensus.date"], "max_days": 120}]}}
+        doc = {"OLD": {"notes": [{"date": "01.01.2026"}], "consensus": {"date": "02.02.2026"}},
+               "MIXED": {"notes": [{"date": "01.01.2026"}], "consensus": {"date": "01.12.2026"}},  # הקונצנזוס עדכני — לא ישן
+               "EMPTY": {"notes": [], "consensus": {"date": ""}}}
+        r = self.run_cfg(f, {"content/a.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual([(s["path"], s["cls"], s["level"]) for s in r["stale"]], [("OLD", "manual", "low")])
+
+    def test_horizon_and_future(self):
+        f = {"content/e.json": {"rules": [{"kind": "horizon", "path": "list", "field": "d", "min_ahead": 1},
+                                           {"kind": "future", "path": "next.*", "grace": 7}]}}
+        doc = {"list": [{"d": "01.12.2026"}, {"d": "09.12.2026"}], "next": {"A": "01.12.2026", "B": "20.12.2026", "C": "08.12.2026"}}
+        r = self.run_cfg(f, {"content/e.json": doc}, self.now(2026, 12, 10))
+        self.assertEqual(sorted(s["path"] for s in r["stale"]), ["list", "next.A"])  # C בתוך ימי החסד
+
+    def test_missing_files_and_paths_are_skipped_and_summary_groups(self):
+        f = {"data/none.json": {"generated": 40, "rules": []}, "data/x.json": {"rules": [{"kind": "age", "path": "no.such", "max_days": 1}]}}
+        r = self.run_cfg(f, {"data/x.json": {}}, self.now(2026, 12, 10))
+        self.assertEqual(r["stale"], [])
+        f = {"data/m.json": {"rules": [{"kind": "age", "path": "i.*", "max_days": 10}]}}
+        r = self.run_cfg(f, {"data/m.json": {"i": {"a": "01.01.2026", "b": "02.01.2026"}}}, self.now(2026, 12, 10))
+        crit, low = self.fr.summarize(r)
+        self.assertEqual((len(crit), len(low)), (1, 0))  # שני פריטים באותו קובץ ובאותו סיווג — הודעה אחת
+
+    def test_real_config_is_valid_and_current_data_has_no_crash(self):
+        res = self.fr.evaluate(now=self.now(2026, 12, 10))
+        self.assertIn("counts", res)
+        cfg = json.loads((ROOT / "config/freshness.json").read_text(encoding="utf-8"))
+        for f, spec in cfg["files"].items():
+            for r in spec.get("rules", []):
+                self.assertIn(r["kind"], ("trading", "age", "newest", "horizon", "future"), f)
+
+
 if __name__ == "__main__":
     unittest.main()
 

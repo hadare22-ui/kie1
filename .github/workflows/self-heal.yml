@@ -65,6 +65,21 @@ jobs:
           fi
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "run_id=$RUN" >> "$GITHUB_OUTPUT"; echo "wf=$WF" >> "$GITHUB_OUTPUT"
           echo "סוג: $KIND · ריצה $RUN ($WF, ניסיון $ATT, $CONC)"
+      # טריות: אם data/health.json מדווח על פריטי auto (חותמת generated ישנה — האיסוף לא רענן קובץ), איסוף חוזר אחד.
+      # שלוש בלמים נגד לולאה וביטול ריצה רצה: (א) אין ריצת collect-data בהמתנה או רצה — dispatch לא מבטל ולא מוסיף לתור;
+      # (ב) לא יותר מריצה אחת נוספת ב-3 השעות האחרונות (הריצה שהפעילה אותנו + אחת); (ג) פריטי source/manual לא מפעילים כלום — איסוף לא יתקן אותם.
+      - name: Recollect once if freshness reports auto items
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'collect-data' && github.event.workflow_run.conclusion == 'success'
+        run: |
+          N=$(python3 -c "import json;print(((json.load(open('data/health.json')).get('freshness') or {}).get('counts') or {}).get('auto',0))" 2>/dev/null || echo 0)
+          echo "פריטי auto ישנים: $N"
+          [ "${N:-0}" -gt 0 ] || exit 0
+          BUSY=$(( $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/runs?status=in_progress" -q .total_count) + $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/runs?status=queued" -q .total_count) ))
+          [ "$BUSY" -eq 0 ] || { echo "איסוף כבר רץ או בהמתנה — לא מפעילים"; exit 0; }
+          SINCE=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          RECENT=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/runs?created=>$SINCE" -q .total_count)
+          [ "$RECENT" -lt 2 ] || { echo "כבר היה איסוף חוזר ב-3 השעות האחרונות — לא מפעילים שוב"; exit 0; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/dispatches" -f ref=main
       - uses: actions/upload-artifact@v4
         with: {name: failure-log, path: /tmp/log.txt, if-no-files-found: ignore, retention-days: 7}
 
