@@ -18,7 +18,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 
 ROOT = cr.ROOT
-REV_CONCEPTS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet")
+REV_CONCEPTS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "SalesRevenueGoodsNet")
 EPS_CONCEPT = "EarningsPerShareDiluted"
 
 
@@ -53,11 +54,11 @@ def quarterly_series(entries):
 
 def pick_series(facts, concepts, unit):
     us = facts.get("facts", {}).get("us-gaap", {})
-    for c in concepts:
-        ser = quarterly_series(us.get(c, {}).get("units", {}).get(unit, []))
-        if ser:
-            return ser
-    return {}
+    out = {}
+    for c in concepts:  # מיזוג לפי סוף תקופה: המושג הראשון שיש לו את התקופה מנצח (חברות מחליפות מושג בין שנים)
+        for en, v in quarterly_series(us.get(c, {}).get("units", {}).get(unit, [])).items():
+            out.setdefault(en, v)
+    return out
 
 
 def yoy(ser, end):

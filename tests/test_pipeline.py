@@ -1842,3 +1842,17 @@ class EarningsVsEstimates(unittest.TestCase):
         q2 = rows[2]  # אין צפי — רק בפועל
         self.assertNotIn("eps_est", q2); self.assertNotIn("eps_surprise", q2); self.assertEqual(q2["rev"], 90)
         self.assertIsNone(rows[3]["rev_yoy"])  # אין רבעון מקביל אשתקד
+
+    def test_revenue_concepts_merge_per_period(self):
+        # מושג ישן (Revenues) עם נתונים ישנים בלבד, והחדש עם הרבעונים האחרונים — כמו MSFT
+        old = [self.f("2019-01-01", "2019-03-31", 50)]
+        new = [self.f("2025-04-01", "2025-06-30", 90), self.f("2025-07-01", "2025-09-30", 95)]
+        facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": old}},
+                                       "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": new}}}}}
+        s = self.ce.pick_series(facts, self.ce.REV_CONCEPTS, "USD")
+        self.assertEqual({k.isoformat(): v for k, v in s.items()},
+                         {"2019-03-31": 50, "2025-06-30": 90, "2025-09-30": 95})
+        # אותה תקופה תחת שני מושגים — הראשון ברשימה מנצח
+        both = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [self.f("2025-07-01", "2025-09-30", 1)]}},
+                                      "SalesRevenueNet": {"units": {"USD": [self.f("2025-07-01", "2025-09-30", 2)]}}}}}
+        self.assertEqual(list(self.ce.pick_series(both, self.ce.REV_CONCEPTS, "USD").values()), [1])
