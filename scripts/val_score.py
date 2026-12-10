@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SC = json.loads((ROOT / "config" / "val_score.json").read_text(encoding="utf-8"))
 VAL = ROOT / "data" / "valuation.json"
 HE_DIM = {"value": "שווי", "quality": "איכות", "trend": "מגמה", "risk": "סיכון"}
-RATING = {"hi": "אטרקטיבית", "mid": "הוגנת", "lo": "יקרה"}
+RATING = {"hi": "אטרקטיבית", "mid": "הוגנת", "lo": "פחות אטרקטיבית"}
 CONF = {"hi": "גבוהה", "mid": "בינונית", "lo": "נמוכה"}
 STRONG = {"value": "המניה נסחרת במחיר אטרקטיבי מול השווי ההוגן", "quality": "איכות עסקית גבוהה", "trend": "מגמת ההערכות והדוחות חיובית", "risk": "פרופיל סיכון נמוך יחסית"}
 WEAK = {"value": "הפוטנציאל לשווי ההוגן מוגבל מול עלות ההון", "quality": "האיכות העסקית חלשה יחסית", "trend": "מגמת ההערכות והדוחות שלילית", "risk": "התנודתיות והסיכון גבוהים"}

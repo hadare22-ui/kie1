@@ -2228,7 +2228,7 @@ class ValScoreStage3(unittest.TestCase):
         self.assertAlmostEqual(sc.total_score({"value": 50, "quality": 50, "trend": 50, "risk": 50}), 50)
         self.assertIsNone(sc.total_score({"value": None, "quality": 80, "trend": 80, "risk": 80}))
         self.assertIsNone(sc.total_score({"value": 80, "quality": None, "trend": None, "risk": None}))
-        for s, r in ((65, "אטרקטיבית"), (64.9, "הוגנת"), (45, "הוגנת"), (44.9, "יקרה"), (0, "יקרה"), (100, "אטרקטיבית")):
+        for s, r in ((65, "אטרקטיבית"), (64.9, "הוגנת"), (45, "הוגנת"), (44.9, "פחות אטרקטיבית"), (0, "פחות אטרקטיבית"), (100, "אטרקטיבית")):
             self.assertEqual(sc.rating_of(s), r)
 
     def test_confidence_rules(self):
@@ -2252,7 +2252,7 @@ class ValScoreStage3(unittest.TestCase):
         uni = {"roe": [0.1, 0.2, 0.3, 0.4, 0.05], "opm": [0.1, 0.2, 0.4, 0.5, 0.3], "opm_trend": [0, 0.1, -0.1, 0.05, 0.02], "lev": [0, 1, 2, 3, 4], "fcf_conv": [0.5, 0.9, 1.1, 1.3, 0.2]}
         notes = [{"date": "01.12.2026", "target": 120, "prev": 100, "house": "x"}] * 3
         s = sc.score_item("X", item, raw, uni, [{"eps_surprise": 2}, {"eps_surprise": 1}], notes, [], today)
-        self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "יקרה"))
+        self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "פחות אטרקטיבית"))
         self.assertEqual(set(("value", "quality", "trend", "risk", "conf", "txt")) - set(s), set())
         self.assertIsNone(sc.score_item("X", dict(item, upside=None), raw, uni, None, None, [], today))
 
@@ -2279,3 +2279,141 @@ class ValScoreStage3(unittest.TestCase):
         out2 = {"X": {"scen": [3, 2, 1], "fair": 2.0, "price": 2.0}}
         vs.gate_all(out2, {"X": old}, w)  # נכשל בשער - אין חזרה לפורמט ישן
         self.assertNotIn("fair", out2["X"]) if "error" in out2["X"] else None
+
+
+class ApiCreditExhausted(unittest.TestCase):
+    """נגמרו הקרדיטים ב-API: כשל מיידי בלי ניסיון חוזר, דגל לכל התהליך, סימון ב-data/api_credit.json, פריט "חשוב" ב-health, והעברה לנתיב ההתראות."""
+    BODY = '{"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API."}}'
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.env = mock.patch.dict(os.environ, {"API_CREDIT_FILE": str(self.tmp / "api_credit.json")})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        self.B = load_module("auto_brief")
+
+    def http_err(self, code, body):
+        import io
+        import urllib.error
+        return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(body.encode()))
+
+    def test_fail_fast_no_retry_and_process_flag(self):
+        calls = []
+
+        def fake_open(req, timeout=0):
+            calls.append(1)
+            raise self.http_err(400, self.BODY)
+        with mock.patch.object(self.B.urllib.request, "urlopen", fake_open):
+            with self.assertRaises(self.B.CreditExhausted):
+                self.B.ask({"model": "m", "max_tokens": 5, "temperature": 0, "messages": []}, "k")
+            self.assertEqual(len(calls), 1)  # בלי "retry without thinking"
+            with self.assertRaises(self.B.CreditExhausted):
+                self.B.call_model("p", "k", "m")
+            self.assertEqual(len(calls), 1)  # הקריאה השנייה לא פנתה ל-API
+        st = json.loads((self.tmp / "api_credit.json").read_text(encoding="utf-8"))
+        self.assertIs(st["ok"], False)
+
+    def test_other_400_still_retries_without_thinking_and_success_clears_marker(self):
+        (self.tmp / "api_credit.json").write_text('{"ok": false, "at": "x", "msg": ""}', encoding="utf-8")
+        seen = []
+
+        def fake_open(req, timeout=0):
+            p = json.loads(req.data)
+            seen.append("thinking" in p)
+            if "thinking" in p:
+                raise self.http_err(400, '{"error":{"message":"thinking: not supported"}}')
+
+            class R:
+                def __enter__(s): return s
+                def __exit__(s, *a): return False
+                def read(s): return b'{"content": [], "usage": {}}'
+            return R()
+        with mock.patch.object(self.B.urllib.request, "urlopen", fake_open):
+            self.B.ask({"model": "m", "max_tokens": 5, "messages": []}, "k")
+        self.assertEqual(seen, [True, False])
+        self.assertIs(json.loads((self.tmp / "api_credit.json").read_text(encoding="utf-8"))["ok"], True)
+
+    def test_qa_check_critical_and_report(self):
+        ac = load_module("api_credit")
+        ac.mark_out("x")
+        self.assertTrue(ac.is_out())
+        root = pathlib.Path(tempfile.mkdtemp())
+        (root / "data").mkdir()
+        src = (ROOT / "scripts/qa_check.py").read_text(encoding="utf-8")
+        # qa_check רץ מול data ריק: קבצים חסרים נספרים "חשוב", והפריט החדש חייב להופיע
+        ns = {"__file__": str(ROOT / "scripts/qa_check.py"), "__name__": "qa_x"}
+        code = src.replace("ROOT = pathlib.Path(__file__).resolve().parent.parent", f"ROOT = pathlib.Path({str(root)!r})")
+        with mock.patch("sys.stdout", new=open(os.devnull, "w")):
+            exec(compile(code, "qa_check.py", "exec"), ns)
+        self.assertIn("נגמרו הקרדיטים ב-API של Anthropic — הטקסטים באתר לא מתעדכנים", ns["critical"])
+        health = json.loads((root / "data/health.json").read_text(encoding="utf-8"))
+        self.assertFalse(health["ok"])
+        # העברה לנתיב self-heal: רשומה ב-.run_problems.json שמסווגת "account"
+        sh = load_module("selfheal")
+        rs = load_module("run_step")
+        rs.PROBLEMS = self.tmp / "rp.json"
+        with mock.patch.dict(sys.modules, {"run_step": rs}):
+            self.assertTrue(ac.report())
+        self.assertEqual(sh.classify((self.tmp / "rp.json").read_text(encoding="utf-8")), "account")
+        ac.mark_ok()
+        self.assertFalse(ac.report())
+        self.assertFalse(ac.is_out())
+
+
+class IsraelOncePerDay(unittest.TestCase):
+    def setUp(self):
+        self.ai = load_module("auto_israel")
+        self.root = pathlib.Path(tempfile.mkdtemp())
+        (self.root / "data").mkdir()
+        self.now = dt.datetime(2026, 12, 10, 21, 30, tzinfo=dt.timezone.utc)  # 23:30 בישראל
+
+    def put(self, generated, source="model"):
+        (self.root / "data/israel_review.json").write_text(json.dumps(
+            {"generated": generated, "sections": [{"id": "macro", "html": "<p>x</p>"}], "log": {"source": source}}), encoding="utf-8")
+
+    def test_generated_today(self):
+        with mock.patch.object(self.ai, "ROOT", self.root):
+            self.assertFalse(self.ai.generated_today("data/israel_review.json", self.now))  # אין קובץ
+            self.put("2026-12-10T08:35+02:00")
+            self.assertTrue(self.ai.generated_today("data/israel_review.json", self.now))
+            self.put("2026-12-09T23:30+02:00")
+            self.assertFalse(self.ai.generated_today("data/israel_review.json", self.now))  # אתמול
+            self.put("2026-12-10T08:35+02:00", "kept-previous")
+            self.assertFalse(self.ai.generated_today("data/israel_review.json", self.now))  # לא נוצר במודל
+            self.put("2026-12-10T00:10+02:00")  # אחרי חצות בישראל, עדיין 09.12 ב-UTC
+            self.assertTrue(self.ai.generated_today("data/israel_review.json", self.now))
+
+    def test_main_skips_api_unless_forced(self):
+        self.put("2026-12-10T08:35+02:00")
+        real = dt.datetime
+
+        class FakeDT(real):
+            @classmethod
+            def now(cls, tz=None):
+                return real(2026, 12, 10, 23, 30, tzinfo=tz or dt.timezone.utc)
+        with mock.patch.object(self.ai, "ROOT", self.root), mock.patch.object(self.ai.dt, "datetime", FakeDT), \
+                mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), \
+                mock.patch.object(self.ai, "run", side_effect=AssertionError("API called")) as run:
+            self.assertEqual(self.ai.main(["--mode", "live"]), 0)
+            self.assertFalse(run.called)
+        with mock.patch.object(self.ai, "ROOT", self.root), mock.patch.object(self.ai.dt, "datetime", FakeDT), \
+                mock.patch.object(self.ai, "build_facts", return_value={}), mock.patch.object(self.ai, "write"), \
+                mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), \
+                mock.patch.object(self.ai, "run", return_value=({"x": 1}, {"source": "model", "attempts": []})) as run:
+            self.ai.main(["--mode", "live", "--force"])
+            self.assertTrue(run.called)
+
+
+class NewsShortlist(unittest.TestCase):
+    def test_only_displayable_items_are_sent_to_model(self):
+        na = load_module("news_ai")
+        items = {}
+        for k in ("direct", "related"):
+            for d in range(1, 21):
+                items[f"{k}{d}"] = {"id": f"{k}{d}", "t": "AAPL", "kind": k, "date": f"{d:02d}.12.2026"}
+        items["o"] = {"id": "o", "t": "MSFT", "kind": "direct", "date": "01.12.2026"}
+        out = na.shortlist(items)
+        self.assertEqual(len(out), 8 + 8 + 1)
+        self.assertIn("direct20", out)
+        self.assertNotIn("direct12", out)
+        self.assertIn("o", out)

@@ -186,6 +186,16 @@ try:
 except Exception as e:  # noqa: BLE001 — בדיקת טריות לא מפילה את הדוח
     low(f"בדיקת טריות נכשלה: {e}")
 
+# נגמרו הקרדיטים ב-API (data/api_credit.json, נכתב ע"י ask ב-auto_brief; מתנקה בקריאה מוצלחת)
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import api_credit
+    if api_credit.is_out():
+        crit(api_credit.MSG_CRIT)
+        info["api_credit"] = api_credit.read()
+except Exception as e:  # noqa: BLE001
+    low(f"בדיקת קרדיטים נכשלה: {e}")
+
 issues = [f"חשוב: {x}" for x in critical] + [f"משני: {x}" for x in minor]
 rep = {"generated": now.isoformat(timespec="minutes"), "ok": not critical, "critical": critical, "minor": minor, "issues": issues, "info": info, "freshness": fr}
 (ROOT / "data/health.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
