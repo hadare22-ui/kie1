@@ -1,0 +1,19 @@
+{
+ "cat": "תוכנה",
+ "d": "10.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) — צמצום כוח אדם במרכז המחקר והפיתוח בישראל עשוי להשפיע על תכנית ההשקעות והעלויות של החברה.",
+ "k": 2026121077,
+ "macro": "צמצומים בחברות טכנולוגיה גדולות מתרחשים במקביל לתנודתיות בשוק התוכנה ולשאלות על החזר ההשקעה בבינה מלאכותית.",
+ "src": "כלכליסט",
+ "sum": "מיקרוסופט מפטרת עשרות עובדים במרכז הפיתוח שלה בישראל. המניה ירדה בכ-4% ביום המסחר האחרון ל-457.89 דולר.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "מיקרוסופט מפטרת עשרות עובדים במרכז הפיתוח בישראל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85Sm9JZTcwVy1ud1EyLXpqeFhJM1liQzVLTlhaWi15WWJLcWwzbEZRVkhwUm54Q3pOeGtldXd4TmZuaXFEUGNJZWJWN1JlYjctVW1qV3U4ZFRDdFc3SlphVGpraE5SNnNvcUVj?oc=5",
+ "auto": true
+}
