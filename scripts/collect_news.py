@@ -3,15 +3,30 @@
 מקור: Google News RSS (שאילתות לפי יום) + פידים ישירים — ונשארות רק ידיעות מהאתרים המוגדרים (ALLOWED).
 "חם" = מספר האתרים השונים שמדווחים על אותו נושא באותו יום (+ בונוס למניות התיק). רץ כל שעה ב-GitHub Actions."""
 import os
-import datetime as dt, email.utils, html, json, pathlib, re, sys, urllib.parse, urllib.request
+import datetime as dt, email.utils, urllib.error, html, json, pathlib, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 Q_HE = ["בורסה", "כלכלה", "וול סטריט", "ריבית", "מניות", "שוק ההון"]
 Q_EN = ["stock market", "Wall Street", "Federal Reserve", "earnings", "Nvidia OR Microsoft OR Amazon OR Alphabet", "oil prices OR treasury yields"]
+# פידים ישירים של אתרים פתוחים (נבדקו 10.12.2026 עם curl). שדה שלישי (אופציונלי): tz — אזור זמן של תאריך בלי אזור; only — רק קישורים שמתאימים (פיד כללי).
+# כלכליסט (calcalist) וביזפורטל — 403 לבוטים מה-sandbox ומהשרת: נשארים ברשימה בהגנה (כישלון = מדלגים, לא מפיל את הריצה).
+_ILB = r"/(?:finance|economy|business|realestate|kalkala|money)(?:/|$)"
 DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),  # Finance
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),  # Economy
+          ("Investing.com", "https://www.investing.com/rss/news.rss", {"tz": 0}),
+          ("Investing.com", "https://www.investing.com/rss/stock.rss", {"tz": 0}),
+          ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,NVDA,MSFT,AMZN,GOOGL&region=US&lang=en-US"),
           ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")]
+DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
+             ("Globes English", "https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725"),
+             ("ynet", "https://www.ynet.co.il/Integration/StoryRss6.xml"),  # כלכלה
+             ("וואלה", "https://rss.walla.co.il/feed/3"),  # וואלה כסף
+             ("ice", "https://www.ice.co.il/rss", {"tz": 2, "only": _ILB}),
+             ("מעריב", "https://www.maariv.co.il/Rss/RssFeedsKalkala", {"only": _ILB}),
+             ("כלכליסט", "https://www.calcalist.co.il/GeneralRSS/0,16335,L-8,00.xml"),
+             ("ביזפורטל", "https://www.bizportal.co.il/rss")]
+MAX_PAY_FETCH = 30  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
 # שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
 IL_Q_HE = ["בורסת תל אביב", 'ת"א 35', 'ת"א 125', "מדד הבנקים", "בנק ישראל ריבית", "שוק ההון", "שקל דולר"]
 IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR shekel"]
@@ -67,7 +82,21 @@ def clean_title(title):
     return SRC_TAIL.sub("", title).strip()
 
 
-def parse(xml, fallback_src):
+def parse_date(txt, tz=None):
+    """RFC822, או "2026/12/10 12:40:00" / "2026-12-10 10:31:13" (בלי אזור — לפי tz בשעות מ-UTC, ברירת מחדל שעון ישראל)."""
+    try:
+        return email.utils.parsedate_to_datetime(txt).astimezone(TZ)
+    except Exception:  # noqa: BLE001
+        pass
+    m = re.match(r"\s*(\d{4})[/-](\d\d)[/-](\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?", txt or "")
+    if not m:
+        raise ValueError(txt)
+    y, mo, d, h, mi, se = (int(x or 0) for x in m.groups())
+    src_tz = TZ if tz is None else dt.timezone(dt.timedelta(hours=tz))
+    return dt.datetime(y, mo, d, h, mi, se, tzinfo=src_tz).astimezone(TZ)
+
+
+def parse(xml, fallback_src, tz=None, only=None):
     out = []
     for b in re.findall(r"<item[\s>][\s\S]*?</item>", xml):
         title, link, src = tag(b, "title"), tag(b, "link"), tag(b, "source") or fallback_src
@@ -75,8 +104,9 @@ def parse(xml, fallback_src):
         title = clean_title(title)
         desc = tag(b, "description")
         desc = "" if (not desc or title[:40].lower() in desc.lower()) else desc[:500]
-        try: t = email.utils.parsedate_to_datetime(tag(b, "pubDate")).astimezone(TZ)
+        try: t = parse_date(tag(b, "pubDate"), tz)
         except Exception: continue
+        if only and not re.search(only, link): continue
         if title and link.startswith("http"): out.append({"title": title, "link": link, "src": src, "t": t, "desc": desc})
     return out
 
@@ -158,6 +188,68 @@ def relevant(title, link="", src=None):
     return True
 
 
+def domain(link):
+    h = urllib.parse.urlparse(link or "").netloc.lower()
+    return re.sub(r"^(www|m|amp|finance|en)\.", "", h)
+
+
+def is_direct(link):
+    """קישור לכתבה באתר המפרסם עצמו (לא הפניה של Google News)."""
+    h = domain(link)
+    return bool(h) and not h.endswith("google.com")
+
+
+PAY_JSONLD = re.compile(r"[\"']isAccessibleForFree[\"']\s*:\s*[\"']?false", re.I)
+PAY_META = re.compile(r"<meta[^>]+(?:article:content_tier|content[_-]tier)[^>]+content=[\"'](?:locked|metered)[\"']|"
+                      r"<meta[^>]+content=[\"'](?:locked|metered)[\"'][^>]+(?:article:content_tier|content[_-]tier)", re.I)
+PAY_GLOBES = re.compile(r"למנויים בלבד|כתבה למנויים|תוכן פרימיום|globes[- ]premium|class=[\"'][^\"']*\bpremium[-_]?(?:article|content|lock)", re.I)
+PAY_YAHOO = re.compile(r"Yahoo Finance Plus (?:subscriber|member)|Yahoo Finance Premium|[\"']premium[\"']\s*:\s*true|premium-?article|subscribe to (?:read|unlock)", re.I)
+
+
+def detect_paywall(page, link=""):
+    """True — הכתבה נעולה/מוגבלת למנויים: JSON-LD isAccessibleForFree=false, meta article:content_tier, סימוני גלובס ו-Yahoo."""
+    if PAY_JSONLD.search(page) or PAY_META.search(page):
+        return True
+    h = domain(link)
+    if "globes" in h and PAY_GLOBES.search(page):
+        return True
+    if "yahoo" in h and PAY_YAHOO.search(page):
+        return True
+    return False
+
+
+def fetch_page(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        return r.read(600_000).decode("utf-8", "replace")
+
+
+def paywall_check(items, cache, limit=None, fetch=None):
+    """לכל פריט עם קישור ישיר: pay=True לפי המטמון (לפי כתובת, נשמר בקובץ הפלט) או לפי בדיקת הדף (עד limit בדיקות לריצה, החדשים קודם).
+    דף שלא נטען — לא נשמר במטמון ונבדק שוב בריצה הבאה."""
+    fetch = fetch or fetch_page
+    limit = MAX_PAY_FETCH if limit is None else limit
+    direct = [i for i in items if is_direct(i.get("link"))]
+    todo, seen = [], set()
+    for i in sorted(direct, key=lambda i: i["t"], reverse=True):
+        if i["link"] not in cache and i["link"] not in seen and len(todo) < limit:
+            seen.add(i["link"]); todo.append(i)
+    def one(i):
+        try:
+            return i["link"], detect_paywall(fetch(i["link"]), i["link"])
+        except urllib.error.HTTPError as e:  # האתר חוסם בוטים (403 וכד') — לא ניתן לבדוק; לא מבזבזים בדיקות בכל ריצה
+            return i["link"], False if 400 <= e.code < 500 else None
+        except Exception:  # noqa: BLE001
+            return i["link"], None
+    with ThreadPoolExecutor(6) as ex:
+        for link, v in ex.map(one, todo):
+            if v is not None:
+                cache[link] = v
+    for i in direct:
+        if cache.get(i["link"]):
+            i["pay"] = True
+
+
 def top10(items, n=10):
     clusters = []
     items = [i for i in items if allowed(i["src"]) and relevant(i["title"], i.get("link", ""), i["src"])]
@@ -165,15 +257,20 @@ def top10(items, n=10):
         w = words(it["title"])
         for c in clusters:
             if len(w & c["w"]) / max(1, min(len(w), len(c["w"]))) >= 0.5:
-                c["srcs"].add(it["src"]); c["n"] += 1
+                c["srcs"].add(it["src"]); c["n"] += 1; c["mem"].append(it)
                 # הקשר להסבר — רק כותרת שהיא בבירור אותו סיפור (חפיפה גבוהה), כדי שפרטים מסיפור אחר לא ייכנסו להסבר
                 if it["title"] != c["lead"]["title"] and len(c["alts"]) < 5 and len(w & c["w"]) / max(1, len(c["w"])) >= 0.6:
                     c["alts"].append(f'{it["title"]} ({it["src"]})')
                 if it.get("desc") and len(c["descs"]) < 3: c["descs"].append(it["desc"])
                 break
         else:
-            clusters.append({"lead": it, "w": w, "srcs": {it["src"]}, "n": 1, "alts": [], "descs": [it["desc"]] if it.get("desc") else []})
+            clusters.append({"lead": it, "mem": [it], "w": w, "srcs": {it["src"]}, "n": 1, "alts": [], "descs": [it["desc"]] if it.get("desc") else []})
     for c in clusters:
+        # אותה ידיעה בכמה מקורות: קישור ישיר שנפתח בחינם קודם; חומת תשלום — רק אם אין חלופה (אז נשארת עם pay)
+        L0 = c["lead"]
+        c["lead"] = min(c["mem"], key=lambda m: (bool(m.get("pay")), not is_direct(m.get("link")), m["t"]))
+        if c["lead"] is not L0:
+            c["alts"] = [a for a in c["alts"] if not a.startswith(c["lead"]["title"] + " (")]
         c["op"] = is_opinion(c["lead"]["title"], c["lead"].get("link", ""), c["lead"]["src"])
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
@@ -196,6 +293,8 @@ def top10(items, n=10):
         res.append({"title": L["title"], "link": L["link"], "src": L["src"], "sources": sorted(c["srcs"])[:6], "n": len(c["srcs"]),
                     "time": L["t"].strftime("%H:%M"), "he": he, "ctx": {"alts": c["alts"], "descs": c["descs"]},
                     **({"kind": "opinion"} if c["op"] else {}),
+                    **({"pay": True} if L.get("pay") else {}),
+                    **({"dom": domain(L["link"])} if is_direct(L["link"]) else {}),
                     **({} if he else {"tr": "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(L["link"], safe="")})})
     return res
 
@@ -513,6 +612,92 @@ def explain_news(items, keep):
     return log
 
 
+DV = 1  # גרסת "תמונת היום" — שינוי בהנחיה/בבדיקות מייצר מחדש
+DIGEST_MIN_ITEMS = 3
+
+
+def digest_sig(items):
+    import hashlib
+    return hashlib.sha1((str(DV) + str(XV) + MARKET + "|".join(sorted(i["link"] for i in items))).encode()).hexdigest()[:12]
+
+
+def check_digest(text, items):
+    """בדיקה בקוד לפסקת "תמונת היום": עברית, אורך, כל מספר מופיע בידיעות (כותרות, תקצירים, הסברים), בלי ביטויים אסורים, הערות על מקורות או עצות."""
+    from auto_brief import unknown_numbers, FORBIDDEN
+    errs = []
+    text = (text or "").strip()
+    if not re.search(r"[\u0590-\u05FF]", text):
+        errs.append("לא בעברית")
+    if not (120 <= len(text) <= 750):
+        errs.append("אורך לא תקין")
+    src = " ".join(" ".join([i["title"], i.get("title_he") or "", i.get("what") or "", i.get("why") or ""] + i.get("ctx", {}).get("alts", []) + i.get("ctx", {}).get("descs", [])) for i in items)
+    bad = unknown_numbers(text, src)
+    if bad:
+        errs.append(f"מספרים שלא במקור: {bad[:4]}")
+    if any(f in text.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    m = META_RX.search(text)
+    if m:
+        errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
+    return errs
+
+
+def make_digest(items, model, key, ask, parse_json, log):
+    """פסקה אחת בעברית שמסכמת את ידיעות היום לפי נושאים — רק ממה שבידיעות המוסברות. נכשל בבדיקה פעמיים → None (הקטע מוסתר)."""
+    rows = [{"title": i.get("title_he") or i["title"], "what": i.get("what"), "why": i.get("why"), "level": i.get("level"),
+             **({"kind": "opinion"} if i.get("kind") == "opinion" else {})} for i in items if i.get("what")]
+    prev = ""
+    for _ in range(2):
+        prompt = ("אתה עורך חדשות כלכליות באתר מחקר בעברית. לפניך ידיעות היום (כותרת, מה דווח, השלכות).\n"
+                  "כתוב פסקה אחת בעברית (3-5 משפטים, עד 600 תווים) בכותרת \"תמונת היום\" — סיכום לפי נושאים: מה היה הנושא המרכזי, מה עוד קרה ומה המשותף.\n"
+                  "כללים: רק ממה שמופיע בידיעות; כל מספר חייב להופיע בהן (עדיף בלי מספרים); בלי המלצות ובלי עצות; בלי ניחושים; "
+                  "בלי להזכיר \"ידיעות\", \"כותרות\" או מקורות; ידיעה עם kind=opinion מציגים כדעת הכותב ולא כעובדה; אל תפרט כל ידיעה — נושאים בלבד.\n"
+                  + (f"תיקון: הניסיון הקודם נפסל — {prev}\n" if prev else "")
+                  + "החזר JSON בלבד: {\"digest\": \"...\"}\n\n" + json.dumps(rows, ensure_ascii=False))
+        try:
+            res = ask({"model": model, "max_tokens": 900, "messages": [{"role": "user", "content": prompt}]}, key)
+            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+            text = str((out or {}).get("digest", "")).strip() if isinstance(out, dict) else ""
+        except Exception as e:  # noqa: BLE001
+            log["errors"].append(f"תמונת היום: {str(e)[:200]}")
+            return None
+        errs = check_digest(text, items)
+        if not errs:
+            return text
+        prev = ", ".join(errs)
+    log["rejected"].append(f"תמונת היום: {prev}")
+    return None
+
+
+def digest_days(all_days, old_days, log):
+    """day["digest"] לכל יום עם לפחות DIGEST_MIN_ITEMS ידיעות מוסברות. נשמר לפי חתימת הקישורים — נוצר מחדש רק כשהרשימה השתנתה.
+    מחזיר {date: (digest, sig)}; יום בלי פסקה תקינה — לא מופיע (הקטע מוסתר)."""
+    out, todo = {}, []
+    for d, items in all_days.items():
+        ex = [i for i in items if i.get("what")]
+        if len(ex) < DIGEST_MIN_ITEMS:
+            continue
+        sig = digest_sig(ex)
+        o = old_days.get(d.strftime("%d.%m.%Y")) or {}
+        if o.get("digest") and o.get("dsig") == sig:
+            out[d] = (o["digest"], sig)
+        else:
+            todo.append((d, ex, sig))
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not todo or not key:
+        return out
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from auto_brief import ask, parse_json
+    model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
+    def one(t):
+        return t, make_digest(t[1], model, key, ask, parse_json, log)
+    with ThreadPoolExecutor(4) as ex_:
+        for (d, _, sig), text in ex_.map(one, todo):
+            if text:
+                out[d] = (text, sig)
+    return out
+
+
 def main(out="data/hotnews.json", *flags):
     global MARKET, PORT
     if flags[:2] == ("--market", "il"):
@@ -541,11 +726,14 @@ def main(out="data/hotnews.json", *flags):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
-    for src, url in (DIRECT[:1] if MARKET == "il" else DIRECT):
+    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT):
+        o = o[0] if o else {}
         try:
-            for i in parse(get(url), src):
-                if i["t"].date() in by_day: by_day[i["t"].date()].append(i)
-        except Exception: fails += 1
+            for i in parse(get(url), src, o.get("tz"), o.get("only")):
+                if i["t"].date() in by_day: by_day[i["t"].date()].append(dict(i, direct=True))
+        except Exception: fails += 1  # פיד חסום/לא זמין — מדלגים
+    paycache = dict((old.get("paycache") or {}) if keep else {})
+    paywall_check([i for d in fetch_days for i in by_day[d]], paycache)
     il = MARKET == "il"
     N = IL_CAND if il else 10
     # שוק ישראל: ידיעות שכבר נקבע שאינן רלוונטיות (באותה גרסה) לא מוסברות שוב כל שעה
@@ -567,8 +755,13 @@ def main(out="data/hotnews.json", *flags):
         for d in days:  # הסרות של ימים שלא נאספו מחדש נשמרות
             if d not in fetch_days:
                 dropped[d] = [x for r in old.get("days", []) if r["date"] == d.strftime("%d.%m.%Y") for x in r.get("irrelevant", [])] if keep else []
+    dg = digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
+    xlog["digests"] = len(dg)
+    live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]}
     result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog,
-              "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d], **({"irrelevant": dropped[d]} if dropped.get(d) else {})} for d in days if all_days[d]]}
+              "paycache": {k: v for k, v in paycache.items() if k in live},  # לפי כתובת — כל כתובת נבדקת פעם אחת
+              "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d], **({"digest": dg[d][0], "dsig": dg[d][1]} if d in dg else {}),
+                        **({"irrelevant": dropped[d]} if dropped.get(d) else {})} for d in days if all_days[d]]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
         print("FAIL: no news collected", fails, file=sys.stderr); return 1
     pathlib.Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

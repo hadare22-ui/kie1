@@ -1256,6 +1256,83 @@ class Valuation(unittest.TestCase):
                 self.assertTrue(m.get("assume") and m.get("src"), f.stem)
 
 
+
+class DirectNewsPaywallDigest(unittest.TestCase):
+    """פידים ישירים, בדיקת חומת תשלום בקישורים ישירים ו"תמונת היום" (בלי רשת)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cn = load_module("collect_news")
+        T = dt.datetime(2026, 12, 10, 12, 0, tzinfo=self.cn.TZ)
+        self.mk = lambda title, link, src, m=0: {"title": title, "link": link, "src": src, "t": T + dt.timedelta(minutes=m), "desc": ""}
+
+    def test_date_formats_without_zone(self):
+        self.assertEqual(self.cn.parse_date("2026/12/10 12:40:00").hour, 12)
+        self.assertEqual(self.cn.parse_date("2026-12-10 10:31:13", 0).hour, 12)  # UTC -> שעון ישראל
+        self.assertEqual(self.cn.parse_date("Thu, 10 Dec 2026 13:04:00 GMT").hour, 15)
+
+    def test_parse_only_filter(self):
+        xml = "<item><title>א</title><link>https://www.ice.co.il/finance/news/article/1</link><pubDate>2026/12/10 12:40:00</pubDate></item>" \
+              "<item><title>ב</title><link>https://www.ice.co.il/culture/news/article/2</link><pubDate>2026/12/10 12:41:00</pubDate></item>"
+        self.assertEqual([i["title"] for i in self.cn.parse(xml, "ice", 2, self.cn._ILB)], ["א"])
+
+    def test_detect_paywall_markers(self):
+        d = self.cn.detect_paywall
+        self.assertTrue(d('<script type="application/ld+json">{"isAccessibleForFree": false}</script>', "https://x.com/a"))
+        self.assertTrue(d('<meta property="article:content_tier" content="locked">', "https://x.com/a"))
+        self.assertTrue(d("<div>למנויים בלבד</div>", "https://www.globes.co.il/news/1"))
+        self.assertFalse(d("<div>למנויים בלבד</div>", "https://www.ynet.co.il/1"))
+        self.assertTrue(d("Yahoo Finance Premium", "https://finance.yahoo.com/x"))
+        self.assertFalse(d('{"isAccessibleForFree": true}', "https://x.com/a"))
+
+    def test_paywalled_dropped_when_alternative_exists_else_flagged(self):
+        pay = self.mk("Fed holds rates steady in surprise move", "https://pay.com/a", "Yahoo Finance")
+        free = self.mk("Fed holds rates steady in surprise move today", "https://www.cnbc.com/b", "CNBC", 5)
+        gn = self.mk("Fed holds rates steady in surprise move today", "https://news.google.com/rss/articles/x", "Reuters", 9)
+        lone = self.mk("Nvidia unveils secret chip roadmap", "https://pay.com/c", "Yahoo Finance")
+        cache = {}
+        self.cn.paywall_check([pay, free, lone], cache, fetch=lambda u: '{"isAccessibleForFree": false}' if "pay.com" in u else "ok")
+        res = self.cn.top10([pay, free, gn, lone])
+        fed = next(r for r in res if "Fed" in r["title"])
+        self.assertEqual(fed["link"], "https://www.cnbc.com/b"); self.assertNotIn("pay", fed); self.assertEqual(fed["dom"], "cnbc.com")
+        nv = next(r for r in res if "Nvidia" in r["title"])
+        self.assertTrue(nv["pay"])
+
+    def test_direct_beats_google_news_and_check_limit_and_cache(self):
+        gn = self.mk("Oil prices jump as OPEC cuts output", "https://news.google.com/rss/articles/x", "Reuters")
+        dr = self.mk("Oil prices jump as OPEC cuts output sharply", "https://www.cnbc.com/o", "CNBC", 3)
+        calls, cache = [], {}
+        items = [self.mk(f"t{k}", f"https://www.cnbc.com/{k}", "CNBC", k) for k in range(40)]
+        self.cn.paywall_check(items, cache, limit=30, fetch=lambda u: calls.append(u) or "ok")
+        self.assertEqual((len(calls), len(cache)), (30, 30))
+        self.cn.paywall_check(items, cache, limit=30, fetch=lambda u: calls.append(u) or "ok")
+        self.assertEqual(len(calls), 40)  # מה שכבר במטמון לא נבדק שוב
+        self.assertEqual(self.cn.top10([gn, dr])[0]["link"], "https://www.cnbc.com/o")
+
+    def test_digest_numbers_must_come_from_items(self):
+        items = [{"title": "Nvidia up 3%", "title_he": "אנבידיה עולה ב-3%", "what": "אנבידיה עלתה ב-3% בוול סטריט.", "why": "מחזק את מגזר השבבים כולו.", "link": "a", "ctx": {}}]
+        ok = "הנושא המרכזי היום היה מגזר השבבים: אנבידיה עלתה ב-3% ומשכה אחריה את שאר החברות במגזר, וכך נשאר מגזר הטכנולוגיה המוביל בשוק האמריקאי."
+        self.assertEqual(self.cn.check_digest(ok, items), [])
+        self.assertTrue(any("מספרים" in e for e in self.cn.check_digest(ok.replace("3%", "9%"), items)))
+
+    def test_digest_end_to_end_cached_and_hidden_on_failure(self):
+        ab = load_module("auto_brief")
+        day = dt.date(2026, 12, 10)
+        mk = lambda k: {"title": f"Story {k}", "link": f"L{k}", "title_he": f"סיפור {k}", "what": "אירוע שדווח בשוק ההון היום.", "why": "משפיע על סנטימנט המשקיעים.", "ctx": {}}
+        items = [mk(1), mk(2), mk(3)]
+        good = "היום עסקו הידיעות בעיקר בשוק ההון: אירועים שדווחו במהלך המסחר השפיעו על הסנטימנט של המשקיעים, והמגמה המרכזית נשארה זהירה ומתמקדת בחברות הגדולות."
+        reply = lambda t: {"content": [{"type": "text", "text": json.dumps({"digest": t}, ensure_ascii=False)}]}
+        log = {"errors": [], "rejected": []}
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", return_value=reply(good)) as m:
+            out = self.cn.digest_days({day: items}, {}, log)
+            self.assertEqual(out[day][0], good)
+            old = {"10.12.2026": {"digest": out[day][0], "dsig": out[day][1]}}
+            n = m.call_count
+            self.assertIn(day, self.cn.digest_days({day: items}, old, log)); self.assertEqual(m.call_count, n)  # מהמטמון
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", return_value=reply("קצר 99%")):
+            self.assertEqual(self.cn.digest_days({day: items}, {}, log), {})  # נכשל בבדיקות — מוסתר
+        self.assertEqual(self.cn.digest_days({day: items[:2]}, {}, log), {})  # פחות משלוש ידיעות מוסברות
+
 if __name__ == "__main__":
     unittest.main()
 
