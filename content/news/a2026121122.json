@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) עלולה לספוג השפעה ממגבלות מכירה לסין, ומניות שבבים נוספות עשויות להיות מושפעות מהסביבה הרגולטורית.",
+ "k": 2026121122,
+ "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של שבבי AI.",
+ "src": "CNBC",
+ "sum": "בקרות ייצוא שבבי AI לסין צורפו להצעת חוק ההגנה שמקודמת בקונגרס, כשנותרו ימים ספורים לסגירה אפשרית של הממשל. ההחלטה משקפת את הלחץ הרגולטורי הגובר על המגזר.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "בקרות ייצוא שבבים מצורפות להצעת חוק ההגנה שהקונגרס מקדם",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWnhSZ2g2UXhnM3VNd2tfZkF3azctbDVoeThaTzF1UmZpMm9pbzdteG5ZUEFobmdwTF93SFVFV2lMdTlod2dFVmNtM01mR1RkV2NiZWs1RGVSUURHbzFjOXlZUU5EVGZpcHVCMlR3MnVqamlnOFRUWkpURE42eEh3RHh4Tzg3Z9IBiwFBVV95cUxQVXZtZ2l3NGFDX3AxT1UxM21Zc3JMQW9ZZEFscllDdUhYQTZOaVBUYXlaRm5tU3RJLVhuQ3d1UWRfWmNGZEJqVlNyRkNNX0ltV2NJckpLSFd4YUM0d29PV3dHX2ZpU2dmTHRhdzkwSzZpR3VPTTZGRExOeWtlcWE5SHg3aTh5aVlVaEY0?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T14:57+02:00",
+  "generated": "2026-12-10T15:11+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1797,
+    "input_tokens": 1718,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2507,
+    "output_tokens": 2203,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 29227,
+    "input_tokens": 537,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2834,
+    "output_tokens": 197,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 29240,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2418,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,11 +54,11 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 364,
+  "items": 359,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 3,
    "MZTF": 6,
    "FIBI": 4,
    "HARL": 3,
@@ -55,9 +71,9 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 3
+   "NWMD": 0
   },
-  "main_items": 2,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -65,46 +81,103 @@
    "cat": "ענן",
    "d": "10.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
+    "NBIS": "+",
+    "CRWV": "±"
    },
-   "impact": "CoreWeave (CRWV), Nebius (NBIS) ו-Applied Digital מושפעות ישירות מתנאי המימון שלהן, בעוד נביוס ואפליי דיגיטל נסחרות כעת לאחר מכירות חדות.",
-   "k": 2026121117,
-   "macro": "חששות מהוצאות AI והעלאות ריבית מהפד מעלים את רגישות חברות התשתית לעלות ההון.",
-   "src": "Investing.com",
-   "sum": "הדיווחים מציגים את סיכוני המימון של חברות הניאו-ענן, שמסתמכות על גיוסי הון והלוואות כדי לממן השקעות בתשתיות AI. בהמשך לכך, נביוס ירדה בשבוע האחרון ב-7% ו-Applied Digital ב-16%.",
+   "impact": "נביוס (NBIS) נהנית מהמלצת האנליסטים החיובית ומתאוששת מהירידות האחרונות, בעוד קורוויב (CRWV) ונביוס ממשיכות להיות רגישות לחששות מימון של חברות הניאו-ענן.",
+   "k": 2026121119,
+   "macro": "הדיון בחברות הניאו-ענן ממשיך להתמקד בשאלת המימון וקצב ההשקעות בתשתיות AI.",
+   "src": "Yahoo Finance",
+   "sum": "Canaccord הציבה יעד מחיר של 190 דולר למניית נביוס, וטוענת שהמכירה האחרונה במניה הלכה רחוק מדי. המניה עלתה ב-8.19% במסחר האחרון, ל-100.11 דולר.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "NBIS",
+    "CRWV"
    ],
-   "title": "סיכוני המימון של חברות הניאו-ענן מודגשים: CoreWeave, Nebius, IREN ו-Applied Digital",
+   "title": "Canaccord מעריכה ש״ירידת נביוס הייתה מוגזמת״ ומציבה יעד של 190 דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbjJvMHh4VmJLRDhMc0JpUm11SnJDUzhMSElCbEFyWEJKcXlheUVDSHFFNWx2dm04Yk9RR2hOY0tRNUdUUC0tUUlTTXo2UU5jcUdhZ3d6QWFvNm84bk5DWkM4d0xtQlRLRkhGMlBuMU1PdHI5UVI5a2FRQVJ5SDNfSnV4SlBPV0R2SkQweUVQUDBVX1prWmw0Ykd1RUxyQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "10.12.2026",
+   "eff": {
+    "AMZN": "-",
+    "MSFT": "-"
+   },
+   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) נדרשות להתאים את פעילות הענן שלהן לדרישות הרגולציה האירופית, מה שעשוי להכביד על עלויות הציות ועל אופן ההתנהלות בשוק.",
+   "k": 2026121120,
+   "macro": "הרגולציה על ענני הענקיות מתהדקת באירופה, בזמן שהביקוש לתשתיות AI ממשיך לגדול.",
+   "src": "פאנדר",
+   "sum": "האיחוד האירופי הכניס את שירותי הענן של AWS ו-Azure למשטר שומרי הסף של חוק השווקים הדיגיטליים (DMA). ההחלטה מחייבת את אמזון ומיקרוסופט בכללי תחרות והתנהלות מוגברים.",
+   "t": [
+    "AMZN",
+    "MSFT"
+   ],
+   "title": "אירופה מכניסה את AWS ו-Azure למשטר ה-DMA",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZmpoajlOZF9DcTI4VVVvbmplTllTM2dqVmE1VUNZQkpkb20wa0Z2V3BsUHljU0lJWlJ4aktseVB4M0ZZUGw0SWlPMXRaZWdKN2NsekQ2VW44SGNyNGN3MGh1aUFlRW1IaFd5d0hEQ2MwLTRsWEtHYWl2ak50RDY3Z0xvVEZGVzdzQ1ZXSTNFU1RYbS1LWkVzY1ZGRjhNNmZzMjhaMXFza1lFT2R5YW53X0FCalRIbUxOcFA1RzlId2tBSVBCRVJOZ2owbGRqY3I4Q01hdy1Tbw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBxU0pmdFhfUFJEWmdGS3FQZk9jN0JNN1lUbGhES2FJQmhLc3o3QjFpeFNxTEVITzVzZWpvM2VUekhkZFlUTmE5aUFqX3lZLWUt?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "NVDA": "±",
-    "CRWV": "±",
-    "NBIS": "±",
+    "AVGO": "+",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבי AI, והעלאת היעד מחזקת את הדימוי של החברה כשחקנית מרכזית במחזור ה-AI, לצד מרוול (MRVL) שנתפסת כמתחרה בתחום הקישוריות.",
+   "k": 2026121121,
+   "macro": "ענף השבבים לבינה מלאכותית ממשיך להוביל את השוק, והאנליסטים מעלים יעדים בעקבות דוחות חזקים.",
+   "src": "Investing.com",
+   "sum": "Baird העלתה את יעד המחיר של ברודקום ל-690 דולר, על רקע צמיחה חזקה בהכנסות מבינה מלאכותית. ברודקום עצמה עקפה את התחזיות ברבעון האחרון ומכפילה את הכנסותיה.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "Baird מעלה את יעד המחיר של ברודקום ל-690 דולר על רקע צמיחה ב-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORTl3ZWk5T0lmUXFaTkFWa3pyZEFrVHVrUjFXYzhubkRFaUEtZjVVV1J0TTZkbHVnb2hKSUlyYzlJSjdlNmlxUTkxbm5yZGZsaDM2YWx6eWhLVWlUbkJzYVVYbkE2REtkamtHSl9QTHN1bWZtM0tLLWdqSjQ0WGZ0VWhxM2FWdkdobW1VYVM2S0xBdnZWMEc5b0VRZzRtdmdEeFh0eFBKZ3Y0WnNhWm5NRmRmSGx1SFpSa0J3QQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "NVDA": "-",
     "TSM": "±"
    },
-   "impact": "אנבידיה (NVDA) עצמה במרכז הדיון, ולצידה CoreWeave ו-Nebius שמשתמשות בשבבי החברה ותלויות בביקוש להם.",
-   "k": 2026121118,
-   "macro": "הסביבה הרגולטורית והמשפטית סביב שבבי AI בסין ממשיכה להשפיע על ציפיות השוק למגזר.",
-   "src": "Axios",
-   "sum": "אנבידיה ממשיכה לשמור על התחזיות הפיננסיות שלה למרות הסביבה המשפטית והרגולטורית המורכבת. המניה נסחרת בקרבת רמות של 132.82 דולר לאחר עלייה של 2.28% ביום המסחר הקודם.",
+   "impact": "אנבידיה (NVDA) עלולה לספוג השפעה ממגבלות מכירה לסין, ומניות שבבים נוספות עשויות להיות מושפעות מהסביבה הרגולטורית.",
+   "k": 2026121122,
+   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של שבבי AI.",
+   "src": "CNBC",
+   "sum": "בקרות ייצוא שבבי AI לסין צורפו להצעת חוק ההגנה שמקודמת בקונגרס, כשנותרו ימים ספורים לסגירה אפשרית של הממשל. ההחלטה משקפת את הלחץ הרגולטורי הגובר על המגזר.",
    "t": [
     "NVDA",
-    "CRWV",
-    "NBIS",
     "TSM"
    ],
-   "title": "אנבידיה מחזיקה במספריה, לעת עתה",
+   "title": "בקרות ייצוא שבבים מצורפות להצעת חוק ההגנה שהקונגרס מקדם",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWnhSZ2g2UXhnM3VNd2tfZkF3azctbDVoeThaTzF1UmZpMm9pbzdteG5ZUEFobmdwTF93SFVFV2lMdTlod2dFVmNtM01mR1RkV2NiZWs1RGVSUURHbzFjOXlZUU5EVGZpcHVCMlR3MnVqamlnOFRUWkpURE42eEh3RHh4Tzg3Z9IBiwFBVV95cUxQVXZtZ2l3NGFDX3AxT1UxM21Zc3JMQW9ZZEFscllDdUhYQTZOaVBUYXlaRm5tU3RJLVhuQ3d1UWRfWmNGZEJqVlNyRkNNX0ltV2NJckpLSFd4YUM0d29PV3dHX2ZpU2dmTHRhdzkwSzZpR3VPTTZGRExOeWtlcWE5SHg3aTh5aVlVaEY0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "10.12.2026",
+   "eff": {
+    "MSFT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT), שמשלבת את טכנולוגיית OpenAI במוצריה, עשויה להיות מושפעת מהתקנות והמנגנונים החדשים בתחום הבטיחות.",
+   "k": 2026121123,
+   "macro": "הדיון על בטיחות מודלי AI ורגולציה מתחזק בארה״ב ובאירופה.",
+   "src": "CNBC",
+   "sum": "OpenAI הכריזה על מנגנוני התערבות חדשים ב-ChatGPT שנועדו להגביל מצבים שעלולים להיות מזיקים למשתמשים. מדובר בהתייחסות לאחריות החברה בשימוש במודלי AI.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "OpenAI מכריזה על התערבויות ב-ChatGPT כדי להגביל מצבים מזיקים",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9RYXVreVJzcS1IUXhJc2dZenpFOTJzWWdwdlZWZUNZb0lqTGZ6TGg1eWdYWGRFTzUyRENpUXMtZU00Wm5aWF9ZU2dYRXBjWEQyb3ZzVk1zeHdWM0pYSDBIRUVjSlUxSmYz?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWX2RrRWE3bFBzN2V5ZVVZOVRWMmlubFhrVVNOb3Y0Z245V2hJX1A4QXBWTzVyeUh2UDhodG5QTGlMTUpKRjNiR1FMemJycW0zRjZ6WU1wOWJheTFodXZGVlF6SDBUUHNiMXlQTXFIQXpLVEFpSWgwSmluNNIBgAFBVV95cUxPZ3VpckFIdGlOeV9aclZaVDlWdkpQNDNkV1VjaFRkM25HeGRHdUxqZFI5STcwb0dNQ3hJZFAyVlNSR1NENEdYYk1qbThqLUJDZXlSVEc3Vm1PdzdVc2VaUkFxZmpydXBmeFBMRE4xTGZIVmlGV3B5YzVjTXNlei15TQ?oc=5",
    "auto": true
   }
  ]
