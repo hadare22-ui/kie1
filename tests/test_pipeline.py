@@ -1241,6 +1241,125 @@ class Scenarios(unittest.TestCase):
                 self.assertRegex(n.get("date") or "", r"^\d\d\.\d\d\.\d{4}$", t)
 
 
+class ScenarioRuleV2(unittest.TestCase):
+    """כלל תרחישים עקבי ומתון, מתחרות ידניות, מכפיל עצמי ושער איכות (בלי רשת)."""
+
+    def setUp(self):
+        self.vs = load_module("val_scenarios")
+
+    def test_scenario_rule_no_compounding(self):
+        vs = self.vs
+        es = vs.shrink3([12.27, 16.654, 18.785])  # NVDA: הקצוות מוקטנים ל-70%
+        self.assertAlmostEqual(es[0], 16.654 + 0.7 * (12.27 - 16.654), places=6)
+        m = vs.mult_scen(8.0, [13.0, 20.0, 27.0])
+        self.assertTrue(m[0] <= m[1] <= m[2])
+        self.assertAlmostEqual(m[1], 14.0)  # (own + חציון) / 2
+        self.assertGreaterEqual(m[0], 14.0 * 0.85 - 1e-9)  # חיתוך לרצועה
+        self.assertLessEqual(m[2], 14.0 * 1.20 + 1e-9)
+        v = [es[i] * m[i] for i in range(3)]
+        self.assertLessEqual(v[2] / v[0], 2.0)  # עבר: 4.7 (קצוות מוכפלים)
+        raw = [12.27 * 8.0, 16.654 * 14.0, 18.785 * 27.0]
+        self.assertGreater(raw[2] / raw[0], 4)
+
+    def test_mult_scen_without_own(self):
+        m = self.vs.mult_scen(None, [10.0, 15.0, 30.0])
+        self.assertEqual(m[1], 15.0)
+        self.assertAlmostEqual(m[2], 15.0 * 1.2)
+        self.assertGreaterEqual(m[0], 15.0 * 0.85 - 1e-9)
+
+    def test_compress_and_growth_and_targets(self):
+        vs = self.vs
+        c = vs.compress([50.0, 100.0, 400.0], 2.5)
+        self.assertEqual(c[1], 100.0)
+        self.assertLessEqual(c[2] / c[0], 2.5)
+        self.assertEqual(vs.compress([90.0, 100.0, 120.0], 2.5), [90.0, 100.0, 120.0])
+        g = vs.growth_scen(100.0, 50.0, 200.0)
+        self.assertEqual(g, [70.0, 100.0, 160.0])
+        self.assertEqual(vs.clean_targets([54, 160, 149128.0, 3], 106.5), [54, 160])  # טעות הקלדה נפסלת
+
+    def test_dcf_terminal_growth_capped_by_rf(self):
+        vs = self.vs
+        hi = vs.dcf_ps(10, 0.05, 0.10, tg=0.025)
+        lo = vs.dcf_ps(10, 0.05, 0.10, tg=0.01)
+        self.assertLess(lo, hi)
+        self.assertAlmostEqual(vs.dcf_ps(10, 0.0, 0.10, years=1, fade=0, tg=0.0), 10 / 1.1 + 10 / 0.10 / 1.1, places=6)
+
+    def test_own_pe(self):
+        vs = self.vs
+        self.assertAlmostEqual(vs.own_pe_calc(132.82, 16.654), 7.975, places=2)  # מחיר ÷ רווח צפוי ממוצע (לא הרווח הנמוך 12.27)
+        self.assertIsNone(vs.own_pe_calc(100, -1))
+        self.assertIsNone(vs.own_pe_calc(None, 5))
+
+    def test_peer_fpe_forward_positive_capped_currency(self):
+        import pandas as pd
+        vs = self.vs
+        ee = lambda a, cur="USD": pd.DataFrame({"avg": [a], "currency": [cur]}, index=["+1y"])
+        i = {"currentPrice": 200.0, "currency": "USD", "financialCurrency": "USD"}
+        self.assertAlmostEqual(vs.peer_fpe(i, ee(10.0)), 20.0)
+        self.assertIsNone(vs.peer_fpe(i, ee(-2.0)))           # רווח שלילי
+        self.assertIsNone(vs.peer_fpe(i, ee(2.0)))            # 100 > תקרה 80
+        self.assertAlmostEqual(vs.peer_fpe(i, ee(2.0), cap=150.0), 100.0)
+        il = {"currentPrice": 14150.0, "currency": "ILA", "financialCurrency": "ILS"}  # אגורות מול שקלים
+        self.assertAlmostEqual(vs.peer_fpe(il, ee(4.25, "ILS"), 3.3), 141.5 / 4.25)
+        usd_tase = {"currentPrice": 1726.0, "currency": "ILA", "financialCurrency": "USD"}  # מחיר באגורות, דוחות בדולר
+        self.assertAlmostEqual(vs.peer_fpe(usd_tase, ee(1.72, "USD"), 3.3), 17.26 / 3.3 / 1.72)
+        self.assertAlmostEqual(vs.peer_fpe({"forwardPE": 12.0, "currency": "USD", "financialCurrency": "USD"}), 12.0)  # בלי טבלת תחזיות
+        self.assertIsNone(vs.peer_fpe({"forwardPE": 12.0, "currency": "USD", "financialCurrency": "TWD"}))  # מטבע לא ניתן ליישוב
+
+    def _item(self, **kw):
+        d = {"t": "X", "price": 100.0, "model": "dcf", "scen": [80.0, 100.0, 140.0], "methods": [{"kind": "pe", "v": [80.0, 100.0, 140.0]}],
+             "own_pe": 10.0, "eps1": 10.0}
+        d.update(kw)
+        return d
+
+    def test_validate_gate(self):
+        vs = self.vs
+        self.assertEqual(vs.validate(self._item()), [])
+        self.assertTrue(vs.validate(self._item(scen=[100.0, 90.0, 140.0])))  # סדר
+        self.assertTrue(vs.validate(self._item(scen=[0.0, 90.0, 140.0])))  # לא חיובי
+        self.assertTrue(vs.validate(self._item(scen=[40.0, 90.0, 140.0])))  # יחס 3.5 > 2.5
+        self.assertEqual(vs.validate(self._item(scen=[40.0, 90.0, 140.0], model="growth")), [])  # מותר לצמיחה
+        self.assertTrue(vs.validate(self._item(own_pe=7.0)))  # 7 מול 100/10
+        self.assertEqual(vs.validate(self._item(own_pe=10.3)), [])  # בתוך 5%
+        self.assertTrue(vs.validate(self._item(methods=[{"kind": "pe", "v": [90.0, 80.0, 100.0]}])))
+        self.assertTrue(vs.validate({"scen": None}))
+
+    def test_gate_all_keeps_previous_valid(self):
+        vs = self.vs
+        bad = self._item(scen=[10.0, 90.0, 400.0])
+        prev_ok = self._item(scen=[85.0, 100.0, 120.0])
+        w = []
+        out = vs.gate_all({"A": dict(bad, warn=["הערה"]), "B": dict(bad), "C": self._item()}, {"A": prev_ok, "B": self._item(scen=[1.0, 2.0, 99.0])}, w)
+        self.assertEqual(out["A"]["scen"], [85.0, 100.0, 120.0])  # נשמר הקודם התקין
+        self.assertIn("error", out["B"])  # הקודם לא תקין → מוסר
+        self.assertEqual(out["C"]["scen"], [80.0, 100.0, 140.0])
+        self.assertTrue(any(x.startswith("A:") and "נשמר" in x for x in w))
+        self.assertTrue(any(x.startswith("B:") for x in w))
+        self.assertNotIn("warn", out["A"])
+
+    def test_curated_peers_load_and_fallback(self):
+        vs = self.vs
+        cur = vs.load_curated_peers()
+        cfg = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
+        names = set(cfg["il"]) | set(cfg["us"])
+        self.assertEqual(len(names), 38)
+        self.assertEqual(names - set(cur), set())
+        for t, ps in cur.items():
+            self.assertGreaterEqual(len(ps), 3, t)
+            self.assertNotIn(t, ps)
+            self.assertEqual(len(set(ps)), len(ps), t)
+        self.assertNotIn("TXN", cur["NVDA"])
+        self.assertNotIn("QCOM", cur["NVDA"])
+        self.assertTrue(all(x.endswith(".TA") for x in cur["LUMI"]))
+        self.assertEqual(vs.peers_for("NVDA", {"peers": ["Z"]}, cur), cur["NVDA"])
+        self.assertEqual(vs.peers_for("NOPE", {"peers": ["Z"]}, cur), ["Z"])  # בהיעדר — הרשימה האוטומטית
+        self.assertEqual(vs.load_curated_peers(ROOT / "config" / "nope.json"), {})
+        with tempfile.TemporaryDirectory() as d:
+            fp = pathlib.Path(d) / "p.json"
+            fp.write_text(json.dumps({"peers": {"A": ["B", "C"], "D": "bad"}}), encoding="utf-8")
+            self.assertEqual(vs.load_curated_peers(fp), {"A": ["B", "C"]})
+
+
 class Valuation(unittest.TestCase):
     """הערכת שווי: נוסחאות, תרחישים, בדיקת יחידות, קלט ישן."""
 
