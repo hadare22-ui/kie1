@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T13:37+02:00",
+  "generated": "2026-12-10T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1536,
+    "input_tokens": 2908,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1861,
+    "output_tokens": 4071,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28747,
+    "input_tokens": 666,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2577,
+    "output_tokens": 428,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 709,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 525,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 29025,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2489,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,7 +70,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 359,
+  "items": 363,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -62,66 +94,72 @@
  },
  "main": [
   {
-   "cat": "תוכנה",
+   "cat": "ענן",
    "d": "10.12.2026",
    "eff": {
-    "MSFT": "±"
+    "CRWV": "+",
+    "NBIS": "+"
    },
-   "impact": "מיקרוסופט (MSFT) נמצאת בלב הדיון הרגולטורי על בטיחות AI, והתוכנית עשויה להשפיע על אופן פריסת מוצרי הבינה המלאכותית שלה.",
-   "k": 2026121101,
-   "macro": "הדיון על רגולציית AI מתחזק בוושינגטון ובאירופה, וחברות הטכנולוגיה מנסות לעצב את הכללים בעצמן לפני שייכפו עליהן.",
-   "src": "Axios",
-   "sum": "בראד סמית׳, נשיא מיקרוסופט, חשף בראיון ל-Axios תוכנית שנועדה למנוע תאונה הנובעת מבינה מלאכותית. מיקרוסופט מציבה את הנושא במרכז השיח הרגולטורי סביב מודלי AI מתקדמים.",
+   "impact": "קורוויב (CRWV) נהנית מהרגעת חששות המימון, ומניות הניאו-ענן האחרות בתיק מושפעות מאותה מגמה.",
+   "k": 2026121106,
+   "macro": "השוק מתמקד בשאלה האם חברות הניאו-ענן יכולות לממן את תוכניות ההשקעה העצומות שלהן.",
+   "src": "Yahoo Finance",
+   "sum": "מניית CoreWeave עלתה בכ-4.6% ל-46.94 דולר בעקבות סגירת עסקת מימון בהיקף 3 מיליארד דולר עם Jane Street, וCanaccord פתחה בהמלצת קנייה על המניה.",
    "t": [
-    "MSFT"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "בראד סמית׳ ממיקרוסופט חושף תוכנית למניעת תאונת בינה מלאכותית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNV0ZUQ1RwMXZaanRrQ0w2MTdXY1RIbjBQUjJqMWRfYWRYNUttX0lEdEhETEEwekhiT1JMNF9YUWJkbzV2amxpVURTV19QZFFRV0JGU1g2bV9rOHg4NGR2UU5LSjF3RmNGeUJPYWtzYWdqSFd4dFBxaGFwMWlhdzRqYlJwRGx3OVFBRExwTEZmUEN4Rms4bU02X3pWbExEcm5pY0JYR1BwZ2o3b00?oc=5",
+   "title": "קורוויב מזנקת לאחר סגירת עסקה של 3 מיליארד דולר עם Jane Street והמלצת קנייה מ-Canaccord",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUmI5dUVkamUyQlA5V05UMFNRQi1WWk8xNHdKUnp5WEJYTU5CdUtVX2dhNnFyaDdYbmFxSXFiVWhDSmladERRbVVLZjZhRVMyTFhNZkZ6OGUxT09TOWVySWRLRVcyN0JWWXdDaDBuNWRWYVVvNFFoMmswMGdmMzlBd2lINWgwb3ZXajg3b3JQblZrSFNL?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "AVGO": "+",
-    "NVDA": "+",
-    "MRVL": "+"
+    "NVDA": "±",
+    "TSM": "±",
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבי AI; המניה מושפעת גם מתחזיות הבינה המלאכותית של חברות הענן. אנבידיה (NVDA) ומרוול (MRVL) נמצאות באותו מגזר.",
-   "k": 2026121102,
-   "macro": "הוצאות ההון של ספקי הענן הגדולים על תשתיות AI ממשיכות להניע את מניות השבבים.",
-   "src": "Yahoo Finance Singapore",
-   "sum": "מניית ברודקום עלתה לאחר דוחות שעקפו את הציפיות בהכנסות וברווחים, והתחזית לרבעון הבא הייתה חזקה. הצמיחה מונעת על ידי ביקוש לשבבי AI.",
+   "impact": "אנבידיה (NVDA) עומדת במרכז הסיכון המשפטי והרגולטורי, ומשפיעה על ספקיות השבבים, ענן ותשתיות ה-AI בתיק.",
+   "k": 2026121107,
+   "macro": "לחץ רגולטורי על ייצוא שבבים לסין מעמיק את חוסר הוודאות בסקטור השבבים.",
+   "src": "CNBC",
+   "sum": "אנבידיה הגישה דוח רבעוני מאוחר שמסיר את תרחישי הקיצון הגרועים ביותר, אך נושא ההתפטרות של ג׳נסן הואנג והחקירות נותרו פתוחים. מניית אנבידיה עלתה ב-2.3% ל-132.82 דולר ביום המסחר האחרון.",
    "t": [
-    "AVGO",
     "NVDA",
-    "MRVL"
+    "TSM",
+    "CRWV",
+    "NBIS"
    ],
-   "title": "ברודקום מזנקת לאחר תחזית חזקה והפתעה בהכנסות וברווחים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0FJTm9VMG1SRGN1TlpwSHR5c1pFTEQtZjRhRWxBZVJWTzVBSzQ4bFN4R2tuNWFGVGV5Y0NXV2FOMkVjbTRQQldtS1hlZVBzVk1jMW4tcU9hRDE0WTFxdXMyYlhzazFGeVhhaThiSUU5WlNtVTh4NDBUOU41aEVxb3NMaHFoZjVQVndHQTZvQUpSc1lCUGJnTEdrd2V1enR1aG5IaGZBdmZuSEp0aXFybWo4UDhzdw?oc=5",
+   "title": "הדיווח הרבעוני המאוחר של אנבידיה מסיר תרחישי קיצון, אך הצרות של הואנג נשארות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNN3dkMnJsVFdxYXJ2eDExdm1WOUUyZ1BSeWdGWk0tXzZfc2RBSl92YUVaN3BPNjRwTmkzZGdKQXNxejYtYlppYUM3ZHcxejlqNnN3NWVpZUlEMUtzeGtHVi1sRGxVSFBZLVFZVXg4a01qR1E2TlJReUhfaE5TSGd2YVpR0gGHAUFVX3lxTE9wLVI4cXRVMDNmOW5TUUNBWkhvTGFXUDFyc1RPZG5hWUNzT1NtRDM2SjktRGQwT3RJYy15ZlVKa1hseTVYODk1M3pFZm81d2NEUlNvTHJKUy1ucmZ1OTNzYmkzcmhOY3lScURkYVRVejNzWjlzcWFEZVJPVXdVY2VpTVl6X1IyMA?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "SNDK": "+",
-    "MU": "-"
+    "TSM": "+",
+    "NVDA": "+",
+    "AVGO": "+"
    },
-   "impact": "סנדיסק (SNDK) נהנית מיחס המחירים החיובי ל-NAND, ואילו מיקרון (MU) מושפעת לרעה יחסית מאותה הדינמיקה.",
-   "k": 2026121103,
-   "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה על רקע ביקוש AI, והמחירים משתנים בין קטגוריות הזיכרון השונות.",
-   "src": "TechCrunch",
-   "sum": "מנכ״ל סנדיסק אמר שמחירי דראם צפויים להיות גבוהים פי 20 עד 40 ממחירי NAND. הדבר נחשב חיובי לסנדיסק ופחות חיובי למיקרון.",
+   "impact": "טי-אס-אם-סי (TSM) מייצרת שבבי AI עבור אנבידיה, ברודקום ואפל, ולכן הנתון מחזק את תזת הביקוש בשרשרת האספקה.",
+   "k": 2026121108,
+   "macro": "הביקוש לשבבי AI ממשיך להניע את הסקטור, אך עלויות ההשקעה הגבוהות מעוררות שאלות.",
+   "src": "Yahoo Finance",
+   "sum": "הכנסות טי-אס-אם-סי לנובמבר זינקו ב-63.5% לעומת השנה הקודמת, בהמשך לביקוש מתמשך לשבבי AI. המניה עלתה ב-1.1% ל-341.43 דולר.",
    "t": [
-    "SNDK",
-    "MU"
+    "TSM",
+    "NVDA",
+    "AVGO"
    ],
-   "title": "מנכ״ל Sandisk: דראם יקר פי 20 עד 40 מ-NAND, והשפעה שונה על סנדיסק ומיקרון",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWHV0ZTJvWk9UbEZLTW9KUGxjR21kck1Bak85N1BSSk8tcDVrSjFTZEdQV0hVV1MyS2ROc3A1Z3dlakt6SXo2bWpoQzluRWljS0llWnB3aEt4dkE2OWVpVFpUbzlXMV8yRWgwNjZwV0FlYVJvZnMwcUZ6U0tFR1ZLNWVYUkxBSlBfZ3c?oc=5",
+   "title": "טי-אס-אם-סי מדווחת על צמיחה של 63.5% בהכנסות נובמבר על רקע ביקוש לשבבי AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbGtoWDhmZ2ttTjh1aFk4MTFfNjV3WE8tdjFXLVpDaC1SRnRUaEhPLTY2ZHA1SEcwRzdrVlJLa0dTZGZjUG90NndFME80T2k5LTVVaF9oTU1kTlU2OUxLc1JDZS1tQW90YzNoUE44c1c4M1lYdDBYTVJzYkdlMlN0ZVdvNElkTWRTY2t5TkM2aUNQTEZp?oc=5",
    "auto": true
   },
   {
@@ -130,21 +168,21 @@
    "eff": {
     "CRWV": "-",
     "NBIS": "-",
-    "VRT": "-"
+    "ANT": "-"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) נפגעו מהחשש מעיכוב בפרויקטים ומאתגרי מימון. ורטיב (VRT) מושפעת מהשהיית פרויקטי תשתית.",
-   "k": 2026121104,
-   "macro": "סיכוני המימון והעיכובים בבניית מרכזי הנתונים מעלים שאלות על קצב ההשקעות בתשתיות AI.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) חשופות לעיכובים בפרויקטים של מרכזי נתונים, ואנת׳רופיק (ANT) מושפעת מעיכוב בתשתית שלה.",
+   "k": 2026121109,
+   "macro": "עיכובי מימון ותשתית מעלים שאלות על קצב הרחבת תשתיות ה-AI.",
    "src": "Yahoo Finance",
-   "sum": "חברת נסקייל השהתה פרויקט מרכז נתונים חשוב במערב וירג׳יניה עבור אנת׳רופיק, והדבר הוביל לירידות במניות חברות הניאו-ענן אחרי שעות המסחר.",
+   "sum": "נסקייל השהתה את הפרויקט בהיקף 45 מיליארד דולר שנעשה עבור אנת׳רופיק, ומניות CoreWeave, Oracle ונביוס נסחרו בירידה אחרי שעות המסחר.",
    "t": [
     "CRWV",
     "NBIS",
-    "VRT"
+    "ANT"
    ],
-   "title": "נסקייל משהה מרכז נתונים במערב וירג׳יניה עבור אנת׳רופיק ומניות הניאו-ענן נופלות",
+   "title": "מניות הניאו-ענן נופלות לאחר שנסקייל דחתה פרויקט של 45 מיליארד דולר עם אנת׳רופיק",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeGk1dlNTeFVaM0NCZ19KN01CeHZnSV8xRl9jNVZsM1YtZFJROGtSVVpES3BwSFFBdklIR1F1SnYwekdVVTNRZExCNWp5bWxjdV8tZTI0V2oxci1KajdiVmtaX0xFRHRScHZJZ1JOb09PRHUtZnpEUXdqLUZvRElOVTdaRHBrZG9WSXNxajNGWklPRDZhLUk4eDRB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR25tX05aeHkxYnVTVE1mcEtEWWk4Y01WR2R1V09TX1cyNWR5bHdCWTFQYWlDLWdfc3FfeVJYdkRQbzlfNlduT0J1MEtoYzVncjZ4VEJJQk5tSkdaZ1I1T2ZkRldHa3NELWRMX2p4SndyUEQtT1Rvazh0WmpPeVE2NEVyUDJEOGg5cWZlNzFSR2JmNzlxNkwtTlVWVDlCYk0?oc=5",
    "auto": true
   },
   {
@@ -152,22 +190,22 @@
    "d": "10.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±"
+    "TSM": "±",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה (NVDA) נמצאת בלחץ כפול מדיווחי הרגולציה והמשבר בהנהלה. הדבר משפיע גם על מניות השבבים הקשורות לשוק ה-AI.",
-   "k": 2026121105,
-   "macro": "השוק עוקב בזהירות אחר סיכוני הממשל התאגידי והרגולציה סביב מוליכים למחצה וייצוא שבבים לסין.",
+   "impact": "אנבידיה (NVDA) עצמה מושפעת ישירות, וכך גם ספקיות השבבים והענן שתלויות בהנהגה ובביצועי החברה.",
+   "k": 2026121110,
+   "macro": "ההתפטרות מגבירה את חוסר הוודאות לגבי הנהגת הסקטור ועתיד ה-AI.",
    "src": "כלכליסט",
-   "sum": "אנבידיה הוסיפה לגורמי הסיכון בדוח 10-Q המתעכב את אובדן המנכ״ל ג׳נסן הואנג והחקירות הרגולטוריות. ג׳נסן הואנג התפטר מתפקיד המנכ״ל לפי הדיווחים, והמניה ירדה בהתאם.",
+   "sum": "ג׳נסן הואנג התפטר מתפקיד מנכ״ל אנבידיה, והמניה נסחרה בירידה חדה בעקבות הידיעה. לפי דיווחים, שכרו הוקטן ל-1 דולר בזמן שמתרבים ההליכים המשפטיים.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM"
+    "TSM",
+    "AVGO"
    ],
-   "title": "אנבידיה מוסיפה לגורמי הסיכון בדוח המתעכב: אובדן ג׳נסן הואנג וחקירות",
+   "title": "אנבידיה: ג׳נסן הואנג התפטר מתפקיד מנכ״ל החברה, המניה צוללת",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8wWElZRjcyQ204LVlCbXVSNG5PYTJ6QzBrVTQzSGR1Um9kbHQyM080TGNicEtnalQzSGtsVWZBUm1MM2Z5a2poeHV6dmx5TVhrX3Z0dTg2YkJWcmlxbTRRelVvQlp2OG5neno0?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TT25CeXhZNm1QQnFaQkQyZDZlX0d3MU9LbmJNY3JxM2lpQmt2dTVMS1FhYUt4SjFVcWdOcHEtaG4yZFBXaG1NWFhQSy00NHJUbHFrLVlDNGEtb2Q5RmIyNXFWNA?oc=5",
    "auto": true
   }
  ]

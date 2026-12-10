@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "ANT": "-"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) חשופות לעיכובים בפרויקטים של מרכזי נתונים, ואנת׳רופיק (ANT) מושפעת מעיכוב בתשתית שלה.",
+ "k": 2026121109,
+ "macro": "עיכובי מימון ותשתית מעלים שאלות על קצב הרחבת תשתיות ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "נסקייל השהתה את הפרויקט בהיקף 45 מיליארד דולר שנעשה עבור אנת׳רופיק, ומניות CoreWeave, Oracle ונביוס נסחרו בירידה אחרי שעות המסחר.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "ANT"
+ ],
+ "title": "מניות הניאו-ענן נופלות לאחר שנסקייל דחתה פרויקט של 45 מיליארד דולר עם אנת׳רופיק",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR25tX05aeHkxYnVTVE1mcEtEWWk4Y01WR2R1V09TX1cyNWR5bHdCWTFQYWlDLWdfc3FfeVJYdkRQbzlfNlduT0J1MEtoYzVncjZ4VEJJQk5tSkdaZ1I1T2ZkRldHa3NELWRMX2p4SndyUEQtT1Rvazh0WmpPeVE2NEVyUDJEOGg5cWZlNzFSR2JmNzlxNkwtTlVWVDlCYk0?oc=5",
+ "auto": true
+}
