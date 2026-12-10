@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "MU": "+",
+  "SNDK": "+",
+  "000660": "+"
+ },
+ "impact": "מיקרון (MU) ו-SNDK נהנות מהתאוששות במניות הזיכרון ומהתמיכה שבהחזרת הון. 000660 (SK Hynix) עלתה בכ-4.73% במגמה דומה.",
+ "k": 2026121066,
+ "macro": "מניות הזיכרון חזרו לתנודתיות גבוהה לאחר ירידות קודמות, והשאלה מי יוביל את מחזור ה-DRAM נשארת פתוחה.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון טכנולוגיה זינקה בכ-11% ל-739.08 דולר, לאחר שדווח כי היא מתחילה לרכוש חזרה מניות בהיקף של עד 35 מיליארד דולר. באותו יום, SanDisk עלתה בכ-4.26%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מיקרון זינקה בכ-11% לאחר הודעה על רכישה חוזרת של מניות",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMnA4WVJPcmFIdjl2dW1wMjE5TnRmdUg2NnAyYmVjYjdUV1k0YzBVbVhTR3lwVVEwWVlyc3lka29pa2JORW9NVTlQbjNrc2s1aHdxVFZGcHNBSjlPckVDS0pCMHpRZXZZZ25taVRRMTdnWGxubHROS0N1YmVMVEt4RkNlOWo4Rkg2ZGtnTDk2V0NtNGhlU2JncWkyZThudw?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "תשתיות",
+ "d": "10.12.2026",
+ "eff": {
+  "VRT": "±",
+  "CEG": "±",
+  "BE": "±"
+ },
+ "impact": "ורטיב (VRT) חשופה לתנודתיות בהוצאות ההון של מרכזי הנתונים. CEG ו-BE מושפעות באופן דומה מהנושא.",
+ "k": 2026121068,
+ "macro": "השוק בוחן האם הוצאות ה-AI של ספקי הענן הגדולים ימשיכו לצמוח או יתייצבו בשנים הקרובות.",
+ "src": "TIKR.com",
+ "sum": "ורטיב צנחה ב-12% במהלך השבוע על רקע חששות שההוצאות על תשתיות AI מתייצבות, אף שביום האחרון המניה עלתה ב-3.46% ל-185.03 דולר.",
+ "t": [
+  "VRT",
+  "CEG",
+  "BE"
+ ],
+ "title": "ורטיב צונחת ב-12% בשבוע על חששות מהוצאות AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHIwUFlqelVHOHI0ekRUUnpNQUZJdGVWX1BQLWt5dUFwa3pjVFF3dHVZLXdhVU5CMWlMeGFHV1JWT1hkTVlPV04taERIaXN5UTU2b19UZ3FnaENWSGk4NkJRM01wWGZtbHZqUXhqZGJHcUZYUVc5Y0h3OFYybHlvczMydVVmbXdGcHNjZnl3QWk2WFV5cElEVTlnNzFSVHlScmV0ZHJjdmJsXzc3M05SdXZB?oc=5",
+ "auto": true
+}
