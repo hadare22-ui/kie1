@@ -1,6 +1,6 @@
 {
  "log": {
-  "generated": "2026-12-10T20:01+02:00",
+  "generated": "2026-12-10T23:38+02:00",
   "written": [
    "events: 8→8 (+0 אוטומטי)",
    "reports: 6→6",
@@ -10,110 +10,68 @@
   ],
   "rejected": [],
   "errors": [
-   "regions.asia.summary: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.taiwan.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.japan.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.india.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.north-korea.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.china.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.asia.south-korea.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.europe.summary: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "sectors.ai-cloud.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "sectors.semis.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "sectors.power.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "sectors.fintech.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "sectors.defense.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "bonds.credit.note: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "bonds.takeaways: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.europe.poland.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.europe.uk.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}",
-   "regions.europe.france.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtUzgajnL43irhYisroe\"}"
+   "regions.asia.summary: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.taiwan.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.india.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.japan.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.china.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.europe.summary: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.north-korea.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.asia.south-korea.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "sectors.ai-cloud.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "sectors.semis.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "sectors.power.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "sectors.fintech.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "sectors.defense.now: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "bonds.credit.note: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "bonds.takeaways: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.europe.poland.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.europe.france.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}",
+   "regions.europe.uk.market: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtmYFnV9BNa6df7KmoPb\"}"
   ]
  },
  "weekly": false,
- "events": {
-  "list": [
-   {
-    "d": "10.12.2026",
-    "h": "08:30 שעון ניו יורק",
-    "k": "מאקרו",
-    "note": "מתפרסם יום אחרי החלטת הפד; באותו יום — יום ללא דיבידנד בטי-אס-אם-סי ואירוע הבינה המלאכותית של ורטיב.",
-    "t": [
-     "TSM",
-     "VRT"
-    ],
-    "title": "מדד המחירים לצרכן לנובמבר"
-   },
-   {
-    "d": "11.12.2026",
-    "h": "אחרי הסגירה",
-    "k": "מדד",
-    "note": "ההודעה השנתית על הרכב נאסד״ק-100; אנתרופיק צפויה להיכנס למדד בכניסה מהירה (בלומברג).",
-    "t": [
-     "ANT"
-    ],
-    "title": "נאסד״ק — הודעה על עדכון נאסד״ק-100"
-   },
-   {
-    "d": "17.12.2026",
-    "h": "16–17.12",
-    "k": "מאקרו",
-    "note": "ריבית פיקדון 2.50%; השווקים מתמחרים העלאות נוספות (אייריש טיימס), ונשיא הבונדסבנק נאגל רואה בהעלאה אפשרות סבירה. באותו יום — החלטת בנק אנגליה.",
-    "t": [
-     "NBIS"
-    ],
-    "title": "החלטת הריבית של הבנק המרכזי האירופי"
-   },
-   {
-    "d": "17.12.2026",
-    "h": "אחרי הסגירה",
-    "k": "דוח",
-    "note": "רבעון 1 בשנת הכספים 2027 — מבחן למחירי הזיכרון ול-HBM, עם השפעה על 000660 ו-SNDK. <span class=\"flag\">משוער</span>",
-    "t": [
-     "MU",
-     "000660",
-     "SNDK"
-    ],
-    "title": "מיקרון — דוח רבעון 1 כספי"
-   },
-   {
-    "d": "18.12.2026",
-    "h": "17–18.12",
-    "k": "מאקרו",
-    "note": "השוק מצפה להעלאה ל-1.50% (רויטרס); ין חלש סביב 161 לדולר.",
-    "t": [
-     "000660",
-     "TSM"
-    ],
-    "title": "החלטת הריבית של בנק יפן"
-   },
-   {
-    "d": "21.12.2026",
-    "h": "לפני הפתיחה",
-    "k": "מדד",
-    "note": "כניסת השינויים בנאסד״ק-100 לתוקף.",
-    "t": [
-     "ANT"
-    ],
-    "title": "נאסד״ק-100 — כניסת השינויים לתוקף"
-   },
-   {
-    "d": "23.12.2026",
-    "h": "",
-    "k": "מאקרו",
-    "note": "",
-    "t": [],
-    "title": "תוצר ארה״ב (BEA)",
-    "auto": true
-   },
-   {
-    "d": "04.01.2027",
-    "h": "יום",
-    "k": "מאקרו",
-    "note": "ההחלטה הראשונה של 2027, עם תחזית מאקרו מעודכנת; הריבית כיום 3.25%.",
-    "t": [],
-    "title": "החלטת הריבית של בנק ישראל"
-   }
+ "reports": {
+  "mid": "\n</div></section>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>שטח לכל חברה</h2></div>\n<div class=\"grid g2\">\n",
+  "post": "\n</div></section>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>מפת ההשפעות ההדדיות</h2></div>\n<div class=\"tbl-wrap\"><table><thead><tr><th>כשמדווחת…</th><th>זה משפיע על</th><th>למה</th></tr></thead><tbody>\n<tr><td>מיקרוסופט / אמזון / אלפבית / מטא</td><td>כל התיק חוץ מ-SOFI, HOOD, ONDS</td><td>תחזיות השקעות ההון שלהן הן ההכנסות של TSM, AVGO, VRT, CEG, BE, CRWV, NBIS</td></tr>\n<tr><td>אנבידיה</td><td>TSM, VRT, CRWV, NBIS, AVGO</td><td>אנבידיה מייצרת בטי-אס-אם-סי, ורטיב מקררת את המדפים שלה, הניאו-קלאוד קונות ממנה; אנבידיה היא גם בעלת מניות ב-CRWV וב-NBIS</td></tr>\n<tr><td>אורקל</td><td>BE, CRWV, AVGO</td><td>אורקל היא לקוחת עוגן של בלום (עד 2.8 ג'יגוואט), ומדד לנכונות שוק האשראי לממן בינה מלאכותית</td></tr>\n<tr><td>אופן-איי-איי / אנתרופיק (גיוסים, דיווחי הכנסות)</td><td>MSFT, CRWV, AVGO, NBIS</td><td>הלקוחות הגדולים ביותר של צבר ההזמנות</td></tr>\n<tr><td>יצרניות ציוד השבבים (אפלייד מטריאלס, לאם ריסרץ׳, קיי-אל-איי)</td><td>TSM, AVGO</td><td>תחזיות ההשקעה בציוד ייצור הן מדד מקדים לקיבולת שטי-אס-אם-סי בונה ולביקוש לשבבים מתקדמים</td></tr>\n<tr><td>טי-אס-אם-סי (דוח חודשי + רבעוני)</td><td>AVGO, QCOM</td><td>יכולת הייצור ומחירי הייצור שלהן</td></tr>\n<tr><td>קוינבייס / ביטקוין</td><td>HOOD, SOFI</td><td>הכנסות הקריפטו של רובינהוד ירדו 55%</td></tr>\n<tr><td>אפל / סמסונג</td><td>QCOM</td><td>הכנסות הטלפונים; אפל מחליפה את המודם של קוואלקום</td></tr>\n<tr><td>אירו-וירונמנט / קרטוס / אלביט</td><td>ONDS</td><td>מכפילי הסקטור ותקציבי רכש</td></tr>\n</tbody></table></div></section>\n<p class=\"note\">נתוני הדוחות לקוחים מהודעות החברות ברשות ני״ע האמריקאית אדגר, יאהו פייננס, מוטלי פול, סיקינג אלפא וטיקר (פירוט בכל עמוד חברה).</p>",
+  "pre": "\n<div class=\"hero\"><div class=\"eyebrow\">לשונית דוחות · לוח רשמי</div><h1>לוח הדוחות: מה דווח, מה צפוי, ומי משפיע על מי</h1>\n<p class=\"lede\">לכל חברה בתיק — שטח משלה: הרבעון האחרון, התחזית, תגובת המניה, והדוחות של חברות קשורות שהשפיעו עליה או ישפיעו בקרוב.</p></div>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>יומן הדוחות הקרוב — חברות התיק וחברות קשורות</h2></div>\n<div class=\"timeline\">\n",
+  "rows": [
+   [
+    "01.12.2026",
+    "done",
+    "MRVL (בתיק)",
+    "הכנסות 3.155 מיליארד $ (+52%), מרכזי נתונים 2.65 מיליארד $ (+75%), רווח מתואם 1.11$ למניה; תחזית רבעון 4: 3.9 מיליארד $ ±5% → חיובי לביקוש לשבבים ייעודיים ולרכיבי תקשורת (SEC)"
+   ],
+   [
+    "01.12.2026",
+    "done",
+    "מרוול · דוח רבעוני",
+    "רווח למניה 1.11 מול צפי של 1.1 (הפתעה של +0.8%) (יאהו פייננס)"
+   ],
+   [
+    "09.12.2026",
+    "",
+    "AVGO · הפד",
+    "ברודקום (רבעון 4) — אחרי הסגירה, שיחה 17:00 שעון ניו יורק (מאושר); הנחיה 34.8 מיליארד, בינה מלאכותית 21.7 מיליארד. באותו יום החלטת הפד"
+   ],
+   [
+    "17.12.2026",
+    "",
+    "מיקרון (בתיק) · 000660 · SNDK",
+    "רבעון 1 בשנת הכספים 2027 — מחירי DRAM ו-NAND, ביקוש HBM והשקעות הון; האות הישיר ביותר למחזור הזיכרון. <span class=\"flag\">משוער</span>"
+   ],
+   [
+    "אמצע ינו׳ 2027",
+    "",
+    "TSM",
+    "רבעון 4 + תחזית השקעות הון ל-2027 — האות הכי חשוב לגבי משך המחזור. <span class=\"flag\">משוער</span>"
+   ],
+   [
+    "סוף ינו׳ 2027",
+    "",
+    "MSFT · ענקיות הענן",
+    "תחזיות השקעות הון ל-2027 — הקובעות לכל הספקים בתיק"
+   ]
   ]
  },
  "bonds": {
@@ -936,9 +894,9 @@
    ],
    [
     "ארה״ב",
-    4.92,
+    4.93,
     null,
-    "10.12.2026 (יאהו פייננס, בזמן אמת): -16 נ״ב בשבוע"
+    "10.12.2026 (יאהו פייננס, בזמן אמת): -15 נ״ב בשבוע"
    ],
    [
     "צרפת",
@@ -1171,47 +1129,89 @@
    ]
   }
  },
- "reports": {
-  "mid": "\n</div></section>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>שטח לכל חברה</h2></div>\n<div class=\"grid g2\">\n",
-  "post": "\n</div></section>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>מפת ההשפעות ההדדיות</h2></div>\n<div class=\"tbl-wrap\"><table><thead><tr><th>כשמדווחת…</th><th>זה משפיע על</th><th>למה</th></tr></thead><tbody>\n<tr><td>מיקרוסופט / אמזון / אלפבית / מטא</td><td>כל התיק חוץ מ-SOFI, HOOD, ONDS</td><td>תחזיות השקעות ההון שלהן הן ההכנסות של TSM, AVGO, VRT, CEG, BE, CRWV, NBIS</td></tr>\n<tr><td>אנבידיה</td><td>TSM, VRT, CRWV, NBIS, AVGO</td><td>אנבידיה מייצרת בטי-אס-אם-סי, ורטיב מקררת את המדפים שלה, הניאו-קלאוד קונות ממנה; אנבידיה היא גם בעלת מניות ב-CRWV וב-NBIS</td></tr>\n<tr><td>אורקל</td><td>BE, CRWV, AVGO</td><td>אורקל היא לקוחת עוגן של בלום (עד 2.8 ג'יגוואט), ומדד לנכונות שוק האשראי לממן בינה מלאכותית</td></tr>\n<tr><td>אופן-איי-איי / אנתרופיק (גיוסים, דיווחי הכנסות)</td><td>MSFT, CRWV, AVGO, NBIS</td><td>הלקוחות הגדולים ביותר של צבר ההזמנות</td></tr>\n<tr><td>יצרניות ציוד השבבים (אפלייד מטריאלס, לאם ריסרץ׳, קיי-אל-איי)</td><td>TSM, AVGO</td><td>תחזיות ההשקעה בציוד ייצור הן מדד מקדים לקיבולת שטי-אס-אם-סי בונה ולביקוש לשבבים מתקדמים</td></tr>\n<tr><td>טי-אס-אם-סי (דוח חודשי + רבעוני)</td><td>AVGO, QCOM</td><td>יכולת הייצור ומחירי הייצור שלהן</td></tr>\n<tr><td>קוינבייס / ביטקוין</td><td>HOOD, SOFI</td><td>הכנסות הקריפטו של רובינהוד ירדו 55%</td></tr>\n<tr><td>אפל / סמסונג</td><td>QCOM</td><td>הכנסות הטלפונים; אפל מחליפה את המודם של קוואלקום</td></tr>\n<tr><td>אירו-וירונמנט / קרטוס / אלביט</td><td>ONDS</td><td>מכפילי הסקטור ותקציבי רכש</td></tr>\n</tbody></table></div></section>\n<p class=\"note\">נתוני הדוחות לקוחים מהודעות החברות ברשות ני״ע האמריקאית אדגר, יאהו פייננס, מוטלי פול, סיקינג אלפא וטיקר (פירוט בכל עמוד חברה).</p>",
-  "pre": "\n<div class=\"hero\"><div class=\"eyebrow\">לשונית דוחות · לוח רשמי</div><h1>לוח הדוחות: מה דווח, מה צפוי, ומי משפיע על מי</h1>\n<p class=\"lede\">לכל חברה בתיק — שטח משלה: הרבעון האחרון, התחזית, תגובת המניה, והדוחות של חברות קשורות שהשפיעו עליה או ישפיעו בקרוב.</p></div>\n\n<section class=\"block\"><div class=\"sec-h\"><h2>יומן הדוחות הקרוב — חברות התיק וחברות קשורות</h2></div>\n<div class=\"timeline\">\n",
-  "rows": [
-   [
-    "01.12.2026",
-    "done",
-    "MRVL (בתיק)",
-    "הכנסות 3.155 מיליארד $ (+52%), מרכזי נתונים 2.65 מיליארד $ (+75%), רווח מתואם 1.11$ למניה; תחזית רבעון 4: 3.9 מיליארד $ ±5% → חיובי לביקוש לשבבים ייעודיים ולרכיבי תקשורת (SEC)"
-   ],
-   [
-    "01.12.2026",
-    "done",
-    "מרוול · דוח רבעוני",
-    "רווח למניה 1.11 מול צפי של 1.1 (הפתעה של +0.8%) (יאהו פייננס)"
-   ],
-   [
-    "09.12.2026",
-    "",
-    "AVGO · הפד",
-    "ברודקום (רבעון 4) — אחרי הסגירה, שיחה 17:00 שעון ניו יורק (מאושר); הנחיה 34.8 מיליארד, בינה מלאכותית 21.7 מיליארד. באותו יום החלטת הפד"
-   ],
-   [
-    "17.12.2026",
-    "",
-    "מיקרון (בתיק) · 000660 · SNDK",
-    "רבעון 1 בשנת הכספים 2027 — מחירי DRAM ו-NAND, ביקוש HBM והשקעות הון; האות הישיר ביותר למחזור הזיכרון. <span class=\"flag\">משוער</span>"
-   ],
-   [
-    "אמצע ינו׳ 2027",
-    "",
-    "TSM",
-    "רבעון 4 + תחזית השקעות הון ל-2027 — האות הכי חשוב לגבי משך המחזור. <span class=\"flag\">משוער</span>"
-   ],
-   [
-    "סוף ינו׳ 2027",
-    "",
-    "MSFT · ענקיות הענן",
-    "תחזיות השקעות הון ל-2027 — הקובעות לכל הספקים בתיק"
-   ]
+ "events": {
+  "list": [
+   {
+    "d": "10.12.2026",
+    "h": "08:30 שעון ניו יורק",
+    "k": "מאקרו",
+    "note": "מתפרסם יום אחרי החלטת הפד; באותו יום — יום ללא דיבידנד בטי-אס-אם-סי ואירוע הבינה המלאכותית של ורטיב.",
+    "t": [
+     "TSM",
+     "VRT"
+    ],
+    "title": "מדד המחירים לצרכן לנובמבר"
+   },
+   {
+    "d": "11.12.2026",
+    "h": "אחרי הסגירה",
+    "k": "מדד",
+    "note": "ההודעה השנתית על הרכב נאסד״ק-100; אנתרופיק צפויה להיכנס למדד בכניסה מהירה (בלומברג).",
+    "t": [
+     "ANT"
+    ],
+    "title": "נאסד״ק — הודעה על עדכון נאסד״ק-100"
+   },
+   {
+    "d": "17.12.2026",
+    "h": "16–17.12",
+    "k": "מאקרו",
+    "note": "ריבית פיקדון 2.50%; השווקים מתמחרים העלאות נוספות (אייריש טיימס), ונשיא הבונדסבנק נאגל רואה בהעלאה אפשרות סבירה. באותו יום — החלטת בנק אנגליה.",
+    "t": [
+     "NBIS"
+    ],
+    "title": "החלטת הריבית של הבנק המרכזי האירופי"
+   },
+   {
+    "d": "17.12.2026",
+    "h": "אחרי הסגירה",
+    "k": "דוח",
+    "note": "רבעון 1 בשנת הכספים 2027 — מבחן למחירי הזיכרון ול-HBM, עם השפעה על 000660 ו-SNDK. <span class=\"flag\">משוער</span>",
+    "t": [
+     "MU",
+     "000660",
+     "SNDK"
+    ],
+    "title": "מיקרון — דוח רבעון 1 כספי"
+   },
+   {
+    "d": "18.12.2026",
+    "h": "17–18.12",
+    "k": "מאקרו",
+    "note": "השוק מצפה להעלאה ל-1.50% (רויטרס); ין חלש סביב 161 לדולר.",
+    "t": [
+     "000660",
+     "TSM"
+    ],
+    "title": "החלטת הריבית של בנק יפן"
+   },
+   {
+    "d": "21.12.2026",
+    "h": "לפני הפתיחה",
+    "k": "מדד",
+    "note": "כניסת השינויים בנאסד״ק-100 לתוקף.",
+    "t": [
+     "ANT"
+    ],
+    "title": "נאסד״ק-100 — כניסת השינויים לתוקף"
+   },
+   {
+    "d": "23.12.2026",
+    "h": "",
+    "k": "מאקרו",
+    "note": "",
+    "t": [],
+    "title": "תוצר ארה״ב (BEA)",
+    "auto": true
+   },
+   {
+    "d": "04.01.2027",
+    "h": "יום",
+    "k": "מאקרו",
+    "note": "ההחלטה הראשונה של 2027, עם תחזית מאקרו מעודכנת; הריבית כיום 3.25%.",
+    "t": [],
+    "title": "החלטת הריבית של בנק ישראל"
+   }
   ]
  }
 }
