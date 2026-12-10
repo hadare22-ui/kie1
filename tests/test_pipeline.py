@@ -2417,3 +2417,122 @@ class NewsShortlist(unittest.TestCase):
         self.assertIn("direct20", out)
         self.assertNotIn("direct12", out)
         self.assertIn("o", out)
+
+
+class ValHistory(unittest.TestCase):
+    """היסטוריית שווי ומעקב בתים: רק מוסיפים, לא דורסים (offline)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        cls.h = load_module("val_history")
+        cls.bf = load_module("val_history_backfill")
+
+    def val(self, gen, px=100.0, fair=120.0, score=None):
+        it = {"price": px, "fair": fair}
+        if score:
+            it["score"] = {"total": score, "rating": "הוגנת"}
+        return {"generated": gen, "items": {"AAA": it}}
+
+    def mk(self, d, obj=None):
+        p = pathlib.Path(d) / "val_history.json"
+        p.write_text(json.dumps(obj or {"version": 1, "tickers": {}}), encoding="utf-8")
+        return p
+
+    def test_append_same_day_update_and_old_days_untouched(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = {"version": 1, "tickers": {"AAA": [{"d": "2026-12-01", "px": 90, "fair": 95, "score": 50, "rating": "הוגנת"}]}}
+            p = self.mk(d, old)
+            self.h.update_history(p, self.val("2026-12-02T07:00:00+00:00", 100, 120))
+            self.h.update_history(p, self.val("2026-12-02T20:00:00+00:00", 101, 121, score=61))  # אותו יום ישראלי
+            s = json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"]
+            self.assertEqual(s[0], old["tickers"]["AAA"][0])
+            self.assertEqual([x["d"] for x in s], ["2026-12-01", "2026-12-02"])
+            self.assertEqual((s[1]["px"], s[1]["score"]), (101, 61))
+            self.h.update_history(p, self.val("2026-12-03T05:00:00+00:00", 103, 123))  # יום חדש
+            self.h.update_history(p, self.val("2026-12-03T08:00:00+00:00", 104, 124))  # אותו יום: score לא נמחק ל-ריק
+            s = json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"]
+            self.assertEqual([x["d"] for x in s], ["2026-12-01", "2026-12-02", "2026-12-03"])
+            self.assertEqual((s[1]["px"], s[1]["score"]), (101, 61))
+            self.assertEqual(s[2]["px"], 104)
+            self.h.update_history(p, self.val("2026-12-03T22:30:00+00:00", 105, 125))  # אחרי חצות בישראל = 04.12
+            self.assertEqual(json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"][-1]["d"], "2026-12-04")
+
+    def test_earlier_day_never_modifies_history(self):
+        s = [{"d": "2026-12-05", "px": 1, "fair": 2, "score": None, "rating": None}]
+        self.assertEqual(self.h.put_point(s, {"d": "2026-12-04", "px": 9, "fair": 9, "score": None, "rating": None}), "skip")
+        self.assertEqual(s[0]["px"], 1)
+
+    def test_missing_or_corrupt_file_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "val_history.json"
+            with self.assertRaises(self.h.HistError):
+                self.h.update_history(p, self.val("2026-12-02T07:00:00+00:00"))
+            self.assertFalse(p.exists())
+            p.write_text("{broken", encoding="utf-8")
+            with self.assertRaises(self.h.HistError):
+                self.h.update_history(p, self.val("2026-12-02T07:00:00+00:00"))
+            self.assertEqual(p.read_text(encoding="utf-8"), "{broken")
+            self.assertEqual([f.name for f in pathlib.Path(d).iterdir()], ["val_history.json"])  # בלי קבצים זמניים
+
+    def test_compact_only_old_and_keeps_weekly(self):
+        today = dt.date(2027, 12, 1)
+        ser = [{"d": (dt.date(2026, 1, 1) + dt.timedelta(days=i)).isoformat(), "px": 1, "fair": 1, "score": None, "rating": None} for i in range(30)]
+        recent = {"d": "2027-11-30", "px": 1, "fair": 1, "score": None, "rating": None}
+        hist = {"tickers": {"A": ser + [recent]}}
+        n = self.h.compact(hist, today)
+        self.assertGreater(n, 15)
+        self.assertEqual(hist["tickers"]["A"][-1], recent)
+        self.assertLess(len(hist["tickers"]["A"]), 10)
+
+    def test_backfill_last_version_per_day_and_formats(self):
+        def v(gen, fair, px=10.0):
+            return {"generated": gen, "items": {"A": {"price": px, "fair": fair}, "B": {"price": 5, "fair": [1, 2]}}}
+        vers = [("s1", "2026-12-05T08:00:00+00:00", v("2026-12-05T08:00:00+00:00", [8, 12, 15])),   # פורמט ישן — הבסיס
+                ("s2", "2026-12-05T20:00:00+00:00", v("2026-12-05T20:00:00+00:00", 13.0)),          # אחרון ביום 5
+                ("s3", "2026-12-05T09:00:00+00:00", v("2026-12-05T09:00:00+00:00", 99.0)),          # מוקדם יותר — לא נבחר
+                ("s4", "2026-12-06T08:00:00+00:00", v("2026-12-06T08:00:00+00:00", 14.0))]
+        hist = self.bf.build_history(vers)
+        self.assertEqual([(p["d"], p["fair"]) for p in hist["tickers"]["A"]], [("2026-12-05", 13.0), ("2026-12-06", 14.0)])
+        self.assertNotIn("B", hist["tickers"])  # fair לא ברור (רשימה באורך 2) — מדולג
+        old = self.bf.build_history(vers[:1])
+        self.assertEqual(old["tickers"]["A"][0]["fair"], 12)
+
+    def test_track_dedupe_and_never_loses_notes(self):
+        an = {"AAA": {"notes": [{"house": "RBC (X)", "target": 130, "date": "01.10.2026", "url": "u"},
+                                {"house": "RBC (X)", "target": 130, "date": "01.10.2026", "url": "u2"}]}}
+        closes = {"AAA": [("2026-10-01", 100.0)]}
+        tr = {"version": 1, "notes": {}}
+        self.assertEqual(self.h.update_track(tr, an, {}, closes, None, "2026-12-10"), (1, 0))
+        self.assertEqual(self.h.update_track(tr, an, {}, closes, None, "2026-12-11"), (0, 0))
+        k = next(iter(tr["notes"]))
+        self.assertEqual((tr["notes"][k]["px"], tr["notes"][k]["seen"]), (100.0, "2026-12-10"))
+        self.h.update_track(tr, {}, {}, closes, None, "2026-12-12")  # ההערה נעלמה מהמקור — נשארת
+        self.assertEqual(len(tr["notes"]), 1)
+        tr2 = {"notes": {}}
+        self.h.update_track(tr2, an, {}, {}, None, "2026-12-10")
+        self.assertIsNone(next(iter(tr2["notes"].values()))["px"])
+        self.assertEqual(self.h.update_track(tr2, an, {}, closes, None, "2026-12-11"), (0, 1))  # px ריק מתמלא
+
+    def test_accuracy_needs_60_days_and_min_n(self):
+        today = dt.date(2026, 12, 10)
+        def note(d, tgt, px=100.0):
+            return {"t": "AAA", "house": "H (a)", "target": tgt, "date": d, "px": px}
+        tr = {"notes": {str(i): note(d, t) for i, (d, t) in enumerate([("2026-08-01", 120), ("2026-08-02", 130), ("2026-09-01", 80), ("2026-11-20", 150)])}}
+        items = {"AAA": {"price": 110.0}}
+        acc = self.h.accuracy(tr, None, items, today)
+        self.assertEqual(len(acc["houses"]), 1)  # 11.20 צעיר מדי
+        r = acc["houses"][0]
+        self.assertEqual((r["house"], r["n"]), ("H", 3))
+        self.assertEqual(r["hit"], 67)  # שני כיוונים נכונים מתוך שלושה (80 מול עלייה)
+        self.assertAlmostEqual(r["mae"], round((10 + 20 + 30) / 3, 1))
+        self.assertIsNone(acc["model"])
+        self.assertEqual(self.h.accuracy({"notes": {"0": note("2026-08-01", 120)}}, None, items, today)["houses"], [])
+
+    def test_accuracy_model_from_old_points_only(self):
+        today = dt.date(2026, 12, 10)
+        hist = {"tickers": {"AAA": [{"d": d, "px": 100, "fair": 120, "score": None, "rating": None} for d in ("2026-08-01", "2026-08-03", "2026-08-10", "2026-08-20", "2026-12-09")]}}
+        acc = self.h.accuracy({"notes": {}}, hist, {"AAA": {"price": 112.0}}, today)
+        self.assertEqual(acc["model"]["n"], 3)  # 08-03 קרוב מדי ל-08-01; 12-09 צעיר מדי
+        self.assertEqual(acc["model"]["hit"], 100)
+        self.assertEqual(acc["model"]["mae"], 8.0)
