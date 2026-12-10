@@ -1461,7 +1461,7 @@ class RegulationTracking(unittest.TestCase):
         its = self.cr.rss_items(self.FED_XML, fed["name"], fed["agency"], "us", fed.get("keep"))
         # תאריך מ-<pubDate> בתוך CDATA, יום בלי ריפוד אפס; הרשאות/אישורי בקשות ופריטי שגרה נחתכים
         self.assertEqual([(i["pub"], i["title"][:29]) for i in its],
-                         [("2026-12-09", "Federal Reserve issues FOMC st"), ("2026-12-01", "Federal Reserve Board finalize")])
+                         [("2026-12-09", "Federal Reserve issues FOMC s"), ("2026-12-01", "Federal Reserve Board finaliz")])
         self.assertEqual(its[0]["agencies"], ["federal-reserve-system"])
         self.assertEqual(its[0]["kind"], "press")
         self.assertEqual(self.cr.default_status(its[0], self.TODAY), "הודעה")
