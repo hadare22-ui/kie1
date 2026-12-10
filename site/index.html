@@ -1735,9 +1735,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json')]);
   window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null;
+  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.EARN = (market[18] && market[18].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
@@ -1817,6 +1817,15 @@ function autoMarket(c) {
     if (h && okN(h[2])) s3 += 'בדוח האחרון (' + h[0] + ') הרווח למניה היה ' + F(h[2]) + (okN(h[1]) ? ' מול צפי של ' + F(h[1]) : '') + (okN(h[3]) ? ' (הפתעה של ' + P(h[3]) + ')' : '') + '. ';
     if (E.next) s3 += 'הדוח הבא: ' + E.next + ' (מועד משוער).';
     if (s3) out.push('<p>' + s3 + ' <span class="note">(יאהו פייננס)</span></p>');
+  }
+  var EQ = (window.EARN || {})[t];
+  if (EQ && EQ.length) {
+    var QM = function (iso) { var p = iso.split('-'); return p[1] + '/' + p[0].slice(2); };
+    var RV = function (v) { return v >= 1e9 ? (v / 1e9).toFixed(2) + ' מיליארד' : (v / 1e6).toFixed(0) + ' מיליון'; };
+    var PC = function (v) { return okN(v) ? '<span class="num ' + (v >= 0 ? 'ok' : 'up') + '">' + P(v) + '</span>' : ''; };
+    out.push('<h3>דוחות מול ציפיות</h3><div class="tbl-wrap"><table><thead><tr><th>רבעון</th><th>הכנסות ($)</th><th>שנה-לשנה</th><th>רווח למניה מדולל</th><th>שנה-לשנה</th><th>צפי</th><th>רווח מותאם</th><th>הפתעה</th></tr></thead><tbody>' + EQ.map(function (r) {
+      return '<tr><td>' + QM(r.q) + '</td><td>' + (okN(r.rev) ? RV(r.rev) : '') + '</td><td>' + PC(r.rev_yoy) + '</td><td>' + (okN(r.eps) ? F(r.eps) : '') + '</td><td>' + PC(r.eps_yoy) + '</td><td>' + (okN(r.eps_est) ? F(r.eps_est) : '') + '</td><td>' + (okN(r.eps_adj) ? F(r.eps_adj) : '') + '</td><td>' + PC(r.eps_surprise) + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="note">(דוחות XBRL ל-SEC; צפי האנליסטים: יאהו פייננס)</p>');
   }
   var WK = window.CO_WEEK || {}, wt = (WK.texts || {})[t];
   if (wt) out.unshift('<h3>השבוע ב' + c.he + '</h3><p>' + esc(wt) + ' <span class="note">(סיכום שבועי, ' + esc((WK.date || '').slice(0, 5)) + ')</span></p>');

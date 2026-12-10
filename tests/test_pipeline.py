@@ -1686,3 +1686,54 @@ class RegulationTracking(unittest.TestCase):
         it, log = self.run_explain("k", ask)
         self.assertEqual(len(calls), 2); self.assertEqual(it["state"], "ok")
 
+
+
+
+class EarningsVsEstimates(unittest.TestCase):
+    """דוחות מול ציפיות: עובדות XBRL מדומות; רק רבעונים של 3 חודשים, Q4 נגזר, כפילויות, צפי חסר."""
+
+    @staticmethod
+    def f(s, e, v, filed="2026-02-01"):
+        return {"start": s, "end": e, "val": v, "filed": filed}
+
+    def facts(self):
+        rev = [self.f("2024-10-01", "2024-12-31", 100), self.f("2025-01-01", "2025-03-31", 80),
+               self.f("2025-01-01", "2025-03-31", 999, "2025-01-01"),  # כפילות ישנה — מתעלמים
+               self.f("2025-04-01", "2025-06-30", 90), self.f("2025-07-01", "2025-09-30", 95),
+               self.f("2025-01-01", "2025-06-30", 170),  # מצטבר חצי שנה — מתעלמים
+               self.f("2025-01-01", "2025-09-30", 265),  # מצטבר תשעה חודשים — מתעלמים
+               self.f("2025-01-01", "2025-12-31", 400)]  # שנתי: Q4 = 400-(80+90+95) = 135
+        eps = [self.f("2024-10-01", "2024-12-31", 1.0), self.f("2025-01-01", "2025-03-31", 0.8),
+               self.f("2025-04-01", "2025-06-30", 0.9), self.f("2025-07-01", "2025-09-30", 1.1),
+               self.f("2025-01-01", "2025-12-31", 4.0)]  # Q4 = 4.0-2.8 = 1.2
+        return {"facts": {"us-gaap": {
+            "Revenues": {"units": {"USD": rev}}, "EarningsPerShareDiluted": {"units": {"USD/shares": eps}}}}}
+
+    def setUp(self):
+        self.ce = load_module("collect_earnings")
+
+    def test_ytd_filtered_dedup_and_q4_derived(self):
+        s = self.ce.quarterly_series(self.facts()["facts"]["us-gaap"]["Revenues"]["units"]["USD"])
+        d = {k.isoformat(): v for k, v in s.items()}
+        self.assertEqual(d["2025-03-31"], 80)          # הכפילות הישנה (999) נדחתה
+        self.assertNotIn(170, d.values()); self.assertNotIn(265, d.values())  # מצטברים לא נכנסו
+        self.assertEqual(d["2025-12-31"], 135)
+        self.assertEqual(len(d), 5)
+
+    def test_q4_skipped_when_quarter_missing(self):
+        rev = [self.f("2025-01-01", "2025-03-31", 80), self.f("2025-07-01", "2025-09-30", 95),
+               self.f("2025-01-01", "2025-12-31", 400)]
+        self.assertEqual({k.isoformat() for k in self.ce.quarterly_series(rev)}, {"2025-03-31", "2025-09-30"})
+
+    def test_rows_yoy_estimate_and_missing_estimate(self):
+        hist = [["12.02.2026", 1.5, 1.6, 6.7], ["20.10.2025", 1.0, 1.2, 20.0]]
+        rows = self.ce.build_rows(self.facts(), hist)
+        self.assertEqual([r["q"] for r in rows], ["2025-12-31", "2025-09-30", "2025-06-30", "2025-03-31"])
+        q4 = rows[0]
+        self.assertEqual(q4["rev"], 135); self.assertEqual(q4["rev_yoy"], 35.0)
+        self.assertEqual(q4["eps"], 1.2); self.assertEqual(q4["eps_yoy"], 20.0)
+        self.assertEqual(q4["eps_est"], 1.5); self.assertEqual(q4["eps_surprise"], 6.7)
+        self.assertEqual(rows[1]["eps_surprise"], 20.0)
+        q2 = rows[2]  # אין צפי — רק בפועל
+        self.assertNotIn("eps_est", q2); self.assertNotIn("eps_surprise", q2); self.assertEqual(q2["rev"], 90)
+        self.assertIsNone(rows[3]["rev_yoy"])  # אין רבעון מקביל אשתקד
