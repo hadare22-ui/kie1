@@ -1,23 +1,19 @@
 {
- "cat": "זיכרון",
+ "cat": "תוכנה",
  "d": "10.12.2026",
  "eff": {
-  "MU": "+",
-  "AVGO": "+",
-  "SNDK": "+"
+  "PLTR": "±"
  },
- "impact": "מיקרון (MU) ו-SK Hynix (000660) מזנקות יחד; ברודקום (AVGO) מושפעת מהדוחות החזקים; סנדיסק (SNDK) נהנית מאותו נרטיב זיכרון.",
+ "impact": "פלנטיר היא המניה המרכזית בידיעה ולפיכך רגישה לשינוי בציפיות לתזרים ולתמחור.",
  "k": 2026121087,
- "macro": "הביקוש לזיכרון לשבבי AI ממשיך להניע את הסקטור, לאחר תקופה של חששות מעודף היצע.",
+ "macro": "במסגרת השוק הרחב, משקיעים בוחנים מחדש את הפרמיות של מניות תוכנה ו-AI לנוכח ריבית גבוהה וציפיות מתונות לצמיחה.",
  "src": "Yahoo Finance",
- "sum": "מניות SK Hynix ו-Samsung עלו בעקבות זינוק של מיקרון ב-11.11% ל-739.08 דולר, ובעקבות דוחות ברודקום שעקפו את הציפיות. SK Hynix עלתה ב-4.73% ל-133.79 דולר.",
+ "sum": "ניתוח של Yahoo Finance מעלה כי מניית פלנטיר נסחרת ב-188.41 דולר לאחר עלייה של 2.16%, ורמת התמחור נתפסת כגבוהה גם לנוכח ציפיות לתזרים חזק.",
  "t": [
-  "MU",
-  "AVGO",
-  "SNDK"
+  "PLTR"
  ],
- "title": "מניות שבבי הזיכרון הקוריאניות זינקו בעקבות עליית מיקרון ודוחות Broadcom",
- "tone": "pos",
- "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0VhYU5teFdkcDROZm5vSGp4VFBFN3VxN0ZqMWp6U2lYa3lQMmZhV2V1MzRqZjR2VVl2ZDVweFgtTExlcDRjSkFSdUNfWkp4RnlEekktR3ZfWkZPRUFOVmlldEhLbFNMenIxT3EtRzFNRnZUZEVSTlA4YWJWS1VnRHRPVXQycUZrMEhTcVdhZXFfbEd0cVZYSw?oc=5",
+ "title": "מניית פלנטיר נראית יקרה גם עם תקוות לתזרים מזומנים חזק",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeTdlZXJkdElaczFjeHRfV3VnM19QOWlKell1NFRSRWVST005ejZGS2Jyd213alhUcm5SNEdNRC0zMjkzalk4c1pMLU5rTS1UaU5XV3ZLQnJiQXZPMHF4akpwNmo4a0gxWHpUb19kdWVhejlsR1lwcmVPS3E1LXoxTExfYU41MlFsUi1ienJJZ2RsLU9SNTJKQ3kwaVhzWUhBVWc?oc=5",
  "auto": true
 }

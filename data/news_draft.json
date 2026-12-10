@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T12:25+02:00",
+  "generated": "2026-12-10T12:30+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2092,
+    "input_tokens": 2351,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3001,
+    "output_tokens": 3451,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 28028,
+    "input_tokens": 28187,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2480,
+    "output_tokens": 2444,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -43,14 +43,14 @@
   "rejected": 0,
   "items": 353,
   "il_items": {
-   "LUMI": 6,
-   "POLI": 6,
+   "LUMI": 0,
+   "POLI": 0,
    "DSCT": 2,
-   "MZTF": 6,
+   "MZTF": 0,
    "FIBI": 4,
    "HARL": 3,
    "PHOE": 1,
-   "CLIS": 6,
+   "CLIS": 0,
    "MGDL": 6,
    "TASE": 2,
    "ESLT": 6,
@@ -58,9 +58,9 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 3
+   "NWMD": 2
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -68,71 +68,63 @@
    "cat": "ענן",
    "d": "10.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "+"
+    "CRWV": "-",
+    "NBIS": "-",
+    "NVDA": "±"
    },
-   "impact": "נביוס (NBIS) נהנית מהמלצה חיובית של בית השקעות ומתאוששת מהירידה האחרונה; קורוויב (CRWV) מושפעת מאותה קטגוריית ניאו-ענן.",
+   "impact": "קורוויב ונביוס מושפעות ישירות מהערכות לגבי ביקוש להשקעות תשתית AI, ואנבידיה נחשפת דרך תלותן בשבבי הענק.",
    "k": 2026121086,
-   "macro": "מניות הניאו-ענן נסחרות בתנודתיות גבוהה בתוך נרטיב של חששות ממימון תשתיות ה-AI.",
-   "src": "TIKR.com",
-   "sum": "Canaccord פתחה כיסוי של נביוס בהמלצת קנייה עם יעד מחיר של 190 דולר, וטענה שהירידה במניה הלכה רחוק מדי. המניה עלתה ב-8.19% ביום האחרון ל-100.11 דולר.",
+   "macro": "החשש מהאטה בהוצאות הענן וה-AI ממשיך להשפיע על קבוצת מניות ה-neocloud ועל תיאבון המשקיעים לסיכון בסקטור.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "דיווח של Yahoo Finance Singapore מעלה כי קורוויב, הנתמכת על ידי אנבידיה, מתכוננת לתרחיש של \"חורף בינה מלאכותית\". המניה נסחרה ב-46.94 דולר לאחר עלייה של 4.61% ביום המסחר האחרון.",
    "t": [
+    "CRWV",
     "NBIS",
-    "CRWV"
+    "NVDA"
    ],
-   "title": "Canaccord פתחה בהמלצת קנייה לנביוס עם יעד 190 דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVNCckFqRGtnbUh1OTljRk1Jc2paN1BsMFNsVUlhZkFiem1lU0o5QmY3OXpEZG5mREVxTWtORHdQTjBfLVQ2bXBnWFFjeVg5M3dySG5nbHRVTWdUSmRBYWlCWjNKOXRLSFV3eERydVBLSTJ5cERWV21hVTYtTE1SN3R3bkN5a2tRZnc?oc=5",
+   "title": "קורוויב מתכוננת ל\"חורף בינה מלאכותית\" לפי דיווח",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRXNLRUdpTk05OHlHQjE3RmNFak5salBYSWRjbTZFYlZZS3lOMmtHQldqMXI5eUtkT0hiM1VyY180NllmcWtndG9qR3BYYkNCSmk4X2Rya0RsOTlCSUxOMWdFaVJLYlVsRDZORWlhV0lReWE4VV93cl82aGJLeHVIQjQtSzBHU2NwLTFuaUxNTVl0Q2M2by1YNXJGVi1FVFk?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "תוכנה",
    "d": "10.12.2026",
    "eff": {
-    "MU": "+",
-    "AVGO": "+",
-    "SNDK": "+"
+    "PLTR": "±"
    },
-   "impact": "מיקרון (MU) ו-SK Hynix (000660) מזנקות יחד; ברודקום (AVGO) מושפעת מהדוחות החזקים; סנדיסק (SNDK) נהנית מאותו נרטיב זיכרון.",
+   "impact": "פלנטיר היא המניה המרכזית בידיעה ולפיכך רגישה לשינוי בציפיות לתזרים ולתמחור.",
    "k": 2026121087,
-   "macro": "הביקוש לזיכרון לשבבי AI ממשיך להניע את הסקטור, לאחר תקופה של חששות מעודף היצע.",
+   "macro": "במסגרת השוק הרחב, משקיעים בוחנים מחדש את הפרמיות של מניות תוכנה ו-AI לנוכח ריבית גבוהה וציפיות מתונות לצמיחה.",
    "src": "Yahoo Finance",
-   "sum": "מניות SK Hynix ו-Samsung עלו בעקבות זינוק של מיקרון ב-11.11% ל-739.08 דולר, ובעקבות דוחות ברודקום שעקפו את הציפיות. SK Hynix עלתה ב-4.73% ל-133.79 דולר.",
+   "sum": "ניתוח של Yahoo Finance מעלה כי מניית פלנטיר נסחרת ב-188.41 דולר לאחר עלייה של 2.16%, ורמת התמחור נתפסת כגבוהה גם לנוכח ציפיות לתזרים חזק.",
    "t": [
-    "MU",
-    "AVGO",
-    "SNDK"
+    "PLTR"
    ],
-   "title": "מניות שבבי הזיכרון הקוריאניות זינקו בעקבות עליית מיקרון ודוחות Broadcom",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0VhYU5teFdkcDROZm5vSGp4VFBFN3VxN0ZqMWp6U2lYa3lQMmZhV2V1MzRqZjR2VVl2ZDVweFgtTExlcDRjSkFSdUNfWkp4RnlEekktR3ZfWkZPRUFOVmlldEhLbFNMenIxT3EtRzFNRnZUZEVSTlA4YWJWS1VnRHRPVXQycUZrMEhTcVdhZXFfbEd0cVZYSw?oc=5",
+   "title": "מניית פלנטיר נראית יקרה גם עם תקוות לתזרים מזומנים חזק",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeTdlZXJkdElaczFjeHRfV3VnM19QOWlKell1NFRSRWVST005ejZGS2Jyd213alhUcm5SNEdNRC0zMjkzalk4c1pMLU5rTS1UaU5XV3ZLQnJiQXZPMHF4akpwNmo4a0gxWHpUb19kdWVhejlsR1lwcmVPS3E1LXoxTExfYU41MlFsUi1ienJJZ2RsLU9SNTJKQ3kwaVhzWUhBVWc?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±",
-    "CRWV": "±",
-    "NBIS": "±"
+    "AVGO": "+",
+    "MRVL": "+"
    },
-   "impact": "אנבידיה (NVDA) עומדת במרכז הסיכון המשפטי והרגולטורי; מניות השבבים והענן הקשורות אליה (AVGO, TSM, CRWV, NBIS) מושפעות בעקיפין.",
+   "impact": "ברודקום ומרוול, כשתיהן חשופות לשבבי AI מותאמים אישית ולרשתות, מושפעות מאופק הביקוש שמתואר בדברי הנהלת ברודקום.",
    "k": 2026121088,
-   "macro": "לחץ רגולטורי על ייצוא שבבים לסין מתגבר, והקונגרס בוחן הגבלות נוספות.",
+   "macro": "השוק ממשיך לבחון האם צמיחת הוצאות ה-AI של ספקי הענן הגדולים תתרגם לרווחים בשרשרת האספקה של השבבים.",
    "src": "Yahoo Finance",
-   "sum": "אנבידיה פרסמה דוח 10-Q מאוחר שבו מופיעים איבוד של ג'נסן הואנג וחקירות כגורמי סיכון חדשים. במקביל החברה הורידה את שכר המנכ״ל ל-1 דולר.",
+   "sum": "מנכ\"ל ברודקום הוק טאן מסר עדכון חיובי לגבי הביקוש לבינה מלאכותית. המניה נסחרה ב-316.37 דולר לאחר עלייה של 1.39% ביום המסחר האחרון.",
    "t": [
-    "NVDA",
     "AVGO",
-    "TSM",
-    "CRWV",
-    "NBIS"
+    "MRVL"
    ],
-   "title": "אנבידיה מדווחת על חקירות וגורמי סיכון חדשים בדוח רבעוני מאוחר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSndJWW9ESGJmWjJCMzlBejlQWHVPbU15MkVaM2FrVTc1VmNOOFNVM0lvRktpWDV0ZUtJNi1mZHJuN1hUVklFNWdCVl8wbHdqU0s0WUVQRThpSVJ2M3JtQm5xZjNRMTN2OVpDTTFHTTg3enNRNHBPMVVQZ3plMXZrbU8zcF9JOFNOU0Fwc3FYQUJnSFhNdVJBUWRZaXNWZnFEUkwxanZGUWxRcy12NzFrdjhoWFpUZ0ZZcXMzWjBtb2pHelVkQXRrTEpwcWFsQ0o0T3VnVUJSemlINEF0SU0xV1VLZEo?oc=5",
+   "title": "מנכ\"ל ברודקום הוק טאן מסר בשורות טובות למשקיעי בינה מלאכותית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZVBOZmZTdkNTbFNWaVFJZzFPWF95M2lHQTgwRkxsc1E5NUpBWTlmeV9kMmZSNWtwdmk4dFE5RXBBRG9BcmY4QUYyUTBScTBrQV9fb3o5MVlYTzdRTzZhZlpDTl81QmRkSkI1RHpkbkZTbkJHR2xETGN1RXFtZ21DTWRXUXJRTUVQVzJIVnVaWTNtSFF1?oc=5",
    "auto": true
   },
   {
@@ -141,17 +133,38 @@
    "eff": {
     "HOOD": "±"
    },
-   "impact": "רובינהוד (HOOD) נסחרת בתנודתיות, בין תגובה חיובית לחדשות לבין חששות מהאטה בפעילות הקמעונאית.",
+   "impact": "רובינהוד נמצאת במרכז הידיעה ומושפעת משילוב של תנועה חיובית במניה לצד הורדת יעד מצד אנליסט, בעוד הפעילות הקמעונאית נתונה לספק.",
    "k": 2026121089,
-   "macro": "פעילות המשקיעים הקמעונאיים תלויה בתנודתיות השווקים ובשינויי ריבית.",
+   "macro": "פעילות המשקיעים הקמעונאיים נשענת על תנאי השוק, והתנודתיות בקריפטו ממשיכה להשפיע על מגזר הפינטק והברוקראז'.",
    "src": "Investing.com",
-   "sum": "מניית Robinhood עלתה ב-7.16% ל-74.35 דולר, וזאת לאחר שפייפר סנדלר הורידה את יעד המחיר ל-110 דולר בשל חששות מהאטה בפעילות המשקיע הקמעונאי.",
+   "sum": "מניית רובינהוד עלתה ב-7.16% ל-74.35 דולר ביום המסחר האחרון. במקביל, פייפר סנדלר הורידה את יעד המחיר שלה ל-110 דולר בשל חששות מהאטה בפעילות המשקיע הקמעונאי.",
    "t": [
     "HOOD"
    ],
-   "title": "מניית Robinhood זינקה היום, אך פייפר סנדלר הורידה את יעד המחיר ל-110 דולר",
+   "title": "מדוע מניית רובינהוד מזנקת היום?",
    "tone": "acc",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTHQ5MHZhY19iYVZmRHpra0dJS21CMjA3aEhoblYtaVA1T0Y0WlpVenE5VVp5bjYwcC1wSTRFUHQwYVpYcFluWjFOZm5aVDluSWRFbWhHWTR5M3dvcFVLTEI3UmxXdmc5Tk5tdDhBcmlScnhRUjBoeXdsaG9MdjlRZHQ4NnV3cl82ZTdYVGRTMXNRUm56NGJkRWpLNER0S0JxbU9KQmlnS2ZjSTQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "10.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±"
+   },
+   "impact": "אנבידיה נמצאת במרכז הידיעה, ומיקרון וברודקום חשופות לחדשות הקשורות להנהגה ולסיכוני הממשל התאגידי.",
+   "k": 2026121090,
+   "macro": "הלחץ הרגולטורי והמשפטי על אנבידיה, כולל חקירות בנושא הברחת שבבים לסין, ממשיך להעסיק את השוק בסקטור השבבים.",
+   "src": "YNET",
+   "sum": "לפי דיווחי CNBC ו-YNET, ג'נסן הואנג מאנבידיה ויתר על עד 189 מיליון דולר בעת התפטרותו, ויקבל משכורת שנתית של דולר אחד. המניה נסחרה ב-132.82 דולר לאחר עלייה של 2.28%.",
+   "t": [
+    "NVDA",
+    "AVGO"
+   ],
+   "title": "ג'נסן הואנג ויתר על עד 189 מיליון דולר בעת התפטרותו ויקבל משכורת של דולר אחד",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5YYUJ0Q0RRYVhzcE0wVnRuVkUzMHpUa0hwZU1FdUZIa3d3ZWNpWWVxa1ozLUwxTnV2Ym1OeDlRN2VKWk5TS1dVMTlJRFBBRWN0eXlzY253UDNsX0p2QkE?oc=5",
    "auto": true
   }
  ]

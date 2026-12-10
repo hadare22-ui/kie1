@@ -2,26 +2,20 @@
  "cat": "שבבים",
  "d": "10.12.2026",
  "eff": {
-  "NVDA": "-",
-  "AVGO": "±",
-  "TSM": "±",
-  "CRWV": "±",
-  "NBIS": "±"
+  "AVGO": "+",
+  "MRVL": "+"
  },
- "impact": "אנבידיה (NVDA) עומדת במרכז הסיכון המשפטי והרגולטורי; מניות השבבים והענן הקשורות אליה (AVGO, TSM, CRWV, NBIS) מושפעות בעקיפין.",
+ "impact": "ברודקום ומרוול, כשתיהן חשופות לשבבי AI מותאמים אישית ולרשתות, מושפעות מאופק הביקוש שמתואר בדברי הנהלת ברודקום.",
  "k": 2026121088,
- "macro": "לחץ רגולטורי על ייצוא שבבים לסין מתגבר, והקונגרס בוחן הגבלות נוספות.",
+ "macro": "השוק ממשיך לבחון האם צמיחת הוצאות ה-AI של ספקי הענן הגדולים תתרגם לרווחים בשרשרת האספקה של השבבים.",
  "src": "Yahoo Finance",
- "sum": "אנבידיה פרסמה דוח 10-Q מאוחר שבו מופיעים איבוד של ג'נסן הואנג וחקירות כגורמי סיכון חדשים. במקביל החברה הורידה את שכר המנכ״ל ל-1 דולר.",
+ "sum": "מנכ\"ל ברודקום הוק טאן מסר עדכון חיובי לגבי הביקוש לבינה מלאכותית. המניה נסחרה ב-316.37 דולר לאחר עלייה של 1.39% ביום המסחר האחרון.",
  "t": [
-  "NVDA",
   "AVGO",
-  "TSM",
-  "CRWV",
-  "NBIS"
+  "MRVL"
  ],
- "title": "אנבידיה מדווחת על חקירות וגורמי סיכון חדשים בדוח רבעוני מאוחר",
- "tone": "warn",
- "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSndJWW9ESGJmWjJCMzlBejlQWHVPbU15MkVaM2FrVTc1VmNOOFNVM0lvRktpWDV0ZUtJNi1mZHJuN1hUVklFNWdCVl8wbHdqU0s0WUVQRThpSVJ2M3JtQm5xZjNRMTN2OVpDTTFHTTg3enNRNHBPMVVQZ3plMXZrbU8zcF9JOFNOU0Fwc3FYQUJnSFhNdVJBUWRZaXNWZnFEUkwxanZGUWxRcy12NzFrdjhoWFpUZ0ZZcXMzWjBtb2pHelVkQXRrTEpwcWFsQ0o0T3VnVUJSemlINEF0SU0xV1VLZEo?oc=5",
+ "title": "מנכ\"ל ברודקום הוק טאן מסר בשורות טובות למשקיעי בינה מלאכותית",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZVBOZmZTdkNTbFNWaVFJZzFPWF95M2lHQTgwRkxsc1E5NUpBWTlmeV9kMmZSNWtwdmk4dFE5RXBBRG9BcmY4QUYyUTBScTBrQV9fb3o5MVlYTzdRTzZhZlpDTl81QmRkSkI1RHpkbkZTbkJHR2xETGN1RXFtZ21DTWRXUXJRTUVQVzJIVnVaWTNtSFF1?oc=5",
  "auto": true
 }
