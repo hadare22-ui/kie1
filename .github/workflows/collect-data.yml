@@ -71,6 +71,14 @@ jobs:
         run: python3 scripts/run_step.py "הערכת שווי" -- python3 scripts/val_scenarios.py --out data/valuation.json
       - name: Attractiveness score (value / quality / trend / risk) on top of the valuation — non-blocking
         run: python3 scripts/run_step.py "ציון אטרקטיביות" -- python3 scripts/val_score.py
+      # היסטוריית שווי ומעקב בתי השקעות — רק מוסיפים. בנייה ראשונית מ-git (נטען עומק מלא רק אם הקבצים עדיין לא קיימים); קובץ חסר/פגום לא נדרס.
+      - name: Valuation history + house track (append-only) — non-blocking
+        run: |
+          if [ ! -f data/val_history.json ] || [ ! -f data/house_track.json ]; then
+            git fetch --unshallow origin || echo "full history unavailable — backfill uses whatever exists"
+            python3 scripts/run_step.py "היסטוריית שווי — בנייה ראשונית" -- python3 scripts/val_history_backfill.py
+          fi
+          python3 scripts/run_step.py "היסטוריית שווי" -- python3 scripts/val_history.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}
