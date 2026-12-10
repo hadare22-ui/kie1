@@ -186,7 +186,7 @@ def main_il(now, key, model, log, fetch=None):
     """מניות ישראל → data/company_news_il.json. לא נוגע ב-content/news ובעמוד החדשות הראשי."""
     cfg = load("config/israel.json").get("stocks", {})
     names = {t: v["he"] for t, v in cfg.items()}
-    items = collect_il(now, fetch)
+    items = shortlist(collect_il(now, fetch))
     counts = {t: sum(1 for x in items.values() if x["t"] == t) for t in cfg}
     log["il_items"] = counts
     cache = process(items, names, key, model, log) if key and items else load("data/news_ai_cache.json", {})
@@ -249,6 +249,25 @@ def process(items, names, key, model, log):
     cache = {k: v for k, v in cache.items() if v.get("ts", "") >= lim}
     (ROOT / "data/news_ai_cache.json").write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return cache
+
+
+SHORTLIST = 8  # לכל (מניה, סוג): הידיעות החדשות ביותר שנשלחות למודל. באתר מוצגות עד 6; שתיים נוספות מכסות ידיעה שהמודל פוסל כלא קשורה
+
+
+def shortlist(items, per=SHORTLIST):
+    """מוסברות (ומוצגות) רק ידיעות שיכולות להופיע באתר: הכי חדשות לכל (מניה, סוג) — לא כל מה שנאסף, וכך אין עלות מודל על ידיעה שלא תוצג."""
+    def key(x):
+        try:
+            return dt.datetime.strptime(x["date"], "%d.%m.%Y").toordinal()
+        except (KeyError, ValueError):
+            return 0
+    out, n = {}, {}
+    for x in sorted(items.values(), key=key, reverse=True):
+        g = (x["t"], x["kind"])
+        if n.get(g, 0) < per:
+            n[g] = n.get(g, 0) + 1
+            out[x["id"]] = x
+    return out
 
 
 def company_news(items, cache, now):
@@ -416,6 +435,8 @@ def main():
             for n in (r.get("news") or [])[:6]:
                 i = hid(t, n[4])
                 items[i] = {"id": i, "t": t, "kind": "direct", "via": "", "rel": "", "date": n[0], "title": n[2], "src": n[3], "link": n[4]}
+    log["items_collected"] = len(items)
+    items = shortlist(items)
     log["items"] = len(items)
     cache = process(items, names, key, a.model, log) if key else load("data/news_ai_cache.json", {})
     if not key:

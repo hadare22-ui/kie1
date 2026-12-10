@@ -25,6 +25,8 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import api_credit  # noqa: E402
 IL = ZoneInfo("Asia/Jerusalem")
 DAYS = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
 IDX_HE = {
@@ -242,6 +244,13 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 {{"headline": "...", "points": [["כותרת נקודה", "טקסט"], ...], "market_note": "..."}}"""
 
 
+class CreditExhausted(RuntimeError):
+    """נגמרו הקרדיטים ב-API (400 "credit balance is too low") — אין טעם בניסיון חוזר ואין טעם להמשיך לקרוא."""
+
+
+_CREDIT = {"out": False, "msg": "", "checked": False}  # דגל לכל התהליך: אחרי הכשל הראשון הקריאות הבאות נכשלות מיד
+
+
 def _post(payload, key):
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode(), headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -249,7 +258,12 @@ def _post(payload, key):
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:  # שומרים את גוף השגיאה — בלעדיו אי אפשר לדעת מה נכשל
-        raise RuntimeError(f"API {e.code}: {e.read().decode('utf-8', 'replace')[:400]}") from None
+        body = e.read().decode("utf-8", "replace")
+        if e.code == 400 and api_credit.NEEDLE in body.lower():
+            _CREDIT.update(out=True, msg=body[:300])
+            api_credit.mark_out(body[:300])
+            raise CreditExhausted(f"API 400: {body[:400]}") from None
+        raise RuntimeError(f"API {e.code}: {body[:400]}") from None
 
 
 def signed(v, d=2):
@@ -263,10 +277,16 @@ def market_open_us(now):
 
 def ask(payload, key):
     """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
+    if _CREDIT["out"]:
+        raise CreditExhausted("API 400: " + _CREDIT["msg"])
     payload = dict(payload, thinking={"type": "disabled"})
     for _ in range(3):
         try:
-            return _post(payload, key)
+            res = _post(payload, key)
+            _note_success()
+            return res
+        except CreditExhausted:
+            raise  # בלי ניסיון חוזר (לא בלי thinking ולא המתנה)
         except RuntimeError as e:
             msg = str(e)
             if "API 400" not in msg:
@@ -278,7 +298,15 @@ def ask(payload, key):
             for k in dropped:
                 payload.pop(k)
             print(f"retry without {dropped} after: {msg[:200]}", file=sys.stderr)
-    return _post(payload, key)
+    res = _post(payload, key)
+    _note_success()
+    return res
+
+
+def _note_success():
+    if not _CREDIT["checked"]:
+        _CREDIT["checked"] = True
+        api_credit.mark_ok()
 
 
 def parse_json(text):
@@ -605,7 +633,9 @@ def main():
     (ROOT / "data/brief_draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"source": log["source"], "attempts": log["attempts"]}, ensure_ascii=False))
 
-    if a.mode == "live":
+    if a.mode == "live" and _CREDIT["out"]:
+        print("live: נגמרו הקרדיטים — התדריך הקודם נשאר")
+    elif a.mode == "live":
         (ROOT / "content/site/brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
         meta = load("content/site/meta.json")
         meta.update({"MARKET_NOTE": note, "statusNote": status, "updated": F["today"]})

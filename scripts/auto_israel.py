@@ -398,13 +398,31 @@ def run(model, key, F, now, fake=None, fake_verify=None):
     return res, log
 
 
+def generated_today(rel, now):
+    """True אם הקובץ מכיל סקירה שנוצרה במודל (log.source == "model") בתאריך היום (Asia/Jerusalem) — אין סיבה לקרוא למודל שוב."""
+    try:
+        old = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        if (old.get("log") or {}).get("source") != "model" or not old.get("sections"):
+            return False
+        g = dt.datetime.fromisoformat(old["generated"])
+        g = g.replace(tzinfo=IL) if g.tzinfo is None else g.astimezone(IL)
+        return g.date() == now.astimezone(IL).date()
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="יצירה במודל גם אם כבר נוצרה סקירה היום")
     ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
     ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or "claude-sonnet-5-5")  # 10.12.2026: מודל חזק — Haiku טעה במספרים ובכיוונים והסקירה נפסלה
     a = ap.parse_args(argv)
     now = dt.datetime.now(IL)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    target = "data/israel_review.json" if a.mode == "live" else "data/israel_review_draft.json"
+    if key and not a.force and generated_today(target, now):  # פעם אחת ביום (שעון ישראל): הסקירה של היום נשארת, בלי קריאה ל-API
+        print("סקירת ישראל: כבר נוצרה היום במודל — לא נקרא ה-API (--force לעקיפה)")
+        return 0
     res, log = run(a.model, key, build_facts(now), now)
     if res is None:
         print("סקירת ישראל: אין מפתח — לא נכתב דבר")

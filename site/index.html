@@ -1551,7 +1551,7 @@ function rtHe(r) { if (!r) return ''; var k = String(r).toLowerCase().trim(); if
   return String(r).replace(/strong buy|market perform|sector perform|peer perform|equal weight|outperform|underperform|overweight|underweight|buy|hold|sell|neutral|reduce|accumulate/gi, function (w) { return RT_HE[w.toLowerCase()] || w; }).replace(/upgraded?/gi, 'שדרוג').replace(/\bfrom\b/gi, 'מ-'); }
 /* ציון אטרקטיביות (scripts/val_score.py) — מוסתר כשאין נתונים */
 function scItem(k) { var V = window.VAL && VAL.items && VAL.items[k], s = V && V.score; return s && okN(s.total) && s.rating ? s : null; }
-function scTone(r) { return r === 'אטרקטיבית' ? 'pos' : r === 'יקרה' ? 'neg' : 'mid'; }
+function scTone(r) { return r === 'אטרקטיבית' ? 'pos' : (r === 'פחות אטרקטיבית' || r === 'יקרה') ? 'neg' : 'mid'; }
 function scChip(k) { var s = scItem(k); return s ? ' <span class="pill sc-chip ' + scTone(s.rating) + '" title="ציון אטרקטיביות ' + s.total + ' מתוך 100">' + esc(s.rating) + '</span>' : ''; }
 function scCard(k) {
   var s = scItem(k); if (!s) return '';
