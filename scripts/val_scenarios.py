@@ -64,6 +64,8 @@ try:
 except Exception:  # noqa: BLE001
     WCFG = {"probs": [0.25, 0.5, 0.25], "house_max_age_days": 120, "weights": {"default": {"pe": 0.5, "fcf_dcf": 0.3, "eps_dcf": 0.15, "houses": 0.2}}}
 PROBS = WCFG.get("probs") or [0.25, 0.5, 0.25]
+COE_MIN = 0.08
+FCF_EPS_MAX = 2.5  # יחס מקסימלי בין בסיס התזרים לבסיס הרווח — מעבר לזה התזרים לא מייצג, מוותרים על fcf_dcf
 SBC_FALLBACK = 0.03  # אין נתון תגמול במניות — מנכים 3% מהתזרים כדילול
 LABEL = {"fcf_dcf": "היוון תזרים חופשי", "houses": "יעדי בתי ההשקעות", "eps_dcf": "היוון תזרים לפי תחזית הרווח", "pe": "מכפיל רווח צפוי מול המתחרות", "bank": "מכפיל הון מוצדק",
          "pb": "מכפיל הון מול המתחרות", "nav": "שווי נכסי נטו (EPRA)", "an": "טווח יעדי האנליסטים"}
@@ -307,6 +309,8 @@ def fcf_normalize(series, cyclical=False):
     w = [1.0] * len(xs) if cyclical else [0.5, 0.3, 0.2][:len(xs)]
     base = sum(a * b for a, b in zip(xs, w)) / sum(w)
     mean = sum(xs) / len(xs)
+    if not cyclical and len(xs) >= 2 and all(xs[i] >= xs[i + 1] for i in range(len(xs) - 1)):
+        return xs[0]  # תזרים עולה בעקביות — הממוצע המשוקלל מפגר אחרי הצמיחה; לוקחים את השנה האחרונה
     if len(xs) >= 2 and mean > 0:
         cv = statistics.pstdev(xs) / abs(mean)
         rising = all(xs[i] >= xs[i + 1] for i in range(len(xs) - 1))
@@ -335,7 +339,8 @@ def implied_growth(price_ps, c0, coe, tg, netcash_ps=0.0, lo=-0.5, hi=1.0):
             a = m
         else:
             b = m
-    return (a + b) / 2
+    g = (a + b) / 2
+    return None if g - lo < 0.002 or hi - g < 0.002 else g  # נצמד לגבול הפותר — לא אמין
 
 
 def expected(v, probs=None):
@@ -452,7 +457,9 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     p_src = f(info.get("currentPrice") or info.get("regularMarketPrice"))
     if cfg["src"].endswith(".TA") and info.get("currency") in ("ILA", "ILS") and p_src and p_src > site_px * 20:
         p_src /= 100  # אגורות
-    r = site_px / p_src if p_src else 1.0  # מטבע הדוחות/המקור → מטבע המסחר באתר (דואליות: ≈ שער הדולר)
+    if not p_src:
+        raise ValueError("אין מחיר מהמקור (כשל זמני בנתוני יאהו)")
+    r = site_px / p_src  # מטבע הדוחות/המקור → מטבע המסחר באתר (דואליות: ≈ שער הדולר)
     usd_tase = cfg["src"].endswith(".TA") and info.get("financialCurrency") == "USD"
     if usd_tase:
         r = usdils  # רווח בדולר, מחיר בשקלים
@@ -460,7 +467,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     rf = rf_us if rep_usd else rf_il
     erp = 0.045 if rep_usd else 0.055
     beta = 0.67 * min(max(f(info.get("beta")) or 1.0, 0.5), 2.0) + 0.33  # בטא מתוקנת (בלום) — נוטה ל-1
-    coe = rf + beta * erp
+    coe = max(rf + beta * erp, COE_MIN)  # רצפה — בטא נמוכה מאוד (NICE ~0.04) נותנת היוון נמוך מדי
     eps1, eps0 = trio_from(ee, "+1y"), est(ee, "0y", "avg")
     fe_, te_ = f(info.get("forwardEps")), f(info.get("trailingEps"))
     if not eps1 and ((fe_ and fe_ > 0) or (te_ and te_ > 0)) and model_of(cfg) not in ("growth",):
@@ -481,6 +488,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     else:
         g_real = g_eps if g_eps is not None else g_rev if g_rev is not None else 0.05
     g_real = min(max(g_real, 0.02), 0.30)
+    g_pre = g_real  # צמיחה צפויה לפני תקרת G_CAP — להשוואה מול הצמיחה שהמחיר מגלם
     g_real = min(g_real, G_CAP) if model_of(cfg) != "growth" else g_real
     gsc = [g_real * 0.8, g_real, g_real * 1.2]  # צמיחה עקבית לתרחיש (לא ×0.5 / ×1.4)
     res["g"] = [round(x, 3) for x in gsc]
@@ -507,7 +515,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
             c0 = e0 if e0 and e0 > 0 else eps1[1] / (1 + gsc[1])
             ig = implied_growth(site_px / r, c0 * 0.85, c3[1], min(TG, rf))
             res["implied_g"] = round(ig, 4) if ig is not None else None
-            res["g_base"] = round(gsc[1], 4)
+            res["g_base"] = round(g_pre, 4)
             res["impl_basis"] = "eps"
         pbs = [f(Y(p)[0].get("priceToBook")) for p in peers_for(t, cfg, CURATED)]
         q = q3([x for x in pbs if x and 0.2 < x < 6])
@@ -532,6 +540,11 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
             nc_ps = ((f(info.get("totalCash")) or 0) - (f(info.get("totalDebt")) or 0)) / sh if sh else 0.0
             e0 = est(ee, "0y", "avg")
             c0 = e0 if e0 and e0 > 0 else eps1[1] / (1 + gsc[1])
+            if base_fcf and eps1[1] > 0:
+                rr = eps1[1] / (base_fcf / sh * (1 + gsc[1]))
+                if rr > FCF_EPS_MAX or rr < 1 / FCF_EPS_MAX:
+                    res.setdefault("warn", []).append(f"בסיס התזרים החופשי רחוק פי {max(rr, 1 / rr):.1f} מבסיס הרווח — הוסר היוון התזרים")
+                    base_fcf = None
             if base_fcf:
                 M["fcf_dcf"] = fcf_dcf_scen(base_fcf / sh, gsc, c3, tg, nc_ps, r)
                 SENS["fcf_dcf"] = {"base_ps": base_fcf / sh, "coe": coe, "tg": tg, "netcash_ps": nc_ps, "r": r}
@@ -544,7 +557,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
                 ig = implied_growth(site_px / r, c0 * conv, coe, tg)
                 res["impl_basis"] = "eps"
             res["implied_g"] = round(ig, 4) if ig is not None else None
-            res["g_base"] = round(gsc[1], 4)
+            res["g_base"] = round(gsc[1] if model == "cyclical" else g_pre, 4)
             res["coe"] = round(coe, 3)
             pes, pegs = [], []
             for p in peers_for(t, cfg, CURATED):
@@ -709,7 +722,9 @@ def main():
             try:
                 out[t] = company(t, cfg, market, src[t]["px"]["last"], rf_us, rf_il, fx)
             except Exception as e:  # noqa: BLE001
-                out[t] = {"t": t, "error": str(e)[:200]}
+                out[t] = prev.get(t) if prev.get(t, {}).get("scen") else {"t": t, "error": str(e)[:200]}  # כשל זמני — נשמר התרחיש הקודם
+                if out[t].get("scen"):
+                    warnings.append(f"{t}: {str(e)[:80]} — נשמר התרחיש הקודם")
     import datetime as dt
     out = gate_all(out, prev, warnings)
     ok = {t: v for t, v in out.items() if v.get("scen")}

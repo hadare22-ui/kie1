@@ -2058,7 +2058,8 @@ class FairValueStage2(unittest.TestCase):
         vs = self.vs
         cf = self._cf([120.0, 100.0, 80.0], [-20.0, -20.0, -20.0], [10.0, 10.0, 10.0])
         self.assertEqual(vs.fcf_series(cf), [90.0, 70.0, 50.0])  # תזרים − השקעות − תגמול במניות
-        self.assertAlmostEqual(vs.fcf_normalize([90.0, 70.0, 50.0]), 0.5 * 90 + 0.3 * 70 + 0.2 * 50)  # עולה בעקביות — לא תנודתי
+        self.assertEqual(vs.fcf_normalize([90.0, 70.0, 50.0]), 90.0)  # עולה בעקביות — השנה האחרונה
+        self.assertAlmostEqual(vs.fcf_normalize([60.0, 70.0, 50.0]), 0.5 * 60 + 0.3 * 70 + 0.2 * 50)  # יציב — ממוצע משוקלל
         nosbc = vs.fcf_series(self._cf([100.0], [-20.0]))
         self.assertAlmostEqual(nosbc[0], 80.0 * (1 - vs.SBC_FALLBACK))  # אין נתון תגמול → דילול
         self.assertIsNone(vs.fcf_normalize([-5.0, 40.0, 50.0]))  # שנה אחרונה שלילית — מדלגים
@@ -2078,6 +2079,7 @@ class FairValueStage2(unittest.TestCase):
             px = vs.dcf_ps(10.0 * (1 + g), g, 0.09, tg=0.025) + 4.0
             self.assertAlmostEqual(vs.implied_growth(px, 10.0, 0.09, 0.025, 4.0), g, places=4)
         self.assertIsNone(vs.implied_growth(1e9, 10.0, 0.09, 0.025))  # מחוץ לטווח
+        self.assertIsNone(vs.implied_growth(vs.dcf_ps(10.0 * 1.9995, 0.9995, 0.09, tg=0.025), 10.0, 0.09, 0.025))  # נצמד לגבול העליון — מוסתר
         self.assertIsNone(vs.implied_growth(100, -3.0, 0.09, 0.025))  # בסיס לא חיובי
         self.assertIsNone(vs.implied_growth(5.0, 10.0, 0.09, 0.025, netcash_ps=9.0))  # מזומן נטו מעל המחיר
 
