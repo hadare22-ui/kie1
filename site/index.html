@@ -1275,7 +1275,7 @@ function lqCell(kind, k, f) { /* [טקסט, מחלקת צבע] */
   if (f === 'when') return [lqWhen(q), q.live ? 'live' : ''];
   if (f === 'd1') return [fmtP(px.d1, 2), cls(px.d1)];
   if (f === 'fh') { var fh = w && okN(w[1]) ? pct(px.last, w[1]) : null; return [fmtP(fh), cls(fh)]; }
-  if (f === 'val') { var V = valItem(k), up = V ? pct(V.fair[1], px.last) : null; return [fmtP(up), cls(up)]; } /* מרווח מהשווי ההוגן (בסיס) — חי */
+  if (f === 'val') { var V = valItem(k), up = V && okN(V.fair) ? pct(V.fair, px.last) : null; return [fmtP(up), cls(up)]; } /* מרווח מהשווי ההוגן (בסיס) — חי */
   var r = lqR(px, f); return [fmtP(r), cls(r)];
 }
 function LQ(kind, k, f, tag) { var c = lqCell(kind, k, f); return '<' + (tag || 'span') + ' class="num lq ' + c[1] + '" data-lq="' + kind + ':' + k + ':' + f + '">' + c[0] + '</' + (tag || 'span') + '>'; }
@@ -1492,7 +1492,7 @@ function ilMarket(c, k) {
   return '<p>' + x + ' <span class="note">(יאהו פייננס)</span></p>' + dl;
 }
 /* הערכת שווי — data/valuation.json (scripts/valuation.py: חישוב בקוד מקלט עם מקורות, content/val). המרווח מהשווי מתעדכן עם המחיר החי. */
-function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && !V.scen && V.fair) V.scen = V.fair;
+function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && Array.isArray(V.fair)) { if (!V.scen) V.scen = V.fair; V.fair = V.fair[1]; } /* קובץ בפורמט הקודם */
   if (V && V.cons && !(V.cons.low && V.cons.high) && !V.cons.usd) { var T = ((V.ai || {}).notes || []).map(function (n) { return n.target; }).filter(okN); if (T.length >= 2) { V.cons.low = Math.min.apply(null, T); V.cons.high = Math.max.apply(null, T); V.cons.named = 1; } } /* טווח מיעדי הבתים המזוהים */ /* קובץ בפורמט הקודם */ return V && V.scen && V.scen.length === 3 && okN(V.scen[1]) && V.methods ? V : null; }
 function valPx(V, k) { if (V.market === 'us') { var c = (typeof CH !== 'undefined' && CH.px && CH.px[k]); return c && okN(c.last) ? c.last : V.price; } var q = lqQ('il', k); return q ? q.px.last : V.price; }
 function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנו מול יעדי בתי ההשקעות והמחיר */
@@ -1516,6 +1516,27 @@ function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנ
     '<span class="vx-pl" style="left:' + x(px) + '%"><bdi>מחיר ' + f(px) + ' ' + sy + '</bdi></span></div></div></div>' +
     (!usd && notes.length ? '<p class="note">נקודה = יעד של בית השקעות (מעבר עם העכבר מציג שם ותאריך).</p>' : '');
 }
+function valFairBlock(V, px, f) { /* שווי הוגן ל-12 חודשים, פוטנציאל, ומה שהמחיר מגלם */
+  if (!okN(V.fair)) return '';
+  var u = pct(V.fair, px), h = '<div class="grid g3"><div class="kpi"><span class="k">שווי הוגן ל-12 חודשים</span><span class="v">' + f(V.fair) + '</span><span class="n">ממוצע משוקלל של התרחישים</span></div>' +
+    '<div class="kpi"><span class="k">פוטנציאל</span><span class="v"><span class="num ' + cls(u) + '">' + fmtP(u) + '</span></span><span class="n">לעומת המחיר ' + f(px) + '</span></div>';
+  if (okN(V.implied_g) && okN(V.g_base)) {
+    var ig = V.implied_g * 100;
+    h += '<div class="kpi"><span class="k">צמיחה שהמחיר מגלם</span><span class="v"><span class="num">' + N(ig.toFixed(1) + '%') + '</span></span><span class="n">בשנה, מול תחזית של ' + N((V.g_base * 100).toFixed(1) + '%') + '</span></div>';
+  }
+  h += '</div>';
+  if (okN(V.implied_g) && okN(V.g_base)) h += '<p>המחיר מגלם ' + (V.implied_g < 0 ? 'ירידה' : 'צמיחה') + ' של ' + N(Math.abs(V.implied_g * 100).toFixed(1) + '%') + ' בשנה, מול תחזית של ' + N((V.g_base * 100).toFixed(1) + '%') + '.</p>';
+  return '<div class="panel"><h3>שווי הוגן</h3>' + h + '</div>';
+}
+function valSens(S, f) { /* טבלת רגישות 3×3 */
+  if (!S || !S.v || S.v.length !== 3 || !S.cols || S.cols.length !== 3 || !S.rows || S.rows.length !== 3) return '';
+  var mult = S.ck === 'mult', ok = S.v.every(function (r) { return r.length === 3 && r.every(okN); });
+  if (!ok) return '';
+  return '<div class="panel"><h3>רגישות השווי להנחות</h3><div class="tbl-wrap"><table class="vgrid"><thead><tr><th>צמיחה ↓ · ' + (mult ? 'מכפיל רווח →' : 'שיעור היוון →') + '</th>' +
+    S.cols.map(function (c) { return '<th class="num">' + N(mult ? '×' + c : c + '%') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    S.v.map(function (r, i) { return '<tr><td class="num"><b>' + N(S.rows[i] + '%') + '</b></td>' + r.map(function (v, j) { var c = i === 1 && j === 1; return '<td class="num">' + (c ? '<b>' : '') + f(v) + (c ? '</b>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</tbody></table></div><p class="note">שווי למניה אם הצמיחה השנתית והמכפיל (או שיעור ההיוון) שונים מההנחה. האמצע = ההנחה שלנו.</p></div>';
+}
 function valGrid(g) {
   return '<div class="tbl-wrap"><table class="vgrid"><thead><tr><th>' + esc(g.rlabel) + ' ↓ · ' + esc(g.clabel) + ' →</th>' + g.cols.map(function (c) { return '<th class="num">' + c + '%</th>'; }).join('') + '</tr></thead><tbody>' +
     g.v.map(function (r, i) { return '<tr><td class="num"><b>' + g.rows[i] + '%</b></td>' + r.map(function (v) { return '<td class="num">' + N(v.toFixed(1)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
@@ -1528,9 +1549,9 @@ function valBlockIL(k) {
   var sy = V.sym || '₪', px = valPx(V, k), A = V.ai || {}, H = A.he || {}, C = V.cons, up = function (v) { return pct(v, px); };
   var f = function (v) { return N((v < 20 ? v.toFixed(2) : v.toFixed(v < 1000 ? 1 : 0)) + ' ' + sy); };
   var card = function (i, name, tone, txt) { var u = up(V.scen[i]); return '<div class="panel sc sc-' + tone + '"><div class="sc-h"><span class="pill ' + tone + '">' + name + '</span><b class="num">' + f(V.scen[i]) + '</b><span class="num ' + cls(u) + '">' + fmtP(u) + '</span></div>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</div>'; };
-  var out = '<div class="panel"><h3>התרחישים שלנו מול יעדי האנליסטים</h3>' + valField(V, k) + '</div><div class="grid g3 scg">' + card(0, 'פסימי', 'neg', H.pess) + card(1, 'ריאלי', 'acc', H.base) + card(2, 'אופטימי', 'pos', H.opt) + '</div>' +
-    '<p class="note">אחוז השינוי לעומת המחיר ' + (V.market === 'us' ? 'האחרון' : 'החי') + ' (' + f(px) + '). השווי מחושב בקוד מתחזיות הרווח של האנליסטים (נמוכה/ממוצעת/גבוהה) ומכפילי המתחרות; הנימוקים — מכתבות ומדוחות בתי ההשקעות.</p>';
-  out += valHow(V, f, sy);
+  var out = valFairBlock(V, px, f) + '<div class="panel"><h3>התרחישים שלנו מול יעדי האנליסטים</h3>' + valField(V, k) + '</div><div class="grid g3 scg">' + card(0, 'פסימי', 'neg', H.pess) + card(1, 'ריאלי', 'acc', H.base) + card(2, 'אופטימי', 'pos', H.opt) + '</div>' +
+    '<p class="note">אחוז השינוי לעומת המחיר ' + (V.market === 'us' ? 'האחרון' : 'החי') + ' (' + f(px) + '). הנימוקים — מכתבות ומדוחות בתי ההשקעות.</p>';
+  out += valSens(V.sens, f) + valHow(V, f, sy);
   if (C && C.avg) {
     var gap = pct(V.scen[1], C.avg);
     out += '<div class="panel"><h3>מה האנליסטים חושבים</h3><div class="grid g4">' +
@@ -1550,27 +1571,22 @@ function valBlockIL(k) {
   out += '<p class="note">אינו המלצת השקעה.' + (VAL.generated ? ' חושב ' + rDate(VAL.generated) + '.' : '') + '</p>';
   return out;
 }
-/* איך הגענו לשווי: נוסחה לכל תרחיש + השוואה למכפיל שהאנליסטים משלמים בפועל */
+/* איך הגענו לשווי — הסבר קצר בעברית פשוטה */
 function valHow(V, f, sy) {
-  var S = ['פסימי', 'ריאלי', 'אופטימי'], rows = '', txt = [], C = V.cons;
-  var pe = (V.methods || []).filter(function (m) { return m.kind === 'pe'; })[0], bk = (V.methods || []).filter(function (m) { return m.kind === 'bank'; })[0], an = (V.methods || []).filter(function (m) { return m.kind === 'an'; })[0];
-  if (pe && V.eps && V.pe_mult) {
-    rows = S.map(function (s, i) { return '<tr><td><b>' + s + '</b></td><td class="num">' + f(V.eps[i]) + '</td><td class="num">× ' + V.pe_mult[i] + '</td><td class="num"><b>' + f(pe.v[i]) + '</b></td></tr>'; }).join('');
-    rows = '<div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th class="num">רווח צפוי למניה (שנה הבאה)</th><th class="num">מכפיל רווח</th><th class="num">שווי למניה</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-    txt.push('הרווח הצפוי לשנה הבאה הוא תחזית האנליסטים: הנמוכה בתרחיש הפסימי, הממוצעת בריאלי והגבוהה באופטימי (יאהו פייננס).');
-    if (V.own_pe) txt.push('המכפיל בתרחיש הריאלי (' + V.pe_mult[1] + ') הוא אמצע הדרך בין המכפיל שהשוק נותן היום למניה (' + V.own_pe + ') לבין חציון המתחרות — כך אנחנו מכבדים את הסיכון שהשוק כבר רואה, בלי להתעלם ממה שמשלמים על חברות דומות.');
-    if (V.peers && V.peers.length) txt.push('המתחרות להשוואה: ' + V.peers.map(function (p) { return esc(p[0]) + ' (' + p[1] + ')'; }).join(', ') + '.');
-    if (C && C.avg && V.eps[1] > 0) { var im = C.avg / V.eps[1]; txt.push('<b>ההבדל המרכזי מול האנליסטים:</b> היעד הממוצע שלהם (' + f(C.avg) + ') שקול לכ-' + im.toFixed(1) + ' פעמים הרווח הצפוי, לעומת ' + V.pe_mult[1] + ' בתרחיש הריאלי שלנו. ' + (im > V.pe_mult[1] * 1.1 ? 'כלומר הם מוכנים לשלם יותר על כל דולר רווח — בדרך כלל כי הם מצפים לצמיחה מהירה גם אחרי השנה הבאה.' : im < V.pe_mult[1] * 0.9 ? 'כלומר הם מתמחרים סיכון גבוה יותר ממה שמשתקף במכפילי המתחרות.' : 'כלומר אנחנו מתמחרים בערך כמוהם; ההבדל בתחזית הרווח.')); }
-  } else if (bk && V.bvps && V.roe) {
-    rows = '<div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th class="num">תשואה צפויה על ההון</th><th class="num">מחיר ההון</th><th class="num">שווי למניה</th></tr></thead><tbody>' + S.map(function (s, i) { return '<tr><td><b>' + s + '</b></td><td class="num">' + (V.roe[i] * 100).toFixed(1) + '%</td><td class="num">' + (V.coe3 ? (V.coe3[i] * 100).toFixed(1) + '%' : '—') + '</td><td class="num"><b>' + f(bk.v[i]) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
-    txt.push('בבנק או בחברת ביטוח השווי נגזר מהיחס בין התשואה על ההון למחיר ההון: שווי = הון למניה (' + f(V.bvps) + ') × (תשואה − 2.5%) ÷ (מחיר הון − 2.5%). זו גם השיטה שבה בתי ההשקעות מעריכים בנקים (למשל BofA).');
-    txt.push('התשואה הצפויה = תחזית הרווח של האנליסטים לשנה הבאה חלקי ההון למניה.');
-  } else if (an) {
-    txt.push('לחברה אין רווח צפוי בשנה הקרובה, ולכן אין לה מכפיל רווח משמעותי. מכפיל מכירות בלבד נותן תוצאות קיצוניות כשההכנסות מכפילות את עצמן, ולכן התרחישים נשענים על טווח היעדים של בתי ההשקעות המזוהים: היעד הנמוך, הממוצע והגבוה.');
-  }
-  (V.methods || []).forEach(function (m) { if (m.kind === 'pb') txt.push('בדיקה מול מכפיל ההון של המתחרות: ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + ' (נכנס לממוצע).'); if (m.kind === 'eps_dcf') txt.push('בדיקה נוספת — היוון תזרים ל-10 שנים: ' + f(m.v[0]) + ' / ' + f(m.v[1]) + ' / ' + f(m.v[2]) + '. לא נכנס לממוצע כי הוא רגיש מאוד להנחות הצמיחה ולשיעור ההיוון.'); if (m.kind === 'nav') txt.push('שווי נכסי נטו (EPRA) לפי הדוח האחרון — השיטה המקובלת בנדל״ן מניב.'); });
-  if (!rows && !txt.length) return '';
-  return '<div class="panel"><h3>איך הגענו להערכה שלנו</h3>' + rows + '<ul class="prose">' + txt.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  var K = {}; (V.methods || []).forEach(function (m) { K[m.kind] = 1; });
+  var parts = [];
+  if (K.fcf_dcf) parts.push('היוון התזרים החופשי (תזרים מפעילות אחרי השקעות ותגמול במניות, ועוד המזומן נטו)');
+  else if (K.eps_dcf) parts.push('היוון הרווחים הצפויים');
+  if (K.pe) parts.push('מכפיל רווח מול חברות דומות');
+  if (K.bank || K.pb) parts.push('מכפיל הון מוצדק לפי התשואה על ההון');
+  if (K.nav) parts.push('שווי הנכסים נטו');
+  if (K.an) parts.push('טווח היעדים של בתי ההשקעות');
+  if (K.houses) parts.push('יעדי בתי ההשקעות');
+  if (!parts.length) return '';
+  var txt = ['השווי ההוגן ל-12 החודשים הקרובים הוא ממוצע משוקלל של כמה שיטות — ' + parts.join(', ') + ' — כשבכל שיטה התרחיש הריאלי נחשב כפול מהפסימי והאופטימי.'];
+  if (K.fcf_dcf || K.eps_dcf) txt.push('בהיוון אנחנו מניחים צמיחה לחמש שנים שמתמתנת בהדרגה לצמיחה ארוכת טווח, ומהוונים לפי רמת הסיכון של המניה.');
+  txt.push('המחיר שהשוק משלם היום מתורגם לצמיחה שהוא מגלם, ואפשר להשוות אותה לתחזית.');
+  return '<div class="panel"><h3>איך הגענו להערכה שלנו</h3><ul class="prose">' + txt.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
 }
 function rtTxt(r) { return String(r).replace(/Strong Buy/gi, 'קנייה חזקה').replace(/Buy/gi, 'קנייה').replace(/Hold/gi, 'החזקה').replace(/Strong Sell/gi, 'מכירה חזקה').replace(/Sell/gi, 'מכירה').replace(/\s*\([^)]*\)/g, ''); }
 function vIlFull(c, k, s, lnk, pxSec) {

@@ -2029,3 +2029,114 @@ class EarningsVsEstimates(unittest.TestCase):
         both = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [self.f("2025-07-01", "2025-09-30", 1)]}},
                                       "SalesRevenueNet": {"units": {"USD": [self.f("2025-07-01", "2025-09-30", 2)]}}}}}
         self.assertEqual(list(self.ce.pick_series(both, self.ce.REV_CONCEPTS, "USD").values()), [1])
+
+
+def _mean(x):
+    return sum(x) / len(x)
+
+
+def _median(x):
+    import statistics
+    return statistics.median(x)
+
+
+class FairValueStage2(unittest.TestCase):
+    """שלב 2: תזרים חופשי, שווי הוגן משוקלל, הצמיחה שהמחיר מגלם, בתי השקעות בישראל (בלי רשת)."""
+
+    def setUp(self):
+        self.vs = load_module("val_scenarios")
+
+    def _cf(self, ocf, capex, sbc=None):
+        import pandas as pd
+        cols = pd.to_datetime(["2026-06-30", "2025-06-30", "2024-06-30"][:len(ocf)])
+        d = {"Operating Cash Flow": ocf, "Capital Expenditure": capex}
+        if sbc is not None:
+            d["Stock Based Compensation"] = sbc
+        return pd.DataFrame(d, index=cols).T
+
+    def test_fcf_series_and_normalize(self):
+        vs = self.vs
+        cf = self._cf([120.0, 100.0, 80.0], [-20.0, -20.0, -20.0], [10.0, 10.0, 10.0])
+        self.assertEqual(vs.fcf_series(cf), [90.0, 70.0, 50.0])  # תזרים − השקעות − תגמול במניות
+        self.assertAlmostEqual(vs.fcf_normalize([90.0, 70.0, 50.0]), 0.5 * 90 + 0.3 * 70 + 0.2 * 50)  # עולה בעקביות — לא תנודתי
+        nosbc = vs.fcf_series(self._cf([100.0], [-20.0]))
+        self.assertAlmostEqual(nosbc[0], 80.0 * (1 - vs.SBC_FALLBACK))  # אין נתון תגמול → דילול
+        self.assertIsNone(vs.fcf_normalize([-5.0, 40.0, 50.0]))  # שנה אחרונה שלילית — מדלגים
+        self.assertIsNone(vs.fcf_normalize([]))
+        self.assertLessEqual(vs.fcf_normalize([100.0, 10.0, 90.0]), _mean([100.0, 10.0, 90.0]) + 1e-9)  # תנודתי — שמרני
+
+    def test_fcf_dcf_math(self):
+        vs = self.vs
+        v = vs.fcf_dcf_scen(10.0, [0.05, 0.06, 0.07], [0.10, 0.09, 0.08], 0.025, netcash_ps=5.0, r=2.0)
+        self.assertTrue(v[0] < v[1] < v[2])
+        self.assertAlmostEqual(v[1], (vs.dcf_ps(10.0 * 1.06, 0.06, 0.09, tg=0.025) + 5.0) * 2.0, places=6)
+        self.assertLess(vs.fcf_dcf_scen(10.0, [0.05] * 3, [0.1] * 3, 0.025, -3.0)[1], vs.fcf_dcf_scen(10.0, [0.05] * 3, [0.1] * 3, 0.025, 3.0)[1])
+
+    def test_reverse_dcf_roundtrip(self):
+        vs = self.vs
+        for g in (-0.05, 0.0, 0.08, 0.2):
+            px = vs.dcf_ps(10.0 * (1 + g), g, 0.09, tg=0.025) + 4.0
+            self.assertAlmostEqual(vs.implied_growth(px, 10.0, 0.09, 0.025, 4.0), g, places=4)
+        self.assertIsNone(vs.implied_growth(1e9, 10.0, 0.09, 0.025))  # מחוץ לטווח
+        self.assertIsNone(vs.implied_growth(100, -3.0, 0.09, 0.025))  # בסיס לא חיובי
+        self.assertIsNone(vs.implied_growth(5.0, 10.0, 0.09, 0.025, netcash_ps=9.0))  # מזומן נטו מעל המחיר
+
+    def test_blend_weights_and_reweight(self):
+        vs = self.vs
+        W = {"weights": {"default": {"pe": 0.5, "fcf_dcf": 0.3, "houses": 0.2}, "bank": {"bank": 0.4, "pb": 0.4, "houses": 0.2}}, "probs": [0.25, 0.5, 0.25]}
+        M = {"pe": [80, 100, 120], "fcf_dcf": [60, 90, 150], "houses": [100, 110, 120]}
+        scen, fair, w = vs.blend_methods(M, "dcf", W)
+        self.assertAlmostEqual(fair, 0.5 * 100 + 0.3 * (0.25 * 60 + 0.5 * 90 + 0.25 * 150) + 0.2 * 110, places=6)
+        self.assertAlmostEqual(fair, 0.25 * scen[0] + 0.5 * scen[1] + 0.25 * scen[2], places=6)
+        del M["houses"]  # חסר רכיב בתי השקעות → המשקלים מנורמלים
+        scen, fair, w = vs.blend_methods(M, "dcf", W)
+        self.assertAlmostEqual(w["pe"], 0.5 / 0.8)
+        self.assertAlmostEqual(sum(w.values()), 1.0)
+        _, _, wb = vs.blend_methods({"bank": [1, 2, 3], "pb": [1, 2, 3], "houses": [1, 2, 3]}, "bank", W)
+        self.assertAlmostEqual(wb["bank"] + wb["pb"], 0.8)
+        self.assertIsNone(vs.blend_methods({"zzz": [1, 2, 3]}, "dcf", W))
+        for m in ("default", "cyclical", "bank", "insurer", "growth", "nav"):  # הקובץ האמיתי
+            self.assertTrue(vs.weights_for(m))
+
+    def test_houses_il_currency_agorot_age_outliers(self):
+        vs = self.vs
+        import datetime as dt
+        today = dt.date(2026, 12, 10)
+        N = lambda t, d, usd=None: {"target": t, "date": d, **({"usd": True} if usd else {})}  # noqa: E731
+        # סימול בארה״ב (דולר) לחברה שנסחרת בשקלים: כל היעדים בדולר × 3.3; יעד ישן ויעד חריג מסוננים; כפילות לא נספרת פעמיים
+        notes = [N(50, "01.12.2026"), N(50.0, "01.12.2026"), N(56, "02.12.2026"), N(54, "17.11.2026"), N(40, "01.01.2026"), N(900, "05.12.2026")]
+        h = vs.houses_component(notes, {"avg": 51.5 * 3.3}, 126.0, today, "il", False, 3.3, fx_us=3.3)
+        self.assertAlmostEqual(h[1], 54 * 3.3, places=6)  # חציון של 50,56,54
+        self.assertAlmostEqual(h[1] - h[0], h[2] - h[1], places=9)  # סימטרי — התוחלת = החציון
+        # סימול בת״א: יעד באגורות (÷100), יעד עם usd=True (× שער דולר)
+        notes = [N(9050, "20.11.2026"), N(88.0, "19.11.2026"), N(27.0, "18.11.2026", usd=True)]
+        h = vs.houses_component(notes, None, 73.0, today, "il", True, 3.3, fx_us=1.0)
+        self.assertAlmostEqual(h[1], _median([90.5, 88.0, 27.0 * 3.3]), places=6)
+        # אין יעד מ-120 הימים האחרונים ואין קונצנזוס טרי → None (המשקלים מנורמלים)
+        self.assertIsNone(vs.houses_component([N(90.5, "20.04.2026")], None, 73.0, today, "il", True, 3.3))
+        self.assertIsNone(vs.houses_component([N(90.5, "20.04.2026")], {"avg": 90, "date": "01.01.2026"}, 73.0, today, "il", True, 3.3))
+        # ארה״ב: קונצנזוס קודם; יעד יחיד ±10%
+        us = vs.houses_component([N(300, "01.12.2026")], {"avg": 250, "low": 200, "high": 400, "date": "05.12.2026"}, 200.0, today, "us", False, 3.3, prefer_cons=True)
+        self.assertEqual(us[1], 250)
+        one = vs.houses_component([N(145, "01.12.2026")], None, 141.6, today, "il", True, 3.3)
+        self.assertAlmostEqual(one[0], 145 * 0.9)
+
+    def test_sens_grid_center_equals_base(self):
+        vs = self.vs
+        g = vs.sens_grid("fcf_dcf", 0.08, {"base_ps": 10.0, "coe": 0.09, "tg": 0.025, "netcash_ps": 2.0, "r": 1.0})
+        self.assertAlmostEqual(g["v"][1][1], vs.fcf_dcf_scen(10.0, [0.08] * 3, [0.09] * 3, 0.025, 2.0, 1.0)[1], places=1)
+        self.assertTrue(g["v"][0][2] < g["v"][1][1] < g["v"][2][0])  # צמיחה גבוהה והיוון נמוך → שווי גבוה
+        p = vs.sens_grid("pe", 0.1, {"eps": 5.0, "mult": 20.0, "r": 1.0})
+        self.assertAlmostEqual(p["v"][1][1], 100.0)
+        self.assertEqual(p["cols"], [17.0, 20.0, 23.0])
+        b = vs.sens_grid("bank", 0.05, {"bv": 50.0, "roe": 0.15, "coe": 0.10})
+        self.assertAlmostEqual(b["v"][1][1], 50 * (0.15 - 0.025) / (0.10 - 0.025), places=1)
+        self.assertIsNone(vs.sens_grid("an", 0.1, {}))
+
+    def test_fcf_currency_guard(self):
+        vs = self.vs
+        self.assertTrue(vs.fcf_ccy_ok("USD", "USD"))
+        self.assertTrue(vs.fcf_ccy_ok("ILA", "ILS"))
+        self.assertTrue(vs.fcf_ccy_ok("ILA", "USD"))  # דוחות בדולר, מחיר בשקלים — לפי שער הדולר
+        self.assertTrue(vs.fcf_ccy_ok("USD", None))
+        self.assertFalse(vs.fcf_ccy_ok("USD", "TWD"))  # מטבע שלישי — אין המרה אמינה
