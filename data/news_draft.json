@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T09:24+02:00",
+  "generated": "2026-12-10T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2848,
+    "input_tokens": 1381,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4726,
+    "output_tokens": 1787,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2084,
+    "input_tokens": 27381,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2969,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 26734,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2287,
+    "output_tokens": 3066,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,11 +36,9 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: רובינהוד זינקה בכ-7% על רקע מסחר שנמשך כ-23 שעות ['23', '23']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items": 361,
+  "items": 359,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -66,40 +48,80 @@
    "HARL": 3,
    "PHOE": 1,
    "CLIS": 6,
-   "MGDL": 5,
+   "MGDL": 4,
    "TASE": 2,
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 2
+   "NWMD": 3
   },
-  "main_items": 5,
+  "main_items": 7,
   "pruned": []
  },
  "main": [
+  {
+   "cat": "אנרגיה",
+   "d": "10.12.2026",
+   "eff": {
+    "CEG": "±"
+   },
+   "impact": "קונסטליישן אנרג׳י (CEG) — המינוי מסמן שינוי בהנהלה התפעולית של אחת מחברות האנרגיה המובילות בתיק.",
+   "k": 2026121070,
+   "macro": "מינויים בהנהלה של חברות תשתית אנרגיה מגיעים בתקופה שבה ביקוש מרכזי הנתונים לחשמל ממשיך לעמוד במרכז תשומת הלב של השוק.",
+   "src": "Investing.com",
+   "sum": "קונסטליישן אנרג׳י הודיעה על מינוי דניאל אגרס לנשיא ולמנהל התפעול של החברה. המניה עלתה ב-0.92% ביום המסחר האחרון.",
+   "t": [
+    "CEG"
+   ],
+   "title": "קונסטליישן אנרג׳י ממנה את דניאל אגרס לנשיא ומנהל תפעול",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5jaS0zOHp6aGpoSm5sX2NibzA4SmFYOVVKdDhFODMxSnQ1QTNXTGdibnROMkwwQUQ3UUN0TEFPZjlfZG80YmJnTUZTOVl0WTRCMUtHbzc0dVJvNzk0MnNXeWp1NkpONVg2YUNBeE9hRXQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "10.12.2026",
+   "eff": {
+    "NBIS": "±",
+    "MSFT": "±"
+   },
+   "impact": "נביוס (NBIS) — התנודתיות החדה מעידה על מחלוקת בשוק לגבי עתיד הביקוש לתשתיות ענן ייעודיות ל-AI.",
+   "k": 2026121071,
+   "macro": "הדיון על קצב בניית תשתיות ה-AI מתחדד, בזמן שההיפרסקיילרים ממשיכים להשקיע בהיקפים גדולים.",
+   "src": "TIKR.com",
+   "sum": "מניית נביוס ירדה בכ-7% במהלך השבוע, לאחר שאנליסטים של Bloomberg Intelligence טענו שכמעט כל התנאים שתמכו בפריחת תשתיות ה-AI נחלשו. במקביל, Canaccord הפיקה יעד מחיר של 190 דולר לנביוס, והמניה זינקה ב-8.19% ביום המסחר האחרון.",
+   "t": [
+    "NBIS",
+    "MSFT"
+   ],
+   "title": "נביוס צונחת ב-7% בשבוע, Bloomberg Intelligence מזהירה מהחלשות תנאי התמיכה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTkVENTF4ZW4tLXFVNF83amNXZElhZ1dEcThISE9kdHI1ZXRqNTh1aG5vQngxQktoYnZ5R3RUTmVuc3B4c0RYckpFOEJ4aTBMNFo0djQtZS1NRlFMYV9BazZHVEo0Rm13WVdKTVRIaTZSeExtLXlINVF1UVgtZkdkbHNFcGVkS3ZUT3F4TzBzbXRSbHFMTVZJTUFoMk5GcGhublB6NmRTcnpLUXdJNWxJY3NZWDFrMUpTRlduU3E2MjVWVEtwRkpQWnRjakw3OVNDTGc1S2Faa1FMbFlvcS1z?oc=5",
+   "auto": true
+  },
   {
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
     "AVGO": "+",
-    "TSM": "+",
-    "MRVL": "+"
+    "NVDA": "±",
+    "MRVL": "±"
    },
-   "impact": "ברודקום (AVGO) נהנית ישירות מביקוש הבינה המלאכותית, ובעקיפין גם TSM ו-MRVL כחלק משרשרת שבבי ה-AI.",
-   "k": 2026121065,
-   "macro": "הביקוש לתשתיות AI ממשיך להניע את מגזר השבבים, גם כשחלק מהשוק מתייחס בספקנות להוצאות ההון של ספקי הענן.",
-   "src": "Investing.com",
-   "sum": "ברודקום דיווחה על תחזית פיננסית חזקה מהצפוי, שמונעת מצמיחה בשבבי הבינה המלאכותית. המניה עלתה ב-1.39% ל-316.37 דולר.",
+   "impact": "ברודקום (AVGO) — הדוח מחזק את התזה של צמיחת שבבי ה-AI, אך מעלה שאלות לגבי יכולת האספקה.",
+   "k": 2026121072,
+   "macro": "השוק בוחן בספקנות גוברת את הוצאות התשתית של ענקיות הטכנולוגיה, ולכן כל דוח של ספק מרכזי נבחן מקרוב.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום דיווחה על הכנסות ורווחים מעל התחזיות ברבעון, ואנליסטים משבחים את הדוח. החברה מכוונת להכפלת הכנסות ה-AI, בעוד השאלה המרכזית היא האם האספקה תעמוד בקצב. המניה עלתה ב-1.39% ביום המסחר האחרון.",
    "t": [
     "AVGO",
-    "TSM",
+    "NVDA",
     "MRVL"
    ],
-   "title": "ברודקום מעקפת את התחזיות בזכות ביקוש לשבבי AI",
+   "title": "ברודקום מעקפת תחזיות ומתמקדת בהכפלת הכנסות ה-AI",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBnV1V5TUIwc1Y3ZFp5N2JueG9ReDdacWVteDdSdWhEWW5SbDlVLVZFbXJ5TFFiTzk4YkN3X3ZYNGtDN0w4ZllaQXpLQ3dWUGtFMGxNNEJIUVFXTEppNEgxU3V2RW4xeWhmS0FIVkFSQ28?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ20xckV0ajFGNTlwV2FSb2s4Sk40YzF6VDhkOVZwVWhkRUZUbV9CMnJENk56cHdvd2xsNlE5RVJKdjJXZUtfUlVmZGlweWNuZlRNTWhpblhVSVQxcmlMUzI4enZTRHJidkFRSEdGNW1HZlRVRC0ydmdpYWVjS2dsSFlhZVpHMV9XYlB3ZHpKVUg4WXpPWTZ6MmMtcXlZblYxREE?oc=5",
    "auto": true
   },
   {
@@ -107,85 +129,91 @@
    "d": "10.12.2026",
    "eff": {
     "MU": "+",
-    "SNDK": "+",
-    "000660": "+"
+    "SNDK": "±",
+    "000660": "±"
    },
-   "impact": "מיקרון (MU) ו-SNDK נהנות מהתאוששות במניות הזיכרון ומהתמיכה שבהחזרת הון. 000660 (SK Hynix) עלתה בכ-4.73% במגמה דומה.",
-   "k": 2026121066,
-   "macro": "מניות הזיכרון חזרו לתנודתיות גבוהה לאחר ירידות קודמות, והשאלה מי יוביל את מחזור ה-DRAM נשארת פתוחה.",
+   "impact": "מיקרון (MU) ומניות זיכרון אחרות בתיק כמו סנדיסק (SNDK) ו-SK Hynix (000660) — הרכישה החוזרת תומכת במניה, בעוד הירידה בדירוג משקפת חשש מהאטה במחירי הזיכרון.",
+   "k": 2026121073,
+   "macro": "מניות הזיכרון נעות בין ביקוש חזק ממרכזי נתונים לבין חשש מעודף היצע, ורמת התנודתיות בסקטור נותרת גבוהה.",
    "src": "Yahoo Finance",
-   "sum": "מיקרון טכנולוגיה זינקה בכ-11% ל-739.08 דולר, לאחר שדווח כי היא מתחילה לרכוש חזרה מניות בהיקף של עד 35 מיליארד דולר. באותו יום, SanDisk עלתה בכ-4.26%.",
+   "sum": "מיקרון הודיעה על תוכנית לרכישה חוזרת של מניות בהיקף של עד 35 מיליארד דולר, והמניה זינקה ב-11.11% ביום המסחר האחרון. במקביל, Bernstein ו-SocGen הורידו את דירוג החברה על רקע תחזית DRAM מוחלשת.",
    "t": [
     "MU",
     "SNDK",
     "000660"
    ],
-   "title": "מיקרון זינקה בכ-11% לאחר הודעה על רכישה חוזרת של מניות",
+   "title": "מניית מיקרון זינקה בכ-11% לאחר הודעה על רכישה חוזרת של מניות",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMnA4WVJPcmFIdjl2dW1wMjE5TnRmdUg2NnAyYmVjYjdUV1k0YzBVbVhTR3lwVVEwWVlyc3lka29pa2JORW9NVTlQbjNrc2s1aHdxVFZGcHNBSjlPckVDS0pCMHpRZXZZZ25taVRRMTdnWGxubHROS0N1YmVMVEt4RkNlOWo4Rkg2ZGtnTDk2V0NtNGhlU2JncWkyZThudw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "10.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "CoreWeave (CRWV) נהנית מהמלצת האנליסטים ומתמיכה במימון, בזמן ש-NBIS עלתה אף היא בכ-8.19% ל-100.11 דולר.",
-   "k": 2026121067,
-   "macro": "חברות הניאו-ענן נסחרות בתנודתיות גבוהה, והשאלה על קצב ההשקעות בתשתיות AI נשארת מרכזית.",
-   "src": "TIKR.com",
-   "sum": "CoreWeave עלתה ב-4.61% ל-46.94 דולר לאחר ש-Canaccord פתחה בהמלצת קנייה, וגם לאחר דיווחים על גיוס מימון של 3 מיליארד דולר.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave עולה לאחר המלצת קנייה מ-Canaccord וגיוס הון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdGRTQ3pjelNSTFVDYWxUY3FicHdaVzEtLU9rMXBtQnA0RzJIeTVpb1I3T1IyYUdIY3UwQUJoampGUXl3N05rNE1aa3dFR1lJME5mOWpUWU1uVDc1MXpnRXZFeDNOSFJmbGUwWWEzdmJMZzVjay1ydGQ1V1FJT3FxVE9UOTByR09QaFlZWGNGb1N2T3RxLUNaQmwwRldORnZPQzNBYXZmSWJOb05KMVJ3NlNvUE83bTA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תשתיות",
-   "d": "10.12.2026",
-   "eff": {
-    "VRT": "±",
-    "CEG": "±",
-    "BE": "±"
-   },
-   "impact": "ורטיב (VRT) חשופה לתנודתיות בהוצאות ההון של מרכזי הנתונים. CEG ו-BE מושפעות באופן דומה מהנושא.",
-   "k": 2026121068,
-   "macro": "השוק בוחן האם הוצאות ה-AI של ספקי הענן הגדולים ימשיכו לצמוח או יתייצבו בשנים הקרובות.",
-   "src": "TIKR.com",
-   "sum": "ורטיב צנחה ב-12% במהלך השבוע על רקע חששות שההוצאות על תשתיות AI מתייצבות, אף שביום האחרון המניה עלתה ב-3.46% ל-185.03 דולר.",
-   "t": [
-    "VRT",
-    "CEG",
-    "BE"
-   ],
-   "title": "ורטיב צונחת ב-12% בשבוע על חששות מהוצאות AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHIwUFlqelVHOHI0ekRUUnpNQUZJdGVWX1BQLWt5dUFwa3pjVFF3dHVZLXdhVU5CMWlMeGFHV1JWT1hkTVlPV04taERIaXN5UTU2b19UZ3FnaENWSGk4NkJRM01wWGZtbHZqUXhqZGJHcUZYUVc5Y0h3OFYybHlvczMydVVmbXdGcHNjZnl3QWk2WFV5cElEVTlnNzFSVHlScmV0ZHJjdmJsXzc3M05SdXZB?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTVJiOFBUUGRDQTJvQlpBS0NtazNLczlQYlRGLXYwVFpzQWswbWUtVlJ0TnJsYzJsX2ptOXVyRkpXQWlCOTBkN2dybU1sSEhGcmtya1YzWDV1YkJiOWM1WHYtSC1fbW85ZGZFV1BJWmpSRDdabEVwbE0yb3FLZEl0cDZybkNqOFk2WERzZXRIc19ZcVVWRC1LTQ?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "10.12.2026",
    "eff": {
-    "QCOM": "-"
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±"
    },
-   "impact": "קוואלקום (QCOM) חשופה לירידה בשוק הטלפונים, ובמקביל מנסה לפתח הכנסות ממגזרי הרכב והבינה המלאכותית על המכשיר.",
-   "k": 2026121069,
-   "macro": "שוק המכשירים הניידים נמצא במגמה חלשה, והמעבר למגזרים חדשים נדרש כדי לקזז את הירידה.",
-   "src": "Yahoo Finance",
-   "sum": "קוואלקום דיווחה על ירידה של 26% בהכנסות מטלפונים, וצפויה להמשיך בירידה ב-2027. המניה עלתה ב-2.72% ל-160.97 דולר.",
+   "impact": "אנבידיה (NVDA) — הקיצוץ מגיע לצד לחץ משפטי ורגולטורי הולך וגובר, והשוק עוקב אחר השפעתו על אמון המשקיעים.",
+   "k": 2026121074,
+   "macro": "בקרות הייצוא של ארה״ב לסין ממשיכות להציף את תעשיית השבבים, ומשפיעות על שרשראות האספקה ועל הוצאות ההון של היצרנים.",
+   "src": "גלובס",
+   "sum": "אנבידיה הודיעה על קיצוץ דרסטי בשכרו של המנכ״ל ג׳נסן הואנג לדולר אחד בשנה, ולפי הדיווחים הוא ויתר על עד 189 מיליון דולר בעת התפטרותו מתפקיד מסוים. במקביל, החברה קיבלה מועד הגשה חדש לדוחותיה לאחר בקשה לטיפול בהשלכות הפרשה.",
    "t": [
-    "QCOM"
+    "NVDA",
+    "AVGO",
+    "TSM"
    ],
-   "title": "הכנסות הטלפונים של קוואלקום ירדו ב-26%",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS3VYQTd3cFFlMUR3R2hHMDhCN1pVSmxuWTVlUS1FWXZzdzJmUk1vZm5ldXo1bTdScWo4aFBOYW44cDJwOW95XzQ5b2NYSnlSZWlYQVdUejZacmNEM3U4cXozTUJ1UnhtSEc1X09LYmpob2ttTkVaVzVGRmdMWkNTWFBOVlBBV0pKNENTZFgxWFNHZ1pFdUlBS1J4QmpFQQ?oc=5",
+   "title": "אנבידיה מורידה את שכרו של ג׳נסן הואנג ל-1 דולר בזמן שמתרבים ההליכים המשפטיים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QNndaRXRWSXNVel9QSEFuUnM2SEE3UWRRUWt2YWRnNi1OWWt6Q2paSjJlR1pCT0pGbGVPbnNnUDUwVGRob1QtQ1ZhZkdxVXF0ZG02VG1qN0tUSXg2aHRpOHRWZHlBZjV5?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "10.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "000660": "-",
+    "MU": "±"
+   },
+   "impact": "סנדיסק (SNDK) ו-SK Hynix (000660) — אם הטכנולוגיה תתקבל בשוק, היא עשויה להציב אתגר לשחקנים המבוססים בתחום ה-HBM.",
+   "k": 2026121075,
+   "macro": "הדרישה לזיכרון להסקה הופכת לנושא מרכזי, בעוד שוק ה-DRAM נע בין מחירים גבוהים לחשש מעודף היצע.",
+   "src": "TIKR.com",
+   "sum": "מנכ״ל Sandisk הציג זיכרון חדש להסקת מסקנות (inference) שלטענתו מציע צפיפות גבוהה פי 10 מ-HBM. מניית סנדיסק עלתה ב-4.26% ביום המסחר האחרון.",
+   "t": [
+    "SNDK",
+    "000660",
+    "MU"
+   ],
+   "title": "מנכ״ל Sandisk מציג זיכרון הסקה עם צפיפות גבוהה פי 10 מ-HBM",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVWpMaFFnVlpoN0lMWi1HUWwzSUVRS1J3VXpPNTl0T2xNUUREOVdQM0Z0Y1czVnVmMXpSWC1kUnYxN3JZZm1yVjdOT0FzeVZsc0tnUkdaZTk2dDVvTTVHTFkwczhyblRiemh1OGJiOWVrc2lzQmZxQ3hvRzNlNVVWbE5SUWIzUURkcFlMd2NqZEd5MDE4bms3aXUtcHZtZFNxMlVvNU1jRElBVDVHY1h4NEl1c1lZRGptYkdNYnVFTGlSWU9vM1JZ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "10.12.2026",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±",
+    "000660": "±"
+   },
+   "impact": "מיקרון (MU), סנדיסק (SNDK) ו-SK Hynix (000660) — המניות נעות יחד ומושפעות מאותם גורמים.",
+   "k": 2026121076,
+   "macro": "תנודתיות גבוהה במניות הזיכרון משקפת מתח בין ביקוש חזק לחשש מעודף היצע בטווח הבינוני.",
+   "src": "Investing.com",
+   "sum": "מניית מיקרון ירדה בחדות ביום מסחר מסוים, בזמן שמניות הזיכרון הובילו עליות וירידות לסירוגין לאחר אזהרות אנליסטים ודיווחים על מחירי DRAM. פרטים נוספים על הירידה דורשים בדיקה.",
+   "t": [
+    "MU",
+    "SNDK",
+    "000660"
+   ],
+   "title": "מדוע מניית מיקרון ירדה היום ומהן ההשלכות על מניות הזיכרון",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45YWdNcHNVQklpYmZJNFY1OW1sNnZDMlJNM3JBWTZoM3c3RXpKaXNxd25STlh5Qzc5cHNKdjFJd25oVG0zd19ZaUlRa1VUTzJnVGVGT3UxR0VkRWFoSFNUSU5MaXFwYnVGd2U2MHRBaG1YQVByd1NJ?oc=5",
    "auto": true
   }
  ]

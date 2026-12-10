@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "AVGO": "+",
+  "NVDA": "±",
+  "MRVL": "±"
+ },
+ "impact": "ברודקום (AVGO) — הדוח מחזק את התזה של צמיחת שבבי ה-AI, אך מעלה שאלות לגבי יכולת האספקה.",
+ "k": 2026121072,
+ "macro": "השוק בוחן בספקנות גוברת את הוצאות התשתית של ענקיות הטכנולוגיה, ולכן כל דוח של ספק מרכזי נבחן מקרוב.",
+ "src": "Yahoo Finance",
+ "sum": "ברודקום דיווחה על הכנסות ורווחים מעל התחזיות ברבעון, ואנליסטים משבחים את הדוח. החברה מכוונת להכפלת הכנסות ה-AI, בעוד השאלה המרכזית היא האם האספקה תעמוד בקצב. המניה עלתה ב-1.39% ביום המסחר האחרון.",
+ "t": [
+  "AVGO",
+  "NVDA",
+  "MRVL"
+ ],
+ "title": "ברודקום מעקפת תחזיות ומתמקדת בהכפלת הכנסות ה-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ20xckV0ajFGNTlwV2FSb2s4Sk40YzF6VDhkOVZwVWhkRUZUbV9CMnJENk56cHdvd2xsNlE5RVJKdjJXZUtfUlVmZGlweWNuZlRNTWhpblhVSVQxcmlMUzI4enZTRHJidkFRSEdGNW1HZlRVRC0ydmdpYWVjS2dsSFlhZVpHMV9XYlB3ZHpKVUg4WXpPWTZ6MmMtcXlZblYxREE?oc=5",
+ "auto": true
+}

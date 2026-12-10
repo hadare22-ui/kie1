@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "MU": "±",
+  "SNDK": "±",
+  "000660": "±"
+ },
+ "impact": "מיקרון (MU), סנדיסק (SNDK) ו-SK Hynix (000660) — המניות נעות יחד ומושפעות מאותם גורמים.",
+ "k": 2026121076,
+ "macro": "תנודתיות גבוהה במניות הזיכרון משקפת מתח בין ביקוש חזק לחשש מעודף היצע בטווח הבינוני.",
+ "src": "Investing.com",
+ "sum": "מניית מיקרון ירדה בחדות ביום מסחר מסוים, בזמן שמניות הזיכרון הובילו עליות וירידות לסירוגין לאחר אזהרות אנליסטים ודיווחים על מחירי DRAM. פרטים נוספים על הירידה דורשים בדיקה.",
+ "t": [
+  "MU",
+  "SNDK",
+  "000660"
+ ],
+ "title": "מדוע מניית מיקרון ירדה היום ומהן ההשלכות על מניות הזיכרון",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45YWdNcHNVQklpYmZJNFY1OW1sNnZDMlJNM3JBWTZoM3c3RXpKaXNxd25STlh5Qzc5cHNKdjFJd25oVG0zd19ZaUlRa1VUTzJnVGVGT3UxR0VkRWFoSFNUSU5MaXFwYnVGd2U2MHRBaG1YQVByd1NJ?oc=5",
+ "auto": true
+}

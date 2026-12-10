@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "000660": "-",
+  "MU": "±"
+ },
+ "impact": "סנדיסק (SNDK) ו-SK Hynix (000660) — אם הטכנולוגיה תתקבל בשוק, היא עשויה להציב אתגר לשחקנים המבוססים בתחום ה-HBM.",
+ "k": 2026121075,
+ "macro": "הדרישה לזיכרון להסקה הופכת לנושא מרכזי, בעוד שוק ה-DRAM נע בין מחירים גבוהים לחשש מעודף היצע.",
+ "src": "TIKR.com",
+ "sum": "מנכ״ל Sandisk הציג זיכרון חדש להסקת מסקנות (inference) שלטענתו מציע צפיפות גבוהה פי 10 מ-HBM. מניית סנדיסק עלתה ב-4.26% ביום המסחר האחרון.",
+ "t": [
+  "SNDK",
+  "000660",
+  "MU"
+ ],
+ "title": "מנכ״ל Sandisk מציג זיכרון הסקה עם צפיפות גבוהה פי 10 מ-HBM",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVWpMaFFnVlpoN0lMWi1HUWwzSUVRS1J3VXpPNTl0T2xNUUREOVdQM0Z0Y1czVnVmMXpSWC1kUnYxN3JZZm1yVjdOT0FzeVZsc0tnUkdaZTk2dDVvTTVHTFkwczhyblRiemh1OGJiOWVrc2lzQmZxQ3hvRzNlNVVWbE5SUWIzUURkcFlMd2NqZEd5MDE4bms3aXUtcHZtZFNxMlVvNU1jRElBVDVHY1h4NEl1c1lZRGptYkdNYnVFTGlSWU9vM1JZ?oc=5",
+ "auto": true
+}
