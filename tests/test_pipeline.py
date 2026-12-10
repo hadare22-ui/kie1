@@ -1167,6 +1167,19 @@ class AutoIsrael(unittest.TestCase):
             res, _ = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
         self.assertEqual(res["sections"], [])
 
+    def test_recent_model_review_survives_failure_twice(self):
+        d = self.tmp_root()
+        gen = (self.NOW - dt.timedelta(hours=5)).isoformat(timespec="minutes")
+        old = dict(json.loads(json.dumps(self.good, ensure_ascii=False)), headline="ישנה", generated=gen, log={"source": "model"})
+        (d / "data/israel_review.json").write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+        bad = dict(json.loads(json.dumps(self.good, ensure_ascii=False)), headline="קצר")
+        with mock.patch.object(self.ai.B, "ROOT", d):
+            res, log = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
+            self.assertEqual((res["headline"], log["kept_from"]), ("ישנה", "model"))
+            (d / "data/israel_review.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+            res2, _ = self.ai.run("m", "k", self.F, self.NOW, fake=lambda: (bad, {}))
+        self.assertEqual(len(res2["sections"]), len(old["sections"]))
+
     def test_no_key_writes_nothing(self):
         d = self.tmp_root()
         with mock.patch.object(self.ai, "ROOT", d), mock.patch.object(self.ai.B, "ROOT", d), \

@@ -392,10 +392,29 @@ def run(model, key, F, now, fake=None, fake_verify=None):
     log["rejected"] = "; ".join(e for a in log["attempts"] for e in a["errors"])[:600]
     old = load("data/israel_review.json") or {}
     # הסקירה הקודמת נשארת רק אם היא עדיין עוברת את כל הבדיקות (כללים חדשים חלים גם עליה); אחרת — בלי סקירה
-    keep = old.get("sections") and not validate({"headline": old.get("headline", ""), "sections": old.get("sections")}, F)
+    # חריג (10.12): סקירה שנכתבה במודל ועברה את הבדיקות בשעת כתיבתה, לפני פחות מ-36 שעות, נשארת גם אם הנתונים זזו מאז —
+    # התאריך שלה מוצג באתר. בלי זה כל כשל זמני (קרדיט שנגמר) מחק את הסקירה התקינה של אותו יום.
+    keep = old.get("sections") and (not validate({"headline": old.get("headline", ""), "sections": old.get("sections")}, F)
+                                    or recent_model(old, now))
     res = dict(old) if keep else {"generated": None, "asof": None, "headline": "", "sections": [], "src": ""}
+    if keep:
+        ol = old.get("log") or {}
+        log["kept_from"] = ol.get("kept_from") or ol.get("source")
     res["log"] = log
     return res, log
+
+
+def recent_model(old, now, hours=36):
+    """True אם הסקירה נכתבה במודל (גם אם כבר נשמרה כ"קודמת") לפני פחות מ-36 שעות."""
+    try:
+        ol = old.get("log") or {}
+        if "model" not in (ol.get("source"), ol.get("kept_from")):
+            return False
+        g = dt.datetime.fromisoformat(old.get("generated") or "")
+        g = g.replace(tzinfo=IL) if g.tzinfo is None else g
+        return dt.timedelta(0) <= now - g <= dt.timedelta(hours=hours)
+    except (TypeError, ValueError):
+        return False
 
 
 def generated_today(rel, now):
