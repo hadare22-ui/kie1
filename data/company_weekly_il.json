@@ -20,7 +20,7 @@
   "MGDL": "מגדל ביטוח (MGDL) נסחרה ב-21.21 ₪ בסוף יום 09.12.2026, עם עלייה של 0.71% ביום, 7.40% בשבוע, 22.60% בחודש ו-37.20% מתחילת השנה. ביום המסחר האחרון פורסמו שתי ידיעות מרכזיות: מגדל תבטל את משוכת דמי ההצלחה בשלוש מקרנות הגידור שלה, שינוי שעשוי להשפיע על מבנה העמלות של הקרנות (ביזפורטל), וכן תישא בחלק מתשלום של 2.2 מיליון ₪ לביטוח הלאומי בגין רשלנות של עורך דין (ביזפורטל). מדד הניתוח של החברה מסווג את המניה כ\"חיובי בזהירות\" עם ציון 6.5. הדבר הבא לעקוב אחריו הוא השפעת שינוי דמי ההצלחה על מבנה העמלות של הקרנות, וכן הטיפול בחשיפה הכספית הנובעת מתשלום הביטוח הלאומי."
  },
  "errors": [
-  "MGDL: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJx5eZfd9vvdW8zgB4f\"}"
+  "MGDL: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtTQTKTSwPbnpspkqycp\"}"
  ],
- "retried": "2026-12-10T17:50+02:00"
+ "retried": "2026-12-10T19:40+02:00"
 }

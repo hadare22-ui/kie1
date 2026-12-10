@@ -5,16 +5,16 @@
  "sections": [],
  "src": "",
  "log": {
-  "generated": "2026-12-10T17:50+02:00",
+  "generated": "2026-12-10T19:40+02:00",
   "model": "claude-sonnet-5-5",
   "attempts": [
    {
     "errors": [
-     "RuntimeError: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJxaGGCN68ZxrmggEXP\"}"
+     "CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtTQmjVFiaBnszZ5bHKD\"}"
     ]
    }
   ],
   "source": "kept-previous",
-  "rejected": "RuntimeError: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtJxaGGCN68ZxrmggEXP\"}"
+  "rejected": "CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtTQmjVFiaBnszZ5bHKD\"}"
  }
 }
