@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-10T15:11+02:00",
+  "generated": "2026-12-10T15:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1718,
+    "input_tokens": 541,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2203,
+    "output_tokens": 186,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 537,
+    "input_tokens": 29227,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 197,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 29240,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2418,
+    "output_tokens": 2194,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,7 +38,7 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items": 359,
+  "items": 364,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
@@ -71,113 +55,29 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 0
+   "NWMD": 3
   },
-  "main_items": 5,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "אנרגיה",
    "d": "10.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "±"
+    "CEG": "±"
    },
-   "impact": "נביוס (NBIS) נהנית מהמלצת האנליסטים החיובית ומתאוששת מהירידות האחרונות, בעוד קורוויב (CRWV) ונביוס ממשיכות להיות רגישות לחששות מימון של חברות הניאו-ענן.",
-   "k": 2026121119,
-   "macro": "הדיון בחברות הניאו-ענן ממשיך להתמקד בשאלת המימון וקצב ההשקעות בתשתיות AI.",
-   "src": "Yahoo Finance",
-   "sum": "Canaccord הציבה יעד מחיר של 190 דולר למניית נביוס, וטוענת שהמכירה האחרונה במניה הלכה רחוק מדי. המניה עלתה ב-8.19% במסחר האחרון, ל-100.11 דולר.",
-   "t": [
-    "NBIS",
-    "CRWV"
-   ],
-   "title": "Canaccord מעריכה ש״ירידת נביוס הייתה מוגזמת״ ומציבה יעד של 190 דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbjJvMHh4VmJLRDhMc0JpUm11SnJDUzhMSElCbEFyWEJKcXlheUVDSHFFNWx2dm04Yk9RR2hOY0tRNUdUUC0tUUlTTXo2UU5jcUdhZ3d6QWFvNm84bk5DWkM4d0xtQlRLRkhGMlBuMU1PdHI5UVI5a2FRQVJ5SDNfSnV4SlBPV0R2SkQweUVQUDBVX1prWmw0Ykd1RUxyQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "10.12.2026",
-   "eff": {
-    "AMZN": "-",
-    "MSFT": "-"
-   },
-   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) נדרשות להתאים את פעילות הענן שלהן לדרישות הרגולציה האירופית, מה שעשוי להכביד על עלויות הציות ועל אופן ההתנהלות בשוק.",
-   "k": 2026121120,
-   "macro": "הרגולציה על ענני הענקיות מתהדקת באירופה, בזמן שהביקוש לתשתיות AI ממשיך לגדול.",
-   "src": "פאנדר",
-   "sum": "האיחוד האירופי הכניס את שירותי הענן של AWS ו-Azure למשטר שומרי הסף של חוק השווקים הדיגיטליים (DMA). ההחלטה מחייבת את אמזון ומיקרוסופט בכללי תחרות והתנהלות מוגברים.",
-   "t": [
-    "AMZN",
-    "MSFT"
-   ],
-   "title": "אירופה מכניסה את AWS ו-Azure למשטר ה-DMA",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBxU0pmdFhfUFJEWmdGS3FQZk9jN0JNN1lUbGhES2FJQmhLc3o3QjFpeFNxTEVITzVzZWpvM2VUekhkZFlUTmE5aUFqX3lZLWUt?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "±"
-   },
-   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבי AI, והעלאת היעד מחזקת את הדימוי של החברה כשחקנית מרכזית במחזור ה-AI, לצד מרוול (MRVL) שנתפסת כמתחרה בתחום הקישוריות.",
-   "k": 2026121121,
-   "macro": "ענף השבבים לבינה מלאכותית ממשיך להוביל את השוק, והאנליסטים מעלים יעדים בעקבות דוחות חזקים.",
+   "impact": "קונסטליישן אנרג׳י (CEG) — שינוי בהנהלה הבכירה של חברת הכוח הגרעיני בתיק.",
+   "k": 2026121124,
+   "macro": "שינויים בהנהלות של חברות אנרגיה המשרתות את צמיחת מרכזי הנתונים נמשכים לאורך השנה.",
    "src": "Investing.com",
-   "sum": "Baird העלתה את יעד המחיר של ברודקום ל-690 דולר, על רקע צמיחה חזקה בהכנסות מבינה מלאכותית. ברודקום עצמה עקפה את התחזיות ברבעון האחרון ומכפילה את הכנסותיה.",
+   "sum": "חברת Constellation Energy הודיעה על מינוי דניאל אגרס לתפקיד נשיא ומנהל תפעול. המניה עלתה ב-0.92% ביום המסחר האחרון.",
    "t": [
-    "AVGO",
-    "MRVL"
+    "CEG"
    ],
-   "title": "Baird מעלה את יעד המחיר של ברודקום ל-690 דולר על רקע צמיחה ב-AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORTl3ZWk5T0lmUXFaTkFWa3pyZEFrVHVrUjFXYzhubkRFaUEtZjVVV1J0TTZkbHVnb2hKSUlyYzlJSjdlNmlxUTkxbm5yZGZsaDM2YWx6eWhLVWlUbkJzYVVYbkE2REtkamtHSl9QTHN1bWZtM0tLLWdqSjQ0WGZ0VWhxM2FWdkdobW1VYVM2S0xBdnZWMEc5b0VRZzRtdmdEeFh0eFBKZ3Y0WnNhWm5NRmRmSGx1SFpSa0J3QQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "10.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±"
-   },
-   "impact": "אנבידיה (NVDA) עלולה לספוג השפעה ממגבלות מכירה לסין, ומניות שבבים נוספות עשויות להיות מושפעות מהסביבה הרגולטורית.",
-   "k": 2026121122,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של שבבי AI.",
-   "src": "CNBC",
-   "sum": "בקרות ייצוא שבבי AI לסין צורפו להצעת חוק ההגנה שמקודמת בקונגרס, כשנותרו ימים ספורים לסגירה אפשרית של הממשל. ההחלטה משקפת את הלחץ הרגולטורי הגובר על המגזר.",
-   "t": [
-    "NVDA",
-    "TSM"
-   ],
-   "title": "בקרות ייצוא שבבים מצורפות להצעת חוק ההגנה שהקונגרס מקדם",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWnhSZ2g2UXhnM3VNd2tfZkF3azctbDVoeThaTzF1UmZpMm9pbzdteG5ZUEFobmdwTF93SFVFV2lMdTlod2dFVmNtM01mR1RkV2NiZWs1RGVSUURHbzFjOXlZUU5EVGZpcHVCMlR3MnVqamlnOFRUWkpURE42eEh3RHh4Tzg3Z9IBiwFBVV95cUxQVXZtZ2l3NGFDX3AxT1UxM21Zc3JMQW9ZZEFscllDdUhYQTZOaVBUYXlaRm5tU3RJLVhuQ3d1UWRfWmNGZEJqVlNyRkNNX0ltV2NJckpLSFd4YUM0d29PV3dHX2ZpU2dmTHRhdzkwSzZpR3VPTTZGRExOeWtlcWE5SHg3aTh5aVlVaEY0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "10.12.2026",
-   "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT), שמשלבת את טכנולוגיית OpenAI במוצריה, עשויה להיות מושפעת מהתקנות והמנגנונים החדשים בתחום הבטיחות.",
-   "k": 2026121123,
-   "macro": "הדיון על בטיחות מודלי AI ורגולציה מתחזק בארה״ב ובאירופה.",
-   "src": "CNBC",
-   "sum": "OpenAI הכריזה על מנגנוני התערבות חדשים ב-ChatGPT שנועדו להגביל מצבים שעלולים להיות מזיקים למשתמשים. מדובר בהתייחסות לאחריות החברה בשימוש במודלי AI.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "OpenAI מכריזה על התערבויות ב-ChatGPT כדי להגביל מצבים מזיקים",
+   "title": "Constellation ממנה את דניאל אגרס לנשיא ומנהל תפעול",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWX2RrRWE3bFBzN2V5ZVVZOVRWMmlubFhrVVNOb3Y0Z245V2hJX1A4QXBWTzVyeUh2UDhodG5QTGlMTUpKRjNiR1FMemJycW0zRjZ6WU1wOWJheTFodXZGVlF6SDBUUHNiMXlQTXFIQXpLVEFpSWgwSmluNNIBgAFBVV95cUxPZ3VpckFIdGlOeV9aclZaVDlWdkpQNDNkV1VjaFRkM25HeGRHdUxqZFI5STcwb0dNQ3hJZFAyVlNSR1NENEdYYk1qbThqLUJDZXlSVEc3Vm1PdzdVc2VaUkFxZmpydXBmeFBMRE4xTGZIVmlGV3B5YzVjTXNlei15TQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZTZuaDB3Q2M3a1dZT25VOGJIUDlOeUc3SmQ0dnJVU0QzcWRSNV80eldZbFhDT3hOVXlYU0R3MTF3NGtIQWI2VFprc2RCVktLMmwtRkVLNFQ5eGVBcDdsVjBUVmlwSG9yOVFySW9WbFh2UlpzTndpN0V1SlVtbG5SREY4ZVdhanlMU3lNNUZXSzU0SDdMbHBjaHA0Y20yLVQ5OTQtcWt4TEMxc3I0?oc=5",
    "auto": true
   }
  ]
