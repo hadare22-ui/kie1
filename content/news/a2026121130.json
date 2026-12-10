@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "10.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "+"
+ },
+ "impact": "Bloom Energy (BE) נהנית מביקוש לפתרונות אנרגיה למרכזי נתונים, ואנרגיה למרכזי נתונים גם רלוונטית למניות כמו Constellation Energy (CEG) ו-Vertiv (VRT).",
+ "k": 2026121130,
+ "macro": "צריכת החשמל של מרכזי נתונים לבינה מלאכותית הופכת לאחד הגורמים המרכזיים בביקוש לאנרגיה ותשתיות.",
+ "src": "Yahoo Finance",
+ "sum": "SpaceX מתכננת להזין מרכז נתונים בטקסס באמצעות תאי דלק של Bloom Energy. המניה ירדה ב-1.54% ל-190.62 דולר.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "SpaceX מתכננת להזין מרכז נתונים בטקסס בתאי דלק של Bloom",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQXBoUUExVng4OFl3cTM1eTVXdHdMUUpzQzN4RXV3dmtlUExKMkJhc3BlTjl1UE1oTXE3UWpqbHViWUMyYnZJRHROalptQ3VsMUJPSzVlV18tc0E4ZE5rdkJCMzhtSU5EQVFzSkN1Y0NuS2wtNEV3M2pDbUpqMk90bTc5VFlwSmF5WklvdmdfWQ?oc=5",
+ "auto": true
+}

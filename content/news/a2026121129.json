@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "10.12.2026",
+ "eff": {
+  "SOFI": "±",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "סופי (SOFI) רגישה במיוחד לעלויות ההלוואות והריבית, וחברות צמיחה טכנולוגיות בתיק נתונות ללחץ מהעלאת הריבית.",
+ "k": 2026121129,
+ "macro": "המדיניות המוניטרית המחמירה מכבידה על הערכות השווי של חברות צמיחה ועל עלויות המימון של חברות תשתית ה-AI.",
+ "src": "Investing.com",
+ "sum": "הפד העלה את הריבית פה אחד וזיהה כוונה להעלאות נוספות, בעוד משקיעים מתכוננים לסיכוני צמיחה. תשואות אגרות החוב נסוגו לאחר ההכרזה.",
+ "t": [
+  "SOFI",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "הפד העלה ריבית פה אחד וזיהה הכוונה להעלאות נוספות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2aTAxazY5Q1ZWYVU3cEEyX0gzc2dDQklaZS1WTXVhMWZ0MmxHTWhzaUZSRm54eFFNeHRxajNod2FTUnlIb2hmMDltcHYxTHA1NUoxUnB5TS1LWUItM0NfWV84Yzd4bTlZVnRjbC12N3U?oc=5",
+ "auto": true
+}
