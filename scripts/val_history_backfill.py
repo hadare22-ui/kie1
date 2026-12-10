@@ -62,7 +62,7 @@ def build_history(vers):
     hist = {"version": 1, "tickers": {}}
     for day in sorted(by_day):
         for t, it in by_day[day][1]["items"].items():
-            pt = H.point_from_item(it, day, allow_list=True)
+            pt = H.point_from_item(it, day, allow_list=True, mv=H.MV if by_day[day][1].get("version") == 3 and not isinstance(it.get("fair"), list) else 1)
             if pt:
                 hist["tickers"].setdefault(t, []).append(pt)
     return hist

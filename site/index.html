@@ -1607,7 +1607,7 @@ function valHow(V, f, sy) {
 /* היסטוריית מחיר מול שווי הוגן + דיוק היסטורי — מוסתרים כשאין מספיק נתונים */
 function vhDay(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? m[3] + '.' + m[2] + '.' + m[1].slice(2) : ''; }
 function vhSeries(k) { var s = window.VHIST && VHIST.tickers && VHIST.tickers[k]; if (!Array.isArray(s)) return [];
-  return s.filter(function (p) { return p && okN(p.px) && okN(p.fair) && /^\d{4}-\d{2}-\d{2}$/.test(p.d || ''); }); }
+  return s.filter(function (p) { return p && p.mv === 3 && okN(p.px) && okN(p.fair) && /^\d{4}-\d{2}-\d{2}$/.test(p.d || ''); }); }
 function valHistBlock(k, V) {
   var s = vhSeries(k); if (s.length < 5) return '';
   var W = 320, H = 130, L = 6, R = 6, T = 10, B = 22, sy = V.sym || '';

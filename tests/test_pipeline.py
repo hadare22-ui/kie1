@@ -2446,7 +2446,7 @@ class ValHistory(unittest.TestCase):
             self.h.update_history(p, self.val("2026-12-02T07:00:00+00:00", 100, 120))
             self.h.update_history(p, self.val("2026-12-02T20:00:00+00:00", 101, 121, score=61))  # אותו יום ישראלי
             s = json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"]
-            self.assertEqual(s[0], old["tickers"]["AAA"][0])
+            self.assertEqual({k: v for k, v in s[0].items() if k != "mv"}, old["tickers"]["AAA"][0])
             self.assertEqual([x["d"] for x in s], ["2026-12-01", "2026-12-02"])
             self.assertEqual((s[1]["px"], s[1]["score"]), (101, 61))
             self.h.update_history(p, self.val("2026-12-03T05:00:00+00:00", 103, 123))  # יום חדש
@@ -2531,8 +2531,30 @@ class ValHistory(unittest.TestCase):
 
     def test_accuracy_model_from_old_points_only(self):
         today = dt.date(2026, 12, 10)
-        hist = {"tickers": {"AAA": [{"d": d, "px": 100, "fair": 120, "score": None, "rating": None} for d in ("2026-08-01", "2026-08-03", "2026-08-10", "2026-08-20", "2026-12-09")]}}
+        hist = {"tickers": {"AAA": [{"d": d, "px": 100, "fair": 120, "score": None, "rating": None, "mv": 3} for d in ("2026-08-01", "2026-08-03", "2026-08-10", "2026-08-20", "2026-12-09")]}}
         acc = self.h.accuracy({"notes": {}}, hist, {"AAA": {"price": 112.0}}, today)
         self.assertEqual(acc["model"]["n"], 3)  # 08-03 קרוב מדי ל-08-01; 12-09 צעיר מדי
         self.assertEqual(acc["model"]["hit"], 100)
         self.assertEqual(acc["model"]["mae"], 8.0)
+
+    def test_mv_tagging_in_place_and_model_uses_current_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = {"version": 1, "tickers": {"AAA": [
+                {"d": "2026-12-08", "px": 90, "fair": 241, "score": None, "rating": None},
+                {"d": "2026-12-10", "px": 90, "fair": 206, "score": 60, "rating": "הוגנת"}]}}
+            p = self.mk(d, old)
+            _, n = self.h.update_history(p, self.val("2026-12-11T07:00:00+00:00", 100, 120))
+            s = json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"]
+            self.assertEqual([x["mv"] for x in s], [1, 3, 3])
+            self.assertEqual((s[0]["px"], s[0]["fair"]), (90, 241))  # ערכים לא השתנו
+            self.assertEqual(n["tagged"], 2)
+            self.h.update_history(p, self.val("2026-12-11T08:00:00+00:00", 101, 121))
+            self.assertEqual([x["mv"] for x in json.loads(p.read_text(encoding="utf-8"))["tickers"]["AAA"]], [1, 3, 3])
+        hist = {"tickers": {"AAA": [{"d": d, "px": 100, "fair": 120, "score": None, "rating": None, "mv": 1} for d in ("2026-08-01", "2026-08-10", "2026-08-20")]}}
+        self.assertIsNone(self.h.accuracy({"notes": {}}, hist, {"AAA": {"price": 112.0}}, dt.date(2026, 12, 10))["model"])
+
+    def test_backfill_tags_old_method(self):
+        v = lambda ver, fair: ("s", "2026-12-05T08:00:00+00:00", {"version": ver, "generated": "2026-12-05T08:00:00+00:00", "items": {"A": {"price": 10.0, "fair": fair}}})
+        self.assertEqual(self.bf.build_history([v(None, [8, 12, 15])])["tickers"]["A"][0]["mv"], 1)
+        self.assertEqual(self.bf.build_history([v(2, 12.0)])["tickers"]["A"][0]["mv"], 1)
+        self.assertEqual(self.bf.build_history([v(3, 12.0)])["tickers"]["A"][0]["mv"], 3)
