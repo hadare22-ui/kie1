@@ -206,7 +206,34 @@ def yahoo_earnings_next(symbol):
     return min(ds).strftime("%d.%m.%Y") if ds else None
 
 
-def collect_israel(il_cfg, previous, candles_days=66, earn=None):
+def yahoo_dividends(symbol):
+    """דיבידנדים לפי יאהו → [(תאריך, סכום)] ממוין. במניות תל אביב הסכום מגיע באגורות, כמו המחיר."""
+    import yfinance as yf
+
+    s = yf.Ticker(symbol).dividends
+    return [(i.date(), float(v)) for i, v in s.items() if v and math.isfinite(float(v)) and float(v) > 0] if s is not None else []
+
+
+def dividend_block(divs, px_ils, today=None, agorot=True):
+    """דיבידנדים בשקלים: 4 האחרונים, תשואה ל-12 החודשים האחרונים (סכום מחולק במחיר), ex-date אחרון.
+    מחוץ ל-0–20% — נפסל (כנראה יחידות שגויות). אין דיבידנד ב-12 החודשים — None."""
+    today = today or dt.date.today()
+    k = 100.0 if agorot else 1.0
+    rows = sorted((d, a / k) for d, a in divs if d <= today)
+    if not rows or not px_ils or px_ils <= 0:
+        return None
+    ttm = sum(a for d, a in rows if (today - d).days <= 365)
+    if ttm <= 0:
+        return None
+    y = ttm / px_ils * 100
+    if not 0 < y <= 20:
+        return None
+    last = rows[-4:][::-1]
+    return {"yield": round(y, 2), "ttm": round(ttm, 3), "ex": last[0][0].strftime("%d.%m.%Y"),
+            "last": [{"d": d.strftime("%d.%m.%Y"), "a": round(a, 3)} for d, a in last]}
+
+
+def collect_israel(il_cfg, previous, candles_days=66, earn=None, divs=None):
     """מניות עמוד ישראל — משניות: מניה שנכשלה שומרת את הערך התקין האחרון, ואם אין — לא מוצגת ונרשמת ב-missing.
     לא חוזרים לתאריך מוקדם מהשמור (כמו בתיק). מחזיר (מניות, רשימת חוסרים)."""
     out, miss = {}, []
@@ -229,6 +256,14 @@ def collect_israel(il_cfg, previous, candles_days=66, earn=None):
                             b["earn_next"] = n
                     except Exception:  # noqa: BLE001 — מועד דוח משני; כשל לא מפיל את המניה
                         pass
+                if divs:
+                    try:
+                        dv = dividend_block(divs(spec["symbol"]), b["px"]["last"])
+                        if dv:
+                            b["div"] = dv
+                    except Exception:  # noqa: BLE001 — דיבידנד משני; נשאר הערך הקודם
+                        if (previous.get(t) or {}).get("div"):
+                            b["div"] = previous[t]["div"]
             out[t] = b
         except Exception as e:  # noqa: BLE001
             if previous.get(t):
@@ -656,7 +691,7 @@ def main():
         except Exception:  # noqa: BLE001
             il_prev = {}
         il_stocks, miss_il = collect_israel(json.loads(il_cfg_path.read_text(encoding="utf-8")), il_prev, cfg.get("candles_days", 66),
-                                              earn=yahoo_earnings_next)
+                                              earn=yahoo_earnings_next, divs=yahoo_dividends)
         miss_il.extend(f"israel: {m}" for m in prune_bad(il_stocks, "israel"))
 
     stamp = {"generated": now.isoformat(timespec="seconds"), "by": "GitHub Actions — scripts/collect_data.py"}

@@ -250,6 +250,27 @@ class Israel(unittest.TestCase):
         self.assertEqual((out["LUMI"]["cur"], out["LUMI"]["he"], out["LUMI"]["sector"]), ("ILS", "לאומי", "בנקים"))
         self.assertLess(out["LUMI"]["w52"][1], 100)
 
+    def test_dividends_agorot_to_shekels_yield_and_sanity(self):
+        T = dt.date(2026, 12, 10)
+        divs = [(dt.date(2025, 3, 1), 70.0), (dt.date(2026, 3, 2), 75.0), (dt.date(2026, 6, 1), 65.0), (dt.date(2026, 8, 20), 77.0), (dt.date(2026, 12, 2), 81.0)]
+        b = cd.dividend_block(divs, 73.7, today=T)
+        self.assertEqual(b["ex"], "02.12.2026"); self.assertEqual(len(b["last"]), 4)
+        self.assertEqual(b["last"][0], {"d": "02.12.2026", "a": 0.81})
+        self.assertAlmostEqual(b["ttm"], 2.98, places=2); self.assertAlmostEqual(b["yield"], 4.04, places=2)
+        self.assertIsNone(cd.dividend_block(divs, 5.0, today=T))        # תשואה 59% — נפסלת
+        self.assertIsNone(cd.dividend_block([(dt.date(2024, 1, 1), 50.0)], 73.7, today=T))  # אין דיבידנד ב-12 חודשים
+        self.assertIsNone(cd.dividend_block([], 73.7, today=T))
+        rec = [(dt.date.today() - dt.timedelta(days=30), 80.0)]
+        def fake(sym):
+            if sym == "ESLT.TA":
+                raise RuntimeError("429")
+            return rec
+        prev = {"ESLT": {"div": {"yield": 1.0}}}
+        with mock.patch.object(cd, "history", return_value=days(260, px=7400.0)):
+            out, miss = cd.collect_israel(self.cfg, prev, divs=fake)
+        self.assertEqual(miss, []); self.assertEqual(out["LUMI"]["div"]["last"][0]["a"], 0.8)
+        self.assertEqual(out["ESLT"]["div"], {"yield": 1.0})  # כשל ביאהו — נשאר הערך הקודם
+
     def test_failed_stock_keeps_previous_or_is_left_out(self):
         prev = {"LUMI": dict(cd.price_block(cd.agorot_to_ils(days(260, px=7400.0)), 66), he="לאומי")}
         with mock.patch.object(cd, "history", side_effect=RuntimeError("429")):
@@ -891,6 +912,9 @@ BOI_DEBT = _boi([("CRA_OUT_0186_R_GDP", "Q", t, v) for t, v in (("2025-Q2", 70.7
                 [("CRA_OUT_0204_R_GDP", "Q", t, v) for t, v in (("2025-Q2", 42.0), ("2025-Q3", 42.1), ("2025-Q4", 42.3), ("2026-Q1", 42.46), ("2026-Q2", 42.58))])
 
 
+BOI_BOP = _boi([("BOP_N47210N3_Q", "Q", t, v) for t, v in (("2025-Q4", 136.1), ("2026-Q1", -22802.5), ("2026-Q2", 525.7))])
+
+
 class IsraelMacro(unittest.TestCase):
     """מאקרו ישראל (בנק ישראל, הלמ״ס): פענוח, טווח סביר, ערך ישן נפסל, כשל — נשאר הערך הקודם."""
     TODAY = dt.date(2026, 12, 3)
@@ -901,7 +925,7 @@ class IsraelMacro(unittest.TestCase):
                     "index/data/price": json.dumps(CBS_CPI, ensure_ascii=False), "id=64043": json.dumps(CBS_GDP, ensure_ascii=False),
                     "id=19,80,5": json.dumps(CBS_TRADE, ensure_ascii=False)}
         # לפני /ZCM/ הכללי: העקום המלא והציפיות (מילון — הסדר קובע)
-        self.pay = dict([("ZC_TSB_ZND_01Y_MA+", BOI_ZCM_FULL), ("EXP_EXP_01Y_BI_MA+", BOI_EXP), ("/PS/", BOI_PS), ("/DEBT_AGG/", BOI_DEBT)] + list(self.pay.items()))
+        self.pay = dict([("ZC_TSB_ZND_01Y_MA+", BOI_ZCM_FULL), ("EXP_EXP_01Y_BI_MA+", BOI_EXP), ("/PS/", BOI_PS), ("/DEBT_AGG/", BOI_DEBT), ("/BOP/", BOI_BOP)] + list(self.pay.items()))
         self.calls = []
 
     def get(self, url):
@@ -924,7 +948,8 @@ class IsraelMacro(unittest.TestCase):
         rc, d, _ = self.run_main()
         self.assertEqual(rc, 0); self.assertEqual(d["missing"], [])
         I = d["items"]
-        self.assertEqual(len(I), 22)
+        self.assertEqual(len(I), 23)
+        self.assertEqual((I["nonres_eq"]["v"], I["nonres_eq"]["prev"], I["nonres_eq"]["date"], I["nonres_eq"]["unit"]), (0.53, -22.8, "רבעון 2 2026", "מיליארד $"))
         self.assertEqual((I["deficit_12m"]["v"], I["deficit_12m"]["prev"], I["deficit_12m"]["date"]), (-71.8, -99.2, "רבעון 3 2026"))
         self.assertEqual((I["deficit_gg_gdp"]["v"], I["deficit_gg_gdp"]["date"]), (-6.5, "2025"))
         self.assertEqual((I["biz_debt_gdp"]["v"], I["biz_debt_gdp"]["prev"], I["hh_debt_gdp"]["v"]), (75.5, 70.7, 42.6))
