@@ -1,0 +1,12 @@
+name: source-probe
+on:
+  push:
+    branches: [claude/source-probe]
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_sources.py
+        env: {SEC_CONTACT: "${{ vars.SEC_CONTACT }}"}
