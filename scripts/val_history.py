@@ -21,6 +21,8 @@ MIN_DAYS = 60       # כמה ימים חייבים לעבור מההערה/הנ�
 MIN_N = 3           # מינימום מדידות לשורה בטבלת הדיוק
 COMPACT_AFTER = 400  # נקודות ישנות מזה מצטמצמות לשבועיות (לא נמחק שבוע שלם)
 MODEL_NAME = "F4U"
+MV = 3                # גרסת שיטת ההערכה הנוכחית; נקודות משיטה ישנה מסומנות mv=1 ואינן נכללות בגרף ובדיוק
+MV_CUTOFF = "2026-12-10"  # נקודות בלי mv, בלי ציון ולפני תאריך זה — שיטה ישנה
 
 
 class HistError(Exception):
@@ -89,7 +91,7 @@ def ok_num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and x not in (float("inf"), float("-inf"))
 
 
-def point_from_item(it, day, allow_list=False):
+def point_from_item(it, day, allow_list=False, mv=MV):
     """נקודה יומית מפריט הערכה. פורמט חדש: fair סקלרי. פורמט ישן: fair הוא שלושה תרחישים — לוקחים את הבסיס (האמצעי) רק כשזה ברור. אחרת None."""
     px, fair = it.get("price"), it.get("fair")
     if isinstance(fair, list):
@@ -100,7 +102,7 @@ def point_from_item(it, day, allow_list=False):
         return None
     sc = it.get("score") if isinstance(it.get("score"), dict) else {}
     return {"d": day, "px": round(float(px), 4), "fair": round(float(fair), 4),
-            "score": sc.get("total") if ok_num(sc.get("total")) else None, "rating": sc.get("rating") or None}
+            "score": sc.get("total") if ok_num(sc.get("total")) else None, "rating": sc.get("rating") or None, "mv": mv}
 
 
 def put_point(series, pt):
@@ -115,6 +117,17 @@ def put_point(series, pt):
                 last[k] = v
         return "upd"
     return "skip"
+
+
+def tag_mv(hist):
+    """סימון חד-פעמי במקום: נקודה בלי mv מקבלת 1 (בלי ציון ולפני MV_CUTOFF) או MV. הערכים לא משתנים. מחזיר כמה סומנו."""
+    n = 0
+    for ser in hist.get("tickers", {}).values():
+        for p in ser:
+            if "mv" not in p:
+                p["mv"] = 1 if p.get("score") is None and p["d"] < MV_CUTOFF else MV
+                n += 1
+    return n
 
 
 def apply_day(hist, items, day):
@@ -151,8 +164,10 @@ def update_history(path, valuation, now=None):
     hist = load_strict(path)
     if not isinstance(hist, dict) or not isinstance(hist.get("tickers"), dict):
         raise HistError("מבנה לא צפוי ב-val_history.json, לא נכתב דבר")
+    n_tag = tag_mv(hist)
     day = il_day((valuation or {}).get("generated")) or il_day((now or dt.datetime.now(dt.timezone.utc)).isoformat())
     n = apply_day(hist, (valuation or {}).get("items"), day)
+    n["tagged"] = n_tag
     n["compacted"] = compact(hist, dt.date.fromisoformat(day))
     atomic_write(path, hist)
     return hist, n
@@ -259,7 +274,7 @@ def accuracy(track, hist, items, today, min_days=MIN_DAYS, min_n=MIN_N):
     for t, ser in ((hist or {}).get("tickers") or {}).items():
         last = None
         for p in ser:  # דגימה: לפחות 7 ימים בין נקודות, כדי שלא יספרו את אותה תחזית כמה פעמים
-            if p["d"] > cut or t not in now_px or not ok_num(p.get("fair")):
+            if p["d"] > cut or p.get("mv") != MV or t not in now_px or not ok_num(p.get("fair")):
                 continue
             if last and (dt.date.fromisoformat(p["d"]) - dt.date.fromisoformat(last)).days < 7:
                 continue
