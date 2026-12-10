@@ -1066,6 +1066,16 @@ class AutoIsrael(unittest.TestCase):
         q = self.ai.scrub_unknown(bad, ["equities: כיוון שגוי: 'הפער הוא 0.66 נקודות' — בנתונים ירידה"])
         self.assertNotIn("0.66", [x for x in q["sections"] if x["id"] == "equities"][0]["html"])
 
+    def test_flagged_section_dropped_rest_published(self):
+        calls = {"n": 0}
+
+        def fv():
+            calls["n"] += 1
+            return [{"section": "geo", "verdict": "שגוי", "problem": "אירוע שלא מופיע בעובדות"}] if calls["n"] <= 2 else []
+        res, log = self.ai.run("m", None, self.F, self.NOW, fake=lambda: (self.good, {}), fake_verify=fv)
+        self.assertIsNotNone(res)
+        self.assertNotIn("geo", [s["id"] for s in res["sections"]]); self.assertEqual(len(res["sections"]), 5)
+
     def test_verifier_confirmations_are_not_errors(self):
         out = [{"section": "equities", "problem": "ת״א 35: עלייה שבועית 6.34% – תואם."},
                {"section": "rates", "problem": "הדולר-שקל ירד ב-1.8% בשבוע, אך הסקירה מציינת עלייה"},

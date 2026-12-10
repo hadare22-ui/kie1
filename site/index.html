@@ -2010,7 +2010,8 @@ function overlayBonds(B, R) {
     } catch (e) {}
   }
   var HOTDAY = 0, HOTDAY_IL = 0;
-  var HOT_IL = {file: 'data/hotnews_il.json', il: true};  /* חדשות בורסת תל אביב — אותו עיבוד, מניות עמוד ישראל */
+  var HOT_IL = {file: 'data/hotnews_il.json', il: true};
+  var HOT_PICK = 0, HOT_PICK_IL = 0;  /* חדשות בורסת תל אביב — אותו עיבוד, מניות עמוד ישראל */
   async function hot(el, cfg) {
     var IL = !!(cfg && cfg.il);
     try {
@@ -2018,6 +2019,7 @@ function overlayBonds(B, R) {
       if (IL && !r0.ok) { (el.closest('section') || el).remove(); var nl = document.querySelector('.subnav a[data-jump="il-news"]'); if (nl) nl.remove(); return; }  /* אין קובץ — הקטע מושמט */
       var d = await r0.json(); if (!d.days || !d.days.length) { if (IL) (el.closest('section') || el).remove(); return; }
       var D = d.days, k = Math.min(IL ? HOTDAY_IL : HOTDAY, D.length - 1), HREF = IL ? '#il-' : '#co-';
+      if (k === 0 && !(IL ? HOT_PICK_IL : HOT_PICK) && D[0].items.length < 5 && D.length > 1) k = 1; /* בוקר — היום עוד דל: מציגים את אתמול עד שהיום מתמלא */
       var tabs = D.map(function (x, i) { return '<button class="lv-day' + (i === k ? ' on' : '') + '" data-hd="' + i + '">' + (i === 0 ? 'היום' : x.date.slice(0, 5)) + '</button>'; }).join('');
       var RANK = {'עיקרי': 0, 'משני': 1, 'כללי': 2}, items = D[k].items.map(function (x, n) { return [x, n]; })
         .sort(function (a, b) { return ((a[0].kind === 'opinion' ? 1 : 0) - (b[0].kind === 'opinion' ? 1 : 0)) || ((RANK[a[0].level] != null ? RANK[a[0].level] : 1) - (RANK[b[0].level] != null ? RANK[b[0].level] : 1)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
@@ -2033,7 +2035,7 @@ function overlayBonds(B, R) {
       }).join('');
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? '10 החדשות החמות — בורסת תל אביב' : '10 החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
         '<div class="lv-days">' + tabs + '</div><div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
-      [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) HOTDAY_IL = v; else HOTDAY = v; hot(el, cfg); }; });
+      [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) { HOTDAY_IL = v; HOT_PICK_IL = 1; } else { HOTDAY = v; HOT_PICK = 1; } hot(el, cfg); }; });
     } catch (e) {}
   }
   function svg(q) {
