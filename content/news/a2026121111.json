@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "MSFT": "±"
+ },
+ "impact": "נביוס, CoreWeave ו-Oracle נחשפות לחשש מעיכוב בביקוש לתשתיות AI מצד מעבדות בינה מלאכותית גדולות.",
+ "k": 2026121111,
+ "macro": "האטה או דחיות בפרויקטים של מרכזי נתונים מעוררות ספק לגבי קצב הוצאות ההון של חברות הענן וה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "Nscale דחתה פרויקט בהיקף 45 מיליארד דולר שנועד עבור Anthropic, וכתוצאה מכך מניות CoreWeave, Oracle ונביוס ירדו. נביוס נסחרת במחיר 100.11 דולר לאחר עלייה של 8.19% ביום המסחר הקודם.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "MSFT"
+ ],
+ "title": "Nscale דוחה פרויקט של 45 מיליארד דולר עבור Anthropic; מניות הניאו-ענן נופלות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa05QbFg2YzdMTWlLNTZTTllZZTNSZ2RSTmdha0tiUkpoWlRQdmlYcDVWWHR5REFFdTlRYkpEZ001VTZJeUMzWUVLZ0F2eU9abVByOGlKbk0tM05ENDZZVTRtMTgzWllERW1DYndqWEFXN0lWVVRWcDRobHg1QUtITG51VmMyUXliMkxrcUdkZlRCTVpDRjhkRWxGdmg1YWhM?oc=5",
+ "auto": true
+}
