@@ -1,11 +1,15 @@
 {
- "generated": "2026-12-10T14:45+02:00",
+ "generated": "2026-12-10T14:59+02:00",
  "ok": true,
  "critical": [],
  "minor": [
+  "רגולציה — מקורות שנכשלו: news EU Chips Act semiconductor: HTTP Error 429: Too Many Requests; news רשות ניירות ערך: HTTP Error 429: Too Many Requests; news רשות התחרות: HTTP Error 429: Too Many Requests",
+  "עמודי רקע — טקסט שנפסל, נשאר הקודם: sectors.ai-cloud.now: [\"כיוון שגוי: '2.59% ולמעלה מ- 31%' — בנתונים ירידה\"]",
   "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (149 ימים>120)"
  ],
  "issues": [
+  "משני: רגולציה — מקורות שנכשלו: news EU Chips Act semiconductor: HTTP Error 429: Too Many Requests; news רשות ניירות ערך: HTTP Error 429: Too Many Requests; news רשות התחרות: HTTP Error 429: Too Many Requests",
+  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: sectors.ai-cloud.now: [\"כיוון שגוי: '2.59% ולמעלה מ- 31%' — בנתונים ירידה\"]",
   "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (149 ימים>120)"
  ],
  "info": {
@@ -15,10 +19,10 @@
   "age_h_rates": 0.1,
   "age_h_research": 0.1,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 0.4,
+  "age_h_hotnews": 0.6,
   "news_days": 10,
-  "news_items": 363,
-  "news_main": 6,
+  "news_items": 364,
+  "news_main": 2,
   "news_rejected": 0,
   "brief_source": "model",
   "content_bonds_days": 0,
