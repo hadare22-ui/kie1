@@ -1986,6 +1986,8 @@ function overlayBonds(B, R) {
 .lv-fu{animation:lvfu 1.2s}.lv-fd{animation:lvfd 1.2s}@keyframes lvfu{0%{background:rgba(47,230,160,.35)}}@keyframes lvfd{0%{background:rgba(255,93,125,.35)}}
 .lv-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lv-day{border:1px solid rgba(127,127,127,.3);background:none;color:inherit;border-radius:14px;padding:3px 11px;cursor:pointer;font:inherit;font-size:.85em}.lv-day.on{background:#3FE0FF;color:#06121c;border-color:#3FE0FF}
 .lv-op{background:rgba(160,120,255,.16);color:#8b6ae6;border:1px solid currentColor}
+.lv-pay{background:rgba(229,160,40,.16);color:#b97a10;border:1px solid currentColor}
+.lv-digest{margin:0 0 10px;padding:10px 14px;line-height:1.7;font-size:.95em}
 .lv-lvl{display:inline-block;font-size:.72em;font-weight:600;padding:1px 8px;border-radius:999px;margin-inline-end:4px;vertical-align:1px}
 .lv-a{background:rgba(255,93,125,.16);color:#FF8FA6}.lv-b{background:rgba(63,224,255,.13);color:#7FE9FF}.lv-c{background:rgba(127,127,127,.14);color:inherit;opacity:.8}
 .lv-tks{display:inline-flex;gap:4px;margin-inline-start:6px}.lv-tk{font:600 .72em var(--f-mono,monospace);padding:1px 6px;border-radius:6px;background:rgba(63,224,255,.12);color:#7FE9FF!important}
@@ -2052,11 +2054,11 @@ function overlayBonds(B, R) {
           ((i.tickers || []).length ? '<p class="lv-xt"><b>' + (IL ? 'ברשימה' : 'בתיק') + ':</b> ' + i.tickers.map(function (x) { return '<a href="' + HREF + esc(x.t.toLowerCase()) + '">' + esc(x.t) + '</a> — ' + esc(x.how); }).join(' · ') + '</p>' : '') + '</div>' : '';
         return '<li class="' + (i.level === 'כללי' ? 'lv-dim' : '') + '">' + lv + (i.kind === 'opinion' ? '<span class="lv-lvl lv-op" title="דעת הכותב, לא ידיעה">טור דעה</span> ' : '') + '<a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (he ? '' : ' dir="ltr" lang="en"') + (he && !i.he ? ' title="' + esc(i.title) + '"' : '') + '>' + esc(he || i.title) + '</a>' +
           (!he && i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + (tk ? ' <span class="lv-tks">' + tk + '</span>' : '') +
-          '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
+          (i.pay ? ' <span class="lv-lvl lv-pay" title="הכתבה זמינה למנויים בלבד">למנויים</span>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.dom ? ' · ' + esc(i.dom) : '') + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
           (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
       }).join('');
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? '10 החדשות החמות — בורסת תל אביב' : '10 החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
-        '<div class="lv-days">' + tabs + '</div><div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
+        '<div class="lv-days">' + tabs + '</div>' + (D[k].digest ? '<div class="panel lv-digest"><b>תמונת היום:</b> ' + esc(D[k].digest) + '</div>' : '') + '<div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
       [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) { HOTDAY_IL = v; HOT_PICK_IL = 1; } else { HOTDAY = v; HOT_PICK = 1; } hot(el, cfg); }; });
     } catch (e) {}
   }
