@@ -50,6 +50,26 @@
      "name": "DOJ Antitrust",
      "agency": "antitrust-division",
      "url": "https://www.justice.gov/news/rss?type=press_release&component=atr"
+    },
+    {
+     "name": "Fed",
+     "agency": "federal-reserve-system",
+     "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+     "keep": [
+      "FOMC statement",
+      "economic projections",
+      "^Minutes of",
+      "discount rate",
+      "interest rate",
+      "\\bfinaliz",
+      "final rule",
+      "proposed (rule|guidance)|proposal",
+      "stress test",
+      "capital (rule|requirement|standard|framework)",
+      "stablecoin",
+      "crypto|digital asset",
+      "Basel"
+     ]
     }
    ],
    "queries": [],
