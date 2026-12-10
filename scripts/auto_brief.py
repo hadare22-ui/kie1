@@ -313,7 +313,7 @@ def parse_json(text):
 
 
 def call_model(prompt, key, model):
-    res = ask({"model": model, "max_tokens": 6000,
+    res = ask({"model": model, "max_tokens": 16000,
                "messages": [{"role": "user", "content": prompt}]}, key)
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
     return parse_json(text), res.get("usage", {})
