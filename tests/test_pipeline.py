@@ -1453,6 +1453,19 @@ class RegulationTracking(unittest.TestCase):
     def mapped(self, it):
         return sorted(self.cr.map_tickers(it, self.cfg))
 
+    FED_XML = '<?xml version="1.0" encoding="utf-8" ?>\n<rss version="2.0"><channel><title>FRB: Press Release - All Releases</title>\n<item>\n<title>Federal Reserve issues FOMC statement</title>\n<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm]]></link>\n<guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm]]></guid>\n<description><![CDATA[Federal Reserve issues FOMC statement]]></description>\n<category>Monetary Policy</category>\n<pubDate><![CDATA[Wed, 9 Dec 2026 19:00:00 GMT]]></pubDate>\n</item>\n<item>\n<title>Federal Reserve Board announces approval of application by First Bancorp</title>\n<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm]]></link>\n<guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm]]></guid>\n<description><![CDATA[Federal Reserve Board announces approval of application by First Bancorp]]></description>\n<category>Orders on Banking Applications</category>\n<pubDate><![CDATA[Fri, 4 Dec 2026 21:30:00 GMT]]></pubDate>\n</item>\n<item>\n<title>Federal Reserve Board finalizes rule that will allow banks to use intermediaries for FedNow</title>\n<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261201a.htm]]></link>\n<guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261201a.htm]]></guid>\n<description><![CDATA[Federal Reserve Board finalizes rule that will allow banks to use intermediaries for FedNow]]></description>\n<category>Banking and Consumer Regulatory Policy</category>\n<pubDate><![CDATA[Tue, 1 Dec 2026 15:00:00 GMT]]></pubDate>\n</item>\n<item>\n<title>Federal Reserve announces College Fed Challenge winners</title>\n<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm]]></link>\n<guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm]]></guid>\n<description><![CDATA[Federal Reserve announces College Fed Challenge winners]]></description>\n<category>Other Announcements</category>\n<pubDate><![CDATA[Fri, 20 Nov 2026 14:00:00 GMT]]></pubDate>\n</item>\n</channel></rss>'
+
+    def test_fed_feed_dates_cdata_and_relevance_filter(self):
+        fed = next(r for r in self.cfg["markets"]["us"]["rss"] if r["name"] == "Fed")
+        self.assertEqual(fed["url"], "https://www.federalreserve.gov/feeds/press_all.xml")
+        its = self.cr.rss_items(self.FED_XML, fed["name"], fed["agency"], "us", fed.get("keep"))
+        # תאריך מ-<pubDate> בתוך CDATA, יום בלי ריפוד אפס; הרשאות/אישורי בקשות ופריטי שגרה נחתכים
+        self.assertEqual([(i["pub"], i["title"][:29]) for i in its],
+                         [("2026-12-09", "Federal Reserve issues FOMC st"), ("2026-12-01", "Federal Reserve Board finalize")])
+        self.assertEqual(its[0]["agencies"], ["federal-reserve-system"])
+        self.assertEqual(its[0]["kind"], "press")
+        self.assertEqual(self.cr.default_status(its[0], self.TODAY), "הודעה")
+
     def test_config_covers_every_portfolio_and_israel_stock(self):
         meta = json.loads((ROOT / "content/site/meta.json").read_text(encoding="utf-8"))["portfolio"]
         il = json.loads((ROOT / "config/israel.json").read_text(encoding="utf-8"))["stocks"]
