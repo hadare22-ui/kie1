@@ -183,7 +183,7 @@ def shekel_errors(t, F):
     return []
 
 
-def validate(out, F, facts_json=None):
+def validate(out, F, facts_json=None, min_secs=None):
     facts_json = facts_json or json.dumps(F, ensure_ascii=False)
     if not isinstance(out, dict) or not isinstance(out.get("headline"), str) or not isinstance(out.get("sections"), list):
         return ["מבנה JSON שגוי"]
@@ -192,7 +192,7 @@ def validate(out, F, facts_json=None):
         errs.append("אורך כותרת לא סביר")
     secs = {s.get("id"): s for s in out["sections"] if isinstance(s, dict)}
     for i in IDS:
-        if i not in secs:
+        if i not in secs and len(secs) < (min_secs or len(IDS)):
             errs.append(f"חסר פרק {i}")
     ids = [s.get("id") for s in out["sections"] if isinstance(s, dict)]
     if ids != [i for i in IDS if i in ids] or len(ids) != len(set(ids)) or set(ids) - set(IDS):
@@ -364,6 +364,17 @@ def run(model, key, F, now, fake=None, fake_verify=None):
             log["attempts"].append({"errors": errs, "scrubbed": True})
             if not errs:
                 out = sc
+    if not out and last and cand is not None:  # 10.12.2026: פרק שהעורך השני מצא בו טעות בלי ציטוט — הפרק יורד, השאר מתפרסם (לפחות 4 מ-6)
+        flagged = {e.split(":", 1)[0].strip() for e in (log["attempts"][-1]["errors"] or [])}
+        if flagged and flagged <= set(IDS) and len(IDS) - len(flagged) >= 4:
+            dr = dict(cand, sections=[x for x in cand.get("sections") or [] if x.get("id") not in flagged])
+            errs = validate(dr, F, facts_json, min_secs=4)
+            if not errs and (fake_verify or (key and not fake)):
+                v = verify_review(dr, facts_json, key, model, fake_verify)
+                errs = ["בדיקה שנייה לא הושלמה"] if v is None else v
+            log["attempts"].append({"errors": errs, "dropped": sorted(flagged)})
+            if not errs:
+                out = dr
     if out:
         titles = dict(SECTIONS)
         dates = [v.get("date") for v in F["indices"].values() if v.get("date")]
