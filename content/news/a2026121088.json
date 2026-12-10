@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "10.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) עומדת במרכז הסיכון המשפטי והרגולטורי; מניות השבבים והענן הקשורות אליה (AVGO, TSM, CRWV, NBIS) מושפעות בעקיפין.",
+ "k": 2026121088,
+ "macro": "לחץ רגולטורי על ייצוא שבבים לסין מתגבר, והקונגרס בוחן הגבלות נוספות.",
+ "src": "Yahoo Finance",
+ "sum": "אנבידיה פרסמה דוח 10-Q מאוחר שבו מופיעים איבוד של ג'נסן הואנג וחקירות כגורמי סיכון חדשים. במקביל החברה הורידה את שכר המנכ״ל ל-1 דולר.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה מדווחת על חקירות וגורמי סיכון חדשים בדוח רבעוני מאוחר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSndJWW9ESGJmWjJCMzlBejlQWHVPbU15MkVaM2FrVTc1VmNOOFNVM0lvRktpWDV0ZUtJNi1mZHJuN1hUVklFNWdCVl8wbHdqU0s0WUVQRThpSVJ2M3JtQm5xZjNRMTN2OVpDTTFHTTg3enNRNHBPMVVQZ3plMXZrbU8zcF9JOFNOU0Fwc3FYQUJnSFhNdVJBUWRZaXNWZnFEUkwxanZGUWxRcy12NzFrdjhoWFpUZ0ZZcXMzWjBtb2pHelVkQXRrTEpwcWFsQ0o0T3VnVUJSemlINEF0SU0xV1VLZEo?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "10.12.2026",
+ "eff": {
+  "MU": "+",
+  "AVGO": "+",
+  "SNDK": "+"
+ },
+ "impact": "מיקרון (MU) ו-SK Hynix (000660) מזנקות יחד; ברודקום (AVGO) מושפעת מהדוחות החזקים; סנדיסק (SNDK) נהנית מאותו נרטיב זיכרון.",
+ "k": 2026121087,
+ "macro": "הביקוש לזיכרון לשבבי AI ממשיך להניע את הסקטור, לאחר תקופה של חששות מעודף היצע.",
+ "src": "Yahoo Finance",
+ "sum": "מניות SK Hynix ו-Samsung עלו בעקבות זינוק של מיקרון ב-11.11% ל-739.08 דולר, ובעקבות דוחות ברודקום שעקפו את הציפיות. SK Hynix עלתה ב-4.73% ל-133.79 דולר.",
+ "t": [
+  "MU",
+  "AVGO",
+  "SNDK"
+ ],
+ "title": "מניות שבבי הזיכרון הקוריאניות זינקו בעקבות עליית מיקרון ודוחות Broadcom",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0VhYU5teFdkcDROZm5vSGp4VFBFN3VxN0ZqMWp6U2lYa3lQMmZhV2V1MzRqZjR2VVl2ZDVweFgtTExlcDRjSkFSdUNfWkp4RnlEekktR3ZfWkZPRUFOVmlldEhLbFNMenIxT3EtRzFNRnZUZEVSTlA4YWJWS1VnRHRPVXQycUZrMEhTcVdhZXFfbEd0cVZYSw?oc=5",
+ "auto": true
+}

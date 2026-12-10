@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "10.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "CRWV": "+"
+ },
+ "impact": "נביוס (NBIS) נהנית מהמלצה חיובית של בית השקעות ומתאוששת מהירידה האחרונה; קורוויב (CRWV) מושפעת מאותה קטגוריית ניאו-ענן.",
+ "k": 2026121086,
+ "macro": "מניות הניאו-ענן נסחרות בתנודתיות גבוהה בתוך נרטיב של חששות ממימון תשתיות ה-AI.",
+ "src": "TIKR.com",
+ "sum": "Canaccord פתחה כיסוי של נביוס בהמלצת קנייה עם יעד מחיר של 190 דולר, וטענה שהירידה במניה הלכה רחוק מדי. המניה עלתה ב-8.19% ביום האחרון ל-100.11 דולר.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "Canaccord פתחה בהמלצת קנייה לנביוס עם יעד 190 דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVNCckFqRGtnbUh1OTljRk1Jc2paN1BsMFNsVUlhZkFiem1lU0o5QmY3OXpEZG5mREVxTWtORHdQTjBfLVQ2bXBnWFFjeVg5M3dySG5nbHRVTWdUSmRBYWlCWjNKOXRLSFV3eERydVBLSTJ5cERWV21hVTYtTE1SN3R3bkN5a2tRZnc?oc=5",
+ "auto": true
+}
