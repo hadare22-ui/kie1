@@ -1679,6 +1679,46 @@ class RegulationTracking(unittest.TestCase):
         it, log = self.run_explain("k", ask)
         self.assertEqual(it["state"], "pending")
 
+    def run_fed_main(self, answer, prev=None):
+        fed_url = "https://www.federalreserve.gov/feeds/press_all.xml"
+
+        def fetch(url):
+            if url == fed_url:
+                return self.FED_XML
+            if "federalregister" in url:
+                return json.dumps({"results": []})
+            raise OSError("no network")
+
+        def ask(payload, key):
+            body = payload["messages"][0]["content"]
+            if "אתה עורך" not in body:
+                return {"content": [{"type": "text", "text": "[]"}]}
+            n = len(json.loads(body.split("הפריטים:")[1]))
+            return {"content": [{"type": "text", "text": json.dumps([answer(i) for i in range(n)], ensure_ascii=False)}]}
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "regulation.json"
+            if prev:
+                out.write_text(json.dumps(prev, ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(self.cr, "ask", ask), mock.patch.object(self.cr, "roles_map", return_value={}):
+                self.cr.main(str(out), fetch_fn=fetch, today=dt.date(2026, 12, 10), key="k")
+            return json.loads(out.read_text(encoding="utf-8"))
+
+    def test_fed_fomc_reaches_written_json_end_to_end(self):
+        good = lambda i: {"i": i, "relevant": True, "title_he": "הודעת הפדרל ריזרב על מדיניות הריבית", "what": "הפדרל ריזרב פרסם הודעה של ועדת השוק הפתוח.",
+                          "status": "הודעה", "level": "כללי", "dates": [], "impact": {}}
+        res = self.run_fed_main(good)
+        urls = [r["url"] for r in res["markets"]["us"]]
+        self.assertTrue(any("monetary20261209a" in u for u in urls), urls)
+        self.assertEqual(next(r for r in res["markets"]["us"] if "monetary20261209a" in r["url"])["state"], "ok")
+        # גם כשהמודל מסמן "לא רלוונטי" (כפי שקרה בפרודקשן) פריט מדיניות מוניטרית לא נזרק
+        res = self.run_fed_main(lambda i: {"i": i, "relevant": False})
+        self.assertTrue(any("monetary20261209a" in r["url"] for r in res["markets"]["us"]))
+        # פריט שנזרק בגרסת הסבר ישנה (xv=4) מוסבר מחדש
+        url = "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        prev = {"markets": {}, "irrelevant": [{"id": self.cr.iid(url), "xv": 4}]}
+        res = self.run_fed_main(good, prev)
+        self.assertTrue(any("monetary20261209a" in r["url"] and r["state"] == "ok" for r in res["markets"]["us"]))
+
     def test_irrelevant_is_dropped_and_not_published(self):
         ask = lambda payload, key: {"content": [{"type": "text", "text": json.dumps([{"i": 0, "relevant": False}])}]}
         it, log = self.run_explain("k", ask)
