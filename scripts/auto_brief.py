@@ -587,6 +587,10 @@ def main():
     a = ap.parse_args()
 
     now = dt.datetime.now(IL)
+    from ai_schedule import run_allowed
+    if not run_allowed("brief", now) and not a.fake_output:  # תדירות המודל (config/ai_schedule.json): בריצת ערב התדריך הקיים נשאר — בלי מודל ובלי דריסה בתבנית
+        print("brief: לא ריצת מודל (ערב) — התדריך הקיים נשאר")
+        return 0
     F = build_facts(now)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     log = {"generated": now.isoformat(timespec="minutes"), "model": a.model, "attempts": []}

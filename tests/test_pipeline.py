@@ -15,6 +15,9 @@ import unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# תדירות המודל (config/ai_schedule.json) תלויה בשעה; הבדיקות הקיימות מניחות ריצת מודל. בדיקות התזמון מנקות את המשתנים בעצמן.
+os.environ.setdefault("AI_NEWS_ALWAYS", "1")
+os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
 def load_module(name):
@@ -2571,3 +2574,157 @@ class ValHistory(unittest.TestCase):
         self.assertEqual(self.bf.build_history([v(None, [8, 12, 15])])["tickers"]["A"][0]["mv"], 1)
         self.assertEqual(self.bf.build_history([v(2, 12.0)])["tickers"]["A"][0]["mv"], 1)
         self.assertEqual(self.bf.build_history([v(3, 12.0)])["tickers"]["A"][0]["mv"], 3)
+
+
+class AiSchedule(unittest.TestCase):
+    """תדירות קריאות המודל: שעה בישראל, בוקר/ערב, ידיעות ממתינות שנקלטות בריצה הבאה, ואין דריסה בערב. הכול offline."""
+    IL = dt.timezone(dt.timedelta(hours=2))
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.s = load_module("ai_schedule")
+        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": ""})
+        self.env.start()
+        self.mods = mock.patch.dict(sys.modules, {"ai_schedule": self.s})  # אותו מופע לכל המודולים — כדי שעקיפת il_now תחול
+        self.mods.start()
+
+    def tearDown(self):
+        self.mods.stop()
+        self.env.stop()
+
+    def utc(self, y, m, d, h, mi=0):
+        return dt.datetime(y, m, d, h, mi, tzinfo=dt.timezone.utc)
+
+    def test_config_values(self):
+        c = self.s.config()
+        self.assertEqual(c["news_every_h"], 3)
+        self.assertEqual((c["brief_runs"], c["pages_runs"]), (["morning"], ["morning"]))
+
+    def test_news_hour_in_israel_time_winter_and_summer(self):
+        # חורף UTC+2: 07:23Z = 09:23 בישראל -> כן; 08:23Z = 10:23 -> לא
+        self.assertTrue(self.s.news_model_allowed(self.utc(2026, 12, 11, 7, 23)))
+        self.assertFalse(self.s.news_model_allowed(self.utc(2026, 12, 11, 8, 23)))
+        # קיץ UTC+3: 06:23Z = 09:23 -> כן; 07:23Z = 10:23 -> לא
+        self.assertTrue(self.s.news_model_allowed(self.utc(2026, 7, 1, 6, 23)))
+        self.assertFalse(self.s.news_model_allowed(self.utc(2026, 7, 1, 7, 23)))
+        hours = [h for h in range(7, 24) if self.s.news_model_allowed(self.utc(2026, 12, 11, h - 2, 23))]
+        self.assertEqual(hours, [9, 12, 15, 18, 21])  # שעות ריצת ה-worker: 5 קריאות במקום 17
+
+    def test_env_override_and_collect_data_always(self):
+        t = self.utc(2026, 12, 11, 8, 23)  # 10:23 בישראל
+        with mock.patch.dict(os.environ, {"AI_NEWS_EVERY_H": "1"}):
+            self.assertTrue(self.s.news_model_allowed(t))
+        with mock.patch.dict(os.environ, {"AI_NEWS_EVERY_H": "2"}):
+            self.assertTrue(self.s.news_model_allowed(t))
+            self.assertFalse(self.s.news_model_allowed(self.utc(2026, 12, 11, 7, 23)))
+        with mock.patch.dict(os.environ, {"AI_NEWS_EVERY_H": "zzz"}):
+            self.assertFalse(self.s.news_model_allowed(t))  # ערך לא תקין -> ברירת מחדל 3
+        with mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "1"}):
+            self.assertTrue(self.s.news_model_allowed(t))
+
+    def test_morning_evening_detection_asia_jerusalem(self):
+        self.assertEqual(self.s.slot(self.utc(2026, 12, 11, 6, 35)), "morning")   # 08:35 חורף
+        self.assertEqual(self.s.slot(self.utc(2026, 7, 1, 5, 35)), "morning")     # 08:35 קיץ
+        self.assertEqual(self.s.slot(self.utc(2026, 12, 10, 21, 30)), "evening")  # 23:30 חורף
+        self.assertEqual(self.s.slot(self.utc(2026, 7, 1, 20, 30)), "evening")    # 23:30 קיץ
+        self.assertEqual(self.s.slot(self.utc(2026, 12, 10, 22, 50)), "evening")  # ריצת ערב שהתעכבה אחרי חצות (00:50)
+        self.assertEqual(self.s.slot(self.utc(2026, 12, 11, 10, 0)), "morning")   # ריצת בוקר שהתעכבה עד 12:00
+        self.assertTrue(self.s.run_allowed("brief", self.utc(2026, 12, 11, 6, 35)))
+        self.assertFalse(self.s.run_allowed("brief", self.utc(2026, 12, 10, 21, 30)))
+        self.assertFalse(self.s.run_allowed("pages", self.utc(2026, 12, 10, 21, 30)))
+        self.assertFalse(self.s.run_allowed("regulation", self.utc(2026, 12, 10, 21, 30)))
+        with mock.patch.dict(os.environ, {"AI_RUN_SLOT": "morning"}):
+            self.assertTrue(self.s.run_allowed("pages", self.utc(2026, 12, 10, 21, 30)))
+
+    def test_hot_news_pending_item_is_explained_at_next_model_turn(self):
+        cn = load_module("collect_news")
+        ab = load_module("auto_brief")
+        ne = NewsExplain("test_end_to_end_with_model_and_cache"); ne.setUp()
+        base, good = ne.it, ne.good()
+        calls = []
+
+        def ask(payload, key):
+            calls.append(1)
+            return {"content": [{"type": "text", "text": json.dumps([good], ensure_ascii=False)}]}
+        port = ne.port
+        env = {"ANTHROPIC_API_KEY": "x"}
+        with mock.patch.dict(os.environ, env), mock.patch.object(cn, "portfolio_info", return_value=port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=ask):
+            items = [dict(base)]
+            with mock.patch.object(self.s, "il_now", return_value=self.utc(2026, 12, 11, 8, 23)):  # 10:23 — לא תור המודל
+                log = cn.explain_news(items, {})
+            self.assertEqual((calls, log["pending"], log["errors"], log["explained"]), ([], 1, [], 0))
+            self.assertNotIn("level", items[0])  # הכותרת עדיין מופיעה, בלי הסבר
+            # הריצה השמורה (בלי הסבר) נטענת כ-keep בריצה הבאה; הידיעה לא נשכחת
+            kept = {"11.12.2026": items}
+            items2 = [dict(base)]
+            with mock.patch.object(self.s, "il_now", return_value=self.utc(2026, 12, 11, 10, 23)):  # 12:23 — תור המודל
+                log2 = cn.explain_news(items2, kept)
+        self.assertEqual((bool(calls), log2["pending"], log2["explained"], items2[0]["level"]), (True, 0, 1, "עיקרי"))
+
+    def test_digest_waits_for_model_turn(self):
+        cn = load_module("collect_news")
+        its = [{"link": f"L{i}", "what": "מה שקרה"} for i in range(3)]
+        days = {dt.date(2026, 12, 11): its}
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), \
+             mock.patch.object(self.s, "il_now", return_value=self.utc(2026, 12, 11, 8, 23)), \
+             mock.patch.object(cn, "make_digest", side_effect=AssertionError("model must not be called")):
+            self.assertEqual(cn.digest_days(days, {}, {"errors": []}), {})
+
+    def test_regulation_evening_defers_to_morning(self):
+        cr = load_module("collect_regulation")
+        item = {"id": "a", "title": "Rule", "url": "https://x/y", "pub": "2026-12-10", "market": "us", "agency": "SEC", "kind": "Rule", "map": {}}
+        log = {"explained": 0, "cached": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+        markets = {"us": [item]}
+        with mock.patch.dict(os.environ, {"AI_RUN_SLOT": "evening"}), mock.patch.object(cr, "ask", side_effect=AssertionError("no model in the evening")):
+            cr.explain(markets, {}, dt.date(2026, 12, 10), log, "k")
+        self.assertEqual((log["pending"], log["errors"], item["state"]), (1, [], "pending"))
+
+    def test_brief_evening_leaves_existing_files_untouched(self):
+        ab = load_module("auto_brief")
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "data").mkdir(); (d / "content/site").mkdir(parents=True)
+            old = json.dumps({"date": "11.12.2026", "headline": "ישן"})
+            for rel in ("content/site/brief.json", "data/brief_draft.json", "content/site/meta.json"):
+                (d / rel).write_text(old, encoding="utf-8")
+            with mock.patch.object(ab, "ROOT", d), mock.patch.dict(os.environ, {"AI_RUN_SLOT": "evening", "ANTHROPIC_API_KEY": "x"}), \
+                 mock.patch.object(ab, "build_facts", side_effect=AssertionError("must not run")), \
+                 mock.patch.object(ab, "call_model", side_effect=AssertionError("no model")), \
+                 mock.patch.object(sys, "argv", ["auto_brief.py", "--mode", "live"]):
+                self.assertEqual(ab.main(), 0)
+            for rel in ("content/site/brief.json", "data/brief_draft.json", "content/site/meta.json"):
+                self.assertEqual((d / rel).read_text(encoding="utf-8"), old)
+
+    def test_pages_main_has_gate_before_model_jobs(self):
+        src = (ROOT / "scripts/auto_pages.py").read_text(encoding="utf-8")
+        self.assertIn('run_allowed("pages", NOW)', src)
+        self.assertLess(src.index('run_allowed("pages", NOW)'), src.index("results = list(ex.map(run, jobs))"))
+        self.assertIn("if weekly and KEY and ai_ok:", src)  # בערב מצב השבועי לא נצרב
+
+    def test_qa_pending_news_threshold(self):
+        import shutil
+        import subprocess
+        now = dt.datetime.now(self.s.IL)
+
+        def run(minutes_old, errors):
+            with tempfile.TemporaryDirectory() as d:
+                d = pathlib.Path(d)
+                shutil.copytree(ROOT / "scripts", d / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+                shutil.copytree(ROOT / "config", d / "config")
+                (d / "data").mkdir()
+                t = now - dt.timedelta(minutes=minutes_old)
+                hn = {"generated": now.isoformat(), "log": {"pending": 1, "errors": errors},
+                      "days": [{"date": t.strftime("%d.%m.%Y"), "items": [{"title": "x", "link": "L", "time": t.strftime("%H:%M")}]}]}
+                (d / "data/hotnews.json").write_text(json.dumps(hn), encoding="utf-8")
+                subprocess.run([sys.executable, str(d / "scripts/qa_check.py")], cwd=d, capture_output=True, timeout=120)
+                h = json.loads((d / "data/health.json").read_text(encoding="utf-8"))
+            allm = json.dumps(h, ensure_ascii=False)
+            return [m for m in (h.get("critical") or []) if "החמות" in m and "הסבר" in m], [m for m in (h.get("minor") or h.get("issues") or []) if "החמות" in m], allm
+        err = ["מודל: API 500"]
+        crit_new, low_new, _ = run(60, err)         # צעירה מסף ה-news_every_h+1 — לא קריטי
+        self.assertEqual(crit_new, [])
+        crit_old, _, _ = run(60 * 6, err)           # ישנה מהסף ועם שגיאה — קריטי
+        self.assertEqual(len(crit_old), 1)
+        crit_noerr, low_noerr, _ = run(60 * 6, [])  # ישנה בלי שגיאה — משני בלבד
+        self.assertEqual((crit_noerr, len(low_noerr)), ([], 1))

@@ -1,4 +1,5 @@
 # 10 החדשות החמות לכל יום ב-10 הימים האחרונים. כל שעה: איסוף, שמירה ב-data/hotnews.json ופרסום.
+# קריאות המודל (הסברים) רק בשעות שמתחלקות ב-news_every_h (config/ai_schedule.json, עקיפה: vars.AI_NEWS_EVERY_H); ידיעות שנאספו בין הריצות מוסברות בריצה הבאה.
 name: news
 on:
   push:
@@ -21,17 +22,20 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+          AI_NEWS_EVERY_H: ${{ vars.AI_NEWS_EVERY_H }}
       - name: חדשות ישראל (בורסת תל אביב) — לא חוסם
         run: python3 scripts/run_step.py "חדשות ישראל" -- python3 scripts/collect_news.py data/hotnews_il.json --market il
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+          AI_NEWS_EVERY_H: ${{ vars.AI_NEWS_EVERY_H }}
       # כל החדשות באתר מתעדכנות כל שעה: חדשות לכל חברה (ארה״ב וישראל) ועמוד החדשות (vars.AUTO_NEWS). ידיעה מעובדת פעם אחת (data/news_ai_cache.json),
       # ועמוד החדשות פונה למודל רק כשיש מועמדים חדשים. מחקר החברות (data/research.json) — הגרסה האחרונה שנשמרה ב-collect-data.
       - name: חדשות לכל חברה ועמוד החדשות — לא חוסם
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+          AI_NEWS_EVERY_H: ${{ vars.AI_NEWS_EVERY_H }}
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: |
           python3 scripts/run_step.py "חדשות לכל חברה ועמוד החדשות" -- python3 scripts/news_ai.py --news-mode "${{ vars.AUTO_NEWS || 'draft' }}"

@@ -79,8 +79,37 @@ for d in hot[:3]:
     if len(d.get("items", [])) < 10:
         low(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
 xl = load("data/hotnews.json").get("log") or {}
+
+
+def unexplained(days, min_age_h):
+    """ידיעות בלי הסבר (ולא כאלה שוויתרנו עליהן אחרי 3 ניסיונות) שפורסמו לפני יותר מ-min_age_h שעות. ידיעה חדשה יותר ממתינה לתור הבא של המודל ואינה תקלה."""
+    n = 0
+    for d in days:
+        for i in d.get("items", []):
+            if i.get("level") or i.get("xt", 0) >= 3:
+                continue
+            try:
+                t = dt.datetime.strptime(f"{d['date']} {i.get('time') or '00:00'}", "%d.%m.%Y %H:%M").replace(tzinfo=IL)
+            except (KeyError, ValueError):
+                n += 1; continue
+            if (now - t).total_seconds() / 3600 > min_age_h:
+                n += 1
+    return n
+
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ai_schedule import news_every_h  # noqa: E402
+NEWS_GRACE_H = news_every_h() + 1  # המודל קורא פעם ב-news_every_h שעות (+שעה לעיכוב ריצה): ידיעה צעירה מזה עדיין לא "בלי הסבר"
 if xl.get("pending"):
-    (crit if xl.get("errors") else low)(f"10 החדשות החמות: {xl['pending']} ידיעות בלי הסבר בעברית" + (" — " + "; ".join(xl.get("errors", []))[:200] if xl.get("errors") else ""))
+    old_pending = unexplained(hot, NEWS_GRACE_H)
+    info["news_pending"], info["news_pending_old"] = xl["pending"], old_pending
+    if xl.get("errors"):
+        if old_pending:
+            crit(f"10 החדשות החמות: {old_pending} ידיעות בלי הסבר בעברית" + " — " + "; ".join(xl.get("errors", []))[:200])
+        else:
+            low(f"10 החדשות החמות: {xl['pending']} ידיעות ממתינות להסבר" + " — " + "; ".join(xl.get("errors", []))[:200])
+    elif old_pending:
+        low(f"10 החדשות החמות: {old_pending} ידיעות בלי הסבר בעברית")
 if xl.get("rejected"):
     low(f"10 החדשות החמות: {len(xl['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 

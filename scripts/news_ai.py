@@ -422,6 +422,9 @@ def main():
     a = ap.parse_args()
     now = dt.datetime.now(IL)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from ai_schedule import news_model_allowed
+    turn = news_model_allowed()  # לא תור של המודל: האיסוף והכותרות ממשיכים, ההסברים (cache) והעמוד הראשי ממתינים לריצה הבאה
     names = {p.stem: (load(f"content/companies/{p.stem}.json").get("he") or p.stem) for p in (ROOT / "content/companies").glob("*.json")}
     log = {"generated": now.isoformat(timespec="minutes"), "model": a.model, "usage": [], "errors": [], "rejected": 0}
 
@@ -438,7 +441,8 @@ def main():
     log["items_collected"] = len(items)
     items = shortlist(items)
     log["items"] = len(items)
-    cache = process(items, names, key, a.model, log) if key else load("data/news_ai_cache.json", {})
+    cache = process(items, names, key, a.model, log) if key and turn else load("data/news_ai_cache.json", {})
+    log["model_turn"] = bool(turn)
     if not key:
         log["errors"].append("אין ANTHROPIC_API_KEY — חדשות בלי תרגום ובלי עיבוד")
     cn = company_news(items, cache, now)
@@ -447,9 +451,12 @@ def main():
 
     try:  # מניות ישראל: כישלון לא מפיל את הצעד
         if not a.no_fetch:
-            main_il(now, key, a.model, log)
+            main_il(now, key if turn else "", a.model, log)
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"il: {e}")
+    if key and not turn:  # עמוד החדשות הראשי והטיוטה נשארים כפי שהיו; ריצה זו רק רעננה את הכותרות
+        print(json.dumps({"model_turn": False, "items": log.get("items")}, ensure_ascii=False))
+        return 0
     main_items = main_news(items, cache, names, now, key, a.model, a.news_mode, log) if key else []
     log["main_items"] = len(main_items)
     if a.news_mode == "live":

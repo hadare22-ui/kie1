@@ -461,6 +461,12 @@ def main():
                                                      **({"official_data": mw_country(mc.get("mw", k))} if mw_country(mc.get("mw", k)) else {})},
                                  M.get(fld, ""), 2200))
 
+    # תדירות המודל (config/ai_schedule.json): בריצת ערב אין קריאות מודל והטקסטים הקיימים נשארים; העדכונים בקוד (אירועים, דוחות, אג״ח) ממשיכים
+    from ai_schedule import run_allowed
+    ai_ok = run_allowed("pages", NOW)
+    if not ai_ok:
+        jobs = []
+
     def run(j):
         name, target, instr, factsf, old, mx = j
         try:
@@ -505,7 +511,7 @@ def main():
     if a.mode == "live":
         for k in changed:
             (ROOT / f"content/site/{k}.json").write_text(json.dumps(S[k], ensure_ascii=False, indent=1), encoding="utf-8")
-        if weekly and KEY:
+        if weekly and KEY and ai_ok:
             (ROOT / "data/pages_state.json").write_text(json.dumps({"weekly": NOW.isoformat(timespec="minutes")}), encoding="utf-8")
     print(json.dumps({"weekly": weekly, "written": len(LOG["written"]), "rejected": LOG["rejected"][:6], "errors": LOG["errors"][:6]}, ensure_ascii=False))
     return 0

@@ -1,0 +1,9 @@
+{
+ "_note": "תדירות קריאות המודל (scripts/ai_schedule.py). news_every_h: הסברי חדשות (החמות, ישראל, לכל חברה) רק בריצות שבהן שעה בישראל מתחלקת במספר הזה; האיסוף נשאר כל שעה, וידיעות שנאספו בין הריצות מוסברות בריצה הבאה. ריצות collect-data (בוקר וערב) תמיד מפעילות את חדשות החברות. brief_runs / pages_runs / regulation_runs: באילו ריצות collect-data המודל נקרא (morning = ריצת הבוקר 08:35; evening = ריצת הערב 23:30, שבה הטקסטים הקיימים נשארים כמות שהם). morning_from/morning_to: חלון השעות (שעון ישראל) שנחשב בוקר, כדי שעיכוב ב-GitHub לא יהפוך בוקר לערב.",
+ "news_every_h": 3,
+ "brief_runs": ["morning"],
+ "pages_runs": ["morning"],
+ "regulation_runs": ["morning"],
+ "morning_from": 5,
+ "morning_to": 16
+}

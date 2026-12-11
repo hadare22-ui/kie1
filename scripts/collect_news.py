@@ -483,6 +483,13 @@ def verify_titles(pairs, model, key, ask, parse_json, log):
     return bad
 
 
+def model_turn():
+    """האם ריצה זו רשאית לקרוא למודל (כל news_every_h שעות בשעון ישראל; האיסוף עצמו רץ כל שעה)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from ai_schedule import news_model_allowed
+    return news_model_allowed()
+
+
 def explain_news(items, keep):
     """לכל ידיעה: כותרת בעברית, מה דווח, מה ההשלכות, אילו מניות בתיק מושפעות, ורמת חשיבות (עיקרי / משני / כללי).
     רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
@@ -505,6 +512,9 @@ def explain_news(items, keep):
             seen.add(it["link"]); todo.append(it)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not todo:
+        return log
+    if not model_turn():  # לא תור של המודל (config/ai_schedule.json): הידיעות נשארות ממתינות ויוסברו בריצה הבאה שבה המודל נקרא
+        log["pending"] = len(todo)
         return log
     if not key:
         log["errors"].append("אין ANTHROPIC_API_KEY — הידיעות לא הוסברו"); log["pending"] = len(todo)
@@ -684,7 +694,7 @@ def digest_days(all_days, old_days, log):
         else:
             todo.append((d, ex, sig))
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not todo or not key:
+    if not todo or not key or not model_turn():
         return out
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     from auto_brief import ask, parse_json
