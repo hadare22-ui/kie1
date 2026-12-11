@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "11.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "MU": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת בלב הסערה; ההשפעה נוגעת גם לשותפות בשרשרת השבבים כמו TSMC ומיקרון.",
+ "k": 2026121177,
+ "macro": "לחץ משפטי ורגולטורי על ענקיות השבבים מוסיף אי-ודאות לסקטור כולו, במיוחד בזמן שהביקוש לשבבי AI עדיין חזק.",
+ "src": "מעריב",
+ "sum": "לפי דיווחים, ג'נסן הואנג התפטר מתפקיד מנכ״ל אנבידיה על רקע מעורבות במערכת יחסים אישית ותביעות משפטיות, ואנבידיה דיווחה על מנכ״לית זמנית.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "MU"
+ ],
+ "title": "ג'נסן הואנג התפטר מתפקיד מנכ״ל אנבידיה; המניה צוללת",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Pai01VGVSYl9HYVdyS1VMM3dHMXdibjBXaDdYRk5oV1ZMR0JpWW5QdnEwNUZpa2cwMGNOUjA4WURkT3ZFeG9ZNk9BWDFkWWg3WVFHRHl0N093YmF5VFFPamhMaw?oc=5",
+ "auto": true
+}

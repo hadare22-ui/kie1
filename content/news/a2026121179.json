@@ -1,0 +1,21 @@
+{
+ "cat": "ביטחון",
+ "d": "11.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "IBM": "+"
+ },
+ "impact": "מיקרוסופט (MSFT) נדרשת להתמודד עם דרישות רגולטוריות ואבטחה מוגברות; גם IBM עשויה להיות מושפעת מביקוש לאבטחה.",
+ "k": 2026121179,
+ "macro": "הדיון הרגולטורי על בינה מלאכותית ואבטחת סייבר מתחזק, ומגדיר מחדש את עלויות הציות של חברות הטכנולוגיה.",
+ "src": "כלכליסט",
+ "sum": "ביל גייטס הזהיר כי בשנה הקרובה צפויה מתקפת סייבר מדי שבוע, ודרש הקמת רגולטור לבינה מלאכותית עם ביקורת חובה.",
+ "t": [
+  "MSFT",
+  "IBM"
+ ],
+ "title": "תחזית קודרת של גייטס: מתקפת סייבר מדי שבוע בשנה הקרובה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Bd0NIaWl0VkJsU2lPNTU5STZyX0RSRm8zNFdzUFVrczdXNEhkOWJDWjVvcWVOUXdNZnpZOGFQM0RPZ3J2SkdqOW14em56VHJFOS00X1RCZDl3VVRkSGxSTzRfZ2Y5YmFISmZB?oc=5",
+ "auto": true
+}

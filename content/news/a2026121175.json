@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "11.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) חשופות לסיכון עיכובים בפרויקטים ולחצים במימון חברות הניאו-ענן.",
+ "k": 2026121175,
+ "macro": "חברות הניאו-ענן נמצאות בלחץ מימוני הולך וגובר, והשהיות בפרויקטים גדולים מחזקות את החשש מעיכובים בהרחבת תשתיות ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניית קורוויב ירדה בכ-7.2% ביום המסחר האחרון לאחר דיווחים על השהיית פרויקט על ידי מפתח. המניה ירדה בכ-68% מאז מאי לפי דיווחים.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית קורוויב צונחת ב-6% לאחר שמפתח הפסיק פרויקט",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTmE1TktYY1JUT3pwWURYNnVidnkxOXhyU1Z4UmV4ZF9fZjJpanJPUFlFUXFfUFFWSVBzb3Yzc28zbXBFQndtOHVXZVZVaU96Tm1FLXB2d3gzemxwb092cElINVNZSWF3SG45TGJvTXpkTEhCeEFPOExJUzhVVUo1Tk1QWXBEWVN4QmhZRWNYQXVtdU8xUmI5UzZzTDg?oc=5",
+ "auto": true
+}
