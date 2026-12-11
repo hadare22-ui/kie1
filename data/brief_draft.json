@@ -1,11 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-10T23:47+02:00",
+  "generated": "2026-12-11T08:42+02:00",
   "model": "claude-haiku-5-5",
   "attempts": [
    {
     "errors": [
-     "CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnBPPfczdVuRQiwbwZi\"}"
+     "CreditExhausted: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuUz8ZukZhtsF8XwYd6d\"}"
     ]
    }
   ],
@@ -13,8 +13,8 @@
   "template_errors": []
  },
  "brief": {
-  "date": "10.12.2026",
-  "headline": "חמישי 10.12 — אס-אנד-פי 500 -2.91%, נאסד״ק -3.03%, דאו -3.13%; קוספי +1.71%, טייווקס +0.64%.",
+  "date": "11.12.2026",
+  "headline": "שישי 11.12 — אס-אנד-פי 500 -2.91%, נאסד״ק -3.03%, דאו -3.13%; קוספי -5.19%, טייווקס -5.31%.",
   "points": [
    [
     "הסגירה בארה״ב — 10.12",
@@ -22,7 +22,7 @@
    ],
    [
     "אסיה וישראל",
-    "קוספי 5,351.09 (+1.71%, 10.12); טייווקס 38,880.12 (+0.64%, 10.12); ניקיי 59,814.04 (+0.77%, 10.12); ת״א 35 4,113.93 (-0.13%, 10.12) (נתוני שוק)."
+    "קוספי 5,073.16 (-5.19%, 11.12); טייווקס 36,814.39 (-5.31%, 11.12); ניקיי 57,588.64 (-3.72%, 11.12); ת״א 35 4,113.93 (-0.13%, 10.12) (נתוני שוק)."
    ],
    [
     "הבולטות בתיק",
@@ -37,16 +37,16 @@
     "MU — 17.12 (יאהו פייננס)."
    ],
    [
-    "חדשות — Yahoo Finance",
-    "US regulators clinch sweeping bank capital rule overhaul in win for Wall Street (Yahoo Finance, 10.12)."
+    "חדשות — Investing.com",
+    "Asia stocks tumble as AI funding fears hammer chipmakers (Investing.com, 11.12)."
    ],
    [
     "חדשות — Yahoo Finance",
-    "Stock Market News for Dec 10, 2026 (Yahoo Finance, 10.12)."
+    "Tech’s Forward Earnings Estimates Topped 90% Growth, “Which We Have Just Never Seen Before,” Says Schwab’s Gordon. Can Nvidia Deliver? (Yahoo Finance, 11.12)."
    ],
    [
-    "חדשות — Yahoo! Finance Canada",
-    "Broadcom Q4 Earnings Beat on AI Chip and Software Strength (Yahoo! Finance Canada, 10.12)."
+    "חדשות — Yahoo Finance",
+    "Dow Jones Futures Fall After Market Sell-Off; Nvidia Nears Lows As Recent Buys Buckle (Yahoo Finance, 11.12)."
    ]
   ],
   "prices": [
@@ -65,14 +65,14 @@
     "10.12",
     "40.9",
     "16.7",
-    "507.43$ (קונצנזוס יאהו)",
+    "501.75$ (קונצנזוס יאהו)",
     "-34.8%"
    ],
    [
     "TSM",
     "324.26$ (-5.03%)",
     "10.12 (תעודת מניה אמריקאית)",
-    "20.8",
+    "21.0",
     "13.8",
     "590.09$ (קונצנזוס יאהו)",
     "-33.5%"
@@ -110,14 +110,14 @@
     "10.12",
     "23.0",
     "14.1",
-    "20.60$ (קונצנזוס יאהו)",
+    "20.56$ (קונצנזוס יאהו)",
     "-57.6%"
    ],
    [
     "HOOD",
     "69.20$ (-6.93%)",
     "10.12",
-    "29.7",
+    "31.9",
     "20.2",
     "121.00$ (קונצנזוס יאהו)",
     "-47.5%"
@@ -137,7 +137,7 @@
     "10.12",
     "—",
     "—",
-    "109.29$ (קונצנזוס יאהו)",
+    "109.32$ (קונצנזוס יאהו)",
     "-68.2%"
    ],
    [
@@ -171,7 +171,7 @@
     "000660",
     "124.62$ (-6.85%)",
     "10.12 (תעודת מניה אמריקאית)",
-    "6.6",
+    "6.9",
     "3.1",
     "244.21$ (קונצנזוס יאהו)",
     "-37.6%"
@@ -179,6 +179,6 @@
   ],
   "auto": "template"
  },
- "MARKET_NOTE": "<p><b>מילה על השוק — 10.12.2026.</b> נכון ל-10.12.2026: אס-אנד-פי 500 -2.91%, נאסד״ק -3.03%. המניות הבולטות בתיק: AVGO +1.99%, ONDS -0.24%; בצד השני NBIS -9.87%, SNDK -8.55%. השבוע מתפרסמים דוחות של MU.</p>",
- "statusNote": "מדדי ארה״ב: סגירה 10.12 · אסיה: 10.12 · חדשות: 10.12"
+ "MARKET_NOTE": "<p><b>מילה על השוק — 11.12.2026.</b> נכון ל-11.12.2026: אס-אנד-פי 500 -2.91%, נאסד״ק -3.03%. המניות הבולטות בתיק: AVGO +1.99%, ONDS -0.24%; בצד השני NBIS -9.87%, SNDK -8.55%. השבוע מתפרסמים דוחות של MU.</p>",
+ "statusNote": "מדדי ארה״ב: סגירה 10.12 · אסיה: 11.12 · חדשות: 11.12"
 }
