@@ -13,6 +13,7 @@
 פלט: /tmp/.../scratchpad/scenarios.json
 """
 import json
+import jsonsafe  # noqa: E402
 import math
 import pathlib
 import statistics
@@ -756,7 +757,7 @@ def main():
     import datetime as dt
     out = gate_all(out, prev, warnings)
     ok = {t: v for t, v in out.items() if v.get("scen")}
-    OUT.write_text(json.dumps({"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "usdils": fx, "rf_us": rf_us, "rf_il": rf_il,
+    OUT.write_text(jsonsafe.dumps({"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "usdils": fx, "rf_us": rf_us, "rf_il": rf_il,
                                "version": 3, "warnings": warnings, "items": ok, "missing": [f"{t}: {v.get('error') or '; '.join(v.get('notes', []))}" for t, v in out.items() if t not in ok]},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for w in warnings:

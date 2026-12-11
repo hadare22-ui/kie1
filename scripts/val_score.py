@@ -3,6 +3,7 @@
 שימוש: python3 scripts/val_score.py [--cache raw.json]   (--cache: שומר/טוען את הנתונים הגולמיים — לא פונים שוב ליאהו לסימול שכבר נשמר)"""
 import datetime as dt
 import json
+import jsonsafe  # noqa: E402
 import math
 import pathlib
 import statistics
@@ -383,7 +384,7 @@ def main():
         if s:
             it["score"] = s
             n_ok += 1
-    VAL.write_text(json.dumps(V, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    VAL.write_text(jsonsafe.dumps(V, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("T,score,rating,conf,value,quality,trend,risk,excess")
     for t, it in items.items():
         s = it.get("score")
