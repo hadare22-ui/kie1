@@ -1,32 +1,32 @@
 {
  "log": {
-  "generated": "2026-12-10T23:46+02:00",
+  "generated": "2026-12-11T07:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [],
   "errors": [
-   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}",
-   "items batch 1: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6bM11CpFgVQRyWuY\"}",
-   "items batch 2: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6d5Zm85NS6RzzrZz\"}",
-   "items batch 3: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6b6VrYGDTaHH3Sjr\"}",
-   "items batch 4: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}",
-   "items batch 5: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}",
-   "items batch 6: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}",
-   "items batch 7: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6abvLQSmWUKyPehd\"}",
-   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6d5Zm85NS6RzzrZz\"}",
-   "main: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChtnA6d5Zm85NS6RzzrZz\"}"
+   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84LS3VpumwfYMTr2J\"}",
+   "items batch 1: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KC6PH61tqLwH7nB\"}",
+   "items batch 2: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84NfoqJJVsbQsR6M1\"}",
+   "items batch 3: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KhDNJJEFePwzt4U\"}",
+   "items batch 4: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KC6PH61tqLwH7nB\"}",
+   "items batch 5: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KC6PH61tqLwH7nB\"}",
+   "items batch 6: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KC6PH61tqLwH7nB\"}",
+   "items batch 7: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84KC6PH61tqLwH7nB\"}",
+   "items batch 0: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84LS3VpumwfYMTr2J\"}",
+   "main: API 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84LS3VpumwfYMTr2J\"}"
   ],
   "rejected": 0,
-  "items_collected": 358,
-  "items": 305,
+  "items_collected": 360,
+  "items": 306,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 4,
+   "DSCT": 5,
    "MZTF": 6,
-   "FIBI": 3,
+   "FIBI": 4,
    "HARL": 3,
    "PHOE": 1,
-   "CLIS": 0,
+   "CLIS": 6,
    "MGDL": 6,
    "TASE": 2,
    "ESLT": 6,
@@ -34,10 +34,25 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 0,
-   "NWMD": 3
+   "NWMD": 2
   },
   "main_items": 0,
-  "pruned": []
+  "pruned": [
+   "a2026113059.json",
+   "n2026113098.json",
+   "a2026113050.json",
+   "a2026113060.json",
+   "a2026113051.json",
+   "a2026113056.json",
+   "n2026113099.json",
+   "a2026113058.json",
+   "a2026113054.json",
+   "a2026113055.json",
+   "a2026113052.json",
+   "a2026113053.json",
+   "a2026113057.json",
+   "a2026113061.json"
+  ]
  },
  "main": []
 }
