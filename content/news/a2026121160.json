@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "11.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "+"
+ },
+ "impact": "בלום אנרג׳י (BE), CEG ו-VRT נהנות מהביקוש לתשתית חשמל ומהפתרונות לשימוש באתר, אך החששות מעומס על הרשת עשויים להכביד על הביצוע.",
+ "k": 2026121160,
+ "macro": "מרכזי הנתונים הופכים לגורם מכריע בביקוש לחשמל בארה״ב, ומעמידים את תשתיות האנרגיה במרכז תשומת הלב של השוק.",
+ "src": "Reuters",
+ "sum": "מפעיל הרשת בטקסס צופה שביקוש החשמל במדינה יגדל פי שלושה בשמונה השנים הקרובות, בעיקר בשל פריחת מרכזי הנתונים. בלום אנרג׳י (BE) נסחרת ב-180.31 דולר לאחר ירידה של 6.86%.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "ביקוש החשמל בטקסס צפוי להשתלש פי שלושה בשמונה שנים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaUsza3l1QUpEY0VCYnpDSXcyTzVGOTg1UmNsem5SXzhPUFdRenpGZUZiUlBQMGxUbGxVdDFWVEFmN3I4M0dDZ2pjNjk5T01idzlQaDVxcGw4MlNUREJsbURTTldGNlp6eWp5cUM0TEhNbjN0dUVYSUVUeUdJRTNCVUladGpZWTV0dFRyNVBKWkhtaUpOOTFJU3hsZmk2UWlPT2s2U2hxaGFXRkh6?oc=5",
+ "auto": true
+}

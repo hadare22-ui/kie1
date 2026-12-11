@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "11.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "AVGO": "+"
+ },
+ "impact": "נביוס (NBIS) ו-CRWV מושפעות מהמסר, שכן הוא מצמצם את הודאות לגבי הביקוש לתשתיות ניאו-ענן. ברודקום (AVGO) נשענת על לקוחות שבבים גדולים ולכן פחות חשופה לחלק הזה של השוק.",
+ "k": 2026121156,
+ "macro": "חברות הניאו-ענן נשענות על מימון חיצוני להשקעות בתשתית, והשוק בוחן ביתר רגישות את קשר הביקוש לחוזים מול לקוחות גדולים.",
+ "src": "Yahoo Finance",
+ "sum": "ברודקום מסרה שלא תפעל לעסקאות ניאו-ענן עצמאיות, אלא אם חמשת לקוחות השבבים המובילים עומדים מאחורי הביקוש. נביוס נסחרת ב-90.23 דולר לאחר ירידה של 9.87% ביום המסחר הקודם.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "AVGO"
+ ],
+ "title": "ברודקום לא תרדוף עסקאות ניאו-ענן עצמאיות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONTltUzdxWkFlR1NJWG9hMVE3MlcxWmVoU3pkSTFNOF92a3I4cnpER25xVHVXcFVIVE9FUjkwaGxhWnI5R1FFc25XdzlHRHpZVXVFbmhQZ09mNlRldTFiLTV6X0h4b0llVU9rbENMa0dkeVhYalI1dkMzX092cC1fRUxoemxoRDJ6VDM1Q1MtbnJUS29rbVFVX1lR?oc=5",
+ "auto": true
+}

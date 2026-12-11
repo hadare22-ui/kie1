@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-11T14:13+02:00",
+  "generated": "2026-12-11T15:26+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2570,
+    "input_tokens": 2101,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4234,
+    "output_tokens": 2871,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,158 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2951,
+    "input_tokens": 27477,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4821,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3049,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4628,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2972,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4011,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2666,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3652,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2728,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4110,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2911,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4068,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2824,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4266,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 831,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 713,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1200,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1361,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 27462,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2349,
+    "output_tokens": 2670,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -181,11 +37,11 @@
    }
   ],
   "errors": [
-   "items batch 4: no valid JSON in model output"
+   "main item rejected: מנכ״ל ג׳נסן הואנג מתפטר ומשכורתו ירדה לדולר אחד ['189']"
   ],
   "rejected": 0,
-  "items_collected": 363,
-  "items": 304,
+  "items_collected": 367,
+  "items": 303,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -205,132 +61,125 @@
    "AZRG": 1,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "תוכנה",
-   "d": "11.12.2026",
-   "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט עשויה להיות מושפעת משיח סביב אמינות האבטחה שלה ומעלויות התיקון, בעיקר בטווח הקצר.",
-   "k": 2026121150,
-   "macro": "סיכוני סייבר הפכו לנושא מרכזי במגזר התוכנה והענן, במיוחד בעידן הבינה המלאכותית.",
-   "src": "Reuters",
-   "sum": "מיקרוסופט פרסמה תיקון דחוף לפגם אבטחה קריטי שכבר נמצא בשימוש בהתקפות פעילות. הפגם מחייב עדכון מיידי אצל לקוחות החברה.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "מיקרוסופט משחררת תיקון חירום לפגם קריטי שנמצא בהתקפה פעילה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQTk5b2dVSXV3T0loa0xlSkdIQm44T2UwMXppQXVWVGFjdXhLaktUVHd2ekp6S0xvWkZKYmlEaXRmQ1pXbHFFT0J2UXJxMDhGMF8wQklWeC1JcFlLTUpFbktzbnFNLU5oUnQ5czh4Sm1wWDBHYVdSZm1zQ204aVVKSU10YVlKVnppQS1uenc1cEZUcE45MlBobUpsTUlYWVZTaXcyUVljY19vVFlqWnc?oc=5",
-   "auto": true
-  },
-  {
    "cat": "ענן",
    "d": "11.12.2026",
    "eff": {
+    "NBIS": "-",
     "CRWV": "-",
-    "NBIS": "-"
+    "AVGO": "+"
    },
-   "impact": "קורוויב ונביוס נמצאות במוקד הביקורת, וירידתן בולטת לאחר אזהרות מאנבידיה על עיכובים בבניית מרכזי נתונים.",
-   "k": 2026121151,
-   "macro": "חשש מהאטה בהשקעות התשתית בבינה מלאכותית ומתנאי מימון מחמירים מכביד על כלל מגזר הניאו-ענן.",
-   "src": "TIKR.com",
-   "sum": "ג'ים קרמר הגדיר את חברות ענני ה״נאו״ כפגיעות ביותר במגזר הבינה המלאכותית. קורוויב ונביוס נסחרות ביום השני ברציפות בירידות, עם נפילה של 6.41% ו-9.87% אתמול בהתאמה.",
+   "impact": "נביוס (NBIS) ו-CRWV מושפעות מהמסר, שכן הוא מצמצם את הודאות לגבי הביקוש לתשתיות ניאו-ענן. ברודקום (AVGO) נשענת על לקוחות שבבים גדולים ולכן פחות חשופה לחלק הזה של השוק.",
+   "k": 2026121156,
+   "macro": "חברות הניאו-ענן נשענות על מימון חיצוני להשקעות בתשתית, והשוק בוחן ביתר רגישות את קשר הביקוש לחוזים מול לקוחות גדולים.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום מסרה שלא תפעל לעסקאות ניאו-ענן עצמאיות, אלא אם חמשת לקוחות השבבים המובילים עומדים מאחורי הביקוש. נביוס נסחרת ב-90.23 דולר לאחר ירידה של 9.87% ביום המסחר הקודם.",
    "t": [
+    "NBIS",
     "CRWV",
-    "NBIS"
+    "AVGO"
    ],
-   "title": "ג'ים קרמר: ענני ה״נאו״ הם ״הפגיעים ביותר״ בתחום הבינה המלאכותית",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYlVEanpSem1VRzJyak9tOU5LMkRKTTN6ZVdCNTB2UnVYUl9CcjZGTGlDaFFiSklVekVpeXo3aFpMWnRtc0RoYnBOOGx6M0ExUU1Xcm5YNHhNdnZvT3BuMV9EUTA2SXcwajBWaEpBOXhqRWFzWU9OOGt5dTBrUkFMWjAwY2ExVnNTUldIRGpscUVzbDBOZlNrRXVhTF9OWjlpd1NnYlhqaGF4bjdPV2Vkbmw0bzRXRmo1SlE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תשתיות",
-   "d": "11.12.2026",
-   "eff": {
-    "VRT": "-",
-    "NBIS": "-"
-   },
-   "impact": "ורטיב ונביוס נפגעות מחשש לעיכוב בהקמת תשתיות, שמשפיע ישירות על היקפי ההזמנות והכנסותיהן.",
-   "k": 2026121152,
-   "macro": "הקצב של בניית מרכזי הנתונים הפך לגורם מכריע במסחר במניות תשתיות הבינה המלאכותית.",
-   "src": "TIKR.com",
-   "sum": "אנבידיה הזהירה מפני עיכובים אצל בוני מרכזי נתונים לבינה מלאכותית. ורטיב ירדה ב-7.87% ונביוס ב-9.87% אתמול.",
-   "t": [
-    "VRT",
-    "NBIS"
-   ],
-   "title": "ורטיב צונחת ב-8%, נביוס יורדת לאחר שאנבידיה מזהירה מפני עיכובים אצל בוני מרכזי הנתונים",
+   "title": "ברודקום לא תרדוף עסקאות ניאו-ענן עצמאיות",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdXJudUxyN3d1SEVMcmZJRW44YzdYZDB1YXhGTE1ublRHNVFCakQxY2lCZEVMMk5hZ0oyeXQ1VGQtNVV4REFTN0JuTWY3R21hVGVMVVRIZGIycjVfNWgyQkdCeHY2aXJrU1NvVnlKeFBvemRGa01TQks5NG1lV3p6RTFOQ0ZMcXE1YTR3eWhveXBnY2lvTE1Jd1RDV3E3azZWVWlpQVlMekg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "11.12.2026",
-   "eff": {
-    "BE": "-",
-    "CEG": "-"
-   },
-   "impact": "בלום אנרג׳י, שמספקת פתרונות חשמל למרכזי נתונים, נפגעת מחשש לעיכוב בפרויקטים ובביקוש.",
-   "k": 2026121153,
-   "macro": "מחסור בחשמל ובקרקע מציב אתגר מבני לכלל מגזר התשתיות של הבינה המלאכותית.",
-   "src": "TIKR.com",
-   "sum": "אנבידיה ציינה כי בוני תשתיות הבינה המלאכותית מתקשים בהבטחת קרקע וחשמל. בלום אנרג׳י ירדה ב-6.86% אתמול.",
-   "t": [
-    "BE",
-    "CEG"
-   ],
-   "title": "בלום אנרג׳י צונחת ב-7% לאחר שאנבידיה מזהירה ש״בוני הבינה המלאכותית נתקלים בקשיים בהבטחת קרקע וחשמל״",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUGtESGxQRXNfN1Vua2IzY1g0TGdMRDJydEp6cks2ODJaYWc1ZGdnMkRJZm9mVFQyTXE3eXZmci0tdHU1Uy1ITHBseFR1MjBGQlJvYm51N3lpSzl5V3AzYUNFZ0JQUURwalEwUy1DWUxZcFRlalRUVjNoRkRxNDd0T2tyNy1BZUtsb0liNEd1SF9GVTQ5S2hxR29WNVN0eDRIcUJvc2tvS0I2NjFqQTlwRA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "11.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "-",
-    "000660": "-"
-   },
-   "impact": "סנדיסק נפגעת בחדות, ומניות הזיכרון בתיק, כולל מיקרון ואס־קיי הייניקס, מושפעות מאותה מגמה.",
-   "k": 2026121154,
-   "macro": "העלאות הריבית ותנאי המימון ההדוקים לוחצים על ההשקעות של חברות הענן והבינה המלאכותית.",
-   "src": "TIKR.com",
-   "sum": "מניות האחסון ירדו בעקבות חששות מימון לתשתיות בינה מלאכותית ומדיניות ריבית נצית של הפד. סנדיסק נסחרה ב-85.43 דולר לאחר ירידה של 8.55% אתמול.",
-   "t": [
-    "SNDK",
-    "MU",
-    "000660"
-   ],
-   "title": "ווסטרן דיגיטל יורדת ב-5%, סנדיסק יורדת ב-7% על רקע חששות מימון בינה מלאכותית ופד נץ",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORmlkcEdmd0R3c2lxTWRSQ1J0alJiN0c0WDFqR1oyTE5wcUdsdW10VHZPZ2FRSFBYSzFydTZqNHFuZVlwOFhxVy1laVZKQXQ0SzdmUUgzSVJERW9kRjU5MmRxc1lzY2hGcTczaGU0eVFQUTU1ZzhYQ3BJc0RiQmRIaEt3ZjF5TFM3NnhlTmlnSUJ3M2w0TVdRVEt1XzNLRi1jVU41bFN5eUJJYV8zd3JMZHdoUmQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONTltUzdxWkFlR1NJWG9hMVE3MlcxWmVoU3pkSTFNOF92a3I4cnpER25xVHVXcFVIVE9FUjkwaGxhWnI5R1FFc25XdzlHRHpZVXVFbmhQZ09mNlRldTFiLTV6X0h4b0llVU9rbENMa0dkeVhYalI1dkMzX092cC1fRUxoemxoRDJ6VDM1Q1MtbnJUS29rbVFVX1lR?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "11.12.2026",
    "eff": {
-    "MRVL": "±"
+    "NVDA": "-",
+    "MU": "-",
+    "000660": "-",
+    "MRVL": "-",
+    "QCOM": "-",
+    "AVGO": "±",
+    "TSM": "±"
    },
-   "impact": "מרוול נהנית מהגדלת הערכת השווי המשוערת, אך המניה נסחרת בלחץ, ובמקביל גם קרדו ירדה לאחר השקת כבלים מתחרים.",
-   "k": 2026121155,
-   "macro": "המעבר לרשתות Ethernet בתשתיות בינה מלאכותית מעצב מחדש את התחרות בשבבי התקשורת.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל מרוול העריך את שוויה של החברה המאוחדת לאחר העסקה עם לומנטום ב-33 מיליארד דולר לשנת 2027, לעומת הערכה של 26 מיליארד לפני שלושה חודשים. המניה ירדה ב-5.66% אתמול.",
+   "impact": "אנבידיה (NVDA), MU, 000660, MRVL ו-QCOM עשויות להיפגע ממגבלות יצוא נוספות לסין, בעוד AVGO ו-TSM נחשפות להשלכות על הייצור והביקוש.",
+   "k": 2026121157,
+   "macro": "מתיחות הטכנולוגיה בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של השבבים ועל תוכניות ההשקעה של החברות.",
+   "src": "Yahoo Finance",
+   "sum": "מנכ״ל אנבידיה ג׳נסן הואנג הציג בפני ועדת המודיעין של בית הנבחרים הצעה לבקרות יצוא רחבות על שבבים. השוק מתמחר לחץ רגולטורי מתמשך על יצרניות השבבים.",
    "t": [
-    "MRVL"
+    "NVDA",
+    "MU",
+    "000660",
+    "MRVL",
+    "QCOM",
+    "AVGO",
+    "TSM"
    ],
-   "title": "מנכ״ל מרוול: החברה המאוחדת שווה כ-33 מיליארד דולר ל-2027, לעומת 26 מיליארד לפני שלושה חודשים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNGY2NUItNEhOTGhxZG5LWUIzcjd2Z21CLURkZ0RnLV9Yc3FlTGNzOTJ6d2JUMHJvRHVMU2stVEJWOWg1RzA1MmJGRTRYQjlQSk56WHc0MWM4NlU2OVhvb3A0T0ljbzdBZ0ZaZnBUWWJqRE00Q21YQk5ackdiZGRrSlBsRmVjdw?oc=5",
+   "title": "הואנג מציג לוועדת המודיעין בית הנבחרים בקשה לבקרות יצוא נרחבות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbEJoS0hrODZ3WVg2YW15bVBJZmpCTmEyeUdLMFJFdDBXQTc3RUtqcExHQTRSb2lyNkZJajZwdmROdnUxYVNwSmpOazE0QU8zenVXMDV1dGJjNmo0X0lrOU1MX3lpWFU3TXlsaDNXR193RHNuTGVCZEFJZS1PdVE0OF9WRHNYOFJJYkVTOFRUazVsNloxdk1pTGJnNVc4LVFIMGVocnB1RmZDUF9lQzlzUWxtM1hudXdYM2F2QUJOTG41WWp2ZklTTWh0VmJnRUdQcDFIRFo0dERuU3R1Q21uXzNyVU8ycU5qbVE4?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "11.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-"
+   },
+   "impact": "נביוס (NBIS) ו-CRWV נחשפות ישירות לסיכוני המימון שאנבידיה מתארת. לחץ זה עלול להשפיע על תוכניות ההרחבה ועל תמחור המניות בסקטור.",
+   "k": 2026121158,
+   "macro": "ההשקעות בתשתיות AI מסתמכות במידה רבה על חוב, ולכן עליות ריבית ותנאי מימון מחמירים הופכים לגורם משמעותי.",
+   "src": "TIKR.com",
+   "sum": "אנבידיה סימנה סיכוני מימון לשותפי הניאו-ענן שלה, ובעקבות כך TeraWulf צנחה ב-9% ו-Applied Digital ירדה ב-11%. נביוס נסחרת ב-90.23 דולר לאחר ירידה של 9.87%.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "אנבידיה מסמנת סיכוני מימון לשותפי הניאו-ענן",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVXQ1UXpNdzFJc2EyS3BNLXItc2k5X0VJM05wc1RoNlJkRTB1cEVnWV9BdEtrRzJ2QXF3WDV3TWJ6cjBfLVdLanpKd3ZfelVDdDRuN3NPRUJkUFl3OTlkUmw4WUR4NVp5WkJfMGxiS2U1NnBMaDN1MTRsVWtHT1MzQ05DOUVCMVFoeDRyajlHWWdqUWxMWllGUEIydzNwTG9hU0p5aG01SjZoeE9YUi1FdFpzdEVyNDhwMUE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "11.12.2026",
+   "eff": {
+    "IBM": "+"
+   },
+   "impact": "IBM מושפעת מהערכה להכנסות עתידיות מקוונטום, אך ההשפעה הקצרה על המניה תלויה בלוחות הזמנים ובביצוע.",
+   "k": 2026121159,
+   "macro": "המחשוב הקוונטי נותר בשלב מוקדם, והשוק בוחן אם ההערכות האלה יתורגמו להכנסות ממשיות בטווח הקרוב.",
+   "src": "ביזפורטל",
+   "sum": "IBM מעריכה שמחשוב קוונטי יכול להניב לה הכנסות של כ-30 מיליארד דולר בשנה. המניה נסחרת ב-278.38 דולר לאחר ירידה של 1.84%.",
+   "t": [
+    "IBM"
+   ],
+   "title": "IBM מעריכה הכנסות של 30 מיליארד דולר בשנה ממחשוב קוונטי",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4Rk1HbHprVGV4MFY2VF9qUVJWZjZhSk1FSXliRzByT0F0SVBOOHFRLUpFS2JiOGozUEpack1jelpuWkM5RndpaDlqOVNTRWJhdHlKWGx5WnhMQkVqYXBRT2JMampvOWZKWGxrWA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "11.12.2026",
+   "eff": {
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "+"
+   },
+   "impact": "בלום אנרג׳י (BE), CEG ו-VRT נהנות מהביקוש לתשתית חשמל ומהפתרונות לשימוש באתר, אך החששות מעומס על הרשת עשויים להכביד על הביצוע.",
+   "k": 2026121160,
+   "macro": "מרכזי הנתונים הופכים לגורם מכריע בביקוש לחשמל בארה״ב, ומעמידים את תשתיות האנרגיה במרכז תשומת הלב של השוק.",
+   "src": "Reuters",
+   "sum": "מפעיל הרשת בטקסס צופה שביקוש החשמל במדינה יגדל פי שלושה בשמונה השנים הקרובות, בעיקר בשל פריחת מרכזי הנתונים. בלום אנרג׳י (BE) נסחרת ב-180.31 דולר לאחר ירידה של 6.86%.",
+   "t": [
+    "BE",
+    "CEG",
+    "VRT"
+   ],
+   "title": "ביקוש החשמל בטקסס צפוי להשתלש פי שלושה בשמונה שנים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaUsza3l1QUpEY0VCYnpDSXcyTzVGOTg1UmNsem5SXzhPUFdRenpGZUZiUlBQMGxUbGxVdDFWVEFmN3I4M0dDZ2pjNjk5T01idzlQaDVxcGw4MlNUREJsbURTTldGNlp6eWp5cUM0TEhNbjN0dUVYSUVUeUdJRTNCVUladGpZWTV0dFRyNVBKWkhtaUpOOTFJU3hsZmk2UWlPT2s2U2hxaGFXRkh6?oc=5",
    "auto": true
   }
  ]
