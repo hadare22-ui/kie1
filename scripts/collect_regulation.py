@@ -494,6 +494,10 @@ def explain(markets, prev, today, log, key):
                 todo.append(it)
     if not todo:
         return
+    from ai_schedule import run_allowed
+    if not run_allowed("regulation"):  # תדירות המודל: פריטים חדשים בערב מוסברים בבוקר
+        log["pending"] = len(todo)
+        return
     if not key:
         log["errors"].append("אין ANTHROPIC_API_KEY — הפריטים לא הוסברו")
         log["pending"] = len(todo)
