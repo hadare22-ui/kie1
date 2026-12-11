@@ -1,5 +1,5 @@
 {
  "ok": false,
- "at": "2026-12-11T05:25:20+00:00",
- "msg": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuP84LS3VpumwfYMTr2J\"}"
+ "at": "2026-12-11T06:23:55+00:00",
+ "msg": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChuTbB1VjxAAsSJNvDA53\"}"
 }
