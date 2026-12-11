@@ -147,7 +147,7 @@ def news_items(q, market, he, fetch_fn):
     url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
     out = []
     for it in cn.parse(fetch_fn(url), ""):
-        if not cn.allowed(it["src"]):
+        if not cn.allowed(it["src"], it.get("link", "")):
             continue
         op = is_opinion(it["title"], it["link"], it["src"])
         if (op and cn.OPINION.search(it["title"])) or (not op and not cn.relevant(it["title"])):

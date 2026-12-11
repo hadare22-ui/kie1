@@ -5,6 +5,8 @@
 import os
 import datetime as dt, email.utils, urllib.error, html, json, pathlib, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import paywall  # noqa: E402
 
 Q_HE = ["בורסה", "כלכלה", "וול סטריט", "ריבית", "מניות", "שוק ההון"]
 Q_EN = ["stock market", "Wall Street", "Federal Reserve", "earnings", "Nvidia OR Microsoft OR Amazon OR Alphabet", "oil prices OR treasury yields"]
@@ -43,8 +45,10 @@ def _sub(a, s):
     return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
 
 
-def allowed(src):
+def allowed(src, link=""):
     s = (src or "").strip().lower()
+    if paywall.host_pay(link):  # חומת תשלום לפי מארח הקישור (לא תת-מחרוזת)
+        return False
     if s in PAYWALL or any(_sub(a, s) for a in PAYWALL if len(a) > 3):  # חומת תשלום — הגולש לא יוכל לקרוא
         return False
     return s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)
@@ -252,7 +256,7 @@ def paywall_check(items, cache, limit=None, fetch=None):
 
 def top10(items, n=10):
     clusters = []
-    items = [i for i in items if allowed(i["src"]) and relevant(i["title"], i.get("link", ""), i["src"])]
+    items = [i for i in items if allowed(i["src"], i.get("link", "")) and relevant(i["title"], i.get("link", ""), i["src"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
@@ -723,9 +727,9 @@ def main(out="data/hotnews.json", *flags):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    dirty = any(not allowed(i.get("src")) or not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"]
+    dirty = any(not allowed(i.get("src"), i.get("link")) or not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"]
                 for lst in keep.values() for i in lst)  # ימים ישנים עם פריט שלא עובר את המסננים (כולל מקור עם חומת תשלום) — נבנים מחדש
-    keep = {k: [i for i in v if allowed(i.get("src"))] for k, v in keep.items()}
+    keep = {k: [i for i in v if allowed(i.get("src"), i.get("link"))] for k, v in keep.items()}
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)

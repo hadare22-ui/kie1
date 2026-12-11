@@ -204,7 +204,8 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
 
     def r(x):
         return None if x is None else round(x)
-    return {"total": round(tot), "rating": rating_of(tot, cfg), "conf": confidence(kinds, n_recent, len(warns), cov, cfg), "value": r(v), "quality": r(q), "trend": r(tr), "risk": r(rk),
+    shown = round(tot)  # הדירוג לפי אותו ציון מעוגל שמוצג — 44.6 מוצג 45 ולכן "הוגנת"
+    return {"total": shown, "rating": rating_of(shown, cfg), "conf": confidence(kinds, n_recent, len(warns), cov, cfg), "value": r(v), "quality": r(q), "trend": r(tr), "risk": r(rk),
             "txt": sentence(subs), "ex": None if ex is None else round(ex, 1)}
 
 

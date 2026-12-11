@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
+import paywall  # noqa: E402
 from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -100,7 +101,7 @@ def collect(now):
                 res = cr.gnews(q, days, False)
             except Exception:  # noqa: BLE001
                 res = []
-            res = [x for x in res if ok(x["src"]) and not junk.search(x["title"]) and x["t"] >= cutoff]
+            res = [x for x in res if ok(x["src"], x.get("link", "")) and not junk.search(x["title"]) and x["t"] >= cutoff]
             res.sort(key=lambda x: x["t"], reverse=True)
             picked = []
             for x in res:
@@ -157,7 +158,7 @@ def collect_il(now, fetch=None):
             except Exception:  # noqa: BLE001
                 continue
             for x in res:
-                if x["t"] < cutoff or not cn.allowed(x["src"]) or any(cn._sub(o, x["src"].lower()) for o in cn.OPINION_SRC):
+                if x["t"] < cutoff or not cn.allowed(x["src"], x.get("link", "")) or any(cn._sub(o, x["src"].lower()) for o in cn.OPINION_SRC):
                     continue
                 txt = x["title"] + " " + x.get("desc", "")
                 if not any(cn.alias_hit(txt, a) for a in aliases):
@@ -325,11 +326,15 @@ def main_news(items, cache, names, now, key, model, mode, log):
     for x in items.values():
         c = cache.get(x["id"], {})
         if x["date"] in recent and c.get("impact", 0) >= 2:
+            if paywall.host_pay(x["link"]):
+                continue
             k = hid(x["link"])
             cands.setdefault(k, {"id": k, "title": x["title"], "he": c.get("he", ""), "source": x["src"], "link": x["link"], "date": x["date"], "tickers": []})
             cands[k]["tickers"].append(x["t"])
     for d in hot[:2]:
         for it in d.get("items", [])[:10]:
+            if paywall.host_pay(it.get("link")):
+                continue  # חומת תשלום — לא מפרסמים כידיעה
             k = hid(it.get("link", ""))
             cands.setdefault(k, {"id": k, "title": it.get("title"), "he": "", "source": it.get("src"), "link": it.get("link"),
                                  "date": d.get("date"), "tickers": []})
