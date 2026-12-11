@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "11.12.2026",
+ "eff": {
+  "MU": "-",
+  "NVDA": "±",
+  "AVGO": "±"
+ },
+ "impact": "מיקרון (MU) ומניות שבבים נוספות בתיק מושפעות מתנודתיות הענף ומתחושות המשקיעים בנוגע לזיכרון.",
+ "k": 2026121165,
+ "macro": "מדד השבבים נע בהתאם לחששות מתמחור הזיכרון ולהערכות לגבי הביקוש בענף.",
+ "src": "גלובס",
+ "sum": "וול סטריט ננעלה במעורבות, כאשר מיקרון ירדה וגררה מטה את מניות השבבים. מניית MU נסחרה ב-709.77 דולר לאחר ירידה של 3.97%.",
+ "t": [
+  "MU",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "נעילה מעורבת בוול סטריט; מיקרון ירדה וגררה מטה את מניות השבבים",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8ycTUtSjZkU25XTEt4cUxlOTJVNkUtQnh2OXpuYUNtb2pndXBFTnBsMS1KMkpaLUJrd2tOWGlldnQ5bVdiUmNabXpNVjRoNnVybEJUWjBvR0hoZTdJY1FnY3BUTFhueGlM?oc=5",
+ "auto": true
+}

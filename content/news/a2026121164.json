@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "11.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מדיונים רגולטוריים בנושא AI, אך החברה מציגה את עצמה כמי שיכולה לעמוד בכללים.",
+ "k": 2026121164,
+ "macro": "הדיון הרגולטורי סביב הבינה המלאכותית מתגבר, וההשלכות עשויות להשפיע על כלל ענקיות הטכנולוגיה.",
+ "src": "TIKR.com",
+ "sum": "בראד סמית, נשיא Microsoft, אמר שיכולות הבינה המלאכותית התקדמו מעבר לבטיחות, ותומך בכללים שיגבילו את הסיכונים. מניית MSFT נסחרה ב-441.60 דולר לאחר ירידה של 3.56%.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "״יכולות ה-AI התקדמו מעבר לבטיחות״, לפי בראד סמית מ-Microsoft",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPS1puMkpPclExOVA2UlMxVF9pNi01LTRtNjF1NkJjUC02NFU3QXJ5dlZMUlBmdldQNzhXU05STHJaNVNwbFk2ZW42SUd6YzFWcUFzbUI2eWluNTRXMGVnTjhoQlA2Rk5VR21TMkxqY0VSVXZTdWRSdVpWeGFKS1FkbXFkbDlsQ3NEdzlQZ0RhNm5pZy11aHZQakE0VVVsWDlWQjV3SVo0RXUwdUJtc0pPMXV4Z3p6dlh2VnZCRnNfTQ?oc=5",
+ "auto": true
+}

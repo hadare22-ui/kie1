@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-11T15:26+02:00",
+  "generated": "2026-12-11T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2101,
+    "input_tokens": 3196,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2871,
+    "output_tokens": 4175,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 27477,
+    "input_tokens": 3019,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2670,
+    "output_tokens": 4578,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2874,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4003,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 28567,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2551,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,12 +68,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: מנכ״ל ג׳נסן הואנג מתפטר ומשכורתו ירדה לדולר אחד ['189']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 367,
-  "items": 303,
+  "items_collected": 371,
+  "items": 304,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -61,125 +91,140 @@
    "AZRG": 1,
    "NWMD": 2
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "זיכרון",
    "d": "11.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "-",
-    "AVGO": "+"
+    "SNDK": "-",
+    "MU": "±"
    },
-   "impact": "נביוס (NBIS) ו-CRWV מושפעות מהמסר, שכן הוא מצמצם את הודאות לגבי הביקוש לתשתיות ניאו-ענן. ברודקום (AVGO) נשענת על לקוחות שבבים גדולים ולכן פחות חשופה לחלק הזה של השוק.",
-   "k": 2026121156,
-   "macro": "חברות הניאו-ענן נשענות על מימון חיצוני להשקעות בתשתית, והשוק בוחן ביתר רגישות את קשר הביקוש לחוזים מול לקוחות גדולים.",
-   "src": "Yahoo Finance",
-   "sum": "ברודקום מסרה שלא תפעל לעסקאות ניאו-ענן עצמאיות, אלא אם חמשת לקוחות השבבים המובילים עומדים מאחורי הביקוש. נביוס נסחרת ב-90.23 דולר לאחר ירידה של 9.87% ביום המסחר הקודם.",
+   "impact": "סנדיסק (SNDK) ומיקרון (MU) מושפעות מתמחור הזיכרון ומהשפעתו על שולי הרווח בענף.",
+   "k": 2026121161,
+   "macro": "מחירי הזיכרון ממשיכים להיות נושא מרכזי בענף השבבים וברווחיות החברות.",
+   "src": "TIKR.com",
+   "sum": "ה-CFO של Western Digital מצפה לעלייה מתונה מאוד בעלות לטרה-בייט, אך השולים של החברה נפגעו. מניית SNDK נסחרה ב-85.43 דולר לאחר ירידה של 8.55% ביום המסחר האחרון.",
    "t": [
-    "NBIS",
-    "CRWV",
-    "AVGO"
+    "SNDK",
+    "MU"
    ],
-   "title": "ברודקום לא תרדוף עסקאות ניאו-ענן עצמאיות",
+   "title": "מנהל הכספים של Western Digital צופה עלייה מתונה מאוד בעלות לטרה-בייט; השולים נפגעו",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONTltUzdxWkFlR1NJWG9hMVE3MlcxWmVoU3pkSTFNOF92a3I4cnpER25xVHVXcFVIVE9FUjkwaGxhWnI5R1FFc25XdzlHRHpZVXVFbmhQZ09mNlRldTFiLTV6X0h4b0llVU9rbENMa0dkeVhYalI1dkMzX092cC1fRUxoemxoRDJ6VDM1Q1MtbnJUS29rbVFVX1lR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON1dTckxDWVJoZkJ2VzBoaURtQlQ0N1NVN19IQWhGd0xUdUZBR1JwV2pwaE92ejVpNUdQRE1Yd0xFMDZFdjUtUjVJQ1dQWHphaU84M3dQVnR0TUJyYmNPVFdfbWhMTVRjRzNSUGxVaTBTZFZFZm8tMUxKRmV0MzlTRVhGdlVQNG9oWlBvYUNvbGxKeEtzM2VCanNoaU9RQWJXbkdmaHhKbVhVU0NqXzV0YTZFaW5KWkN3?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "11.12.2026",
    "eff": {
-    "NVDA": "-",
-    "MU": "-",
-    "000660": "-",
-    "MRVL": "-",
-    "QCOM": "-",
-    "AVGO": "±",
-    "TSM": "±"
+    "NVDA": "+",
+    "MRVL": "±",
+    "AMZN": "±"
    },
-   "impact": "אנבידיה (NVDA), MU, 000660, MRVL ו-QCOM עשויות להיפגע ממגבלות יצוא נוספות לסין, בעוד AVGO ו-TSM נחשפות להשלכות על הייצור והביקוש.",
-   "k": 2026121157,
-   "macro": "מתיחות הטכנולוגיה בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה של השבבים ועל תוכניות ההשקעה של החברות.",
-   "src": "Yahoo Finance",
-   "sum": "מנכ״ל אנבידיה ג׳נסן הואנג הציג בפני ועדת המודיעין של בית הנבחרים הצעה לבקרות יצוא רחבות על שבבים. השוק מתמחר לחץ רגולטורי מתמשך על יצרניות השבבים.",
+   "impact": "אנבידיה (NVDA) נהנית מהמשך הביקוש של ענקיות הענן לשבביה, ואילו מרוול (MRVL) ורכיבים מתחרים עשויים להיפגע משימוש מוגבל יותר בשבבים מותאמים אישית.",
+   "k": 2026121162,
+   "macro": "ספקי הענן ממשיכים להשקיע בתשתיות בינה מלאכותית, אך המגמה לשבבים פנימיים מתחרים נשארת מרכזית.",
+   "src": "TIKR.com",
+   "sum": "מנכ״ל AWS מסר שאמזון צפויה לרכוש כ-2 מיליון שבבי Nvidia בתוך שנתיים, וכי שבבי Trainium של החברה עדיין אינם מחליפים את Nvidia. מניית NVDA נסחרה ב-125.57 דולר לאחר ירידה של 5.46%.",
    "t": [
     "NVDA",
-    "MU",
-    "000660",
     "MRVL",
-    "QCOM",
-    "AVGO",
-    "TSM"
+    "AMZN"
    ],
-   "title": "הואנג מציג לוועדת המודיעין בית הנבחרים בקשה לבקרות יצוא נרחבות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbEJoS0hrODZ3WVg2YW15bVBJZmpCTmEyeUdLMFJFdDBXQTc3RUtqcExHQTRSb2lyNkZJajZwdmROdnUxYVNwSmpOazE0QU8zenVXMDV1dGJjNmo0X0lrOU1MX3lpWFU3TXlsaDNXR193RHNuTGVCZEFJZS1PdVE0OF9WRHNYOFJJYkVTOFRUazVsNloxdk1pTGJnNVc4LVFIMGVocnB1RmZDUF9lQzlzUWxtM1hudXdYM2F2QUJOTG41WWp2ZklTTWh0VmJnRUdQcDFIRFo0dERuU3R1Q21uXzNyVU8ycU5qbVE4?oc=5",
+   "title": "אמזון ״נוחתת 2 מיליון שבבי Nvidia״ בתוך שנתיים, לפי מנכ״ל AWS; Trainium עדיין לא מחליף את Nvidia",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQTE1XRHM4bHl3R0gzLTlkcEM3V25rME1jNUFZb3VwSU5ySUFYMGJWRlAxOW1UdmxCdTdVdFhYSEo2dDFCTkplVU93TVo4blFJN3RvM3E3bS1Qb1lna1pQUHZWeGtwcDQzWkprSkFpUkhsM3pwSHhudURNcW5IN2ZfOUxxNnlLTkdTVlZmR1Q1ekt0MHVsZGZUWjlSSDNHMkkwRVhwR2ZMNE9FZGFncU9FS0FUSkFHSVBQVVpfZzFxN2ZpcWRfdWYxNGhfcjRQdjRMby14Mk5idTZuLUlIZE9uTDVwWU5LWi1BWGRMNUx2UDdEUDJPY2FXeGNZckh5ejJy?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "11.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "-"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "נביוס (NBIS) ו-CRWV נחשפות ישירות לסיכוני המימון שאנבידיה מתארת. לחץ זה עלול להשפיע על תוכניות ההרחבה ועל תמחור המניות בסקטור.",
-   "k": 2026121158,
-   "macro": "ההשקעות בתשתיות AI מסתמכות במידה רבה על חוב, ולכן עליות ריבית ותנאי מימון מחמירים הופכים לגורם משמעותי.",
+   "impact": "CoreWeave (CRWV) ונביוס (NBIS) נחשפות לסיכוני מימון ולתלות בלקוחות בינה מלאכותית מרכזיים, וכן לשינויים בתנאי ההלוואות.",
+   "k": 2026121163,
+   "macro": "חששות מהמימון לחברות הניאו-ענן מתחזקים בשוק, על רקע הערכות לגבי תנאי האשראי והוצאות ה-AI.",
    "src": "TIKR.com",
-   "sum": "אנבידיה סימנה סיכוני מימון לשותפי הניאו-ענן שלה, ובעקבות כך TeraWulf צנחה ב-9% ו-Applied Digital ירדה ב-11%. נביוס נסחרת ב-90.23 דולר לאחר ירידה של 9.87%.",
+   "sum": "מניית CoreWeave ירדה ב-20% בתוך שבוע בעקבות חששות סביב OpenAI, ומייקל בארי הזהיר מפני סביבת הלוואות מתהדקת. מניית CRWV נסחרה ב-43.93 דולר לאחר ירידה של 6.41% ביום האחרון.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "אנבידיה מסמנת סיכוני מימון לשותפי הניאו-ענן",
+   "title": "CoreWeave צנחה ב-20% בתוך שבוע בשל חששות סביב OpenAI, בעוד מייקל בארי מזהיר מפני ״סביבת הלוואות שמתהדקת במהירות״",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPakJOQmpWZGF2S3hTd0xENGx5d3JIZnBnV1EtbVc5MjZMTXhpM29pMXRXUE9tbzNIWEpteF9PS2FNSm56empxaHBwR0h1T1BkMjAyWnI1MEJwRnkwNk9lYnZNNF9KbUNjcTR0b284eFlEM3VvTEhHOGRVbzB4TEZCdFg2VGZMa0dvMTduVllzaGNfN2t2YnI1aEUwWUZSTy05a1JjSk9tNjY3Sl9KQTN3ZS1KVlVaTkRuSUMtSmZ4RklGZ3p1T3F1M2hVUThRX043Yk1TRkVYQVBQU2ljYmctZm01NzRkTC1Rb3ZEMktKR2ZPU05DRTkwY1lzN2gxeDZrMVp3UUlkN2RldWt2?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "11.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "AMZN": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מדיונים רגולטוריים בנושא AI, אך החברה מציגה את עצמה כמי שיכולה לעמוד בכללים.",
+   "k": 2026121164,
+   "macro": "הדיון הרגולטורי סביב הבינה המלאכותית מתגבר, וההשלכות עשויות להשפיע על כלל ענקיות הטכנולוגיה.",
+   "src": "TIKR.com",
+   "sum": "בראד סמית, נשיא Microsoft, אמר שיכולות הבינה המלאכותית התקדמו מעבר לבטיחות, ותומך בכללים שיגבילו את הסיכונים. מניית MSFT נסחרה ב-441.60 דולר לאחר ירידה של 3.56%.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "AMZN"
+   ],
+   "title": "״יכולות ה-AI התקדמו מעבר לבטיחות״, לפי בראד סמית מ-Microsoft",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVXQ1UXpNdzFJc2EyS3BNLXItc2k5X0VJM05wc1RoNlJkRTB1cEVnWV9BdEtrRzJ2QXF3WDV3TWJ6cjBfLVdLanpKd3ZfelVDdDRuN3NPRUJkUFl3OTlkUmw4WUR4NVp5WkJfMGxiS2U1NnBMaDN1MTRsVWtHT1MzQ05DOUVCMVFoeDRyajlHWWdqUWxMWllGUEIydzNwTG9hU0p5aG01SjZoeE9YUi1FdFpzdEVyNDhwMUE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPS1puMkpPclExOVA2UlMxVF9pNi01LTRtNjF1NkJjUC02NFU3QXJ5dlZMUlBmdldQNzhXU05STHJaNVNwbFk2ZW42SUd6YzFWcUFzbUI2eWluNTRXMGVnTjhoQlA2Rk5VR21TMkxqY0VSVXZTdWRSdVpWeGFKS1FkbXFkbDlsQ3NEdzlQZ0RhNm5pZy11aHZQakE0VVVsWDlWQjV3SVo0RXUwdUJtc0pPMXV4Z3p6dlh2VnZCRnNfTQ?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "מאקרו",
    "d": "11.12.2026",
    "eff": {
-    "IBM": "+"
+    "MU": "-",
+    "NVDA": "±",
+    "AVGO": "±"
    },
-   "impact": "IBM מושפעת מהערכה להכנסות עתידיות מקוונטום, אך ההשפעה הקצרה על המניה תלויה בלוחות הזמנים ובביצוע.",
-   "k": 2026121159,
-   "macro": "המחשוב הקוונטי נותר בשלב מוקדם, והשוק בוחן אם ההערכות האלה יתורגמו להכנסות ממשיות בטווח הקרוב.",
-   "src": "ביזפורטל",
-   "sum": "IBM מעריכה שמחשוב קוונטי יכול להניב לה הכנסות של כ-30 מיליארד דולר בשנה. המניה נסחרת ב-278.38 דולר לאחר ירידה של 1.84%.",
+   "impact": "מיקרון (MU) ומניות שבבים נוספות בתיק מושפעות מתנודתיות הענף ומתחושות המשקיעים בנוגע לזיכרון.",
+   "k": 2026121165,
+   "macro": "מדד השבבים נע בהתאם לחששות מתמחור הזיכרון ולהערכות לגבי הביקוש בענף.",
+   "src": "גלובס",
+   "sum": "וול סטריט ננעלה במעורבות, כאשר מיקרון ירדה וגררה מטה את מניות השבבים. מניית MU נסחרה ב-709.77 דולר לאחר ירידה של 3.97%.",
    "t": [
-    "IBM"
+    "MU",
+    "NVDA",
+    "AVGO"
    ],
-   "title": "IBM מעריכה הכנסות של 30 מיליארד דולר בשנה ממחשוב קוונטי",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4Rk1HbHprVGV4MFY2VF9qUVJWZjZhSk1FSXliRzByT0F0SVBOOHFRLUpFS2JiOGozUEpack1jelpuWkM5RndpaDlqOVNTRWJhdHlKWGx5WnhMQkVqYXBRT2JMampvOWZKWGxrWA?oc=5",
+   "title": "נעילה מעורבת בוול סטריט; מיקרון ירדה וגררה מטה את מניות השבבים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8ycTUtSjZkU25XTEt4cUxlOTJVNkUtQnh2OXpuYUNtb2pndXBFTnBsMS1KMkpaLUJrd2tOWGlldnQ5bVdiUmNabXpNVjRoNnVybEJUWjBvR0hoZTdJY1FnY3BUTFhueGlM?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "זיכרון",
    "d": "11.12.2026",
    "eff": {
-    "BE": "+",
-    "CEG": "+",
-    "VRT": "+"
+    "MU": "-",
+    "AMZN": "+"
    },
-   "impact": "בלום אנרג׳י (BE), CEG ו-VRT נהנות מהביקוש לתשתית חשמל ומהפתרונות לשימוש באתר, אך החששות מעומס על הרשת עשויים להכביד על הביצוע.",
-   "k": 2026121160,
-   "macro": "מרכזי הנתונים הופכים לגורם מכריע בביקוש לחשמל בארה״ב, ומעמידים את תשתיות האנרגיה במרכז תשומת הלב של השוק.",
-   "src": "Reuters",
-   "sum": "מפעיל הרשת בטקסס צופה שביקוש החשמל במדינה יגדל פי שלושה בשמונה השנים הקרובות, בעיקר בשל פריחת מרכזי הנתונים. בלום אנרג׳י (BE) נסחרת ב-180.31 דולר לאחר ירידה של 6.86%.",
+   "impact": "מיקרון (MU) ויצרניות זיכרון נוספות עשויות להיפגע מירידה בביקוש ל-DRAM, בעוד שאמזון (AMZN) נהנית מיעילות תפעולית.",
+   "k": 2026121166,
+   "macro": "שיפורי יעילות תוכנה עשויים לרכך את הביקוש לחומרה בענף הבינה המלאכותית.",
+   "src": "TIKR.com",
+   "sum": "מנהל באמזון אמר שכתיבה מחדש של תוכנות AI מקטינה את השימוש ב-DRAM עד 90% בחלק מהשירותים. מניית MU נסחרה ב-709.77 דולר לאחר ירידה של 3.97%.",
    "t": [
-    "BE",
-    "CEG",
-    "VRT"
+    "MU",
+    "AMZN"
    ],
-   "title": "ביקוש החשמל בטקסס צפוי להשתלש פי שלושה בשמונה שנים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaUsza3l1QUpEY0VCYnpDSXcyTzVGOTg1UmNsem5SXzhPUFdRenpGZUZiUlBQMGxUbGxVdDFWVEFmN3I4M0dDZ2pjNjk5T01idzlQaDVxcGw4MlNUREJsbURTTldGNlp6eWp5cUM0TEhNbjN0dUVYSUVUeUdJRTNCVUladGpZWTV0dFRyNVBKWkhtaUpOOTFJU3hsZmk2UWlPT2s2U2hxaGFXRkh6?oc=5",
+   "title": "כתיבה מחדש של תוכנות AI מקטינה את השימוש ב-DRAM ״עד 90%״ בחלק משירותים, לפי מנהל באמזון",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUnpQd1h0eWRya044RFdQRC02d3Z5QzNpc3I5c1JMb21LNS00RWliYlBMalpEQ01rdkZBUnVoNDhZOEU3ZVRyaTdqekRqSmNMS1FqeVpXRWZMRXhLeldVZTl3MDQ5aWdzNVk5RnkydE1aWUFYbG9MX01LSXpaTzZkakgwMU1jZjFBaE44N2paalE3NEFjbnhVdk9TVFNlSnd5M2ZRVi1mbHZDaFo0T3ctTUlZZDZfMl9Mc2pWRlI5Ujk5cWM?oc=5",
    "auto": true
   }
  ]

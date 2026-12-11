@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "11.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "CoreWeave (CRWV) ונביוס (NBIS) נחשפות לסיכוני מימון ולתלות בלקוחות בינה מלאכותית מרכזיים, וכן לשינויים בתנאי ההלוואות.",
+ "k": 2026121163,
+ "macro": "חששות מהמימון לחברות הניאו-ענן מתחזקים בשוק, על רקע הערכות לגבי תנאי האשראי והוצאות ה-AI.",
+ "src": "TIKR.com",
+ "sum": "מניית CoreWeave ירדה ב-20% בתוך שבוע בעקבות חששות סביב OpenAI, ומייקל בארי הזהיר מפני סביבת הלוואות מתהדקת. מניית CRWV נסחרה ב-43.93 דולר לאחר ירידה של 6.41% ביום האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "CoreWeave צנחה ב-20% בתוך שבוע בשל חששות סביב OpenAI, בעוד מייקל בארי מזהיר מפני ״סביבת הלוואות שמתהדקת במהירות״",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPakJOQmpWZGF2S3hTd0xENGx5d3JIZnBnV1EtbVc5MjZMTXhpM29pMXRXUE9tbzNIWEpteF9PS2FNSm56empxaHBwR0h1T1BkMjAyWnI1MEJwRnkwNk9lYnZNNF9KbUNjcTR0b284eFlEM3VvTEhHOGRVbzB4TEZCdFg2VGZMa0dvMTduVllzaGNfN2t2YnI1aEUwWUZSTy05a1JjSk9tNjY3Sl9KQTN3ZS1KVlVaTkRuSUMtSmZ4RklGZ3p1T3F1M2hVUThRX043Yk1TRkVYQVBQU2ljYmctZm01NzRkTC1Rb3ZEMktKR2ZPU05DRTkwY1lzN2gxeDZrMVp3UUlkN2RldWt2?oc=5",
+ "auto": true
+}
