@@ -245,7 +245,7 @@ def news(qs, days=4, n=6):
     for q in qs:
         try:
             for x in cr.gnews(q, days, bool(re.search(r"[֐-׿]", q))):
-                if ok(x["src"]):
+                if ok(x["src"], x.get("link", "")):
                     out.append({"date": x["t"].strftime("%d.%m"), "title": x["title"], "source": x["src"]})
         except Exception:  # noqa: BLE001
             pass

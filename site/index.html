@@ -1523,7 +1523,7 @@ function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנ
 }
 function valFairBlock(V, px, f) { /* שווי הוגן ל-12 חודשים, פוטנציאל, ומה שהמחיר מגלם */
   if (!okN(V.fair)) return '';
-  var u = pct(V.fair, px), h = '<div class="grid g3"><div class="kpi"><span class="k">שווי הוגן ל-12 חודשים</span><span class="v">' + f(V.fair) + '</span><span class="n">ממוצע משוקלל של התרחישים</span></div>' +
+  var u = pct(V.fair, px), h = '<div class="grid g3"><div class="kpi"><span class="k">שווי הוגן (ממוצע משוקלל של התרחישים)</span><span class="v">' + f(V.fair) + '</span><span class="n">ל-12 חודשים</span></div>' +
     '<div class="kpi"><span class="k">פוטנציאל</span><span class="v"><span class="num ' + cls(u) + '">' + fmtP(u) + '</span></span><span class="n">לעומת המחיר ' + f(px) + '</span></div>';
   if (okN(V.implied_g) && okN(V.g_base)) {
     var ig = V.implied_g * 100;
@@ -2088,6 +2088,7 @@ function overlayBonds(B, R) {
 .lv-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lv-day{border:1px solid rgba(127,127,127,.3);background:none;color:inherit;border-radius:14px;padding:3px 11px;cursor:pointer;font:inherit;font-size:.85em}.lv-day.on{background:#3FE0FF;color:#06121c;border-color:#3FE0FF}
 .lv-op{background:rgba(160,120,255,.16);color:#8b6ae6;border:1px solid currentColor}
 .lv-pay{background:rgba(229,160,40,.16);color:#b97a10;border:1px solid currentColor}
+a[data-pay]+.lv-pay{margin-inline-start:4px}
 .lv-digest{margin:0 0 10px;padding:10px 14px;line-height:1.7;font-size:.95em}
 .lv-lvl{display:inline-block;font-size:.72em;font-weight:600;padding:1px 8px;border-radius:999px;margin-inline-end:4px;vertical-align:1px}
 .lv-a{background:rgba(255,93,125,.16);color:#FF8FA6}.lv-b{background:rgba(63,224,255,.13);color:#7FE9FF}.lv-c{background:rgba(127,127,127,.14);color:inherit;opacity:.8}
@@ -2327,6 +2328,21 @@ function overlayBonds(B, R) {
     }
   }
   if (V) new MutationObserver(function () { setTimeout(mount, 0); }).observe(V, {childList: true});
+  /* חומת תשלום: צ'יפ "למנויים" ליד כל קישור לאתר מהרשימה (config/sources.json → paywall); נשמר זהה לרשימה בבדיקות */
+  var PAYDOM = ["barron", "bloomberg", "businessinsider", "economist", "financialtimes", "ft", "haaretz", "marketwatch", "newyorktimes", "nytimes", "seekingalpha", "theinformation", "themarker", "tipranks", "tradingview", "wallstreetjournal", "washingtonpost", "wsj"];
+  function isPayHost(h) { return PAYDOM.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d || h.indexOf(d + '.') === 0 || h.indexOf('.' + d + '.') > -1; }); }
+  function payChips() {
+    var as = V ? V.querySelectorAll('a[href^="http"]:not([data-pay])') : [];
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], h = ''; a.setAttribute('data-pay', '1');
+      try { h = new URL(a.href).hostname.toLowerCase(); } catch (e) { continue; }
+      if (!isPayHost(h) || a.classList.contains('lv-tk')) continue;
+      var p = a.parentNode; if (p && p.tagName === 'LI' && p.querySelector('.lv-pay')) continue; /* כבר מסומן ברשימת החדשות החמות */
+      var c = document.createElement('span'); c.className = 'lv-lvl lv-pay'; c.title = 'הכתבה זמינה למנויים בלבד'; c.textContent = 'למנויים';
+      a.parentNode.insertBefore(c, a.nextSibling);
+    }
+  }
+  if (V) { new MutationObserver(function () { payChips(); }).observe(V, {childList: true, subtree: true}); payChips(); }
 })();
 </script>
 </body></html>

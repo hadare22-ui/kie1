@@ -26,6 +26,8 @@ import urllib.request
 import gzip
 import os
 import zlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import paywall  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TZ = dt.timezone(dt.timedelta(hours=2))  # שעון ישראל (חורף) — לתצוגה בלבד
@@ -426,8 +428,10 @@ def allowed_fn():
     pay = [x.lower() for x in s.get("paywall", []) + s.get("opinion_sources", [])]  # חדשות חברה: בלי חומת תשלום ובלי אתרי דעה/המלצות
     def sub(a, s):  # גבולות מילה למילים לועזיות: "globes" לא יתאים ל-"Globest"
         return re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", s) is not None if re.search(r"[a-z]", a) else a in s
-    def ok(src):
+    def ok(src, link=""):
         v = (src or "").strip().lower()
+        if paywall.host_pay(link):  # חומת תשלום לפי מארח הקישור
+            return False
         if v in pay or any(sub(a, v) for a in pay if len(a) > 3):  # חומת תשלום
             return False
         return v in exact or any(sub(a, v) for a in contains)
@@ -473,7 +477,7 @@ def news_block(name_en, name_he, days, n, ok):
         except Exception:  # noqa: BLE001
             pass
     junk = re.compile(r"stock price, news, quote|quote & history|stock quote|price today|\| (?:stock|share) price", re.I)
-    items = [i for i in items if ok(i["src"]) and not junk.search(i["title"])]
+    items = [i for i in items if ok(i["src"], i.get("link", "")) and not junk.search(i["title"])]
     items.sort(key=lambda i: i["t"], reverse=True)
     picked = []
     for it in items:

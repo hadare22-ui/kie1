@@ -2728,3 +2728,35 @@ class AiSchedule(unittest.TestCase):
         self.assertEqual(len(crit_old), 1)
         crit_noerr, low_noerr, _ = run(60 * 6, [])  # ישנה בלי שגיאה — משני בלבד
         self.assertEqual((crit_noerr, len(low_noerr)), ([], 1))
+
+
+class PaywallHostAndRounding(unittest.TestCase):
+    """חומת תשלום לפי מארח; דירוג לפי הציון המעוגל; הרשימה בצד הלקוח זהה לרשימה בשרת."""
+
+    def test_host_suffix_not_substring(self):
+        pw = load_module("paywall")
+        for u in ("https://www.tipranks.com/stocks/aapl/forecast", "https://ft.com/x", "https://www.tradingview.com/x",
+                  "https://seekingalpha.com/a", "https://www.marketwatch.com/s", "https://bloomberg.com/a"):
+            self.assertTrue(pw.host_pay(u), u)
+        for u in ("https://microsoft.com/x", "https://www.soft.com/x", "https://example.com/ft.com", "", None):
+            self.assertFalse(pw.host_pay(u), u)
+
+    def test_news_paths_drop_paywalled_links(self):
+        cn = load_module("collect_news")
+        self.assertFalse(cn.allowed("Yahoo Finance", "https://www.wsj.com/a"))
+        self.assertTrue(cn.allowed("Yahoo Finance", "https://finance.yahoo.com/a"))
+        ok = load_module("collect_research").allowed_fn()
+        self.assertFalse(ok("Yahoo Finance", "https://www.marketwatch.com/story/x"))
+        self.assertTrue(ok("Yahoo Finance", "https://finance.yahoo.com/a"))
+
+    def test_client_list_matches_config(self):
+        pw = load_module("paywall")
+        html_ = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"var PAYDOM = (\[[^\]]*\]);", html_)
+        self.assertEqual(json.loads(m.group(1)), pw.DOMAINS)
+
+    def test_rating_uses_rounded_total(self):
+        sc = load_module("val_score")
+        self.assertEqual(sc.rating_of(round(44.6)), sc.RATING["mid"])  # מוצג 45 → "הוגנת"
+        src = (ROOT / "scripts" / "val_score.py").read_text(encoding="utf-8")
+        self.assertIn('"rating": rating_of(shown, cfg)', src)
