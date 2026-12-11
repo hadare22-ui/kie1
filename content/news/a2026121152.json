@@ -1,0 +1,21 @@
+{
+ "cat": "תשתיות",
+ "d": "11.12.2026",
+ "eff": {
+  "VRT": "-",
+  "NBIS": "-"
+ },
+ "impact": "ורטיב ונביוס נפגעות מחשש לעיכוב בהקמת תשתיות, שמשפיע ישירות על היקפי ההזמנות והכנסותיהן.",
+ "k": 2026121152,
+ "macro": "הקצב של בניית מרכזי הנתונים הפך לגורם מכריע במסחר במניות תשתיות הבינה המלאכותית.",
+ "src": "TIKR.com",
+ "sum": "אנבידיה הזהירה מפני עיכובים אצל בוני מרכזי נתונים לבינה מלאכותית. ורטיב ירדה ב-7.87% ונביוס ב-9.87% אתמול.",
+ "t": [
+  "VRT",
+  "NBIS"
+ ],
+ "title": "ורטיב צונחת ב-8%, נביוס יורדת לאחר שאנבידיה מזהירה מפני עיכובים אצל בוני מרכזי הנתונים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdXJudUxyN3d1SEVMcmZJRW44YzdYZDB1YXhGTE1ublRHNVFCakQxY2lCZEVMMk5hZ0oyeXQ1VGQtNVV4REFTN0JuTWY3R21hVGVMVVRIZGIycjVfNWgyQkdCeHY2aXJrU1NvVnlKeFBvemRGa01TQks5NG1lV3p6RTFOQ0ZMcXE1YTR3eWhveXBnY2lvTE1Jd1RDV3E3azZWVWlpQVlMekg?oc=5",
+ "auto": true
+}
