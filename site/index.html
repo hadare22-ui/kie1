@@ -2329,7 +2329,7 @@ a[data-pay]+.lv-pay{margin-inline-start:4px}
   }
   if (V) new MutationObserver(function () { setTimeout(mount, 0); }).observe(V, {childList: true});
   /* חומת תשלום: צ'יפ "למנויים" ליד כל קישור לאתר מהרשימה (config/sources.json → paywall); נשמר זהה לרשימה בבדיקות */
-  var PAYDOM = ["barron", "bloomberg", "businessinsider", "economist", "financialtimes", "ft", "haaretz", "marketwatch", "newyorktimes", "nytimes", "seekingalpha", "theinformation", "themarker", "tipranks", "tradingview", "wallstreetjournal", "washingtonpost", "wsj"];
+  var PAYDOM = ["barron", "barrons", "bloomberg", "businessinsider", "economist", "financialtimes", "ft", "haaretz", "marketwatch", "newyorktimes", "nytimes", "seekingalpha", "theinformation", "themarker", "tipranks", "tradingview", "wallstreetjournal", "washingtonpost", "wsj"];
   function isPayHost(h) { return PAYDOM.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d || h.indexOf(d + '.') === 0 || h.indexOf('.' + d + '.') > -1; }); }
   function payChips() {
     var as = V ? V.querySelectorAll('a[href^="http"]:not([data-pay])') : [];
