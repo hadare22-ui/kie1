@@ -1,0 +1,23 @@
+{
+ "cat": "בינה מלאכותית",
+ "d": "11.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "מיקרוסופט וגוגל, כמו גם אנתרופיק (ANT), נמצאות בתחרות ישירה מול המודל החדש, והשקתו עשויה להשפיע על תפיסת המשקיעים לגבי מיצובן בתחום ה-AI.",
+ "k": 2026121167,
+ "macro": "מירוץ המודלים המתקדמים מחריף, וההשקעות בתשתיות ובמחשוב ממשיכות להיות בליבת הנרטיב של שוק ה-AI.",
+ "src": "CNBC",
+ "sum": "OpenAI הכריזה על מודל GPT-6.3 Astra, והשקה זו מגיעה לאחר קבלה פושרת של הדור הקודם. לפי הכותרות, המודל החדש מציג מצב מתמשך ויכולת הבנה מקורית של וידאו ואודיו.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT"
+ ],
+ "title": "OpenAI מכריזה על GPT-6.3 Astra לאחר קבלה פושרת של המודל הקודם",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
+ "auto": true
+}

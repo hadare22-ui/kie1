@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "11.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "TSM": "±",
+  "MRVL": "±"
+ },
+ "impact": "ברודקום (AVGO) נמצאת בפוקוס, וגם ספקיות שבבים כמו TSMC (TSM) ומרוול (MRVL) עשויות להיות מושפעות מהציפיות לביקוש לשבבי AI.",
+ "k": 2026121170,
+ "macro": "המשקיעים בוחנים האם ההשקעות במחשוב AI מתורגמות להכנסות מתמשכות, והדוחות הקרובים ישמשו מבחן מרכזי.",
+ "src": "Yahoo Finance",
+ "sum": "הכתבה בוחנת האם הדוחות הקרובים של ברודקום יצדיקו את השווי שלה בתחום הבינה המלאכותית. ברודקום נסחרה ב-322.66 לאחר עלייה של 1.99% ביום הקודם, וכותרות נוספות בתיק מציגות כי עסק ה-AI שלה עבר 22 מיליארד דולר.",
+ "t": [
+  "AVGO",
+  "TSM",
+  "MRVL"
+ ],
+ "title": "האם דוחות הרבעון הרביעי של ברודקום יצדיקו את השווי שלה בבינה מלאכותית?",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX3ZVbkYtSEVLRm5VQmgxYkdTRm5XUUN6QkRGa3E0djQ0Y3lYS21UVDR3OHdtaTdJVjVseXFBOHFCZ2FrNmxmeWdmVUIzUWJickRsZEM2dEx2SGZDaFYxcExRN3I1MWsyT2tXMmd4QURScGtvZXdoSkVJakxoeGk1eXA3TGdsN3VGajFKaC1sLXZ5T3dzQ042NEc4bkM?oc=5",
+ "auto": true
+}

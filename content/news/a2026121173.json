@@ -1,0 +1,23 @@
+{
+ "cat": "סיכון",
+ "d": "11.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת במרכז הדיון, ומניות הניאו-ענן כמו CoreWeave (CRWV) ו-Nebius (NBIS) מושפעות מסיכוני המימון שהחברה עצמה מזכירה.",
+ "k": 2026121173,
+ "macro": "הדיון על סיכוני המימון של חברות הענן והתלות בספק שבבים יחיד מחזק את החשש מבועת AI.",
+ "src": "Reuters",
+ "sum": "פרשנות של Breakingviews טוענת שאנבידיה סוחרת בביטחון השבבים בתמורה לסיכון פיננסי. הכתבה מתייחסת להקשר של בקרות הייצוא, החקירות וגורמי הסיכון שהחברה מסמנת בדיווחים.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "Breakingviews: אנבידיה סוחרת בביטחון השבבים בתמורה לסכנה פיננסית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQzhTeXFiU3JWc01FeHBfMFlySHE1T1NINnBMaE94YXgtZEp1eXphQmYxUEJBMlVTbktubkp3MTVmUmFsZ1ZmTUZGMmUyd0pjZ25jbGItcy1Ib1dQbm1DWFpkVGdOaURmdFZmMGFiQzNHRFV1N0lqam13MUpUdDBKOUo1TDlwWjFsS0VkSEJ4WkFQZl9pMFlzUGkwNXNWaGxLLTRMLW9HeDg?oc=5",
+ "auto": true
+}

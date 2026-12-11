@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "11.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AMZN": "+"
+ },
+ "impact": "אנבידיה (NVDA) נחשפת ללחץ תחרותי מצד שבבי ה-AI הפנימיים של ענקיות הענן, וכך גם מניות התשתית בתיק שתלויות בביקוש לשבביה.",
+ "k": 2026121171,
+ "macro": "הענקיות מפתחות שבבים עצמאיים כדי להפחית תלות בספק יחיד, מהלך שעשוי לשנות את מבנה הרווחיות בשוק ה-AI.",
+ "src": "TIKR.com",
+ "sum": "מנכ\"ל AWS טען ש-Trainium 3 מציג ביצועים טובים פי 2 מ-GB300 של אנבידיה, מהלך שנתפס כמכה לכוח התמחור של אנבידיה. אנבידיה נסחרה ב-125.57 לאחר ירידה של 5.46% ביום הקודם.",
+ "t": [
+  "NVDA",
+  "AMZN"
+ ],
+ "title": "Trainium 3 מציג ביצועים טובים פי 2 מ-GB300, לפי מנכ\"ל AWS",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSFo3Z2RNaERodXlTY2pIblI5M2ZXdk4yS3lmaGx1djlZMkxzM01TTTVFTVJ0b1NyRlQ4clZEbkZiYU12bGNNYWhRdjY0UkYwMDYybzNGQl9FaFRlYUowY21UMDlCeXVxVXlBMmczNU1XVW5ONkZjNmhWOEZ1MnhTN3Ytd0duNXlwdjJodDJkcEJRMTIwNUpqUVoxUl8yd3JsRkdUelNoaWp2S2VxWk9tNkk3aTFxd3RicUhuQXUwaFBRVUxxaFd3?oc=5",
+ "auto": true
+}
