@@ -8,6 +8,7 @@
 שימוש: python3 scripts/val_history.py"""
 import datetime as dt
 import json
+import jsonsafe  # noqa: E402
 import os
 import pathlib
 import re
@@ -53,7 +54,7 @@ def atomic_write(path, obj):
     fd, tmp = tempfile.mkstemp(prefix=p.name + ".", suffix=".tmp", dir=str(p.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(jsonsafe.dumps(obj, ensure_ascii=False, separators=(",", ":")))
         os.replace(tmp, p)
     except BaseException:
         try:
