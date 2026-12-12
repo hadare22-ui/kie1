@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "12.12.2026",
+ "eff": {
+  "BE": "-",
+  "CEG": "±",
+  "VRT": "±"
+ },
+ "impact": "בלום אנרג'י רגישה להאטה בפרויקטי מרכזי הנתונים, ולכן עיכובי הבנייה משפיעים עליה ישירות.",
+ "k": 2026121259,
+ "macro": "הדיון על זמינות החשמל למרכזי הנתונים ממשיך להיות גורם מרכזי בתחום הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "מניית בלום אנרג'י ירדה ב-2.42% ל-175.94 דולר בזמן שהשוק עלה. לפי כותרות קודמות באתר, אנבידיה הזהירה מקשיים של בוני מרכזי הנתונים בהבטחת קרקע וחשמל.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "מניית בלום אנרג'י צנחה בזמן שהשוק עלה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORnExeUllQUFKd0kzZTdOcjU3XzRhQ2pCSDZOTVA2ZG80dkxySExYTGZiaWtQSjZvRlZxZjBKQ0hveE1ob0Jnbk1qUHEtTDR4ZjVvSTRSLUNKTG9DX3NzM0xuZmk1Q1VtMkFobDhpMW4taS1rWnhkWFpSTVowbjI3VzR2anpVV0Y0UjNVZzBJMUJpY21ydHVrQTNoU3Y?oc=5",
+ "auto": true
+}

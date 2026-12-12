@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "12.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "VRT": "±",
+  "CEG": "±"
+ },
+ "impact": "CoreWeave ונביוס חשופות ביותר לסיכוני המימון והחשמל, בעוד חברות אנרגיה וציוד למרכזי נתונים עשויות להרוויח מהביקוש.",
+ "k": 2026121261,
+ "macro": "המתח בין הצמיחה המהירה של תשתיות ה-AI לבין מגבלות החשמל והמימון הופך לנושא מרכזי בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "ג'ים קרמר הזהיר כי מניות מרכזי הנתונים נתקעות מול חומת חשמל ומימון בזמן שבום הבינה המלאכותית נמשך. מניית CoreWeave ירדה ב-7.24% ל-40.75 דולר.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "VRT",
+  "CEG"
+ ],
+ "title": "ג'ים קרמר: מניות מרכזי הנתונים הן \"לא יכולים לחיות איתן ולא בלעדיהן\"",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOd2lacWVrM2xKVVRkMVZOb0QwZkJ6RkRNMG9hR0Z4VmJITWZtWTdqRnhjSnk3bzhQbHVqeERwOGZISFc5R0JzVmdUYWM2em5ybFFYeUNTcG03Z29EY0ZVb3dZcHFxNDBQTmNnNDRwUzR1dmF6WFZET3hhQllIWGRkemt2bGkxUEpqZGpNVkxQR3Y3MEc3NXhz?oc=5",
+ "auto": true
+}

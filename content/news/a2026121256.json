@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "12.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "BE": "±"
+ },
+ "impact": "CoreWeave ונביוס נפגעות ישירות; חברות שמספקות להן תשתיות וחשמל, כמו בלום אנרג'י, עשויות להיות רגישות לעיכובים דומים.",
+ "k": 2026121256,
+ "macro": "החששות מהמימון של בניית מרכזי הנתונים לבינה מלאכותית ממשיכים להכביד על חברות הניאו-ענן, ואף אילון מאסק הזהיר ממשבר חוב בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "מניית CoreWeave צנחה ב-7% ל-40.75 דולר ומניית נביוס ירדה ב-6.58% ל-84.29 דולר, לאחר שוולס פארגו הזהירה כי סיכון האשראי של חברות הניאו-ענן מתורגם לעיכובים בפרויקטים.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "BE"
+ ],
+ "title": "וולס פארגו: סיכון האשראי של חברות הניאו-ענן מתחיל לגרום לעיכובים בפרויקטים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWUMyM29qTVFuV3h1aHBlZUVzSkZRXy1Ha0hTaEszbnBEY0lTMzFiUHNYOXp2b1Q4el8xZVJyVGZyLVFtMGREcUFSazA0ajV4R2hyZWtCOWE5VWxtRDE4alphaDdZcHVoOERfVVJWbmVTNEFHcjBxWFhnOGVuY2pNSUpNU05wcW02Sm1Uc2xvQ0xPMUlQTlJoVWJn?oc=5",
+ "auto": true
+}
