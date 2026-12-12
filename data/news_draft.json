@@ -1,76 +1,11 @@
 {
  "log": {
-  "generated": "2026-12-12T09:25+02:00",
+  "generated": "2026-12-12T12:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3252,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4231,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2934,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3849,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2863,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4111,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25480,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2481,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items_collected": 361,
+  "items_collected": 365,
   "items": 304,
   "model_turn": true,
   "il_items": {
@@ -79,173 +14,21 @@
    "DSCT": 4,
    "MZTF": 6,
    "FIBI": 4,
-   "HARL": 3,
+   "HARL": 2,
    "PHOE": 1,
-   "CLIS": 6,
+   "CLIS": 5,
    "MGDL": 6,
-   "TASE": 2,
-   "ESLT": 6,
+   "TASE": 1,
+   "ESLT": 5,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
    "NWMD": 3
   },
-  "main_items": 6,
-  "pruned": [
-   "a2026120155.json",
-   "a2026120153.json",
-   "a2026120154.json",
-   "a2026120150.json",
-   "a2026120152.json"
-  ]
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
+  "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "12.12.2026",
-   "eff": {
-    "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "אנבידיה, AVGO, TSM, CRWV ו-NBIS מושפעות מאחר שההתייחסות לאנבידיה משפיעה על מגזר השבבים וחברות הניאו-ענן כולו.",
-   "k": 2026121250,
-   "macro": "המשקיעים ממשיכים לבחון את השאלה האם ירידת הנכסים הטכנולוגיים משקפת שינוי במגמת הביקוש לבינה מלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה נסחרת עדיין כ-42% מתחת לשיאה, לאחר שעדותו של ג'נסן הואנג בקונגרס לא הצליחה להחזיר את המניה למסלול העלייה. מחיר המניה ביום האחרון עמד על 127.53 דולר, בעלייה של 1.56%.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "אנבידיה עדיין נמוכה ב-42% משיאה לאחר עדותו של הואנג בקונגרס",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORjk1VHFDUFJLU2k3T3E3RjhjeC11dHl3SXNpODN6MmtubkJoNmRHUHpHamdScWFhdGxqa1IwbFEwRVlPZ2JaaW5McHhmeThXNzFNVWdGZktFMDRkVmpLVml1SjJDRkkzQjBwV3pZV2xmUml6N2xXU0dzdGZ6aFFqRHRTU3NZZGFMVHROaldNOEZPamZz?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "12.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "±",
-    "000660": "±"
-   },
-   "impact": "מיקרון, סנדיסק ו-SK Hynix מושפעות מהשאלה לגבי תמהיל מוצרי הזיכרון ורמת הרווחיות שלהם.",
-   "k": 2026121251,
-   "macro": "שוק הזיכרון נמצא תחת בחינה מתמשכת לגבי מחזור המחירים והביקוש לשבבי AI.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל מיקרון טען כי זיכרון HBM מותאם אישית מניב ערך ורווחיות גבוהים יותר, בעוד ש-Bernstein הורידה את דירוגה ושופטת את התמהיל הנוכחי. מניית מיקרון זינקה ביום האחרון ב-6.62% ל-756.75 דולר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "מנכ״ל מיקרון: HBM מותאם אישית מביא ערך ורווחיות גבוהים יותר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOLUVoWlJWeEVPU3NTY0d1TVhqaExDVnVobklxT0hXQ0FnZHlRbEw4NWVmZEZEZ2psNy1JQkZEUWFBOHNHSHk4UXF6UU81NnVqVmxYQVQyYzAtcWxJVU8zbU5lal9rYVQtbk56U09WLWtMS0VDT3BJWFBubVJjVXY1WVlOZlZnTm1OMmZsU3ZfRXlUZjNraVRxOEpMZWtKeUpBdzFnb1hzbHpIeFFGS0p1NFBuV2Zuc0RmWHp5QVdCaFBJN1pESFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "12.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "+",
-    "TSM": "+"
-   },
-   "impact": "ברודקום (AVGO) היא המושפעת הישירה, ומניות שבבי ה-AI האחרות בתיק מגיבות לאותה מגמה.",
-   "k": 2026121252,
-   "macro": "הביקוש לשבבי בינה מלאכותית ממשיך להוביל את הרווחיות במגזר השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "מניית ברודקום זינקה בשיעור של 8.72% ל-350.80 דולר, והמשקיעים מגיבים לחיזוק הביקוש לשבבי AI. אנליסטים מציינים לקוח מסתורי אפשרי מחוץ לקבוצת הלקוחות הידועה.",
-   "t": [
-    "AVGO",
-    "MRVL",
-    "TSM"
-   ],
-   "title": "מניית ברודקום זינקה והמשקיעים מריעים בשל שלוש סיבות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNT0JyeGJXUE0xNjk4WG9MUV9rM1RlRVpMdl9kbUM4VGlFWURkWUVPUzRrX2JtLXNPLXRVWFJGUzNkSmtOaEo1Y0lYYzE1N3pvczh4bkxTQkRrRllkZlJpR1VkNl95d3N0Y1JHTFp2d0dvWGFyOEVuS2w0VzdQbDhVbEdpSmxEVVNtUXBkZHczOU5YamYzM1NZWnN4QjBzRkZBU3c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "12.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "AMZN": "±",
-    "GOOG": "±",
-    "CRWV": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) היא המושפעת הישירה, ו-AMZN ו-GOOG נתונות לאותו משטר רגולטורי בענן.",
-   "k": 2026121253,
-   "macro": "הרגולציה האירופית על ספקי הענן הגדולים מתחדדת, והשפעתה על שוק הענן העולמי נבחנת.",
-   "src": "Yahoo Finance",
-   "sum": "שירות Azure של מיקרוסופט הוגדר כשומר סף (Gatekeeper) לפי חוק השווקים הדיגיטליים (DMA) של האיחוד האירופי. מניית מיקרוסופט נסחרה ב-439.91 דולר, בירידה קלה של 0.38%.",
-   "t": [
-    "MSFT",
-    "AMZN",
-    "GOOG",
-    "CRWV"
-   ],
-   "title": "Microsoft Azure הוגדרה כשומרת סף תחת ה-DMA של האיחוד האירופי",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOXlJSlFqTXRoVzU1eWdFb1lBdWZjdlRJejBZNGd1TG1WMlp5dEtPdDJoUk42eW1lUlBLWFhWbUpvZWZaNEN2bWFmTzRFTk5JOGtNRWxLNk1lamVnRVl6eHRremRfOW9nbm5oVVU0MTBzdzFPMm1JTHJaUWFUbkFQVHpsMFBWUkdYRTZrUDQxVkZTR0t0R1B4Ng?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "12.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "BE": "±",
-    "CEG": "±",
-    "VRT": "±"
-   },
-   "impact": "CRWV ו-NBIS מושפעות ישירות מחשש לעיכובי מימון ובנייה, והחשש עשוי להשפיע גם על ספקי תשתיות האנרגיה וחשמל.",
-   "k": 2026121254,
-   "macro": "סביבת האשראי מתהדקת והמשקיעים בוחנים מחדש את יכולת המימון של חברות הניאו-ענן.",
-   "src": "TIKR.com",
-   "sum": "מניית CoreWeave צנחה ב-7.24% ל-40.75 דולר לאחר שוול פארגו הזהירה כי סיכון האשראי של חברות הניאו-ענן גורם לעיכובים בפרויקטים. מניית נביוס ירדה באותו יום ב-6.58%.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "BE",
-    "CEG",
-    "VRT"
-   ],
-   "title": "מניית CoreWeave צנחה ב-7% לאחר שוול פארגו הזהירה מ״עיכובי פרויקטים״",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNN2NDYVRlb19Kc0JkTDVtY1ZuZXk3Wlp6WDhEWXNMVk9haUxUMGR1bVhnVFQ0SUVTT20yamlOS1V3SlJ1dHFIWGJ4ZWMzX3U2WUhsODJ1dXhNandaM0taQjF0a2VnU2VRMUY1MHJaS1FLcDBZVUg3VVFJdG1xU0Z0VEpfZkN3blg1WVNRbm52aHVTSFFaMy04U1c4cE9zeVo5cHpqMlZPOU5aOW14S1pVRA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "12.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "+"
-   },
-   "impact": "AVGO ו-MRVL מושפעות מהתאוששות מגזר השבבים, ומניות שבבי ה-AI נהנות מאותה מגמה.",
-   "k": 2026121255,
-   "macro": "הנאסד״ק בחזרה במגמה חיובית לאחר ירידות, בעוד הדאו מראה חולשה.",
-   "src": "Yahoo Finance",
-   "sum": "מניית ברודקום זינקה כמעט ב-9% ביום מסחר שבו הנאסד״ק התאושש והדאו נחלש. מניית מרוול עלתה ב-2.54% ל-148.86 דולר.",
-   "t": [
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "ברודקום זינקה כמעט ב-9% כשהנאסד״ק מתאושש, אך הדאו נחלש",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbjl3eGlVSHo2NkVoSVhfZFRmQlpzS0ZjVWNidGJfOEhOMkZrQk1oaUVqZXoxbDhaemNsTVc0QjhJRzFXYVQxSFQtN05wNDJKQU5uTWtMTHA1YzVBTWktTTRLQmVaNkc4Y29OTFFoME11ZFY4UVZmWU1YTVhDa3ZvU3ItdWZKZE5OSWxEV282bnlBNEk5?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
