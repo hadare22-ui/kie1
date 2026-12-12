@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "12.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "TSM": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה, AVGO, TSM, CRWV ו-NBIS מושפעות מאחר שההתייחסות לאנבידיה משפיעה על מגזר השבבים וחברות הניאו-ענן כולו.",
+ "k": 2026121250,
+ "macro": "המשקיעים ממשיכים לבחון את השאלה האם ירידת הנכסים הטכנולוגיים משקפת שינוי במגמת הביקוש לבינה מלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה נסחרת עדיין כ-42% מתחת לשיאה, לאחר שעדותו של ג'נסן הואנג בקונגרס לא הצליחה להחזיר את המניה למסלול העלייה. מחיר המניה ביום האחרון עמד על 127.53 דולר, בעלייה של 1.56%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה עדיין נמוכה ב-42% משיאה לאחר עדותו של הואנג בקונגרס",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORjk1VHFDUFJLU2k3T3E3RjhjeC11dHl3SXNpODN6MmtubkJoNmRHUHpHamdScWFhdGxqa1IwbFEwRVlPZ2JaaW5McHhmeThXNzFNVWdGZktFMDRkVmpLVml1SjJDRkkzQjBwV3pZV2xmUml6N2xXU0dzdGZ6aFFqRHRTU3NZZGFMVHROaldNOEZPamZz?oc=5",
+ "auto": true
+}

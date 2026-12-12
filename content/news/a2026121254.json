@@ -1,0 +1,27 @@
+{
+ "cat": "ענן",
+ "d": "12.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "BE": "±",
+  "CEG": "±",
+  "VRT": "±"
+ },
+ "impact": "CRWV ו-NBIS מושפעות ישירות מחשש לעיכובי מימון ובנייה, והחשש עשוי להשפיע גם על ספקי תשתיות האנרגיה וחשמל.",
+ "k": 2026121254,
+ "macro": "סביבת האשראי מתהדקת והמשקיעים בוחנים מחדש את יכולת המימון של חברות הניאו-ענן.",
+ "src": "TIKR.com",
+ "sum": "מניית CoreWeave צנחה ב-7.24% ל-40.75 דולר לאחר שוול פארגו הזהירה כי סיכון האשראי של חברות הניאו-ענן גורם לעיכובים בפרויקטים. מניית נביוס ירדה באותו יום ב-6.58%.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "מניית CoreWeave צנחה ב-7% לאחר שוול פארגו הזהירה מ״עיכובי פרויקטים״",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNN2NDYVRlb19Kc0JkTDVtY1ZuZXk3Wlp6WDhEWXNMVk9haUxUMGR1bVhnVFQ0SUVTT20yamlOS1V3SlJ1dHFIWGJ4ZWMzX3U2WUhsODJ1dXhNandaM0taQjF0a2VnU2VRMUY1MHJaS1FLcDBZVUg3VVFJdG1xU0Z0VEpfZkN3blg1WVNRbm52aHVTSFFaMy04U1c4cE9zeVo5cHpqMlZPOU5aOW14S1pVRA?oc=5",
+ "auto": true
+}
