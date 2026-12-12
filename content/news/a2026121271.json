@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "12.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "NVDA": "±"
+ },
+ "impact": "נביוס (NBIS) וקורוויב (CRWV) הן המושפעות הישירות; הסיכון לפרויקטים מושפע גם מאנבידיה (NVDA), שהיא הספקית המרכזית של השבבים לענן הזה.",
+ "k": 2026121271,
+ "macro": "תנאי המימון של חברות הענן החדשות מתהדקים, והשוק מתמחר מחדש את עלויות החוב לבניית מרכזי הנתונים.",
+ "src": "TIKR.com",
+ "sum": "וולס פארגו הזהירה כי סיכון האשראי של חברות הניאו-ענן מתחיל להתורגם לעיכובים בפרויקטים. נביוס נסחרה ב-84.29 דולר ביום 11.12 לאחר ירידה של 6.58%, וקורוויב ירדה ב-7.24% ל-40.75 דולר.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "NVDA"
+ ],
+ "title": "נביוס צונחת ב-6%: וולס פארגו מזהירה מעיכובים בפרויקטים של חברות הניאו-ענן",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbWRwYjZjNGR2M2VySDMtU3hFcnJlXzBlRDNFbDNlMkVpQ2ZjQVgyN0FGT1ZuaEY0aXBZalpWbWFHZ1VXT01TRmt1X2ZueDRtT014RFIwa3FlVHFISzd1QWxWUjR6OXMyN2xBSk1kalk5d2lGQjU1OWVLXzg3N0RaLTVkUDZtaVpYSG54RnhDMnBua205RDlhVDRvcTl3cWR6d0EtNWxheVVBSE5kb2RXbUJkdllYZDNvRnNEUkR4MjBYR05wdGtj?oc=5",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "12.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מרגולציה חדשה על מוצרי AI שלה, בעיקר דרך שותפותה עם OpenAI ושירותי Azure.",
+ "k": 2026121273,
+ "macro": "הלחץ הרגולטורי על הבינה המלאכותית גובר בארה״ב ובאירופה, וזה משפיע על עלויות הציות של כל ספקי הענן והתוכנה.",
+ "src": "ביזפורטל",
+ "sum": "ביל גייטס קרא להקים רגולטור לבינה מלאכותית שיחייב ביקורת חובה על מערכות AI, לפי ביזפורטל. מיקרוסופט (MSFT) נסחרה ב-439.91 דולר ביום 11.12 עם ירידה קלה של 0.38%.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "ביל גייטס קורא להקים רגולטור לבינה מלאכותית עם ביקורת חובה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WVWNIRXFYMks5NFdLcEJNbWZpbTNLR3hJVnltTWhHT2FjLUdqVm1xOXp5QXRMOHhjbEZ0VHhKbUgxSnk5SWtFT1JWRzVUaXYtcW83YkJLMEw1NW5ybklTb2t4ektGMFRfT05rTTcwbUk?oc=5",
+ "auto": true
+}

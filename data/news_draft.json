@@ -1,12 +1,77 @@
 {
  "log": {
-  "generated": "2026-12-12T18:25+02:00",
+  "generated": "2026-12-12T21:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 3300,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4282,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2977,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4239,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 623,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 330,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 25904,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2509,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 361,
-  "items": 303,
+  "items_collected": 365,
+  "items": 304,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -19,16 +84,142 @@
    "CLIS": 5,
    "MGDL": 6,
    "TASE": 1,
-   "ESLT": 5,
-   "NICE": 0,
+   "ESLT": 6,
+   "NICE": 1,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
    "NWMD": 3
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 6,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "זיכרון",
+   "d": "12.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "±",
+    "000660": "±"
+   },
+   "impact": "סנדיסק עומדת במרכז הדיון, ומניית מיקרון (MU) והזיכרון הקוריאני (000660) נמצאות באותו מגרש של תנודתיות מחירי זיכרון.",
+   "k": 2026121268,
+   "macro": "הדיון על מחירי הזיכרון ועל מחזורי ההיצע בשוק השבבים מעסיק את המשקיעים לקראת דוחות הרבעון.",
+   "src": "TIKR.com",
+   "sum": "בארקליז הציבה יעד של 288 דולר למניית סנדיסק וטוענת שהירידה האחרונה במניה הייתה מוגזמת. המניה נסחרה ב-85.59 דולר ביום 11.12 עם עלייה קלה של 0.19%.",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "בארקליז: יעד 288 דולר לסנדיסק, והירידה במניה הלכה רחוק מדי",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNYUxaUmJ4aTNUZ0xITnVaTGRtb0xKXzRvaDRxWVo2cE1leGh2d1dyUGFlSmI5TElZWFFfMndaNWY0N2RfbHBxWGo5RnVIT1VEWmFTbk5ETWp3ZHBwY2xYam5rZWZpd0VPQlI4TWNCR2RteExzRm15Q0l1SnRJUzBoSWx4bk5RamdPZndHa2Zn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "12.12.2026",
+   "eff": {
+    "NVDA": "±"
+   },
+   "impact": "אנבידיה (NVDA) עצמה היא המושפעת הישירה, וההשלכות נוגעות גם למשקיעים המחזיקים בה כחלק מתיקי הפנסיה.",
+   "k": 2026121269,
+   "macro": "השוק עוקב אחר מבנה התמריצים וההון האנושי בחברות הטכנולוגיה הגדולות, לצד המתח הרגולטורי סביב ענף הבינה המלאכותית.",
+   "src": "גלובס",
+   "sum": "על פי גלובס, מהלך חריג של אנבידיה יצר פער בין עובדים ותיקים, שהפכו למיליונרים, לבין עובדים חדשים שהפסידו. המניה נסחרה ב-127.53 דולר ביום 11.12 עם עלייה של 1.56%.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "אנבידיה: המהלך החריג של החברה מבדיל בין ותיקים לחדשים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ZZE1oRXZUZm5haUhoTXo0NlBySlJjaDlocEU0Q2NaeE5Wa2xGZW1qZmJORTZ0a3VMXzhvRjllejlpSlhyb0FENEI0UjZkWWd0YktoOUk5VFdZQk9kdEtnWnNDT2lEa3Az?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "12.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "GOOG": "±"
+   },
+   "impact": "אמזון (AMZN) ואלפבית (GOOG) מושפעות מתחרות המודלים בענן, ואנתרופיק נמצאת ביחסי שותפות והשקעה עם אמזון.",
+   "k": 2026121270,
+   "macro": "התחרות בין מודלי הבינה המלאכותית מזיזה את שוק הענן וצפויה להשפיע על נתח ההכנסות של ספקי הענן הגדולים.",
+   "src": "ביזפורטל",
+   "sum": "לפי ביזפורטל, אנתרופיק מגדילה את נתח השוק שלה בקרב ארגונים, למרות שמעבר בין מודלים של בינה מלאכותית הפך לקל מאוד. המניה הרלוונטית בתיק, אמזון, נסחרה ב-252.39 דולר ביום 11.12 עם עלייה של 1.00%.",
+   "t": [
+    "AMZN",
+    "GOOG"
+   ],
+   "title": "אנתרופיק מגדילה נתח בארגונים, אף שהמעבר בין מודלים קל מתמיד",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1TYkdBakpMRnV2a0RWbDh6amNCWS10N0lHaWlOd0NGQTA1cW9HdTQ4SG9qeUxfd25mU1I4YXUwVWlkVkhPSXE2UXhTOVZDUGptTTdvSGl1aVNyalVCRF83WVVLV3NuRHJfeUJiM1llZ2o?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "12.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "NVDA": "±"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) הן המושפעות הישירות; הסיכון לפרויקטים מושפע גם מאנבידיה (NVDA), שהיא הספקית המרכזית של השבבים לענן הזה.",
+   "k": 2026121271,
+   "macro": "תנאי המימון של חברות הענן החדשות מתהדקים, והשוק מתמחר מחדש את עלויות החוב לבניית מרכזי הנתונים.",
+   "src": "TIKR.com",
+   "sum": "וולס פארגו הזהירה כי סיכון האשראי של חברות הניאו-ענן מתחיל להתורגם לעיכובים בפרויקטים. נביוס נסחרה ב-84.29 דולר ביום 11.12 לאחר ירידה של 6.58%, וקורוויב ירדה ב-7.24% ל-40.75 דולר.",
+   "t": [
+    "NBIS",
+    "CRWV",
+    "NVDA"
+   ],
+   "title": "נביוס צונחת ב-6%: וולס פארגו מזהירה מעיכובים בפרויקטים של חברות הניאו-ענן",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbWRwYjZjNGR2M2VySDMtU3hFcnJlXzBlRDNFbDNlMkVpQ2ZjQVgyN0FGT1ZuaEY0aXBZalpWbWFHZ1VXT01TRmt1X2ZueDRtT014RFIwa3FlVHFISzd1QWxWUjR6OXMyN2xBSk1kalk5d2lGQjU1OWVLXzg3N0RaLTVkUDZtaVpYSG54RnhDMnBua205RDlhVDRvcTl3cWR6d0EtNWxheVVBSE5kb2RXbUJkdllYZDNvRnNEUkR4MjBYR05wdGtj?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "12.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום (AVGO) היא המושפעת הישירה. מרוול (MRVL), שמתחרה בתחום שבבי ה-AI המותאמים אישית, נמצאת באותו מגזר.",
+   "k": 2026121272,
+   "macro": "הביקוש לשבבי AI ממשיך לדחוף את מניות השבבים, בזמן שהשוק הרחב מתנהל בזהירות לקראת החלטות הריבית.",
+   "src": "ביזפורטל",
+   "sum": "לפי ביזפורטל, ברודקום זינקה 7.5% לאחר שהפכה למניית השבבים המועדפת בוול סטריט. המניה נסחרה ב-350.80 דולר ביום 11.12 עם עלייה של 8.72%.",
+   "t": [
+    "AVGO",
+    "MRVL"
+   ],
+   "title": "ברודקום מזנקת 7.5% לאחר שהפכה למניית השבבים המועדפת בוול סטריט",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAtcEZCX0F3Ny1ENVB6bWZPOEVydHIwVzlhV09zaEVQRjV0eW01aGQzNkVvdHQ5NFFneFdpTnZnekRERWM0TmlsUHF4dU4wYndsSjcwZlNta3NGN25nRHVuaGZIekpkbEdVY3ZfTlNfbHA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "12.12.2026",
+   "eff": {
+    "MSFT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מרגולציה חדשה על מוצרי AI שלה, בעיקר דרך שותפותה עם OpenAI ושירותי Azure.",
+   "k": 2026121273,
+   "macro": "הלחץ הרגולטורי על הבינה המלאכותית גובר בארה״ב ובאירופה, וזה משפיע על עלויות הציות של כל ספקי הענן והתוכנה.",
+   "src": "ביזפורטל",
+   "sum": "ביל גייטס קרא להקים רגולטור לבינה מלאכותית שיחייב ביקורת חובה על מערכות AI, לפי ביזפורטל. מיקרוסופט (MSFT) נסחרה ב-439.91 דולר ביום 11.12 עם ירידה קלה של 0.38%.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "ביל גייטס קורא להקים רגולטור לבינה מלאכותית עם ביקורת חובה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WVWNIRXFYMks5NFdLcEJNbWZpbTNLR3hJVnltTWhHT2FjLUdqVm1xOXp5QXRMOHhjbEZ0VHhKbUgxSnk5SWtFT1JWRzVUaXYtcW83YkJLMEw1NW5ybklTb2t4ektGMFRfT05rTTcwbUk?oc=5",
+   "auto": true
+  }
+ ]
 }
