@@ -1,65 +1,16 @@
 {
  "log": {
-  "generated": "2026-12-12T15:24+02:00",
+  "generated": "2026-12-12T18:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3390,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 5088,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1355,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1776,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25608,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2324,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items_collected": 362,
+  "items_collected": 361,
   "items": 303,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
-   "POLI": 0,
+   "POLI": 6,
    "DSCT": 4,
    "MZTF": 6,
    "FIBI": 4,
@@ -75,122 +26,9 @@
    "AZRG": 1,
    "NWMD": 3
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "12.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "TSM": "+"
-   },
-   "impact": "ברודקום נהנית ישירות מהביקוש לשבבי AI מותאמים; TSM מושפעת כחלק משרשרת האספקה.",
-   "k": 2026121263,
-   "macro": "ביקוש השבבים לבינה מלאכותית ממשיך להניע את מניות המוליכים למחצה, גם בתקופת עליית ריבית.",
-   "src": "Yahoo Finance",
-   "sum": "הכנסות ה-AI של ברודקום זינקו ב-245% והתחזית עלתה. המניה זינקה כ-8.7% ל-350.80 דולר ביום האחרון.",
-   "t": [
-    "AVGO",
-    "TSM"
-   ],
-   "title": "ברודקום מזנקת לאחר דוח רבעוני חזק וחשיפה להכנסות AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOX09qWXZZQV92cmg0LWNOeGIwcVRma1VnVzBnTmZuWGJYUHFjdEFHdHM5VVFmVHpQWnFZbXdtRlRGeVUzZDFEU0JUc2lWeE9sanRORFgyTWxnYlByd0UweEppbVdCQVQybmNNWV9QVnVnQ0FtdHBxeUt0WEh3dXN2dHJDZjVObUxfWUdPVjN6bWNSVWFjVVhzMHhOQXRBTGM?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "12.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "±",
-    "000660": "+"
-   },
-   "impact": "מיקרון וסאנדיסק וSK Hynix הן מניות הזיכרון בתיק; הערך הרחב של הזיכרון הנשען על ביקוש AI.",
-   "k": 2026121264,
-   "macro": "מחירי הזיכרון והביקוש לשבבי AI מובילים את מניות הזיכרון, אך דיווחים על שיא מחירים מעוררים זהירות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית מיקרון עלתה כ-6.6% ל-756.75 דולר. בשוק הזיכרון, סאנדיסק עומדת על 85.59 דולר ו-SK Hynix זינקה כ-3.4%.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "מיקרון מזנקת ב-6.6% בתמיכה ברכישה חוזרת של מניות ובביקוש לזיכרון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONmJ6dGthTHhFRDE5WVNKMUhrbk1ybGR6Tkp3WHpvck1RQ2JaQ1hmeUJfMlU4N2tJMjlhbTl2VUxtYzBQdkljYktpRjAwdGdSTV9CLW9jbUhsbkN2a2lkYVphZjlaNXYxXzNDS0R2REpwa2owLUFSZ2kyWFA4YzRmZFByNHhjMjdQUDVEbDNIMHc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "12.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "GOOG": "±",
-    "MSFT": "±"
-   },
-   "impact": "הקריאה עשויה להשפיע על ציפיות לקצב פיתוח המודלים, ולכן על אמזון, אלפבית ומיקרוסופט שמשקיעות ב-AI.",
-   "k": 2026121265,
-   "macro": "הדיון הרגולטורי על בטיחות AI מתחזק, בזמן שקוראים ציבוריים מבקשים בקרה רחבה יותר.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח FT, המשקיע המרכזי הראשון של Anthropic קורא להשהות אימון מודלי AI חדשים. המניות הקשורות ל-AI לא הגיבו בדיווח זה.",
-   "t": [
-    "AMZN",
-    "GOOG",
-    "MSFT"
-   ],
-   "title": "המשקיע המרכזי של Anthropic קורא להשהיית אימון מודלי AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeFhnTllzc0FRVFR0eXRhUm1UTnNpdTlVSndwWjRrX3EtTFFlVlE3RWJqNENkU3E4b2kyWGZ5SFJiS09ib05vTHp4MmFwVXNBYmJSenFGdGJ0ajdIM1Z3cW1vbHpENE9RR2syRW9XMnBFN3l0Mk91TjBTYUZ5VG85V2RtOVNBS2NPVEpiQ19qb1RHZlgtVXZlbE5OUmpEcFVzWmk3T3dkS21YSHZtcVN3am1adUIzbUs2bGJ1UjNsNGFFUHJJLTRJZEhyQms0d2s?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "12.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "אנבידיה מושפעת מאי-ודאות בהנהלה ובסיכוני רגולציה; מניות הענן והשבבים מושפעות מההקשר.",
-   "k": 2026121266,
-   "macro": "סיכוני הממשל והרגולציה על שוק השבבים מתחזקים, בזמן שהשוק מחפש מנהיגות יציבה בתחום.",
-   "src": "CNBC",
-   "sum": "לפי CNBC, תפקידו של טראמפ בחזרתו של ג'נסן הואנג מושך ביקורת מוגברת בזמן שמשבר אנבידיה מעמיק. המניה נסגרה ב-127.53 דולר, עם עלייה של 1.56% ביום האחרון.",
-   "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "משבר אנבידיה מעמיק: תפקידו של טראמפ בחזרת הואנג מושך ביקורת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQejFKZlBlNlc4TkE5LXlMcUZobzhXT2RDcUhKaWQ1VjE5eXNxdURoVWZFZ0RRVllrcVlaaTVTM3lRQzAzRmRKM3BmNHJ6RldEc1AtakpNTDdDUHhhNFpzV3dGR0pSVUN0Mkx1dHhPY0g0TzFPN19vS3c0VER4ZlRsODhmdWxiSkY5OGxLSkRn0gGTAUFVX3lxTE92aHFRVXpES2Ixekw4aXA3dVdxYTNRZ2FSSXE5WjJhVFhQVzBpOUF5Q0tHNnhCUUowMmdKejFaTmhrQTJGUjJXaWVJQldCQUtPV0xKaFJNUHNKR2c1WG5SYUN6aHBaYXpFa2dxSFVBb19Hdk4xdWI1TUhKQ0xGYXU2ckdQejY3UlU3R1ZxQTQ2TkpPUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "12.12.2026",
-   "eff": {
-    "SNDK": "±",
-    "MU": "±",
-    "000660": "±"
-   },
-   "impact": "סאנדיסק וכן מיקרון וSK Hynix מושפעות ממחירי הזיכרון; ברנשטיין מסמנת סיכון מחזורי בתחום.",
-   "k": 2026121267,
-   "macro": "מחזוריות שוק הזיכרון והשינוי במחירי NAND ו-DRAM מדגישים את הרגישות של המניות הללו למחיר הסחורה.",
-   "src": "TIKR.com",
-   "sum": "לפי TIKR, סאנדיסק ירדה ב-16% בשבוע לאחר שברנשטיין רואה מחירי הזיכרון בשיא תוך 6-12 חודשים. ברקליז קבעה יעד של 288 דולר וטענה כי הירידה הלכה רחוק מדי.",
-   "t": [
-    "SNDK",
-    "MU",
-    "000660"
-   ],
-   "title": "סאנדיסק צנחה ב-16% בשבוע; ברנשטיין רואה שיא מחירי זיכרון תוך 6-12 חודשים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeDFZZGtjeFBMekdzRFNYSHE4Sm9LcE5MNHV0QWUxaG9mSWVSR2ROUmJtMmxXNzZKV1FCMGlCVWZKbFhrSzNvUzRXTXNIQ010dGl3VllMSUJ5aDZvV3pGQnExM1lPQ01Cc0E5RkJlZkxMaW5FSzRXMDFiejNFT3pacFY0alY5OGZVLTRmVWlfeDFkVExBcm81TG44SXZnU3UtVHExWlQ2T0FFeWRjYVpIcWMzaFhaSkhfRDNBd0FVRWlqeTd0MW9r?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
