@@ -1,0 +1,19 @@
+{
+ "cat": "זיכרון",
+ "d": "13.12.2026",
+ "eff": {
+  "000660": "-"
+ },
+ "impact": "אס-קיי הייניקס (000660) עלולה להיות מושפעת מתנודתיות ומשינויי רגולציה על מוצרים פיננסיים ממונפים.",
+ "k": 2026121352,
+ "macro": "הרגולטורים באסיה מגבירים פיקוח על מוצרים ממונפים בשל תנודתיות בשוקי השבבים.",
+ "src": "Investing.com",
+ "sum": "קריסת קרן סל ממונפת על SK Hynix עוררה מדיניות אכיפה רגולטורית ברחבי אסיה. המניה עלתה ב-3.39% ביום המסחר האחרון.",
+ "t": [
+  "000660"
+ ],
+ "title": "קריסת קרן סל ממונפת של SK Hynix מעוררת אכיפה באסיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbm9JOHBBM1pPTEYtdlgzNzkzdTBTRUUxa0w1cjg3WDM2UjVGU09lLUw4OE4yZHEtaVVjNlIzXzQzNWZMR3did2JRWUpoNW1Hc2N1WDlsZjV3N1NOWGRkaXltTUVxRV83LVZyR3dDVHVQNE1QWXpBLTVGSmxEci1lTHZ5cEl6Vk0zQVBWYVJjUENyLWc2MnZic2hUb2VaYmdZeDVnTlhfTmFGd2NXWnI5NDRKN25fb3AtZ1VuczlWZmV3dXRUb3c?oc=5",
+ "auto": true
+}

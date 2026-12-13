@@ -1,0 +1,21 @@
+{
+ "cat": "מדדים",
+ "d": "13.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "ANT": "+"
+ },
+ "impact": "קורוויב (CRWV) עשויה לספוג לחץ מכירות סביב היציאה מהמדד, בעוד אנתרופיק (ANT) מקבלת חשיפה מוגברת למשקיעים פסיביים.",
+ "k": 2026121350,
+ "macro": "שינויי הרכב במדדי הנאסד״ק מעידים על המשקל ההולך וגדל של חברות ה-AI במדדים המרכזיים.",
+ "src": "פאנדר",
+ "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ב-21 בדצמבר, ובמקומה יוצאת קורוויב לאחר כחצי שנה במדד.",
+ "t": [
+  "CRWV",
+  "ANT"
+ ],
+ "title": "אנתרופיק נכנסת למדד נאסד״ק 100; קורוויב יוצאת",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
+ "auto": true
+}
