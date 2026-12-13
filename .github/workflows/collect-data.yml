@@ -35,7 +35,7 @@ jobs:
     needs: guard
     if: always() && needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35  # 13.12: עם עמודי הרקע פעם ביום (בבוקר) הריצה עברה 20 דקות ובוטלה לפני ה-commit
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
