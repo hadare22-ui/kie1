@@ -7,11 +7,11 @@ const S={};for(const c of ['site','companies','stocks','news','il','il_stocks'])
 const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
 const DD=require('path').join(dir,'..','data'),DJ=f=>{try{return JSON.parse(fs.readFileSync(DD+'/'+f,'utf8'));}catch(e){return null;}};
-const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{}),REG:DJ('regulation.json'),VAL:DJ('valuation.json')};
+const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{}),REG:DJ('regulation.json'),VAL:DJ('valuation.json'),INS:((DJ('insiders.json')||{}).tickers||{}),PFV:DJ('portfolio_overview.json')};
 const html='<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync(shell,'utf8')+'</body></html>';
 fs.writeFileSync('/tmp/dbv.html',html);
 (async()=>{const b=await chromium.launch();let bad=0;
- const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','regulation','asia','europe','method','scenarios','bonds','present'];
+ const routes=['home','sectors','companies','reports','glossary','brief','news','calendar','regulation','asia','europe','method','scenarios','bonds','present','portfolio'];
  ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
  (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
  ['TATECH','TADEF','ALLBOND'].forEach(k=>{if(((XD.IDX_DATA||{}).items||{})[k])routes.push('idx-'+k.toLowerCase());}); /* מדדים חדשים — רק אחרי שנאספו */
@@ -34,6 +34,8 @@ fs.writeFileSync('/tmp/dbv.html',html);
    if(r==='israel'&&XD.IL_REV&&(XD.IL_REV.sections||[]).length){const n=await p.evaluate(()=>{const e=document.getElementById('il-rev');return e?e.querySelectorAll('.panel').length:-1;});if(n!==XD.IL_REV.sections.length){bad++;console.log('PROBLEM',w,'סקירת ישראל לא הוצגה',n);}}
    if(r==='regulation'&&XD.REG&&XD.REG.markets){const n=await p.evaluate(()=>document.querySelectorAll('.reg-ul li').length+(document.querySelectorAll('#view table tbody tr').length));const exp=(XD.REG.markets.us||[]).filter(x=>x.state==='ok').length;if(exp&&n<1){bad++;console.log('PROBLEM',w,'regulation: no items rendered');}}
    if(r.startsWith('co-')&&XD.REG&&XD.REG.by_ticker){const T=r.slice(3).toUpperCase();const okIds=new Set(Object.values(XD.REG.markets).flat().filter(x=>x.state==='ok').map(x=>x.id));const has=(XD.REG.by_ticker[T]||[]).some(id=>okIds.has(id));const got=await p.evaluate(()=>!!document.getElementById('c-reg'));if(has!==got){bad++;console.log('PROBLEM',w,r,'regulation section expected',has,'got',got);}}
+   if(r==='portfolio'&&XD.PFV){const ok=await p.evaluate(()=>document.querySelectorAll('#view .pf-r').length>0&&/משקל שווה|משקלים/.test(document.getElementById('view').innerText));if(!ok){bad++;console.log('PROBLEM',w,'מבט על התיק לא הוצג');}}
+   if(r.startsWith('co-')&&XD.INS){const T=r.slice(3).toUpperCase();const got=await p.evaluate(()=>!!document.querySelector('#c-ins .ins-t'));if(!!(XD.INS[T]&&XD.INS[T].rows&&XD.INS[T].rows.length)!==got){bad++;console.log('PROBLEM',w,r,'בעלי עניין: ציפייה לא תואמת',got);}}
    if(r==='companies'){const n=await p.evaluate(()=>{const P=window.PORTFOLIO_LIST||[];return {pf:P.length,il:P.filter(t=>(window.IL_CO||{})[t]&&!(window.META.portfolio||[]).includes(t)).length};});if(n.pf!==(meta.portfolio||[]).length||n.il){bad++;console.log('PROBLEM portfolio list',JSON.stringify(n));}}
   }
   if(errs.length){bad++;console.log('JS ERRORS',w,errs.slice(0,5));}await p.close();}

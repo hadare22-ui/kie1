@@ -1598,6 +1598,123 @@ class TestFreshness(unittest.TestCase):
                 self.assertIn(r["kind"], ("trading", "age", "newest", "horizon", "future"), f)
 
 
+
+
+
+# ---------- עסקאות בעלי עניין (טופס 4) ומבט על התיק ----------
+ins = load_module("collect_insiders")
+pfo = load_module("portfolio_overview")
+
+F4 = """<ownershipDocument><reportingOwner><reportingOwnerId><rptOwnerName>DOE JANE</rptOwnerName></reportingOwnerId>
+<reportingOwnerRelationship><isDirector>0</isDirector><officerTitle>Chief Financial Officer</officerTitle></reportingOwnerRelationship></reportingOwner>
+<nonDerivativeTable>
+{}
+</nonDerivativeTable></ownershipDocument>"""
+
+
+def f4tx(code, sh, px, d="2026-12-01"):
+    return (f"<nonDerivativeTransaction><transactionDate><value>{d}</value></transactionDate><transactionCoding><transactionCode>{code}</transactionCode></transactionCoding>"
+            f"<transactionAmounts><transactionShares><value>{sh}</value></transactionShares><transactionPricePerShare><value>{px}</value></transactionPricePerShare></transactionAmounts></nonDerivativeTransaction>")
+
+
+class InsidersTest(unittest.TestCase):
+    def test_parse_keeps_only_open_market_p_and_s(self):
+        x = F4.format("".join(f4tx(c, 100, 10) for c in "PSAMFG"))
+        p = ins.parse_form4(x)
+        self.assertEqual([t[1] for t in p["tx"]], ["P", "S"])
+        self.assertEqual((p["owner"], p["role"]), ("Doe Jane", "סמנכ״ל כספים"))
+
+    def test_summary_net_counts_window_and_dedupe(self):
+        today = dt.date(2026, 12, 13)
+        fl = {"0001": {"t": "X", "owner": "A", "role": "דירקטור", "tx": [["2026-12-01", "P", 100, 10.0], ["2026-12-02", "S", 50, 20.0]]},
+              "0002": {"t": "X", "owner": "A", "role": "דירקטור", "tx": [["2026-12-01", "P", 100, 10.0]]},  # אותה עסקה, מגיש משותף
+              "0003": {"t": "X", "owner": "B", "role": "מנכ״ל", "tx": [["2026-12-03", "S", 10, 100.0], ["2026-06-01", "S", 999, 1.0]]},  # ישן מדי
+              "0004": {"t": "Y", "owner": "C", "role": "", "tx": [["2026-12-03", "P", 1, 1.0]]}}
+        s = ins.summarize(fl, "X", today)
+        self.assertEqual((s["buy"], s["sell"], s["net"], s["nb"], s["ns"]), (1000, 2000, -1000, 1, 2))
+        self.assertEqual(len(s["rows"]), 3)
+        self.assertIsNone(ins.summarize(fl, "Z", today))
+
+    def test_cache_is_append_only_and_fetched_once(self):
+        today = dt.date(2026, 12, 13)
+        sub = {"filings": {"recent": {"form": ["4", "4", "10-Q", "4"], "filingDate": ["2026-12-05", "2026-12-04", "2026-12-01", "2026-01-01"],
+                                      "accessionNumber": ["0000-26-000002", "0000-26-000001", "0000-26-000009", "0000-25-000007"],
+                                      "primaryDocument": ["xsl/a.xml", "xsl/b.xml", "q.htm", "c.xml"]}}}
+        calls = []
+
+        def getter(url, headers):
+            calls.append(url)
+            return json.dumps(sub) if "submissions" in url else F4.format(f4tx("S", 10, 5.0))
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "i.json"
+            doc = ins.run(["X"], lambda t: 123, path, today, getter, 0)
+            self.assertEqual(sorted(doc["filings"]), ["0000-26-000001", "0000-26-000002"])  # הישן מ-90 יום והלא-טופס-4 לא נשלפו
+            self.assertEqual(len(calls), 3)
+            doc["filings"]["OLD-1"] = {"t": "Q", "owner": "Z", "role": "", "tx": []}  # רשומה ישנה מחוץ לחלון — לא נמחקת
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            calls.clear()
+            doc2 = ins.run(["X"], lambda t: 123, path, today, getter, 0)
+            self.assertEqual(len(calls), 1)  # רק רשימת ההגשות; הטפסים מהמטמון
+            self.assertIn("OLD-1", doc2["filings"])
+            self.assertEqual(doc2["tickers"]["X"]["ns"], 1)
+
+    def test_doc_cap_per_ticker(self):
+        n = 12
+        sub = {"filings": {"recent": {"form": ["4"] * n, "filingDate": ["2026-12-05"] * n, "accessionNumber": [f"A-{i}" for i in range(n)], "primaryDocument": ["a.xml"] * n}}}
+        got = []
+        fl = {}
+        ins.fetch_ticker("X", 1, fl, dt.date(2026, 12, 13), lambda u, h: (got.append(u), json.dumps(sub) if "submissions" in u else F4.format(""))[1], 0)
+        self.assertEqual(len(fl), ins.MAX_DOCS)
+
+
+class PortfolioOverviewTest(unittest.TestCase):
+    def _cd(self, n, f):
+        return [[f"{i // 28 + 1:02d}.{i % 28 + 1:02d}", 0, 0, 0, 100 * f(i), 0] for i in range(n)]
+
+    def test_equal_weights_and_file_weights(self):
+        w, eq = pfo.weights(["A", "B"], None)
+        self.assertTrue(eq)
+        self.assertEqual(w, {"A": 0.5, "B": 0.5})
+        w, eq = pfo.weights(["A", "B"], {"A": 3, "B": 1, "ZZ": 5})
+        self.assertFalse(eq)
+        self.assertEqual(w, {"A": 0.75, "B": 0.25})
+        self.assertTrue(pfo.weights(["A"], {"A": "x"})[1])  # קובץ לא תקין → משקל שווה
+
+    def test_build_aggregation(self):
+        T = ["A", "B", "C", "D"]
+        comps = {"A": {"he": "א", "sector": "s1", "country": 'ארה"ב'}, "B": {"he": "ב", "sector": "s1", "country": 'ארה"ב (עוד)'},
+                 "C": {"he": "ג", "sector": "s2", "country": "טייוואן"}, "D": {"he": "ד", "sector": "s2", "country": "ישראל"}}
+        val = {"A": {"price": 10, "fair": 15, "score": {"total": 80, "rating": "אטרקטיבית"}}, "B": {"price": 10, "fair": 5, "score": {"total": 40, "rating": "יקרה"}},
+               "C": {"price": 10, "fair": [1, 12, 20], "score": {"total": 60, "rating": "הוגנת"}}}  # ל-D אין ציון
+        o = pfo.build(T, comps, {"s1": "ס1", "s2": "ס2"}, val, {}, {}, None)
+        self.assertEqual({x["k"]: x["w"] for x in o["sectors"]}, {"ס1": 0.5, "ס2": 0.5})
+        self.assertEqual({x["k"]: x["w"] for x in o["countries"]}["ארה\"ב"], 0.5)
+        self.assertEqual(o["score"]["avg"], 60)  # (80+40+60)/3, בלי D
+        self.assertEqual(o["score"]["n"], 3)
+        self.assertEqual(o["top"][0]["t"], "A")
+        self.assertAlmostEqual(o["upside"]["avg"], (50 - 50 + 20) / 3, places=1)
+        self.assertNotIn("vol", o)
+        self.assertNotIn("corr", o)
+
+    def test_vol_and_corr_only_with_60_closes(self):
+        T = ["A", "B", "C"]
+        comps = {t: {"sector": "s", "country": "x"} for t in T}
+        up = lambda i: 1 + 0.01 * i + (0.02 if i % 2 else 0)  # noqa: E731
+        stocks = {"A": {"cd": self._cd(60, up)}, "B": {"cd": self._cd(60, lambda i: 2 - 0.5 * up(i) / 2)}, "C": {"cd": self._cd(60, up)}}
+        o = pfo.build(T, comps, {}, {}, stocks, {"SPX": {"spark": [100 + i + (i % 3) for i in range(60)]}}, None)
+        self.assertGreater(o["vol"]["basket"], 0)
+        self.assertEqual(o["vol"]["idx"][0]["k"], "S&P 500")
+        m = o["corr"]["m"]
+        self.assertEqual(m[0][0], 1.0)
+        self.assertAlmostEqual(m[0][2], 1.0, places=2)
+        self.assertLess(m[0][1], 0)
+        short = dict(stocks, C={"cd": self._cd(59, up)})
+        o2 = pfo.build(T, comps, {}, {}, short, {}, None)
+        self.assertEqual(o2["vol"]["n"], 2)
+        self.assertNotIn("corr", o2)  # פחות מ-3 מניות עם היסטוריה מספקת
+        self.assertNotIn("idx", o2["vol"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
