@@ -1,93 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-13T09:38+02:00",
+  "generated": "2026-12-13T12:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3093,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4345,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3228,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4081,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1838,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2535,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 721,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 505,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 20308,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2469,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items_collected": 359,
-  "items": 300,
+  "items_collected": 361,
+  "items": 301,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -99,174 +18,17 @@
    "PHOE": 1,
    "CLIS": 5,
    "MGDL": 6,
-   "TASE": 1,
+   "TASE": 0,
    "ESLT": 6,
    "NICE": 1,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
-   "NWMD": 2
+   "NWMD": 3
   },
-  "main_items": 7,
-  "pruned": [
-   "a2026120261.json",
-   "a2026120253.json",
-   "a2026120257.json",
-   "a2026120256.json",
-   "a2026120252.json",
-   "a2026120258.json",
-   "a2026120259.json",
-   "a2026120251.json",
-   "a2026120260.json",
-   "a2026120254.json",
-   "a2026120255.json",
-   "a2026120250.json",
-   "a2026120262.json"
-  ]
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
+  "pruned": []
  },
- "main": [
-  {
-   "cat": "פינטק",
-   "d": "13.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד (HOOD) עשויה להיות מושפעת מתנודות בפעילות המסחר בקריפטו בפלטפורמה שלה.",
-   "k": 2026121350,
-   "macro": "שוק הקריפטו ממשיך להיות רגיש להזרמות הון גדולות ולשינויים בתנאי הנזילות.",
-   "src": "Investing.com",
-   "sum": "הביטקוין נסחר מעל 48 אלף דולר בזמן שהגירה של ארנק בשווי 30 מיליארד דולר משנה את מבנה האחזקות בשוק הקריפטו.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין מעל 48 אלף דולר, הגירת ארנק בשווי 30 מיליארד דולר משנה את אחזקות הקריפטו",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWTI3c2dZT3h0WEc4aDZjdDVkWU1iM0lmUzZpREdSMTFtQXFaaE9OUnZqbEI0V2tvWmVKSmxWaHhGbDV0RlVkMm1EdUxTMmV4THRtSDFneGFZRFU1LWgzRUt0S2RELTB0WjZWQWNhS1ZrZlpWMURlcU9vSFh0NU9teXJMd3RJVXFYY3ZvTFo1eHhfeG1uTVV4ZmJmcnc1eE1hc25XRnpwbElfZFBqYUtKS1l3TTlNbzIwNjBZVkJMLUJtay0tZTV6dVlYbmhidw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מחשוב קוונטי",
-   "d": "13.12.2026",
-   "eff": {
-    "IBM": "+"
-   },
-   "impact": "IBM עצמה נהנית מהאפשרות להיות שחקנית מרכזית בתחום; המשקיעים עשויים לבחון את ההערכה מול מתחריה הקטנים יותר.",
-   "k": 2026121351,
-   "macro": "מחשוב קוונטי נתפס כטכנולוגיה מתפתחת עם השלכות ארוכות טווח על תשתיות הסייבר והמחשוב.",
-   "src": "TIKR.com",
-   "sum": "IBM צופה פוטנציאל של 30 מיליארד דולר בהכנסות קוונטיות שנתיות בתוך כעשור, לפי הערכת החברה.",
-   "t": [
-    "IBM"
-   ],
-   "title": "IBM מעריכה פוטנציאל של 30 מיליארד דולר בהכנסות קוונטיות שנתיות תוך עשור",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOHpnelVZWkdieWtCTWxlYnFYYzZDdkk1SExScG41YVdCWlBiUkFIUHNYOGRVN2pjeWM5R3FYY05QMmhjU1k3b0RGdmFWcE94bXk2WUNpdEVLckRTTk9WcXB5UVZJa3ViTjBFZHdsR0dDOWg3NElVZk5jR2FpSmNjdkhrMDFwUUtibkVYQVlKOGpUVjJ3bGNSZHAyMEg4dTd1YUNtNDdmdUN1WGtjZzVXaWNDLTRwbzRhRHRPU2dybw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "13.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "+",
-    "NVDA": "-"
-   },
-   "impact": "ברודקום (AVGO) ומרוול (MRVL) עשויות להרוויח מהמעבר; אנבידיה (NVDA) עלולה לספוג לחץ על נתח השוק שלה.",
-   "k": 2026121352,
-   "macro": "הוצאות ההון של ענקיות הענן ממשיכות לעצב את תחרות שוק השבבים לבינה מלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "לפי Bloomberg Intelligence, ספקי הענן הגדולים מתקדמים במרץ לעבר מחסנית שבבים שאינה של Nvidia.",
-   "t": [
-    "AVGO",
-    "MRVL",
-    "NVDA"
-   ],
-   "title": "ספקי הענן הגדולים נעים לעבר מחסנית שאינה של Nvidia, לפי Bloomberg Intelligence",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbTRuWWNqd08wNnJJclZ1SFVaaThjMEppTjdxam5DNldQaGNwajdsMklsZV9DWGNQbXByVXZvUFl3Zk5FR1dxcFhRdGIwOVpaRFctbl9HOG9MdlRYbXFmUFRqRlVRVWRERDFjQW1XejVHWGpVYjVqUEtuN3NNUDZONFBrVi02Q01wVkl5Q3JleTc1MGRJZ0ZtNVg5SGNzMkc4dlpRVnhmSUl2dw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "13.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "±",
-    "MRVL": "±"
-   },
-   "impact": "אנבידיה (NVDA) בחזית ההשפעה; ברודקום (AVGO) ומרוול (MRVL) מופיעות בכותרת כחלק מתמונת השוק.",
-   "k": 2026121353,
-   "macro": "האטה בקצב הוצאות ההון של הענן מעלה שאלות על קצב בניית תשתיות ה-AI בטווח הבינוני.",
-   "src": "TIKR.com",
-   "sum": "לפי Bloomberg Intelligence, כמעט 80% או יותר מהקיצוצים בתחזיות נבעו מירידה בנפחי ה-GPU, כשאנבידיה סופגת את רוב הורדת הדירוג.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "כמעט 80% מהקיצוצים בהערכות נבעו מנפחי ה-GPU, לפי Bloomberg Intelligence",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZGhsUUpKNjhHa21RbHJsMG0zbVVkLS1vdmp0MldNNmE0VzhlUVUwbXM1UVg0dTI5UjhudTNxWENfTnJwSEhHUUhHekt6RWFiLWZjYzQzbGFUWldLUzFabHJIZEdwQXF1dHJXcHRhc2NzOU1hRmlfOFFGb09nNmhGajlKWTZtQmlVVU0wUzBDVm05Tm5rVjlyRDQtOGtJdHNLV190TXh1NVJPWnNxRHhsRHd3TFdjYXdqdm5rMEZQTlFLZWVpSlFpZE1help5Z0tKZDdtR0xKQTg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "13.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "VRT": "-"
-   },
-   "impact": "אנבידיה (NVDA) ו-וורטיב (VRT) מושפעות מהאטת ההשקעות בתשתיות מרכזי נתונים.",
-   "k": 2026121354,
-   "macro": "האטת הצמיחה בהשקעות AI מעלה שאלות על המשך מגמת הביקוש לתשתיות.",
-   "src": "TIKR.com",
-   "sum": "לפי משקיע בבלומברג, צמיחת ההוצאות ההון של ספקי הענן מאיטה ל-כ-45% לאחר קפיצה של 110% השנה, ואנבידיה חשה בירידת הקצב.",
-   "t": [
-    "NVDA",
-    "VRT"
-   ],
-   "title": "צמיחת ההוצאות ההון של ספקי הענן מאיטה ל-45% לאחר 110% השנה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZ3NoRTVpSTMwZWNfZXhmQk1tdy1YNWVFVm5SRWwyQmdkRWtKTTRqT1V5Mkw4SEo1c2Y0RTVsZDl5ZTZfc3QwakJKUmRiTVNoeHBFS3BHMXdqS2Y1QWpwSnI2bklXZHZhRVhnV1Y0aVJGZUg4YzJpbjVMS0lGMnd1Y0dWaS0xRDNVcDVUV29JQlBFUXRweEJZTG9UaVlPbVVuWjMxNVY1Z3VYbXNqZlZ6Q1lWeU9qRlBNYzk5N2s5aFVnN0hxUks2LVZaT01QRHQwejYtVmhHUTlCejRLYlZUZWpNYkxFNEh6UUgxLUdR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "13.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD) בתשומת לב בשל מכירות הבעלים המרכזי ופגיעה בשווי האחזקה.",
-   "k": 2026121355,
-   "macro": "מכירות הנהלה ובעלי מניות מרכזיים נבחנות לעיתים כאות לתנאי השוק והתמחות החברה.",
-   "src": "TIKR.com",
-   "sum": "אחזקתו של מייסד רובינהוד ולד טנב במניות החברה איבדה 3.4 מיליארד דולר בשנה האחרונה, והוא מכר מניות בשווי 149 מיליון דולר מאז אפריל.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "אחזקתו של ולד טנב ברובינהוד איבדה 3.4 מיליארד דולר בשנה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVmt5ZF90TGE5S3hfOTJaRTNyUG1hb3dzR3dJMDJFV3E1MUh0ekRGRFQySGlSTlNzeW1UNGl0Vm9EU1ljZHZpbXJCQnU1N3BlSTBXZGJLWjhRVlhqTTB5ZEV4RnVnV2F1RmlURjlWcG1CeDBhaGJpWC02dFY3eVhQelBybjRJUUlGeEp0blFvc3F6VDJTSm5feXdMeEZ3UjlYSWVsQVZsOUpOc1pObEFyczVtb012N1V2bmRkMFZGSXZ1eGNoVzQ4Yml3?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "13.12.2026",
-   "eff": {
-    "SNDK": "+"
-   },
-   "impact": "סנדיסק (SNDK) מושפעת מתחזית אנליסטית חיובית לאחר ירידות חדות.",
-   "k": 2026121356,
-   "macro": "מחירי הזיכרון והביקוש לפתרונות אחסון במרכזי נתונים ממשיכים להוות מנוע מרכזי בסקטור.",
-   "src": "TIKR.com",
-   "sum": "בארקליז הציבה יעד של 288 דולר למניית סנדיסק וטענה שהירידה במניה הלכה רחוק מדי; המניה נסחרה ב-85.59 דולר ב-11.12.",
-   "t": [
-    "SNDK"
-   ],
-   "title": "בארקליז: יעד 288 דולר לסנדיסק, הירידה במניה הלכה רחוק מדי",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWFladFJXQ0lBZDh6SFZ4S2ZmaVJHUUxMa0VpdlJpYlpuZm1jVGx0TnE3UFlYS2Qzb2Qtb1A0b3k1eS1OOWQzNlZuX3JkQUwxdUdEdC1LV1N6VDM3WTU4bkpfQldkczFXckVoTTNpRkdpalczSXhLUEJhTEp3clFJMndmVjlaZjA?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
