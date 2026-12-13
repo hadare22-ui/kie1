@@ -3396,6 +3396,15 @@
   },
   "notes": [
    {
+    "house": "Jefferies (Tavy Rosner)",
+    "rating": "קנייה",
+    "target": 92,
+    "prev": null,
+    "date": "16.09.2026",
+    "thesis": "פתיחת סיקור לבנקים בישראל בהמלצת קנייה; פוטנציאל עלייה של יותר מ-16% ממחיר השוק.",
+    "url": "https://www.globes.co.il/news/article.aspx?did=1001555617"
+   },
+   {
     "house": "Bank of America (David Trento)",
     "rating": "Buy",
     "target": 90.5,
@@ -3484,6 +3493,15 @@
     "date": "17.11.2026",
     "thesis": "השוק מתמקד בירידת ההכנסות ברבעון, אך הרווח צפוי להתאושש בשנה הבאה, בין היתר בגלל ירידה בשיעור המס האפקטיבי (כ-41% השנה לכ-35% בשנה הבאה); צמיחת האשראי, משמעת ההוצאות ועלויות האשראי הנמוכות תומכות בהמלצה; היעד הופחת מעט עקב הורדת תחזיות הרווח ועלות הון גבוהה יותר (9.9% לעומת 9.8%); פוטנציאל עלייה של כ-32%",
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20048891"
+   },
+   {
+    "house": "Jefferies (Tavy Rosner)",
+    "rating": "קנייה",
+    "target": 91,
+    "prev": null,
+    "date": "16.09.2026",
+    "thesis": "הפועלים שודרגה מהחזקה לקנייה; פוטנציאל עלייה של יותר מ-12% ממחיר השוק.",
+    "url": "https://www.globes.co.il/news/article.aspx?did=1001555617"
    },
    {
     "house": "בנק אוף אמריקה (דיוויד טרנטו)",
@@ -3623,6 +3641,15 @@
     "url": "https://www.bizportal.co.il/capitalmarket/news/article/20049119"
    },
    {
+    "house": "Jefferies (Tavy Rosner)",
+    "rating": "קנייה",
+    "target": 43,
+    "prev": null,
+    "date": "16.09.2026",
+    "thesis": "פתיחת סיקור לבנקים בישראל בהמלצת קנייה; פוטנציאל עלייה של יותר מ-18% ממחיר השוק.",
+    "url": "https://www.globes.co.il/news/article.aspx?did=1001555617"
+   },
+   {
     "house": "Bank of America (David Trento)",
     "rating": "Buy",
     "target": 42.7,
@@ -3708,6 +3735,15 @@
    "url": "https://stockanalysis.com/quote/tlv/MZTF/forecast/"
   },
   "notes": [
+   {
+    "house": "Jefferies (Tavy Rosner)",
+    "rating": "קנייה",
+    "target": 300,
+    "prev": null,
+    "date": "16.09.2026",
+    "thesis": "תחילת סיקור למזרחי טפחות בהמלצת קנייה; פוטנציאל עלייה של יותר מ-25% ממחיר השוק.",
+    "url": "https://www.globes.co.il/news/article.aspx?did=1001555617"
+   },
    {
     "house": "Bank of America (David Trento)",
     "rating": "Buy",
@@ -3822,6 +3858,15 @@
    "url": "https://www.marketscreener.com/quote/stock/HAREL-INSURANCE-INVESTMEN-56536893/consensus/"
   },
   "notes": [
+   {
+    "house": "Jefferies (Philip Kett)",
+    "rating": "קנייה",
+    "target": 215,
+    "prev": null,
+    "date": "23.11.2026",
+    "thesis": "רבעון שמוכיח חוסן: רווח הליבה לפני מס חצה לראשונה מיליארד ש\"ח, תשואה להון של 16% למרות שווקים חלשים; הפגיעה בתיק ההשקעות העצמי נתפסת כגורם ניטרלי לשווי; דיבידנד של לפחות 300 מיליון ש\"ח ברבעון נתמך במזומן של כ-1.51 מיליארד ש\"ח בחברה האם וביחס כושר פירעון של 176%; פוטנציאל עלייה של כ-23%.",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20049769"
+   },
    {
     "house": "Jefferies (Philip Kett)",
     "rating": "Buy",
@@ -4066,7 +4111,17 @@
    "date": "26.10.2026",
    "url": "https://uk.investing.com/equities/azrieli-group-consensus-estimates"
   },
-  "notes": [],
+  "notes": [
+   {
+    "house": "בנק הפועלים (שי זיגלמן)",
+    "rating": "תשואת יתר",
+    "target": 460,
+    "prev": null,
+    "date": "11.11.2026",
+    "thesis": "השוק מחמיר מאוד עם החששות סביב החברה; פוטנציאל עלייה של כ-40% ממחיר המניה.",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20047898"
+   }
+  ],
   "multiples": [],
   "events": [
    {
@@ -4377,6 +4432,15 @@
     "date": "06.10.2026",
     "thesis": "היעד הועלה מ-100 $ ל-125 $.",
     "url": "https://anachart.com/stock/NICE"
+   },
+   {
+    "house": "בנק הפועלים (שי זיגלמן)",
+    "rating": "תשואת יתר",
+    "target": 165,
+    "prev": 162,
+    "date": "05.10.2026",
+    "thesis": "היעד הועלה מ-162 $ ל-165 $ ופוטנציאל העלייה כ-45%, אך רמת הסיכון במניה הועלתה מבינונית לגבוהה.",
+    "url": "https://www.bizportal.co.il/capitalmarket/news/article/20044028"
    },
    {
     "house": "Oppenheimer (Timothy Horan)",
