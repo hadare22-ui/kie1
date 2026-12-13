@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-13T15:24+02:00",
+  "generated": "2026-12-13T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3275,
+    "input_tokens": 3424,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4651,
+    "output_tokens": 4146,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3148,
+    "input_tokens": 3208,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4797,
+    "output_tokens": 4467,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2387,
+    "input_tokens": 2946,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3285,
+    "output_tokens": 4232,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 629,
+    "input_tokens": 881,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 329,
+    "output_tokens": 724,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23419,
+    "input_tokens": 24046,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2364,
+    "output_tokens": 2370,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,23 +85,23 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items_collected": 360,
-  "items": 301,
+  "rejected": 0,
+  "items_collected": 367,
+  "items": 302,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 4,
+   "DSCT": 3,
    "MZTF": 6,
    "FIBI": 4,
    "HARL": 1,
    "PHOE": 1,
-   "CLIS": 5,
+   "CLIS": 6,
    "MGDL": 6,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 1,
+   "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
@@ -118,39 +118,18 @@
     "CRWV": "-",
     "ANT": "+"
    },
-   "impact": "קורוויב (CRWV) נמצאת בלחץ כשהיא יוצאת מהמדד, ואנתרופיק (ANT) נהנית מחשיפה מוגברת לאחר הכניסה.",
+   "impact": "קורוויב (CRWV) נפגעת מהוצאתה מהמדד, ואנתרופיק (ANT) מרוויחה מכניסתה אליו.",
    "k": 2026121357,
-   "macro": "שינויי הרכב במדדים הגדולים מכתיבים זרימות הון פסיביות, והשוק עוקב אחרי ההתנהגות של מניות הענן החדשות.",
+   "macro": "שינויי הרכב במדדים המובילים משקפים את המעבר של הון מהניאו-ענן אל חברות AI בעלות היקפי הכנסה מבוססים יותר.",
    "src": "פאנדר",
-   "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ב-21 בדצמבר, וקורוויב תצא מהמדד אחרי כחצי שנה. המניה שלה ירדה ב-7.24% ביום המסחר האחרון (11.12).",
+   "sum": "אנתרופיק נכנסת למדד נאסד״ק 100, ואילו קורוויב יוצאת ממנו לאחר כחצי שנה בלבד. מניית קורוויב ירדה ב-7.24% ביום המסחר האחרון (11.12).",
    "t": [
     "CRWV",
     "ANT"
    ],
-   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת",
-   "tone": "acc",
+   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת אחרי חצי שנה",
+   "tone": "neg",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "13.12.2026",
-   "eff": {
-    "BE": "+",
-    "CEG": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) מושפעת ישירות מהעסקה הפוטנציאלית, וקונסטליישן אנרג׳י (CEG) נמצאת באותו מגזר אנרגיה לשרתי AI.",
-   "k": 2026121358,
-   "macro": "ביקוש החשמל ממרכזי הנתונים הופך לגורם מרכזי בשוק האנרגיה, והשאלה היא בעיקר על ביצוע ועל זמינות קרקע ותשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הדיווח, תוכנית של 4.3 גיגה-וואט עם ספייסX עשויה להיות שווה 14 מיליארד דולר, יותר פי שלושה מהכנסות בלום אנרג׳י המשוערות ל-2026. המניה ירדה ב-2.42% ביום המסחר האחרון.",
-   "t": [
-    "BE",
-    "CEG"
-   ],
-   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
    "auto": true
   },
   {
@@ -161,11 +140,11 @@
     "MU": "±",
     "SNDK": "±"
    },
-   "impact": "אס-קיי הייניקס (000660) נמצאת במרכז הסיפור, וכלל מניות הזיכרון בתיק עשויות להיות מושפעות מתנודתיות ומחשש לאכיפה.",
-   "k": 2026121359,
-   "macro": "מניות הזיכרון נסחרות בתנודתיות גבוהה, והתערבות רגולטורית בנגזרים ממונפים מוסיפה רובד של סיכון לשוק.",
+   "impact": "אס-קיי הייניקס (000660) עשויה להיות מושפעת מהתנודתיות ומהחשש להידרדרות אמון בזיכרון מתוחכם, בעוד שמיקרון (MU) וסנדיסק (SNDK) חשופות לאותה מגמה בשוק הזיכרון.",
+   "k": 2026121358,
+   "macro": "מינוף מוגבר בקרנות סל על מניות שבבים מעלה את הסיכון לתנודתיות חדה בסקטור כולו.",
    "src": "Investing.com",
-   "sum": "קריסה של קרן סל ממונפת על SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. המניה של SK Hynix עלתה ב-3.39% ביום המסחר האחרון (11.12).",
+   "sum": "קריסתה של קרן סל ממונפת על מניית SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. המניה ירדה ב-3.39%... ומניית SK Hynix עלתה ב-3.39% ביום המסחר האחרון (11.12).",
    "t": [
     "000660",
     "MU",
@@ -177,66 +156,83 @@
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "אנרגיה",
    "d": "13.12.2026",
    "eff": {
-    "MSFT": "-",
-    "ANT": "±"
+    "BE": "+"
    },
-   "impact": "מיקרוסופט (MSFT) חשופה להשקעתה ב-OpenAI, ואנתרופיק (ANT) נמצאת באותו שוק מודלי השפה והערכות השווי שלו.",
-   "k": 2026121360,
-   "macro": "הערכות השווי של חברות ה-AI הפרטיות מושפעות מהתנאים הפיננסיים ומהביקוש בשוק ההון.",
-   "src": "TIKR.com",
-   "sum": "לפי דן נתן, שווי OpenAI מתכווץ לטווח של 1.1 עד 1.2 טריליון דולר. הדיווח מופיע בהקשר של השקעת מיקרוסופט בחברה.",
+   "impact": "בלום אנרג׳י (BE) עשויה להרוויח מביקוש לאנרגיה למרכזי נתונים, אך הערכות השווי והמחיר משתנים.",
+   "k": 2026121359,
+   "macro": "הביקוש לחשמל ולפתרונות אנרגיה למרכזי נתונים ממשיך לגדול והופך לנושא מרכזי בסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מעריכים שתוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י עשויה להיות שווה כ-14 מיליארד דולר, יותר פי 3 מההכנסות של בלום ב-2026. מניית בלום ירדה ב-2.42% ביום המסחר האחרון (11.12).",
    "t": [
-    "MSFT",
+    "BE"
+   ],
+   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י עשויה להיות שווה 14 מיליארד דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "13.12.2026",
+   "eff": {
+    "SOFI": "-",
+    "HOOD": "±"
+   },
+   "impact": "סופי (SOFI) רגישה במיוחד לריביות ולעלויות המימון, ולכן מושפעת ישירות מתחזית העלאות הריבית.",
+   "k": 2026121360,
+   "macro": "מדיניות מוניטרית מחמירה לצד צמיחת רווחים חזקה יוצרת מתח בין סיכוני מימון לתמיכה שוק ההון.",
+   "src": "Yahoo Finance",
+   "sum": "UBS צופה שתי העלאות ריבית נוספות של הפדרל ריזרב בתחילת 2027, אך מעריכה צמיחה של 15% ברווחי S&P 500. טראמפ טען שהפד מנסה ״להרוג״ את הכלכלה לאחר העלאה לרמה של 4.25%.",
+   "t": [
+    "SOFI",
+    "HOOD"
+   ],
+   "title": "UBS צופה שתי העלאות ריבית נוספות של הפדרל ריזרב בתחילת 2027",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTzJYSHR6dHUyS3dDVUZ4X2ZiR0VBZ2xDRHBLWHJYLUVXcElaUlBFY01RWlNiejl2U0ctUU5YRk0tNzMyN2xlLXZKWGQzT3RJc1ZMTXhkczRpYUd3U255dG5UYkxzd0c2VkppWWFEMk9zTWRrcklHMUN6eGlxbEc2RnFOUU5xRDZBMXVYYnFnN0VEMW9nQmxv?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "13.12.2026",
+   "eff": {
+    "HOOD": "-"
+   },
+   "impact": "רובינהוד (HOOD), החשופה לפעילות קריפטו של משקיעים קמעונאיים, עשויה להיפגע מהתנודתיות ומירידת הפעילות.",
+   "k": 2026121361,
+   "macro": "תנודתיות חדה בשוקי הקריפטו מגבירה את הזהירות של משקיעים בנכסים מסוכנים.",
+   "src": "Yahoo Finance",
+   "sum": "אחזקות קרנות הסל של הביטקוין בוול סטריט הגיעו לשיא לפני מכירה חדה בדצמבר. מניית רובינהוד ירדה ב-2.99% ביום המסחר האחרון (11.12).",
+   "t": [
+    "HOOD"
+   ],
+   "title": "אחזקות קרנות הביטקוין בוול סטריט הגיעו לשיא לפני המכירה האכזרית בדצמבר",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVXoxNUZGVHhMQW1JTjZ6YUxuLU11dFVLa0FJanZkZ2dXbzZ4SUZtTWpteEJTMkI1UU9CT2dKb1cxaC1aT0NKMEtXMXRobzBRekJ1cUsxdE5xdWVOSV9icXUxYVdMLWxXWHFrZVMyZmpFWkREX0lubGFSU1VaQmhhMHY2TUp6SDRtRkltN1JrTFRMSEpjTTJlZ00yZDdYdw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "13.12.2026",
+   "eff": {
+    "GOOG": "+",
+    "ANT": "-"
+   },
+   "impact": "אלפבית (GOOG) נהנית ממיצובה התחרותי ב-AI, בעוד אנתרופיק (ANT) נדרשת להתמודד עם הלחץ התחרותי.",
+   "k": 2026121362,
+   "macro": "התחרות בין מודלי ה-AI המובילים מתחדדת ומשפיעה על חלוקת הנתח בשוק ההכנסות מ-AI.",
+   "src": "Yahoo Finance",
+   "sum": "לפי דן נילס, גוגל היא מודל הקידוד מספר 1 לראשונה, מה שמציב אתגר לאנתרופיק. מניית אנתרופיק עלתה ב-4.68% ביום המסחר האחרון (11.12).",
+   "t": [
+    "GOOG",
     "ANT"
    ],
-   "title": "שווי OpenAI צונח ל-1.1 או 1.2 טריליון דולר לפי דן נתן",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOLXZkR3puWTE5a3RIc1JGVElHXzNkVUY4YWRTaktEZUx0cHFGQXpwdmpidXNraW5fTW82Y0NsaE1KMjhxYUEwaS10akpiV3ozbGRRLXNIYk9NSEpOTXFIYmRITVJvVnYwZ3IwZUNScFAwd3FMbDRtdzkzNFBiaFNEWUxOMTMxMlNPeFRxN1k2U005VlRoYlNlWEdsY3dQY2h5ZXRxWk9KdFRqNjZrRWpLcldxaWt2WDc1ckRn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "13.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "NVDA": "-"
-   },
-   "impact": "ברודקום (AVGO) נהנית מהשוואה חיובית, ואנבידיה (NVDA) נחשפת לסיכון מוניטין בתוך מגזר השבבים.",
-   "k": 2026121361,
-   "macro": "הדיון בין שחקני השבבים מתמקד בחלוקת הערך בשוק ה-AI בין מעצבי שבבים מותאמים אישית לבין הספק הדומיננטי.",
-   "src": "Yahoo Finance",
-   "sum": "אנליסטית בשם סטפני לינק אמרה שלאנבידיה יש כרגע בעיות שלברודקום אין. ברודקום עלתה ב-8.72% ביום המסחר האחרון (11.12), ואנבידיה עלתה ב-1.56%.",
-   "t": [
-    "AVGO",
-    "NVDA"
-   ],
-   "title": "סטפני לינק: אנבידיה ״יש לה בעיות כרגע״, ברודקום לא",
+   "title": "גוגל מכריזה על מודל הקידוד מספר 1 לראשונה, לפי דן נילס",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU2QtbGJXektUZXczczRDUDRFSzlEX041YzBOQTh6V0dSS3ZZaEtYdi1oTmFSRFhibndKd1Y3ZUVLaUZlM0pWN2pVa2YtRUlRbHFsZkRtM3FwODV0bXpsVklkYXZYd3M2UXpOZmoyRDRZb0NFYm5YajQzbXlReDg2OUp3dEtCakJ0TG56ekxVTWlpS0lRaXQwbzZkV2puSU0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "13.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "קורוויב (CRWV) וניאו-ענן אחרים נחשפים לחשש מהתמיינות המימון, ונביוס (NBIS) נמצאת באותו מגזר.",
-   "k": 2026121362,
-   "macro": "מימון מרכזי הנתונים מהבנקים הגדולים הוא מדד מרכזי לזמינות ההון לתשתיות AI.",
-   "src": "TIKR.com",
-   "sum": "ג׳יימי דיימון אמר ש-JPMorgan נסוגה מעסקאות רבות של מרכזי נתונים, וטען שהירידה במניות הבנקים נראית שגויה. קורוויב ירדה ב-7.24% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "ג׳יימי דיימון: JPMorgan נסוגה מעסקאות רבות של מרכזי נתונים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMEtHWDhuYUxNYTdBRmt1N0lZU1dQS2dpLWFYMUhiZGFLS0UxQjc1bUxYZmFlYno3NUYxeVhkQkdxdVJEMmhiRFVTTU5MZFlNb0wtY25YUHc1eWg1YXlGWnZEOW1sOFkwQTJzekcyTDZMY2hZRkJSdy1GbFFrdldhVzdDaW1fVEFsT0JraFZIeHNWM0hGY21KcFdpeUFpNV9td0NNX1FQVVhERTgxdFhVcVgyNkZjZ2JRUjl1cHAxSU11aTI3Vk9CTi12ejU?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRlZSX3FsMUt3T3VxQk52TnNTRUt2ZlJGakdmRHdYTTdZa3R3V0d6NHRxMy1VREE0MGJQaEJvb2kyZWQxdm15dUZxb1FHRk5TNm9GbGltUzJQZUpZT1E4TmxtSDhnRVpEeUZmd1pNa3NHXzFnWThFbVNfNlMteUZwOFpEcl9pWEJtR3U2aV9URF9GOGNubHc?oc=5",
    "auto": true
   }
  ]
