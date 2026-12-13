@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-"
+ },
+ "impact": "נביוס (NBIS) נמצאת במרכז הבדיקה; קורוויב (CRWV) חשופה להשלכות על קטגוריית הניאו-ענן.",
+ "k": 2026121451,
+ "macro": "חברות הניאו-ענן נמצאות תחת לחץ מוגבר של משקיעים ורגולטורים בנוגע לאמינות הנתונים ולמודלי המימון.",
+ "src": "Yahoo Finance",
+ "sum": "נביוס גרופ נמצאת בבדיקה בעקבות טענות על הכנסות מענן AI בהיקף של 40 מיליארד דולר. המניה ירדה ב-6.58% ביום המסחר האחרון שנבדק (11.12).",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס נבדקת בשל טענות על הכנסות של 40 מיליארד דולר מענן AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQ1VlVWxRWXlOa3VCSElDcDFiX3BZWHJ1Z2N3ajB6dzB3VGNhdUdxSk8tYlBqNzVBRmwwZlJHaHljNzhpX1NqdW03QUNHTFBtaGFJZm5qT0JKbWVDUVdXSkM0dmRmaGV5ZU5abHI3Y3drTGwxajJMNWljdGZ2T2s5QlBnYWtDT0l2Z0h5TWtEOUdKbllOcWt6MmdxU0ZQcUpHbE5j?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "14.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "MU": "±"
+ },
+ "impact": "אנבידיה (NVDA) במרכז הירידה; מניות שבבים ותשתיות AI נוספות בתיק עשויות להיות מושפעות מאותה מגמה.",
+ "k": 2026121453,
+ "macro": "הלחץ על מניות ה-AI מגיע בתקופה שבה הפד העלה ריבית וצפויות העלאות נוספות.",
+ "src": "Yahoo Finance",
+ "sum": "משקיעים מוכרים את מסחר ה-AI כשמניית אנבידיה נוגעת בשפלים של 2026. המניה עלתה ב-1.56% ביום המסחר האחרון שנבדק (11.12), למרות הלחץ הכללי.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MU"
+ ],
+ "title": "משקיעים מוכרים את מסחר ה-AI כשאנבידיה נוגעת בשפלים של 2026",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPcV92TTlhTEk2aXN4c2oyNkx3djJBa0xRenNaOWg2QkpCblAyd2xWR3dZVG1zUW01V0xLNU5kVTRxb0hBY2RJNFczRl9ZaWpWek1aOFdQZ0l3TG5DMW1udzR0SWNXY0FiSlhzQ0xLTnVuRjdDd0dhS3RvNE0wcnRuWGVjUmdYcVYxQnBqYkJMOGtTV3VxVmpvakZnblZTM1RnOGtCQWs1MGc3RHJBRzJodWZJWU1PR0E1Q08zNGdVTS1tendCUVFwal85cFRvYzc4Q1E?oc=5",
+ "auto": true
+}

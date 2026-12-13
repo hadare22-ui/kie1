@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+",
+  "MSFT": "±"
+ },
+ "impact": "אמזון (AMZN) ואלפבית (GOOG) נהנות מהתחייבויות ענן של Anthropic; מיקרוסופט (MSFT) מושפעת מיחסיה עם OpenAI.",
+ "k": 2026121455,
+ "macro": "התחרות בין ספקי המודלים והענן הופכת למרכזית במסחר הפלטפורמות הגדולות.",
+ "src": "Yahoo Finance",
+ "sum": "משקיע הון סיכון מוביל טען כי ההכנסות של Anthropic הן המדד החשוב ביותר בתחום ה-AI כיום. אמזון (AMZN) עלתה ב-1.00% ביום המסחר האחרון שנבדק (11.12).",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "הכנסות Anthropic הפכו ל״מספר החשוב ביותר״ ב-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZ2JEa0NpNk8waUJsWWdYWVFVdEJlRndDa3duTk5kRTVQWWhiWlRkRTJzeHRGT2VId0NUMXVLX1hRcG5yOXEtblc3b3JHc3N4WkpXTktZOVpDSm5lT09xVFFGVjBIMUphYVhoQnd6SFF1WEVMWEF3VUd6STJuU2k0VGZZb2J0NmZNVjl2eFJwWWFzNmNyU3B3?oc=5",
+ "auto": true
+}

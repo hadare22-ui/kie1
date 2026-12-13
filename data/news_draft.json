@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-13T21:24+02:00",
+  "generated": "2026-12-14T00:34+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3284,
+    "input_tokens": 2915,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4034,
+    "output_tokens": 3937,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3005,
+    "input_tokens": 3183,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4036,
+    "output_tokens": 4106,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23192,
+    "input_tokens": 2942,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2395,
+    "output_tokens": 4450,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 891,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 896,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 715,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 485,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 21828,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2366,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,8 +102,8 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 360,
-  "items": 299,
+  "items_collected": 357,
+  "items": 297,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -73,115 +121,165 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
-   "NWMD": 2
+   "NWMD": 1
   },
-  "main_items": 5,
-  "pruned": []
+  "main_items": 6,
+  "pruned": [
+   "a2026120366.json",
+   "a2026120362.json",
+   "a2026120367.json",
+   "a2026120354.json",
+   "a2026120372.json",
+   "a2026120358.json",
+   "a2026120361.json",
+   "a2026120369.json",
+   "a2026120364.json",
+   "a2026120360.json",
+   "a2026120371.json",
+   "a2026120356.json",
+   "a2026120359.json",
+   "a2026120350.json",
+   "a2026120355.json",
+   "a2026120363.json",
+   "a2026120370.json",
+   "a2026120353.json",
+   "a2026120351.json",
+   "a2026120365.json",
+   "a2026120373.json",
+   "a2026120368.json",
+   "a2026120352.json",
+   "a2026120357.json"
+  ]
  },
  "main": [
   {
-   "cat": "מדדים",
-   "d": "13.12.2026",
+   "cat": "ענן",
+   "d": "14.12.2026",
    "eff": {
     "CRWV": "-",
-    "ANT": "+"
+    "NBIS": "-"
    },
-   "impact": "קורוויב (CRWV) מושפעת מהוצאתה מהמדד, ואנתרופיק (ANT) מקבלת חשיפה מוגברת לאחר הכללתה.",
-   "k": 2026121357,
-   "macro": "שינויי הרכב במדדים המובילים משקפים את הדגש הגובר על חברות בינה מלאכותית ועל הרכבת תיק המדד מחדש.",
-   "src": "פאנדר",
-   "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ואילו קורוויב תיצא ממנו לאחר כחצי שנה של כהונה במדד. המניה נסחרת כעת ב-40.75 דולר לאחר ירידה של 7.24% ביום האחרון.",
+   "impact": "קורוויב (CRWV) חשופה ישירות לאמירה, וכך גם נביוס (NBIS) שפועלת באותו מודל ענן AI.",
+   "k": 2026121450,
+   "macro": "הדיון הרגולטורי סביב חובות מעגליים ומימון תשתיות AI מתחזק בוושינגטון.",
+   "src": "TIKR.com",
+   "sum": "הסנטור אדם שיף אמר כי אין חברת AI גדולה מכדי להיכשל, והזהיר שקורוויב ואורקל לא צריכות לסמוך על תמיכה מוושינגטון. קורוויב ירדה ב-7.24% ביום המסחר האחרון שנבדק (11.12).",
    "t": [
     "CRWV",
-    "ANT"
+    "NBIS"
    ],
-   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
+   "title": "הסנטור שיף: אף חברת AI אינה גדולה מכדי להיכשל",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNR01YSk95YnB5VkpXSFRlZl9QSHZLcHRYazN0VHQ0SmN4bXdFYzVkV0JmS29oamJkR2p0TmtlVG1sRmFvQ1U1b3gzTXBrMm1DSmtIX0VJYlI5WVFJbG9MNE5vQXBwZEZ6bkVhTUE3MU01WGh6b0pLVmlYcWw0dUVndElEb1Rid0JJc3R3VWwwbDJ4WkMzaUhlbzF2dHRITEZWQVptMW5LNVNxWkk0ckZ5Z2RBTXdtQlpiX0NwdTZKdGtfbTMxMkRDMW5qd2xRTktTT0xZM0E5bXRycHlRY1lWN2Rvc3l6MEdMOWdjUEM1ZW1mM2Jrd0VjX2NiZGI0NHM?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-"
+   },
+   "impact": "נביוס (NBIS) נמצאת במרכז הבדיקה; קורוויב (CRWV) חשופה להשלכות על קטגוריית הניאו-ענן.",
+   "k": 2026121451,
+   "macro": "חברות הניאו-ענן נמצאות תחת לחץ מוגבר של משקיעים ורגולטורים בנוגע לאמינות הנתונים ולמודלי המימון.",
+   "src": "Yahoo Finance",
+   "sum": "נביוס גרופ נמצאת בבדיקה בעקבות טענות על הכנסות מענן AI בהיקף של 40 מיליארד דולר. המניה ירדה ב-6.58% ביום המסחר האחרון שנבדק (11.12).",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "נביוס נבדקת בשל טענות על הכנסות של 40 מיליארד דולר מענן AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQ1VlVWxRWXlOa3VCSElDcDFiX3BZWHJ1Z2N3ajB6dzB3VGNhdUdxSk8tYlBqNzVBRmwwZlJHaHljNzhpX1NqdW03QUNHTFBtaGFJZm5qT0JKbWVDUVdXSkM0dmRmaGV5ZU5abHI3Y3drTGwxajJMNWljdGZ2T2s5QlBnYWtDT0l2Z0h5TWtEOUdKbllOcWt6MmdxU0ZQcUpHbE5j?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "13.12.2026",
+   "d": "14.12.2026",
    "eff": {
-    "AVGO": "+"
+    "AVGO": "+",
+    "NVDA": "±"
    },
-   "impact": "ברודקום (AVGO) מושפעת ישירות מביקוש הלקוחות לשבבי AI; ייגמלות מתמיכה פיננסית עשויות להעיד על ביקוש עצמאי ויציב יותר.",
-   "k": 2026121358,
-   "macro": "השאלה אם הוצאות ההון על AI נשענות על מימון חיצוני או על הכנסות אמיתיות מרכזית בשיח המשקיעים.",
+   "impact": "ברודקום (AVGO) נהנית מהביקוש לשבבים מותאמים אישית; אנבידיה (NVDA) רלוונטית כמתחרה ברכיבי AI.",
+   "k": 2026121452,
+   "macro": "הביקוש להשקעות AI נשאר במרכז הדיון בשוק, והשאלה היא האם הלקוחות יוכלו להמשיך לממן אותו בעצמם.",
    "src": "Yahoo Finance",
-   "sum": "מנכ״ל ברודקום הוק טאן צופה שלקוחות הבינה המלאכותית ייגמלו מהתמיכה הפיננסית שהם נשענים עליה כיום. המניה זינקה ב-8.72% ביום המסחר האחרון ל-350.80 דולר.",
+   "sum": "מנכ״ל ברודקום אמר כי לקוחות ה-AI צפויים לגדול מעבר לתמיכות הפיננסיות שקיבלו עד כה. המניה זינקה ב-8.72% ביום המסחר האחרון שנבדק (11.12).",
    "t": [
-    "AVGO"
+    "AVGO",
+    "NVDA"
    ],
-   "title": "מנכ״ל ברודקום: לקוחות ה-AI ייצאו מה״קביים״ הפיננסיים",
+   "title": "מנכ״ל ברודקום צופה שלקוחות ה-AI ייצאו מה״קביים״ הפיננסיים שלהם",
    "tone": "pos",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTW95T2Q5VXBSNmt4SHJwZmJGazFMS2Z1S0V1aU9nTmdMb0ZieE5yMWM0S1B5RjU3N3NVOU9JOFB3ckVNT2g5WkdQNDZtV3VEZXE3UFRZUTlQdWFwQVFDdzBSaXhmelg1eHJVVDVmM1BfTEpXdEZVcHVQTGdId3diVjFaa0xGTnVtRUg0elZIcFhmSmlyOERnOTBUT1Jhdw?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
-   "d": "13.12.2026",
+   "cat": "שבבים",
+   "d": "14.12.2026",
    "eff": {
-    "000660": "±",
-    "MU": "±",
-    "SNDK": "±"
+    "NVDA": "-",
+    "AVGO": "±",
+    "MU": "±"
    },
-   "impact": "אס-קיי הייניקס (000660) עשויה לספוג לחץ מהשלכות הרגולטוריות על מוצרי מינוף; מיקרון (MU) וסנדיסק (SNDK) חשופות לאותו מגזר זיכרון.",
-   "k": 2026121359,
-   "macro": "מוצרים ממונפים על מניות שבבים מעלים את רמת הסיכון בשוק הזיכרון ומושכים פיקוח רגולטורי.",
-   "src": "Investing.com",
-   "sum": "קריסתה של קרן סל ממונפת הקשורה ל-SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. מניית SK Hynix עלתה ב-3.39% ביום המסחר האחרון ל-128.85 דולר.",
-   "t": [
-    "000660",
-    "MU",
-    "SNDK"
-   ],
-   "title": "קריסת קרן ממונפת על SK Hynix מעוררת פעולה רגולטורית באסיה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbm9JOHBBM1pPTEYtdlgzNzkzdTBTRUUxa0w1cjg3WDM2UjVGU09lLUw4OE4yZHEtaVVjNlIzXzQzNWZMR3did2JRWUpoNW1Hc2N1WDlsZjV3N1NOWGRkaXltTUVxRV83LVZyR3dDVHVQNE1QWXpBLTVGSmxEci1lTHZ5cEl6Vk0zQVBWYVJjUENyLWc2MnZic2hUb2VaYmdZeDVnTlhfTmFGd2NXWnI5NDRKN25fb3AtZ1VuczlWZmV3dXRUb3c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "13.12.2026",
-   "eff": {
-    "BE": "+",
-    "CEG": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) עשויה ליהנות מהזמנה גדולה, ותוכנית האנרגיה משפיעה גם על קונסטליישן אנרג׳י (CEG) כשחקנית בשוק החשמל לדאטה סנטרים.",
-   "k": 2026121360,
-   "macro": "ביקוש החשמל ממרכזי נתונים של AI מניע השקעות גדולות בתשתיות אנרגיה.",
+   "impact": "אנבידיה (NVDA) במרכז הירידה; מניות שבבים ותשתיות AI נוספות בתיק עשויות להיות מושפעות מאותה מגמה.",
+   "k": 2026121453,
+   "macro": "הלחץ על מניות ה-AI מגיע בתקופה שבה הפד העלה ריבית וצפויות העלאות נוספות.",
    "src": "Yahoo Finance",
-   "sum": "תוכנית אנרגיה של 4.3 גיגה-וואט הקשורה לספייסX עשויה להיות שווה 14 מיליארד דולר, יותר פי שלושה מהכנסות בלום אנרג׳י הצפויות ב-2026. המניה נסחרה ב-175.94 דולר לאחר ירידה של 2.42%.",
+   "sum": "משקיעים מוכרים את מסחר ה-AI כשמניית אנבידיה נוגעת בשפלים של 2026. המניה עלתה ב-1.56% ביום המסחר האחרון שנבדק (11.12), למרות הלחץ הכללי.",
    "t": [
-    "BE",
-    "CEG"
+    "NVDA",
+    "AVGO",
+    "MU"
    ],
-   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
+   "title": "משקיעים מוכרים את מסחר ה-AI כשאנבידיה נוגעת בשפלים של 2026",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPcV92TTlhTEk2aXN4c2oyNkx3djJBa0xRenNaOWg2QkpCblAyd2xWR3dZVG1zUW01V0xLNU5kVTRxb0hBY2RJNFczRl9ZaWpWek1aOFdQZ0l3TG5DMW1udzR0SWNXY0FiSlhzQ0xLTnVuRjdDd0dhS3RvNE0wcnRuWGVjUmdYcVYxQnBqYkJMOGtTV3VxVmpvakZnblZTM1RnOGtCQWs1MGc3RHJBRzJodWZJWU1PR0E1Q08zNGdVTS1tendCUVFwal85cFRvYzc4Q1E?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
-   "d": "13.12.2026",
+   "cat": "זיכרון",
+   "d": "14.12.2026",
+   "eff": {
+    "MU": "+",
+    "SNDK": "+",
+    "000660": "+"
+   },
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) נהנות מעליית תוכן הזיכרון בשרתים; סק הייניקס (000660) רלוונטית לאותו שוק.",
+   "k": 2026121454,
+   "macro": "מחזור הזיכרון מושפע מאיזון בין ביקוש AI לבין מחזורי ייצור, והסיכונים לשיא בזיכרון נשארים במחלוקת.",
+   "src": "TIKR.com",
+   "sum": "אנליסט מציין כי גם אם מספר היחידות ירד, התוכן של זיכרון DRAM ו-NAND לכל שרת גדל, מה שתומך במיקרון ובסנדיסק. מיקרון עלתה ב-6.62% וסנדיסק זינקה ב-0.19% ביום המסחר האחרון שנבדק (11.12).",
+   "t": [
+    "MU",
+    "SNDK",
+    "000660"
+   ],
+   "title": "״יותר DRAM ו-NAND לכל שרת״: מיקרון וסנדיסק עדיין מרוויחות",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPM0I4cXd3UEdlOFR1dnE2SVhfRXdNQTFmc1RBZHlmMlFUbW1UQWFYZDYxNWNKQ0NKS0ZTTHNScW91WUt1R01wejdNeDdWZFpYTW4wX2F2S0ZaN09CRWdoNkthemFmcE5NOEJqXy1FcnExNlBfMDltREVIa1dCeVV0ZEFuNHpMWTlsZEh6UXNMVFJrR0hfZDNDOGVoaHNPb3REQmRYLVdqZk1BcFpfbFJvOW40cFRfZlcwMVE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
    "eff": {
     "AMZN": "+",
-    "MSFT": "±",
-    "GOOG": "+"
+    "GOOG": "+",
+    "MSFT": "±"
    },
-   "impact": "אמזון (AMZN) ואלפבית (GOOG) נהנות ממעמדה של אנתרופיק כשותפה ומשקיעה בתשתית הענן; מיקרוסופט (MSFT) נחשפת לתחרות מול אותו מודל.",
-   "k": 2026121361,
-   "macro": "מדדי ההכנסות של חברות AI הופכים לקריטריון מרכזי להערכת השווי בענף.",
+   "impact": "אמזון (AMZN) ואלפבית (GOOG) נהנות מהתחייבויות ענן של Anthropic; מיקרוסופט (MSFT) מושפעת מיחסיה עם OpenAI.",
+   "k": 2026121455,
+   "macro": "התחרות בין ספקי המודלים והענן הופכת למרכזית במסחר הפלטפורמות הגדולות.",
    "src": "Yahoo Finance",
-   "sum": "משקיע הון סיכון מוביל טוען שההכנסות של אנתרופיק הן כעת המספר החשוב ביותר בתחום הבינה המלאכותית. אנתרופיק נסחרת ב-121.64 דולר לאחר עלייה של 4.68% ביום האחרון.",
+   "sum": "משקיע הון סיכון מוביל טען כי ההכנסות של Anthropic הן המדד החשוב ביותר בתחום ה-AI כיום. אמזון (AMZN) עלתה ב-1.00% ביום המסחר האחרון שנבדק (11.12).",
    "t": [
     "AMZN",
-    "MSFT",
-    "GOOG"
+    "GOOG",
+    "MSFT"
    ],
-   "title": "הכנסות אנתרופיק נתפסות כמדד המרכזי בבינה מלאכותית",
+   "title": "הכנסות Anthropic הפכו ל״מספר החשוב ביותר״ ב-AI",
    "tone": "pos",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZ2JEa0NpNk8waUJsWWdYWVFVdEJlRndDa3duTk5kRTVQWWhiWlRkRTJzeHRGT2VId0NUMXVLX1hRcG5yOXEtblc3b3JHc3N4WkpXTktZOVpDSm5lT09xVFFGVjBIMUphYVhoQnd6SFF1WEVMWEF3VUd6STJuU2k0VGZZb2J0NmZNVjl2eFJwWWFzNmNyU3B3?oc=5",
    "auto": true
