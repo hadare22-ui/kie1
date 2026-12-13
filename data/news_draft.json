@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-13T18:24+02:00",
+  "generated": "2026-12-13T21:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3424,
+    "input_tokens": 3284,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4146,
+    "output_tokens": 4034,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3208,
+    "input_tokens": 3005,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4467,
+    "output_tokens": 4036,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,46 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2946,
+    "input_tokens": 23192,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4232,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 881,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 724,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24046,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2370,
+    "output_tokens": 2395,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -86,13 +54,13 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 367,
-  "items": 302,
+  "items_collected": 360,
+  "items": 299,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 3,
+   "DSCT": 1,
    "MZTF": 6,
    "FIBI": 4,
    "HARL": 1,
@@ -107,7 +75,7 @@
    "AZRG": 1,
    "NWMD": 2
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -118,18 +86,37 @@
     "CRWV": "-",
     "ANT": "+"
    },
-   "impact": "קורוויב (CRWV) נפגעת מהוצאתה מהמדד, ואנתרופיק (ANT) מרוויחה מכניסתה אליו.",
+   "impact": "קורוויב (CRWV) מושפעת מהוצאתה מהמדד, ואנתרופיק (ANT) מקבלת חשיפה מוגברת לאחר הכללתה.",
    "k": 2026121357,
-   "macro": "שינויי הרכב במדדים המובילים משקפים את המעבר של הון מהניאו-ענן אל חברות AI בעלות היקפי הכנסה מבוססים יותר.",
+   "macro": "שינויי הרכב במדדים המובילים משקפים את הדגש הגובר על חברות בינה מלאכותית ועל הרכבת תיק המדד מחדש.",
    "src": "פאנדר",
-   "sum": "אנתרופיק נכנסת למדד נאסד״ק 100, ואילו קורוויב יוצאת ממנו לאחר כחצי שנה בלבד. מניית קורוויב ירדה ב-7.24% ביום המסחר האחרון (11.12).",
+   "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ואילו קורוויב תיצא ממנו לאחר כחצי שנה של כהונה במדד. המניה נסחרת כעת ב-40.75 דולר לאחר ירידה של 7.24% ביום האחרון.",
    "t": [
     "CRWV",
     "ANT"
    ],
-   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת אחרי חצי שנה",
-   "tone": "neg",
+   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת",
+   "tone": "acc",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "13.12.2026",
+   "eff": {
+    "AVGO": "+"
+   },
+   "impact": "ברודקום (AVGO) מושפעת ישירות מביקוש הלקוחות לשבבי AI; ייגמלות מתמיכה פיננסית עשויות להעיד על ביקוש עצמאי ויציב יותר.",
+   "k": 2026121358,
+   "macro": "השאלה אם הוצאות ההון על AI נשענות על מימון חיצוני או על הכנסות אמיתיות מרכזית בשיח המשקיעים.",
+   "src": "Yahoo Finance",
+   "sum": "מנכ״ל ברודקום הוק טאן צופה שלקוחות הבינה המלאכותית ייגמלו מהתמיכה הפיננסית שהם נשענים עליה כיום. המניה זינקה ב-8.72% ביום המסחר האחרון ל-350.80 דולר.",
+   "t": [
+    "AVGO"
+   ],
+   "title": "מנכ״ל ברודקום: לקוחות ה-AI ייצאו מה״קביים״ הפיננסיים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTW95T2Q5VXBSNmt4SHJwZmJGazFMS2Z1S0V1aU9nTmdMb0ZieE5yMWM0S1B5RjU3N3NVOU9JOFB3ckVNT2g5WkdQNDZtV3VEZXE3UFRZUTlQdWFwQVFDdzBSaXhmelg1eHJVVDVmM1BfTEpXdEZVcHVQTGdId3diVjFaa0xGTnVtRUg0elZIcFhmSmlyOERnOTBUT1Jhdw?oc=5",
    "auto": true
   },
   {
@@ -140,17 +127,17 @@
     "MU": "±",
     "SNDK": "±"
    },
-   "impact": "אס-קיי הייניקס (000660) עשויה להיות מושפעת מהתנודתיות ומהחשש להידרדרות אמון בזיכרון מתוחכם, בעוד שמיקרון (MU) וסנדיסק (SNDK) חשופות לאותה מגמה בשוק הזיכרון.",
-   "k": 2026121358,
-   "macro": "מינוף מוגבר בקרנות סל על מניות שבבים מעלה את הסיכון לתנודתיות חדה בסקטור כולו.",
+   "impact": "אס-קיי הייניקס (000660) עשויה לספוג לחץ מהשלכות הרגולטוריות על מוצרי מינוף; מיקרון (MU) וסנדיסק (SNDK) חשופות לאותו מגזר זיכרון.",
+   "k": 2026121359,
+   "macro": "מוצרים ממונפים על מניות שבבים מעלים את רמת הסיכון בשוק הזיכרון ומושכים פיקוח רגולטורי.",
    "src": "Investing.com",
-   "sum": "קריסתה של קרן סל ממונפת על מניית SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. המניה ירדה ב-3.39%... ומניית SK Hynix עלתה ב-3.39% ביום המסחר האחרון (11.12).",
+   "sum": "קריסתה של קרן סל ממונפת הקשורה ל-SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. מניית SK Hynix עלתה ב-3.39% ביום המסחר האחרון ל-128.85 דולר.",
    "t": [
     "000660",
     "MU",
     "SNDK"
    ],
-   "title": "קריסת קרן סל ממונפת של SK Hynix מעוררת פעולה רגולטורית באסיה",
+   "title": "קריסת קרן ממונפת על SK Hynix מעוררת פעולה רגולטורית באסיה",
    "tone": "warn",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbm9JOHBBM1pPTEYtdlgzNzkzdTBTRUUxa0w1cjg3WDM2UjVGU09lLUw4OE4yZHEtaVVjNlIzXzQzNWZMR3did2JRWUpoNW1Hc2N1WDlsZjV3N1NOWGRkaXltTUVxRV83LVZyR3dDVHVQNE1QWXpBLTVGSmxEci1lTHZ5cEl6Vk0zQVBWYVJjUENyLWc2MnZic2hUb2VaYmdZeDVnTlhfTmFGd2NXWnI5NDRKN25fb3AtZ1VuczlWZmV3dXRUb3c?oc=5",
    "auto": true
@@ -159,80 +146,44 @@
    "cat": "אנרגיה",
    "d": "13.12.2026",
    "eff": {
-    "BE": "+"
+    "BE": "+",
+    "CEG": "±"
    },
-   "impact": "בלום אנרג׳י (BE) עשויה להרוויח מביקוש לאנרגיה למרכזי נתונים, אך הערכות השווי והמחיר משתנים.",
-   "k": 2026121359,
-   "macro": "הביקוש לחשמל ולפתרונות אנרגיה למרכזי נתונים ממשיך לגדול והופך לנושא מרכזי בסקטור.",
+   "impact": "בלום אנרג׳י (BE) עשויה ליהנות מהזמנה גדולה, ותוכנית האנרגיה משפיעה גם על קונסטליישן אנרג׳י (CEG) כשחקנית בשוק החשמל לדאטה סנטרים.",
+   "k": 2026121360,
+   "macro": "ביקוש החשמל ממרכזי נתונים של AI מניע השקעות גדולות בתשתיות אנרגיה.",
    "src": "Yahoo Finance",
-   "sum": "דיווחים מעריכים שתוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י עשויה להיות שווה כ-14 מיליארד דולר, יותר פי 3 מההכנסות של בלום ב-2026. מניית בלום ירדה ב-2.42% ביום המסחר האחרון (11.12).",
+   "sum": "תוכנית אנרגיה של 4.3 גיגה-וואט הקשורה לספייסX עשויה להיות שווה 14 מיליארד דולר, יותר פי שלושה מהכנסות בלום אנרג׳י הצפויות ב-2026. המניה נסחרה ב-175.94 דולר לאחר ירידה של 2.42%.",
    "t": [
-    "BE"
+    "BE",
+    "CEG"
    ],
-   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י עשויה להיות שווה 14 מיליארד דולר",
+   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י",
    "tone": "pos",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "13.12.2026",
-   "eff": {
-    "SOFI": "-",
-    "HOOD": "±"
-   },
-   "impact": "סופי (SOFI) רגישה במיוחד לריביות ולעלויות המימון, ולכן מושפעת ישירות מתחזית העלאות הריבית.",
-   "k": 2026121360,
-   "macro": "מדיניות מוניטרית מחמירה לצד צמיחת רווחים חזקה יוצרת מתח בין סיכוני מימון לתמיכה שוק ההון.",
-   "src": "Yahoo Finance",
-   "sum": "UBS צופה שתי העלאות ריבית נוספות של הפדרל ריזרב בתחילת 2027, אך מעריכה צמיחה של 15% ברווחי S&P 500. טראמפ טען שהפד מנסה ״להרוג״ את הכלכלה לאחר העלאה לרמה של 4.25%.",
-   "t": [
-    "SOFI",
-    "HOOD"
-   ],
-   "title": "UBS צופה שתי העלאות ריבית נוספות של הפדרל ריזרב בתחילת 2027",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTzJYSHR6dHUyS3dDVUZ4X2ZiR0VBZ2xDRHBLWHJYLUVXcElaUlBFY01RWlNiejl2U0ctUU5YRk0tNzMyN2xlLXZKWGQzT3RJc1ZMTXhkczRpYUd3U255dG5UYkxzd0c2VkppWWFEMk9zTWRrcklHMUN6eGlxbEc2RnFOUU5xRDZBMXVYYnFnN0VEMW9nQmxv?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "13.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD), החשופה לפעילות קריפטו של משקיעים קמעונאיים, עשויה להיפגע מהתנודתיות ומירידת הפעילות.",
-   "k": 2026121361,
-   "macro": "תנודתיות חדה בשוקי הקריפטו מגבירה את הזהירות של משקיעים בנכסים מסוכנים.",
-   "src": "Yahoo Finance",
-   "sum": "אחזקות קרנות הסל של הביטקוין בוול סטריט הגיעו לשיא לפני מכירה חדה בדצמבר. מניית רובינהוד ירדה ב-2.99% ביום המסחר האחרון (11.12).",
-   "t": [
-    "HOOD"
-   ],
-   "title": "אחזקות קרנות הביטקוין בוול סטריט הגיעו לשיא לפני המכירה האכזרית בדצמבר",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVXoxNUZGVHhMQW1JTjZ6YUxuLU11dFVLa0FJanZkZ2dXbzZ4SUZtTWpteEJTMkI1UU9CT2dKb1cxaC1aT0NKMEtXMXRobzBRekJ1cUsxdE5xdWVOSV9icXUxYVdMLWxXWHFrZVMyZmpFWkREX0lubGFSU1VaQmhhMHY2TUp6SDRtRkltN1JrTFRMSEpjTTJlZ00yZDdYdw?oc=5",
    "auto": true
   },
   {
    "cat": "תוכנה",
    "d": "13.12.2026",
    "eff": {
-    "GOOG": "+",
-    "ANT": "-"
+    "AMZN": "+",
+    "MSFT": "±",
+    "GOOG": "+"
    },
-   "impact": "אלפבית (GOOG) נהנית ממיצובה התחרותי ב-AI, בעוד אנתרופיק (ANT) נדרשת להתמודד עם הלחץ התחרותי.",
-   "k": 2026121362,
-   "macro": "התחרות בין מודלי ה-AI המובילים מתחדדת ומשפיעה על חלוקת הנתח בשוק ההכנסות מ-AI.",
+   "impact": "אמזון (AMZN) ואלפבית (GOOG) נהנות ממעמדה של אנתרופיק כשותפה ומשקיעה בתשתית הענן; מיקרוסופט (MSFT) נחשפת לתחרות מול אותו מודל.",
+   "k": 2026121361,
+   "macro": "מדדי ההכנסות של חברות AI הופכים לקריטריון מרכזי להערכת השווי בענף.",
    "src": "Yahoo Finance",
-   "sum": "לפי דן נילס, גוגל היא מודל הקידוד מספר 1 לראשונה, מה שמציב אתגר לאנתרופיק. מניית אנתרופיק עלתה ב-4.68% ביום המסחר האחרון (11.12).",
+   "sum": "משקיע הון סיכון מוביל טוען שההכנסות של אנתרופיק הן כעת המספר החשוב ביותר בתחום הבינה המלאכותית. אנתרופיק נסחרת ב-121.64 דולר לאחר עלייה של 4.68% ביום האחרון.",
    "t": [
-    "GOOG",
-    "ANT"
+    "AMZN",
+    "MSFT",
+    "GOOG"
    ],
-   "title": "גוגל מכריזה על מודל הקידוד מספר 1 לראשונה, לפי דן נילס",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRlZSX3FsMUt3T3VxQk52TnNTRUt2ZlJGakdmRHdYTTdZa3R3V0d6NHRxMy1VREE0MGJQaEJvb2kyZWQxdm15dUZxb1FHRk5TNm9GbGltUzJQZUpZT1E4TmxtSDhnRVpEeUZmd1pNa3NHXzFnWThFbVNfNlMteUZwOFpEcl9pWEJtR3U2aV9URF9GOGNubHc?oc=5",
+   "title": "הכנסות אנתרופיק נתפסות כמדד המרכזי בבינה מלאכותית",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZ2JEa0NpNk8waUJsWWdYWVFVdEJlRndDa3duTk5kRTVQWWhiWlRkRTJzeHRGT2VId0NUMXVLX1hRcG5yOXEtblc3b3JHc3N4WkpXTktZOVpDSm5lT09xVFFGVjBIMUphYVhoQnd6SFF1WEVMWEF3VUd6STJuU2k0VGZZb2J0NmZNVjl2eFJwWWFzNmNyU3B3?oc=5",
    "auto": true
   }
  ]
