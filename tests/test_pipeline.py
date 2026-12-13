@@ -181,6 +181,20 @@ class AsofDates(unittest.TestCase):
         self.assertEqual(len(ap.asof_dates("27.11")), 1)
 
 
+class GarbledText(unittest.TestCase):
+    """auto_pages.check: 13.12.2026 — "בהתאmaplusך" עבר לתקצירי האג״ח."""
+
+    def test_glued_latin(self):
+        ap = load_module("auto_pages")
+        base = "התשואה לאג״ח ל-10 שנים עומדת על 4.88%, אחרי ירידה שבועית של 13 נקודות בסיס (משרד האוצר האמריקאי), ותשואת 30 השנים על 5.26%."
+        facts = {"y10": 4.88, "w": -13, "y30": 5.26, "n": 10, "m": 30}
+        self.assertFalse([e for e in ap.check(base, facts) if "משובש" in e])
+        bad = base.replace("ירידה שבועית", "ירידה בהתאmaplusך שבועית")
+        self.assertTrue([e for e in ap.check(bad, facts) if "משובש" in e])
+        ok = base + " מניות ה-AI, לTSMC ו-CNBC TV18 (Reuters)."
+        self.assertFalse([e for e in ap.check(ok, facts) if "משובש" in e])
+
+
 class StockRetryAndFallback(unittest.TestCase):
     """תקלה חולפת מתוקנת בניסיון חוזר; מניה שעדיין נכשלה — נשאר הערך התקין האחרון; תקלה כללית — הריצה נכשלת."""
 

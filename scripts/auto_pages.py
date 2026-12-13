@@ -281,6 +281,9 @@ def check(text, facts, old=""):
     meta = re.search(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
     if meta:
         errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
+    glued = re.search(r"[\u05d0-\u05ea][a-z]+|[A-Za-z]+[\u05d0-\u05ea]", plain)
+    if glued:  # 13.12.2026: "בהתאmaplusך" — אותיות לטיניות בתוך מילה עברית (פלט משובש של המודל); תחילית עברית לפני שם באנגלית ("לTSMC") מותרת
+        errs.append(f"טקסט משובש ('{glued.group(0)}')")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
     return errs
