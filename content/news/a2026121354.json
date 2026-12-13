@@ -2,20 +2,20 @@
  "cat": "ענן",
  "d": "13.12.2026",
  "eff": {
-  "ANT": "±",
-  "CRWV": "-"
+  "NVDA": "-",
+  "VRT": "-"
  },
- "impact": "אנתרופיק (ANT) נהנית מחשיפה מוגברת אך עשויה לספוג עיכובים בתשתיות; לקורוויב (CRWV) השפעה עקיפה דרך פרויקטי הבנייה.",
+ "impact": "אנבידיה (NVDA) ו-וורטיב (VRT) מושפעות מהאטת ההשקעות בתשתיות מרכזי נתונים.",
  "k": 2026121354,
- "macro": "עיכובים בתשתיות מרכזי הנתונים הם אתגר מרכזי לכל ענף ה-AI.",
- "src": "ביזפורטל",
- "sum": "חברת הענן שבונה לאנתרופיק עוצרת את הבנייה במערב וירג׳יניה, בזמן שאנתרופיק נכנסת למדד הנאסד״ק 100.",
+ "macro": "האטת הצמיחה בהשקעות AI מעלה שאלות על המשך מגמת הביקוש לתשתיות.",
+ "src": "TIKR.com",
+ "sum": "לפי משקיע בבלומברג, צמיחת ההוצאות ההון של ספקי הענן מאיטה ל-כ-45% לאחר קפיצה של 110% השנה, ואנבידיה חשה בירידת הקצב.",
  "t": [
-  "ANT",
-  "CRWV"
+  "NVDA",
+  "VRT"
  ],
- "title": "Anthropic: אזהרה מהשקעה של חברת הענן שבונה לה, והמשך מסחר",
+ "title": "צמיחת ההוצאות ההון של ספקי הענן מאיטה ל-45% לאחר 110% השנה",
  "tone": "warn",
- "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpUTZFLWpRNURTdzVmc1F4MTZGalotOHRFTGhKek9FeThOSlZUME5NQlRCN2NLTUNMZF90MFd3VjJtNlBUN2lEMXYzRTF3UUtqTm1hN2ZxeG02NzY5M2p2azhjbUZmLTdD?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZ3NoRTVpSTMwZWNfZXhmQk1tdy1YNWVFVm5SRWwyQmdkRWtKTTRqT1V5Mkw4SEo1c2Y0RTVsZDl5ZTZfc3QwakJKUmRiTVNoeHBFS3BHMXdqS2Y1QWpwSnI2bklXZHZhRVhnV1Y0aVJGZUg4YzJpbjVMS0lGMnd1Y0dWaS0xRDNVcDVUV29JQlBFUXRweEJZTG9UaVlPbVVuWjMxNVY1Z3VYbXNqZlZ6Q1lWeU9qRlBNYzk5N2s5aFVnN0hxUks2LVZaT01QRHQwejYtVmhHUTlCejRLYlZUZWpNYkxFNEh6UUgxLUdR?oc=5",
  "auto": true
 }

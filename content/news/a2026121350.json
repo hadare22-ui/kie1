@@ -1,21 +1,19 @@
 {
- "cat": "מדדים",
+ "cat": "פינטק",
  "d": "13.12.2026",
  "eff": {
-  "CRWV": "-",
-  "ANT": "+"
+  "HOOD": "±"
  },
- "impact": "קורוויב (CRWV) עשויה לספוג לחץ מכירות סביב היציאה מהמדד, בעוד אנתרופיק (ANT) מקבלת חשיפה מוגברת למשקיעים פסיביים.",
+ "impact": "רובינהוד (HOOD) עשויה להיות מושפעת מתנודות בפעילות המסחר בקריפטו בפלטפורמה שלה.",
  "k": 2026121350,
- "macro": "שינויי הרכב במדדי הנאסד״ק מעידים על המשקל ההולך וגדל של חברות ה-AI במדדים המרכזיים.",
- "src": "פאנדר",
- "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ב-21 בדצמבר, ובמקומה יוצאת קורוויב לאחר כחצי שנה במדד.",
+ "macro": "שוק הקריפטו ממשיך להיות רגיש להזרמות הון גדולות ולשינויים בתנאי הנזילות.",
+ "src": "Investing.com",
+ "sum": "הביטקוין נסחר מעל 48 אלף דולר בזמן שהגירה של ארנק בשווי 30 מיליארד דולר משנה את מבנה האחזקות בשוק הקריפטו.",
  "t": [
-  "CRWV",
-  "ANT"
+  "HOOD"
  ],
- "title": "אנתרופיק נכנסת למדד נאסד״ק 100; קורוויב יוצאת",
+ "title": "ביטקוין מעל 48 אלף דולר, הגירת ארנק בשווי 30 מיליארד דולר משנה את אחזקות הקריפטו",
  "tone": "acc",
- "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWTI3c2dZT3h0WEc4aDZjdDVkWU1iM0lmUzZpREdSMTFtQXFaaE9OUnZqbEI0V2tvWmVKSmxWaHhGbDV0RlVkMm1EdUxTMmV4THRtSDFneGFZRFU1LWgzRUt0S2RELTB0WjZWQWNhS1ZrZlpWMURlcU9vSFh0NU9teXJMd3RJVXFYY3ZvTFo1eHhfeG1uTVV4ZmJmcnc1eE1hc25XRnpwbElfZFBqYUtKS1l3TTlNbzIwNjBZVkJMLUJtay0tZTV6dVlYbmhidw?oc=5",
  "auto": true
 }

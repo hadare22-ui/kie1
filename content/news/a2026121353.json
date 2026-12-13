@@ -1,19 +1,23 @@
 {
- "cat": "פינטק",
+ "cat": "שבבים",
  "d": "13.12.2026",
  "eff": {
-  "HOOD": "±"
+  "NVDA": "-",
+  "AVGO": "±",
+  "MRVL": "±"
  },
- "impact": "רובינהוד (HOOD), הפועלת בתחום הקריפטו, עשויה להיות מושפעת מהפעילות ומתנודות השוק.",
+ "impact": "אנבידיה (NVDA) בחזית ההשפעה; ברודקום (AVGO) ומרוול (MRVL) מופיעות בכותרת כחלק מתמונת השוק.",
  "k": 2026121353,
- "macro": "תנודתיות הקריפטו משפיעה על תיאבון הסיכון בשוקים הפיננסיים הרחבים.",
- "src": "Investing.com",
- "sum": "ביטקוין נסחר מעל 48 אלף דולר, בזמן שהעברת ארנק בהיקף 30 מיליארד דולר משנה את אחזקות הקריפטו.",
+ "macro": "האטה בקצב הוצאות ההון של הענן מעלה שאלות על קצב בניית תשתיות ה-AI בטווח הבינוני.",
+ "src": "TIKR.com",
+ "sum": "לפי Bloomberg Intelligence, כמעט 80% או יותר מהקיצוצים בתחזיות נבעו מירידה בנפחי ה-GPU, כשאנבידיה סופגת את רוב הורדת הדירוג.",
  "t": [
-  "HOOD"
+  "NVDA",
+  "AVGO",
+  "MRVL"
  ],
- "title": "ביטקוין נסחר מעל 48 אלף דולר; העברת ארנק בהיקף 30 מיליארד דולר",
- "tone": "acc",
- "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWTI3c2dZT3h0WEc4aDZjdDVkWU1iM0lmUzZpREdSMTFtQXFaaE9OUnZqbEI0V2tvWmVKSmxWaHhGbDV0RlVkMm1EdUxTMmV4THRtSDFneGFZRFU1LWgzRUt0S2RELTB0WjZWQWNhS1ZrZlpWMURlcU9vSFh0NU9teXJMd3RJVXFYY3ZvTFo1eHhfeG1uTVV4ZmJmcnc1eE1hc25XRnpwbElfZFBqYUtKS1l3TTlNbzIwNjBZVkJMLUJtay0tZTV6dVlYbmhidw?oc=5",
+ "title": "כמעט 80% מהקיצוצים בהערכות נבעו מנפחי ה-GPU, לפי Bloomberg Intelligence",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZGhsUUpKNjhHa21RbHJsMG0zbVVkLS1vdmp0MldNNmE0VzhlUVUwbXM1UVg0dTI5UjhudTNxWENfTnJwSEhHUUhHekt6RWFiLWZjYzQzbGFUWldLUzFabHJIZEdwQXF1dHJXcHRhc2NzOU1hRmlfOFFGb09nNmhGajlKWTZtQmlVVU0wUzBDVm05Tm5rVjlyRDQtOGtJdHNLV190TXh1NVJPWnNxRHhsRHd3TFdjYXdqdm5rMEZQTlFLZWVpSlFpZE1help5Z0tKZDdtR0xKQTg?oc=5",
  "auto": true
 }

@@ -1,19 +1,19 @@
 {
- "cat": "קוונטום",
+ "cat": "פינטק",
  "d": "13.12.2026",
  "eff": {
-  "IBM": "+"
+  "HOOD": "-"
  },
- "impact": "IBM עשויה להפיק תועלת מהאצת השוק הקוונטי, אך האתגר טמון בזמן הביצוע.",
+ "impact": "רובינהוד (HOOD) בתשומת לב בשל מכירות הבעלים המרכזי ופגיעה בשווי האחזקה.",
  "k": 2026121355,
- "macro": "מחשוב קוונטי צפוי להפוך לאחד התחומים הטכנולוגיים החשובים בעשור הקרוב.",
+ "macro": "מכירות הנהלה ובעלי מניות מרכזיים נבחנות לעיתים כאות לתנאי השוק והתמחות החברה.",
  "src": "TIKR.com",
- "sum": "IBM רואה פוטנציאל של 30 מיליארד דולר הכנסה שנתית ממחשוב קוונטי תוך עשור. המניה ירדה ב-1.11% ביום המסחר האחרון.",
+ "sum": "אחזקתו של מייסד רובינהוד ולד טנב במניות החברה איבדה 3.4 מיליארד דולר בשנה האחרונה, והוא מכר מניות בשווי 149 מיליון דולר מאז אפריל.",
  "t": [
-  "IBM"
+  "HOOD"
  ],
- "title": "IBM צופה פוטנציאל של 30 מיליארד דולר הכנסה שנתית מקוונטום",
- "tone": "pos",
- "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOHpnelVZWkdieWtCTWxlYnFYYzZDdkk1SExScG41YVdCWlBiUkFIUHNYOGRVN2pjeWM5R3FYY05QMmhjU1k3b0RGdmFWcE94bXk2WUNpdEVLckRTTk9WcXB5UVZJa3ViTjBFZHdsR0dDOWg3NElVZk5jR2FpSmNjdkhrMDFwUUtibkVYQVlKOGpUVjJ3bGNSZHAyMEg4dTd1YUNtNDdmdUN1WGtjZzVXaWNDLTRwbzRhRHRPU2dybw?oc=5",
+ "title": "אחזקתו של ולד טנב ברובינהוד איבדה 3.4 מיליארד דולר בשנה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVmt5ZF90TGE5S3hfOTJaRTNyUG1hb3dzR3dJMDJFV3E1MUh0ekRGRFQySGlSTlNzeW1UNGl0Vm9EU1ljZHZpbXJCQnU1N3BlSTBXZGJLWjhRVlhqTTB5ZEV4RnVnV2F1RmlURjlWcG1CeDBhaGJpWC02dFY3eVhQelBybjRJUUlGeEp0blFvc3F6VDJTSm5feXdMeEZ3UjlYSWVsQVZsOUpOc1pObEFyczVtb012N1V2bmRkMFZGSXZ1eGNoVzQ4Yml3?oc=5",
  "auto": true
 }
