@@ -1,11 +1,92 @@
 {
  "log": {
-  "generated": "2026-12-13T12:25+02:00",
+  "generated": "2026-12-13T15:24+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 3275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4651,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3148,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4797,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2387,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3285,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 629,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 329,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23419,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2364,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
-  "rejected": 0,
-  "items_collected": 361,
+  "rejected": 1,
+  "items_collected": 360,
   "items": 301,
   "model_turn": true,
   "il_items": {
@@ -24,11 +105,139 @@
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
-   "NWMD": 3
+   "NWMD": 2
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 6,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "מדדים",
+   "d": "13.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "ANT": "+"
+   },
+   "impact": "קורוויב (CRWV) נמצאת בלחץ כשהיא יוצאת מהמדד, ואנתרופיק (ANT) נהנית מחשיפה מוגברת לאחר הכניסה.",
+   "k": 2026121357,
+   "macro": "שינויי הרכב במדדים הגדולים מכתיבים זרימות הון פסיביות, והשוק עוקב אחרי ההתנהגות של מניות הענן החדשות.",
+   "src": "פאנדר",
+   "sum": "אנתרופיק תצטרף למדד נאסד״ק 100 ב-21 בדצמבר, וקורוויב תצא מהמדד אחרי כחצי שנה. המניה שלה ירדה ב-7.24% ביום המסחר האחרון (11.12).",
+   "t": [
+    "CRWV",
+    "ANT"
+   ],
+   "title": "אנתרופיק נכנסת למדד נאסד״ק 100, קורוויב יוצאת",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11MTNCcGQyazBBX1pyUE5aaG16VXdsZzFBaUE5SVlzc3UyMm5QT2hlRnNNNDc0bFY4ZWlldmxUUVJyZUVEbUkzU2lIWWY4Q2gw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "13.12.2026",
+   "eff": {
+    "BE": "+",
+    "CEG": "±"
+   },
+   "impact": "בלום אנרג׳י (BE) מושפעת ישירות מהעסקה הפוטנציאלית, וקונסטליישן אנרג׳י (CEG) נמצאת באותו מגזר אנרגיה לשרתי AI.",
+   "k": 2026121358,
+   "macro": "ביקוש החשמל ממרכזי הנתונים הופך לגורם מרכזי בשוק האנרגיה, והשאלה היא בעיקר על ביצוע ועל זמינות קרקע ותשתיות.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הדיווח, תוכנית של 4.3 גיגה-וואט עם ספייסX עשויה להיות שווה 14 מיליארד דולר, יותר פי שלושה מהכנסות בלום אנרג׳י המשוערות ל-2026. המניה ירדה ב-2.42% ביום המסחר האחרון.",
+   "t": [
+    "BE",
+    "CEG"
+   ],
+   "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "13.12.2026",
+   "eff": {
+    "000660": "±",
+    "MU": "±",
+    "SNDK": "±"
+   },
+   "impact": "אס-קיי הייניקס (000660) נמצאת במרכז הסיפור, וכלל מניות הזיכרון בתיק עשויות להיות מושפעות מתנודתיות ומחשש לאכיפה.",
+   "k": 2026121359,
+   "macro": "מניות הזיכרון נסחרות בתנודתיות גבוהה, והתערבות רגולטורית בנגזרים ממונפים מוסיפה רובד של סיכון לשוק.",
+   "src": "Investing.com",
+   "sum": "קריסה של קרן סל ממונפת על SK Hynix הובילה לפעולה רגולטורית ברחבי אסיה. המניה של SK Hynix עלתה ב-3.39% ביום המסחר האחרון (11.12).",
+   "t": [
+    "000660",
+    "MU",
+    "SNDK"
+   ],
+   "title": "קריסת קרן סל ממונפת של SK Hynix מעוררת פעולה רגולטורית באסיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbm9JOHBBM1pPTEYtdlgzNzkzdTBTRUUxa0w1cjg3WDM2UjVGU09lLUw4OE4yZHEtaVVjNlIzXzQzNWZMR3did2JRWUpoNW1Hc2N1WDlsZjV3N1NOWGRkaXltTUVxRV83LVZyR3dDVHVQNE1QWXpBLTVGSmxEci1lTHZ5cEl6Vk0zQVBWYVJjUENyLWc2MnZic2hUb2VaYmdZeDVnTlhfTmFGd2NXWnI5NDRKN25fb3AtZ1VuczlWZmV3dXRUb3c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "13.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "ANT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) חשופה להשקעתה ב-OpenAI, ואנתרופיק (ANT) נמצאת באותו שוק מודלי השפה והערכות השווי שלו.",
+   "k": 2026121360,
+   "macro": "הערכות השווי של חברות ה-AI הפרטיות מושפעות מהתנאים הפיננסיים ומהביקוש בשוק ההון.",
+   "src": "TIKR.com",
+   "sum": "לפי דן נתן, שווי OpenAI מתכווץ לטווח של 1.1 עד 1.2 טריליון דולר. הדיווח מופיע בהקשר של השקעת מיקרוסופט בחברה.",
+   "t": [
+    "MSFT",
+    "ANT"
+   ],
+   "title": "שווי OpenAI צונח ל-1.1 או 1.2 טריליון דולר לפי דן נתן",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOLXZkR3puWTE5a3RIc1JGVElHXzNkVUY4YWRTaktEZUx0cHFGQXpwdmpidXNraW5fTW82Y0NsaE1KMjhxYUEwaS10akpiV3ozbGRRLXNIYk9NSEpOTXFIYmRITVJvVnYwZ3IwZUNScFAwd3FMbDRtdzkzNFBiaFNEWUxOMTMxMlNPeFRxN1k2U005VlRoYlNlWEdsY3dQY2h5ZXRxWk9KdFRqNjZrRWpLcldxaWt2WDc1ckRn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "13.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "NVDA": "-"
+   },
+   "impact": "ברודקום (AVGO) נהנית מהשוואה חיובית, ואנבידיה (NVDA) נחשפת לסיכון מוניטין בתוך מגזר השבבים.",
+   "k": 2026121361,
+   "macro": "הדיון בין שחקני השבבים מתמקד בחלוקת הערך בשוק ה-AI בין מעצבי שבבים מותאמים אישית לבין הספק הדומיננטי.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטית בשם סטפני לינק אמרה שלאנבידיה יש כרגע בעיות שלברודקום אין. ברודקום עלתה ב-8.72% ביום המסחר האחרון (11.12), ואנבידיה עלתה ב-1.56%.",
+   "t": [
+    "AVGO",
+    "NVDA"
+   ],
+   "title": "סטפני לינק: אנבידיה ״יש לה בעיות כרגע״, ברודקום לא",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU2QtbGJXektUZXczczRDUDRFSzlEX041YzBOQTh6V0dSS3ZZaEtYdi1oTmFSRFhibndKd1Y3ZUVLaUZlM0pWN2pVa2YtRUlRbHFsZkRtM3FwODV0bXpsVklkYXZYd3M2UXpOZmoyRDRZb0NFYm5YajQzbXlReDg2OUp3dEtCakJ0TG56ekxVTWlpS0lRaXQwbzZkV2puSU0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "13.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "קורוויב (CRWV) וניאו-ענן אחרים נחשפים לחשש מהתמיינות המימון, ונביוס (NBIS) נמצאת באותו מגזר.",
+   "k": 2026121362,
+   "macro": "מימון מרכזי הנתונים מהבנקים הגדולים הוא מדד מרכזי לזמינות ההון לתשתיות AI.",
+   "src": "TIKR.com",
+   "sum": "ג׳יימי דיימון אמר ש-JPMorgan נסוגה מעסקאות רבות של מרכזי נתונים, וטען שהירידה במניות הבנקים נראית שגויה. קורוויב ירדה ב-7.24% ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "ג׳יימי דיימון: JPMorgan נסוגה מעסקאות רבות של מרכזי נתונים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMEtHWDhuYUxNYTdBRmt1N0lZU1dQS2dpLWFYMUhiZGFLS0UxQjc1bUxYZmFlYno3NUYxeVhkQkdxdVJEMmhiRFVTTU5MZFlNb0wtY25YUHc1eWg1YXlGWnZEOW1sOFkwQTJzekcyTDZMY2hZRkJSdy1GbFFrdldhVzdDaW1fVEFsT0JraFZIeHNWM0hGY21KcFdpeUFpNV9td0NNX1FQVVhERTgxdFhVcVgyNkZjZ2JRUjl1cHAxSU11aTI3Vk9CTi12ejU?oc=5",
+   "auto": true
+  }
+ ]
 }
