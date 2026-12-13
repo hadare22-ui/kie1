@@ -2760,3 +2760,76 @@ class PaywallHostAndRounding(unittest.TestCase):
         self.assertEqual(sc.rating_of(round(44.6)), sc.RATING["mid"])  # מוצג 45 → "הוגנת"
         src = (ROOT / "scripts" / "val_score.py").read_text(encoding="utf-8")
         self.assertIn('"rating": rating_of(shown, cfg)', src)
+
+
+class TriageCancel(unittest.TestCase):
+    """איסוף שבוטל: בלי ריצה חדשה יותר — איסוף חוזר אחד; עם חדשה יותר — מתעלמים; בלם 6 שעות."""
+
+    NOW = dt.datetime(2026, 12, 13, 12, 0, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        self.d = load_module("triage_cancel").decide
+
+    def test_timeout_redispatches(self):
+        runs = [{"id": 5, "created_at": "2026-12-13T05:00:00Z", "event": "schedule"}]
+        self.assertEqual(self.d(5, runs, self.NOW), "redispatch")
+
+    def test_superseded_ignored(self):
+        runs = [{"id": 6, "created_at": "2026-12-13T06:00:00Z", "event": "workflow_dispatch"},
+                {"id": 5, "created_at": "2026-12-13T05:00:00Z", "event": "schedule"}]
+        self.assertEqual(self.d(5, runs, self.NOW), "ignore")
+
+    def test_second_cancel_after_redispatch_is_limit(self):
+        runs = [{"id": 7, "created_at": "2026-12-13T09:00:00Z", "event": "workflow_dispatch"},
+                {"id": 5, "created_at": "2026-12-13T05:00:00Z", "event": "schedule"}]
+        self.assertEqual(self.d(7, runs, self.NOW), "limit")
+
+    def test_old_dispatch_does_not_block(self):
+        runs = [{"id": 7, "created_at": "2026-12-12T20:00:00Z", "event": "workflow_dispatch"}]
+        self.assertEqual(self.d(7, runs, self.NOW), "redispatch")
+
+
+class FredWindow(unittest.TestCase):
+    def test_cosd_in_url_and_slow_series_does_not_trip(self):
+        urls = []
+        def fake(url, timeout=60, tries=3):
+            urls.append(url)
+            if "T10YIE" in url:
+                raise TimeoutError("slow")
+            return "DATE,X\n2026-12-10,4.1\n2026-12-11,4.2\n"
+        with mock.patch.object(cd, "http_get", fake):
+            pts = cd.fred_series("DGS10")
+            self.assertEqual(pts[-1][1], 4.2)
+            self.assertRegex(urls[0], r"&cosd=\d{4}-\d{2}-\d{2}$")
+            since = dt.date.fromisoformat(urls[0].split("cosd=")[1])
+            self.assertGreaterEqual((dt.date.today() - since).days, 400)
+
+    def test_conn_error_classification(self):
+        import urllib.error
+        self.assertFalse(cd.is_conn_error(TimeoutError("x")))
+        self.assertFalse(cd.is_conn_error(urllib.error.URLError(TimeoutError("t"))))
+        self.assertTrue(cd.is_conn_error(urllib.error.URLError(ConnectionRefusedError("r"))))
+        self.assertTrue(cd.is_conn_error(ConnectionResetError("r")))
+
+
+
+class FredDownRule(unittest.TestCase):
+    def _run(self, exc_for):
+        cfg = {"fred": {"a": "A1", "b": "B1", "c": "C1"}}
+        def fake(url, timeout=60, tries=3):
+            e = exc_for(url)
+            if e:
+                raise e
+            return "DATE,X\n2026-12-10,4.1\n"
+        with mock.patch.object(cd, "http_get", fake), mock.patch.object(cd, "treasury_curve", return_value={"curve": []}), \
+             mock.patch.object(cd, "treasury_real10", side_effect=RuntimeError("x")):
+            out, _ = cd.collect_rates(cfg, dt.date(2026, 12, 13))
+        return out["fred"]
+
+    def test_slow_series_do_not_skip_the_rest(self):
+        f = self._run(lambda u: TimeoutError("slow") if ("A1" in u or "B1" in u) else None)
+        self.assertIn("c", f)
+
+    def test_connection_errors_trip(self):
+        f = self._run(lambda u: ConnectionRefusedError("no") if ("A1" in u or "B1" in u) else None)
+        self.assertNotIn("c", f)

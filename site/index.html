@@ -638,6 +638,8 @@ function vRegion(key) {
 }
 
 
+/* ידיעה באנגלית בלבד, בלי כותרת או הסבר בעברית, לא מוצגת */
+function hasHe() { for (var i = 0; i < arguments.length; i++) if (/[\u0590-\u05FF]/.test(arguments[i] || '')) return true; return false; }
 function newsCard(n) {
   var eff = n.eff || {}, ek = Object.keys(eff);
   return '<article class="panel news"><header class="nh"><span class="pill ' + n.tone + '">' + n.cat + '</span><span class="note">' + n.src + ' · ' + N(n.d) + '</span>' + (n.flag ? '<span class="flag">' + n.flag + '</span>' : '') + '</header>' +
@@ -650,7 +652,7 @@ var NEWS_FILTER = 'הכול', NEWS_T = 'הכול';
 function vNews() {
   var W = window.NEWS, cats = ['הכול'], tick = ['הכול'].concat(PORTFOLIO);
   W.items.forEach(function (n) { if (cats.indexOf(n.cat) < 0) cats.push(n.cat); });
-  var items = W.items.filter(function (n) { return (NEWS_FILTER === 'הכול' || n.cat === NEWS_FILTER) && (NEWS_T === 'הכול' || n.t.indexOf(NEWS_T) > -1); });
+  var items = W.items.filter(function (n) { return hasHe(n.title, n.sum) && (NEWS_FILTER === 'הכול' || n.cat === NEWS_FILTER) && (NEWS_T === 'הכול' || n.t.indexOf(NEWS_T) > -1); });
   var chip = function (attr, c, cur) { return '<a href="#news" ' + attr + '="' + c + '"' + (c === cur ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + c + '</a>'; };
   var out = '', last = '';
   items.forEach(function (n) { if (n.d !== last) { last = n.d; out += '<h2 class="dayh" style="margin:22px 0 10px">' + N(n.d) + '</h2>'; } out += newsCard(n); });
@@ -660,7 +662,7 @@ function vNews() {
     '<div class="links" style="margin-bottom:16px">' + tick.map(function (c) { return chip('data-nt', c, NEWS_T); }).join('') + '</div>' +
     '<div class="stack">' + (out || '<p class="note">אין כתבות מתאימות לסינון.</p>') + '</div>';
 }
-function newsFor(t) { return (window.NEWS ? window.NEWS.items : []).filter(function (n) { return n.t.indexOf(t) > -1; }).slice(0, 4); }
+function newsFor(t) { return (window.NEWS ? window.NEWS.items : []).filter(function (n) { return n.t.indexOf(t) > -1 && hasHe(n.title, n.sum); }).slice(0, 4); }
 
 function vCalendar() {
   var E = window.EVENTS, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1880,9 +1882,10 @@ function coNewsHtml(CN, c, X, out) {
       (tn[1] ? ' <em class="num ' + tn[0] + '">' + tn[1] + (r[4] >= 3 ? ', מהותי' : '') + '</em>' : '') +
       (rel && r[9] ? '<br><span class="note"><b>' + esc(r[9]) + '</b>' + (r[2] ? ' — ' + esc(r[2]) : '') + '</span>' : (r[2] ? '<br><span class="note">' + esc(r[2]) + '</span>' : '')) + '</li>';
   };
-  if (CN && CN.direct && CN.direct.length) out.push('<h3>חדשות על ' + c.he + '</h3><ul>' + CN.direct.slice(0, 6).map(function (r) { return nli(r, false); }).join('') + '</ul>');
-  else if (X && X.news && X.news.length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');
-  if (CN && CN.related && CN.related.length) out.push('<h3>חדשות שמשפיעות על ' + c.he + '</h3><ul>' + CN.related.slice(0, 6).map(function (r) { return nli(r, true); }).join('') + '</ul><p class="note">נאסף ומתורגם אוטומטית מהאתרים המוגדרים; ההסבר והטון נכתבו בעיבוד אוטומטי ונבדקו בקוד. זהו ניתוח ולא המלצה.</p>');
+  var cnH = function (a) { return (a || []).filter(function (r) { return hasHe(r[1], r[2]); }).length; };
+  if (CN && cnH(CN.direct)) out.push('<h3>חדשות על ' + c.he + '</h3><ul>' + CN.direct.filter(function (r) { return hasHe(r[1], r[2]); }).slice(0, 6).map(function (r) { return nli(r, false); }).join('') + '</ul>');
+  else if (X && X.news && X.news.filter(function (n) { return hasHe(n[2]); }).length) out.push('<h3>מה כותבים על ' + c.he + '</h3><ul>' + X.news.filter(function (n) { return hasHe(n[2]); }).slice(0, 5).map(function (n) { return '<li>' + n[0].slice(0, 5) + ' · <a href="' + esc(n[4]) + '" target="_blank" rel="noopener">' + esc(n[2]) + '</a> · ' + esc(n[3]) + '</li>'; }).join('') + '</ul>');
+  if (CN && cnH(CN.related)) out.push('<h3>חדשות שמשפיעות על ' + c.he + '</h3><ul>' + CN.related.filter(function (r) { return hasHe(r[1], r[2]); }).slice(0, 6).map(function (r) { return nli(r, true); }).join('') + '</ul><p class="note">נאסף ומתורגם אוטומטית מהאתרים המוגדרים; ההסבר והטון נכתבו בעיבוד אוטומטי ונבדקו בקוד. זהו ניתוח ולא המלצה.</p>');
 }
 function autoMarket(c) {
   var t = c.t, C = window.CHARTS || {}, px = (C.px || {})[t], w = (C.w52 || {})[t], g = (C.tg || {})[t], rt = (C.rt || {})[t];
@@ -2147,7 +2150,7 @@ a[data-pay]+.lv-pay{margin-inline-start:4px}
       var D = d.days, k = Math.min(IL ? HOTDAY_IL : HOTDAY, D.length - 1), HREF = IL ? '#il-' : '#co-';
       if (k === 0 && !(IL ? HOT_PICK_IL : HOT_PICK) && D[0].items.length < 5 && D.length > 1) k = 1; /* בוקר — היום עוד דל: מציגים את אתמול עד שהיום מתמלא */
       var tabs = D.map(function (x, i) { return '<button class="lv-day' + (i === k ? ' on' : '') + '" data-hd="' + i + '">' + (i === 0 ? 'היום' : x.date.slice(0, 5)) + '</button>'; }).join('');
-      var RANK = {'עיקרי': 0, 'משני': 1, 'כללי': 2}, items = D[k].items.map(function (x, n) { return [x, n]; })
+      var RANK = {'עיקרי': 0, 'משני': 1, 'כללי': 2}, items = D[k].items.filter(function (i) { return i.he || hasHe(i.title_he, i.title, i.what); }).map(function (x, n) { return [x, n]; })
         .sort(function (a, b) { return ((a[0].kind === 'opinion' ? 1 : 0) - (b[0].kind === 'opinion' ? 1 : 0)) || ((RANK[a[0].level] != null ? RANK[a[0].level] : 1) - (RANK[b[0].level] != null ? RANK[b[0].level] : 1)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
       var li = items.map(function (i) { /* כותרת בעברית, רמת חשיבות, מה דווח, ההשלכות והמניות בתיק; ידיעה שעוד לא הוסברה — הכותרת המקורית */
         var he = i.title_he || (i.he ? i.title : ''), lv = i.level ? '<span class="lv-lvl lv-' + (RANK[i.level] === 0 ? 'a' : RANK[i.level] === 1 ? 'b' : 'c') + '">' + esc(i.level === 'כללי' ? (IL ? 'כללי · לא נוגע לרשימה' : 'כללי · לא נוגע לתיק') : i.level) + '</span> ' : '';
@@ -2159,8 +2162,8 @@ a[data-pay]+.lv-pay{margin-inline-start:4px}
           (i.pay ? ' <span class="lv-lvl lv-pay" title="הכתבה זמינה למנויים בלבד">למנויים</span>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.dom ? ' · ' + esc(i.dom) : '') + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
           (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
       }).join('');
-      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? '10 החדשות החמות — בורסת תל אביב' : '10 החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
-        '<div class="lv-days">' + tabs + '</div>' + (D[k].digest ? '<div class="panel lv-digest"><b>תמונת היום:</b> ' + esc(D[k].digest) + '</div>' : '') + '<div class="panel"><ol class="lv-hot">' + li + '</ol></div>';
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
+        '<div class="lv-days">' + tabs + '</div>' + (D[k].digest ? '<div class="panel lv-digest"><b>תמונת היום:</b> ' + esc(D[k].digest) + '</div>' : '') + (li ? '<div class="panel"><ol class="lv-hot">' + li + '</ol></div>' : '');
       [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) { HOTDAY_IL = v; HOT_PICK_IL = 1; } else { HOTDAY = v; HOT_PICK = 1; } hot(el, cfg); }; });
     } catch (e) {}
   }
