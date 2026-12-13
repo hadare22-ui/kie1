@@ -421,8 +421,28 @@ def collect_simple(mapping, label):
 
 # ---------- ריביות ----------
 
+FRED_DAYS = 400  # כל הצרכנים צריכים עד ~13 חודשים אחורה (חודש להשוואה; עקום יומי)
+
+
+def fred_since(days=FRED_DAYS):
+    return (dt.date.today() - dt.timedelta(days=days)).isoformat()
+
+
+def is_conn_error(e):
+    """שגיאת חיבור אמיתית (סירוב, DNS, איפוס) — לא סדרה איטית שחרגה מהזמן."""
+    import socket
+    import urllib.error
+    if isinstance(e, (socket.timeout, TimeoutError)):
+        return False
+    if isinstance(e, urllib.error.HTTPError):
+        return False
+    if isinstance(e, urllib.error.URLError):
+        return not isinstance(e.reason, (socket.timeout, TimeoutError))
+    return isinstance(e, ConnectionError)
+
+
 def fred_series(sid):
-    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=45, tries=2)
+    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={fred_since()}", timeout=45, tries=2)
     pts = []
     for row in csv.reader(io.StringIO(txt)):
         if len(row) < 2 or row[0].lower().startswith("observation") or row[0] == "DATE":
@@ -544,6 +564,7 @@ def collect_rates(cfg, today):
         missing.append(f"treasury: {e}")
     fred = {}
     fred_down = False
+    conn_fails = 0
     for k, sid in cfg.get("fred", {}).items():
         if fred_down:
             missing.append(f"FRED {sid}: דילוג (השרת לא ענה)")
@@ -558,8 +579,9 @@ def collect_rates(cfg, today):
             fred[k] = item
         except Exception as e:  # noqa: BLE001
             missing.append(f"FRED {sid}: {e}")
-            fails = sum(1 for m in missing if m.startswith("FRED"))
-            fred_down = fails >= 2  # שני כישלונות ברצף — השרת כנראה למטה
+            # רק שגיאות חיבור (לא סדרה איטית אחת) — שתיים כאלה: השרת כנראה למטה
+            conn_fails = conn_fails + 1 if is_conn_error(e) else 0
+            fred_down = conn_fails >= 2
     if "us" not in out and not fred_down:
         try:
             out["us"] = treasury_curve_fred()

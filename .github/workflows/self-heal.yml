@@ -31,6 +31,7 @@ jobs:
     # חדשות (כל שעה): רק בכשל. איסוף (פעמיים ביום): גם בהצלחה — לבדוק בעיות שנרשמו בשלבים משניים.
     if: >-
       github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' ||
+      (github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.name == 'collect-data') ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'collect-data')
     outputs:
       kind: ${{ steps.c.outputs.kind }}
@@ -50,6 +51,16 @@ jobs:
           CONC=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.conclusion')
           ATT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.run_attempt')
           : > /tmp/log.txt
+          # איסוף שבוטל: אם אין ריצה חדשה יותר — חריגה מהזמן, איסוף חוזר אחד (בלם: אחד ב-6 שעות; ביטול נוסף = התראה).
+          # ריצה שבוטלה וקיימת חדשה ממנה — concurrency החליף אותה, מתעלמים (scripts/triage_cancel.py)
+          if [ "$CONC" = "cancelled" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/runs?per_page=30" --jq '[.workflow_runs[]|{id,created_at,event}]' > /tmp/runs.json
+            ACT=$(python3 scripts/triage_cancel.py "$RUN" /tmp/runs.json)
+            echo "ביטול: $ACT"
+            if [ "$ACT" = "redispatch" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/collect-data.yml/dispatches" -f ref=main; ACT=none; fi
+            [ "$ACT" = "limit" ] && ACT=cancel_limit
+            echo "kind=$ACT" >> "$GITHUB_OUTPUT"; echo "run_id=$RUN" >> "$GITHUB_OUTPUT"; echo "wf=$WF" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$CONC" = "failure" ]; then gh run view "$RUN" -R "$GITHUB_REPOSITORY" --log-failed > /tmp/log.txt 2>&1 || true; fi
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n run-problems -D /tmp/rp 2>/dev/null && cat /tmp/rp/.run_problems.json >> /tmp/log.txt || true
           if [ ! -s /tmp/log.txt ]; then echo "kind=none" >> "$GITHUB_OUTPUT"; echo "אין כשל ואין בעיות — אין מה לתקן"; exit 0; fi
@@ -216,7 +227,7 @@ jobs:
     needs: [triage, fix, check]
     if: >-
       always() && (
-        needs.triage.outputs.kind == 'account' || needs.triage.outputs.kind == 'stuck' || needs.triage.outputs.kind == 'limit' ||
+        needs.triage.outputs.kind == 'account' || needs.triage.outputs.kind == 'stuck' || needs.triage.outputs.kind == 'limit' || needs.triage.outputs.kind == 'cancel_limit' ||
         needs.triage.result == 'failure' ||
         (needs.triage.outputs.kind == 'code' && (needs.fix.result != 'success' || needs.fix.outputs.changed != 'true' || needs.check.result != 'success'))
       )
@@ -228,6 +239,7 @@ jobs:
           case "$K" in
             account) WHY="בעיה בחשבון שדורשת פעולה שלך (יתרה במפתח של Anthropic, הרשאה של גיטהאב או טוקן של קלאודפלר). הפרטים בלוג.";;
             stuck)   WHY="תקלה חיצונית שלא חלפה אחרי שלוש ריצות (כנראה המקור חוסם או לא זמין לאורך זמן).";;
+            cancel_limit) WHY="האיסוף בוטל (חריגה מהזמן) גם אחרי איסוף חוזר אחד — הבלם עצר איסוף נוסף כדי לא להיכנס ללולאה.";;
             limit)   WHY="כבר היו היום שני תיקונים אוטומטיים — הבלם עצר תיקון שלישי, כדי לא להיכנס ללולאה.";;
             *)       WHY="הסוכן לא הצליח לתקן אוטומטית, או שהתיקון לא עבר את הבדיקה המלאה — ולכן לא נכנס.";;
           esac

@@ -353,7 +353,9 @@ def fred_macro(cfg):
     out = {}
     for k, sid in cfg.get("fred_macro", {}).items():
         try:
-            txt = cr.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", cr.WEB_UA, timeout=45)
+            # 460 יום: שנתי (YoY) צריך 13 נקודות חודשיות, והנתון האחרון מתפרסם בפיגור של חודש
+            since = (dt.date.today() - dt.timedelta(days=460)).isoformat()
+            txt = cr.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}", cr.WEB_UA, timeout=45)
             pts = []
             for r in txt.strip().splitlines()[1:]:
                 parts = r.split(",")
