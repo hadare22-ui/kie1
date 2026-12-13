@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
 DEFAULTS = {"news_every_h": 3, "brief_runs": ["morning"], "pages_runs": ["morning"], "regulation_runs": ["morning"],
-            "morning_from": 5, "morning_to": 16}
+            "morning_from": 5, "morning_to": 16, "use_batch": False, "prompt_cache": True}
 
 
 def config(root=None):

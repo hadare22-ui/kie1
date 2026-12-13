@@ -251,12 +251,14 @@ class CreditExhausted(RuntimeError):
 _CREDIT = {"out": False, "msg": "", "checked": False}  # דגל לכל התהליך: אחרי הכשל הראשון הקריאות הבאות נכשלות מיד
 
 
-def _post(payload, key):
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode(), headers={
+def _http(path, key, payload=None, raw=False):
+    """בקשה ל-API של Anthropic (POST כשיש payload, אחרת GET). שגיאת קרדיט → CreditExhausted (גם לקריאות Batch)."""
+    req = urllib.request.Request("https://api.anthropic.com" + path, data=None if payload is None else json.dumps(payload).encode(), headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(r.read())
+            body = r.read()
+            return body if raw else json.loads(body)
     except urllib.error.HTTPError as e:  # שומרים את גוף השגיאה — בלעדיו אי אפשר לדעת מה נכשל
         body = e.read().decode("utf-8", "replace")
         if e.code == 400 and api_credit.NEEDLE in body.lower():
@@ -264,6 +266,54 @@ def _post(payload, key):
             api_credit.mark_out(body[:300])
             raise CreditExhausted(f"API 400: {body[:400]}") from None
         raise RuntimeError(f"API {e.code}: {body[:400]}") from None
+
+
+def _post(payload, key):
+    return _http("/v1/messages", key, payload)
+
+
+# ---- מטמון פרומפטים: הוראות קבועות כבלוק פותח עם cache_control, הנתונים המשתנים אחריו. הטקסט המשורשר זהה בייט-בייט לפרומפט המקורי.
+CACHE_MIN_CHARS = 200  # מתחת לזה אין טעם לסמן (ה-API ממילא מתעלם מתחת למינימום הטוקנים של המודל)
+USAGE = {"calls": 0, "batch_hits": 0, "input_tokens": 0, "output_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+
+
+def static_prefix(template):
+    """החלק של תבנית .format() שלפני המשתנה הראשון (כפי שהוא יופיע בפרומפט המעוצב)."""
+    i = 0
+    while i < len(template):
+        if template.startswith("{{", i):
+            i += 2
+        elif template[i] == "{":
+            break
+        else:
+            i += 1
+    return template[:i].replace("{{", "{").replace("}}", "}")
+
+
+def user_content(prompt, template=None):
+    """תוכן הודעת המשתמש: מחרוזת רגילה, או שני בלוקים (הקבוע עם cache_control + המשתנה) כשיש תבנית וקידומת קבועה."""
+    if not template or not _cache_on():
+        return prompt
+    pre = static_prefix(template)
+    if len(pre) < CACHE_MIN_CHARS or not prompt.startswith(pre) or len(pre) >= len(prompt):
+        return prompt
+    return [{"type": "text", "text": pre, "cache_control": {"type": "ephemeral"}}, {"type": "text", "text": prompt[len(pre):]}]
+
+
+def _cache_on():
+    try:
+        import ai_schedule
+        return bool(ai_schedule.config().get("prompt_cache", True))
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def _note_usage(res, batch=False):
+    u = res.get("usage") or {}
+    USAGE["calls"] += 1
+    USAGE["batch_hits"] += 1 if batch else 0
+    for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+        USAGE[k] += int(u.get(k) or 0)
 
 
 def signed(v, d=2):
@@ -277,6 +327,14 @@ def market_open_us(now):
 
 def ask(payload, key):
     """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
+    import ai_batch  # רק כשנקרא: ai_batch מייבא מכאן
+    if ai_batch.planning():  # שלב תכנון של Batch: רושמים את הבקשה ולא קוראים ל-API
+        ai_batch.plan(payload)
+        raise ai_batch.BatchPlanned("planned")
+    hit = ai_batch.lookup(payload)  # תוצאה מוכנה מ-Batch של הלילה (אותו פרומפט בדיוק); הבדיקות אצל הקורא כרגיל
+    if hit is not None:
+        _note_usage(hit, batch=True)
+        return hit
     if _CREDIT["out"]:
         raise CreditExhausted("API 400: " + _CREDIT["msg"])
     payload = dict(payload, thinking={"type": "disabled"})
@@ -284,6 +342,7 @@ def ask(payload, key):
         try:
             res = _post(payload, key)
             _note_success()
+            _note_usage(res)
             return res
         except CreditExhausted:
             raise  # בלי ניסיון חוזר (לא בלי thinking ולא המתנה)
@@ -300,6 +359,7 @@ def ask(payload, key):
             print(f"retry without {dropped} after: {msg[:200]}", file=sys.stderr)
     res = _post(payload, key)
     _note_success()
+    _note_usage(res)
     return res
 
 
@@ -340,9 +400,9 @@ def parse_json(text):
     return out  # אובייקט בכל שורה — רשימה
 
 
-def call_model(prompt, key, model):
+def call_model(prompt, key, model, template=None):
     res = ask({"model": model, "max_tokens": 16000,
-               "messages": [{"role": "user", "content": prompt}]}, key)
+               "messages": [{"role": "user", "content": user_content(prompt, template)}]}, key)
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
     return parse_json(text), res.get("usage", {})
 

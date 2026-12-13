@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 import paywall  # noqa: E402
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers  # noqa: E402
+from auto_brief import ask, user_content, parse_json, NUM, norm, FORBIDDEN, unknown_numbers  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -43,8 +43,8 @@ def hid(*parts):
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12]
 
 
-def ask_json(prompt, key, model, max_tokens=12000):
-    res = ask({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, key)
+def ask_json(prompt, key, model, max_tokens=12000, template=None):
+    res = ask({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": user_content(prompt, template)}]}, key)
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
     if res.get("stop_reason") == "max_tokens":
         raise ValueError("output cut at max_tokens")
@@ -221,7 +221,7 @@ def process(items, names, key, model, log):
         payload = [{"id": x["id"], "company": names.get(x["t"], x["t"]), "relation": x["rel"], "title": x["title"], "source": x["src"]}
                    for x in batch]
         try:
-            return batch, ask_json(PROMPT_ITEMS.format(items=json.dumps(payload, ensure_ascii=False)), key, model), None
+            return batch, ask_json(PROMPT_ITEMS.format(items=json.dumps(payload, ensure_ascii=False)), key, model, template=PROMPT_ITEMS), None
         except Exception as e:  # noqa: BLE001
             return batch, (None, None), e
     from concurrent.futures import ThreadPoolExecutor

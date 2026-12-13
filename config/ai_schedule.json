@@ -5,5 +5,7 @@
  "pages_runs": ["morning"],
  "regulation_runs": ["morning"],
  "morning_from": 5,
- "morning_to": 16
+ "morning_to": 16,
+ "use_batch": true,
+ "prompt_cache": true
 }

@@ -21,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parent
 import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
-from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
+from auto_brief import ask, user_content, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
 
 XV = 5  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 5: החלטות מדיניות מוניטרית ורגולציה בנקאית של הפד הן כלל-שוקיות ורלוונטיות. 4: טורי דעה מסומנים, ניסיון חוזר ל"לא בעברית", רלוונטיות אסיה/אירופה, מקורות רשמיים בישראל (רשות ניירות ערך, בנק ישראל)
 STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
@@ -513,7 +513,7 @@ def explain(markets, prev, today, log, key):
         if second:
             prompt += "\n\nתשובה קודמת נפסלה: title_he ו-what חייבים להיות בעברית בלבד (גם כשהמקור באנגלית), באורך המותר."
         try:
-            res = ask({"model": MODEL(), "max_tokens": 4500, "messages": [{"role": "user", "content": prompt}]}, key)
+            res = ask({"model": MODEL(), "max_tokens": 4500, "messages": [{"role": "user", "content": user_content(prompt, PROMPT)}]}, key)
             out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
             if isinstance(out, dict):
                 out = next((v for v in out.values() if isinstance(v, list)), [out])
@@ -624,6 +624,8 @@ def main(out="data/regulation.json", fetch_fn=fetch, today=None, key=None):
         return 0
     explain(markets, prev, today, log, os.environ.get("ANTHROPIC_API_KEY", "").strip() if key is None else key)
     dropped = [{"id": it["id"], "xv": XV} for lst in markets.values() for it in lst if it.get("state") == "dropped"]
+    import auto_brief
+    log["usage"] = dict(auto_brief.USAGE)
     result = render(markets, cfg, today, log, errors)
     result["irrelevant"] = dropped
     outp.parent.mkdir(parents=True, exist_ok=True)

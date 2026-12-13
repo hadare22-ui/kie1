@@ -506,6 +506,7 @@ def main():
             S["macro"][target[1]][target[2]] = text
             changed.add("macro")
 
+    LOG["usage"] = dict(__import__("auto_brief").USAGE)
     (ROOT / "data/pages_draft.json").write_text(json.dumps({"log": LOG, "weekly": weekly, **{k: S[k] for k in changed}},
                                                            ensure_ascii=False, indent=1), encoding="utf-8")
     if a.mode == "live":

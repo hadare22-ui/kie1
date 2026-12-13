@@ -20,6 +20,12 @@ os.environ.setdefault("AI_NEWS_ALWAYS", "1")
 os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
+def msg_text(payload):
+    """טקסט הודעת המשתמש — מחרוזת, או בלוקים (מטמון פרומפטים) משורשרים."""
+    c = payload["messages"][0]["content"]
+    return c if isinstance(c, str) else "".join(b["text"] for b in c)
+
+
 def load_module(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
@@ -1796,7 +1802,7 @@ class RegulationTracking(unittest.TestCase):
     def test_second_check_rejects_and_passes(self):
         def make(second):
             def ask(payload, key):
-                txt = json.dumps([self.explained()]) if "אתה עורך" in payload["messages"][0]["content"] else json.dumps(second)
+                txt = json.dumps([self.explained()]) if "אתה עורך" in msg_text(payload) else json.dumps(second)
                 return {"content": [{"type": "text", "text": txt}]}
             return ask
         it, log = self.run_explain("k", make([]))
@@ -1808,7 +1814,7 @@ class RegulationTracking(unittest.TestCase):
 
     def test_second_check_failure_keeps_item_pending(self):
         def ask(payload, key):
-            if "אתה עורך" in payload["messages"][0]["content"]:
+            if "אתה עורך" in msg_text(payload):
                 return {"content": [{"type": "text", "text": json.dumps([self.explained()])}]}
             raise RuntimeError("boom")
         it, log = self.run_explain("k", ask)
@@ -1825,7 +1831,7 @@ class RegulationTracking(unittest.TestCase):
             raise OSError("no network")
 
         def ask(payload, key):
-            body = payload["messages"][0]["content"]
+            body = msg_text(payload)
             if "אתה עורך" not in body:
                 return {"content": [{"type": "text", "text": "[]"}]}
             n = len(json.loads(body.split("הפריטים:")[1]))
@@ -1971,7 +1977,7 @@ class RegulationTracking(unittest.TestCase):
         calls = []
 
         def ask(payload, key):
-            c = payload["messages"][0]["content"]
+            c = msg_text(payload)
             if "אתה עורך" in c:
                 calls.append(1)
                 o = self.explained() if len(calls) > 1 else self.explained(title_he="Additions to the Entity List", what="Commerce added entities to the list.")
@@ -2760,3 +2766,215 @@ class PaywallHostAndRounding(unittest.TestCase):
         self.assertEqual(sc.rating_of(round(44.6)), sc.RATING["mid"])  # מוצג 45 → "הוגנת"
         src = (ROOT / "scripts" / "val_score.py").read_text(encoding="utf-8")
         self.assertIn('"rating": rating_of(shown, cfg)', src)
+
+
+class PromptCacheAndBatch(unittest.TestCase):
+    """מטמון פרומפטים (cache_control, טקסט זהה בייט-בייט) ו-Message Batches (הגשה בערב, שליפה בבוקר, בדיקות רגילות, נפילה לקריאה סינכרונית). בלי רשת."""
+    BODY = ApiCreditExhausted.BODY
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        env = mock.patch.dict(os.environ, {"API_CREDIT_FILE": str(self.tmp / "c.json"), "AI_BATCH_FILE": str(self.tmp / "b.json"), "ANTHROPIC_API_KEY": "k"})
+        env.start()
+        self.addCleanup(env.stop)
+        self.B = load_module("auto_brief")
+        sys.modules["auto_brief"] = self.B
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import ai_batch
+        self.AB = ai_batch
+        self.AB.reset()
+        self.addCleanup(self.AB.reset)
+        self.cfg = {"use_batch": True, "prompt_cache": True}
+        p = mock.patch("ai_schedule.config", lambda root=None: dict(self.cfg))
+        p.start()
+        self.addCleanup(p.stop)
+        self.P = {"model": "m", "max_tokens": 50, "messages": [{"role": "user", "content": "שלום"}]}
+
+    def fake_urlopen(self, routes, log):
+        import io
+
+        class R(io.BytesIO):
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+        def f(req, timeout=0):
+            url, body = req.full_url, (json.loads(req.data) if req.data else None)
+            log.append((req.get_method(), url, body))
+            for k, v in routes.items():
+                if url.endswith(k):
+                    if isinstance(v, Exception):
+                        raise v
+                    return R(v if isinstance(v, bytes) else json.dumps(v).encode())
+            raise AssertionError("unexpected " + url)
+        return f
+
+    # --- מטמון
+    def test_cache_blocks_and_text_identical(self):
+        cw, rg, na = load_module("company_weekly"), load_module("collect_regulation"), load_module("news_ai")
+        for tmpl, kw in ((cw.PROMPT, {"facts": '{"a": 1}'}), (cw.PROMPT_IL, {"facts": "{}"}), (rg.PROMPT, {"roles": "X: y", "items": "[]"}),
+                         (na.PROMPT_ITEMS, {"items": "[]"})):
+            prompt = tmpl.format(**kw)
+            c = self.B.user_content(prompt, tmpl)
+            self.assertIsInstance(c, list)
+            self.assertEqual(c[0]["cache_control"], {"type": "ephemeral"})
+            self.assertNotIn("cache_control", c[1])
+            self.assertEqual("".join(b["text"] for b in c), prompt)  # בייט-בייט
+            self.assertEqual(c[0]["text"], self.B.static_prefix(tmpl))
+        # גם עם תוספת ניסיון חוזר — הקידומת נשארת, התוספת בבלוק המשתנה
+        p2 = cw.PROMPT.format(facts="{}") + "\n\nהטקסט הקודם נפסל"
+        self.assertEqual("".join(b["text"] for b in self.B.user_content(p2, cw.PROMPT)), p2)
+
+    def test_no_cache_when_variable_leads_or_disabled(self):
+        p = self.B.PROMPT.format(today="1", weekday="2", session_he="3", facts="{}")
+        self.assertEqual(self.B.user_content(p, self.B.PROMPT), p)  # קידומת קצרה — בלי סימון
+        cw = load_module("company_weekly")
+        self.cfg["prompt_cache"] = False
+        s = cw.PROMPT.format(facts="{}")
+        self.assertEqual(self.B.user_content(s, cw.PROMPT), s)
+        self.assertEqual(self.B.user_content(s, None), s)
+
+    def test_usage_fields_accumulate(self):
+        self.B.USAGE.update(calls=0, batch_hits=0, input_tokens=0, output_tokens=0, cache_creation_input_tokens=0, cache_read_input_tokens=0)
+        resp = {"content": [{"type": "text", "text": "x"}], "usage": {"input_tokens": 5, "output_tokens": 2, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 40}}
+        log = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen({"/v1/messages": resp}, log)):
+            self.B.ask(self.P, "k")
+        self.assertEqual((self.B.USAGE["cache_creation_input_tokens"], self.B.USAGE["cache_read_input_tokens"], self.B.USAGE["calls"]), (100, 40, 1))
+
+    # --- Batch
+    def plan_two(self):
+        os.environ["AI_BATCH_PLAN"] = "1"
+        try:
+            for t in ("א", "ב", "א"):
+                with self.assertRaises(self.AB.BatchPlanned):
+                    self.B.ask(dict(self.P, messages=[{"role": "user", "content": t}]), "k")
+        finally:
+            os.environ.pop("AI_BATCH_PLAN")
+
+    def test_plan_does_not_call_api_and_submit_dedups(self):
+        log = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen({"/v1/messages/batches": {"id": "msgbatch_1"}}, log)):
+            self.plan_two()
+            self.assertEqual(log, [])
+            self.assertEqual(self.AB.submit("k"), 2)
+        body = log[0][2]
+        self.assertEqual(len(body["requests"]), 2)
+        self.assertEqual(body["requests"][0]["params"]["thinking"], {"type": "disabled"})
+        st = json.loads((self.tmp / "b.json").read_text(encoding="utf-8"))
+        self.assertEqual(st["batch_id"], "msgbatch_1")
+        self.assertEqual(set(st["requests"].values()), {self.AB.payload_hash(dict(self.P, messages=[{"role": "user", "content": t}])) for t in ("א", "ב")})
+
+    def morning(self, results, status="ended"):
+        """מגישים (שלב ערב) ואז מדמים בוקר: Batch שהסתיים עם התוצאות הנתונות לפי תוכן הבקשה."""
+        sub = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen({"/v1/messages/batches": {"id": "b1"}}, sub)):
+            self.plan_two()
+            self.AB.submit("k")
+        self.AB.reset()
+        cids = {r["params"]["messages"][0]["content"]: r["custom_id"] for r in sub[0][2]["requests"]}
+        lines = []
+        for content, res in results.items():
+            lines.append(json.dumps({"custom_id": cids[content], "result": res}))
+        routes = {"/v1/messages/batches/b1": {"processing_status": status}, "/v1/messages/batches/b1/results": "\n".join(lines).encode(),
+                  "/v1/messages": {"content": [{"type": "text", "text": "SYNC"}], "usage": {}}}
+        return routes
+
+    def ok(self, text):
+        return {"type": "succeeded", "message": {"content": [{"type": "text", "text": text}], "usage": {"input_tokens": 1}, "stop_reason": "end_turn"}}
+
+    def test_fetch_uses_batch_result_then_falls_back(self):
+        routes = self.morning({"א": self.ok("BATCH-A"), "ב": {"type": "errored", "error": {}}})
+        log = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen(routes, log)):
+            a = self.B.ask(dict(self.P, messages=[{"role": "user", "content": "א"}]), "k")
+            self.assertEqual(a["content"][0]["text"], "BATCH-A")
+            self.assertFalse(any(u.endswith("/v1/messages") for _, u, _ in log))  # בלי קריאה סינכרונית
+            b = self.B.ask(dict(self.P, messages=[{"role": "user", "content": "ב"}]), "k")  # שגיאה ב-Batch → סינכרוני
+            self.assertEqual(b["content"][0]["text"], "SYNC")
+            a2 = self.B.ask(dict(self.P, messages=[{"role": "user", "content": "א"}]), "k")  # התוצאה נצרכת פעם אחת
+            self.assertEqual(a2["content"][0]["text"], "SYNC")
+            c = self.B.ask(dict(self.P, messages=[{"role": "user", "content": "נתונים השתנו"}]), "k")  # hash שונה → סינכרוני
+            self.assertEqual(c["content"][0]["text"], "SYNC")
+
+    def test_not_ended_expired_or_disabled_means_sync(self):
+        for mode in ("processing", "expired", "disabled"):
+            routes = self.morning({"א": self.ok("BATCH-A"), "ב": self.ok("BATCH-B")}, status="processing" if mode == "processing" else "ended")
+            if mode == "expired":
+                st = json.loads((self.tmp / "b.json").read_text(encoding="utf-8"))
+                st["submitted_at"] = "2026-01-01T00:00:00+00:00"
+                (self.tmp / "b.json").write_text(json.dumps(st), encoding="utf-8")
+            self.cfg["use_batch"] = mode != "disabled"
+            log = []
+            with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen(routes, log)):
+                r = self.B.ask(dict(self.P, messages=[{"role": "user", "content": "א"}]), "k")
+            self.assertEqual(r["content"][0]["text"], "SYNC", mode)
+            if mode == "disabled":
+                self.assertEqual([u for _, u, _ in log if "batches" in u], [])  # כבוי: אפילו לא פונים ל-Batch
+            self.cfg["use_batch"] = True
+            self.AB.reset()
+
+    def test_batch_result_still_goes_through_caller_validators(self):
+        """pages.write: טקסט Batch עם מספר שאינו במקורות נפסל, והניסיון החוזר (פרומפט אחר) הוא קריאה סינכרונית."""
+        ap = load_module("auto_pages")
+        ap.KEY = "k"
+        facts = ap.clean({"x": 1})
+        facts = dict(facts, us_market_open_now=ap.market_open_us(ap.NOW))
+        # בונים את אותו prompt ש-write בונה, דרך הרשמת התכנון
+        os.environ["AI_BATCH_PLAN"] = "1"
+        try:
+            self.assertIsNone(ap.write("t", "הנחיה", {"x": 1}, "", 900))
+        finally:
+            os.environ.pop("AI_BATCH_PLAN")
+        self.assertEqual(len(self.AB.PLAN), 1)
+        planned = self.AB.PLAN[0]
+        bad = "<p>המדד עלה 77.7% (יאהו פייננס) ועוד טקסט ארוך כדי לעבור את מינימום האורך של הבדיקה, כך שהכישלון יהיה רק על המספר הלא קיים במקורות.</p>"
+        sub = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen({"/v1/messages/batches": {"id": "b1"}}, sub)):
+            self.AB.submit("k")
+        cid = sub[0][2]["requests"][0]["custom_id"]
+        self.AB.reset()
+        routes = {"/v1/messages/batches/b1": {"processing_status": "ended"},
+                  "/v1/messages/batches/b1/results": json.dumps({"custom_id": cid, "result": self.ok(bad)}).encode(),
+                  "/v1/messages": {"content": [{"type": "text", "text": "<p>שוק שקט היום (יאהו פייננס), בלי שינויים מהותיים במדדים הראשיים ובלי חדשות חריגות לאורך היום כולו.</p>"}], "usage": {}}}
+        log = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen(routes, log)):
+            out = ap.write("t", "הנחיה", {"x": 1}, "", 900)
+        sync = [b for m, u, b in log if u.endswith("/v1/messages")]
+        self.assertEqual(len(sync), 1)  # ה-Batch נפסל → ניסיון חוזר סינכרוני אחד
+        self.assertIn("נפסל", json.dumps(sync[0], ensure_ascii=False))
+        self.assertIn("שוק שקט", out)
+        self.assertEqual(planned["messages"][0]["content"].count("<facts>"), 1)
+
+    def test_credit_exhausted_fail_fast_for_batch(self):
+        import io
+        import urllib.error
+        err = urllib.error.HTTPError("u", 400, "x", {}, io.BytesIO(self.BODY.encode()))
+        log = []
+        with mock.patch.object(self.B.urllib.request, "urlopen", self.fake_urlopen({"/v1/messages/batches": err}, log)):
+            self.plan_two()
+            with self.assertRaises(self.B.CreditExhausted):
+                self.AB.submit("k")
+            n = len(log)
+            with self.assertRaises(self.B.CreditExhausted):
+                self.AB.submit("k")  # דגל התהליך: בלי פנייה נוספת
+            with self.assertRaises(self.B.CreditExhausted):
+                self.B.ask(self.P, "k")
+            self.assertEqual(len(log), n)
+        self.assertIs(json.loads((self.tmp / "c.json").read_text(encoding="utf-8"))["ok"], False)
+        self.assertFalse((self.tmp / "b.json").exists())
+
+    def test_run_plan_skips_when_disabled_or_not_evening(self):
+        self.cfg["use_batch"] = False
+        self.assertEqual(self.AB.run_plan(), 0)
+        self.assertEqual(self.AB.PLAN, [])
+        self.cfg["use_batch"] = True
+        with mock.patch.dict(os.environ, {"AI_RUN_SLOT": "morning"}):
+            self.assertEqual(self.AB.run_plan(), 0)
+        self.assertEqual(self.AB.PLAN, [])
+
+    def test_config_flag_present(self):
+        self.assertIs(json.loads((ROOT / "config/ai_schedule.json").read_text(encoding="utf-8"))["use_batch"], True)
