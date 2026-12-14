@@ -103,7 +103,8 @@ def point_from_item(it, day, allow_list=False, mv=MV):
         return None
     sc = it.get("score") if isinstance(it.get("score"), dict) else {}
     return {"d": day, "px": round(float(px), 4), "fair": round(float(fair), 4),
-            "score": sc.get("total") if ok_num(sc.get("total")) else None, "rating": sc.get("rating") or None, "mv": mv}
+            "score": sc.get("total") if ok_num(sc.get("total")) else None, "rating": sc.get("rating") or None, "mv": mv,
+            **{k: sc[k] for k in ("value", "quality", "trend", "risk") if ok_num(sc.get(k))}}
 
 
 def put_point(series, pt):
