@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 import paywall  # noqa: E402
-from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers  # noqa: E402
+from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers, fix_signs_obj  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -399,7 +399,7 @@ def main_news(items, cache, names, now, key, model, mode, log):
             while f"a{n['k']}" in taken:
                 n["k"] += 1
             taken.add(f"a{n['k']}")
-            (news_dir / f"a{n['k']}.json").write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
+            (news_dir / f"a{n['k']}.json").write_text(json.dumps(fix_signs_obj(n), ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 
 
@@ -469,7 +469,7 @@ def main():
         nm = load("content/site/newsmeta.json")
         if nm and main_items:
             nm["updated"] = now.strftime("%d.%m.%Y")
-            (ROOT / "content/site/newsmeta.json").write_text(json.dumps(nm, ensure_ascii=False, indent=1), encoding="utf-8")
+            (ROOT / "content/site/newsmeta.json").write_text(json.dumps(fix_signs_obj(nm), ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "data/news_draft.json").write_text(json.dumps({"log": log, "main": main_items}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in log.items() if k != "usage"}, ensure_ascii=False)[:1500])
     return 0

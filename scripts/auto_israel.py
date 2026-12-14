@@ -237,7 +237,7 @@ def validate(out, F, facts_json=None, min_secs=None):
 def write(path, obj):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    p.write_text(json.dumps(B.fix_signs_obj(obj), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 VERIFY_PROMPT = """אתה עורך בודק באתר מחקר. לפניך עובדות (JSON) וסקירה שנכתבה מהן.

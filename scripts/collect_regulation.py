@@ -21,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parent
 import collect_news as cn  # noqa: E402  gnews/parse/allowed/alias_hit/title_numbers/META_RX/portfolio_info
-from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN  # noqa: E402
+from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN, fix_signs_obj  # noqa: E402
 
 XV = 5  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 5: החלטות מדיניות מוניטרית ורגולציה בנקאית של הפד הן כלל-שוקיות ורלוונטיות. 4: טורי דעה מסומנים, ניסיון חוזר ל"לא בעברית", רלוונטיות אסיה/אירופה, מקורות רשמיים בישראל (רשות ניירות ערך, בנק ישראל)
 STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
@@ -627,7 +627,7 @@ def main(out="data/regulation.json", fetch_fn=fetch, today=None, key=None):
     result = render(markets, cfg, today, log, errors)
     result["irrelevant"] = dropped
     outp.parent.mkdir(parents=True, exist_ok=True)
-    outp.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    outp.write_text(json.dumps(fix_signs_obj(result), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print({m: len(v) for m, v in result["markets"].items()}, "pending", log["pending"], "errors", len(errors))
     return 0
 
