@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) עצמה מושפעת ישירות, ותקלות ענן עלולות להשפיע על אמון הלקוחות בשירותי הענן שלה.",
+ "k": 2026121480,
+ "macro": "תקלות תשתית בענן מדגישות את הסיכון התפעולי בהסתמכות על ספקי ענן מרכזיים בתקופה של הוצאות AI גבוהות.",
+ "src": "Investing.com",
+ "sum": "מיקרוסופט דיווחה על תקלה בשירותי הענן Azure. מניית החברה נסחרה בסביבות 439.91 דולר לאחר ירידה קלה של 0.38%.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "תקלה בשירותי Azure של מיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43aFcwVXhPZlg2aS1YbGFrRmFHSXdWVGVVS0RWS0EwcE8wZjRVUXRqLS01TjB3aVBjYTNyQ19yZjNFbWU3TjRLdEphbnFka1BfTDJjVHdlc1RpZVNoeGVNRkhtM0R6eEkwR2x2RUlfcTc?oc=5",
+ "auto": true
+}

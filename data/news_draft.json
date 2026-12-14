@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T12:59+02:00",
+  "generated": "2026-12-14T14:02+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1938,
+    "input_tokens": 2761,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2432,
+    "output_tokens": 3634,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22676,
+    "input_tokens": 3052,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2294,
+    "output_tokens": 4008,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2405,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3125,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 618,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 346,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22763,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2254,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,16 +85,16 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items_collected": 361,
-  "items": 299,
+  "rejected": 1,
+  "items_collected": 363,
+  "items": 301,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 1,
-   "MZTF": 0,
-   "FIBI": 4,
+   "MZTF": 6,
+   "FIBI": 5,
    "HARL": 1,
    "PHOE": 1,
    "CLIS": 6,
@@ -59,7 +107,7 @@
    "AZRG": 1,
    "NWMD": 0
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -67,119 +115,132 @@
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "NVDA": "±"
+    "MSFT": "-"
    },
-   "impact": "CRWV ו-NBIS בתיק נפגעו ישירות מחשש לעיכובי מימון, וחברות תשתית AI אחרות עשויות לחוש בכך בעקיפין.",
-   "k": 2026121475,
-   "macro": "חשש מאיכות האשראי של חברות התשתית מעלה שאלות על קצב ההשקעות בתשתיות AI בכלל.",
-   "src": "TIKR.com",
-   "sum": "CoreWeave, IREN ו-Nebius ירדו לאחר שאנבידיה הזהירה מעיכובים במימון של חברות ״נאו-ענן״. ב-11.12 CRWV ירדה ב-7.24% ו-NBIS ב-6.58%.",
+   "impact": "מיקרוסופט (MSFT) עצמה מושפעת ישירות, ותקלות ענן עלולות להשפיע על אמון הלקוחות בשירותי הענן שלה.",
+   "k": 2026121480,
+   "macro": "תקלות תשתית בענן מדגישות את הסיכון התפעולי בהסתמכות על ספקי ענן מרכזיים בתקופה של הוצאות AI גבוהות.",
+   "src": "Investing.com",
+   "sum": "מיקרוסופט דיווחה על תקלה בשירותי הענן Azure. מניית החברה נסחרה בסביבות 439.91 דולר לאחר ירידה קלה של 0.38%.",
    "t": [
-    "CRWV",
-    "NBIS",
-    "NVDA"
+    "MSFT"
    ],
-   "title": "מניות הניאו-ענן צונחות לאחר אזהרת אנבידיה מעיכובים במימון",
+   "title": "תקלה בשירותי Azure של מיקרוסופט",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbHlYMlZyclByOTF4TGdKX0d4QzEzamFiSVI4V1VkOWFsVE9FdGpXMWN6a3Utc2VfdlN3cDM2OGtQcThFb3RVS1o3Q2QxNmVPdEhIRG40X2VNbDk4Ni1pdU5PM2xSdTlpZ1BxbGdrOGpFS3NSMHVVRUNpTWhzeVI3SGtaS0RGTGRYcThCSkFJX1lJODV6MTRNeDRneFFLUE43TERiQXhCVFJJY2RZQVcxN3FVcDlMY1JObi1vbXFDdFd0QWc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43aFcwVXhPZlg2aS1YbGFrRmFHSXdWVGVVS0RWS0EwcE8wZjRVUXRqLS01TjB3aVBjYTNyQ19yZjNFbWU3TjRLdEphbnFka1BfTDJjVHdlc1RpZVNoeGVNRkhtM0R6eEkwR2x2RUlfcTc?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "שבבים",
    "d": "14.12.2026",
    "eff": {
-    "GOOG": "+",
-    "AMZN": "+",
+    "TSM": "+",
     "NVDA": "±"
    },
-   "impact": "ההערכה החיובית על Anthropic מחזקת את הדיון על מערכת האקוסיסטם של ה-AI, ומשפיעה בעקיפין על אלפבית ואמזון שהן משקיעות בה ומשתמשות בענן שלה.",
-   "k": 2026121476,
-   "macro": "הכניסה של בנקי השקעות גדולים למניית ה-AI הפרטית מסמנת את המשך התמחור של חברות הבינה המלאכותית.",
-   "src": "Investing.com",
-   "sum": "מורגן סטנלי פתחה כיסוי על מניית Anthropic בדירוג Overweight ויעד מחיר של 175 דולר. בדוח נוסף, ג'פריז פתחה כיסוי בהמלצת קנייה.",
+   "impact": "TSMC (TSM) נהנית ישירות מכוח התמחור, ואנבידיה (NVDA) עשויה להיות מושפעת מעלויות שבבים גבוהות יותר.",
+   "k": 2026121481,
+   "macro": "התהדקות הביקוש לשבבים מחזקת את כוח התמחור של ספקי הייצור המובילים בשרשרת האספקה של ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "לפי דיווחים, TSMC מתכננת העלאת מחירים של 10% בעקבות התהדקות הביקוש לשבבים. המניה נסחרה בסביבות 330.97 דולר לאחר עלייה של 2.07%.",
    "t": [
-    "GOOG",
-    "AMZN",
+    "TSM",
     "NVDA"
    ],
-   "title": "מורגן סטנלי פותחת כיסוי של Anthropic בדירוג Overweight ויעד 175 דולר",
+   "title": "לפי דיווחים, TSMC מתכננת העלאת מחירים של 10%",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdkpPUWZFZkxqell3MVVGd1doeTIyNEFoVmVIT0tUWEx6MjhBZG1ycGpSMENDYzJSQmxFZ3BFRk9jWjlZZVExc1RtSjhCd3NFX0tfdjBTeDhjVHN1LTJIRGVSYWNJTTZLWW5sWDFfcVdBcHpZUTB6R2NVY3duT1dGTWNzQ3EzUm5IUjFES3J5QV90VXp4eGRySWxJbGtKaUVKVnJMaGxYRHJTSURPbG4wVTdXcUdtcDFObUdYbzFzT1VoVDNZZGk4V3NKRHdKOEh2Vy1lWEJMWlk2dEE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZXB4X3FLZkhKNFJWNUFoSnpMdTRJbDBPbEQyeDVhQ042UlRrUzg4QUhZSy1JTTNXMjdOcENMVFJhcWVsTERHc0ZDdF9xY2RRN1I4OTlHM3Q0M3ZzMFBRQjgyQklHWUh6c0M1TUNtVlFnTldoU3lBaW1aMmYzYVRQTVpwNlBHc3UwVFNZTExEN3NHWl9HUjAxdVhIWQ?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "GOOG": "+",
-    "AVGO": "±"
+    "NVDA": "+",
+    "VRT": "+"
    },
-   "impact": "התחייבות בהיקף כזה מחזקת את ההכנסות העתידיות של אלפבית מענן ה-AI, ומעידה על ביקוש ארוך טווח לתשתיות.",
-   "k": 2026121477,
-   "macro": "חוזים ארוכי טווח של מודלי AI עם ספקי ענן גדולים הופכים לנכס מרכזי בתמחור התעשייה.",
-   "src": "Investing.com India",
-   "sum": "לפי דיווח, אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בגוגל קלאוד.",
+   "impact": "אנבידיה (NVDA) ומרכזי הנתונים כמו וורטיב (VRT) נהנות מהגידול בהשקעות התשתית.",
+   "k": 2026121482,
+   "macro": "הוצאות ההון של ספקי הענן נותרות המנוע המרכזי של ביקוש ה-AI, אף שקצב הצמיחה צפוי להאט.",
+   "src": "Yahoo Finance",
+   "sum": "לפי מורגן סטנלי, השקעות ההון של ספקי הענן הענקיים צפויות לעלות בכ-70%, לכ-1.6 טריליון דולר. אנבידיה (NVDA) נסחרה בסביבות 127.53 דולר לאחר עלייה של 1.56%.",
    "t": [
-    "GOOG",
-    "AVGO"
+    "NVDA",
+    "VRT"
    ],
-   "title": "Anthropic מתחייבת לפחות ל-121.3 מיליארד דולר בגוגל קלאוד",
+   "title": "מורגן סטנלי: עלייה של כ-70% בהשקעות ההון של ספקי הענן",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbE9lOXhqVjN6TXNEREtZejh2ZHBCU2o5bXJOenBMX3c3WUQ4dTA1YW5UaGlkVnFxelpkRnhfd2FFMExZb04xVnQxUlVmNXR6dEZCOGVETTlqWDJHT1M4M2wzMW8zT05nOTZQMmtzdi1FRVN4Vzl4LXFxaV90MHltNWpTMWZUZWhVVE5YazU4M0U4VXFMYm5PQ2ZSWS15NHA0Mk9LZ0Z1TDRJcHg1clM4Wjh6WjZsbFJjUi1HRFB6cC1jbGpWMS1JUnMwVWg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbGJreVhuR0NHeUVRMGtHb1Y0dm1CSVF2dVBpREtucktlclotUWF5bEVvOEFDSjN3cWhhZTViNDdMOG9GZ0hyZEpidTRXS0RQdnlJQVFKS1FpYm93S2RtTDV1dEJjaXJWaW12MTdqd2luSlA3TGd5WEpGV3VuOW5uUWtVQmlUdnJKNnZnTXJCUVdxR2dEUXljZG1aS3o?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
-   "d": "14.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "000660": "+"
-   },
-   "impact": "MU בתיק זינקה, ומהלך הזיכרון משפיע גם על SNDK ועל אס-קיי הייניקס שנשענות על אותו מחזור ביקוש.",
-   "k": 2026121478,
-   "macro": "ביקוש הזיכרון ל-AI ממשיך להניע את הסקטור, בזמן שחלק מהאנליסטים מתחילים לתמחר האטה.",
-   "src": "ביזפורטל",
-   "sum": "מיקרון זינקה ב-6.6% ל-756.75 דולר ב-11.12, בתמיכת רכישה חוזרת של מניות וביקוש חזק לזיכרון.",
-   "t": [
-    "MU",
-    "SNDK",
-    "000660"
-   ],
-   "title": "Micron מזנקת 6.6% בתמיכה ברכישה חוזרת של מניות ובביקוש לזיכרון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZWDR4SUZRSEFycEd1ZjJxVzQ5c2J2dDF0TTJWRVVCdXA4Nl9sb2JDMlVfSVRvV1FLVjlMeFNqb3BjQ2VLZFUzZWs0Nm9SYy02S2pSQXRHOHluSmE1LTNIbDdIYlhldjMwUHc2dw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
+   "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
     "NVDA": "-",
     "AVGO": "-",
+    "MRVL": "-",
     "VRT": "-",
-    "CEG": "-",
-    "MU": "-",
-    "SNDK": "-"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "אם ההוצאות על תשתיות AI מואטות, מניות כמו NVDA, AVGO, VRT ו-CEG עשויות להיפגע מהביקוש לשבבים ולציוד חשמל.",
-   "k": 2026121479,
-   "macro": "הדיון על קצב ההשקעות בתשתיות AI הוא המשתנה המרכזי בהערכת צמיחת הרווחים בשוק.",
+   "impact": "אנבידיה (NVDA), ברודקום (AVGO), מרוול (MRVL), וורטיב (VRT) וניאו-ענן כמו CoreWeave (CRWV) ונביוס (NBIS) עלולות להיפגע מהאטה בהשקעות.",
+   "k": 2026121483,
+   "macro": "האטה בבנייה של מרכזי נתונים מעלה שאלות על קיימות צמיחת הוצאות ה-AI מעבר לשנה הנוכחית.",
    "src": "TIKR.com",
-   "sum": "לפי דיוויד רוזנברג, השוק מתמחר הורדה של הוצאות ההון על AI לשנה הבאה, מה שפוגע בתחזיות הצמיחה ובאנבידיה.",
+   "sum": "לפי טורסטן סלוק, בניית מרכזי הנתונים צפויה להאט בשנה הבאה. מניית אנבידיה נסחרה בסביבות 127.53 דולר.",
    "t": [
     "NVDA",
     "AVGO",
+    "MRVL",
     "VRT",
-    "CEG",
-    "MU",
-    "SNDK"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "דיוויד רוזנברג: השוק מוריד את תחזית הוצאות ההון על AI לשנה הבאה",
+   "title": "בניית מרכזי הנתונים צפויה להאט בשנה הבאה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNU09sTUxIWktNQ0l2OVhvcTYzc2ktVV9PZGRfRU9xbWFMVjRvNkV0ekRxTDBVdTRWdXJsb2E1SUhfeWhiRkUyLWxSdXJmYnpsQy01YU15M2JvQjFZdFBRbUZWV1gxeGQxb0hyVE5IMVBQcEtELUpNYldodlB6UTkyclhKVFk1cEU0c04yUkZRN2ViQUluSGlyMkZiUjFBaFNxeF96b2R1bF9hWllwdm8wSHNHSmdVR0QxU1ltUUlrRGZYWkxVbnBaUWh2b0M?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbXVDbzc1T1dJMTZkOUQyZEdNU3FncDZFdEVRX0pyald2WlY3Z3dQVFpieVhzb3NJM2dHOEhEcTJyX1BKX2Qtb0xuTU9CaDRhOEphZmhSWFVfOHNNeTRSMm5SVlFhSndQcDJVWWhhR3A5bmhsb2c1WHpGYjdMc1VtYkNuMlZZMk9PaFoyS3lQbklvT1FiYm9Od2NUcnVEMEFHYUtMSmhuV0xwaTJ0dFVJb040MENsbElxNEo3T1ZR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "NVDA": "-"
+   },
+   "impact": "נביוס (NBIS) וחברות ניאו-ענן נוספות חשופות לסיכוני מימון, ואנבידיה (NVDA) מושפעת מהחשש לביקוש מצד חברות אלה.",
+   "k": 2026121484,
+   "macro": "סיכוני המימון של חברות הניאו-ענן הופכים לנקודת תורפה בשרשרת הביקוש ל-GPU.",
+   "src": "Yahoo Finance",
+   "sum": "Evercore הורידה את יעד המחיר של אנבידיה ל-151 דולר, בשל עליית סיכוני המימון של חברות הניאו-ענן. מניית נביוס נסחרה בסביבות 84.29 דולר לאחר ירידה של 6.58%.",
+   "t": [
+    "NBIS",
+    "NVDA"
+   ],
+   "title": "Evercore מורידה את יעד המחיר של אנבידיה ל-151 דולר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaHgyMDhSdDdJWGlqSEVmd19Oa215OGhuZnVDRHlnY0tWSGVTSWYyN0wxZDNGRlYtQ0hkVUZXNHlUNXlhUGJ1cWI2NmpldzFvSzdOMUhfX3BoVnFzVFc0UGQyVmV1dms5TkxtQzBaaHBCc3c4dXk0NU9mWmZSRVNMT3JxdXYxYVVrSndQeVk4MzdDSXdyRmlOZThWRE04c0VJZkE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "14.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "GOOG": "±"
+   },
+   "impact": "אנתרופיק (ANT) נמצאת במוקד הסיקור, וענקיות הענן שמשקיעות בה, כמו אמזון (AMZN) וגוגל (GOOG), נהנות מהעניין.",
+   "k": 2026121485,
+   "macro": "הסיקור האנליטי הרחב סביב אנתרופיק משקף את הביקוש הגבוה למניות AI לאחר ההנפקה.",
+   "src": "ביזפורטל",
+   "sum": "לפחות תשעה בנקים פתחו כיסוי של אנתרופיק בהמלצת קנייה. וול סטריט מציגה עמדה חיובית לגבי החברה לאחר ההנפקה.",
+   "t": [
+    "AMZN",
+    "GOOG"
+   ],
+   "title": "לפחות תשעה בנקים פתחו כיסוי באנתרופיק בהמלצת קנייה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YdXlJOHZlM0NjdzRQQXg5RjBvZzQ0bVdiTW95RS0zV1N3M05kbUJOZ29sUF8wM281SHdYcGFCVGhmUVVkTkh5QWVxSWRSaUp6SzBLUUZzQkI0RWR0dno2dGxHOGxuNlpOeC1EVGtnMFM?oc=5",
    "auto": true
   }
  ]
