@@ -53,6 +53,10 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "מחקר לכל מניה" -- python3 scripts/collect_research.py --out data/research.json
+      - name: Debt of all portfolio companies (SEC XBRL companyfacts, Yahoo fallback) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python3 scripts/run_step.py "החוב של החברות" -- python3 scripts/collect_debt.py
       - name: Insider transactions (SEC Form 4, open-market buys/sells, cached by accession) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
