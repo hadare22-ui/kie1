@@ -92,7 +92,12 @@ def convert(text, t):
             mm = LVL.search(re.split(r",|\sוכ-", tail[m.end():m.end() + 70])[0])
             L = _n(mm.group(1)) if mm else (P / (1 + N / 100) if above else P / (1 - N / 100))
             a, b = e + m.start(), e + m.end()
-            edits.append((a, b, f"כ-{{{{ab:{t}:{_fmt(L)}}}}}"))
+            dm = re.match(r"\s*(?:מעל|מתחת)\s+ל?", tail[m.end():])
+            if dm:
+                b += dm.end()
+                edits.append((a, b, f"כ-{{{{ab:{t}:{_fmt(L)}}}}} {{{{dir:{t}:{_fmt(L)}}}}} ל"))
+            else:
+                edits.append((a, b, f"כ-{{{{ab:{t}:{_fmt(L)}}}}}"))
         for m in PE_PH.finditer(tail):
             edits.append((e + m.start(), e + m.end(), f"במכפיל של כ-{{{{pe:{t}}}}}"))
         # אחוז לפני העוגן ("גבוה בכ-N% מהמחיר (P$, סגירת D)")
@@ -113,7 +118,16 @@ def convert(text, t):
                     break
             if L is None:
                 L = P * (1 + N / 100) if up else P * (1 - N / 100)
-            edits.append((pre_start + m.start(), pre_start + m.end(), f"כ-{{{{upa:{t}:{_fmt(L)}}}}}"))
+            a, b = pre_start + m.start(), pre_start + m.end()
+            hm = re.search(r"(?:גבוה|נמוך) ב$", text[max(0, a - 8):a + 1] if False else text[max(0, a - 9):a])
+            if hm:
+                a -= len(hm.group(0))
+                edits.append((a, b, f"{{{{hi:{t}:{_fmt(L)}}}}} בכ-{{{{upa:{t}:{_fmt(L)}}}}}"))
+            else:
+                edits.append((a, b, f"כ-{{{{upa:{t}:{_fmt(L)}}}}}"))
+            um = re.match(r"\s+(?:מעל|מתחת)\s+(ה?מחיר)", text[b:])
+            if um:
+                edits[-1] = (a, b + um.end(), edits[-1][2] + f" {{{{ud:{t}:{_fmt(L)}}}}} ל{um.group(1).lstrip('ה')}")
     for s, e, rep in sorted(edits, reverse=True):
         text = text[:s] + rep + text[e:]
     return text

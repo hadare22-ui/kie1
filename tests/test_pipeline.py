@@ -3768,9 +3768,9 @@ class TestPxTokens(unittest.TestCase):
 
     def test_convert(self):
         out = self.p.convert("היעד (כ-242$) גבוה בכ-60% מהמחיר (150.49$, סגירת 27.11) — x", "NVDA")
-        self.assertEqual(out, "היעד (כ-242$) גבוה בכ-{{upa:NVDA:242}} מהמחיר ({{p:NVDA}}, סגירת {{d:NVDA}}) — x")
+        self.assertEqual(out, "היעד (כ-242$) {{hi:NVDA:242}} בכ-{{upa:NVDA:242}} מהמחיר ({{p:NVDA}}, סגירת {{d:NVDA}}) — x")
         out = self.p.convert("ל-150.49$ בסגירת 27.11, כ-38% מתחת לשיא של 243.37$ (06.10) ובמכפיל של כ-9 על הרווח הצפוי. ב-30.11", "NVDA")
-        self.assertIn("{{p:NVDA}} בסגירת {{d:NVDA}}, כ-{{ab:NVDA:243.37}} מתחת", out)
+        self.assertIn("{{p:NVDA}} בסגירת {{d:NVDA}}, כ-{{ab:NVDA:243.37}} {{dir:NVDA:243.37}} לשיא", out)
         self.assertIn("כ-{{pe:NVDA}} על", out)
         hist = "81.35$ בסגירת 20.11 (‎−16.07%) וכ-17% פחות מסגירת 04.12"
         self.assertEqual(self.p.convert(hist, "NBIS"), hist)
@@ -3803,10 +3803,10 @@ class TestPxTokens(unittest.TestCase):
         js = ("var CH={px:{X:{last:100}}};function okN(v){return typeof v==='number'&&isFinite(v);}function pct(a,b){return (a/b-1)*100;}"
               "function vxF(v,s){return Math.round(v)+' '+s;}function CUR(){return '$';}function valItem(){return {eps1:10};}"
               "function pgClose(t,px){return t==='X'?{px:px,date:'11.12'}:{px:null,date:''};}" + src[a:b] +
-              "console.log(JSON.stringify([pxTok('X','({{p:X}}, סגירת {{d:X}}) {{up:X:188}} {{upa:X:60}} {{ab:X:200}} {{pe:X}}'),"
+              "console.log(JSON.stringify([pxTok('X','({{p:X}}, סגירת {{d:X}}) {{up:X:188}} {{upa:X:60}} {{ab:X:200}} {{pe:X}} {{dir:X:200}} {{dir:X:50}} {{hi:X:60}} {{ud:X:150}}'),"
               "pxTok('Y','מהמחיר ({{p:Y}}, סגירת {{d:Y}}) ובמכפיל של כ-{{pe:Y}} על הרווח הצפוי.')]));")
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
             f.write(js)
         r = json.loads(subprocess.check_output(["node", f.name]).decode())
-        self.assertEqual(r[0], "(100 $, סגירת 11.12) +88% 40% 50% 10")
+        self.assertEqual(r[0], "(100 $, סגירת 11.12) +88% 40% 50% 10 מתחת מעל נמוך מעל")
         self.assertNotIn("סגירת", r[1]); self.assertNotIn("{{", r[1]); self.assertNotIn("\u0001", r[1])

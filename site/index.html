@@ -1008,14 +1008,17 @@ function pxTok(t, h) { /* מחירים דינמיים בטקסט: {{p:T}} {{d:T}
     if (k === 'd') return D || null;
     if (k === 'pe') { var e = V && okN(V.eps1) && V.eps1 > 0 && P != null ? P / V.eps1 : null; return e != null && e > 0 ? String(Math.round(e)) : null; }
     if (P == null || !okN(L) || L <= 0) return null;
+    if (k === 'dir') return P >= L ? 'מעל' : 'מתחת';
+    if (k === 'hi') return L >= P ? 'גבוה' : 'נמוך';
+    if (k === 'ud') return L >= P ? 'מעל' : 'מתחת';
     if (k === 'ab') return f(pct(P, L));
     if (k === 'upa') return f(pct(L, P));
     if (k === 'up') { var u = pct(L, P); return (u > 0 ? '+' : u < 0 ? '−' : '') + f(u); }
     return null;
   };
   var bad = false;
-  var out = h.replace(/\{\{(p|d|ab|upa|up|pe):([A-Za-z0-9.]+)(?::([\d.]+))?\}\}/g, function (m, k, tk, l) { var r = val(k, l); if (r == null) { bad = true; return '\u0001'; } return r; });
-  if (bad) out = out.replace(/\s*\([^()]*\u0001[^()]*\)/g, '').replace(/\s*(?:ו)?במכפיל של כ-\u0001[^,.<—;]*/g, '').replace(/,?\s*כ-\u0001\S*(?:\s+(?:מעל|מתחת ל?)\S*){0,3}/g, '').replace(/[^\s<>]*\u0001[^\s<>]*/g, '').replace(/\u0001/g, '');
+  var out = h.replace(/\{\{(p|d|ab|upa|up|pe|dir|hi|ud):([A-Za-z0-9.]+)(?::([\d.]+))?\}\}/g, function (m, k, tk, l) { var r = val(k, l); if (r == null) { bad = true; return '\u0001'; } return r; });
+  if (bad) out = out.replace(/\s*\([^()]*\u0001[^()]*\)/g, '').replace(/\s*(?:ו)?במכפיל של כ-\u0001[^,.<—;]*/g, '').replace(/,?\s*כ-\u0001(?:\s+\u0001\s+ל\S*)?/g, '').replace(/[^\s<>]*\u0001[^\s<>]*/g, '').replace(/\u0001/g, '');
   return out;
 }
 function takeFix(t, h) {
