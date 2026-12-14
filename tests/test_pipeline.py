@@ -3281,7 +3281,7 @@ class TestDebt(unittest.TestCase):
 
 # ---- חברות מובילות באזורים (collect_regional) — בלי רשת
 def _rg_raw(pb=1.5, fpe=10.0, **kw):
-    info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.09,
+    info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.15,
             "trailingAnnualDividendYield": 0.03, "marketCap": 1e12, "beta": 1.0, "targetMeanPrice": 120.0}
     info.update(kw)
     hist = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 80.0 + i * 0.1) for i in range(300)]
@@ -3306,7 +3306,7 @@ def test_regional_gates_drop_implausible_values_and_no_rf_skips_fair():
     rc = load_module("collect_regional")
     rc._FX["JPY"] = 0.0065
     e = {"sym": "X", "he": "x", "kind": "bank"}
-    it = rc.build_item(e, _rg_raw(pb=40.0, returnOnEquity=float("nan"), trailingAnnualDividendYield=0.9, forwardPE=None), 0.026)
+    it = rc.build_item(e, _rg_raw(pb=40.0, returnOnEquity=float("nan"), forwardPE=None), 0.026)
     assert it["pb"] is None and it["roe"] is None and it["dy"] is None and it["fair"] is None
     it = rc.build_item(e, _rg_raw(), None)  # אין ריבית מקומית — בלי שווי הוגן
     assert it["fair"] is None and it["pb"] == 1.5
@@ -3345,7 +3345,7 @@ def test_auto_pages_fin_facts_needs_two_financials():
     row = lambda k, pb: {"he": "ה", "kind": k, "pb": pb, "roe": 0.1, "dy": 0.03, "upside": 0.2, "y1": -0.05}  # noqa: E731
     assert ap.fin_facts(None) is None and ap.fin_facts([row("bank", 1.0), row("flagship", 2.0)]) is None
     f = ap.fin_facts([row("bank", 1.0), row("insurer", 1.2), row("flagship", 3.0)])
-    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == "+20.00%" and f[0]["change_1y_pct"] == "-5.00%"
+    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == 20 and f[0]["change_1y_pct"] == 5 and f[0]["change_1y_direction"] == "ירידה"
 
 
 def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
@@ -3417,3 +3417,30 @@ def test_garble_news_cache_scrubbed_and_company_weekly():
     cw.ask = lambda *a, **k: {"content": [{"type": "text", "text": "סיכום שבועי תקין של החברה במהלך השבוע האחרון בבורסה. עוד משפט תקין ארוך שמתאר את הפעילות. משפט בהתאmaplusך. סוף טוב."}]}
     t, text, err = cw.write_one("AAA", {"a": 1}, "k", "m")
     assert text and "maplus" not in text and not err
+
+
+def test_regional_dividend_yield_from_history_and_pence():
+    rc = load_module("collect_regional")
+    raw = {"hist": [("2026-12-01", 1000.0)], "div": [("2025-06-01", 99.0), ("2026-03-01", 30.0), ("2026-09-01", 33.0)]}
+    assert abs(rc.div_yield(raw, 1000.0) - 0.063) < 1e-9  # פני לליש״ט: דיבידנד ומחיר באותה יחידה; התשלום מלפני 12 חודשים לא נספר
+    assert rc.div_yield({"hist": raw["hist"], "div": [("2026-03-01", 300.0)]}, 1000.0) is None  # 30% — מחוץ לטווח
+    assert rc.div_yield({"hist": raw["hist"], "div": []}, 1000.0) is None
+
+
+def test_regional_roe_on_average_equity_and_bounds():
+    rc = load_module("collect_regional")
+    raw = {"ni": [35.0, 110.0, 90.0], "info": {"returnOnEquity": 0.9}}
+    assert abs(rc.roe_of(raw, "flagship") - 0.35) < 1e-9 and rc.roe_of({"ni": [-30.0, 100.0, 100.0]}, "bank") is None
+    assert rc.roe_of(raw, "bank") == 0.35
+    assert rc.roe_of({"ni": [45.0, 110.0, 90.0]}, "bank") is None  # 45% לבנק — מחוץ ל-40%
+    assert rc.roe_of({"info": {"returnOnEquity": 0.12}}, "insurer") == 0.12
+    assert rc.roe_of({"info": {"returnOnEquity": 0.55}}, "insurer") is None and rc.roe_of({"info": {"returnOnEquity": 0.55}}, "flagship") == 0.55
+
+
+def test_auto_pages_tidy_fin_prose():
+    ap = load_module("auto_pages")
+    t = ap.tidy_fin("עלתה ב־‎+51.00% ו-ב-+22.00% וSBI ו־SBI ו-LIC ל־+8.37% וS ו-12.0%")
+    assert "+" not in t and "51%" in t and "22%" in t and "ו-SBI" in t and "וSBI" not in t and "ו-S " in t and "8.3%" in t
+    assert ap.tidy_fin("בנק וה-HSBC וגם") == "בנק וה-HSBC וגם"
+    f = ap.fin_facts([{"he": "ה", "kind": "bank", "pb": 1, "upside": -0.2, "y1": 0.5}, {"he": "ו", "kind": "bank", "pb": 1}])
+    assert f[0]["upside_to_fair_value_pct"] == 20 and f[0]["fair_value_direction"] == "מתחת למחיר" and f[0]["change_1y_pct"] == 50
