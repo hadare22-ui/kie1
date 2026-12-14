@@ -1,0 +1,130 @@
+"""מצב המסחר לפי שוק (ארה"ב / ת"א) ברגע נתון — מקור אחד לכל האיסוף, הטקסטים והבדיקות.
+
+מצבים: premarket / open / afterhours / closed. last_completed = יום המסחר האחרון שנסגר.
+ארה"ב: NYSE 09:30–16:00 ET, מסחר מוקדם 04:00–09:30, מאוחר 16:00–20:00 (שעון ניו יורק, כולל מעבר שעון קיץ).
+ת"א: ימי מסחר ב'–ו' (כמו Calendar ב-freshness.py), 09:59–17:25 (שישי עד 14:00). חגים — config/freshness.json calendar.us / calendar.il.
+ברירות מחדל ניתנות לדריסה ב-config/freshness.json תחת "sessions". ימי מסחר מקוצרים (למשל ערב חג) לא מטופלים בנפרד."""
+import datetime as dt
+import json
+import pathlib
+from zoneinfo import ZoneInfo
+
+import freshness
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NY = ZoneInfo("America/New_York")
+IL = ZoneInfo("Asia/Jerusalem")
+DEFAULTS = {
+    "us": {"tz": "America/New_York", "pre": "04:00", "open": "09:30", "close": "16:00", "after": "20:00"},
+    "il": {"tz": "Asia/Jerusalem", "open": "09:59", "close": "17:25", "close_fri": "14:00"},
+}
+_CACHE = {}
+
+
+def _cfg():
+    if "c" not in _CACHE:
+        try:
+            _CACHE["c"] = json.loads((ROOT / "config/freshness.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _CACHE["c"] = {}
+    return _CACHE["c"]
+
+
+def _hm(s):
+    h, m = s.split(":")
+    return dt.time(int(h), int(m))
+
+
+def _spec(market):
+    d = dict(DEFAULTS[market])
+    d.update((_cfg().get("sessions") or {}).get(market, {}))
+    return d
+
+
+def market_of(symbol):
+    """'us' לסימול אמריקאי, 'il' ל-.TA, None לכל השאר (שוק אחר — בלי התאמות)."""
+    s = str(symbol or "")
+    if s.endswith(".TA"):
+        return "il"
+    if s and "." not in s and not s.startswith("^") and not s.endswith("=X") and not s[0].isdigit():
+        return "us"
+    return None
+
+
+def session(now, market, cfg=None):
+    """now: datetime עם tz (או naive = UTC). מחזיר dict: state, last_completed (date), local (datetime), today (date)."""
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    sp = _spec(market)
+    cal = freshness.Calendar(cfg or _cfg())
+    loc = now.astimezone(ZoneInfo(sp["tz"]))
+    today, t = loc.date(), loc.time()
+    trading = cal.is_trading(today, market)
+    if market == "us":
+        o, c = _hm(sp["open"]), _hm(sp["close"])
+        if not trading or t < _hm(sp["pre"]) or t >= _hm(sp["after"]):
+            state = "closed"
+        elif t < o:
+            state = "premarket"
+        elif t < c:
+            state = "open"
+        else:
+            state = "afterhours"
+    else:
+        c = _hm(sp["close_fri"] if today.weekday() == 4 else sp["close"])
+        state = "open" if trading and _hm(sp["open"]) <= t < c else "closed"
+    done = trading and t >= c
+    last = today if done else cal.last_before(today, market)
+    return {"market": market, "state": state, "last_completed": last, "today": today, "local": loc}
+
+
+def is_partial(bar_date, now, market):
+    """האם נר יומי של bar_date שייך ליום מסחר שטרם נסגר."""
+    return bar_date > session(now, market)["last_completed"]
+
+
+def facts(now, markets=("us", "il")):
+    """עובדות לטקסטים: us_session / us_last_close_date (dd.mm) וכו'."""
+    out = {}
+    for m in markets:
+        s = session(now, m)
+        out[f"{m}_session"] = s["state"]
+        out[f"{m}_last_close_date"] = s["last_completed"].strftime("%d.%m")
+    return out
+
+
+# ---------------------------------------------------------------- טקסטים: עובדות, הנחיה ובדיקה
+import re  # noqa: E402
+
+SESSION_PROMPT = (
+    "\nהנחיה נוספת — מצב המסחר (עובדות ב-market_session): us_session הוא premarket/open/afterhours/closed ו-us_last_close_date הוא יום המסחר הרגיל האחרון שנסגר. "
+    "תנועת מניה אמריקאית שדווחה לפני פתיחת המסחר הרגיל היא תנועה \"במסחר המוקדם\"; אחרי הסגירה — \"במסחר המאוחר\". "
+    "כשהשוק הוא premarket אל תכתוב שמניה ירדה או עלתה (ירדו, עלו, צנחו, זינקו) בלי לציין \"במסחר המוקדם\" או את תאריך הסשן שבו התנועה התרחשה. "
+    "לעולם אל תתאר תנועה במסחר מוקדם או מאוחר כתנועה במסחר הרגיל, ואל תכתוב \"נסגרה\" על מניה שטרם נסגרה.\n")
+
+MOVE_RX = re.compile(r"ירד(?:ה|ו)?\b|עלת(?:ה)?\b|עלו\b|עלה\b|צנח(?:ה|ו)\b|זינק(?:ה|ו)\b|נפל(?:ה|ו)\b|קרס(?:ה|ו)\b|קפצ(?:ה|ו)\b|התרסק(?:ה|ו)\b|הידרדר(?:ה|ו)\b")
+QUAL_RX = re.compile(r"מסחר(?: ה)?מוקדם|פרה-?מרקט|פרמרקט|premarket|pre-market|מסחר(?: ה)?מאוחר|אפטר|אחרי (?:ה)?סגירה|לפני (?:ה)?פתיחה|בחוזים|חוזים|אתמול|שלשום|"
+                     r"ביום (?:שני|שלישי|רביעי|חמישי|שישי|ראשון)|בסשן|בסגירה|בסיום המסחר|בשבוע|\d{1,2}\.\d{1,2}")
+STOCK_RX = re.compile(r"\b[A-Z]{2,5}\b|מניית|מניות|וול[ -]סטריט|נאסד|S&P|ענקיות|חברות הטכנולוגיה")
+
+
+def text_facts(now):
+    """בלוק עובדות למודל: מצב המסחר בארה״ב ובישראל וסשן הסגירה האחרון (dd.mm)."""
+    f = facts(now)
+    return {"us_session": f["us_session"], "us_last_close_date": f["us_last_close_date"],
+            "il_session": f["il_session"], "il_last_close_date": f["il_last_close_date"],
+            "us_quoted_moves_basis": {"premarket": "מסחר מוקדם", "afterhours": "מסחר מאוחר", "open": "מסחר רגיל (תוך-יומי)",
+                                      "closed": "הסשן האחרון שנסגר"}[f["us_session"]]}
+
+
+def check_text(text, now, names=()):
+    """תנועה בלשון עבר במניה אמריקאית 'היום' בלי ציון סשן, כשהמסחר הרגיל טרם נפתח — רשימת שגיאות (ריקה = תקין)."""
+    s = session(now, "us")
+    pre_open = s["state"] == "premarket" or (s["state"] == "closed" and s["last_completed"] < s["today"] and s["local"].time() < _hm(_spec("us")["open"]))
+    if not pre_open:
+        return []
+    errs = []
+    for sen in re.split(r"(?<=[.!?])\s+|\n+", str(text or "")):
+        if MOVE_RX.search(sen) and (STOCK_RX.search(sen) or any(n and n in sen for n in names)) and not QUAL_RX.search(sen):
+            errs.append("תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): " + sen.strip()[:60])
+    return errs[:3]

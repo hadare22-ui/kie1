@@ -414,7 +414,7 @@ def title_numbers(title):
 OP_ATTR = re.compile(r"לדעת|לטענת|לשיטת|לפי (?:הכותב|הכותבת|הטור)|הכותב|הכותבת|טוען|טוענת|סבור|סבורה|מעריך|מעריכה|קורא|קוראת|מציע|מציעה|מבקר|מבקרת|מזהיר|מזהירה|מצדד|מצדדת|בעמדתו|בעמדתה|לדידו|לדידה")
 
 
-def check_explained(o, it, port):
+def check_explained(o, it, port, now=None):
     """בדיקה בקוד לכל הסבר: עברית; כל מספר מופיע במקורות (כותרות ותקצירים); מניות רק מהתיק; רמה תקינה; בלי ביטויים אסורים."""
     from auto_brief import unknown_numbers, FORBIDDEN
     src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
@@ -435,6 +435,7 @@ def check_explained(o, it, port):
     m = META_RX.search(what + " " + why)
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
+    errs += session_errs(what + "\n" + why, now, port)
     IL = MARKET == "il"
     level = o.get("level") if o.get("level") in LEVELS + ((NOT_REL,) if IL else ()) else None
     if not level:
@@ -528,6 +529,7 @@ def explain_news(items, keep):
     from auto_brief import ask, parse_json
     port = portfolio_info()
     model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
+    now_ = utcnow()
     def run_batch(batch):
         batch_errs = []
         for attempt in range(2):
@@ -558,6 +560,7 @@ def explain_news(items, keep):
                 +
                 "שמות חברות בעברית כמקובל (אנבידיה, מיקרוסופט...). בקיצורים עבריים השתמש בגרשיים ״. בלי הערות על המקורות או על ההוראות.\n"
                 + ("תיקון: בניסיון הקודם נפסלו — " + "; ".join(f'{x["i"]}: {x["e"]}' for x in batch_errs) + "\n" if attempt and batch_errs else "")
+                + session_block(now_)
                 + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"}.\n\n"
                 + "התיק: " + json.dumps(port, ensure_ascii=False) + "\n\nהידיעות:\n"
                 + json.dumps([{"i": k, "title": it["title"], "other_headlines": it.get("ctx", {}).get("alts", []),
@@ -581,7 +584,7 @@ def explain_news(items, keep):
                     continue
                 if it.get("level"):
                     continue
-                errs, val = check_explained(o, it, port)
+                errs, val = check_explained(o, it, port, now_)
                 if errs:
                     batch_errs.append({"i": o.get("i"), "e": ", ".join(errs)})
                     if attempt:
@@ -636,7 +639,27 @@ def digest_sig(items):
     return hashlib.sha1((str(DV) + str(XV) + MARKET + "|".join(sorted(i["link"] for i in items))).encode()).hexdigest()[:12]
 
 
-def check_digest(text, items):
+def session_block(now):
+    """הנחיה + עובדות מצב המסחר (ריק בשוק הישראלי)."""
+    if MARKET == "il" or now is None:
+        return ""
+    import market_session
+    return market_session.SESSION_PROMPT + "market_session: " + json.dumps(market_session.text_facts(now), ensure_ascii=False) + "\n"
+
+
+def utcnow():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def session_errs(text, now, port=None):
+    """מסחר מוקדם/מאוחר מול סשן רגיל — רק בשוק האמריקאי (market_session.check_text)."""
+    if MARKET == "il" or now is None:
+        return []
+    import market_session
+    return market_session.check_text(text, now, [str(v).split(" (")[0] for v in (port or {}).values()])
+
+
+def check_digest(text, items, now=None):
     """בדיקה בקוד לפסקת "תמונת היום": עברית, אורך, כל מספר מופיע בידיעות (כותרות, תקצירים, הסברים), בלי ביטויים אסורים, הערות על מקורות או עצות."""
     from auto_brief import unknown_numbers, FORBIDDEN
     errs = []
@@ -654,10 +677,11 @@ def check_digest(text, items):
     m = META_RX.search(text)
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
+    errs += session_errs(text, now, portfolio_info() if now else None)
     return errs
 
 
-def make_digest(items, model, key, ask, parse_json, log):
+def make_digest(items, model, key, ask, parse_json, log, now=None):
     """פסקה אחת בעברית שמסכמת את ידיעות היום לפי נושאים — רק ממה שבידיעות המוסברות. נכשל בבדיקה פעמיים → None (הקטע מוסתר)."""
     rows = [{"title": i.get("title_he") or i["title"], "what": i.get("what"), "why": i.get("why"), "level": i.get("level"),
              **({"kind": "opinion"} if i.get("kind") == "opinion" else {})} for i in items if i.get("what")]
@@ -668,6 +692,7 @@ def make_digest(items, model, key, ask, parse_json, log):
                   "כללים: רק ממה שמופיע בידיעות; כל מספר חייב להופיע בהן (עדיף בלי מספרים); בלי המלצות ובלי עצות; בלי ניחושים; "
                   "בלי להזכיר \"ידיעות\", \"כותרות\" או מקורות; ידיעה עם kind=opinion מציגים כדעת הכותב ולא כעובדה; אל תפרט כל ידיעה — נושאים בלבד.\n"
                   + (f"תיקון: הניסיון הקודם נפסל — {prev}\n" if prev else "")
+                  + session_block(now)
                   + "החזר JSON בלבד: {\"digest\": \"...\"}\n\n" + json.dumps(rows, ensure_ascii=False))
         try:
             res = ask({"model": model, "max_tokens": 900, "messages": [{"role": "user", "content": prompt}]}, key)
@@ -676,7 +701,7 @@ def make_digest(items, model, key, ask, parse_json, log):
         except Exception as e:  # noqa: BLE001
             log["errors"].append(f"תמונת היום: {str(e)[:200]}")
             return None
-        errs = check_digest(text, items)
+        errs = check_digest(text, items, now)
         if not errs:
             return text
         prev = ", ".join(errs)
@@ -705,7 +730,7 @@ def digest_days(all_days, old_days, log):
     from auto_brief import ask, parse_json
     model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
     def one(t):
-        return t, make_digest(t[1], model, key, ask, parse_json, log)
+        return t, make_digest(t[1], model, key, ask, parse_json, log, utcnow() if t[0] == dt.datetime.now(TZ).date() else None)
     with ThreadPoolExecutor(4) as ex_:
         for (d, _, sig), text in ex_.map(one, todo):
             if text:

@@ -21,9 +21,11 @@ import pathlib
 import shutil
 import sys
 import tempfile
+
 import urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fred  # noqa: E402
+import market_session  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (kie1 data collector)"}
 
@@ -113,8 +115,30 @@ def close_on_or_before(rows, day):
     return c[-1][4]
 
 
-def price_block(rows, candles_days):
-    """מניה שהונפקה לאחרונה: שדות שנופלים לפני יום המסחר הראשון (w/m/ytd/y1) לא נכתבים, והמעטפת משאירה בהם את הערך מ-content/."""
+def now_utc():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def split_partial(rows, symbol, now=None):
+    """נר של יום מסחר שטרם נסגר (נאסף בזמן המסחר) לא נשמר כסגירה: (שורות שהושלמו, נר חלקי או None)."""
+    mk = market_session.market_of(symbol)
+    if not mk or len(rows) < 2:
+        return rows, None
+    now = now or now_utc()
+    done = [r for r in rows if not market_session.is_partial(r[0], now, mk)]
+    if not done or len(done) == len(rows):
+        return rows, None
+    p = rows[-1]
+    t = now.astimezone(market_session.IL).strftime("%H:%M")
+    return done, {"d": dmy(p[0]), "t": t, "p": r2(p[4]), "o": r2(p[1]), "h": r2(p[2]), "l": r2(p[3]), "v": p[5]}
+
+
+def price_block(rows, candles_days, symbol=None, now=None):
+    """symbol (אופציונלי): נר של יום שטרם נסגר יוצא מהסדרה ונשמר ב-"intraday" — כל סגירה בשדות האחרים היא סגירה שהושלמה.
+    מניה שהונפקה לאחרונה: שדות שנופלים לפני יום המסחר הראשון (w/m/ytd/y1) לא נכתבים, והמעטפת משאירה בהם את הערך מ-content/."""
+    intra = None
+    if symbol:
+        rows, intra = split_partial(rows, symbol, now)
     last = rows[-1]
     d = last[0]
     first = rows[0][0]
@@ -136,6 +160,8 @@ def price_block(rows, candles_days):
         out["cd"] = [[dm(r[0]), r2(r[1]), r2(r[2]), r2(r[3]), r2(r[4]), r[5]] for r in rows[-candles_days:]]
     if first > one_year:
         out["listed"] = dmy(first)
+    if intra:
+        out["intraday"] = intra
     return out
 
 
@@ -177,7 +203,7 @@ def collect_stocks(cfg, previous=None):
             rows = with_retry(history, sym)
             if len(rows) < 2:
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
-            out[t] = price_block(rows, cfg.get("candles_days", 66))
+            out[t] = price_block(rows, cfg.get("candles_days", 66), sym)
             if older_than_previous(out[t], previous.get(t)):
                 # המקור החזיר סדרה שנגמרת לפני מה שכבר נשמר (כך 000660 ב-02.12 בלילה: היום האחרון נעלם ונחזר ל-01.12) —
                 # לא חוזרים אחורה: נשאר הערך השמור, שהוא חדש יותר
@@ -245,7 +271,7 @@ def collect_israel(il_cfg, previous, candles_days=66, earn=None, divs=None):
             rows = with_retry(history, spec["symbol"])
             if len(rows) < 2:
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
-            b = price_block(agorot_to_ils(rows), candles_days)
+            b = price_block(agorot_to_ils(rows), candles_days, spec["symbol"])
             if older_than_previous(b, previous.get(t)):
                 miss.append(f"{t}: המקור החזיר נתונים עד {b['pxDate']} — נשאר הערך החדש יותר מ-{previous[t]['pxDate']}")
                 b = previous[t]
@@ -365,7 +391,7 @@ def fix_stale(cfg, stocks):
                 except Exception:  # noqa: BLE001
                     pass
             rows = [merged[d] for d in sorted(merged)]
-            stocks[t] = price_block(rows, cfg.get("candles_days", 66))
+            stocks[t] = price_block(rows, cfg.get("candles_days", 66), sym)
         except Exception as e:  # noqa: BLE001
             warn.append(f"{t}: ניסיון חוזר נכשל ({e})")
         if (newest - last(t)).days >= 2:
