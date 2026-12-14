@@ -53,7 +53,7 @@
      "market": "us",
      "tol": 0,
      "overrides": {
-      "000660": {
+      "SKHY": {
        "market": "weekday",
        "tol": 2
       }

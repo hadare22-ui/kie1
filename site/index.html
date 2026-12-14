@@ -1375,7 +1375,7 @@ function vBonds() {
   var ilT = [['ריבית בנק ישראל', N(I.boi.rate), 'החלטה הבאה ' + I.boi.next], ['10 שנים שקלי', N(I.curve[2][1].toFixed(2) + '%'), I.asof], ['פער 10 שנים מול ארה״ב', N('כ-' + Math.abs(I.spread10y_vs_us_bp) + ' נ״ב מתחת'), 'אמצע נובמבר'], ['אינפלציה גלומה', N('כ-1.9%'), 'לאורך כל העקום']];
   var gl = D.global.map(function (g) { return [g[0], g[1]]; });
   var comp = D.companies;
-  var sum = '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th class="num">חוב</th><th class="num">מזומן</th><th class="num">חוב נטו</th><th>יחידות</th><th>מבנה</th><th>מועד</th></tr></thead><tbody>' + comp.map(function (c) { var d = c.debt, nconv = c.bonds.filter(function (b) { return b.type === 'להמרה'; }).length; var tag = d.net_bn != null && d.net_bn < 0 ? '<span class="pill pos">מזומן נטו</span>' : '<span class="pill ' + (d.net_bn > 20 ? 'neg' : 'warn') + '">ממונפת</span>'; return '<tr><td><a class="mono" href="#co-' + c.t.toLowerCase() + '">' + c.t + '</a> · ' + c.he + '</td><td class="num">' + nbn(d.total_bn) + '</td><td class="num">' + nbn(d.cash_bn) + '</td><td class="num rc ' + cls(d.net_bn == null ? null : -d.net_bn) + '">' + nbn(d.net_bn) + '</td><td><small>' + c.unit + '</small></td><td>' + tag + (nconv ? ' <span class="pill warn">' + nconv + ' להמרה</span>' : '') + '</td><td class="num"><small>' + (d.asof || '') + '</small></td></tr>'; }).join('') + '</tbody></table></div><p class="note">חוב נטו = חוב פחות מזומן; מספר שלילי = מזומן נטו. מקורות: דוחות החברות לרשות ני״ע האמריקאית וסטוק-אנליסיס.</p>';
+  var sum = '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th class="num">חוב</th><th class="num">מזומן</th><th class="num">חוב נטו</th><th>יחידות</th><th>מבנה</th><th>מועד</th></tr></thead><tbody>' + comp.map(function (c) { var d = c.debt, nconv = c.bonds.filter(function (b) { return b.type === 'להמרה'; }).length; var tag = d.net_bn != null && d.net_bn < 0 ? '<span class="pill pos">מזומן נטו</span>' : '<span class="pill ' + (d.net_bn > 20 ? 'neg' : 'warn') + '">ממונפת</span>'; return '<tr><td><a class="mono" href="#co-' + c.t.toLowerCase() + '">' + c.t + '</a> · ' + c.he + '</td><td class="num"' + bTip(c) + '>' + nbn(d.total_bn) + '</td><td class="num">' + nbn(d.cash_bn) + '</td><td class="num rc ' + cls(d.net_bn == null ? null : -d.net_bn) + '">' + nbn(d.net_bn) + '</td><td><small>' + c.unit + '</small></td><td>' + tag + (nconv ? ' <span class="pill warn">' + nconv + ' להמרה</span>' : '') + '</td><td class="num"><small>' + (d.asof || '') + '</small></td></tr>'; }).join('') + '</tbody></table></div><p class="note">חוב נטו = חוב פחות מזומן; מספר שלילי = מזומן נטו. מקורות: דוחות החברות לרשות ני״ע האמריקאית וסטוק-אנליסיס.</p>';
   var cards = comp.map(function (c) {
     var r = c.rating, rt = [r.moodys && 'מודי׳ס ' + r.moodys, r.sp && 'אס-אנד-פי ' + r.sp, r.fitch && 'פיץ׳ ' + r.fitch].filter(Boolean).join(' · ');
     return '<details class="deep bd" id="b-' + c.t + '"><summary><span class="num mono">' + c.t + '</span><b>' + c.he + '</b><small>' + (c.bonds.length ? c.bonds.length + ' סדרות · ' : 'אין אג״ח סחירות · ') + 'חוב נטו ' + nbn(c.debt.net_bn) + ' ' + c.unit + '</small></summary><div class="prose"><p>' + c.note + '</p>' + (c.basis ? '<p class="note">' + c.basis + '</p>' : '') + (rt ? '<p><span class="pill acc">דירוג</span> ' + rt + (r.date ? ' <small class="note">(' + r.date + ')</small>' : '') + '</p>' : '') + '</div>' +
@@ -2074,7 +2074,7 @@ function isoNums(root) {
 }
 /* ---------- router ---------- */
 var NAV_H = null;
-function curHash() { if (NAV_H) return NAV_H.slice(1); var h = ''; try { h = location.hash; } catch (e) {} return (h || '#home').slice(1); }
+function curHash() { var h = ''; if (NAV_H) h = NAV_H; else { try { h = location.hash; } catch (e) {} } h = (h || '#home').slice(1); if (/^co-000660$/i.test(h)) { h = 'co-skhy'; try { history.replaceState(null, '', '#co-skhy'); } catch (e) {} } return h; } /* קישורים ישנים של SK hynix (#co-000660) מועברים לסימול SKHY */
 document.addEventListener('click', function (e) {
   if (e.defaultPrevented) return;
   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || a.hasAttribute('data-jump')) return;
@@ -2361,13 +2361,14 @@ function autoMarket(c) {
   coNewsHtml((window.CO_NEWS || {})[t], c, X, out);
   return out.length ? out.join('') : '';
 }
+function bTip(c) { return c.loc && c.loc.total ? ' title="' + esc('במטבע הדיווח: ' + Math.round(c.loc.total / 1e9).toLocaleString('en-US') + ' מיליארד ' + c.loc.cur + ' · שער ' + c.loc.rate) + '"' : ''; }
 function overlayDebt(B) { /* מקור אחד לחוב: data/debt.json גובר על המספרים הידניים בטבלת "החוב של החברות בתיק" */
   var D = window.DEBT && DEBT.tickers; if (!B || !D || !B.companies) return;
   B.companies.forEach(function (c) {
     var r = D[c.t]; if (!r || r.cov === 'none' || !r.d || !okN(r.d.total) || r.cur !== 'USD') return;
     var dd = Object.assign({}, c.debt, {total_bn: r.d.total / 1e9, asof: (function (p) { return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; })(String(r.asof || '').split('-'))});
     if (okN(r.d.liquid)) { dd.cash_bn = r.d.liquid / 1e9; dd.net_bn = r.d.net / 1e9; }
-    c.debt = dd; c.unit = 'מיליארד $';
+    c.debt = dd; c.unit = 'מיליארד $'; if (r.loc) c.loc = r.loc;
   });
 }
 function overlayBonds(B, R) {
