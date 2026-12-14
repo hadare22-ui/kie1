@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "14.12.2026",
+ "eff": {
+  "MRVL": "-",
+  "NVDA": "±"
+ },
+ "impact": "שבבי AI ותשתיות כמו MRVL ו-NVDA תלויים בהמשך השקעות ההון של ספקי הענן.",
+ "k": 2026121488,
+ "macro": "האטה אפשרית בהוצאות ההון של ספקי הענן מדאיגה את שוק ה-AI כולו.",
+ "src": "TIKR.com",
+ "sum": "אורח ב-CNBC מציין שהשקעות ההון ב-AI נתקלות בחיכוכים רבים, ושאנבידיה ממשיכה למכור לתוך הביקוש הזה. מניית מרוול נסחרה ב-148.86 דולר ועלתה ב-2.54%.",
+ "t": [
+  "MRVL",
+  "NVDA"
+ ],
+ "title": "השקעות ההון ב-AI נתקלות בהרבה מהחיכוכים שלהן, לפי אורח ב-CNBC",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMzNlWHF4aWhjbkZGX09SclUzRVV1QnV0RGtHV3pwNEtsRTBUT3F4TzVRRzNkbGNrS3VfeERRWnRwNUM3VlVCVnduWGs2eV9ueWdpSTRUU1AxZE1wTEpQZkpRbHFTQ1FvbVNQNEZ4b2tOOWpPMFZxX2JGTHVxSmcwd0N0YWZJMW9XWG1lazRFaFBKeEloR0dQR2kydjNjWERvN3Q4Zm5WU2llQ3dKSmY5dFpsQmk3Zk0?oc=5",
+ "auto": true
+}

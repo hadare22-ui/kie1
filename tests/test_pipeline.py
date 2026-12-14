@@ -2606,6 +2606,113 @@ class NewsShortlist(unittest.TestCase):
         self.assertIn("o", out)
 
 
+class LinkGate(unittest.TestCase):
+    """שער קישורים: ישיר + חי בלבד; הפניית Google News מוחלפת בישיר או נופלת; מטמון, מכסה, הסתרה בלי מחיקה (offline)."""
+    GN = "https://news.google.com/rss/articles/CBMabc?oc=5"
+
+    def setUp(self):
+        self.lk = load_module("linkcheck")
+        self.cn = load_module("collect_news")
+        self.na = load_module("news_ai")
+
+    def ck(self, table, cap=40):
+        calls = []
+        def fetch(u):
+            calls.append(u)
+            return table.get(u, ("live", 200, u))
+        c = self.lk.Checker({}, cap, fetch)
+        c.calls = calls
+        return c
+
+    def test_live_dead_403_and_cache(self):
+        a, b, c = "https://www.cnbc.com/a", "https://www.cnbc.com/b", "https://www.cnbc.com/c"
+        ck = self.ck({b: ("dead", 404, b), c: ("unk", 403, c)})
+        self.assertTrue(ck.publishable(a))
+        self.assertFalse(ck.publishable(b))
+        self.assertTrue(ck.publishable(c))  # 403 — לא ידוע, נשאר
+        self.assertEqual(ck.state(c), "unk")
+        ck.publishable(a); ck.publishable(b)
+        self.assertEqual(len(ck.calls), 3)  # כל כתובת נבדקת פעם אחת
+        self.assertEqual(ck.summary()["blocked"], ["cnbc.com"])
+        self.assertEqual(ck.stats["dead"], 1)
+        self.assertTrue(ck.keep_visible(c))  # ידיעה קיימת עם 403 — לא מוסתרת
+
+    def test_transient_not_cached_and_homepage_redirect_is_dead(self):
+        a, h = "https://www.cnbc.com/a", "https://www.cnbc.com/old/story"
+        ck = self.ck({a: ("unk", 0, a), h: ("live", 200, "https://www.cnbc.com/")})
+        self.assertTrue(ck.publishable(a)); self.assertNotIn(a, ck.cache)  # תקלה זמנית — נשאר ולא נשמר
+        self.assertFalse(ck.publishable(h))
+        self.assertEqual(ck.state(h), "dead")
+
+    def test_cap(self):
+        ck = self.ck({}, cap=2)
+        urls = [f"https://www.cnbc.com/{i}" for i in range(5)]
+        self.assertEqual([ck.publishable(u) for u in urls], [True] * 5)
+        self.assertEqual(len(ck.calls), 2)
+        self.assertTrue(ck.keep_visible(urls[4]))  # לא נבדק — פריט קיים נשאר
+
+    def test_gn_and_paywall_are_unknown_not_dead(self):
+        ck = self.ck({})
+        self.assertTrue(ck.publishable(self.GN))
+        self.assertTrue(ck.keep_visible(self.GN))
+        self.assertEqual(ck.calls, [])
+
+    def test_gn_title_match_replace_and_no_match(self):
+        pool = [{"title": "CoreWeave, IREN and Nebius plunge as AI debt worries grow", "src": "Reuters", "link": "https://www.reuters.com/x", "_d": "10.12.2026"}]
+        it = {"title": "CoreWeave, IREN and Nebius plunge as AI debt worries grow", "src": "Reuters", "_d": "11.12.2026"}
+        self.assertEqual(self.lk.match_direct(it, pool), "https://www.reuters.com/x")
+        self.assertIsNone(self.lk.match_direct(dict(it, src="TIKR.com"), pool))  # מקור אחר
+        self.assertIsNone(self.lk.match_direct(dict(it, _d="20.12.2026"), pool))  # מעבר ל-±2 ימים
+        self.assertIsNone(self.lk.match_direct(dict(it, title="Oil rises as OPEC meets"), pool))
+
+    def test_news_ai_gate_replaces_drops_and_orders(self):
+        pool = [{"title": "Nvidia unveils new chip for data centers", "src": "CNBC", "link": "https://www.cnbc.com/n", "_d": "11.12.2026"}]
+        items = {
+            "g1": {"id": "g1", "t": "NVDA", "kind": "direct", "date": "11.12.2026", "title": "Nvidia unveils new chip for data centers", "src": "CNBC", "link": self.GN},
+            "g2": {"id": "g2", "t": "NVDA", "kind": "direct", "date": "11.12.2026", "title": "Unmatched story", "src": "CNBC", "link": self.GN},
+            "d1": {"id": "d1", "t": "NVDA", "kind": "direct", "date": "10.12.2026", "title": "x", "src": "CNBC", "link": "https://www.cnbc.com/dead"},
+            "o1": {"id": "o1", "t": "NVDA", "kind": "direct", "date": "01.12.2026", "title": "y", "src": "CNBC", "link": "https://www.cnbc.com/old-dead"},
+            "o2": {"id": "o2", "t": "NVDA", "kind": "direct", "date": "01.12.2026", "title": "z", "src": "CNBC", "link": "https://www.cnbc.com/old-ok"},
+        }
+        ck = self.ck({"https://www.cnbc.com/dead": ("dead", 404, ""), "https://www.cnbc.com/old-dead": ("dead", 410, "")})
+        out = self.na.link_gate_items(items, pool, ck, old_links={"https://www.cnbc.com/old-dead", "https://www.cnbc.com/old-ok"})
+        self.assertEqual(sorted(out), ["g1", "g2", "o2"])  # g2: הפניה בלי התאמה — נשארת
+        self.assertEqual(out["g1"]["link"], "https://www.cnbc.com/n")
+        self.assertEqual((ck.stats["replaced"], ck.stats["dropped"], ck.stats["hidden"]), (1, 1, 1))
+
+    def test_hotnews_gate_hides_without_deleting(self):
+        import datetime as dt
+        d0, d1 = dt.date(2026, 12, 14), dt.date(2026, 12, 4)
+        pool = []
+        def item(link, title, src="CNBC"):
+            return {"title": title, "link": link, "src": src, "time": "10:00", "n": 1}
+        all_days = {d0: [item("https://www.cnbc.com/new", "A new"), item(self.GN, "Gone GN"), item("https://www.cnbc.com/newdead", "B new")],
+                    d1: [item("https://www.cnbc.com/oldok", "C"), item("https://www.cnbc.com/olddead", "D"), item(self.GN + "2", "Old GN")]}
+        keep_links = {"https://www.cnbc.com/oldok", "https://www.cnbc.com/olddead", self.GN + "2"}
+        ck = self.ck({"https://www.cnbc.com/olddead": ("dead", 404, ""), "https://www.cnbc.com/newdead": ("dead", 404, "")})
+        hidden = self.cn.link_gate(all_days, keep_links, pool, ck, lambda d: d.strftime("%d.%m.%Y"))
+        self.assertEqual([i["title"] for i in all_days[d0]], ["A new", "Gone GN"])
+        self.assertEqual([i["title"] for i in all_days[d1]], ["C", "Old GN"])
+        self.assertEqual([(h["item"]["title"], h["why"]) for h in hidden], [("D", "dead")])  # הרשומה נשמרת בצד
+        s = ck.stats
+        self.assertEqual((s["hidden"], s["dropped"]), (1, 1))
+
+    def test_review_published_hides_flag_and_manifest_skips(self):
+        import json, tempfile, pathlib, subprocess, sys
+        with tempfile.TemporaryDirectory() as td:
+            td = pathlib.Path(td); (td / "content/news").mkdir(parents=True)
+            for n, u in (("a1", self.GN), ("a2", "https://www.cnbc.com/ok"), ("a3", "https://www.cnbc.com/dead")):
+                (td / "content/news" / f"{n}.json").write_text(json.dumps({"d": "05.12.2026", "title": n, "src": "CNBC", "url": u}), encoding="utf-8")
+            ck = self.ck({"https://www.cnbc.com/dead": ("dead", 404, "")})
+            with mock.patch.object(self.na, "ROOT", td):
+                self.na.review_published(ck, [])
+            rd = lambda n: json.loads((td / "content/news" / f"{n}.json").read_text(encoding="utf-8"))  # noqa: E731
+            self.assertNotIn("hide", rd("a1")); self.assertTrue(rd("a3")["hide"]); self.assertNotIn("hide", rd("a2"))
+            self.assertEqual(rd("a1")["title"], "a1")  # לא נמחק דבר
+            subprocess.run([sys.executable, str(ROOT / "scripts/make_manifest.py"), str(td / "content")], check=True, capture_output=True)
+            self.assertEqual(json.loads((td / "content/manifest.json").read_text(encoding="utf-8"))["news"], ["a1", "a2"])
+
+
 class ValHistory(unittest.TestCase):
     """היסטוריית שווי ומעקב בתים: רק מוסיפים, לא דורסים (offline)."""
 

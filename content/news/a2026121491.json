@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "AMZN": "±",
+  "MSFT": "±"
+ },
+ "impact": "אלפאבית (GOOG) נהנית מההתחייבות הענקית; אמזון (AMZN) ומיקרוסופט (MSFT) מתחרות בשוק הענן.",
+ "k": 2026121491,
+ "macro": "הסכמי ענק עם חברות AI מחזקים את הקשר בין ספקי הענן לבין השקעות ההון בתחום.",
+ "src": "TIKR.com",
+ "sum": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בשירותי גוגל קלאוד. המניה של אלפאבית (GOOG) נסחרה ב-264.80 דולר וירדה ב-1.32% ב-11.12.",
+ "t": [
+  "GOOG",
+  "AMZN",
+  "MSFT"
+ ],
+ "title": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בגוגל קלאוד",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUkVzZnlFM3NOLW5sOTVTTGVJZlVuV1QwM3R3RnN0NlJpTXBQVzYwUWZHZjQyNjBpcW1RUEVsRUhvWWxGSjBwMHdTOEFXTjhzcEtWX2tEbUYxa2tXN3NmYThJUkdmMUpGLVpxSGZhaGlWeDlyNmtxZGFGb2s1eVV2aGhYamtWWWZ6OWRHS3VDSmh3TTFhYVBjd09YOV9RNXRaRENOaG95aFRsajhqazN5OW5RTGdXcFE5LTNyS21JSWlIbS04SXdUV3NWRQ?oc=5",
+ "auto": true
+}

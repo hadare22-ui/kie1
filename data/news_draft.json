@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T14:02+02:00",
+  "generated": "2026-12-14T14:14+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2761,
+    "input_tokens": 721,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3634,
+    "output_tokens": 609,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3052,
+    "input_tokens": 23104,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4008,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2405,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3125,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 618,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 346,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 22763,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2254,
+    "output_tokens": 2771,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,8 +37,8 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items_collected": 363,
+  "rejected": 0,
+  "items_collected": 357,
   "items": 301,
   "model_turn": true,
   "il_items": {
@@ -107,140 +59,181 @@
    "AZRG": 1,
    "NWMD": 0
   },
-  "main_items": 6,
+  "links": {
+   "checked": 2,
+   "dead": 0,
+   "replaced": 2,
+   "dropped": 0,
+   "hidden": 0,
+   "blocked": []
+  },
+  "main_items": 7,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "14.12.2026",
    "eff": {
-    "MSFT": "-"
+    "NVDA": "-",
+    "TSM": "±",
+    "MU": "±"
    },
-   "impact": "מיקרוסופט (MSFT) עצמה מושפעת ישירות, ותקלות ענן עלולות להשפיע על אמון הלקוחות בשירותי הענן שלה.",
-   "k": 2026121480,
-   "macro": "תקלות תשתית בענן מדגישות את הסיכון התפעולי בהסתמכות על ספקי ענן מרכזיים בתקופה של הוצאות AI גבוהות.",
-   "src": "Investing.com",
-   "sum": "מיקרוסופט דיווחה על תקלה בשירותי הענן Azure. מניית החברה נסחרה בסביבות 439.91 דולר לאחר ירידה קלה של 0.38%.",
+   "impact": "אנבידיה (NVDA) במרכז; המלכודת משפיעה גם על שותפות בשרשרת האספקה כמו TSM ו-MU.",
+   "k": 2026121486,
+   "macro": "שיח הזהירות סביב מניות ה-AI מתגבר בשוק ככל שהערכות ההוצאות על תשתית מתחילות להיבחן מחדש.",
+   "src": "Yahoo Finance",
+   "sum": "כותרת מתריעה כי משקיעים באנבידיה עלולים להיכנס למלכודת. המניה נסחרה ב-127.53 דולר ועלתה ב-1.56% ביום המסחר האחרון שנרשם (11.12).",
    "t": [
-    "MSFT"
+    "NVDA",
+    "TSM",
+    "MU"
    ],
-   "title": "תקלה בשירותי Azure של מיקרוסופט",
+   "title": "משקיעים באנבידיה עלולים להיכנס למלכודת מסוכנת",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43aFcwVXhPZlg2aS1YbGFrRmFHSXdWVGVVS0RWS0EwcE8wZjRVUXRqLS01TjB3aVBjYTNyQ19yZjNFbWU3TjRLdEphbnFka1BfTDJjVHdlc1RpZVNoeGVNRkhtM0R6eEkwR2x2RUlfcTc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSm5BOGhJX3ltZ2ZwSW45NENzcjlYTTJnWFBpS3RlQndUV0tEWXNTM2g3cTBXOVVQVUNCMUJkZlJzcHRWMjA5Vm8yQl90TEYwZmVIWkxaNUI4REJfSURieXNpYnZ5aWI5bk13VkxiZm5YRTJyRFBTZFFKc19nMVN0ZFZFSzVUOWJ2Um5heTBIUktwRGg2Wm84N00zRm01LTdJMEstWW5zWEJXN19zdU5Oa2JyLUdxblB0?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "14.12.2026",
    "eff": {
-    "TSM": "+",
-    "NVDA": "±"
-   },
-   "impact": "TSMC (TSM) נהנית ישירות מכוח התמחור, ואנבידיה (NVDA) עשויה להיות מושפעת מעלויות שבבים גבוהות יותר.",
-   "k": 2026121481,
-   "macro": "התהדקות הביקוש לשבבים מחזקת את כוח התמחור של ספקי הייצור המובילים בשרשרת האספקה של ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווחים, TSMC מתכננת העלאת מחירים של 10% בעקבות התהדקות הביקוש לשבבים. המניה נסחרה בסביבות 330.97 דולר לאחר עלייה של 2.07%.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "לפי דיווחים, TSMC מתכננת העלאת מחירים של 10%",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZXB4X3FLZkhKNFJWNUFoSnpMdTRJbDBPbEQyeDVhQ042UlRrUzg4QUhZSy1JTTNXMjdOcENMVFJhcWVsTERHc0ZDdF9xY2RRN1I4OTlHM3Q0M3ZzMFBRQjgyQklHWUh6c0M1TUNtVlFnTldoU3lBaW1aMmYzYVRQTVpwNlBHc3UwVFNZTExEN3NHWl9HUjAxdVhIWQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "14.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "VRT": "+"
-   },
-   "impact": "אנבידיה (NVDA) ומרכזי הנתונים כמו וורטיב (VRT) נהנות מהגידול בהשקעות התשתית.",
-   "k": 2026121482,
-   "macro": "הוצאות ההון של ספקי הענן נותרות המנוע המרכזי של ביקוש ה-AI, אף שקצב הצמיחה צפוי להאט.",
-   "src": "Yahoo Finance",
-   "sum": "לפי מורגן סטנלי, השקעות ההון של ספקי הענן הענקיים צפויות לעלות בכ-70%, לכ-1.6 טריליון דולר. אנבידיה (NVDA) נסחרה בסביבות 127.53 דולר לאחר עלייה של 1.56%.",
-   "t": [
-    "NVDA",
-    "VRT"
-   ],
-   "title": "מורגן סטנלי: עלייה של כ-70% בהשקעות ההון של ספקי הענן",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbGJreVhuR0NHeUVRMGtHb1Y0dm1CSVF2dVBpREtucktlclotUWF5bEVvOEFDSjN3cWhhZTViNDdMOG9GZ0hyZEpidTRXS0RQdnlJQVFKS1FpYm93S2RtTDV1dEJjaXJWaW12MTdqd2luSlA3TGd5WEpGV3VuOW5uUWtVQmlUdnJKNnZnTXJCUVdxR2dEUXljZG1aS3o?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "14.12.2026",
-   "eff": {
     "NVDA": "-",
     "AVGO": "-",
     "MRVL": "-",
-    "VRT": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "QCOM": "±"
    },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), מרוול (MRVL), וורטיב (VRT) וניאו-ענן כמו CoreWeave (CRWV) ונביוס (NBIS) עלולות להיפגע מהאטה בהשקעות.",
-   "k": 2026121483,
-   "macro": "האטה בבנייה של מרכזי נתונים מעלה שאלות על קיימות צמיחת הוצאות ה-AI מעבר לשנה הנוכחית.",
-   "src": "TIKR.com",
-   "sum": "לפי טורסטן סלוק, בניית מרכזי הנתונים צפויה להאט בשנה הבאה. מניית אנבידיה נסחרה בסביבות 127.53 דולר.",
+   "impact": "אנבידיה (NVDA) ועמיתים בסקטור השבבים כמו AVGO, MRVL ו-QCOM עשויים להיות מושפעים מהערכות הרווח המקוצצות.",
+   "k": 2026121487,
+   "macro": "קיצוצי ההערכות בסקטור השבבים מלמדים על לחץ על מודל הרווחיות של עולם ה-AI.",
+   "src": "CNBC",
+   "sum": "אנליסט טוען שאנבידיה צריכה להוריד את התחזית שלה, בעוד עמיתים בסקטור מקצצים הערכות רווחים. המניה נסחרה ב-127.53 דולר.",
    "t": [
     "NVDA",
     "AVGO",
     "MRVL",
-    "VRT",
-    "CRWV",
-    "NBIS"
+    "QCOM"
    ],
-   "title": "בניית מרכזי הנתונים צפויה להאט בשנה הבאה",
+   "title": "אנבידיה צריכה להועיל לסקטור השבבים ולהוריד את התחזית שלה, אומר אנליסט בעוד עמיתים מקצצים הערכות רווחים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2pkSnBNY2x0M09xSEZieDRMdjFrcXBOME0zNjBWelhtWm9pZG5Iclk3VlIwTFdnbF9YWUNYODNMRUx2b210VHNzNnhzNFhCWGRTcmNaUEdqTGhlSzdoN0tHY2t3MUExSUY3dnJQTkgtNThKODF4RVE3Nmg1MjBTVWI2R3ZkeFJxVXlFOVJLYmlLM1NPTUs4b21weFZFYlFTVlRhNkQ5cnRjd9IBrwFBVV95cUxPSUpwM3lYWkpvVHJDZ29WanpQS29TTjkweDR6a00xcWUzRU5OMlJ4Tm5kck5YbXVNdGE5emdZVmZxZUpUeXI2MHhGZUgwVE1MWHBlaEZJVW1uQndmaU95bHhOandMZHdXaE9KLU4wWkI1bGJoWldPWjZFRWdjcDF3aVZYZ2F4MTE0LWx2S0d2Q2pHUzNDaUNHSk5kd2xCc0I5Y1VWel8zdVJESERhRG9N?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "14.12.2026",
+   "eff": {
+    "MRVL": "-",
+    "NVDA": "±"
+   },
+   "impact": "שבבי AI ותשתיות כמו MRVL ו-NVDA תלויים בהמשך השקעות ההון של ספקי הענן.",
+   "k": 2026121488,
+   "macro": "האטה אפשרית בהוצאות ההון של ספקי הענן מדאיגה את שוק ה-AI כולו.",
+   "src": "TIKR.com",
+   "sum": "אורח ב-CNBC מציין שהשקעות ההון ב-AI נתקלות בחיכוכים רבים, ושאנבידיה ממשיכה למכור לתוך הביקוש הזה. מניית מרוול נסחרה ב-148.86 דולר ועלתה ב-2.54%.",
+   "t": [
+    "MRVL",
+    "NVDA"
+   ],
+   "title": "השקעות ההון ב-AI נתקלות בהרבה מהחיכוכים שלהן, לפי אורח ב-CNBC",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbXVDbzc1T1dJMTZkOUQyZEdNU3FncDZFdEVRX0pyald2WlY3Z3dQVFpieVhzb3NJM2dHOEhEcTJyX1BKX2Qtb0xuTU9CaDRhOEphZmhSWFVfOHNNeTRSMm5SVlFhSndQcDJVWWhhR3A5bmhsb2c1WHpGYjdMc1VtYkNuMlZZMk9PaFoyS3lQbklvT1FiYm9Od2NUcnVEMEFHYUtMSmhuV0xwaTJ0dFVJb040MENsbElxNEo3T1ZR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMzNlWHF4aWhjbkZGX09SclUzRVV1QnV0RGtHV3pwNEtsRTBUT3F4TzVRRzNkbGNrS3VfeERRWnRwNUM3VlVCVnduWGs2eV9ueWdpSTRUU1AxZE1wTEpQZkpRbHFTQ1FvbVNQNEZ4b2tOOWpPMFZxX2JGTHVxSmcwd0N0YWZJMW9XWG1lazRFaFBKeEloR0dQR2kydjNjWERvN3Q4Zm5WU2llQ3dKSmY5dFpsQmk3Zk0?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "NBIS": "-",
-    "NVDA": "-"
+    "VRT": "-",
+    "CEG": "-",
+    "BE": "-",
+    "NVDA": "-",
+    "CRWV": "-"
    },
-   "impact": "נביוס (NBIS) וחברות ניאו-ענן נוספות חשופות לסיכוני מימון, ואנבידיה (NVDA) מושפעת מהחשש לביקוש מצד חברות אלה.",
-   "k": 2026121484,
-   "macro": "סיכוני המימון של חברות הניאו-ענן הופכים לנקודת תורפה בשרשרת הביקוש ל-GPU.",
+   "impact": "מניות תשתיות מרכזי נתונים כמו VRT, CEG, BE ו-NVDA מושפעות ישירות מהאטת הבנייה.",
+   "k": 2026121489,
+   "macro": "האטה בבניית מרכזי הנתונים עלולה להשפיע על צמיחת התמ״ג ועל תחזיות ההוצאה על AI.",
    "src": "Yahoo Finance",
-   "sum": "Evercore הורידה את יעד המחיר של אנבידיה ל-151 דולר, בשל עליית סיכוני המימון של חברות הניאו-ענן. מניית נביוס נסחרה בסביבות 84.29 דולר לאחר ירידה של 6.58%.",
+   "sum": "הכלכלן טורסטן סלוק צופה שבניית מרכזי הנתונים תאט בשנה הבאה. ניתן לראות את ההשפעה על מניות התשתית, למשל VRT שנסחרה ב-172.29 דולר ב-11.12.",
    "t": [
-    "NBIS",
-    "NVDA"
+    "VRT",
+    "CEG",
+    "BE",
+    "NVDA",
+    "CRWV"
    ],
-   "title": "Evercore מורידה את יעד המחיר של אנבידיה ל-151 דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaHgyMDhSdDdJWGlqSEVmd19Oa215OGhuZnVDRHlnY0tWSGVTSWYyN0wxZDNGRlYtQ0hkVUZXNHlUNXlhUGJ1cWI2NmpldzFvSzdOMUhfX3BoVnFzVFc0UGQyVmV1dms5TkxtQzBaaHBCc3c4dXk0NU9mWmZSRVNMT3JxdXYxYVVrSndQeVk4MzdDSXdyRmlOZThWRE04c0VJZkE?oc=5",
+   "title": "בניית מרכזי הנתונים צפויה להאט בשנה הבאה, לפי טורסטן סלוק",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVWdvZ3dCUzRuSGpyTHpZSEVtYXB4UVB0Zy13SUZzQzVhX1hvRmswWTNnLW1EdXdmSm1pYWNaSkhBX0wycDNTZ0plcm1wcnR4a2twejhnTmVpR0hXR25SdmlNcjRjUVU0QUNabG9oSVRsZlBvSU5yLVNVMmkwTkM0TnZzNm5pYXoxTFJVYUxLclh5VGpvOVE5Wnh3?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "AMZN": "±",
-    "GOOG": "±"
+    "SNDK": "+",
+    "MU": "+",
+    "000660": "+"
    },
-   "impact": "אנתרופיק (ANT) נמצאת במוקד הסיקור, וענקיות הענן שמשקיעות בה, כמו אמזון (AMZN) וגוגל (GOOG), נהנות מהעניין.",
-   "k": 2026121485,
-   "macro": "הסיקור האנליטי הרחב סביב אנתרופיק משקף את הביקוש הגבוה למניות AI לאחר ההנפקה.",
-   "src": "ביזפורטל",
-   "sum": "לפחות תשעה בנקים פתחו כיסוי של אנתרופיק בהמלצת קנייה. וול סטריט מציגה עמדה חיובית לגבי החברה לאחר ההנפקה.",
+   "impact": "סאנדיסק (SNDK) ומיקרון (MU) נהנות מהביקוש לזיכרון; אס-קיי הייניקס (000660) מושפעת מאותה מגמה.",
+   "k": 2026121490,
+   "macro": "הדינמיקה בשוק הזיכרון מתחזקת ומשפיעה על מחזור ההשקעות בתעשיית השבבים.",
+   "src": "TIKR.com",
+   "sum": "מנכ״ל סאנדיסק מציין כי זיכרון SLC NAND עשוי להניע עשרות אקסהבייט של ביקוש, וכי היצע הפלאש עשוי להתהדק. המניה נסחרה ב-85.59 דולר ב-11.12.",
    "t": [
-    "AMZN",
-    "GOOG"
+    "SNDK",
+    "MU",
+    "000660"
    ],
-   "title": "לפחות תשעה בנקים פתחו כיסוי באנתרופיק בהמלצת קנייה",
+   "title": "זיכרון SLC NAND עשוי להתחיל להניע אולי עשרות אקסהבייט של ביקוש, לפי מנכ״ל סאנדיסק",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdm8teGg1YXphVTZLREVtZ0g4bFZpWGowWldER282eGd6RG9VOVBiZ0t2U1lvLVJOZ1JXV0ZobW91a3dqYnc2WHN1eEpUUldKZFNPdTdsR012cE1GeFFlckZ0TllPc0F2ZmtlZkFfcHFPUjFWZng3RlRoekdndXRRcGhQaVBJRlZZMlk2bTMtbngxUnJOdU5CVUROWVFwSDJhMkJTQkxNckFqamdKdlJWQ3VGOXh6NEV4cDhWaG9vNWpicFZrLTRHNVlrWFNEd1BDZHdJVw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
+   "eff": {
+    "GOOG": "+",
+    "AMZN": "±",
+    "MSFT": "±"
+   },
+   "impact": "אלפאבית (GOOG) נהנית מההתחייבות הענקית; אמזון (AMZN) ומיקרוסופט (MSFT) מתחרות בשוק הענן.",
+   "k": 2026121491,
+   "macro": "הסכמי ענק עם חברות AI מחזקים את הקשר בין ספקי הענן לבין השקעות ההון בתחום.",
+   "src": "TIKR.com",
+   "sum": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בשירותי גוגל קלאוד. המניה של אלפאבית (GOOG) נסחרה ב-264.80 דולר וירדה ב-1.32% ב-11.12.",
+   "t": [
+    "GOOG",
+    "AMZN",
+    "MSFT"
+   ],
+   "title": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בגוגל קלאוד",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUkVzZnlFM3NOLW5sOTVTTGVJZlVuV1QwM3R3RnN0NlJpTXBQVzYwUWZHZjQyNjBpcW1RUEVsRUhvWWxGSjBwMHdTOEFXTjhzcEtWX2tEbUYxa2tXN3NmYThJUkdmMUpGLVpxSGZhaGlWeDlyNmtxZGFGb2s1eVV2aGhYamtWWWZ6OWRHS3VDSmh3TTFhYVBjd09YOV9RNXRaRENOaG95aFRsajhqazN5OW5RTGdXcFE5LTNyS21JSWlIbS04SXdUV3NWRQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "14.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "ANT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) תלויה בהצלחת OpenAI; אלפאבית (GOOG) ואנתרופיק (ANT) מתחרות במודלים.",
+   "k": 2026121492,
+   "macro": "התחרות במודלי השפה הגדולים ממשיכה לעצב את שוק תוכנת ה-AI.",
+   "src": "TIKR.com",
+   "sum": "סם אלטמן מציג את מודל GPT-6.3 Astra, ומדווחים כי מיקרוסופט זקוקה לו כדי להחזיר את ההכנסות של OpenAI לתנועה. המניה של מיקרוסופט נסחרה ב-439.91 דולר ב-11.12.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "ANT"
+   ],
+   "title": "סם אלטמן מציג את GPT-6.3 Astra; מיקרוסופט זקוקה לו כדי להחזיר את ההכנסות של OpenAI",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YdXlJOHZlM0NjdzRQQXg5RjBvZzQ0bVdiTW95RS0zV1N3M05kbUJOZ29sUF8wM281SHdYcGFCVGhmUVVkTkh5QWVxSWRSaUp6SzBLUUZzQkI0RWR0dno2dGxHOGxuNlpOeC1EVGtnMFM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVTI4QzNlVklKbnpfTklUenowbWNIUm9ycXhEZlZuZFdzelAzUlhVTWtzNG5hY3lYNEJpdE5DbXNzYzZCYXhWVS0yQzdZOE1PVGlPMlJUZFJNdXkwSXhZbUpzYTV0VVE4VzdHd0ZMaFZRUW55QWpycEJtaGVsdEwxQ0xIQnAwbTJZR2ZGLU1lbWkzUlBmRXdPX2EtQ25MWWZ0czduSXJwbUtxcXhnNGRxb29PTEJCbnVzMldNZTVqUU9ITThkNEE?oc=5",
    "auto": true
   }
  ]
