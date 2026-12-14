@@ -3542,3 +3542,51 @@ def test_trailing_sign_fixed_not_rejected():
     assert not B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": -4.28}}))
     assert any("סימן" in e for e in B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": 4.28}})))
     assert B.fix_signs_obj({"p": ["נקודה 4.28%-"]}) == {"p": ["נקודה ‎−4.28%"]}
+
+
+class TestConsistency(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        cls.c = load_module("consistency")
+
+    def test_price(self):
+        val = {"items": {"A": {"price": 101.0}, "B": {"price": 50.0, "pxDate": "01.12.2026"}}}
+        st = {"tickers": {"A": {"px": {"last": 100.0}, "pxDate": "14.12.2026"}, "B": {"px": {"last": 50.0}, "pxDate": "14.12.2026"}}}
+        crit, _ = self.c.price_check(val, st, {})
+        self.assertEqual(len(crit), 2)
+
+    def test_debt(self):
+        d = {"tickers": {"A": {"asof": "2024-01-01", "cur": "ILS", "d": {"total": 5, "cover": -1, "eff_rate": 30}}}}
+        crit, low = self.c.debt_check(d, dt.date(2026, 12, 14))
+        self.assertEqual(len(crit), 3)
+        self.assertEqual(len(low), 1)
+
+    def test_regional(self):
+        r = {"countries": {"x": [{"sym": "A", "dy": 0.3, "roe": 0.9, "upside": -0.8}, {"sym": "B", "dy": 0.03, "roe": 0.1, "upside": 0.1}]}}
+        self.assertEqual(len(self.c.regional_check(r)[0]), 3)
+
+    def test_valuation(self):
+        v = {"items": {"A": {"fair": 300, "price": 100, "score": {"rating": "אטרקטיבית"}}, "B": {"fair": 300, "price": 100, "score": {"rating": "הוגנת"}}}}
+        rs = {"tickers": {"A": {"ratings": {"sb": 1, "b": 1, "h": 0, "s": 0, "ss": 0, "n": 5}}}}
+        h = {"rows": [["Goldman Sachs (John)"], ["goldman sachs"]]}
+        crit, low = self.c.valuation_check(v, rs, h)
+        self.assertEqual(len(crit), 1)
+        self.assertEqual(len(low), 2)
+
+    def test_text_and_json(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "content/site").mkdir(parents=True)
+            (root / "data").mkdir()
+            (root / "content/site/x.json").write_text(json.dumps({"a": "המדד ירד 1.07%- היום", "b": "הערך הוא NaN כאן בעברית", "c": "מניית אנבידיהNvdaX עלתה"}, ensure_ascii=False), encoding="utf-8")
+            (root / "data/bad.json").write_text('{"v": NaN}')
+            (root / "data/ok.json").write_text('{"v": 1}')
+            r = self.c.text_check(root)
+            self.assertEqual(len(r["סימן אחרי מספר"]), 1)
+            self.assertEqual(len(r["NaN/undefined בטקסט"]), 1)
+            self.assertEqual(len(r["לטינית בתוך עברית"]), 1)
+            self.assertEqual(len(self.c.json_validity(root)), 1)
+            c, _ = self.c.run(root)
+            self.assertTrue(any("JSON" in x for x in c))

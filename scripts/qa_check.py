@@ -244,6 +244,18 @@ try:
 except Exception as e:  # noqa: BLE001
     low(f"בדיקת קרדיטים נכשלה: {e}")
 
+# בדיקות עקביות (scripts/consistency.py): מחיר, חוב, אזורי, שווי, היגיינת טקסט, JSON תקין
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import consistency
+    _c, _l = consistency.run(ROOT, now)
+    for x in _c:
+        crit(x)
+    for x in _l:
+        low(x)
+except Exception as e:  # noqa: BLE001
+    low(f"בדיקות עקביות נכשלו: {e}")
+
 issues = [f"חשוב: {x}" for x in critical] + [f"משני: {x}" for x in minor]
 rep = {"generated": now.isoformat(timespec="minutes"), "ok": not critical, "critical": critical, "minor": minor, "issues": issues, "info": info, "freshness": fr}
 (ROOT / "data/health.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
