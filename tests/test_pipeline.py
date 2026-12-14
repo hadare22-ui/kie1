@@ -1721,6 +1721,24 @@ class PortfolioOverviewTest(unittest.TestCase):
         self.assertNotIn("idx", o2["vol"])
 
 
+
+class BundleTests(unittest.TestCase):
+    """חבילות התוכן ל-dist: אותו תוכן כמו הקבצים הבודדים, לפי המניפסט."""
+
+    def test_bundles_match_files(self):
+        mb = load_module("make_bundles")
+        with tempfile.TemporaryDirectory() as td:
+            out = pathlib.Path(td)
+            files = mb.build_bundles(ROOT / "content", out)
+            self.assertEqual(len(files), 6)
+            man = json.loads((ROOT / "content/manifest.json").read_text(encoding="utf-8"))
+            for c in mb.COLLECTIONS:
+                b = json.loads((out / (c.replace("_", "-") + ".bundle.json")).read_text(encoding="utf-8"))
+                self.assertEqual(list(b), man.get(c, []))
+                for i in man.get(c, [])[:3]:
+                    src = json.loads((ROOT / "content" / c.replace("_", "-") / (i + ".json")).read_text(encoding="utf-8"))
+                    self.assertEqual(b[i], src)
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -2144,8 +2144,10 @@ async function loadFromFiles() {
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
   return Promise.all(['site', 'companies', 'stocks', 'news', 'il', 'il_stocks'].map(async function (c) {
-    var docs = await Promise.all((man[c] || []).map(async function (id) {
-      var d = await (await fetch(base + c.replace('_', '-') + '/' + id + '.json', { cache: 'no-store' })).json();
+    var ids = man[c] || [], B = null;
+    try { var rb = await fetch(base + c.replace('_', '-') + '.bundle.json', { cache: 'no-store' }); if (rb.ok) B = await rb.json(); } catch (e) { B = null; } /* חבילה אחת לאוסף (נבנית ל-dist); אם חסרה — קובץ לכל מסמך */
+    var docs = await Promise.all(ids.map(async function (id) {
+      var d = (B && B[id] !== undefined) ? B[id] : await (await fetch(base + c.replace('_', '-') + '/' + id + '.json', { cache: 'no-store' })).json();
       if (c === 'stocks') { overlayStock(id, d, market[0]); overlayResearch(id, d, market[2]); }
       if (c === 'companies') overlayCompany(id, d, market[2]);
       if (c === 'site' && id === 'bonds') overlayBonds(d, market[1]);

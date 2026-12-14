@@ -10,5 +10,6 @@ cp -r site/app dist/app
 cp site/og.png dist/og.png
 cp -r content dist/content
 cp -r data dist/data
+python3 scripts/make_bundles.py dist
 find dist -name .gitkeep -delete
 echo "dist/ נבנה: $(find dist -type f | wc -l) קבצים"
