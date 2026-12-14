@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "14.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "+"
+ },
+ "impact": "בלום אנרג׳י (BE) מושפעת ישירות מהפוטנציאל העסקי; קונסטליישן אנרג׳י (CEG) ו-ורטיב (VRT) חשופות לשוק האנרגיה למרכזי נתונים.",
+ "k": 2026121460,
+ "macro": "הביקוש לאנרגיה נקייה ויציבה למרכזי נתונים של AI הופך לנושא מרכזי בתעשייה, אם כי ההערכות על הרווחיות עדיין כרוכות בהנחות רבות.",
+ "src": "Yahoo Finance",
+ "sum": "תוכנית אנרגיה של 4.3 גיגה-וואט עם ספייסX עשויה להיות שווה כ-14 מיליארד דולר, יותר פי 3 מההכנסות של בלום אנרג׳י ב-2026 לפי ההערכה המוצגת. מניית בלום נסחרה ב-175.94 דולר לאחר ירידה של 2.42% במסחר האחרון.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "תוכנית 4.3 גיגה-וואט של ספייסX עם בלום אנרג׳י",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRFVhYlhQQl9FYWV0SzBvd05PdkFQNjNkTlNCeDFFa1lXM01ZcWh2YjZ0WW5HUmJjZjFtWTY3c0VrMmMyMEY4UEFrS21JazE4bTllZlNxWHVNaTRJOE9hOVNvbXpzVjNlRGYyUEtMX1hENi1jckZnYkswTi1acXFaVmlPNmVsRWxRYVZuRFFNUWpQaXdEWlE?oc=5",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) — חשיפה לתדמית התשתיות שלה ולשאלת האמינות של שירותי הענן וה-Azure בקרב לקוחות ארגוניים.",
+ "k": 2026121456,
+ "macro": "האירוע מדגיש את התלות הגוברת של תעופה, בנקאות ושירותים ציבוריים בספקי ענן מרכזיים, ואת הסיכון התפעולי הנלווה לכך.",
+ "src": "Reuters",
+ "sum": "תקלה גלובלית בשירותי מיקרוסופט הובילה את חברת התעופה IndiGo בהודו לבטל למעלה מ-230 טיסות ולעכב כ-870 נוספות. המניה נמצאת בירידה במסחר בעקבות האירוע, לפי דיווח Investing.com.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "תקלת שירות במיקרוסופט גורמת לביטול עשרות טיסות של IndiGo בהודו",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaXJhT0FDcFFwTU55NjFXbndhYnRQTWpCUnhhYnY2WkVWdDRFUHNWS0dqZWNBZDJOLVZhODVqZDgwcHRnWklEZ0ZudEhJTDJQdFdRSzlkZEcyXzJLZ2FyNXVyNF93dDlSTnhnd2wxYjltZHRZZkhHMkVNanlQUmVDbVFjY1JueE1JYVFHTmZrOGY2UWFFMWRlSGYwVHhZeVZ3Mzhxb1pFWXdiTC1rRTg2Skt2bWU?oc=5",
+ "auto": true
+}
