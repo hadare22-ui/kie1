@@ -119,6 +119,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: python3 scripts/run_step.py "סיכומים שבועיים" -- python3 scripts/company_weekly.py
+      - name: Earnings summary (SEC 8-K Item 2.02, last 3 days, cached by accession) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: python3 scripts/run_step.py "סיכום הדוח" -- python3 scripts/earnings_summary.py
       # עמודי רקע (שלב 5): vars.AUTO_PAGES — draft (ברירת מחדל, רק data/pages_draft.json) או live.
       - name: Background pages (regions, sectors, bonds, macro, calendar, reports) — non-blocking
         env:

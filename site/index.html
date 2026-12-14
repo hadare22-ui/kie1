@@ -139,6 +139,7 @@ td.num,th.num{text-align:left}
 .vh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sc-txt{grid-column:1/-1;margin:0}.sc-chip{margin-inline-start:6px;font-size:.7rem;padding:1px 8px;vertical-align:middle}
 @media(max-width:600px){.sc-card{grid-template-columns:1fr}.sc-big{display:flex;gap:10px;align-items:baseline;justify-content:center}}
 .note{font-size:.84rem;color:var(--muted)}
+.esum ul{margin:.3rem 0;padding-inline-start:1.2rem}.esum li{margin:.25rem 0;overflow-wrap:anywhere}
 .reg-ul{list-style:none;padding:0;margin:0}.reg-ul li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
 .callout{border:1px solid rgba(63,224,255,.3);background:var(--acc-soft);padding:12px 14px;border-radius:10px;color:#D3DEEE}
 .callout.warn{border-color:rgba(255,184,77,.35);background:var(--warn-soft)}
@@ -2136,9 +2137,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json'), opt('debt.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json'), opt('debt.json'), opt('earnings_summaries.json')]);
   window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.DEBT = market[24] || null; window.EARN = (market[18] && market[18].tickers) || {};
+  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.DEBT = market[24] || null; window.EARN = (market[18] && market[18].tickers) || {}; window.ESUM = (market[25] && market[25].items) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];
@@ -2233,6 +2234,11 @@ function autoMarket(c) {
     out.push('<h3>דוחות מול ציפיות</h3><div class="tbl-wrap"><table><thead><tr><th>רבעון</th><th>הכנסות ($)</th><th>שנה-לשנה</th><th>רווח למניה מדולל</th><th>שנה-לשנה</th><th>צפי</th><th>רווח מותאם</th><th>הפתעה</th></tr></thead><tbody>' + EQ.map(function (r) {
       return '<tr><td>' + QM(r.q) + '</td><td>' + (okN(r.rev) ? RV(r.rev) : '') + '</td><td>' + PC(r.rev_yoy) + '</td><td>' + (okN(r.eps) ? F(r.eps) : '') + '</td><td>' + PC(r.eps_yoy) + '</td><td>' + (okN(r.eps_est) ? F(r.eps_est) : '') + '</td><td>' + (okN(r.eps_adj) ? F(r.eps_adj) : '') + '</td><td>' + PC(r.eps_surprise) + '</td></tr>';
     }).join('') + '</tbody></table></div><p class="note">(דוחות XBRL ל-SEC; צפי האנליסטים: יאהו פייננס)</p>');
+  }
+  var ES = Object.keys(window.ESUM || {}).map(function (k) { return window.ESUM[k]; }).filter(function (e) { return e && e.t === t && e.bullets && e.bullets.length; }).sort(function (x, y) { return (y.filed || '') < (x.filed || '') ? -1 : 1; })[0];
+  if (ES) {
+    var eq = ES.quarter && /^\d{4}-\d\d/.test(ES.quarter) ? ' · רבעון ' + ES.quarter.slice(5, 7) + '/' + ES.quarter.slice(2, 4) : '';
+    out.push('<h3>סיכום הדוח האחרון</h3><div class="esum"><p class="note">' + esc(ES.date || '') + eq + '</p><ul>' + ES.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + (/^https:\/\/www\.sec\.gov\//.test(ES.url || '') ? '<p class="note"><a href="' + esc(ES.url) + '" target="_blank" rel="noopener">ההודעה הרשמית לעיתונות (SEC)</a></p>' : '') + '</div>');
   }
   var WK = window.CO_WEEK || {}, wt = (WK.texts || {})[t];
   if (wt) out.unshift('<h3>השבוע ב' + c.he + '</h3><p>' + esc(wt) + ' <span class="note">(סיכום שבועי, ' + esc((WK.date || '').slice(0, 5)) + ')</span></p>');
