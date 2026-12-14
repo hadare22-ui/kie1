@@ -3368,3 +3368,52 @@ def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
     assert rc.apply_hide(it) is None and it["fair"] == 150.0
     k = _rg_raw(priceToBook=None, financialCurrency="JPY"); k["bv"] = [("2025-12-31", 50.0)]
     assert rc.build_item(e, k, 0.026)["pb"] == 2.0  # אין P/B מיאהו (קוריאה) — מחיר ÷ הון למניה
+
+
+# ---- תיקון טקסט משובש (garble.py): מוחקים משפט, לא פוסלים טקסט שלם
+def test_garble_detection_positives_and_negatives():
+    g = load_module("garble")
+    for t in ["בהתאmaplusך", "אנתropיק לוקחת", "לip-Bu Tan", "עבורCoreWeave", "הפed", "שלום worldב"]:
+        assert g.has(t), t
+    for t in ["לTSMC", "ב-iPhone", "לiPhone", "S&P 500", "מניית Apple עלתה", "ETF", "https://example.com/aב", "בNvidia", "ה-AI", "5x"]:
+        assert not g.has(t), t
+
+
+def test_garble_sentence_scrub_and_html():
+    g = load_module("garble")
+    g.drain()
+    t = "<p>משפט תקין אחד כאן. משפט בהתאmaplusך רע. עוד משפט תקין.</p><p>רעmaplusך בלבד</p><p><b>כותרת</b> תקינה.</p>"
+    out = g.scrub_text(t, "bonds.takeaways")
+    assert "maplus" not in out and "משפט תקין אחד כאן. עוד משפט תקין." in out and "<p></p>" not in out and "כותרת" in out
+    r = g.drain()
+    assert r and r[0]["where"] == "bonds.takeaways" and r[0]["token"] == "maplus"
+    assert g.scrub_text("כותרתmaplusךם") == ""  # אין משפט תקין — ריק
+    assert g.scrub_text("טקסט נקי") == "טקסט נקי"
+    assert g.scrub_obj({"a": ["x. בהתאmaplusך.", "תקין"], "n": 5})["a"] == ["x.", "תקין"]
+
+
+def test_garble_parse_json_and_pages_fallback_to_previous():
+    ab = load_module("auto_brief")
+    out = ab.parse_json('{"headline": "כותרת תקינה", "points": [["נקודה", "מקור (א)"]], "x": "טוב. רע בהתאmaplusך. סוף."}')
+    assert out["x"] == "טוב. סוף." and out["headline"] == "כותרת תקינה"
+    ap = load_module("auto_pages")
+    ap.KEY = "k"
+    long_ok = "<p>" + "משפט תקין בעברית על השוק. " * 6 + "</p>"
+    # טקסט עם משפט משובש אחד: המשפט נמחק, הטקסט מתפרסם (לא נפסל)
+    ap.ask = lambda *a, **k: {"content": [{"type": "text", "text": long_ok.replace("</p>", " משפט בהתאmaplusך. </p>")}]}
+    res = ap.write("bonds.takeaways", "x", {"a": 1})
+    assert res and "maplus" not in res
+    # טקסט שכולו משובש: מתקצר מתחת למינימום → נדחה → None (נשאר הטקסט הקודם בעמוד)
+    ap.ask = lambda *a, **k: {"content": [{"type": "text", "text": "<p>בהתאmaplusך. עוד rעbד.</p>"}]}
+    assert ap.write("bonds.takeaways", "x", {"a": 1}) is None
+
+
+def test_garble_news_cache_scrubbed_and_company_weekly():
+    na = load_module("news_ai")
+    na.load = lambda p, d=None: {"1": {"he": "אנתropיק לוקחת", "why": "סיבה תקינה."}, "2": {"he": "כותרת", "why": "טוב. רעבהתאmaplusך."}}
+    c = na.load_cache()
+    assert c["1"]["he"] == "" and c["1"]["why"] == "" and c["2"]["why"] == "טוב." and c["2"]["he"] == "כותרת"
+    cw = load_module("company_weekly")
+    cw.ask = lambda *a, **k: {"content": [{"type": "text", "text": "סיכום שבועי תקין של החברה במהלך השבוע האחרון בבורסה. עוד משפט תקין ארוך שמתאר את הפעילות. משפט בהתאmaplusך. סוף טוב."}]}
+    t, text, err = cw.write_one("AAA", {"a": 1}, "k", "m")
+    assert text and "maplus" not in text and not err

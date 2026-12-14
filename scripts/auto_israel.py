@@ -447,7 +447,7 @@ def main(argv=None):
         print("סקירת ישראל: אין מפתח — לא נכתב דבר")
         return 0
     write("data/israel_review.json" if a.mode == "live" else "data/israel_review_draft.json", res)
-    print(json.dumps({"source": log["source"], "attempts": [x["errors"] for x in log["attempts"]]}, ensure_ascii=False))
+    print(json.dumps({"source": log["source"], "attempts": [x["errors"] for x in log["attempts"]], "garble_repairs": B.garble.drain()}, ensure_ascii=False))
     return 0
 
 

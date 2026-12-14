@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import api_credit  # noqa: E402
+import garble  # noqa: E402
 IL = ZoneInfo("Asia/Jerusalem")
 DAYS = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
 IDX_HE = {
@@ -310,6 +311,11 @@ def _note_success():
 
 
 def parse_json(text):
+    """JSON מתשובת המודל + מחיקת משפטים משובשים (אותיות לטיניות בתוך מילה עברית) — ראו garble.py."""
+    return garble.scrub_obj(_parse_json(text), "model")
+
+
+def _parse_json(text):
     """JSON מתוך תשובת המודל; מתקן מירכאות בקיצורים עבריים (מנכ"ל → מנכ״ל) ששוברות את הפורמט."""
     m = re.search(r"[\[{][\s\S]*[\]}]", text)
     if not m:
@@ -701,7 +707,7 @@ def main():
 
     draft = {"log": log, "brief": brief, "MARKET_NOTE": note, "statusNote": status}
     (ROOT / "data/brief_draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({"source": log["source"], "attempts": log["attempts"]}, ensure_ascii=False))
+    print(json.dumps({"source": log["source"], "attempts": log["attempts"], "garble_repairs": garble.drain()}, ensure_ascii=False))
 
     if a.mode == "live" and _CREDIT["out"]:
         print("live: נגמרו הקרדיטים — התדריך הקודם נשאר")
