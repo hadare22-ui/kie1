@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "CRWV ו-NBIS מושפעות ישירות מההקלה בחשש המימון של חברות הניאו-ענן.",
+ "k": 2026121517,
+ "macro": "מאז אזהרות אנבידיה מעיכובים במימון, שוק הניאו-ענן רגיש במיוחד לתנאי האשראי.",
+ "src": "TIKR.com",
+ "sum": "CoreWeave סגרה מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר, מה שהפחית חששות לגבי מימון חברות הניאו-ענן. נביוס עלתה ב-5.80% ביום האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "הלוואת ״השקעה-דרג״ של CoreWeave בסך 4.3 מיליארד דולר מפחיתה חששות מימון בניאו-ענן",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU3NNY1dnY21zX1pkcllCWlN3aDdhdzJkYmZlSFI5S1g1YjcwNGRzMnVJUnJBaXJ2Vi1XSGVvYTM3WUgtb0NEYWtxZEVKX1dhd2MwVzZYY21HazJkMTJWQmxteTZISWRfZG5Lck0zM180YUJxaGZrX29uMXlEYUZ0WWlJdG5Lc0NQOWwxM2w0MFV6YW5sNDk1V0Ftb2diSVVuM2dha2pFdVc5bHhMN0lIaXQwRENaUkN4SWJJ?oc=5",
+ "auto": true
+}

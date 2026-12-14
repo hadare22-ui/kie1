@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T18:24+02:00",
+  "generated": "2026-12-14T22:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3412,
+    "input_tokens": 3302,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4492,
+    "output_tokens": 4637,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3224,
+    "input_tokens": 2995,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4191,
+    "output_tokens": 4197,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1484,
+    "input_tokens": 2273,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1926,
+    "output_tokens": 3137,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24750,
+    "input_tokens": 530,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2386,
+    "output_tokens": 185,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24700,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2465,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,20 +85,18 @@
    }
   ],
   "errors": [
-   "main item rejected: ברודקום היא המנצחת האמיתית מהתחייבות אנתרופיק לגוגל קלאוד ['121.3']",
-   "main item rejected: סנדיסק: לקוחות שמבטלים חוזים משלמים קנס, ורצפות מחירים מאפשר ['80', '80']",
-   "main item rejected: מרוול יורדת ב-8% לפני העלאת התחזית, בזמן שברודקום רוכבת על ר ['125']"
+   "main item rejected: ברודקום נהנית מהתחייבות אנתרופיק של 121 מיליארד דולר לגוגל ק ['121.3']"
   ],
-  "rejected": 1,
-  "items_collected": 362,
-  "items": 302,
+  "rejected": 0,
+  "items_collected": 354,
+  "items": 301,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
-   "FIBI": 4,
+   "FIBI": 3,
    "HARL": 1,
    "PHOE": 1,
    "CLIS": 6,
@@ -96,76 +110,103 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
-   "replaced": 4,
+   "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "מדדים",
    "d": "14.12.2026",
    "eff": {
-    "AMZN": "+",
-    "ANT": "±"
+    "CRWV": "-",
+    "NBIS": "+"
    },
-   "impact": "אמזון (AMZN) נהנית מהתחזית החיובית לרווחי AWS; אנתרופיק (ANT) רלוונטית כלקוחה מרכזית של הענן.",
-   "k": 2026121513,
-   "macro": "מרוץ ה-AI מעביר את מרכז הכובד הרווחי אל ספקי הענן הגדולים.",
+   "impact": "CRWV נפגעת מההודעה על הגריעה מהמדד, בעוד ש-NBIS נשארת הניאו-ענן היחידה במדד ונהנית מכך.",
+   "k": 2026121516,
+   "macro": "שינויי הרכב במדד הנאסד״ק-100 מעידים על חלוקה מחודשת של משקלם של שמות ה-AI והענן בשוק.",
    "src": "Yahoo Finance",
-   "sum": "לפי גולדמן סאקס, הרווחים של AWS יגיעו לכ-126 מיליארד דולר עד 2028, מתוכם כ-41 מיליארד דולר מפעילות AI. מניית אמזון עלתה ב-1.30% ביום האחרון.",
+   "sum": "על פי הדיווח, מניות אנתרופיק, GM והילטון צפויות להצטרף למדד נאסד״ק-100 בשבוע הבא, ואילו CoreWeave צפויה להיגרע ממנו. מניית CoreWeave עלתה ב-7.41% ביום המסחר האחרון.",
    "t": [
-    "AMZN",
-    "ANT"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "גולדמן סאקס צופה ש-AWS תרוויח כ-126 מיליארד דולר עד 2028",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQajRFNDBsd1JyVkg4SFZ5SndJNzI4QUs1U1dsSkFPWHVLdEd5UTVESFBtUHE4dU4zVlhaWExSdjAtRHNFbmVMZG9ENkpIY1ZQTVRDdF9Sak95UTA1Y2kySW15RFFVSUNydTh3QWNEZHpoSXFtTnVaSjlZb2hPdTFvbld2WWtyaWx5U1IwODhHZU8xaTl0OGFLcA?oc=5",
+   "title": "אנתרופיק, GM והילטון יצטרפו למדד נאסד״ק-100; CoreWeave תוסר ממנו",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQN3FUQmd5S3prTXd3ZjhXYzFsRmZTdDQ3TXlaXzJKVHp5ZzdrS3o2aW52Uzl4cEFUbVowdEZlRjN1MC0wLV9NZDRsNnB2R3JSQ1pxV1F5QXlOUUhFY29fYU9ObGRYTXFiZ0xUeDRXN293eXJhM2tEUTNIUEhmM1dSSUFYbXo5MTdldFlmcW80ZmJfeWFNR0g2VGljWXhGckNXbkJsbU9WZDN5VEZUNExJa1hSdm5NLWVJakRBMm9qcWR0WmlZR3FMVWdxZmhMOUV1cHZnV0pidllhQlZmYWUyMzN3c1V2R1hiVDRzYw?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "GOOG": "±"
+    "CRWV": "+",
+    "NBIS": "+"
    },
-   "impact": "אלפבית (GOOG) משלמת כדי לזכות בשוק הפיתוח; הדבר עשוי לפגוע בשולי הרווח בטווח הקצר אך לחזק את מעמדה.",
-   "k": 2026121514,
-   "macro": "מלחמת המחירים בתחום מודלי ה-AI מתחממת, ושחקנים גדולים מוכנים לספוג הפסדים כדי לזכות בנתח שוק.",
-   "src": "Yahoo Finance",
-   "sum": "לפי SemiAnalysis, תוכנית של 199.99 דולר בחודש של גוגל מספקת למשתמשים שימוש בכ-10,400 דולר של Gemini בתוך Antigravity, מה שמעיד על תמחור אגרסיבי בתחום הקוד.",
+   "impact": "CRWV ו-NBIS מושפעות ישירות מההקלה בחשש המימון של חברות הניאו-ענן.",
+   "k": 2026121517,
+   "macro": "מאז אזהרות אנבידיה מעיכובים במימון, שוק הניאו-ענן רגיש במיוחד לתנאי האשראי.",
+   "src": "TIKR.com",
+   "sum": "CoreWeave סגרה מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר, מה שהפחית חששות לגבי מימון חברות הניאו-ענן. נביוס עלתה ב-5.80% ביום האחרון.",
    "t": [
-    "GOOG"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "תוכנית של גוגל רוכשת כ-10,400 דולר של Gemini בחודש ב-Antigravity",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOX2RPUUJZdVpsSnVPZF81MDRmNHdvRGZ1SU1DMXp0aE5kdERFVl9aeG8yaFh3M0lPSzF3RE9zMEZGazFpOHZLdHBpTHhQXy1wOV9QUHRLaXdQXzI2LUtBakU2MFNLVm4xMHk5UHREQXg5QUIxY3ZYMks4WlFEbkU5Q1BUQk1FRjdSaV9yR3E5WGY?oc=5",
+   "title": "הלוואת ״השקעה-דרג״ של CoreWeave בסך 4.3 מיליארד דולר מפחיתה חששות מימון בניאו-ענן",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU3NNY1dnY21zX1pkcllCWlN3aDdhdzJkYmZlSFI5S1g1YjcwNGRzMnVJUnJBaXJ2Vi1XSGVvYTM3WUgtb0NEYWtxZEVKX1dhd2MwVzZYY21HazJkMTJWQmxteTZISWRfZG5Lck0zM180YUJxaGZrX29uMXlEYUZ0WWlJdG5Lc0NQOWwxM2w0MFV6YW5sNDk1V0Ftb2diSVVuM2dha2pFdVc5bHhMN0lIaXQwRENaUkN4SWJJ?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "SKHY": "±",
-    "MU": "±"
+    "MU": "+",
+    "SNDK": "+",
+    "NVDA": "-"
    },
-   "impact": "SK Hynix (SKHY) והמשקיעים בזיכרון מושפעים מהמצוקה בשוק הקוריאני; ירידה חדה בשוק המקומי עשויה לשקף חששות מהשפעת מחזור הזיכרון.",
-   "k": 2026121515,
-   "macro": "שוקי השבבים האסייתיים סופגים לחצים משמעותיים, בעוד הממשלות מנסות לייצב את הביטחון במשקיעים.",
-   "src": "Yahoo Finance",
-   "sum": "מדד קוספי הקוריאני ירד בכ-44% משיאו, ונשיא המדינה לי פונה למשקיעים בקריאה לרכישה ב-CNBC. מניית SK Hynix עלתה ב-2.02% ביום האחרון.",
+   "impact": "MU ו-SNDK נהנות מהגדלת נתח הזיכרון, בעוד שאנבידיה עשויה לאבד נתח מהוצאות ההון.",
+   "k": 2026121518,
+   "macro": "מבנה הוצאות ההון של ספקי הענן מתחלף לכיוון רכיבי זיכרון, מה שמשנה את חלוקת הרווחים בשרשרת ה-AI.",
+   "src": "TIKR.com",
+   "sum": "לפי דלויט, נתח הזיכרון בהוצאות ההון של ספקי הענן צפוי לעלות ל-36% לעומת כ-30% כיום. מיקרון עלתה ב-5.60% ביום האחרון.",
    "t": [
-    "SKHY",
-    "MU"
+    "MU",
+    "SNDK",
+    "NVDA"
    ],
-   "title": "מדד קוספי ירד ב-44%, ונשיא דרום קוריאה קורא לקנות את השוק",
+   "title": "דלויט צופה שזיכרון יתפוס 36% מהוצאות ההון של ספקי הענן",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQcnZMY1FYVlNzUmpvUEV1aDdZWG93eno4TC03bWd2bFZlcmdiVmVRbEJFWDBqZGE1Nl9ReXNReHRSU1c0YlpBYTBxNVBjQXhnZ0hmelR1akZuLWMtVzBncFgtUktDYzBET2IxZDRJR28ycHlxaFpSdm84b0RvQW1GMG5wcnllZlZMYm03TjNCYkFuX1RxNl9teHlybkc1azVtbVF0NDJ6R3h4TGoxOV8tTWVsMnBzSXpTZUwzbm5oVFRtOFBtMF9tXzg1elBja05EZ3RMV21WeHNPeTlRSVRjMnA0X2tYS2hxWjNfa2VZTWw2c0p4LTd5NVgzYTgxamJHTlhmLWw0S3I?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "14.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "AMZN": "-",
+    "ANT": "±"
+   },
+   "impact": "MSFT ו-AMZN עשויות להיפגע אם המחשוב המתקדם יועבר לגופים ציבוריים, ו-ANT תושפע מאותו שינוי במבנה השוק.",
+   "k": 2026121519,
+   "macro": "הדיון הציבורי על אחריות ובקרה על מודלי AI מתחזק, והוא עשוי להשפיע על מבנה השוק בטווח הארוך.",
+   "src": "TIKR.com",
+   "sum": "נשיא מיקרוסופט, ברד סמית, העלה את ההצעה להעביר את מחשוב הקצה של הבינה המלאכותית למעבדה לאומית במקום לספקי ענן מסחריים. מניית מיקרוסופט ירדה ב-0.21% ביום האחרון.",
+   "t": [
+    "MSFT",
+    "AMZN",
+    "ANT"
+   ],
+   "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״ במקום למיקרוסופט או AWS",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOHl0TkJpM01WOW5KSkdZRjZtMlVvUExFaDZRTkFSc3ZscmRJeGxMcjVGbUZmSk9jSEE5SWtlZjRCdmZuaG5oZnhrVExKdWxTSTZ2dThLUjcyZE9VTThxLUhqUmU5OVB6Z29ZWHQ3bl9GeksyOTMwX1V3ZlBiWG1mMnNHVTN0UGVTN000Vjd6VUMzQ0J4dzkxMEVPN21Cdw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNc3N1Nks4eld1bGx2bTczZEF2VjNFanJldHhrZzhvdGo0QUlhZXNoU0JwVk9Pekhhd0xXOXg5cGF3QUFRSmVhRmR4Zzl4U2FYOWtkeF94bG1SaXNoY3hTU25ObFZiTk04OG9uMEZBbDVEUnhJcXJQWUx0MEZJMTdGYmVQb3labENuWFVzQlhCVG5KVXg3UFBvUUI5ZUxiY21KUDNTWUZDcUtWNzNxS01rYWpYZlo?oc=5",
    "auto": true
   }
  ]

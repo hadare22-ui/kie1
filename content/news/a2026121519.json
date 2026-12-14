@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "AMZN": "-",
+  "ANT": "±"
+ },
+ "impact": "MSFT ו-AMZN עשויות להיפגע אם המחשוב המתקדם יועבר לגופים ציבוריים, ו-ANT תושפע מאותו שינוי במבנה השוק.",
+ "k": 2026121519,
+ "macro": "הדיון הציבורי על אחריות ובקרה על מודלי AI מתחזק, והוא עשוי להשפיע על מבנה השוק בטווח הארוך.",
+ "src": "TIKR.com",
+ "sum": "נשיא מיקרוסופט, ברד סמית, העלה את ההצעה להעביר את מחשוב הקצה של הבינה המלאכותית למעבדה לאומית במקום לספקי ענן מסחריים. מניית מיקרוסופט ירדה ב-0.21% ביום האחרון.",
+ "t": [
+  "MSFT",
+  "AMZN",
+  "ANT"
+ ],
+ "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״ במקום למיקרוסופט או AWS",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNc3N1Nks4eld1bGx2bTczZEF2VjNFanJldHhrZzhvdGo0QUlhZXNoU0JwVk9Pekhhd0xXOXg5cGF3QUFRSmVhRmR4Zzl4U2FYOWtkeF94bG1SaXNoY3hTU25ObFZiTk04OG9uMEZBbDVEUnhJcXJQWUx0MEZJMTdGYmVQb3labENuWFVzQlhCVG5KVXg3UFBvUUI5ZUxiY21KUDNTWUZDcUtWNzNxS01rYWpYZlo?oc=5",
+ "auto": true
+}
