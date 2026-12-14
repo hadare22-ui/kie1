@@ -1,5 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>F4U · Finance for You</title>
+<meta name="description" content="ניתוחים מעודכנים של מניות: שווי הוגן, דירוג ופוטנציאל — F4U">
+<meta property="og:type" content="website"><meta property="og:site_name" content="F4U"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="F4U · Finance for You"><meta property="og:description" content="ניתוחים מעודכנים של מניות: שווי הוגן, דירוג ופוטנציאל">
+<meta property="og:image" content="https://kie1.pages.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="F4U · Finance for You"><meta name="twitter:image" content="https://kie1.pages.dev/og.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101A2B">
 <link rel="icon" type="image/png" sizes="32x32" href="app/f4u-favicon-32.png">
@@ -522,7 +527,7 @@ function fmt(v) { if (v >= 100) return Math.round(v).toLocaleString('en-US'); if
 function links(c) {
   var t = c.t, tl = t.toLowerCase();
   var L = [['טריידינגוויו','https://www.tradingview.com/symbols/' + (c.tv || ('NASDAQ-' + t)) + '/'],['סטוק-אנליסיס','https://stockanalysis.com/stocks/' + tl + '/'],['יאהו פייננס','https://finance.yahoo.com/quote/' + t + '/'],['רשות ני״ע (אדגר)','https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + t + '&type=&dateb=&owner=include&count=40']];
-  return '<div class="links">' + L.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'; }).join('') + '</div>';
+  return '<div class="links">' + L.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'; }).join('') + '<a href="/s/' + t + '" data-share="' + t + '">שיתוף</a>' + '</div>';
 }
 function nbU(s) { return String(s).replace(/ (\$|₩|%|מיליארד|מיליון|טריליון)/g, '\u00a0$1'); }
 function kpiPx(t) { /* כרטיס "מחיר מניה" — מהנתונים (ומהשכבה החיה), לא מהטקסט השבועי (02.12.2026: סאנדיסק הציגה 79.27$ מ-20.11 מול 89$ בפועל) */
@@ -761,6 +766,13 @@ document.addEventListener('click', function (e) {
   if (e.target.id === 'popx' || !e.target.closest('#pop')) $('#pop').hidden = true;
   var a = e.target.closest('[data-jump]'); if (!a) return;
   e.preventDefault(); var el = document.getElementById(a.getAttribute('data-jump')); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('[data-share]') : null; if (!a) return; e.preventDefault();
+  var u = location.origin + '/s/' + a.getAttribute('data-share'), tt = document.title;
+  function toast(m) { var d = document.createElement('div'); d.textContent = m; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;max-width:88vw;padding:10px 18px;border-radius:999px;background:#192640;color:#F0F4FB;border:1px solid #3FE0FF;font:600 .85rem sans-serif;direction:rtl'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+  function copy() { try { navigator.clipboard.writeText(u).then(function () { toast('הקישור הועתק'); }, function () { prompt('העתיקו את הקישור', u); }); } catch (x) { prompt('העתיקו את הקישור', u); } }
+  if (navigator.share) navigator.share({ title: tt, url: u }).catch(function (x) { if (!x || x.name !== 'AbortError') copy(); }); else copy();
 });
 document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nf]') : null; if (!f) return; e.preventDefault(); NEWS_FILTER = f.getAttribute('data-nf'); route(); });
 document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nt]') : null; if (!f) return; e.preventDefault(); NEWS_T = f.getAttribute('data-nt'); route(); });
@@ -1585,7 +1597,7 @@ function vIl(t) {
   var pxSec = function (idx) { return '<section class="block cs" id="il-px"' + (c ? '' : ' style="border-top:0"') + '><div class="sec-h"><span class="idx">' + idx + '</span><h2>גרף ומחיר</h2><span class="note">מחירים בשקלים</span></div>' + retStrip('il', k) +
     '<div class="px-grid">' + (cdBlock('IL-' + k, cd, 'יאהו פייננס · נרות יומיים' + (cd.length ? ' עד ' + esc(cd[cd.length - 1][0]) : '') + ' · בשקלים') || '<div></div>') + '<div class="stack">' + w52Panel('il', k) + '</div></div></section>'; };
   var lnk = '<div class="links"><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(s.symbol || k + '.TA') + '/" target="_blank" rel="noopener">יאהו פייננס</a><a href="https://www.tradingview.com/symbols/TASE-' + encodeURIComponent(k) + '/" target="_blank" rel="noopener">טריידינגוויו</a>' +
-    (c && c.maya ? '<a href="https://maya.tase.co.il/en/companies/' + encodeURIComponent(c.maya) + '" target="_blank" rel="noopener">מאיה</a>' : '') + '</div>';
+    (c && c.maya ? '<a href="https://maya.tase.co.il/en/companies/' + encodeURIComponent(c.maya) + '" target="_blank" rel="noopener">מאיה</a>' : '') + '<a href="/s/' + k + '" data-share="' + k + '">שיתוף</a>' + '</div>';
   if (!c) return '<div class="co-hero"><div class="ghost">' + esc(k) + '</div><div class="co-id"><div class="co-tags"><span class="mono">' + esc(k) + '</span><span>בורסת תל אביב</span><a href="#israel" >' + esc(s.sector || '') + '</a></div><h1>' + esc(s.he || k) + ' <small>' + esc(s.symbol || k) + '</small></h1>' + lnk + '</div>' + pxBox('il', k) + '</div>' +
     pxSec('01') + '<p><a href="#israel">לכל המניות בישראל ←</a></p>';
   return vIlFull(c, k, s, lnk, pxSec);
