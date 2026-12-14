@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "14.12.2026",
+ "eff": {
+  "ANT": "+",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "אנתרופיק (ANT) עצמה מושפעת ישירות; אלפבית (GOOG) ואמזון (AMZN) מושפעות כשותפות ומשקיעות בחברה.",
+ "k": 2026121524,
+ "macro": "שוק ההנפקות והמניות של חברות ה-AI הפרטיות נותר רגיש לתזמון נעילות ולשינויי מסקנות אנליסטים.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנתרופיק עלתה לאחר שקריאות שוריות מוול סטריט קיזזו את החשש מפקיעת נעילת המניות. ביום האחרון עלתה המניה ב-1.29% ל-123.21 דולר.",
+ "t": [
+  "ANT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "אנתרופיק עולה לאור קריאות שוריות של וול סטריט שמקזזות חשש מפקיעת נעילת המניות",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMUhYakdJeXVTbGtxVEdfT0NuX3dndFltODBkbjBPNkhXb1RKVHpILWdwWDJBbWtzYlNSb1pBby0tOG16cmEteHJZek5mTDdKcEJuYko3WjBfN2lScVVWdUpJdkpUelZBa3BBQUlnZWV4RFcyWTZkeVlMampCU0kwVjBtbW1HcmVaeVI2X0JENk9vMTBn?oc=5",
+ "auto": true
+}

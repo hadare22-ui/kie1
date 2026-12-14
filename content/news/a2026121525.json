@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) מושפעת ישירות מסיכוני המוניטין והתפעול של השירותים; אמזון ואלפבית מושפעות כמתחרות בשוק הענן.",
+ "k": 2026121525,
+ "macro": "תקלות שירות חוזרות בענני הענק מעלות שאלות על אמינות התשתיות, בעוד השקעות ה-AI בסקטור ממשיכות לגדול.",
+ "src": "TechCrunch",
+ "sum": "מיקרוסופט בודקת הפסקת שירות חדשה שפוגעת בשירותי Microsoft 365, לרבות Teams. המניה ירדה ב-2.66% ל-428.19 דולר ביום האחרון.",
+ "t": [
+  "MSFT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "מיקרוסופט בודקת הפסקת שירות חדשה המשפיעה על Microsoft 365 כולל Teams",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUWtRVWFGZ2pEM2xyelhVOGdYMlRRNER1ZmhpN0VRMzBYUFktX1lpMmJ6Rlh3dWNjVzFjS1NFQkpUTHhBblZTQ0Y1dzFaTGxmVHJSR1FyMmFHeklBVVRUYURiSkM5bzRkSjdrRUltajdURVAxMHBnTklkM24zYk5JYmM1TXhfaFpjMk5RRHJnQ0E3UVVwd1FkNUdzbS1rdVRVSnJMb3N3WmgyalNPVGlQU0hEMTZ5cHNIRTFHV0hvOTI?oc=5",
+ "auto": true
+}

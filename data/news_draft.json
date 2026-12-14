@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T22:24+02:00",
+  "generated": "2026-12-14T23:37+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3302,
+    "input_tokens": 2642,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4637,
+    "output_tokens": 4297,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2995,
+    "input_tokens": 2731,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4197,
+    "output_tokens": 4169,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2273,
+    "input_tokens": 2901,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3137,
+    "output_tokens": 3935,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 530,
+    "input_tokens": 885,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 185,
+    "output_tokens": 915,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24700,
+    "input_tokens": 24173,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2465,
+    "output_tokens": 2483,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,12 +84,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: ברודקום נהנית מהתחייבות אנתרופיק של 121 מיליארד דולר לגוגל ק ['121.3']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 354,
-  "items": 301,
+  "items_collected": 339,
+  "items": 300,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -117,96 +115,142 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "מדדים",
+   "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "+"
+    "CRWV": "+",
+    "NBIS": "±"
    },
-   "impact": "CRWV נפגעת מההודעה על הגריעה מהמדד, בעוד ש-NBIS נשארת הניאו-ענן היחידה במדד ונהנית מכך.",
-   "k": 2026121516,
-   "macro": "שינויי הרכב במדד הנאסד״ק-100 מעידים על חלוקה מחודשת של משקלם של שמות ה-AI והענן בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "על פי הדיווח, מניות אנתרופיק, GM והילטון צפויות להצטרף למדד נאסד״ק-100 בשבוע הבא, ואילו CoreWeave צפויה להיגרע ממנו. מניית CoreWeave עלתה ב-7.41% ביום המסחר האחרון.",
+   "impact": "קורוויב (CRWV) מושפעת ישירות מהמימון; נביוס (NBIS) נחשבת לחברה דומה בסקטור הניאו-ענן ומושפעת מהשינוי בתפיסת מימון הסקטור.",
+   "k": 2026121520,
+   "macro": "מימון הניאו-ענן נותר נושא מרכזי לשוק, בעוד מדווחים על עיכובים בפרויקטים ועל חששות מסיכון אשראי בחברות הסקטור.",
+   "src": "ביזפורטל",
+   "sum": "קורוויב סגרה מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר, שתיפרע מתשלומי מטא, במטרה להרחיב את תשתית ה-AI ולהפחית את עלויות החוב. המניה ירדה ב-2.94% ל-39.55 דולר ביום המסחר האחרון.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "אנתרופיק, GM והילטון יצטרפו למדד נאסד״ק-100; CoreWeave תוסר ממנו",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQN3FUQmd5S3prTXd3ZjhXYzFsRmZTdDQ3TXlaXzJKVHp5ZzdrS3o2aW52Uzl4cEFUbVowdEZlRjN1MC0wLV9NZDRsNnB2R3JSQ1pxV1F5QXlOUUhFY29fYU9ObGRYTXFiZ0xUeDRXN293eXJhM2tEUTNIUEhmM1dSSUFYbXo5MTdldFlmcW80ZmJfeWFNR0g2VGljWXhGckNXbkJsbU9WZDN5VEZUNExJa1hSdm5NLWVJakRBMm9qcWR0WmlZR3FMVWdxZmhMOUV1cHZnV0pidllhQlZmYWUyMzN3c1V2R1hiVDRzYw?oc=5",
+   "title": "קורוויב גייסה 4.3 מיליארד דולר בהלוואה בדירוג השקעה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBIOWRBdW1DRUQ2UGxHOXc5cW5SeGlmWWtKelp5X3RtOVFZZF9LV0pSa0pHcC1MdFlXLWZkTWtmWWhmb0haZ2RkSVNJdjVyV1ptNmZKTG9Gc3ppUUZDdWJHOFJtQTZaZ2ZoR3ctTkwtTlo?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
+    "AMZN": "+",
+    "MSFT": "±",
+    "GOOG": "±"
    },
-   "impact": "CRWV ו-NBIS מושפעות ישירות מההקלה בחשש המימון של חברות הניאו-ענן.",
-   "k": 2026121517,
-   "macro": "מאז אזהרות אנבידיה מעיכובים במימון, שוק הניאו-ענן רגיש במיוחד לתנאי האשראי.",
-   "src": "TIKR.com",
-   "sum": "CoreWeave סגרה מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר, מה שהפחית חששות לגבי מימון חברות הניאו-ענן. נביוס עלתה ב-5.80% ביום האחרון.",
+   "impact": "אמזון (AMZN) עצמה מושפעת ישירות; מיקרוסופט (MSFT) ואלפבית (GOOG) מושפעות כמתחרות בשוק הענן וה-AI.",
+   "k": 2026121521,
+   "macro": "גולדמן סאקס ואנליסטים אחרים צופים המשך צמיחה משמעותית בהכנסות ענן ה-AI של ענקיות הטכנולוגיה.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסט מבנק וול סטריט צופה רווחים גדולים למניית אמזון, על רקע האצה בצמיחת שירותי ה-AI של AWS. המניה עלתה ב-0.35% ל-253.28 דולר.",
    "t": [
-    "CRWV",
-    "NBIS"
+    "AMZN",
+    "MSFT",
+    "GOOG"
    ],
-   "title": "הלוואת ״השקעה-דרג״ של CoreWeave בסך 4.3 מיליארד דולר מפחיתה חששות מימון בניאו-ענן",
+   "title": "בנק וול סטריט צופה עליות במניית אמזון עם האצת צמיחת ה-AI של AWS",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPU3NNY1dnY21zX1pkcllCWlN3aDdhdzJkYmZlSFI5S1g1YjcwNGRzMnVJUnJBaXJ2Vi1XSGVvYTM3WUgtb0NEYWtxZEVKX1dhd2MwVzZYY21HazJkMTJWQmxteTZISWRfZG5Lck0zM180YUJxaGZrX29uMXlEYUZ0WWlJdG5Lc0NQOWwxM2w0MFV6YW5sNDk1V0Ftb2diSVVuM2dha2pFdVc5bHhMN0lIaXQwRENaUkN4SWJJ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSkFMRzl1QlNFeUc1RGxvZ1NlVkprc3RWYXA2THRjUmNXWXppRmpOaTJ6M1lfc3pnSGU4WjJaWlFteXlIQVBIX1ptdFlKeml6ek1lbFdPZl9McnNVZVVNTVdra1ZzRDFYeE1mYTBJcnI4STB3eENiUzR3X3ZpR2NfR3J5RFRHOWtjT2NFRWxFX2p6c3dzZE9iYXRoV1lwdldEOEhadWxMZ2FsVV9ObFYzQmtDeUdteWwzTGRMaU9YaU45SDhHM2FFOVA2d0NBaWVBU2YwYWxyZUsxa09ZS2lFZmFiempsLUExdVZET3k5bnc?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "MU": "+",
     "SNDK": "+",
-    "NVDA": "-"
+    "MU": "+",
+    "SKHY": "±"
    },
-   "impact": "MU ו-SNDK נהנות מהגדלת נתח הזיכרון, בעוד שאנבידיה עשויה לאבד נתח מהוצאות ההון.",
-   "k": 2026121518,
-   "macro": "מבנה הוצאות ההון של ספקי הענן מתחלף לכיוון רכיבי זיכרון, מה שמשנה את חלוקת הרווחים בשרשרת ה-AI.",
+   "impact": "סאנדיסק (SNDK) מושפעת ישירות; מיקרון (MU) ו-SK Hynix (SKHY) מושפעות כשחקניות בשוק הזיכרון.",
+   "k": 2026121522,
+   "macro": "שוק הזיכרון מסומן בתנודתיות: לצד תחזיות חיוביות, מדווחים על חשש מירידת מחירים ועל מגבלות ביקוש בשנה הבאה.",
    "src": "TIKR.com",
-   "sum": "לפי דלויט, נתח הזיכרון בהוצאות ההון של ספקי הענן צפוי לעלות ל-36% לעומת כ-30% כיום. מיקרון עלתה ב-5.60% ביום האחרון.",
+   "sum": "מניית סאנדיסק זינקה ב-6% לאחר שג'יי פי מורגן צפתה תשואות זיכרון של 40% למרות התקררות המחירים. המניה עלתה ב-0.71% ביום האחרון ל-86.20 דולר.",
    "t": [
-    "MU",
     "SNDK",
-    "NVDA"
+    "MU",
+    "SKHY"
    ],
-   "title": "דלויט צופה שזיכרון יתפוס 36% מהוצאות ההון של ספקי הענן",
+   "title": "סאנדיסק מזנקת ב-6% לאחר ש-JPMorgan צופה תשואות זיכרון למרות התקררות מחירים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQcnZMY1FYVlNzUmpvUEV1aDdZWG93eno4TC03bWd2bFZlcmdiVmVRbEJFWDBqZGE1Nl9ReXNReHRSU1c0YlpBYTBxNVBjQXhnZ0hmelR1akZuLWMtVzBncFgtUktDYzBET2IxZDRJR28ycHlxaFpSdm84b0RvQW1GMG5wcnllZlZMYm03TjNCYkFuX1RxNl9teHlybkc1azVtbVF0NDJ6R3h4TGoxOV8tTWVsMnBzSXpTZUwzbm5oVFRtOFBtMF9tXzg1elBja05EZ3RMV21WeHNPeTlRSVRjMnA0X2tYS2hxWjNfa2VZTWw2c0p4LTd5NVgzYTgxamJHTlhmLWw0S3I?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZVg1cHNsZGdwb3JwVmN2dXA4bkYtMVdRLXcxUUphS1hfaGI2UTFRRVhxbG04RDZRaGlCc3picXhFX0pRUEJkRTVvSkxqLTFvRC1aTzRqYzZyTk5LZ0d1MFE4RFBTUVk5UXlCc1dVTS1OZ1FwZlF5anZnSmJQN2JEREsxb05lUW9FZDRVMWxNT1k3VFlHR1BXR0pIVjI?oc=5",
    "auto": true
   },
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
+   "d": "14.12.2026",
+   "eff": {
+    "MRVL": "+",
+    "AVGO": "+"
+   },
+   "impact": "מרוול (MRVL) מושפעת ישירות מהשדרוג; ברודקום (AVGO) מושפעת כשחקנית מקבילה בשבבים מותאמים אישית ל-AI.",
+   "k": 2026121523,
+   "macro": "הדיון בשוק על שבבים מותאמים אישית וחלופות ל-Nvidia ממשיך, לצד חלוקת דעות על קצב בניית מרכזי הנתונים.",
+   "src": "TIKR.com",
+   "sum": "בנק אוף אמריקה שדרג את מרוול להמלצת קנייה והעלה את יעד המחיר ל-200 דולר, והמניה זינקה ב-5%. ביום האחרון ירדה המניה ב-0.91% ל-147.51 דולר.",
+   "t": [
+    "MRVL",
+    "AVGO"
+   ],
+   "title": "מרוול זינקה ב-5% לאחר שדירוג בנק אוף אמריקה שודרג להמלצת קנייה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTVRNOEVPU3hnTllKdGM1Q3ozTXJvQkJUWmJKQWMxeXo1ZDdQV3pWVHVHajkxZGo2VjFsNjhIQXJoQWRhYm1ZRTVoeW9UU3BSSXVrSVFpZmRNLVQ5LVpyenl2OTk5aU5wdHcyR2pUc3JibVVXMjBLcFpsWTRLTkZ5X3Q0aFBPYk5yczhpOFY3WUExOHVVaV8wZFpscF91dw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "14.12.2026",
+   "eff": {
+    "ANT": "+",
+    "GOOG": "±",
+    "AMZN": "±"
+   },
+   "impact": "אנתרופיק (ANT) עצמה מושפעת ישירות; אלפבית (GOOG) ואמזון (AMZN) מושפעות כשותפות ומשקיעות בחברה.",
+   "k": 2026121524,
+   "macro": "שוק ההנפקות והמניות של חברות ה-AI הפרטיות נותר רגיש לתזמון נעילות ולשינויי מסקנות אנליסטים.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנתרופיק עלתה לאחר שקריאות שוריות מוול סטריט קיזזו את החשש מפקיעת נעילת המניות. ביום האחרון עלתה המניה ב-1.29% ל-123.21 דולר.",
+   "t": [
+    "ANT",
+    "GOOG",
+    "AMZN"
+   ],
+   "title": "אנתרופיק עולה לאור קריאות שוריות של וול סטריט שמקזזות חשש מפקיעת נעילת המניות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMUhYakdJeXVTbGtxVEdfT0NuX3dndFltODBkbjBPNkhXb1RKVHpILWdwWDJBbWtzYlNSb1pBby0tOG16cmEteHJZek5mTDdKcEJuYko3WjBfN2lScVVWdUpJdkpUelZBa3BBQUlnZWV4RFcyWTZkeVlMampCU0kwVjBtbW1HcmVaeVI2X0JENk9vMTBn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
     "MSFT": "-",
-    "AMZN": "-",
-    "ANT": "±"
+    "AMZN": "±",
+    "GOOG": "±"
    },
-   "impact": "MSFT ו-AMZN עשויות להיפגע אם המחשוב המתקדם יועבר לגופים ציבוריים, ו-ANT תושפע מאותו שינוי במבנה השוק.",
-   "k": 2026121519,
-   "macro": "הדיון הציבורי על אחריות ובקרה על מודלי AI מתחזק, והוא עשוי להשפיע על מבנה השוק בטווח הארוך.",
-   "src": "TIKR.com",
-   "sum": "נשיא מיקרוסופט, ברד סמית, העלה את ההצעה להעביר את מחשוב הקצה של הבינה המלאכותית למעבדה לאומית במקום לספקי ענן מסחריים. מניית מיקרוסופט ירדה ב-0.21% ביום האחרון.",
+   "impact": "מיקרוסופט (MSFT) מושפעת ישירות מסיכוני המוניטין והתפעול של השירותים; אמזון ואלפבית מושפעות כמתחרות בשוק הענן.",
+   "k": 2026121525,
+   "macro": "תקלות שירות חוזרות בענני הענק מעלות שאלות על אמינות התשתיות, בעוד השקעות ה-AI בסקטור ממשיכות לגדול.",
+   "src": "TechCrunch",
+   "sum": "מיקרוסופט בודקת הפסקת שירות חדשה שפוגעת בשירותי Microsoft 365, לרבות Teams. המניה ירדה ב-2.66% ל-428.19 דולר ביום האחרון.",
    "t": [
     "MSFT",
     "AMZN",
-    "ANT"
+    "GOOG"
    ],
-   "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״ במקום למיקרוסופט או AWS",
+   "title": "מיקרוסופט בודקת הפסקת שירות חדשה המשפיעה על Microsoft 365 כולל Teams",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNc3N1Nks4eld1bGx2bTczZEF2VjNFanJldHhrZzhvdGo0QUlhZXNoU0JwVk9Pekhhd0xXOXg5cGF3QUFRSmVhRmR4Zzl4U2FYOWtkeF94bG1SaXNoY3hTU25ObFZiTk04OG9uMEZBbDVEUnhJcXJQWUx0MEZJMTdGYmVQb3labENuWFVzQlhCVG5KVXg3UFBvUUI5ZUxiY21KUDNTWUZDcUtWNzNxS01rYWpYZlo?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUWtRVWFGZ2pEM2xyelhVOGdYMlRRNER1ZmhpN0VRMzBYUFktX1lpMmJ6Rlh3dWNjVzFjS1NFQkpUTHhBblZTQ0Y1dzFaTGxmVHJSR1FyMmFHeklBVVRUYURiSkM5bzRkSjdrRUltajdURVAxMHBnTklkM24zYk5JYmM1TXhfaFpjMk5RRHJnQ0E3UVVwd1FkNUdzbS1rdVRVSnJMb3N3WmgyalNPVGlQU0hEMTZ5cHNIRTFHV0hvOTI?oc=5",
    "auto": true
   }
  ]

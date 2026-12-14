@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "אמזון (AMZN) עצמה מושפעת ישירות; מיקרוסופט (MSFT) ואלפבית (GOOG) מושפעות כמתחרות בשוק הענן וה-AI.",
+ "k": 2026121521,
+ "macro": "גולדמן סאקס ואנליסטים אחרים צופים המשך צמיחה משמעותית בהכנסות ענן ה-AI של ענקיות הטכנולוגיה.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסט מבנק וול סטריט צופה רווחים גדולים למניית אמזון, על רקע האצה בצמיחת שירותי ה-AI של AWS. המניה עלתה ב-0.35% ל-253.28 דולר.",
+ "t": [
+  "AMZN",
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "בנק וול סטריט צופה עליות במניית אמזון עם האצת צמיחת ה-AI של AWS",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSkFMRzl1QlNFeUc1RGxvZ1NlVkprc3RWYXA2THRjUmNXWXppRmpOaTJ6M1lfc3pnSGU4WjJaWlFteXlIQVBIX1ptdFlKeml6ek1lbFdPZl9McnNVZVVNTVdra1ZzRDFYeE1mYTBJcnI4STB3eENiUzR3X3ZpR2NfR3J5RFRHOWtjT2NFRWxFX2p6c3dzZE9iYXRoV1lwdldEOEhadWxMZ2FsVV9ObFYzQmtDeUdteWwzTGRMaU9YaU45SDhHM2FFOVA2d0NBaWVBU2YwYWxyZUsxa09ZS2lFZmFiempsLUExdVZET3k5bnc?oc=5",
+ "auto": true
+}
