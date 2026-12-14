@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T17:34+02:00",
+  "generated": "2026-12-14T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2951,
+    "input_tokens": 3412,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3771,
+    "output_tokens": 4492,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24381,
+    "input_tokens": 3224,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2203,
+    "output_tokens": 4191,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1484,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1926,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24750,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2386,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,11 +69,13 @@
    }
   ],
   "errors": [
-   "main item rejected: ברודקום נהנית מהתחייבות Anthropic של 121 מיליארד דולר לגוגל  ['121.3']"
+   "main item rejected: ברודקום היא המנצחת האמיתית מהתחייבות אנתרופיק לגוגל קלאוד ['121.3']",
+   "main item rejected: סנדיסק: לקוחות שמבטלים חוזים משלמים קנס, ורצפות מחירים מאפשר ['80', '80']",
+   "main item rejected: מרוול יורדת ב-8% לפני העלאת התחזית, בזמן שברודקום רוכבת על ר ['125']"
   ],
-  "rejected": 0,
+  "rejected": 1,
   "items_collected": 362,
-  "items": 301,
+  "items": 302,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -54,7 +88,7 @@
    "CLIS": 6,
    "MGDL": 6,
    "TASE": 0,
-   "ESLT": 0,
+   "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
@@ -62,14 +96,14 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 1,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
@@ -77,88 +111,61 @@
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "-",
-    "ANT": "+"
+    "AMZN": "+",
+    "ANT": "±"
    },
-   "impact": "CRWV מודחת מהמדד ומושפעת מכך ישירות; ANT מצטרפת למדד, מהלך שעשוי להגדיל את הביקוש למניה.",
-   "k": 2026121509,
-   "macro": "שינוי ההרכב במדד משקף את המשקל ההולך וגדל של חברות ה-AI בשוק האמריקאי.",
+   "impact": "אמזון (AMZN) נהנית מהתחזית החיובית לרווחי AWS; אנתרופיק (ANT) רלוונטית כלקוחה מרכזית של הענן.",
+   "k": 2026121513,
+   "macro": "מרוץ ה-AI מעביר את מרכז הכובד הרווחי אל ספקי הענן הגדולים.",
    "src": "Yahoo Finance",
-   "sum": "אנתרופיק תצטרף למדד נאסד״ק-100, ו-CoreWeave תודח ממנו. המניה שלה זינקה ב-7.41% ביום האחרון.",
+   "sum": "לפי גולדמן סאקס, הרווחים של AWS יגיעו לכ-126 מיליארד דולר עד 2028, מתוכם כ-41 מיליארד דולר מפעילות AI. מניית אמזון עלתה ב-1.30% ביום האחרון.",
    "t": [
-    "CRWV",
+    "AMZN",
     "ANT"
    ],
-   "title": "אנתרופיק מצטרפת למדד נאסד״ק-100, קורוויב יוצאת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLUxtMk1ocEdvc1NDd3dnMEl1N2FJT2Q1V0R4NTZUX2h4SHFyVEJGdGRqTEJuY0x5Y1ZyVEc2NldIYkYwZVAwNzFJUGJkT21QSm1fRXJlQXVaX3JlRDY4UGN1THFSOXItTjFvenlPQWx0Mk0zeEp0V3ZaZVRMbGNQTGtJdlgwbWxyYlFvelpMN0Z4R2p2akFfVzBPcFVsWlZVbml0RGtRc0VWeTRxanlnbXNUaDNjZ3NTMEE?oc=5",
+   "title": "גולדמן סאקס צופה ש-AWS תרוויח כ-126 מיליארד דולר עד 2028",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQajRFNDBsd1JyVkg4SFZ5SndJNzI4QUs1U1dsSkFPWHVLdEd5UTVESFBtUHE4dU4zVlhaWExSdjAtRHNFbmVMZG9ENkpIY1ZQTVRDdF9Sak95UTA1Y2kySW15RFFVSUNydTh3QWNEZHpoSXFtTnVaSjlZb2hPdTFvbld2WWtyaWx5U1IwODhHZU8xaTl0OGFLcA?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "תוכנה",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "-"
+    "GOOG": "±"
    },
-   "impact": "CRWV נפגעת מהיציאה מהמדד, ומשקיעים פאסיביים עשויים למכור את החשיפה לה.",
-   "k": 2026121510,
-   "macro": "מדדים מובילים מבצעים כל שנה שינויי הרכב שמשקפים את שינוי מאזן הכוחות בשוק.",
+   "impact": "אלפבית (GOOG) משלמת כדי לזכות בשוק הפיתוח; הדבר עשוי לפגוע בשולי הרווח בטווח הקצר אך לחזק את מעמדה.",
+   "k": 2026121514,
+   "macro": "מלחמת המחירים בתחום מודלי ה-AI מתחממת, ושחקנים גדולים מוכנים לספוג הפסדים כדי לזכות בנתח שוק.",
    "src": "Yahoo Finance",
-   "sum": "CoreWeave צפויה לצאת ממדד נאסד״ק-100 במסגרת שינוי ההרכב השנתי. המניה עלתה ב-7.41% ביום האחרון.",
+   "sum": "לפי SemiAnalysis, תוכנית של 199.99 דולר בחודש של גוגל מספקת למשתמשים שימוש בכ-10,400 דולר של Gemini בתוך Antigravity, מה שמעיד על תמחור אגרסיבי בתחום הקוד.",
    "t": [
-    "CRWV"
+    "GOOG"
    ],
-   "title": "CoreWeave צפויה לעזוב את מדד נאסד״ק-100 ב-2026",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOXJzQjI2cE9GVS12LVVEQTJUWlU5a2h2MUY1R1JzZ05lWk9ibWRzY2hsX0pjZWlmYzl4R1A3Tk9iaGg4QnVFZ00tWVA2NEdEWXNUZmU1TU81aFRqVTRHdHB5eEpZeGl3OEx5R0NkYkN4WjdjUWFvUnRGZ2lHdFpETGZmbnZqYmFVVlZjU2FsMjdJYWxCVHd2WTJ0UnY?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "14.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "MU": "-",
-    "QCOM": "-",
-    "MRVL": "-"
-   },
-   "impact": "NVDA, TSM, MU, QCOM ו-MRVL עלולות להיפגע אם הגבלות הייצוא יתעמקו ויגבילו את שרשרת האספקה.",
-   "k": 2026121511,
-   "macro": "מתיחות גיאופוליטית בין ארה״ב לסין על טכנולוגיות מתקדמות ממשיכה להוות גורם סיכון לשוק השבבים.",
-   "src": "CNBC",
-   "sum": "ASML, ספקית מרכזית לתהליכי הייצור של שבבי AI, נקלעה למחלוקת על מגבלות ייצוא לקראת פסגת ה-G20. אנבידיה עלתה ב-0.42% ביום האחרון.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "ASML מעורבת במחלוקת על מגבלות ייצוא לקראת ה-G20",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9uR3Vvb1BjYkZxdDhzaTMxamMyNlFhT0pmUElKSnc0T2xTVFJ0d2czOVNiT0RVb19oLW16M0tBbVQyRkJ2VEM5a211NzFRc2J3TEJkMFRyWUc4a2tMdXBkNWdLdzZodnRvcjlCeWxQTdIBdEFVX3lxTE1aSXFPTzFhRHFRTUowN3ZTVHVtbDgwY0VneWsyUkh1d0w1bXVfMGNzdEJkLWI0SjhTMWZVcE9fRnRmWWhaVUtVRWVyUC1WTW1yN0Y1YWNUYXpLdmh2c2dKVlgycW56SEpmVklyZlZXZDhxUy1a?oc=5",
+   "title": "תוכנית של גוגל רוכשת כ-10,400 דולר של Gemini בחודש ב-Antigravity",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOX2RPUUJZdVpsSnVPZF81MDRmNHdvRGZ1SU1DMXp0aE5kdERFVl9aeG8yaFh3M0lPSzF3RE9zMEZGazFpOHZLdHBpTHhQXy1wOV9QUHRLaXdQXzI2LUtBakU2MFNLVm4xMHk5UHREQXg5QUIxY3ZYMks4WlFEbkU5Q1BUQk1FRjdSaV9yR3E5WGY?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "SNDK": "±",
+    "SKHY": "±",
     "MU": "±"
    },
-   "impact": "SNDK נהנית מתחזית הצמיחה של החברה אך עשויה להיפגע אם שיא ה-NAND יגיע מוקדם; MU מושפעת מאותו מגזר זיכרון.",
-   "k": 2026121512,
-   "macro": "שוק הזיכרון נמצא בתנודתיות גבוהה בין ביקוש חזק לחשש משיא מחזורי.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל סנדיסק צופה צמיחה של מיד-עד-היי טינס בביטים במשך שנים, בעוד SemiAnalysis צופה ששיא ה-NAND יגיע מוקדם יותר. SNDK עלתה ב-8.58% ביום האחרון.",
+   "impact": "SK Hynix (SKHY) והמשקיעים בזיכרון מושפעים מהמצוקה בשוק הקוריאני; ירידה חדה בשוק המקומי עשויה לשקף חששות מהשפעת מחזור הזיכרון.",
+   "k": 2026121515,
+   "macro": "שוקי השבבים האסייתיים סופגים לחצים משמעותיים, בעוד הממשלות מנסות לייצב את הביטחון במשקיעים.",
+   "src": "Yahoo Finance",
+   "sum": "מדד קוספי הקוריאני ירד בכ-44% משיאו, ונשיא המדינה לי פונה למשקיעים בקריאה לרכישה ב-CNBC. מניית SK Hynix עלתה ב-2.02% ביום האחרון.",
    "t": [
-    "SNDK",
+    "SKHY",
     "MU"
    ],
-   "title": "מנכ״ל סנדיסק צופה צמיחה של מיד-עד-היי טינס בביטים במשך שנים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUHl2bHM0NFMyUXR5YmJzWU9aTklxb1dUODlqcmVlVlpUeUFxOFpFbThTOWZ2TEhJeEhQQjlBeUxITVZUNE1qcUlobm5RdFgzODlYYS1qdTUxU05mODg4YU9fRGRKR2VuZVJKNy1UeG5XUk9laFNmMmpSWF9GTlVwdkRpSV85dlAxWHQtT1E4QUNMdmJlNHJEbGhQenl5RERaMW4xRGstVENVM2VBbkkzT0NINGVObi1vNlUyTWIyei1wOUdSZUk0Q3Nn?oc=5",
+   "title": "מדד קוספי ירד ב-44%, ונשיא דרום קוריאה קורא לקנות את השוק",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOHl0TkJpM01WOW5KSkdZRjZtMlVvUExFaDZRTkFSc3ZscmRJeGxMcjVGbUZmSk9jSEE5SWtlZjRCdmZuaG5oZnhrVExKdWxTSTZ2dThLUjcyZE9VTThxLUhqUmU5OVB6Z29ZWHQ3bl9GeksyOTMwX1V3ZlBiWG1mMnNHVTN0UGVTN000Vjd6VUMzQ0J4dzkxMEVPN21Cdw?oc=5",
    "auto": true
   }
  ]
