@@ -3535,3 +3535,10 @@ def test_auto_pages_tidy_fin_prose():
     assert ap.tidy_fin("בנק וה-HSBC וגם") == "בנק וה-HSBC וגם"
     f = ap.fin_facts([{"he": "ה", "kind": "bank", "pb": 1, "upside": -0.2, "y1": 0.5}, {"he": "ו", "kind": "bank", "pb": 1}])
     assert f[0]["upside_to_fair_value_pct"] == 20 and f[0]["fair_value_direction"] == "מתחת למחיר" and f[0]["change_1y_pct"] == 50
+
+
+def test_trailing_sign_fixed_not_rejected():
+    import auto_brief as B
+    assert not B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": -4.28}}))
+    assert any("סימן" in e for e in B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": 4.28}})))
+    assert B.fix_signs_obj({"p": ["נקודה 4.28%-"]}) == {"p": ["נקודה ‎−4.28%"]}

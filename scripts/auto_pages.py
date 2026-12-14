@@ -313,6 +313,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
             LOG["errors"].append(f"{name}: {e}")
             return None
         text = garble.scrub_text(text, f"pages.{name}")
+        text = fix_signs_obj(text)
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
