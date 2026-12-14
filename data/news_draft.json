@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T09:25+02:00",
+  "generated": "2026-12-14T12:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2874,
+    "input_tokens": 3169,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4127,
+    "output_tokens": 4293,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 624,
+    "input_tokens": 2081,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 334,
+    "output_tokens": 2652,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22094,
+    "input_tokens": 892,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2244,
+    "output_tokens": 859,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22488,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2438,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,9 +69,9 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items_collected": 365,
-  "items": 298,
+  "rejected": 1,
+  "items_collected": 360,
+  "items": 299,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -85,122 +101,130 @@
    "eff": {
     "MSFT": "-"
    },
-   "impact": "מיקרוסופט עומדת במרכז האירוע, והתקלה מעלה שאלות על אמינות שירותי הענן שלה.",
-   "k": 2026121463,
-   "macro": "תקלות תשתית בענן מדגישות את התלות הגוברת של חברות תעופה, בנקים וארגונים בספקי ענן מרכזיים.",
-   "src": "Investing.com",
-   "sum": "חברת התעופה IndiGo ביטלה טיסות בעקבות תקלה גלובלית שפגעה במערכות של מיקרוסופט. מניית מיקרוסופט נסחרה לאחרונה ב-439.91 דולר, ירידה של 0.38% ביום המסחר האחרון שנרשם.",
+   "impact": "מיקרוסופט (MSFT) חשופה ישירות לנזק התדמיתי והתפעולי של התקלה, בעוד שמתחריה בענן עשויים להפיק מכך עניין מסוים.",
+   "k": 2026121469,
+   "macro": "תקלות בתשתיות ענן מדגישות את הסיכון התפעולי הגובר ככל שהעולם מרכז עומסי AI בכמה ספקים מובילים.",
+   "src": "ביזפורטל",
+   "sum": "שיבושים בתשתית האחסון של מיקרוסופט גרמו לתקלה עולמית שפגעה בשירותי הענן של החברה. המניה נסחרה אתמול ב-439.91 דולר (ירידה של 0.38%).",
    "t": [
     "MSFT"
    ],
-   "title": "IndiGo מבטלת טיסות בעקבות תקלה גלובלית במיקרוסופט",
+   "title": "תקלה עולמית בתשתית האחסון של מיקרוסופט פגעה בשירותי הענן",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ERnZJd3lHMkxiWFJzeXBvWTdUQktmVk1wZGNHcXF1Qi01Y1QzMlFxZGtCanZsT1lxZk9ZZ196RkdtR0plTVNpVmh5cm9ZM0ZFYjNpOE43ZjFvY25OWkZoNjRqSnEzYm90YjRSRlMwOXQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "14.12.2026",
-   "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט חשופה ישירות לסיכון הרגולטורי והציבורי סביב מוצרי ה-AI שלה.",
-   "k": 2026121464,
-   "macro": "הדיון הציבורי על רגולציית AI מתחזק ככל שהתעשייה מגדילה השקעות.",
-   "src": "CNBC",
-   "sum": "נשיא מיקרוסופט, בראד סמית׳, טען כי חוסר אמון ציבורי בבינה מלאכותית עלול לעכב את קצב החדשנות בתחום.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "נשיא מיקרוסופט מזהיר: חוסר אמון ציבורי עלול לעכב את החדשנות בתחום הבינה המלאכותית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDdnE2U2lkREI0OUtZMWgxUEZ2Q3VHaUlGc1owVzlwZFEzS3pwblVWR0tEQV9LTFRtanVRdW1KdXdtUnVZby1QblMyNnh3ME9aMVdvWWFKcWV2dFBmSTFIR0QxZ0dCamNkdmlucWIzRDJSa2tQcVVyVdIBfkFVX3lxTE10UWU5a0x0RmF3bmJCU3JjcEZRSXlOaW9lSmJFTzdDeDZfOEdHVHc5TmJoVWRNc0ZUdFItaDdkVGJZa3NvVVZROHAySXlIemxWa3pBNDhzclJENU1OS3BYb3FYRVJZcUNVUF9kdXNvc1BkZjVnRHlnb1JqaGFWQQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "14.12.2026",
-   "eff": {
-    "AVGO": "+"
-   },
-   "impact": "ברודקום נהנית מהתנועה החיובית במניה ומהעניין המוגבר של המשקיעים.",
-   "k": 2026121465,
-   "macro": "מניות השבבים הובילו את השוק בתקופה האחרונה על רקע ביקוש חזק לתשתיות AI.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים מצביעים על רכישות מוגברות של מניית ברודקום לפני יוזמות שהוצגו לבעלי המניות. המניה זינקה ב-8.72% ביום המסחר האחרון שנרשם, ל-350.80 דולר.",
-   "t": [
-    "AVGO"
-   ],
-   "title": "משקיעים רוכשים מניות ברודקום לפני יוזמות בעלי מניות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMmVHcGFnTzJVOGZmVFdKNlctZzNzcTI0X0p3Wm9TM3ZjaWYxS1FRMmFjOUN5YnZHSkdYMWNmempfMmlFUm5RVjBOLTJfNHY4aHFtWC1RdThibnp1TEpoSFF5UE4xWW8tSl8zblFzMGh2eFBhQURBeEpCSnhERGJDcUEwblJTbURhTlUtLXl6SFhsUE5EVXhGcldWSGNMT2JCSEpBekJKWQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1FemFYNUFrQU5lOGdFOHF3T0hpNnIwUFowQmt3SDA5WUg0dDVnc3NWMWxLMzdvdVNSNVF5bllIb2tGTFJPcDk1Z1hTZ0FieHNqdFc4a3c0NUM5R2EwV2w0cHhqaVhLLXJuMmVGeG9DaEg?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "SNDK": "+"
+    "SNDK": "+",
+    "MU": "±",
+    "000660": "±"
    },
-   "impact": "צמצום ההיצע עשוי לתמוך בסנדיסק, אף שהסיבה לצמצום אינה ברורה מהכותרת.",
-   "k": 2026121466,
-   "macro": "מחזור הזיכרון והשקעות הציוד בתעשייה נתונים לתנודתיות עם שינויים בביקוש לענן ו-AI.",
-   "src": "TIKR.com",
-   "sum": "לפי FundaAI, יצרנית זיכרון קוריאנית תצמצם את הזמנות הציוד שלה לייצור NAND. מניית סנדיסק נסחרה ב-85.59 דולר, עלייה מתונה של 0.19% ביום המסחר האחרון.",
-   "t": [
-    "SNDK"
-   ],
-   "title": "יצרנית זיכרון קוריאנית צפויה לצמצם הזמנות ציוד NAND",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYzRNUmRVcU9RLTNnbUxvWEMtVWVvaUM0cXAtOWNITnpQNXVNcmtnRXpPVV83S2VxRjd5Y3hhdm9iVzhDeVFxanRmUE5QYTFtNTB3UnJOM3ZhcHpqemptbFhCMVcwdjFmc0R3MHZwTFBDc2VSUjRmTzlpS3FqSE5WZ2s1bWdfZWdubERLN2o2ei1SVkVUV054NUNSbmFBajlPZ2VVR01sTm5wT1J2Mk90Wmt5ejdicWpOWlJDcm9uQlpHcU5OOXFDcVRBRy0xTFRpY3dV?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "14.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "TSM": "+",
-    "CRWV": "+",
-    "NBIS": "+",
-    "VRT": "+"
-   },
-   "impact": "אנבידיה ותשתיות הענן והחשמל של מרכזי הנתונים כמו VRT, CEG ו-BE נהנות מהשקעות הענן הגדולות.",
-   "k": 2026121467,
-   "macro": "היקף ההשקעות בתשתיות AI ממשיך לגדול, אך קיימות הערכות שונות לגבי קצב ההאטה בעתיד.",
-   "src": "TIKR.com",
-   "sum": "מורגן סטנלי מעריכה עלייה של כ-70% בהוצאות ההון של ספקי הענן הגדולים, לכ-1.6 טריליון דולר. מניית אנבידיה נסחרה ב-127.53 דולר, עלייה של 1.56% ביום המסחר האחרון.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "CRWV",
-    "NBIS",
-    "VRT"
-   ],
-   "title": "מורגן סטנלי: עלייה של כ-70% בהוצאות ההון של ספקי הענן, כ-1.6 טריליון דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNN2x0VlRTSUtrelJNOVRYUDNQNVVOOXFCbGlBcmNPcG5LeVppX244Sk9IdU1VaVV4UTNmeDhUdXVRbnpRdVRCREFaRktnRHZoOFZrSVhoQjJNb25pcFM3ZzJGMGcwZFpoQW9BLUpkdHFCdHdmV0IySGRLY0JzVDBtVUVwWjlVVFBKaWtPUjZIcWxSSC1JT0VaTjduN0xCbVdnSmNNYldIeGJyQ244bTNwTzFGMTVWaWQyVm1jbnI1UVQ3Tk1IZXVVTGFTWktYcHNwandpZTdn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "14.12.2026",
-   "eff": {
-    "NBIS": "±",
-    "CRWV": "-"
-   },
-   "impact": "CoreWeave נפגעה מהוצאתה מהמדד, בעוד נביוס נהנית מהמעמד הייחודי אך נותרה תחת לחץ מכירות.",
-   "k": 2026121468,
-   "macro": "חברות הניאו-ענן נתונות לחשש מסיכוני מימון וביקוש, ומשקיעים בוחנים את התמחור שלהן מחדש.",
+   "impact": "סנדיסק (SNDK) היא הנהנית הישירה מחוזים כאלה, ומניות זיכרון נוספות בתיק (MU, 000660) נסחרות באותו מגזר.",
+   "k": 2026121470,
+   "macro": "שוק הזיכרון נמצא במחזור מחירים תנודתי, והביקוש לזיכרון לשרתי AI ממשיך להיות הנושא המרכזי בסקטור.",
    "src": "Yahoo Finance",
-   "sum": "במסגרת האיזון מחדש של מדד Nasdaq-100 הוצאה CoreWeave מהמדד, ונביוס נותרה הניאו-ענן היחידה בו. מניית CoreWeave נסחרה ב-40.75 דולר לאחר ירידה של 7.24% ביום המסחר האחרון, ונביוס ב-84.29 דולר לאחר ירידה של 6.58%.",
+   "sum": "דיווחים מציינים כי חוזי NAND חדשים עשויים לשנות את התמונה עבור סנדיסק. המניה נסחרה אתמול ב-85.59 דולר (עלייה של 0.19%).",
+   "t": [
+    "SNDK",
+    "MU",
+    "000660"
+   ],
+   "title": "חוזי NAND עשויים להיות משנה המשחקים עבור סנדיסק (SNDK)",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNa0FYQzJoNTh4dHNVZnZfSFBCY3JodmEtUWJUc1RELUw4bXZwOXBObnpLNC1WT2RLem9Qb1FqTWZUMVRhenFsNDMtNnNudUVuWFpuNWg1dEZTd0NsRDBzVEdwRk1yR2JfS2xHNW5xOFRWcC00ZUR0bEo4Y0twSXlSUUh0MGpSNkY3WnJ6elRsQnBTZzJFaXBVem5KM3pEeWs?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "14.12.2026",
+   "eff": {
+    "QCOM": "+",
+    "000660": "-",
+    "MU": "-"
+   },
+   "impact": "קוואלקום (QCOM) נהנית מהגישה החלופית שלה, בעוד שמניות HBM כמו SK Hynix ומיקרון (MU) עשויות לחוש בלחץ תחרותי.",
+   "k": 2026121471,
+   "macro": "הדיון על ארכיטקטורות זיכרון לבינה מלאכותית ממשיך לעצב את חלוקת הרווחים בשרשרת האספקה של השבבים.",
+   "src": "TIKR.com",
+   "sum": "בכירה בקוואלקום אמרה כי החברה אינה יכולה להשתמש ב-HBM בשבבים שלה, וכי לא כל שבב AI חייב זיכרון מסוג SK Hynix. המניה נסחרה אתמול ב-155.65 דולר (עלייה של 2.43%).",
+   "t": [
+    "QCOM",
+    "000660",
+    "MU"
+   ],
+   "title": "קוואלקום: לא כל שבב AI צריך HBM, והשוק עדיין מחפש את הכיוון",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1vMmdWS3B5SDVIUElTdzhtZVB6UWE4Wi02M1JWUVM4SVRyRXYtZ0NkdGd6UzBZMTFncFc2cjkxT2ZTSWREbGUza2RXWUxNM3EtSXVCRGZqb3R5XzhWaTRhbUlEM0JNdlA1X3N5aFdqcExYbzQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "NVDA": "-"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) חשופות ישירות לסיכון המימון, ואנבידיה (NVDA) נחשפת לחולשה בלקוחות הניאו-ענן שלה.",
+   "k": 2026121472,
+   "macro": "מימון פרויקטי מרכזי הנתונים מתחיל להוות צוואר בקבוק, והשוק מתמחר מחדש את הסיכון באשראי של חברות ה-AI הצעירות.",
+   "src": "Yahoo Finance",
+   "sum": "מניות חברות הניאו-ענן ירדו בעקבות אזהרה של אנבידיה מעיכובים אפשריים במימון. נביוס (NBIS) נסחרה אתמול ב-84.29 דולר (ירידה של 6.58%) וקורוויב (CRWV) ב-40.75 דולר (ירידה של 7.24%).",
    "t": [
     "NBIS",
-    "CRWV"
+    "CRWV",
+    "NVDA"
    ],
-   "title": "NBIS נותרת הניאו-ענן היחידה במדד Nasdaq-100 לאחר הוצאת CoreWeave",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeTB0dXRQNkJBdHlGenRFaFM3QUs1RU1lMXZOU1pjeWpjRDlpMVF6YUtTX1ZoaXBOanpueVZrTFA1SUg4N2dINnNMN0dXa1ZIS0JXY21hLUpMX0lYSUtpcVlVa0xGeU9wMWJEaFVQUnhva3RtSmxLV1hBNm44eEU4aF9QVGN4LVllVGh3QVRHSU9QVTR6TkwtM01vTXpSWEk?oc=5",
+   "title": "CoreWeave, IREN ו-Nebius צונחות לאחר אזהרת אנבידיה מעיכובים במימון הניאו-ענן",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbHRDSzlqSHBQQ0l5bU5hV1Q5dm1xdHJwdXlqWk9DcGl3QUVuTDNuR0FJY1Z6dXVGblV6N3RkUUhSQlRnUEpMOXNwNkdMVnplc0gtZEJjM2F0WWVRQ1JkOE5XQWpURFppNm5vNWxFQ2k3QnA3UGZDT245V2N5T0VYTjg0TERaeERfeVlMWFV0X0pGNWt6NzJSUzJPLXdVcDNS?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "14.12.2026",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±",
+    "000660": "±"
+   },
+   "impact": "מיקרון (MU), סנדיסק (SNDK) ו-SK Hynix (000660) מושפעות מהערכת המחזור של שוק הזיכרון.",
+   "k": 2026121473,
+   "macro": "האם מחזור הזיכרון הנוכחי נמשך או נכנס להאטה הוא השאלה המרכזית למשקיעים בסקטור השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "JPMorgan שומרת על עמדה חיובית כלפי מניות הזיכרון, אך כבר מתחילה לשלב בתמחור תרחיש של האטה במחזור. מיקרון (MU) נסחרה אתמול ב-756.75 דולר (עלייה של 6.62%).",
+   "t": [
+    "MU",
+    "SNDK",
+    "000660"
+   ],
+   "title": "JPMorgan אופטימית לגבי מניות זיכרון, אך מתחילה לתמחר את הירידה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaVpSQVllVlRab2lUQ0h3Wmh4OXBaaklXZHJoSkt1ZzZiTlhMVnlCbTUyeFk1Ty1NMzNSWFE2bE1ia0tOcHNvd0V4anFoeHo5VWF3QlNhcXNqS195NGItUnh1LWlZUmVDXzNRcHpzR3hXc1NjWWhDdW9FR1FVdXZnM2RIaFRGUkwtZkJQODZqZVAtOVRGX3dDbTlydjFNOTFncGpFag?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "14.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "GOOG": "+"
+   },
+   "impact": "אמזון (AMZN) ואלפבית (GOOG) חשופות לשוק ה-AI דרך השקעותיהן ושיתופי הפעולה שלהן עם Anthropic, והשוק מתמחר את חשיבותה.",
+   "k": 2026121474,
+   "macro": "הנפקות של חברות AI מובילות הופכות את התחום לנכס מסחרי נגיש יותר, ומשפיעות על תמחור כלל שוק ה-AI.",
+   "src": "Investing.com",
+   "sum": "אנליסטים החלו לסקר את מניית Anthropic לאחר ההנפקה, עם המלצות חיוביות בעיקר. מורגן סטנלי פתחה כיסוי בדירוג Overweight ויעד מחיר של 175 דולר.",
+   "t": [
+    "AMZN",
+    "GOOG"
+   ],
+   "title": "וול סטריט מציגה עמדה חיובית לגבי Anthropic לאחר ההנפקה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUUhKdlJmZmNHcGVIdE9oNzFSMUNoVWRaYTJybGlIWVQ3aUdCX0NwWlhxSXBRY2pwMFBOdlNoai13bUdDQ2Z3cmZXN0hEakJHN0kxNW5hNFFXQ3RuLThLNkhHQjJnam54U1pyRThyVENDSkp1cFdHYTFOck1EVnpBNUR3RU5DOGFKcmFybmRrM0RYS1Rhak9jZmRrOHdUNktJaXJiN3loTDNtdmFTamJmX1hKZWMtNFdKSUN4LUFvcjdSMWJtWllXag?oc=5",
    "auto": true
   }
  ]

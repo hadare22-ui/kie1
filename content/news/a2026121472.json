@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "NVDA": "-"
+ },
+ "impact": "נביוס (NBIS) וקורוויב (CRWV) חשופות ישירות לסיכון המימון, ואנבידיה (NVDA) נחשפת לחולשה בלקוחות הניאו-ענן שלה.",
+ "k": 2026121472,
+ "macro": "מימון פרויקטי מרכזי הנתונים מתחיל להוות צוואר בקבוק, והשוק מתמחר מחדש את הסיכון באשראי של חברות ה-AI הצעירות.",
+ "src": "Yahoo Finance",
+ "sum": "מניות חברות הניאו-ענן ירדו בעקבות אזהרה של אנבידיה מעיכובים אפשריים במימון. נביוס (NBIS) נסחרה אתמול ב-84.29 דולר (ירידה של 6.58%) וקורוויב (CRWV) ב-40.75 דולר (ירידה של 7.24%).",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "NVDA"
+ ],
+ "title": "CoreWeave, IREN ו-Nebius צונחות לאחר אזהרת אנבידיה מעיכובים במימון הניאו-ענן",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbHRDSzlqSHBQQ0l5bU5hV1Q5dm1xdHJwdXlqWk9DcGl3QUVuTDNuR0FJY1Z6dXVGblV6N3RkUUhSQlRnUEpMOXNwNkdMVnplc0gtZEJjM2F0WWVRQ1JkOE5XQWpURFppNm5vNWxFQ2k3QnA3UGZDT245V2N5T0VYTjg0TERaeERfeVlMWFV0X0pGNWt6NzJSUzJPLXdVcDNS?oc=5",
+ "auto": true
+}
