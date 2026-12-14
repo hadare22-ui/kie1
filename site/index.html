@@ -860,7 +860,7 @@ function peerTable(sid) {
   var col = function (v, suf, color) { if (v == null) return '<td>—</td>'; var t = (suf === '%' ? fmtP(v) : v.toFixed(1)); return '<td class="rc ' + (color ? cls(v) : '') + '">' + N(t) + '</td>'; };
   return '<div class="tbl-wrap"><table class="rt peers"><thead><tr><th>חברה</th><th>מכפיל רווח צפוי</th><th>מכפיל מכירות</th><th>צמיחת הכנסות</th><th>מרווח תפעולי</th><th>מתחילת השנה</th></tr></thead><tbody>' +
     P.map(function (p) { return '<tr' + (p[2] ? ' class="mine"' : '') + '><td>' + (p[2] ? '<a class="mono" href="#co-' + p[1].toLowerCase() + '">' + p[1] + '</a>' : '<span class="mono">' + p[1] + '</span>') + ' · ' + p[0] + (p[2] ? ' <span class="pill acc" style="font-size:.7rem">בתיק</span>' : '') + '</td>' + col(p[3]) + col(p[4]) + col(p[5], '%', true) + col(p[6], '%', true) + col(p[7], '%', true) + '</tr>'; }).join('') +
-    '</tbody></table></div><p class="note">' + (CH.peerNote[sid] || '') + '</p>';
+    '</tbody></table></div><p class="note">' + (CH.peerNote[sid] || '').replace(/ל[^—;()]{1,30}— לפי סגירת \d\d\.\d\d;\s*/g, '') + '</p>';
 }
 function QUICK_HTML(c) {
   var t = c.t, px = CH.px[t]; if (!px) return '';
@@ -868,7 +868,7 @@ function QUICK_HTML(c) {
   var strip = '<div class="rstrip">' + PER.map(function (p) { return '<span><small>' + p[1] + '</small><b class="num ' + cls(r[p[0]]) + '">' + fmtP(r[p[0]]) + '</b></span>'; }).join('') + '</div>';
   var quick = '<div class="panel quick"><h3>במבט מהיר</h3><p><b>' + v.label + ' · ' + N(v.score + '/10') + '</b> — ' + v.headline + '</p><ul>' + v.bull.slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
     '<p><span class="pill neg">הסיכון העיקרי</span> ' + v.bear[0] + '</p><p><span class="pill warn">הקטליזטור הבא</span> ' + c.report.next + '</p></div>';
-  var tgt = g ? '<div class="panel"><h3>יעדי האנליסטים</h3>' + rangeSVG(g.low, g.high, px.last, {avg: g.avg}) +
+  var tgt = g && !usModel(t) ? '<div class="panel"><h3>יעדי האנליסטים</h3>' + rangeSVG(g.low, g.high, px.last, {avg: g.avg}) +
     '<div class="rleg"><span><i style="background:#fff"></i>מחיר</span><span><i style="background:#3FE0FF;opacity:.6"></i>טווח היעדים (נמוך–גבוה)</span><span><i style="background:#8C7BFF"></i>יעד ממוצע</span></div><p class="note">' + N(g.n) + ' אנליסטים · טווח ' + N(fmt(g.low) + '–' + fmt(g.high) + '$') + ' · פוטנציאל לממוצע ' + N(fmtP(upside(t))) + ' · ' + g.src + '</p><div class="px-fresh">' + fresh(g.asof, 'יעדים') + '</div>' +
     (rt ? '<h3 style="margin-top:12px">התפלגות ההמלצות</h3>' + ratingsBar(rt) + '<p class="note">' + rt.src + ', ' + rt.month + '</p>' : '') + '</div>' : '';
   var w52 = '<div class="panel"><h3>טווח 52 שבועות</h3>' + rangeSVG(w[0], w[1], px.last, {color: '#8C7BFF'}) + '<div class="rleg"><span><i style="background:#fff"></i>מחיר</span><span><i style="background:#8C7BFF;opacity:.6"></i>שפל–שיא</span></div><p class="note">' + N(fmtP(pct(px.last, w[1]))) + ' מהשיא · ' + N(fmtP(pct(px.last, w[0]))) + ' מהשפל · סגירה ' + CH.lastDate + '</p></div>';
@@ -950,6 +950,12 @@ function compLead(h) { /* פסקת הפתיחה של פרק המתחרות בל�
   var m = /<p>([\s\S]*?)<\/p>/.exec(h || ''); if (!m) return ''; var t = m[1].replace(/<[^>]+>/g, '').trim(); return t.length > 420 ? t.slice(0, t.lastIndexOf(' ', 410)) + '…' : t; }
 function valBlock(t) {
   var v = CH.val && CH.val[t]; if (!v || v.cur == null || v.min == null) return '';
+  var VV = typeof valItem === 'function' ? valItem(t) : null;
+  if (VV && VV.market === 'us' && okN(VV.price)) { /* מכפיל נוכחי מחושב מחדש ממחיר הסגירה האחיד; בלי רווח צפוי — הקטע מושמט */
+    if (!/רווח צפוי/.test(v.metric) || !okN(VV.eps1) || VV.eps1 <= 0) return '';
+    var cur = VV.price / VV.eps1; v = Object.assign({}, v, {cur: cur, note: 'מכפיל של כ-' + cur.toFixed(1) + ' על הרווח הצפוי לשנה הקרובה (מחיר סגירה ' + vxClose(VV, t) + ') — ' + (cur <= v.min ? 'הנמוך ביותר בטווח ההיסטורי' : cur >= v.max ? 'הגבוה ביותר בטווח ההיסטורי' : cur < v.med ? 'מתחת לחציון ההיסטורי (' + v.med.toFixed(1) + ')' : 'מעל החציון ההיסטורי (' + v.med.toFixed(1) + ')') + '.', src: String(v.src || '').replace(/;?\s*מכפיל נוכחי לפי[^;]*$/, '')});
+    if (v.cur < v.min) v.min = v.cur; if (v.cur > v.max) v.max = v.cur;
+  }
   return '<div class="panel"><h3>' + v.metric + ' מול הטווח ההיסטורי (' + v.period + ')</h3>' + rangeSVG(v.min, v.max, v.cur, {avg: v.med, color: '#FFB84D', sym: 'x'}) +
     '<div class="rleg"><span><i style="background:#fff"></i>היום</span><span><i style="background:#FFB84D;opacity:.6"></i>טווח היסטורי</span><span><i style="background:#8C7BFF"></i>חציון</span></div><p>' + (v.note || '') + '</p><p class="note">' + (v.src || '') + '</p></div>';
 }
@@ -970,15 +976,30 @@ function tlBlock(t) {
 }
 /* top houses + super investors */
 function rTone(r) { return /קני|יתר|עדיף|Buy|Outperform/.test(r) ? 'pos' : /מכיר|חסר|Sell/.test(r) ? 'neg' : 'warn'; }
+/* מחיר אחד לעמוד: מחיר הסגירה של הערכת השווי עם תאריכו; מספרים תלויי-מחיר בטקסטים קבועים מחושבים מחדש או מוסרים */
+function pgClose(t, px) {
+  var V = typeof valItem === 'function' ? valItem(t) : null;
+  if (!V || V.market !== 'us' || !okN(V.price)) return {px: px, date: ((window.CHARTS || CH || {}).pxDate || {})[t] || ''};
+  var o = Object.assign({}, px || {}); if (!px || px.last !== V.price) delete o.d1; o.last = V.price;
+  return {px: o, date: vxClose(V, t)};
+}
+function takeFix(t, h) {
+  var V = typeof valItem === 'function' ? valItem(t) : null; if (!V || !okN(V.price) || !h) return h;
+  var M = vxModel(V), sy = V.sym || '$', cl = vxClose(V, t);
+  return h.replace(/היעד הממוצע[^—;]*?\([^)]*\d\d\.\d\d\)/g, function () {
+    return M ? 'היעד הממוצע של בתי ההשקעות ' + vxF(M.avg, sy) + ' ' + (M.avg >= V.price ? 'גבוה' : 'נמוך') + ' ב-' + Math.abs(pct(M.avg, V.price)).toFixed(0) + '% ממחיר הסגירה (' + vxF(V.price, sy) + (cl ? ', ' + cl : '') + ')' : 'היעד הממוצע';
+  });
+}
 function instBlock(c, skipTake) {
-  var t = c.t, I = CH.inst && CH.inst[t], g = CH.tg[t], px = CH.px[t], sym = CUR(t); if (!I) return '';
+  var t = c.t, I = CH.inst && CH.inst[t], g = CH.tg[t], px = pgClose(t, CH.px[t]).px, sym = CUR(t), VM = valItem(t) && valItem(t).market === 'us'; if (!I) return '';
   var dots = (I.houses || []).filter(function (h) { return h[2] != null; }).map(function (h) { return [h[2], rTone(h[1]) === 'pos' ? '#2FE6A0' : rTone(h[1]) === 'neg' ? '#FF5D7D' : '#FFB84D', h[0]]; });
   var lo = g ? g.low : Math.min.apply(null, dots.map(function (d) { return d[0]; })), hi = g ? g.high : Math.max.apply(null, dots.map(function (d) { return d[0]; }));
   var chart = px && dots.length ? rangeSVG(lo, hi, px.last, {avg: g ? g.avg : null, dots: dots, sym: sym === '$' ? '$' : ''}) + '<div class="rleg"><span><i style="background:#fff"></i>מחיר</span><span><i style="background:#3FE0FF;opacity:.6"></i>טווח כל האנליסטים</span><span><i style="background:#8C7BFF"></i>ממוצע</span><span><i style="background:#2FE6A0"></i>יעד בית בכיר — קנייה</span><span><i style="background:#FFB84D"></i>החזק</span><span><i style="background:#FF5D7D"></i>מכירה</span></div>' : '';
   var tbl = (I.houses || []).length ? '<div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>המלצה</th><th class="num">יעד</th><th class="num">אפסייד</th><th>תאריך</th><th>התזה</th></tr></thead><tbody>' +
     I.houses.map(function (h) { var up = h[2] != null && px ? pct(h[2], px.last) : null; return '<tr><td><b>' + h[0] + '</b></td><td><span class="pill ' + rTone(h[1]) + '">' + h[1] + '</span></td><td class="num">' + f2(h[2]) + (h[3] != null && h[3] !== h[2] ? ' <small class="was">(' + f2(h[3]) + ')</small>' : '') + '</td><td class="num rc ' + cls(up) + '">' + fmtP(up) + '</td><td class="num">' + (h[4] || '') + '</td><td class="th">' + (h[7] ? '<a href="' + h[7] + '" target="_blank" rel="noopener">' + h[5] + '</a>' : h[5]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">בסוגריים — היעד הקודם. אפסייד מחושב מול סגירה ' + (CH.lastDate || '') + '. מקורות: ' + uniq(I.houses.map(function (h) { return h[6]; })).join(', ') + '.</p>' : '';
   var hold = (I.holders || []).length ? '<h3 style="margin-top:6px">משקיעי-על וקרנות</h3><div class="holders">' + I.holders.map(function (h) { var a = /נכנס|הגדיל/.test(h[1]) ? 'pos' : /מכר|הקטין/.test(h[1]) ? 'neg' : 'acc'; return '<div class="hold"><span class="pill ' + a + '">' + h[1] + '</span><b>' + h[0] + '</b><small>' + h[2] + ' · ' + h[3] + '</small></div>'; }).join('') + '</div><p class="note">מדיווחי 13F לרשות ניירות ערך האמריקאית (מוגשים עד 45 יום אחרי סוף הרבעון) ודיווחי החברות.</p>' : '';
-  var take = I.take ? '<div class="callout take"><b>הניתוח:</b> ' + I.take + (I.bull && I.bear ? '<div class="bb2"><span class="pill pos">השורי ביותר: ' + I.bull[0] + ' · ' + f2(I.bull[1]) + '</span><span class="pill neg">הדובי ביותר: ' + I.bear[0] + ' · ' + f2(I.bear[1]) + '</span></div>' : '') + '</div>' : '';
+  var take = I.take ? '<div class="callout take"><b>הניתוח:</b> ' + takeFix(t, I.take) + (I.bull && I.bear && !VM ? '<div class="bb2"><span class="pill pos">השורי ביותר: ' + I.bull[0] + ' · ' + f2(I.bull[1]) + '</span><span class="pill neg">הדובי ביותר: ' + I.bear[0] + ' · ' + f2(I.bear[1]) + '</span></div>' : '') + '</div>' : '';
+  if (VM) { chart = ''; tbl = ''; } /* יעדי הבתים והטווח מוצגים במודל האנליסטים בפרק הערכת השווי */
   return (skipTake ? '' : take) + (chart ? '<div class="panel"><h3>יעדי הבתים הבכירים על הטווח</h3>' + chart + '</div>' : '') + tbl + hold;
 }
 function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
@@ -1033,7 +1054,8 @@ function priceBox(c) {
 /* panels split out of QUICK_HTML for the v27 company layout */
 function P_quick(c) { var v = c.verdict; return '<div class="panel quick"><h3>השורה התחתונה</h3><p class="qh"><b>' + v.label + ' · ' + N(v.score + '/10') + '</b> — ' + v.headline + '</p><ul>' + v.bull.slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
     '<p><span class="pill neg">הסיכון העיקרי</span> ' + v.bear[0] + '</p><p><span class="pill warn">הקטליזטור הבא</span> ' + c.report.next + '</p></div>'; }
-function P_tgt(c) { var t = c.t, g = CH.tg[t], rt = CH.rt[t], px = CH.px[t], sym = CUR(t); if (!g || !px) return '';
+function usModel(t) { var V = typeof valItem === 'function' ? valItem(t) : null; return !!(V && V.market === 'us' && vxModel(V)); }
+function P_tgt(c) { var t = c.t, g = CH.tg[t], rt = CH.rt[t], px = CH.px[t], sym = CUR(t); if (!g || !px || usModel(t)) return '';
   return '<div class="panel"><h3>קונצנזוס כלל האנליסטים</h3>' + rangeSVG(g.low, g.high, px.last, {avg: g.avg, sym: sym === '$' ? '$' : ''}) +
     '<div class="rleg"><span><i style="background:#fff"></i>מחיר</span><span><i style="background:#3FE0FF;opacity:.6"></i>טווח היעדים</span><span><i style="background:#8C7BFF"></i>יעד ממוצע</span></div><p class="note">' + N(g.n) + ' אנליסטים · טווח ' + N(f2(g.low) + '–' + f2(g.high)) + ' · פוטנציאל לממוצע ' + N(fmtP(upside(t))) + ' · ' + g.src + '</p><div class="px-fresh">' + fresh(g.asof, 'יעדים') + '</div>' +
     (rt ? '<h3 style="margin-top:12px">התפלגות ההמלצות</h3>' + ratingsBar(rt) + '<p class="note">' + rt.src + ', ' + rt.month + '</p>' : '') + '</div>'; }
@@ -1149,14 +1171,20 @@ function coContent(c, market) {
     fin: S.fin, invest: S.invest, vision: S.vision, mgmt: S.mgmt, comp: S.comp, sector: S.sector, essence: S.essence
   };
 }
+function stalePx(t, h) { /* משפט "נסגרה ב-<תאריך ישן> במחיר X" בטקסט קבוע — מוחלף במחיר הסגירה של העמוד */
+  var V = typeof valItem === 'function' ? valItem(t) : null; if (!V || !okN(V.price) || typeof h !== 'string') return h;
+  var cl = vxClose(V, t), sy = V.sym || '₪';
+  return takeFix(t, h).replace(/נסגרה ב-\d\d\.\d\d(?:\.\d{2,4})? (?:על בסיס מחיר אחרון של|במחיר של) [\d.,]+ ?(?:ש״ח|ש"ח|ש&quot;ח|₪|\$)(?: מיום \d\d\.\d\d(?:\.\d{2,4})?)?(?:[^<.…]|\.\d)*[….]?/g, 'נסגרה ב-' + cl + ' במחיר של ' + vxF(V.price, sy) + '.');
+}
 function coTail(c, content, i1, i2) {
+  var raw = content; content = {}; Object.keys(raw).forEach(function (k) { content[k] = stalePx(c.t, raw[k]); });
   var deep = SECTION_ORDER.filter(function (x) { return content[x[0]]; });
   return '<section class="block cs" id="c-deep"><div class="sec-h"><span class="idx">' + i1 + '</span><h2>ניתוח מעמיק</h2><span class="note">' + deep.length + ' פרקים · לחצו לפתיחה</span></div><div class="deep-grid">' +
     deep.map(function (x, i) { var txt = String(content[x[0]]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return '<details class="deep" id="' + x[0] + '"' + (i < 2 ? ' open' : '') + '><summary><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b>' + x[1] + '</b><small>' + txt.slice(0, 120) + '…</small></summary><div class="prose">' + content[x[0]] + '</div></details>'; }).join('') + '</div></section>' +
     '<section class="block cs" id="c-verdict"><div class="sec-h"><span class="idx">' + i2 + '</span><h2>השורה התחתונה — כדאיות</h2></div>' + verdictHTML(c) + '</section>' +
     '<section class="block" id="sources"><h3>מקורות לעמוד זה</h3><ul class="src">' + c.sources.map(function (x) { return '<li><a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>' + (x[2] ? ' <span class="flag">' + x[2] + '</span>' : '') + '</li>'; }).join('') + '</ul></section>';
 }
-function instTake(c) { var I = CH.inst && CH.inst[c.t]; if (!I || !I.take) return ''; return '<div class="callout take"><b>מה אומרים הבכירים</b><p>' + I.take + '</p>' + (I.bull && I.bear ? '<div class="bb2"><span class="pill pos">הכי שורי: ' + I.bull[0] + ' · ' + f2(I.bull[1]) + '</span><span class="pill neg">הכי דובי: ' + I.bear[0] + ' · ' + f2(I.bear[1]) + '</span></div>' : '') + '</div>'; }
+function instTake(c) { var I = CH.inst && CH.inst[c.t]; if (!I || !I.take) return ''; return '<div class="callout take"><b>מה אומרים הבכירים</b><p>' + takeFix(c.t, I.take) + '</p>' + (I.bull && I.bear && !(valItem(c.t) && valItem(c.t).market === 'us') ? '<div class="bb2"><span class="pill pos">הכי שורי: ' + I.bull[0] + ' · ' + f2(I.bull[1]) + '</span><span class="pill neg">הכי דובי: ' + I.bear[0] + ' · ' + f2(I.bear[1]) + '</span></div>' : '') + '</div>'; }
 document.addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('[data-jump]') : null; if (!a) return; var el = document.getElementById(a.getAttribute('data-jump')); if (el && el.tagName === 'DETAILS') el.open = true; }, true);
 function setMastH() { var m = document.querySelector('.mast'); if (m) document.documentElement.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
 window.addEventListener('resize', setMastH); window.addEventListener('hashchange', function () { setTimeout(setMastH, 50); }); setTimeout(setMastH, 300);
@@ -1354,7 +1382,7 @@ function lqCell(kind, k, f) { /* [טקסט, מחלקת צבע] */
   if (f === 'when') return [lqWhen(q), q.live ? 'live' : ''];
   if (f === 'd1') return [fmtP(px.d1, 2), cls(px.d1)];
   if (f === 'fh') { var fh = w && okN(w[1]) ? pct(px.last, w[1]) : null; return [fmtP(fh), cls(fh)]; }
-  if (f === 'val') { var V = valItem(k), up = V && okN(V.fair) ? pct(V.fair, px.last) : null; return [fmtP(up), cls(up)]; } /* מרווח מהשווי ההוגן (בסיס) — חי */
+  if (f === 'val') { var V = valItem(k), up = V && okN(V.fair) && !vxWide(V) ? pct(V.fair, px.last) : null; return [fmtP(up), cls(up)]; } /* מרווח מהשווי ההוגן (בסיס) — חי */
   var r = lqR(px, f); return [fmtP(r), cls(r)];
 }
 function LQ(kind, k, f, tag) { var c = lqCell(kind, k, f); return '<' + (tag || 'span') + ' class="num lq ' + c[1] + '" data-lq="' + kind + ':' + k + ':' + f + '">' + c[0] + '</' + (tag || 'span') + '>'; }
@@ -1576,11 +1604,12 @@ function valItem(k) { var V = window.VAL && VAL.items && VAL.items[k]; if (V && 
 function valPx(V, k) { if (V.market === 'us') { var c = (typeof CH !== 'undefined' && CH.px && CH.px[k]); return c && okN(c.last) ? c.last : V.price; } var q = lqQ('il', k); return q ? q.px.last : V.price; }
 function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנו מול יעדי בתי ההשקעות והמחיר */
   var px = V.price, sy = V.sym || '₪', C = V.cons, ai = V.ai || {}, usd = C && C.usd, fx = usd && V.price ? null : 1;
-  var notes = (ai.notes || []).filter(function (n) { return okN(n.target); });
+  var notes = (ai.notes || []).filter(function (n) { return okN(n.target); }), M = vxModel(V);
+  if (M) { C = {low: M.lo, high: M.hi, avg: M.avg, n: M.n}; usd = false; notes = M.notes.map(function (n) { return {house: n.house, date: n.date, target: vxCv(V, n)}; }); }
   var conv = function (v) { return usd && V.fx0 ? v * V.fx0 : v; };
   var pts = [px].concat(V.scen); if (C && C.low) pts.push(C.low, C.high); if (!usd) notes.forEach(function (n) { pts.push(n.target); });
   var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), pad = (hi - lo) * 0.08 || hi * 0.1; lo = Math.max(0, lo - pad); hi += pad;
-  var x = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); }, f = function (v) { return v < 20 ? v.toFixed(2) : v.toFixed(0); };
+  var x = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); }, f = function (v) { return v < 20 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US'); };
   var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), ticks = []; [1, 2, 5, 10].some(function (m) { if ((hi - lo) / (step * m) <= 6) { step *= m; return true; } });
   for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
   var pl = '<i class="vx-px" style="left:' + x(px) + '%"></i>';
@@ -1588,7 +1617,7 @@ function valField(V, k) { /* ציר מחירים אחד: התרחישים שלנ
   var row1 = '<div class="vx-r"><div class="vx-l">הערכת השווי שלנו</div><div class="vx-t">' + pl + '<i class="vx-band us" style="left:' + x(V.scen[0]) + '%;width:' + (x(V.scen[2]) - x(V.scen[0])) + '%"></i>' + mk(V.scen[0], 'neg', 'פסימי') + mk(V.scen[1], 'acc', 'ריאלי') + mk(V.scen[2], 'pos', 'אופטימי') + '</div></div>';
   var row2 = '';
   if (C && C.low && C.high) {
-    var dots = usd ? '' : notes.map(function (n) { return '<span class="vx-d" style="left:' + x(n.target) + '%" title="' + esc(n.house + ' · ' + n.target + ' ' + sy + ' · ' + n.date) + '"></span>'; }).join('');
+    var dots = usd ? '' : notes.map(function (n) { return '<span class="vx-d" style="left:' + x(n.target) + '%" title="' + esc(n.house + ' · ' + f(n.target) + ' ' + sy + ' · ' + n.date) + '"></span>'; }).join('');
     row2 = '<div class="vx-r"><div class="vx-l">יעדי האנליסטים' + (C.n ? ' (' + C.n + ')' : '') + '</div><div class="vx-t">' + pl + '<i class="vx-band an" style="left:' + x(C.low) + '%;width:' + (x(C.high) - x(C.low)) + '%"></i>' + dots + mk(C.low, 'an', 'נמוך') + mk(C.avg, 'an', 'ממוצע') + mk(C.high, 'an', 'גבוה') + '</div></div>';
   }
   return '<div class="vx">' + row1 + row2 + '<div class="vx-r vx-ax"><div class="vx-l"></div><div class="vx-t">' + pl + ticks.map(function (v) { return '<span style="left:' + x(v) + '%">' + N(f(v)) + '</span>'; }).join('') +
@@ -1612,11 +1641,15 @@ var RT_HE = {'buy': 'קנייה', 'strong buy': 'קנייה חזקה', 'outperfo
 function rtHe(r) { if (!r) return ''; var k = String(r).toLowerCase().trim(); if (RT_HE[k]) return RT_HE[k];
   return String(r).replace(/strong buy|market perform|sector perform|peer perform|equal weight|outperform|underperform|overweight|underweight|buy|hold|sell|neutral|reduce|accumulate/gi, function (w) { return RT_HE[w.toLowerCase()] || w; }).replace(/upgraded?/gi, 'שדרוג').replace(/\bfrom\b/gi, 'מ-'); }
 /* ציון אטרקטיביות (scripts/val_score.py) — מוסתר כשאין נתונים */
-function scItem(k) { var V = window.VAL && VAL.items && VAL.items[k], s = V && V.score; return s && okN(s.total) && s.rating ? s : null; }
+function vxWide(V) { return !!V && okN(V.price) && okN(V.fair) && V.price > 0 && (V.fair / V.price > 2 || V.fair / V.price < 0.5); }
+function scItem(k) { var V = window.VAL && VAL.items && VAL.items[k], s = V && V.score; if (!(s && okN(s.total) && s.rating)) return null;
+  if (vxWide(V)) { var th = s.th || [65, 45], o = Object.assign({}, s, {wide: true, conf: 'נמוכה'}); if (o.total >= th[0]) { o.total = th[0] - 1; o.rating = 'הוגנת'; } if (okN(o.value) && o.value > 60) o.value = 60; return o; }
+  return s; }
 function scTone(r) { return r === 'אטרקטיבית' ? 'pos' : (r === 'פחות אטרקטיבית' || r === 'יקרה') ? 'neg' : 'mid'; }
 function scChip(k) { var s = scItem(k); return s ? ' <span class="pill sc-chip ' + scTone(s.rating) + '" title="ציון אטרקטיביות ' + s.total + ' מתוך 100">' + esc(s.rating) + '</span>' : ''; }
 /* ---- הערכת שווי מורחבת — תבניות דטרמיניסטיות בלבד מתוך data/valuation.json, val_history.json ותחזיות בתי ההשקעות ---- */
 function vxF(v, sy) { return N((v < 20 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')) + (sy ? ' ' + sy : '')); }
+function vxN(v) { return Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}); }
 function vxP(v, d) { return '<span class="num ' + cls(v) + '">' + fmtP(v, d) + '</span>'; }
 function vxD(s) { var a = String(s || '').split('.'); return a.length === 3 ? Date.UTC(+a[2], +a[1] - 1, +a[0]) : NaN; }
 function vxMed(a) { a = a.filter(okN).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
@@ -1631,30 +1664,46 @@ function vxClose(V, k) { /* מחיר הסגירה שנאסף ותאריכו: ה�
 }
 function vxLive(V, k) { var p = valPx(V, k); return okN(p) && okN(V.price) && Math.abs(p / V.price - 1) > 0.0005 ? p : null; }
 function vxComps(s) { return VX_COMP.filter(function (d) { return okN(s[d[0]]); }).map(function (d) { return {k: d[0], n: d[1], v: s[d[0]]}; }); }
-function vxDist(V, k) { /* התפלגות המלצות: מ-research.json, אחרת מטקסט הקונצנזוס */
-  var R = ((window.RESEARCH || {})[k] || {}).ratings;
-  if (R && okN(R.n) && R.n > 0) return {b: (R.sb || 0) + (R.b || 0), h: R.h || 0, s: (R.s || 0) + (R.ss || 0)};
-  var t = (V.cons && V.cons.ratings) || '', m, o = {b: 0, h: 0, s: 0}, re = /(\d+)\s*(Strong Buy|Strong Sell|Buy|Hold|Sell)/gi;
-  while ((m = re.exec(t))) { var w = m[2].toLowerCase(); if (/buy/.test(w)) o.b += +m[1]; else if (/hold/.test(w)) o.h += +m[1]; else o.s += +m[1]; }
-  return o.b + o.h + o.s > 0 ? o : null;
-}
+function vxDist(V, k) { var M = vxModel(V), D = M && M.dist; return D && D.b + D.h + D.s > 0 ? D : null; }
 function vxStance(D) { var n = D.b + D.h + D.s; return D.b / n >= 0.6 ? ['קנייה', 1] : D.s / n >= 0.3 ? ['מכירה', -1] : ['החזקה', 0]; }
+var VX_ALIAS = [['bofa', /בנק אוף אמריקה|bank of america|bofa|merrill/], ['jpm', /גיי פי מורגן|j ?p ?morgan/], ['ms', /מורגן סטנלי|morgan stanley/], ['jef', /גפריס|jefferies/], ['barc', /ברקליס|barclays/], ['citizens', /citizens|סיטיזנס/], ['citi', /^(סיטי|citi|citigroup|סיטיגרופ)( |$)/], ['ubs', /ubs|יו בי אס/], ['gs', /goldman|גולדמן/], ['stonex', /stonex|סטונאקס/], ['melius', /melius|מליוס/], ['oppen', /oppenheimer|אופנהיימר/], ['ives', /ives|דן איבס|yorkville/], ['tdc', /td cowen|טי די קאוון/], ['hcw', /wainwright|וויינרייט/], ['rosen', /rosenblatt|רוזנבלט/], ['bern', /bernstein|ברנשטיין/], ['baird', /baird|ביירד/], ['mizuho', /mizuho|מיזוחו/], ['poalim', /הפועלים|poalim/], ['ibi', /^(ibi|איי בי איי)( |$)/], ['leumi', /לאומי|leumi/]];
+function vxHouseKey(h) {
+  var t = String(h).replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/[.,'׳"״&\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  for (var i = 0; i < VX_ALIAS.length; i++) if (VX_ALIAS[i][1].test(t)) return VX_ALIAS[i][0];
+  return t;
+}
+function vxRtClass(r) { var t = String(r || '').toLowerCase(); if (!t) return 'u'; if (/קני|buy|outperform|overweight|accumulate|יתר|צבירה/.test(t)) return 'b'; if (/מכיר|sell|underperform|underweight|reduce|חסר|הפחתה/.test(t)) return 's'; return 'h'; }
+function vxModel(V) { /* מודל אנליסטים אחד: שמות מנורמלים, הערה אחרונה לכל בית, וכל המספרים מאותה קבוצה */
+  if (V._an !== undefined) return V._an;
+  var ref = vxRef(V), all = {}, i;
+  vxNotes(V).filter(function (n) { return okN(n.target) && n.target > 0; }).forEach(function (n) { var k = vxHouseKey(n.house), o = all[k];
+    if (!o || vxD(n.date) > vxD(o.date) || (vxD(n.date) === vxD(o.date) && !o.rating && n.rating)) { var m = Object.assign({}, n); if (o) { if (!m.rating && o.rating && vxD(o.date) === vxD(n.date)) m.rating = o.rating; } all[k] = m; } });
+  var L = Object.keys(all).map(function (k) { return all[k]; }), days = 90, set = L.filter(function (n) { return vxD(n.date) >= ref - 90 * 864e5; });
+  if (set.length < 3) { set = L; days = 0; }
+  if (!set.length) return (V._an = null);
+  var T = set.map(function (n) { return vxCv(V, n); }), dist = {b: 0, h: 0, s: 0, u: 0}, rc = 0, cu = 0;
+  set.forEach(function (n) { dist[vxRtClass(n.rating)]++; if (okN(n.prev) && n.prev > 0 && vxD(n.date) >= ref - 90 * 864e5) { if (n.target > n.prev) rc++; else if (n.target < n.prev) cu++; } });
+  return (V._an = {notes: set, n: set.length, avg: T.reduce(function (a, c) { return a + c; }, 0) / T.length, med: vxMed(T), hi: Math.max.apply(null, T), lo: Math.min.apply(null, T), dist: dist, rc: rc, cu: cu, days: days});
+}
+function vxAvg(V) { var M = vxModel(V); return M ? M.avg : (V.cons && okN(V.cons.avg) ? V.cons.avg : null); }
 function vxNotes(V) { return ((V.ai || {}).notes || []).filter(function (n) { return n && n.house && n.date && okN(vxD(n.date)); }); }
 function vxCv(V, n) { var C = V.cons; return n.target * ((C && C.usd) || n.usd ? (V.fxr || 1) : 1); }
 function vxCleanPeer(s) { return String(s).replace(/\s+/g, ' ').replace(/,? (Inc|Corporation|Corp|Ltd|plc)\.?$/i, '').replace(/ (I|AG|SA|SE)$/i, '').trim(); }
 function vxBottom(V, k, P, close, live) {
-  var sy = V.sym || '₪', fair = V.fair, up = pct(fair, P), s = scItem(k), ms = (V.methods || []).filter(function (m) { return okN(m.w) && m.w > 0; }).sort(function (a, b) { return b.w - a.w; });
-  var t = ['השווי ההוגן שלנו ל-12 החודשים הקרובים הוא ' + vxF(fair, sy) + ', ' + (up >= 0 ? 'גבוה' : 'נמוך') + ' ב-' + N(Math.abs(up).toFixed(1) + '%') + ' ממחיר הסגירה (' + vxF(P, sy) + (close ? ', ' + close : '') + ').'];
+  var sy = V.sym || '₪', fair = V.fair, up = pct(fair, P), W = vxWide(V), s = scItem(k), ms = (V.methods || []).filter(function (m) { return okN(m.w) && m.w > 0; }).sort(function (a, b) { return b.w - a.w; });
+  var t = [W ? 'טווח השווי ההוגן שלנו ל-12 החודשים הקרובים הוא בין ' + vxF(V.scen[0], sy) + ' ל-' + vxF(V.scen[2], sy) + ' (מפסימי לאופטימי), רחוק מאוד ממחיר הסגירה (' + vxF(P, sy) + (close ? ', ' + close : '') + ') — לכן ההערכה בביטחון נמוך, ואיננה מוצגת כאחוז פוטנציאל בודד.' : 'השווי ההוגן שלנו ל-12 החודשים הקרובים הוא ' + vxF(fair, sy) + ', ' + (up >= 0 ? 'גבוה' : 'נמוך') + ' ב-' + N(Math.abs(up).toFixed(1) + '%') + ' ממחיר הסגירה (' + vxF(P, sy) + (close ? ', ' + close : '') + ').'];
   if (s) {
     var cp = vxComps(s).sort(function (a, b) { return b.v - a.v; });
     t.push('הציון הכולל ' + N(s.total) + ' מתוך 100 — «' + esc(s.rating) + '»' + (s.conf ? ' ברמת ביטחון ' + esc(s.conf) : '') + (cp.length > 1 ? '; הרכיב החזק ביותר הוא ' + cp[0].n + ' (' + N(cp[0].v) + ') והחלש ביותר ' + cp[cp.length - 1].n + ' (' + N(cp[cp.length - 1].v) + ').' : '.'));
   }
   if (ms.length) { var m0 = ms[0], e0 = okN(m0.e) ? m0.e : m0.v[1]; t.push('השיטה בעלת המשקל הגדול ביותר היא «' + esc(m0.label) + '» (' + N(Math.round(m0.w * 100) + '%') + ' מהמשקל, שווי ' + vxF(e0, sy) + ').'); }
-  var kp = '<div class="grid g3"><div class="kpi"><span class="k">שווי הוגן</span><span class="v">' + vxF(fair, sy) + '</span><span class="n">ל-12 חודשים</span></div>' +
-    '<div class="kpi"><span class="k">פוטנציאל</span><span class="v">' + vxP(up) + '</span><span class="n">לעומת מחיר סגירה ' + vxF(P, sy) + '</span></div>' +
+  var kp = '<div class="grid g3">' + (W ? '<div class="kpi"><span class="k">טווח שווי הוגן</span><span class="v" style="font-size:1.1rem">בין ' + vxF(V.scen[0]) + ' ל-' + vxF(V.scen[2], sy) + '</span><span class="n">פסימי עד אופטימי, ל-12 חודשים</span></div>' +
+    '<div class="kpi"><span class="k">ביטחון בהערכה</span><span class="v">נמוך</span><span class="n">השווי רחוק מאוד ממחיר הסגירה ' + vxF(P, sy) + '</span></div>' :
+    '<div class="kpi"><span class="k">שווי הוגן</span><span class="v">' + vxF(fair, sy) + '</span><span class="n">ל-12 חודשים</span></div>' +
+    '<div class="kpi"><span class="k">פוטנציאל</span><span class="v">' + vxP(up) + '</span><span class="n">לעומת מחיר סגירה ' + vxF(P, sy) + '</span></div>') +
     (s ? '<div class="kpi"><span class="k">ציון אטרקטיביות</span><span class="v"><span class="num">' + s.total + '</span></span><span class="n">' + esc(s.rating) + '</span></div>' : '') + '</div>';
   return '<div class="panel vx-bl"><h3>בשורה התחתונה</h3><p class="vx-lead">' + t.join(' ') + '</p>' + kp +
-    '<p class="note">מחיר סגירה' + (close ? ' ' + close : '') + ': ' + vxF(P, sy) + ' — כל המספרים בפרק זה מחושבים לפיו.' + (live ? ' <span class="vx-live">מחיר עכשיו ' + vxF(live, sy) + ' (' + N(Math.round(live / fair * 100) + '%') + ' מהשווי ההוגן)</span>' : '') + '</p></div>';
+    '<p class="note">מחיר סגירה' + (close ? ' ' + close : '') + ': ' + vxF(P, sy) + ' — כל המספרים בפרק זה מחושבים לפיו.' + (live ? ' <span class="vx-live">מחיר עכשיו ' + vxF(live, sy) + (W ? '' : ' (' + N(Math.round(live / fair * 100) + '%') + ' מהשווי ההוגן)') + '</span>' : '') + '</p></div>';
 }
 function vxMethodLine(V, m, sy) {
   var C = V.cons, e = okN(m.e) ? m.e : m.v[1], b = m.v[1], pr = (V.peers || []).filter(function (p) { return okN(p[1]); }), med = vxMed(pr.map(function (p) { return p[1]; })), eps = V.eps ? V.eps[1] : V.eps1, o = '';
@@ -1668,13 +1717,13 @@ function vxMethodLine(V, m, sy) {
     if (det.length) o += ' (' + det.join(': ') + ')';
   } else if (m.kind === 'fcf_dcf' || m.kind === 'eps_dcf') {
     var g = okN(V.g_base) ? V.g_base : (V.g && V.g[1]);
-    o = (m.kind === 'fcf_dcf' ? 'היוון התזרים החופשי' : 'היוון הרווחים הצפויים') + (okN(g) ? ' בצמיחה שנתית של ' + N((g * 100).toFixed(1) + '%') + (V.g && okN(V.g[0]) && okN(V.g[2]) ? ' (טווח ' + N((V.g[0] * 100).toFixed(1) + '%–' + (V.g[2] * 100).toFixed(1) + '%') + ')' : '') + ' לחמש שנים, שמתמתנת בהדרגה לצמיחה ארוכת טווח' : '') + (okN(V.coe) ? ', ושיעור היוון ' + N((V.coe * 100).toFixed(1) + '%') : '') + ' — ' + vxF(b, sy) + ' בתרחיש הריאלי';
+    o = (m.kind === 'fcf_dcf' ? 'היוון התזרים החופשי' : 'היוון הרווחים הצפויים') + (okN(g) ? ' בצמיחה שנתית של ' + N((g * 100).toFixed(1) + '%') + (V.g && okN(V.g[0]) && okN(V.g[2]) ? ' (בין ' + N((V.g[0] * 100).toFixed(1) + '%') + ' ל-' + N((V.g[2] * 100).toFixed(1) + '%') + ')' : '') + ' לחמש שנים, שמתמתנת בהדרגה לצמיחה ארוכת טווח' : '') + (okN(V.coe) ? ', ושיעור היוון ' + N((V.coe * 100).toFixed(1) + '%') : '') + ' — ' + vxF(b, sy) + ' בתרחיש הריאלי';
   } else if (m.kind === 'bank' || m.kind === 'pb') {
     var roe = V.roe && V.roe[1], coe = V.coe3 ? V.coe3[1] : V.coe;
     o = (m.kind === 'bank' ? 'מכפיל הון מוצדק לפי התשואה על ההון' : 'מכפיל הון מול המתחרות') + (okN(V.bvps) ? ': הון למניה ' + vxF(V.bvps, sy) + ' × מכפיל ' + N((b / V.bvps).toFixed(2)) : '') + (m.kind === 'bank' && okN(roe) ? ', תשואה על ההון (ROE) ' + N((roe * 100).toFixed(1) + '%') : '') + (m.kind === 'bank' && okN(coe) ? ' ועלות הון ' + N((coe * 100).toFixed(1) + '%') : '') + ' = ' + vxF(b, sy);
   } else if (m.kind === 'houses') {
-    var T = vxNotes(V).filter(function (n) { return okN(n.target) && vxD(n.date) >= vxRef(V) - 90 * 864e5; }).map(function (n) { return vxCv(V, n); });
-    if (T.length) { var avg = T.reduce(function (a, c) { return a + c; }, 0) / T.length; o = 'יעדים אחרונים של בתי השקעות (' + N(T.length) + ' ב-90 הימים האחרונים): ממוצע ' + vxF(avg, sy) + ', חציון ' + vxF(vxMed(T), sy); }
+    var M = vxModel(V);
+    if (M) o = 'יעדים אחרונים של ' + N(M.n) + ' בתי השקעות: ממוצע ' + vxF(M.avg, sy) + ', חציון ' + vxF(M.med, sy) + ', בין ' + vxF(M.lo) + ' ל-' + vxF(M.hi, sy);
     else o = 'יעד ממוצע של בתי ההשקעות ' + (C && okN(C.avg) ? vxF(C.avg, sy) : vxF(b, sy));
   } else if (m.kind === 'an') {
     o = 'טווח יעדי האנליסטים' + (V.an && V.an.length === 3 ? ': ' + vxF(V.an[0], sy) + ' עד ' + vxF(V.an[2], sy) + ', ממוצע ' + vxF(V.an[1], sy) : '') + (V.an_n ? ' (' + N(V.an_n) + ' אנליסטים)' : '');
@@ -1705,33 +1754,30 @@ function vxImplied(V, P) {
     '<div class="kpi"><span class="k">התחזית שלנו</span><span class="v"><span class="num">' + N(gb.toFixed(1) + '%') + '</span></span><span class="n">בשנה</span></div></div><p>' + t + '</p></div>';
 }
 function vxHouses(V, k, P) {
-  var C = V.cons, sy = V.sym || '₪', notes = vxNotes(V), D = vxDist(V, k), ref = vxRef(V), il = V.market === 'il';
-  if (!(C && okN(C.avg)) && !notes.length) return '';
-  var h = '', n = C && C.n || V.an_n || null;
-  if (C && okN(C.avg)) {
-    var rc = 0, cu = 0; notes.forEach(function (x) { if (okN(x.target) && okN(x.prev) && x.prev > 0 && vxD(x.date) >= ref - 90 * 864e5) { if (x.target > x.prev) rc++; else if (x.target < x.prev) cu++; } });
-    var kp = '<div class="kpi"><span class="k">יעד ממוצע</span><span class="v">' + vxF(C.avg, sy) + '</span><span class="n">' + vxP(pct(C.avg, P)) + ' לעומת מחיר סגירה' + (C.date ? ' · ' + N(esc(C.date)) : '') + '</span></div>';
-    if (okN(C.high) && okN(C.low)) kp += '<div class="kpi"><span class="k">טווח היעדים</span><span class="v">' + vxF(C.low) + '–' + vxF(C.high, sy) + '</span><span class="n">נמוך–גבוה</span></div>';
-    if (n) kp += '<div class="kpi"><span class="k">מספר אנליסטים</span><span class="v">' + N(n) + '</span><span class="n">' + (D ? 'קנייה ' + N(D.b) + ' · החזקה ' + N(D.h) + ' · מכירה ' + N(D.s) : esc(C.src || '')) + '</span></div>';
-    else if (D) kp += '<div class="kpi"><span class="k">המלצות</span><span class="v">' + N(D.b + D.h + D.s) + '</span><span class="n">קנייה ' + N(D.b) + ' · החזקה ' + N(D.h) + ' · מכירה ' + N(D.s) + '</span></div>';
-    if (rc + cu) kp += '<div class="kpi"><span class="k">שינויי יעד ב-90 יום</span><span class="v">↑ ' + N(rc) + ' · ↓ ' + N(cu) + '</span><span class="n">העלאות מול הורדות</span></div>';
-    h += '<div class="grid g4">' + kp + '</div>';
-  }
-  if (notes.length) {
-    var srt = notes.slice().sort(function (a, b) { return vxD(b.date) - vxD(a.date); });
+  var C = V.cons, sy = V.sym || '₪', M = vxModel(V), il = V.market === 'il', ext = C && okN(C.avg) ? C : null;
+  if (!M && !ext) return '';
+  var h = '', D = vxDist(V, k);
+  if (M) {
+    var kp = '<div class="kpi"><span class="k">יעד ממוצע</span><span class="v">' + vxF(M.avg, sy) + '</span><span class="n">' + vxP(pct(M.avg, P)) + ' לעומת מחיר סגירה</span></div>' +
+      '<div class="kpi"><span class="k">חציון · טווח</span><span class="v">' + vxF(M.med, sy) + '</span><span class="n">בין ' + vxF(M.lo) + ' ל-' + vxF(M.hi, sy) + '</span></div>' +
+      '<div class="kpi"><span class="k">בתי השקעות</span><span class="v">' + N(M.n) + '</span><span class="n">' + (D ? 'קנייה ' + N(D.b) + ' · החזקה ' + N(D.h) + ' · מכירה ' + N(D.s) + (D.u ? ' · ללא דירוג ' + N(D.u) : '') : 'הערה אחרונה לכל בית') + '</span></div>';
+    if (M.rc + M.cu) kp += '<div class="kpi"><span class="k">שינויי יעד ב-90 יום</span><span class="v">↑ ' + N(M.rc) + ' · ↓ ' + N(M.cu) + '</span><span class="n">העלאות מול הורדות</span></div>';
+    h += '<div class="grid g4">' + kp + '</div><p class="note">כל המספרים כאן מחושבים מאותה קבוצה: ההערה האחרונה של כל בית השקעות' + (M.days ? ' ב-90 הימים האחרונים' : '') + ' (' + N(M.n) + ' בתים).</p>';
+    var srt = M.notes.slice().sort(function (a, b) { return vxD(b.date) - vxD(a.date); });
     if (il) srt = srt.filter(function (x) { return VX_IL_HOUSE.test(x.house); }).concat(srt.filter(function (x) { return !VX_IL_HOUSE.test(x.house); }));
     h += '<div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>תאריך</th><th>המלצה</th><th class="num">יעד</th><th class="num">שינוי</th><th class="num">פוטנציאל</th><th>נימוק</th><th>מקור</th></tr></thead><tbody>' + srt.map(function (x) {
-      var cur = (C && C.usd) || x.usd ? '$' : sy, ch = okN(x.target) && okN(x.prev) && x.prev > 0 && x.prev !== x.target ? pct(x.target, x.prev) : null;
-      return '<tr><td><b>' + esc(x.house) + '</b></td><td class="num">' + esc(x.date) + '</td><td>' + esc(rtHe(x.rating) || '—') + '</td><td class="num">' + (okN(x.target) ? N(x.target + ' ' + cur) : '—') + '</td><td class="num">' + (ch == null ? '—' : '<span class="' + cls(ch) + '">' + (ch > 0 ? '↑ ' : '↓ ') + N(Math.abs(ch).toFixed(1) + '%') + '</span>') + '</td><td class="num">' + (okN(x.target) ? vxP(pct(vxCv(V, x), P)) : '—') + '</td><td>' + esc(x.thesis || '') + '</td><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      var cur = (C && C.usd) || x.usd ? '$' : sy, ch = okN(x.prev) && x.prev > 0 && x.prev !== x.target ? pct(x.target, x.prev) : null;
+      return '<tr><td><b>' + esc(x.house.replace(/\s*\([^)]*\)/, '')) + '</b></td><td class="num">' + esc(x.date) + '</td><td>' + esc(rtHe(x.rating) || '—') + '</td><td class="num">' + N(vxN(x.target) + ' ' + cur) + '</td><td class="num">' + (ch == null ? '—' : '<span class="' + cls(ch) + '">' + (ch > 0 ? '↑ ' : '↓ ') + N(Math.abs(ch).toFixed(1) + '%') + '</span>') + '</td><td class="num">' + vxP(pct(vxCv(V, x), P)) + '</td><td>' + esc(x.thesis || '') + '</td><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="note">"פוטנציאל" = היעד לעומת מחיר הסגירה' + (il ? '. בתי ההשקעות הישראליים מוצגים ראשונים' : '') + (C && C.usd ? '; יעדי הסימול בנאסד״ק בדולרים, והפוטנציאל אחרי המרה לשקלים' : '') + '.</p>';
   }
+  if (ext) h += '<p class="note">לשם השוואה — קונצנזוס חיצוני' + (ext.src ? ' (' + esc(ext.src) + (ext.date ? ', ' + esc(ext.date) : '') + ')' : '') + ': יעד ממוצע ' + vxF(ext.avg, sy) + (ext.n ? ', ' + N(ext.n) + ' אנליסטים' : '') + (okN(ext.low) && okN(ext.high) ? ', בין ' + vxF(ext.low) + ' ל-' + vxF(ext.high, sy) : '') + '. נתון נפרד ואינו חלק מהחישוב למעלה.</p>';
   var A = V.ai && V.ai.ms && okN(V.ai.ms.fv) ? '<p><b>Morningstar:</b> שווי הוגן ' + N(V.ai.ms.fv + ' ' + ((C && C.usd) ? '$' : sy)) + (V.ai.ms.moat ? ' · חפיר ' + esc(V.ai.ms.moat) : '') + '</p>' : '';
   return '<div class="panel"><h3>מה אומרים בתי ההשקעות</h3>' + A + h + '</div>';
 }
 function vxGap(V) {
-  var C = V.cons, H = (V.ai || {}).he || {}; if (!(C && okN(C.avg)) && !H.gap) return '';
+  var AV = vxAvg(V), H = (V.ai || {}).he || {}; if (AV == null && !H.gap) return '';
   var o = '';
-  if (C && okN(C.avg)) { var g = pct(V.fair, C.avg), sy = V.sym || '₪'; o += '<p>השווי ההוגן שלנו (' + vxF(V.fair, sy) + ') ' + (g >= 0 ? 'גבוה' : 'נמוך') + ' ב-' + N(Math.abs(g).toFixed(1) + '%') + ' מיעד האנליסטים הממוצע (' + vxF(C.avg, sy) + '). ' + vxP(g) + '</p>'; }
+  if (AV != null) { var g = pct(V.fair, AV), sy = V.sym || '₪'; o += '<p>השווי ההוגן שלנו (' + vxF(V.fair, sy) + ') ' + (g >= 0 ? 'גבוה' : 'נמוך') + ' ב-' + N(Math.abs(g).toFixed(1) + '%') + ' מיעד האנליסטים הממוצע (' + vxF(AV, sy) + '). ' + vxP(g) + '</p>'; }
   if (H.gap) o += '<p>' + esc(H.gap) + '</p>';
   return '<div class="panel"><h3>למה אנחנו שונים מהאנליסטים</h3>' + o + '</div>';
 }
@@ -1764,13 +1810,13 @@ function scCard(k) {
   var rows = VX_COMP.map(function (d) { return '<tr><td><b>' + d[1] + '</b></td><td class="num">' + N(W[d[0]] + '%') + '</td><td class="num">' + (okN(s[d[0]]) ? N(s[d[0]]) : '—') + '</td><td>' + what[d[0]] + '</td><td>' + (R[d[0]].length ? R[d[0]].join(' · ') : '') + '</td></tr>'; }).join('');
   var D = vxDist(V, k), cmp = '';
   if (D) {
-    var st = vxStance(D), mine = s.rating === 'אטרקטיבית' ? 1 : s.rating === 'הוגנת' ? 0 : -1, nm = D.b + D.h + D.s, g = okN(V.fair) && V.cons && okN(V.cons.avg) ? pct(V.fair, V.cons.avg) : null;
+    var st = vxStance(D), mine = s.rating === 'אטרקטיבית' ? 1 : s.rating === 'הוגנת' ? 0 : -1, nm = D.b + D.h + D.s, g = okN(V.fair) && vxAvg(V) != null ? pct(V.fair, vxAvg(V)) : null;
     cmp = '<h3>ההשוואה לאנליסטים</h3><p>הדירוג שלנו: <b>' + esc(s.rating) + '</b>; קונצנזוס האנליסטים: <b>' + st[0] + '</b> (' + N(D.b) + ' מתוך ' + N(nm) + ' ממליצים לקנות). ' +
       (mine === st[1] ? 'הדירוגים מתיישבים — שני הצדדים רואים את המניה באותו אופן.' : mine < st[1] ? 'אנחנו זהירים יותר מהאנליסטים' + (g != null && g < 0 ? ': השווי ההוגן שלנו נמוך ב-' + N(Math.abs(g).toFixed(1) + '%') + ' מיעד הקונצנזוס.' : '.') : 'אנחנו חיוביים יותר מהאנליסטים' + (g != null && g > 0 ? ': השווי ההוגן שלנו גבוה ב-' + N(g.toFixed(1) + '%') + ' מיעד הקונצנזוס.' : '.')) + '</p>';
   }
   return '<div class="panel"><h3>ציון אטרקטיביות <span class="pill ' + scTone(s.rating) + '">' + esc(s.rating) + '</span></h3><div class="sc-card"><div class="sc-big"><b class="num">' + s.total + '</b><small>מתוך 100' + (s.conf ? ' · רמת ביטחון ' + esc(s.conf) : '') + '</small></div><div class="sc-bars">' + bars + '</div>' +
     (s.txt ? '<p class="sc-txt">' + esc(s.txt) + '</p>' : '') + '</div><div class="tbl-wrap"><table><thead><tr><th>רכיב</th><th class="num">משקל</th><th class="num">ציון</th><th>מה נמדד</th><th>הנתונים</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="note">' + N(th[0]) + ' ומעלה — אטרקטיבית; ' + N(th[1]) + '–' + N(th[0] - 1) + ' — הוגנת; מתחת ל-' + N(th[1]) + ' — פחות אטרקטיבית. רכיב שאין לגביו נתונים לא נספר, ומשקלי האחרים מתעדכנים בהתאם' + (s.conf ? '. רמת הביטחון בציון: ' + esc(s.conf) : '') + '.</p>' + cmp + '</div>';
+    '<p class="note">' + N(th[0]) + ' ומעלה — אטרקטיבית; ' + 'בין ' + N(th[1]) + ' ל-' + N(th[0] - 1) + ' — הוגנת; מתחת ל-' + N(th[1]) + ' — פחות אטרקטיבית. רכיב שאין לגביו נתונים לא נספר, ומשקלי האחרים מתעדכנים בהתאם' + (s.conf ? '. רמת הביטחון בציון: ' + esc(s.conf) : '') + '.</p>' + cmp + '</div>';
 }
 function vxCatalysts(V, k) {
   var o = [], ref = vxRef(V), sy = V.sym || '₪', nx = ((((window.RESEARCH || {})[k] || {}).earnings || {}).next) || (((window.IL_DATA || {}).tickers || {})[k] || {}).earn_next;
@@ -1815,7 +1861,7 @@ function valHistBlock(k, V) {
   var below = s.filter(function (p) { return p.fair < p.px; }).length, ex = s.length - below;
   var tx = below === s.length ? 'השווי ההוגן נמצא מתחת למחיר לאורך כל התקופה' : ex === s.length ? 'השווי ההוגן נמצא מעל המחיר לאורך כל התקופה' : 'השווי ההוגן עבר בין מעל למתחת למחיר; כיום הוא ' + (last.fair < last.px ? 'מתחת' : 'מעל') + ' למחיר';
   return '<div class="panel"><h3>מחיר מול שווי הוגן</h3>' + svg + '<div class="rleg"><span><i style="background:var(--ink)"></i>מחיר סגירה</span><span><i style="background:var(--cyan)"></i>שווי הוגן</span></div>' + ch +
-    '<p class="note">' + tx + ' (' + N(s.length) + ' ימי מסחר, ' + vhDay(s[0].d).slice(0, 5) + '–' + vhDay(last.d).slice(0, 5) + ').</p></div>';
+    '<p class="note">' + tx + ' (' + N(s.length) + ' ימי מסחר, מ-' + vhDay(s[0].d).slice(0, 5) + ' עד ' + vhDay(last.d).slice(0, 5) + ').</p></div>';
 }
 /* תדריך יומי: שינויי דירוג ופערים מול קונצנזוס — מחושב מהנתונים, בלי מודל */
 function valBriefBlock() {
@@ -1826,13 +1872,13 @@ function valBriefBlock() {
     var s = Hs && Hs[t]; if (Array.isArray(s)) { var r = s.filter(function (p) { return p && p.rating; }), a = r[r.length - 2], b = r[r.length - 1];
       if (a && b && a.rating !== b.rating) { var mv = '', best = 0; ['value', 'quality', 'trend', 'risk'].forEach(function (c) { if (okN(a[c]) && okN(b[c]) && Math.abs(b[c] - a[c]) > best) { best = Math.abs(b[c] - a[c]); mv = LBL[c] + ' (' + a[c] + '→' + b[c] + ')'; } });
         ch.push('<li>' + link + ': ' + esc(a.rating) + ' ← ' + esc(b.rating) + (okN(a.score) && okN(b.score) ? ' (ציון ' + N(a.score + '→' + b.score) + ')' : '') + (mv ? ' · הרכיב שהשתנה: ' + mv : '') + '</li>'); } }
-    if (V.cons && okN(V.cons.avg) && okN(V.fair) && V.cons.avg > 0) gp.push([t, V, pct(V.fair, V.cons.avg), link]);
+    var AV = vxAvg(V); if (AV && okN(V.fair) && AV > 0) gp.push([t, V, pct(V.fair, AV), link, AV]);
   });
   gp.sort(function (a, b) { return Math.abs(b[2]) - Math.abs(a[2]); }); gp = gp.slice(0, 5);
   if (!ch.length && !gp.length) return '';
   return '<section class="block"><div class="sec-h"><h2>הערכת שווי — מה השתנה</h2></div>' + (ch.length ? '<div class="panel"><h3>שינויי דירוג מאז הנקודה הקודמת</h3><ul class="prose">' + ch.join('') + '</ul></div>' : '') +
     (gp.length ? '<div class="panel"><h3>הפער הגדול ביותר מיעד האנליסטים</h3><div class="tbl-wrap"><table><thead><tr><th>מניה</th><th class="num">שווי הוגן</th><th class="num">יעד ממוצע</th><th class="num">פער</th><th>דירוג</th></tr></thead><tbody>' + gp.map(function (g) { var sc = g[1].score;
-      return '<tr><td>' + g[3] + '</td><td class="num">' + vxF(g[1].fair, g[1].sym) + '</td><td class="num">' + vxF(g[1].cons.avg, g[1].sym) + '</td><td class="num">' + vxP(g[2]) + '</td><td>' + (sc && sc.rating ? esc(sc.rating) : '') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">פער = השווי ההוגן שלנו לעומת יעד האנליסטים הממוצע.</p></div>' : '') + '</section>';
+      return '<tr><td>' + g[3] + '</td><td class="num">' + vxF(g[1].fair, g[1].sym) + '</td><td class="num">' + vxF(g[4], g[1].sym) + '</td><td class="num">' + vxP(g[2]) + '</td><td>' + (sc && sc.rating ? esc(sc.rating) : '') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">פער = השווי ההוגן שלנו לעומת יעד האנליסטים הממוצע.</p></div>' : '') + '</section>';
 }
 function vhDay(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? m[3] + '.' + m[2] + '.' + m[1].slice(2) : ''; }
 function valAccBlock() {
@@ -1997,13 +2043,13 @@ window.addEventListener('popstate', function () { NAV_H = null; route(); });
 /* עסקאות בעלי עניין (data/insiders.json): רכישות/מכירות בשוק הפתוח, 90 יום. אין עסקאות — הקטע מושמט. */
 function insFmt(n) { return '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
 function insBlock(t) {
-  var I = window.INS && INS[t]; if (!I || !I.rows || !I.rows.length) return '';
+  var I = window.INS && INS[t]; if (I && I.none && !(I.rows || []).length) return '<p class="ins-sum">בטפסי 4 שהוגשו ב-' + (I.days || 90) + ' הימים האחרונים (' + N(I.none) + ' טפסים) לא נמצאו קניות או מכירות של בעלי עניין בשוק הפתוח; מענקים וניכוי מס אינם נספרים.</p>'; if (!I || !I.rows || !I.rows.length) return '';
   var net = okN(I.net) ? I.net : (I.buy || 0) - (I.sell || 0);
-  var line = '<p class="ins-sum"><b>' + (net >= 0 ? 'קנייה נטו' : 'מכירה נטו') + ' ' + insFmt(net) + '</b> · ' + (I.nb || 0) + ' בעלי עניין קנו, ' + (I.ns || 0) + ' מכרו ב-' + (I.days || 90) + ' הימים האחרונים (שוק פתוח בלבד).</p>';
+  var line = '<p class="ins-sum"><b>' + (net >= 0 ? 'קנייה נטו' : 'מכירה נטו') + ' ' + insFmt(net) + '</b> · ' + (I.nb || 0) + ' בעלי עניין קנו, ' + (I.ns || 0) + ' מכרו ב-' + (I.days || 90) + ' הימים האחרונים (שוק פתוח בלבד' + (I.n ? ', סך הכול ' + I.n + ' עסקאות' : '') + ').</p>';
   return line + '<div class="tbl-wrap"><table class="ins-t"><thead><tr><th>תאריך</th><th>שם</th><th>תפקיד</th><th>פעולה</th><th>מניות</th><th>שווי</th></tr></thead><tbody>' + I.rows.map(function (r) {
     var d = String(r.d).split('-');
     return '<tr><td>' + d[2] + '.' + d[1] + '.' + d[0] + '</td><td>' + esc(r.who) + '</td><td>' + esc(r.role) + '</td><td><span class="pill ' + (r.k === 'buy' ? 'pos' : 'neg') + '">' + (r.k === 'buy' ? 'קנייה' : 'מכירה') + '</span></td><td>' + r.sh.toLocaleString('en-US') + '</td><td>' + insFmt(r.v) + '</td></tr>';
-  }).join('') + '</tbody></table></div>';
+  }).join('') + '</tbody></table></div>' + ((I.n ? I.n > I.rows.length : I.rows.length >= 12) ? '<p class="note">בטבלה העסקאות האחרונות' + (I.n ? ' (' + I.rows.length + ' מתוך ' + I.n + ')' : '') + '; הסכום למעלה כולל את כל העסקאות ב-' + (I.days || 90) + ' הימים.</p>' : '');
 }
 /* מבט על התיק (data/portfolio_overview.json) */
 function pfBars(rows) {
@@ -2139,15 +2185,20 @@ function autoMarket(c) {
   var P = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; };
   var F = function (v) { var a = Math.abs(v), dg = a >= 10000 ? 0 : a >= 100 ? 1 : 2; return v.toLocaleString('en-US', {minimumFractionDigits: dg, maximumFractionDigits: dg}); };
   var Q = function (v) { return sym === '$' ? F(v) + '$' : F(v) + ' ' + sym; };
+  var pc = pgClose(t, px), pdate = pc.date; px = pc.px;
   if (px && okN(px.last)) {
     var ch = function (k) { return okN(px[k]) && px[k] ? (px.last / px[k] - 1) * 100 : null; };
     var parts = [['בשבוע', ch('w')], ['בחודש', ch('m')], ['מתחילת השנה', ch('ytd')], ['ב-12 חודשים', ch('y1')]].filter(function (p) { return p[1] != null; });
-    var s = c.he + ' נסגרה ב-' + ((C.pxDate || {})[t] || '') + ' ב-' + Q(px.last) + (okN(px.d1) ? ' (' + P(px.d1) + ' ביום)' : '') + '. ' +
+    var s = c.he + ' נסגרה ב-' + pdate + ' ב-' + Q(px.last) + (okN(px.d1) ? ' (' + P(px.d1) + ' ביום)' : '') + '. ' +
       (parts.length ? 'שינוי ' + parts.map(function (p) { return p[0] + ' ' + P(p[1]); }).join(', ') + '. ' : '');
     if (w && okN(w[1])) s += 'המחיר ' + P((px.last / w[1] - 1) * 100) + ' מהשיא של 52 השבועות (' + Q(w[1]) + ') ו-' + P((px.last / w[0] - 1) * 100) + ' מהשפל (' + Q(w[0]) + ').';
     out.push('<p>' + s + ' <span class="note">(יאהו פייננס)</span></p>');
   }
-  if (g && okN(g.avg) && px) {
+  var VV = valItem(t), MM = VV && VV.market === 'us' ? vxModel(VV) : null;
+  if (MM && px) {
+    var Dd = MM.dist, nn = Dd.b + Dd.h + Dd.s, s2m = 'יעד בתי ההשקעות הממוצע ' + Q(MM.avg) + ' — ' + P((MM.avg / px.last - 1) * 100) + ' לעומת מחיר הסגירה, בטווח ' + Q(MM.lo) + '–' + Q(MM.hi) + ' (' + MM.n + ' בתי השקעות' + (nn ? '; ' + Math.round(Dd.b / nn * 100) + '% מהם ממליצים על קנייה' : '') + ')';
+    out.push('<p>' + s2m + ' <span class="note">(ההערה האחרונה של כל בית)</span></p>');
+  } else if (g && okN(g.avg) && px) {
     var s2 = 'יעד האנליסטים הממוצע ' + Q(g.avg) + ' — פוטנציאל של ' + P((g.avg / px.last - 1) * 100) + ', בטווח ' + Q(g.low) + '–' + Q(g.high);
     if (rt) { var n = rt.sb + rt.b + rt.h + rt.s + rt.ss; if (n) s2 += '; ' + Math.round((rt.sb + rt.b) / n * 100) + '% מ-' + n + ' האנליסטים ממליצים על קנייה'; }
     out.push('<p>' + s2 + ' <span class="note">(' + (g.src || '') + (g.asof ? ', ' + g.asof : '') + ')</span></p>');
@@ -2337,7 +2388,7 @@ function overlayBonds(B, R) {
 .lv-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lv-day{border:1px solid rgba(127,127,127,.3);background:none;color:inherit;border-radius:14px;padding:3px 11px;cursor:pointer;font:inherit;font-size:.85em}.lv-day.on{background:#3FE0FF;color:#06121c;border-color:#3FE0FF}
 .lv-op{background:rgba(160,120,255,.16);color:#8b6ae6;border:1px solid currentColor}
 .lv-pay{background:rgba(229,160,40,.16);color:#b97a10;border:1px solid currentColor}
-a[data-pay]+.lv-pay{margin-inline-start:4px}
+a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
 .lv-digest{margin:0 0 10px;padding:10px 14px;line-height:1.7;font-size:.95em}
 .lv-lvl{display:inline-block;font-size:.72em;font-weight:600;padding:1px 8px;border-radius:999px;margin-inline-end:4px;vertical-align:1px}
 .lv-a{background:rgba(255,93,125,.16);color:#FF8FA6}.lv-b{background:rgba(63,224,255,.13);color:#7FE9FF}.lv-c{background:rgba(127,127,127,.14);color:inherit;opacity:.8}
@@ -2588,10 +2639,16 @@ a[data-pay]+.lv-pay{margin-inline-start:4px}
       if (!isPayHost(h) || a.classList.contains('lv-tk')) continue;
       var p = a.parentNode; if (p && p.tagName === 'LI' && p.querySelector('.lv-pay')) continue; /* כבר מסומן ברשימת החדשות החמות */
       var c = document.createElement('span'); c.className = 'lv-lvl lv-pay'; c.title = 'הכתבה זמינה למנויים בלבד'; c.textContent = 'למנויים';
-      a.parentNode.insertBefore(c, a.nextSibling);
+      a.parentNode.insertBefore(c, a.nextSibling); a.parentNode.insertBefore(document.createTextNode(' '), c);
     }
   }
-  if (V) { new MutationObserver(function () { payChips(); }).observe(V, {childList: true, subtree: true}); payChips(); }
+  /* טווחים כמו 22%-29%: סימני כיוון סביב המקף, כדי שלא יתהפכו בטקסט עברי */
+  function fixRanges() {
+    if (!V) return; var w = document.createTreeWalker(V, NodeFilter.SHOW_TEXT, null), n, re = /(\d(?:[\d.,]*\d)?%?)\s*[-–]\s*(\d(?:[\d.,]*\d)?%)/g, list = [];
+    while ((n = w.nextNode())) { var p = n.parentNode && n.parentNode.tagName; if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue; if (/%\s*[-–]/.test(n.nodeValue) && n.nodeValue.indexOf('\u200E') < 0) list.push(n); }
+    list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(re, '$1\u200E–\u200E$2'); });
+  }
+  if (V) { new MutationObserver(function () { payChips(); fixRanges(); }).observe(V, {childList: true, subtree: true}); payChips(); fixRanges(); }
 })();
 </script>
 </body></html>
