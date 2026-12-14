@@ -12,8 +12,12 @@ manifest = {}
 for coll in ("site", "companies", "stocks", "news", "il", "il_stocks"):
     d = root / coll.replace("_", "-")
     ids = sorted(p.stem for p in d.glob("*.json")) if d.is_dir() else []
+    shown = []
     for i in ids:  # כל קובץ חייב להיות JSON תקין
-        json.loads((d / f"{i}.json").read_text(encoding="utf-8"))
+        doc = json.loads((d / f"{i}.json").read_text(encoding="utf-8"))
+        if not (coll == "news" and isinstance(doc, dict) and doc.get("hide")):  # ידיעה שהוסתרה (קישור מת) — הקובץ נשמר, לא נטען באתר
+            shown.append(i)
+    ids = shown
     manifest[coll] = ids
 (root / "manifest.json").write_text(
     json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8"
