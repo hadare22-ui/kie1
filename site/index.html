@@ -55,6 +55,7 @@ b{color:#fff;font-weight:600}
 .status em{font-style:normal;color:var(--ink)}
 .status .up{color:var(--neg)} .status .ok{color:var(--pos)}
 .mast-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 8px}
+.back-btn{flex:none;background:transparent;color:var(--text,#e8eef7);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:600 .85rem var(--f-body);cursor:pointer}.back-btn:hover{background:rgba(255,255,255,.08)}.back-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}.back-btn[hidden]{display:none}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:34px;height:34px;border-radius:9px;display:block;flex:none;object-fit:cover}
 .brand b{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
@@ -401,6 +402,7 @@ table.drv td{white-space:nowrap}table.drv .dc{text-align:left}.dbar b{white-spac
   <div class="status"><div class="wrap" id="status"></div></div>
   <div class="wrap">
     <div class="mast-top">
+      <button type="button" class="back-btn" id="backBtn" aria-label="חזרה" hidden>→ חזרה</button>
       <div class="brand"><img class="logo" src="app/f4u-icon-192.png" alt="F4U" width="34" height="34"><div><b dir="ltr">F4U · Finance for You</b><small>מסוף מחקר · עידן הבינה המלאכותית</small></div></div>
       <span class="live"><i></i>עודכן <span class="num" id="upd"></span></span>
     </div>
@@ -1791,7 +1793,7 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || a.hasAttribute('data-jump')) return;
   var h = a.getAttribute('href'); if (h.length < 2) return;
   e.preventDefault(); NAV_H = h;
-  var ok = false; try { if (location.hash !== h) { history.pushState(null, '', h); } ok = true; } catch (x) {}
+  var ok = false; try { if (location.hash !== h) { history.pushState({i: ((history.state && history.state.i) || 0) + 1}, '', h); } ok = true; } catch (x) {}
   route();
 });
 window.addEventListener('popstate', function () { NAV_H = null; route(); });
@@ -1863,7 +1865,9 @@ function route() {
   if (h !== 'glossary') linkTerms(v);
   isoNums(v);
   window.scrollTo(0, 0);
+  var bb = $('#backBtn'); if (bb) bb.hidden = (h === 'home' || h === '');
 }
+$('#backBtn').addEventListener('click', function () { var i = 0; try { i = (history.state && history.state.i) || 0; } catch (x) {} if (i > 0) history.back(); else { NAV_H = '#home'; try { history.pushState({i: 0}, '', '#home'); } catch (x) {} route(); } });
 window.addEventListener('hashchange', function () { NAV_H = null; route(); });
 route();
 </script><script>

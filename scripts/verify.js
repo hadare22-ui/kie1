@@ -25,6 +25,7 @@ fs.writeFileSync('/tmp/dbv.html',html);
   await p.goto('file:///tmp/dbv.html');await p.waitForTimeout(500);
   for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForTimeout(80);
    const o=await p.evaluate(()=>{const t=document.getElementById('view').innerText;return {len:t.length,bad:(t.match(/undefined|NaN|\bnull\b|\[object/g)||[]).slice(0,3),sw:document.documentElement.scrollWidth,err:/שגיאה בטעינת/.test(t)}});
+   {const bb=await p.evaluate(()=>{const e=document.getElementById('backBtn');return e?{h:e.hidden||getComputedStyle(e).display==='none',l:e.getAttribute('aria-label')}:null});if(!bb||bb.l!=='חזרה'||bb.h!==(r==='home')){bad++;console.log('PROBLEM',w,r,'כפתור חזרה',JSON.stringify(bb));}}
    if(o.len<300||o.bad.length||o.err||(w===390&&o.sw>392)){bad++;console.log('PROBLEM',w,r,JSON.stringify(o));}
    // מניות ישראל עם ניתוח (content/il) — העמוד מציג את הניתוח המלא; התיק נשאר רק מניות התיק
    if(r.startsWith('il-')&&S.il.find(x=>x.id===r.slice(3).toUpperCase())){const ok=await p.evaluate(()=>!!document.querySelector('#c-deep details')&&!!document.querySelector('#c-verdict .verdict')&&!!document.querySelector('#il-ov .kpi'));if(!ok){bad++;console.log('PROBLEM',w,r,'IL analysis not rendered');}}
