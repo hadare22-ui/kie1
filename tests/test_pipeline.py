@@ -3065,7 +3065,7 @@ def _rg_raw(pb=1.5, fpe=10.0, **kw):
     info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.09,
             "trailingAnnualDividendYield": 0.03, "marketCap": 1e12, "beta": 1.0, "targetMeanPrice": 120.0}
     info.update(kw)
-    hist = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 80.0 + i * 0.1) for i in range(252)]
+    hist = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 80.0 + i * 0.1) for i in range(300)]
     return {"info": info, "hist": hist}
 
 
