@@ -61,11 +61,19 @@ jobs:
       - name: 3. מחקר לכל מניה (חייב לעבור)
         run: python3 scripts/collect_research.py --out data/research.json
 
+      - name: 3א2. החוב של החברות — לא חוסם
+        continue-on-error: true
+        run: python3 scripts/collect_debt.py
+
       - name: 3א. עסקאות בעלי עניין (טופס 4) — לא חוסם
         continue-on-error: true
         run: python3 scripts/collect_insiders.py
       - name: 3ב. מבט על התיק (חישוב דטרמיניסטי)
         run: python3 scripts/portfolio_overview.py
+
+      - name: 3ג. חברות מובילות באזורים (בנקים, ביטוח, דגלים) — לא חוסם
+        continue-on-error: true
+        run: python3 scripts/collect_regional.py
 
       - name: 4. עמודי רקע (טיוטה, בלי מודל)
         env:

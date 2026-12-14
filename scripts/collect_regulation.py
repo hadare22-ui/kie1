@@ -270,9 +270,17 @@ def map_tickers(it, cfg):
     return found
 
 
+def is_esg(it, cfg):
+    """פריט ESG: ביטוי מ-cfg["esg"] (אנגלית / עברית) בכותרת או בטקסט; לא תלוי בשוק."""
+    e = cfg.get("esg") or {}
+    return any(_hit(k, it["text"]) for k in e.get("terms", [])) or (it["market"] == "il" and any(_hit(k, it["text"]) for k in e.get("terms_he", [])))
+
+
 def is_wide(it, cfg):
     """פריט כלל-שוקי בלי מניה: ביטוי מ-wide; מסמך רשמי (Federal Register) — רק מסוכנויות שפעולתן שוקית (wide_agencies)."""
     mc = cfg["markets"][it["market"]]
+    if is_esg(it, cfg):  # רגולציית ESG רלוונטית לשוק גם בלי מניה מסוימת
+        return True
     if it["kind"] in ("Rule", "Proposed Rule", "Notice", "Presidential Document") and mc.get("wide_agencies") \
             and not set(mc["wide_agencies"]) & set(it["agencies"]) and it["kind"] != "Presidential Document":
         return False
@@ -321,6 +329,8 @@ def build(items, cfg, today):
                 if w in cfg["topics"] and cfg["topics"][w]["he"] not in topics:
                     topics.append(cfg["topics"][w]["he"])
         it = dict(it, id=iid(it["url"]), map=mp, topic=topics[0] if topics else "", status=default_status(it, today), dates=field_dates(it))
+        if is_esg(it, cfg):
+            it["cat"] = "esg"
         out.append(it)
     res = {}
     for m in cfg["markets"]:
@@ -475,6 +485,10 @@ title_he ו-what חייבים להיות בעברית, גם כשהמקור בא�
 {items}"""
 
 
+ESG_PROMPT = """
+הוראה נוספת לפריטים עם esg=true בלבד: זו רגולציית ESG (סביבה, חברה, ממשל — גילוי ודיווח קיימות, אקלים, בדיקת נאותות, CBAM). היא רלוונטית לשוק גם בלי חברה ספציפית ובכל שוק (כולל asia ו-il): relevant=true כשהפריט עוסק בכלל, בהצעה, בהחלטה או בהנחיה בנושא; level=כללי אלא אם נוגע ישירות לחברה; מועדי הגשת הערות וכניסה לתוקף — רק אם מופיעים במקור."""
+
+
 def explain(markets, prev, today, log, key):
     """מסביר פריטים חדשים (פעם אחת לכל URL+גרסה). prev = {id: פריט מהקובץ הקודם}. משנה את הפריטים במקום."""
     todo = []
@@ -509,7 +523,9 @@ def explain(markets, prev, today, log, key):
         used = {t for it in batch for t in it["map"]}
         prompt = PROMPT.format(roles="\n".join(f"{t}: {roles.get(t, t)}" for t in sorted(used)) or "—",
                                items=json.dumps([{"i": n, "source": it["src"], "kind": it["kind"], "market": it["market"], "title": it["title"], "text": it["text"][:900],
-                                                  "published": it["pub"], "official_dates": it["dates"], "tickers": sorted(it["map"])} for n, it in enumerate(batch)], ensure_ascii=False))
+                                                  "published": it["pub"], "official_dates": it["dates"], "tickers": sorted(it["map"]), **({"esg": True} if it.get("cat") == "esg" else {})} for n, it in enumerate(batch)], ensure_ascii=False))
+        if any(it.get("cat") == "esg" for it in batch):
+            prompt += ESG_PROMPT
         if second:
             prompt += "\n\nתשובה קודמת נפסלה: title_he ו-what חייבים להיות בעברית בלבד (גם כשהמקור באנגלית), באורך המותר."
         try:
@@ -586,6 +602,8 @@ def render(markets, cfg, today, log, errors):
                 row.update({"title_he": it["title_he"], "what": it["what"], "level": it["level"]})
             if it.get("state") == "rejected":
                 row["reason"] = it.get("reason", "")
+            if it.get("cat"):
+                row["cat"] = it["cat"]
             if it.get("xv"):
                 row["xv"] = it["xv"]
             rows.append(row)

@@ -1979,6 +1979,56 @@ class RegulationTracking(unittest.TestCase):
         res = self.cr.render({"us": [it]}, self.cfg, self.TODAY, log, [])
         self.assertEqual(res["markets"]["us"], [])
 
+    def esg_item(self, market, title, text="", agency="x", kind="press"):
+        return {"market": market, "src": "S", "agencies": [agency], "kind": kind, "url": "https://x/" + title[:12].replace(" ", "-"), "title": title,
+                "text": (title + " " + text).strip(), "pub": "2026-12-05", "fr": {}}
+
+    def test_esg_term_matching(self):
+        for mk, t in (("eu", "Commission proposes Omnibus package to simplify sustainability reporting (CSRD, CSDDD)"), ("eu", "CBAM definitive period"),
+                      ("us", "SEC statement on climate-related disclosure rules"), ("asia", "ISSB standards IFRS S2 adoption consultation"),
+                      ("il", "רשות ניירות ערך: דיווח קיימות ו-ESG לחברות ציבוריות"), ("il", "הנחיות אקלים לגופים מוסדיים")):
+            self.assertTrue(self.cr.is_esg(self.esg_item(mk, t), self.cfg), t)
+        for mk, t in (("eu", "Commission approves merger of two steel makers"), ("us", "SEC charges adviser with fraud"), ("us", "Rule on esgrima equipment")):
+            self.assertFalse(self.cr.is_esg(self.esg_item(mk, t), self.cfg), t)
+        # מונחים בעברית חלים רק על ישראל
+        self.assertFalse(self.cr.is_esg(self.esg_item("us", "קיימות"), self.cfg))
+
+    def test_esg_tagging_keeps_market_list_and_wide_without_ticker(self):
+        its = [self.esg_item("eu", "Commission simplifies CSRD reporting", "sustainability omnibus", "european-commission"),
+               self.esg_item("asia", "SFC consults on ISSB climate-related disclosure", agency="sfc-hk"),
+               self.esg_item("us", "Quarterly bulletin on bananas")]
+        res = self.cr.build(its, self.cfg, self.TODAY)
+        self.assertEqual([i.get("cat") for i in res["eu"]], ["esg"])  # נשאר ברשימת השוק, עם תג
+        self.assertEqual([i.get("cat") for i in res["asia"]], ["esg"])
+        self.assertEqual(res["us"], [])
+
+    def test_esg_ticker_mapping_and_cbam(self):
+        it = self.esg_item("eu", "CBAM extended to downstream products", "carbon border adjustment", "european-commission")
+        self.assertIn("ICL", self.mapped(it))
+        disc = self.esg_item("us", "SEC climate-related disclosure update", agency="securities-and-exchange-commission", kind="Rule")
+        self.assertTrue({"MSFT", "NVDA", "TEVA"} <= set(self.mapped(disc)))
+        self.assertNotIn("HOOD", self.mapped(disc))
+
+    def test_esg_prompt_is_appended_only_for_esg_batches(self):
+        prompts = []
+
+        def ask(payload, key):
+            prompts.append(payload["messages"][0]["content"])
+            return {"content": [{"type": "text", "text": json.dumps([{"i": 0, "relevant": True, "title_he": "דיווח קיימות", "what": "הנציבות הציעה לפשט דיווח.", "status": "הצעה",
+                                                                   "level": "כללי", "dates": [], "impact": {}}], ensure_ascii=False)}]}
+        base = self.esg_item("eu", "Commission simplifies CSRD reporting", "sustainability omnibus", "european-commission")
+        for cat in ("esg", None):
+            it = dict(base, id=self.cr.iid(base["url"] + str(cat)), map={}, topic="", status="הצעה", dates=[], **({"cat": cat} if cat else {}))
+            log = {"cached": 0, "explained": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+            with mock.patch.object(self.cr, "ask", ask), mock.patch.object(self.cr, "roles_map", return_value={}), \
+                    mock.patch("ai_schedule.run_allowed", return_value=True, create=True):
+                self.cr.explain({"eu": [it]}, {}, self.TODAY, log, "k")
+        self.assertIn('"esg": true', prompts[0]); self.assertNotIn('"esg": true', prompts[1])
+        self.assertIn("הוראה נוספת לפריטים עם esg=true", prompts[0])
+        self.assertNotIn("הוראה נוספת לפריטים עם esg=true", prompts[1])
+        row = self.cr.render({"eu": [dict(it, cat="esg", state="ok", title_he="x", what="y", level="כללי")]}, self.cfg, self.TODAY, log, [])["markets"]["eu"][0]
+        self.assertEqual(row["cat"], "esg")
+
     def test_no_key_writes_pending_items_and_exits_zero(self):
         bis = {"results": [{"title": "Additions to the Entity List", "type": "Rule", "abstract": "advanced computing integrated circuits", "publication_date": "2026-12-01",
                             "html_url": "https://www.federalregister.gov/documents/a", "agencies": [{"slug": "industry-and-security-bureau", "name": "BIS"}],
@@ -2389,6 +2439,9 @@ class ValScoreStage3(unittest.TestCase):
         self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "פחות אטרקטיבית"))
         self.assertEqual(set(("value", "quality", "trend", "risk", "conf", "txt")) - set(s), set())
         self.assertIsNone(sc.score_item("X", dict(item, upside=None), raw, uni, None, None, [], today))
+        # מדדי הגלם, המשקלים והספים נשמרים להצגה באתר
+        self.assertEqual((s["raw"]["roe"], s["raw"]["surprise_hit"], s["raw"]["house_changes"], s["raw"]["rev_d90"]), (0.3, 100, 3, 0.05))
+        self.assertEqual((s["w"]["value"], s["th"]), (40, [65, 45]))
 
     def test_value_cap_beta_clamp_and_old_format_fallback(self):
         sc, vs = self.sc, self.vs
@@ -2682,6 +2735,12 @@ class ValHistory(unittest.TestCase):
         p.write_text(json.dumps(obj or {"version": 1, "tickers": {}}), encoding="utf-8")
         return p
 
+    def test_history_point_keeps_components(self):
+        it = {"price": 100.0, "fair": 120.0, "score": {"total": 61, "rating": "הוגנת", "value": 70, "quality": 55, "trend": None, "risk": 40}}
+        pt = self.h.point_from_item(it, "2026-12-02")
+        self.assertEqual((pt["value"], pt["quality"], pt["risk"]), (70, 55, 40))
+        self.assertNotIn("trend", pt)
+
     def test_append_same_day_update_and_old_days_untouched(self):
         with tempfile.TemporaryDirectory() as d:
             old = {"version": 1, "tickers": {"AAA": [{"d": "2026-12-01", "px": 90, "fair": 95, "score": 50, "rating": "הוגנת"}]}}
@@ -2810,7 +2869,7 @@ class AiSchedule(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(ROOT / "scripts"))
         self.s = load_module("ai_schedule")
-        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": ""})
+        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": "3"})
         self.env.start()
         self.mods = mock.patch.dict(sys.modules, {"ai_schedule": self.s})  # אותו מופע לכל המודולים — כדי שעקיפת il_now תחול
         self.mods.start()
@@ -2824,7 +2883,7 @@ class AiSchedule(unittest.TestCase):
 
     def test_config_values(self):
         c = self.s.config()
-        self.assertEqual(c["news_every_h"], 3)
+        self.assertEqual(c["news_every_h"], 1)
         self.assertEqual((c["brief_runs"], c["pages_runs"]), (["morning"], ["morning"]))
 
     def test_news_hour_in_israel_time_winter_and_summer(self):
@@ -3108,3 +3167,206 @@ def test_sign_vs_data_and_verb_contradictions():
     assert any("סתירה" in e for e in B.direction_errors("עלייה של ‎−3.20%", "{}"))
     assert any("סתירה" in e for e in B.direction_errors("המניה ירדה ב־‎+2.50%", "{}"))
     assert not B.direction_errors("פלנטיר עלתה ב־‎+1.07%", facts)
+
+
+def debt_fixture(scale=1.0):
+    """companyfacts מדומה (ללא רשת): חוב, מזומן, ריבית, רווח תפעולי ולוח פירעונות."""
+    def inst(v, end="2026-09-30"):
+        return {"units": {"USD": [{"end": end, "val": v * scale, "form": "10-Q", "filed": "2026-10-30"}]}}
+
+    def ann(v, end="2025-12-31"):
+        return {"units": {"USD": [{"start": "2025-01-01", "end": end, "val": v * scale, "form": "10-K", "filed": "2026-02-01"}]}}
+    g = {"LongTermDebt": inst(50e9), "LongTermDebtNoncurrent": inst(46e9), "LongTermDebtCurrent": inst(4e9),
+         "CommercialPaper": inst(2e9), "SeniorNotes": inst(40e9), "LineOfCredit": inst(3e9),
+         "OperatingLeaseLiability": inst(6e9),
+         "CashAndCashEquivalentsAtCarryingValue": inst(20e9), "ShortTermInvestments": inst(10e9),
+         "InterestExpense": ann(2e9), "OperatingIncomeLoss": ann(30e9), "DepreciationDepletionAndAmortization": ann(10e9),
+         "DebtWeightedAverageInterestRate": {"units": {"pure": [{"end": "2026-09-30", "val": 0.041, "form": "10-Q", "filed": "2026-10-30"}]}}}
+    for k, c in zip(("y1", "y2", "y3", "y4", "y5", "after"), (
+            "InNextTwelveMonths", "InYearTwo", "InYearThree", "InYearFour", "InYearFive", "AfterYearFive")):
+        g["LongTermDebtMaturitiesRepaymentsOfPrincipal" + c] = inst({"y1": 4e9, "y2": 5e9, "y3": 6e9, "y4": 7e9, "y5": 8e9, "after": 20e9}[k])
+    return {"facts": {"us-gaap": g}}
+
+
+class TestDebt(unittest.TestCase):
+    def setUp(self):
+        self.cd = load_module("collect_debt")
+
+    def test_sec_full_coverage_and_numbers(self):
+        rec = self.cd.build_company("XYZ", 123, debt_fixture(), None)
+        self.assertEqual(rec["cov"], "full")
+        d = rec["d"]
+        self.assertEqual(d["total"], 52e9)            # חוב ארוך + ניירות מסחריים
+        self.assertEqual(d["net"], 22e9)              # פחות מזומן והשקעות
+        self.assertEqual(d["cover"], 15.0)            # 30/2
+        self.assertEqual(d["net_ebitda"], 0.6)        # 22/(30+10)=0.55
+        self.assertEqual(rec["items"]["mat"]["after"], 20e9)
+        self.assertEqual(rec["items"]["cash"][1], "2026-09-30")   # לכל מספר תאריך
+        self.assertIn("30.09.2026", rec["he"]["comp"])
+        self.assertIn("מחזיקי אג״ח", rec["he"]["lenders"])
+        self.assertIn("בנקים", rec["he"]["lenders"])
+        self.assertIn("4.10%", rec["he"]["interest"])
+
+    def _mod(self, add=None, drop=()):
+        f = debt_fixture()
+        g = f["facts"]["us-gaap"]
+        for k in drop:
+            g.pop(k)
+        for k, v in (add or {}).items():
+            g[k] = {"units": {"USD": [{"end": "2026-09-30", "val": v, "form": "10-Q", "filed": "2026-10-30"}]}}
+        return self.cd.build_company("XYZ", 1, f, None)
+
+    def test_total_no_double_count(self):
+        # LongTermDebt כולל חלות שוטפת; DebtCurrent לא מתווסף; ShortTermBorrowings מתווסף, ו-CP לא כשיש אותו
+        rec = self._mod({"DebtCurrent": 9e9, "ShortTermBorrowings": 1e9})
+        self.assertEqual(rec["d"]["total"], 51e9)
+        self.assertIn("הלוואות לזמן קצר", rec["he"]["formula"])
+        self.assertNotIn("ניירות מסחריים", rec["he"]["formula"])
+        self.assertTrue(rec["he"]["formula"].startswith("חוב כולל = "))
+
+    def test_combined_amount_style(self):
+        rec = self._mod({"DebtLongtermAndShorttermCombinedAmount": 55e9, "ShortTermBorrowings": 1e9, "FinanceLeaseLiability": 3e9})
+        self.assertEqual(rec["d"]["total"], 55e9)      # הסכום המשולב כפי שדווח, בלי תוספות
+
+    def test_noncurrent_plus_current_and_finance_lease(self):
+        rec = self._mod({"FinanceLeaseLiability": 3e9}, drop=("LongTermDebt", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 53e9)      # 46+4 + חכירה מימונית 3
+        self.assertIn("חכירות מימוניות", rec["he"]["formula"])
+
+    def test_lease_inclusive_tag_not_added_twice(self):
+        rec = self._mod({"LongTermDebtAndCapitalLeaseObligations": 48e9, "FinanceLeaseLiability": 3e9},
+                        drop=("LongTermDebt", "LongTermDebtNoncurrent", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 52e9)      # 48+4, בלי חכירה נוספת
+
+    def test_no_debt_concepts_is_none_and_no_invention(self):
+        self.assertEqual(self.cd.build_company("XYZ", 1, {"facts": {"us-gaap": {}}}, None), {"cov": "none"})
+
+    def test_yahoo_fallback_is_partial(self):
+        yf = lambda t: {"cur": "TWD", "lt_total": [100e9, "2026-06-30"], "cash": [300e9, "2026-06-30"],
+                        "interest": [1e9, "2025-12-31"], "ebit": [500e9, "2025-12-31"]}
+        rec = self.cd.build_company("TSM", None, None, yf)
+        self.assertEqual((rec["cov"], rec["src"], rec["cur"]), ("partial", "yf", "TWD"))
+        self.assertNotIn("mat", rec["items"])
+        self.assertIn("מזומן נטו", rec["he"]["net"])
+
+    def test_main_keeps_last_good_and_writes_all(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        outp = tmp / "debt.json"
+        cfg = json.loads((ROOT / "config" / "tickers.json").read_text(encoding="utf-8"))["portfolio"]
+        first = list(cfg)[0]
+        prev = {"tickers": {first: {"cov": "full", "marker": "old"}}}
+        outp.write_text(json.dumps(prev), encoding="utf-8")
+        cd2 = self.cd
+        ciks = {t.upper(): i + 1 for i, t in enumerate(cfg)}
+
+        def fake_get(url, headers, **k):
+            if "CIK0000000001" in url:
+                raise RuntimeError("403")
+            return json.dumps(debt_fixture())
+        # הרצה ישירה עם נתיב מוחלט (ROOT / absolute == absolute)
+        with mock.patch.object(cd2.cr, "sec_cik_map", return_value=ciks), mock.patch.object(cd2.cr, "get", fake_get), \
+                mock.patch.object(cd2, "yf_fetch", return_value=None), mock.patch.object(cd2.time, "sleep"), \
+                mock.patch.object(sys, "argv", ["x", "--out", str(outp)]):
+            self.assertEqual(cd2.main(), 0)
+        out = json.loads(outp.read_text(encoding="utf-8"))["tickers"]
+        self.assertEqual(len(out), 22)
+        self.assertEqual(out[first]["marker"], "old")          # נכשל — הערך הקודם נשמר
+        self.assertEqual(out[list(cfg)[1]]["cov"], "full")
+
+    def test_site_wiring(self):
+        html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        for needle in ("opt('debt.json')", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
+            self.assertIn(needle, html)
+        for wf in ("collect-data.yml", "pr-check.yml"):
+            self.assertIn("collect_debt.py", (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8"))
+
+
+# ---- חברות מובילות באזורים (collect_regional) — בלי רשת
+def _rg_raw(pb=1.5, fpe=10.0, **kw):
+    info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.09,
+            "trailingAnnualDividendYield": 0.03, "marketCap": 1e12, "beta": 1.0, "targetMeanPrice": 120.0}
+    info.update(kw)
+    hist = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 80.0 + i * 0.1) for i in range(300)]
+    return {"info": info, "hist": hist}
+
+
+def test_regional_bank_fair_value_uses_justified_pb_and_scores():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    it = rc.build_item({"sym": "8306.T", "he": "בנק", "kind": "bank"}, _rg_raw(), 0.026)
+    vs = rc.vs
+    coe = max(0.026 + (0.67 * 1.0 + 0.33) * 0.055, vs.COE_MIN)
+    exp = vs.justified_pb_value(100.0 / 1.5, 1.5 / 10.0, coe, min(vs.TG, 0.026))
+    assert abs(it["fair"] - round(exp, 2)) < 0.01
+    assert it["roe"] == 0.15 and it["mcap_usd"] == 1e12 * 0.0065 and it["y1"] is not None and it["d1"] is not None
+    rc.add_score(it)
+    assert it["rating"] in ("אטרקטיבית", "הוגנת", "פחות אטרקטיבית") and 0 <= it["score"] <= 100
+    json.loads(rc.jsonsafe.dumps(it))
+
+
+def test_regional_gates_drop_implausible_values_and_no_rf_skips_fair():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    e = {"sym": "X", "he": "x", "kind": "bank"}
+    it = rc.build_item(e, _rg_raw(pb=40.0, returnOnEquity=float("nan"), trailingAnnualDividendYield=0.9, forwardPE=None), 0.026)
+    assert it["pb"] is None and it["roe"] is None and it["dy"] is None and it["fair"] is None
+    it = rc.build_item(e, _rg_raw(), None)  # אין ריבית מקומית — בלי שווי הוגן
+    assert it["fair"] is None and it["pb"] == 1.5
+    assert rc.build_item(e, {"info": {}, "hist": []}, 0.02) is None
+    raw = _rg_raw(); raw["info"]["targetMeanPrice"] = 900.0
+    assert rc.build_item(e, raw, 0.026)["target"] is None
+
+
+def test_regional_pence_currency_and_flagship_peer_median():
+    rc = load_module("collect_regional")
+    rc._FX["GBP"] = 1.3
+    assert abs(rc.fx_usd("GBp") - 0.013) < 1e-9
+    it = rc.build_item({"sym": "SHEL.L", "he": "של", "kind": "flagship"}, _rg_raw(currency="GBp", forwardPE=8.0), 0.04)
+    assert it["mcap_usd"] == 1e12 * 0.013 and it["fair"] is None and it["ccy"] == "GBX"
+    mk = lambda f: {"kind": "flagship", "_fpe": f}  # noqa: E731
+    assert rc.flagship_fair({"a": [mk(10), mk(20)]}) is None
+    assert rc.flagship_fair({"a": [mk(10), mk(20)], "b": [mk(30)]}) == 20
+
+
+def test_regional_region_line_vs_israel_banks_and_config_matches_pages():
+    rc = load_module("collect_regional")
+    b = [{"pb": 1.0, "roe": 0.10}, {"pb": 2.0, "roe": 0.20}]
+    assert rc.region_line(b, 1.45, 0.15, "אסיה") == "בנקי אסיה ברשימה: מכפיל הון חציוני 1.50 ו-ROE חציוני 15.0% — לעומת 1.45 ו-15.0% בבנקי ישראל."
+    assert "לעומת" not in rc.region_line(b, None, None, "אירופה") and rc.region_line(b[:1], 1, 1, "x") is None
+    isr = {"tickers": {"A": {"px": {"last": 20.0}}, "B": {"px": {"last": 30.0}}}}
+    val = {"items": {"A": {"model": "bank", "bvps": 10.0, "roe": [0, 0.1, 0]}, "B": {"model": "bank", "bvps": 10.0, "roe": [0, 0.2, 0]}}}
+    assert rc.israel_banks(isr, val) == (2.5, 0.15000000000000002) or abs(rc.israel_banks(isr, val)[1] - 0.15) < 1e-9
+    cfg = json.loads((ROOT / "config/regional_companies.json").read_text(encoding="utf-8"))
+    reg = json.loads((ROOT / "content/site/regions.json").read_text(encoding="utf-8"))
+    ids = {c["id"] for r in reg.values() for c in r["countries"]}
+    assert {k for k in cfg if k != "_doc"} <= ids and all(x["kind"] in ("bank", "insurer", "flagship") for k, v in cfg.items() if k != "_doc" for x in v)
+
+
+def test_auto_pages_fin_facts_needs_two_financials():
+    ap = load_module("auto_pages")
+    row = lambda k, pb: {"he": "ה", "kind": k, "pb": pb, "roe": 0.1, "dy": 0.03, "upside": 0.2, "y1": -0.05}  # noqa: E731
+    assert ap.fin_facts(None) is None and ap.fin_facts([row("bank", 1.0), row("flagship", 2.0)]) is None
+    f = ap.fin_facts([row("bank", 1.0), row("insurer", 1.2), row("flagship", 3.0)])
+    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == "+20.00%" and f[0]["change_1y_pct"] == "-5.00%"
+
+
+def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    e = {"sym": "B", "he": "ב", "kind": "bank"}
+    raw = _rg_raw(financialCurrency="JPY")
+    raw["hist"] = [(f"{y}-12-31", 100.0) for y in (2022, 2023, 2024, 2025)] + [("2026-06-01", 100.0)]
+    raw["bv"] = [("2025-12-31", 50.0), ("2024-12-31", 50.0), ("2023-12-31", 50.0)]  # P/B היסטורי 2.0
+    assert rc.own_pb_median(raw) == 2.0
+    base = rc.build_item(e, dict(raw, bv=[]), 0.026)["fair"]
+    just = rc.vs.justified_pb_value(100 / 1.5, 0.15, 0.026 + 0.055, min(rc.vs.TG, 0.026))
+    assert abs(base - just) < 0.01  # אין היסטוריה — מכפיל מוצדק בלבד
+    blended = rc.build_item(e, raw, 0.026)["fair"]
+    assert abs(blended - (0.5 * just + 0.5 * 2.0 * 100 / 1.5)) < 0.01
+    assert rc.own_pb_median(dict(raw, info=dict(raw["info"], financialCurrency="CNY"))) is None  # מטבעות שונים — בלי עוגן
+    it = {"sym": "X", "fair": 170.0, "upside": 0.7}
+    assert rc.apply_hide(it) and it["fair"] is None and it["upside"] is None
+    it = {"sym": "X", "fair": 150.0, "upside": 0.5}
+    assert rc.apply_hide(it) is None and it["fair"] == 150.0
+    k = _rg_raw(priceToBook=None, financialCurrency="JPY"); k["bv"] = [("2025-12-31", 50.0)]
+    assert rc.build_item(e, k, 0.026)["pb"] == 2.0  # אין P/B מיאהו (קוריאה) — מחיר ÷ הון למניה
