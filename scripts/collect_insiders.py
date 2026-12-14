@@ -1,10 +1,11 @@
 """עסקאות בעלי עניין (טופס 4 ב-SEC) — רכישות ומכירות בשוק הפתוח בלבד (קודים P/S), 90 יום אחרונים.
 דטרמיניסטי, בלי מודל. כל טופס נשלף פעם אחת לעולם: הפרסור נשמר לפי מספר הגשה ב-data/insiders.json (רק מוסיפים, לא מוחקים).
-גבולות: ≤10 בקשות לשנייה (השהיה 0.15), ≤8 טפסים חדשים לכל מניה בריצה, החדשים קודם."""
+גבולות: ≤10 בקשות לשנייה (השהיה 0.15), ≤80 טפסים חדשים לכל מניה בריצה (ו-600 בסך הכול), החדשים קודם."""
 import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET  # noqa: N817
@@ -14,23 +15,39 @@ import collect_research as cr  # noqa: E402
 
 ROOT = cr.ROOT
 DAYS = 90
-MAX_DOCS = 8
+MAX_DOCS = 80
 SLEEP = 0.15
-ROLE_HE = [("chief executive", "מנכ״ל"), ("ceo", "מנכ״ל"), ("chief financial", "סמנכ״ל כספים"), ("cfo", "סמנכ״ל כספים"),
-           ("chief operating", "סמנכ״ל תפעול"), ("coo", "סמנכ״ל תפעול"), ("chief technology", "סמנכ״ל טכנולוגיות"),
-           ("chairman", "יו״ר הדירקטוריון"), ("president", "נשיא"), ("director", "דירקטור")]
+FORM_V = 2  # גרסת הפרסור במטמון; רשומה בגרסה ישנה בתוך החלון נשלפת מחדש (המספר נשאר, לא נמחק)
+MAX_TOTAL = 600  # תקרת טפסים לריצה (כל הטפסים נשלפים פעם אחת בלבד, אז זו עלות חד-פעמית)
+SUFFIX = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"}
+ORG = re.compile(r"\b(inc|llc|l\.?p|ltd|trust|fund|capital|partners|holdings|corp|co|group|foundation|company|n\.?v)\b\.?", re.I)
+TITLES = [(r"chief executive|\bceo\b", "מנכ״ל"), (r"chief financial|\bcfo\b", "סמנכ״ל כספים"), (r"general counsel", "יועץ משפטי ראשי"),
+          (r"chief operating|\bcoo\b", "סמנכ״ל תפעול"), (r"chief technology|\bcto\b", "סמנכ״ל טכנולוגיות"),
+          (r"chief accounting|controller", "חשב ראשי"), (r"chair", "יו״ר הדירקטוריון"), (r"(?<!vice )(?<!vp, )\bpresident\b(?! and chief)", "נשיא"),
+          (r"\b(evp|svp|vp|vice president)\b", "סמנכ״ל"), (r"director", "דירקטור")]
 
 
 def role_he(title, is_director, is_ten):
+    """התפקיד לפי officerTitle (תרגום לעברית); בלי כותרת — לפי הדגלים."""
     t = (title or "").strip().lower()
-    for k, v in ROLE_HE:
-        if k in t:
-            return v
+    for pat, he in TITLES:
+        if re.search(pat, t):
+            return he
     if t:
         return "נושא משרה"
     if is_director:
         return "דירקטור"
-    return "בעל 10%" if is_ten else "בעל עניין"
+    return "בעל מניות 10%" if is_ten else "בעל עניין"
+
+
+def fix_name(raw):
+    """SEC: "Kress Colette" / "TETER TIMOTHY S." / "Doe, Jane" → "Colette Kress" / "Timothy S. Teter" / "Jane Doe". גופים (Inc, LLC...) — כמות שהם."""
+    n = " ".join((raw or "").replace(",", " ").split())
+    if not n or ORG.search(n):
+        return " ".join(w.capitalize() if w.isupper() else w for w in n.split())
+    parts = [w.capitalize() if (w.isupper() and len(w) > 2) or w.islower() else w for w in n.split()]
+    suf = [parts.pop()] if len(parts) > 2 and parts[-1].lower() in SUFFIX else []
+    return " ".join(parts[1:] + parts[:1] + suf)
 
 
 def _f(x):
@@ -41,12 +58,15 @@ def _f(x):
 
 
 def parse_form4(xml_text):
-    """טופס 4 (ownershipDocument) → {owner, role, tx:[[date, code, shares, price]]}. רק P/S מטבלת הנגזרות-הלא. מענקים/מימוש אופציות (A/M/F/G...) מתעלמים."""
+    """טופס 4 → {v, owner, role, tx:[[date, code, shares, price, after, plan]]}. רק P/S מטבלת הנגזרות-הלא; מענקים/מימוש/ניכוי מס (A/M/F/G...) מתעלמים.
+    plan = תוכנית 10b5-1: סימון aff10b5One בטופס, או הערת שוליים של העסקה שמזכירה 10b5-1."""
     x = ET.fromstring(xml_text)
-    owner = (x.findtext(".//reportingOwner/reportingOwnerId/rptOwnerName") or "").strip().title()
+    owner = fix_name(x.findtext(".//reportingOwner/reportingOwnerId/rptOwnerName") or "")
     rel = x.find(".//reportingOwner/reportingOwnerRelationship")
-    on = lambda e, k: rel is not None and (rel.findtext(k) or "").strip().lower() in ("1", "true")  # noqa: E731
+    on = lambda e, k: e is not None and (e.findtext(k) or "").strip().lower() in ("1", "true")  # noqa: E731
     role = role_he(rel.findtext("officerTitle") if rel is not None else "", on(rel, "isDirector"), on(rel, "isTenPercentOwner"))
+    flag = (x.findtext("aff10b5One") or "").strip().lower() in ("1", "true")
+    notes = {f.get("id"): (f.text or "") for f in x.findall(".//footnotes/footnote")}
     tx = []
     for t in x.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
         code = (t.findtext("transactionCoding/transactionCode") or "").strip().upper()
@@ -57,39 +77,60 @@ def parse_form4(xml_text):
         d = (t.findtext("transactionDate/value") or "")[:10]
         if not sh or sh <= 0 or not px or px <= 0 or not d:
             continue
-        tx.append([d, code, sh, px])
-    return {"owner": owner, "role": role, "tx": tx}
+        after = _f(t.findtext("postTransactionAmounts/sharesOwnedFollowingTransaction/value"))
+        plan = flag or any(re.search(r"10b5-?1", notes.get(e.get("id"), ""), re.I) for e in t.iter("footnoteId"))
+        tx.append([d, code, sh, px, after, plan])
+    return {"v": FORM_V, "owner": owner, "role": role, "tx": tx}
 
 
-def summarize(filings, ticker, today, days=DAYS, rows_n=12):
-    """מהמטמון: עסקאות של מניה ב-days הימים האחרונים. אותה עסקה בשני טפסים (מגישים משותפים) נספרת פעם אחת."""
+def summarize(filings, ticker, today, days=DAYS):
+    """מהמטמון: כל עסקאות השוק הפתוח של מניה ב-days הימים האחרונים (בלי קיצוץ — הסיכום והטבלה מאותה קבוצה).
+    אותה עסקה בשני טפסים (מגישים משותפים) נספרת פעם אחת. שורות הטבלה מצטברות לפי (יום, בעל עניין, כיוון)."""
     since = (today - dt.timedelta(days=days)).isoformat()
-    seen, rows = set(), []
+    seen, trades = set(), []
     for acc in sorted(filings):
         f = filings[acc]
         if f.get("t") != ticker:
             continue
-        for d, code, sh, px in f.get("tx", []):
+        for k, tx in enumerate(f.get("tx", [])):
+            d, code, sh, px = tx[:4]
+            after, plan = (tx[4] if len(tx) > 4 else None), (bool(tx[5]) if len(tx) > 5 else False)
             if d < since or d > today.isoformat():
                 continue
             key = (d, f.get("owner"), code, round(sh), round(px, 4))
             if key in seen:
                 continue
             seen.add(key)
-            rows.append({"d": d, "who": f.get("owner", ""), "role": f.get("role", ""), "k": "buy" if code == "P" else "sell",
-                         "sh": round(sh), "v": round(sh * px)})
-    if not rows:
+            trades.append((d, f.get("owner", ""), f.get("role", ""), "buy" if code == "P" else "sell", sh, sh * px, after, plan, (acc, k)))
+    if not trades:
         nf = sum(1 for f in filings.values() if f.get("t") == ticker and f.get("filed", "") >= since)
         return {"days": days, "buy": 0, "sell": 0, "net": 0, "nb": 0, "ns": 0, "n": 0, "none": nf, "rows": []} if nf else None  # נסרקו טפסים ואין קנייה/מכירה בשוק הפתוח
+    trades.sort(key=lambda z: (z[0], z[8]))
+    g = {}
+    for d, who, role, kind, sh, v, after, plan, _ in trades:
+        a = g.setdefault((d, who, kind), {"d": d, "who": who, "role": role, "k": kind, "sh": 0.0, "v": 0.0, "after": None, "pl": [], "n": 0})
+        a["sh"] += sh; a["v"] += v; a["n"] += 1; a["pl"].append(plan)
+        if after is not None:
+            a["after"] = after  # השורה האחרונה ביום — היתרה אחרי העסקה האחרונה
+    rows = []
+    for a in g.values():
+        rows.append({"d": a["d"], "who": a["who"], "role": a["role"], "k": a["k"], "sh": round(a["sh"]), "v": round(a["v"]),
+                     "px": round(a["v"] / a["sh"], 2), "after": None if a["after"] is None else round(a["after"]), "plan": all(a["pl"]), "n": a["n"]})
     rows.sort(key=lambda r: (r["d"], r["v"]), reverse=True)
+    people = {}
+    for r in rows:
+        p = people.setdefault(r["who"], {"who": r["who"], "role": r["role"], "buy": 0, "sell": 0, "n": 0})
+        p[r["k"]] += r["v"]; p["n"] += r["n"]
+    ppl = sorted(people.values(), key=lambda p: (-(p["buy"] + p["sell"]), p["who"]))
     buy = sum(r["v"] for r in rows if r["k"] == "buy")
     sell = sum(r["v"] for r in rows if r["k"] == "sell")
+    tot = buy + sell
     return {"days": days, "buy": buy, "sell": sell, "net": buy - sell,
-            "nb": len({r["who"] for r in rows if r["k"] == "buy"}), "ns": len({r["who"] for r in rows if r["k"] == "sell"}), "n": len(rows),
-            "rows": rows[:rows_n]}
+            "nb": len({r["who"] for r in rows if r["k"] == "buy"}), "ns": len({r["who"] for r in rows if r["k"] == "sell"}), "n": sum(r["n"] for r in rows),
+            "plan": round(sum(r["v"] for r in rows if r["plan"]) / tot, 3) if tot else 0, "people": ppl, "rows": rows}
 
 
-def fetch_ticker(t, cik, filings, today, getter=cr.get, sleep=SLEEP, max_docs=MAX_DOCS, days=DAYS):
+def fetch_ticker(t, cik, filings, today, getter=cr.get, sleep=SLEEP, max_docs=MAX_DOCS, days=DAYS, budget=None):
     """מוסיף ל-filings טפסי 4 חדשים של המניה (מהחדש לישן, עד max_docs). מחזיר מספר הטפסים שנשלפו."""
     sub = json.loads(getter(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", cr.SEC_UA))
     time.sleep(sleep)
@@ -102,10 +143,12 @@ def fetch_ticker(t, cik, filings, today, getter=cr.get, sleep=SLEEP, max_docs=MA
         if form != "4":
             continue
         acc = r["accessionNumber"][i]
-        if acc in filings:
+        if (filings.get(acc) or {}).get("v") == FORM_V:
             continue
-        if n >= max_docs:
+        if n >= max_docs or (budget is not None and budget[0] <= 0):
             break
+        if budget is not None:
+            budget[0] -= 1
         n += 1
         doc = r["primaryDocument"][i].split("/")[-1]  # בלי תיקיית ה-xsl של התצוגה — זה ה-XML הגולמי
         try:
@@ -126,13 +169,13 @@ def run(tickers, cik_of, path, today=None, getter=cr.get, sleep=SLEEP):
     except Exception:  # noqa: BLE001
         old = {}
     filings = dict(old.get("filings") or {})
-    errors = []
+    errors, budget = [], [MAX_TOTAL]
     for t in tickers:
         cik = cik_of(t)
         if not cik:
             continue
         try:
-            fetch_ticker(t, cik, filings, today, getter, sleep)
+            fetch_ticker(t, cik, filings, today, getter, sleep, budget=budget)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t}: {e}")
     out = {t: s for t in tickers if (s := summarize(filings, t, today))}
