@@ -376,6 +376,14 @@ def fred_macro(cfg):
     return out
 
 
+def tidy_fin(text):
+    """ניקוי קוסמטי לפסקת 'חברות מובילות': בלי '+' אחרי ב־/ב-, עד ספרה אחת אחרי הנקודה, ומקף בין קידומת עברית לשם לועזי (וSBI → ו-SBI)."""
+    text = re.sub(r"([בלמכ][\-־]?)[\u200e\u200f]*\+(\d)", r"\1\2", text)
+    text = re.sub(r"(\d+)\.(\d)\d+%", r"\1.\2%", text)
+    text = re.sub(r"(\d+)\.0%", r"\1%", text)
+    return re.sub(r"(?<![\u05d0-\u05ea])([ובלמכשה])(?=[A-Z])", r"\1-", text)
+
+
 def fin_facts(R):
     """עובדות לפסקת 'חברות מובילות' של מדינה, מ-data/regional.json (collect_regional.py). אין נתונים — None (ללא קריאת מודל)."""
     rows = []
@@ -385,8 +393,8 @@ def fin_facts(R):
         rows.append({"name": x["he"], "kind": "בנק" if x["kind"] == "bank" else "ביטוח", "pb": x["pb"],
                      **({"roe_pct": round(x["roe"] * 100, 1)} if x.get("roe") is not None else {}),
                      **({"div_yield_pct": round(x["dy"] * 100, 1)} if x.get("dy") is not None else {}),
-                     **({"upside_to_fair_value_pct": signed(round(x["upside"] * 100))} if x.get("upside") is not None else {}),
-                     **({"change_1y_pct": signed(round(x["y1"] * 100))} if x.get("y1") is not None else {})})
+                     **({"upside_to_fair_value_pct": abs(round(x["upside"] * 100)), "fair_value_direction": "מעל המחיר" if x["upside"] >= 0 else "מתחת למחיר"} if x.get("upside") is not None else {}),
+                     **({"change_1y_pct": abs(round(x["y1"] * 100)), "change_1y_direction": "עלייה" if x["y1"] >= 0 else "ירידה"} if x.get("y1") is not None else {})})
     return rows if len(rows) >= 2 else None
 
 
@@ -436,7 +444,7 @@ def main():
             fin = fin_facts(RF.get("countries", {}).get(c["id"]))
             if fin:
                 jobs.append((f"regions.{reg}.{c['id']}.fin", ("country", reg, c["id"], "fin"),
-                             f"כתוב פסקה קצרה (עד 4 משפטים) בנושא 'חברות מובילות: בנקים וביטוח' של {c['name']}: איך נסחרים הבנקים וחברות הביטוח המובילות לפי מכפיל ההון, ה-ROE, תשואת הדיבידנד והשווי ההוגן, ואיך זה משתווה בין החברות. מקור: (יאהו פייננס).",
+                             f"כתוב פסקה קצרה (עד 4 משפטים) בנושא 'חברות מובילות: בנקים וביטוח' של {c['name']}: איך נסחרים הבנקים וחברות הביטוח המובילות לפי מכפיל ההון, ה-ROE, תשואת הדיבידנד והשווי ההוגן, ואיך זה משתווה בין החברות. מקור: (יאהו פייננס). כתוב אחוזים בלי סימן פלוס ובלי ספרות אחרי הנקודה מעבר לאחת (למשל 'ב-51%'); לפני שם לועזי השתמש במקף (למשל 'ו-SBI').",
                              lambda fin=fin: {"companies": fin}, c.get("fin", ""), 900))
             if weekly:
                 for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
@@ -512,7 +520,7 @@ def main():
         elif kind == "country":
             for c in S["regions"][target[1]]["countries"]:
                 if c["id"] == target[2]:
-                    c[target[3]] = text
+                    c[target[3]] = tidy_fin(text) if target[3] == "fin" else text
             changed.add("regions")
         elif kind == "sector":
             for sec in S["sectors"]["list"]:
