@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) ואמזון (AMZN) עלולות להיפגע מרגולציה מחמירה או מדחייה ציבורית של מוצרי AI.",
+ "k": 2026121504,
+ "macro": "הדיון הציבורי והרגולטורי על בטיחות AI מתחמם, וזה משפיע על קצב הפריסה של השקעות הענק בתחום.",
+ "src": "CNBC",
+ "sum": "נשיא מיקרוסופט, ברד סמית׳, הזהיר כי חוסר אמון ציבורי ב-AI עלול להאט את פיתוח הטכנולוגיה והאימוץ שלה.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "נשיא מיקרוסופט מזהיר שחוסר אמון הציבור עלול לעכב את החדשנות בתחום הבינה המלאכותית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDdnE2U2lkREI0OUtZMWgxUEZ2Q3VHaUlGc1owVzlwZFEzS3pwblVWR0tEQV9LTFRtanVRdW1KdXdtUnVZby1QblMyNnh3ME9aMVdvWWFKcWV2dFBmSTFIR0QxZ0dCamNkdmlucWIzRDJSa2tQcVVyVQ?oc=5",
+ "auto": true
+}

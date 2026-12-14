@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "14.12.2026",
+ "eff": {
+  "ANT": "-",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "אנתרופיק (ANT) מושפעת מלחץ היצע צפוי עם שחרור המניות, ולכן גם אמזון (AMZN) וגוגל (GOOG), כמשקיעות מרכזיות, רגישות לתנועתה.",
+ "k": 2026121507,
+ "macro": "המירוץ בין חברות ה-AI הגדולות מעצב את תמחור מודלי השפה ואת הביקוש לתשתיות הענן שמשרתות אותם.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנתרופיק ירדה לקראת שחרור מגבלות המכירה (lockup), בעוד OpenAI מצמצמת את הפער מולה בתחום מודלי השפה.",
+ "t": [
+  "ANT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "מניית אנתרופיק יורדת לקראת שחרור מגבלות המכירה, בזמן ש-OpenAI מצמצמת את הפער",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMzU0MTB2bDJOS3RBb0ljb0FYYnRYMjRkRnpYUUdJX2NEVjl0d3VSUTNNN3A2SzF5S2Z0QzBRUmJPRERzdlVXOWlTZldJX0Vwd2VwOEF4eGRKT1BfS0xkUkpmZVVyU0hiTnp3TWlWazl6ckhKdmc3XzJzNlQybU9lZzZka3cxOGtEbGd6ZWp0cUFIQVdCMnNYTFJxRFl0dUZLTjY2OFhKZVBGdFc5TTFEd091WkpSTXJxV2tkOGV5LUtFX0QtZVJwdmpR?oc=5",
+ "auto": true
+}

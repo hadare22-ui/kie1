@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T15:13+02:00",
+  "generated": "2026-12-14T17:06+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2984,
+    "input_tokens": 2979,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4372,
+    "output_tokens": 3860,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1265,
+    "input_tokens": 3023,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1466,
+    "output_tokens": 4402,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 532,
+    "input_tokens": 2942,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 169,
+    "output_tokens": 3745,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23224,
+    "input_tokens": 646,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2087,
+    "output_tokens": 444,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 549,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 217,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23915,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2360,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,18 +102,18 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 358,
-  "items": 301,
+  "items_collected": 356,
+  "items": 300,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 1,
+   "DSCT": 2,
    "MZTF": 6,
-   "FIBI": 5,
+   "FIBI": 4,
    "HARL": 1,
    "PHOE": 1,
-   "CLIS": 5,
+   "CLIS": 6,
    "MGDL": 6,
    "TASE": 0,
    "ESLT": 6,
@@ -99,7 +131,7 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -107,103 +139,128 @@
    "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
+    "MSFT": "-"
    },
-   "impact": "קורוויב ו-Nebius (NBIS) חשופות במיוחד לסיכון המימון והאשראי בענף הניאו-ענן.",
-   "k": 2026121498,
-   "macro": "הדיון הרגולטורי סביב חברות ה-AI מתחדד, ומשקיעים בוחנים מחדש את תלות הענף במימון חיצוני.",
-   "src": "TIKR.com",
-   "sum": "הסנטור אדם שיף אמר שאף חברת AI אינה גדולה מכדי להיכשל, והעיר כי קורוויב ואורקל לא צריכות לסמוך על תמיכת וושינגטון.",
+   "impact": "מיקרוסופט (MSFT) חשופה לפגיעה במוניטין ובאמון הלקוחות בשירותי הענן שלה, בעיקר לאור הפסקות חוזרות בתקופה האחרונה.",
+   "k": 2026121503,
+   "macro": "אמינות תשתיות הענן הופכת לנושא מרכזי ככל שהביקוש לתשתיות AI גדל, והשוק מתמחר יותר ויותר סיכוני תפעול.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרוסופט החלה לשחזר את שירותי האחסון של Azure לאחר הפסקה שפגעה במספר אזורים. עדיין לא ברור היקף הנזק המלא ללקוחות.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "מיקרוסופט משחזרת את שירותי Azure Storage לאחר הפסקה רב-אזורית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNck9XMEJKQXBLT2ZVUkdjV0g0dXoxVFlkaDJ2WE53SDVHMW9XbDd1bjNGYTBXWjQxSzhPSGxDTER3V213OF9TNlFWN2lMblJDMXpCYVFabWNxeXZ6TnVMU2JFU1c1RDU5VUo2VE9WODBZRzNHbWhQclVFNG5NSDF3ZWxfQW0zNUFNVGFPbw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "14.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "AMZN": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) ואמזון (AMZN) עלולות להיפגע מרגולציה מחמירה או מדחייה ציבורית של מוצרי AI.",
+   "k": 2026121504,
+   "macro": "הדיון הציבורי והרגולטורי על בטיחות AI מתחמם, וזה משפיע על קצב הפריסה של השקעות הענק בתחום.",
+   "src": "CNBC",
+   "sum": "נשיא מיקרוסופט, ברד סמית׳, הזהיר כי חוסר אמון ציבורי ב-AI עלול להאט את פיתוח הטכנולוגיה והאימוץ שלה.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "AMZN"
+   ],
+   "title": "נשיא מיקרוסופט מזהיר שחוסר אמון הציבור עלול לעכב את החדשנות בתחום הבינה המלאכותית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDdnE2U2lkREI0OUtZMWgxUEZ2Q3VHaUlGc1owVzlwZFEzS3pwblVWR0tEQV9LTFRtanVRdW1KdXdtUnVZby1QblMyNnh3ME9aMVdvWWFKcWV2dFBmSTFIR0QxZ0dCamNkdmlucWIzRDJSa2tQcVVyVQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "14.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "CoreWeave (CRWV) נהנית משיפור בתנאי המימון והנזילות, ומניות הניאו-ענן כמו נביוס (NBIS) עשויות להיות מושפעות באופן חיובי מאותה מגמה.",
+   "k": 2026121505,
+   "macro": "מימון הניאו-ענן הוא צוואר בקבוק מרכזי בבניית מרכזי ה-AI, ולכן כל שיפור בגישה להון מוערך בשוק.",
+   "src": "Finviz",
+   "sum": "CoreWeave הודיעה על סגירת מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר, שמבוססת על ביקוש חוזי מצד לקוחות.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "סנטור שיף: אף חברת AI אינה גדולה מכדי ליפול",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjVZbi1BeFlhUFdkNUx6RW9XSFVHUTJoVzExdW5sQTRkYXpRTGxsYXRINnhmWkM2TS1RU2sxcS1qaTV1Snd0bDZjWk4tSGs3V1U3eEtST1hKSFI3TnJSSGp6bFZhc3J6elMxbnRCOTFPdW9WMlQzNUVYRVJITW9zU1dYNGkzOEVDQ2tXbXU4ZldJRThtV0pEQVh5ZUppMk1YckkzcHhZaTJ3TTBpam5fNjhDMGUtZEptZF9DbU8tVkJJdFQ1M1hIZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "14.12.2026",
-   "eff": {
-    "000660": "+"
-   },
-   "impact": "אס-קיי הייניקס (000660) עשויה ליהנות מביקוש ארוך טווח וחוזים יציבים מהשוק הסיני.",
-   "k": 2026121499,
-   "macro": "ביקוש הזיכרון לתשתיות AI נשאר חזק גם בתוך מגבלות הייצוא והמתחים הגיאופוליטיים.",
-   "src": "TIKR.com",
-   "sum": "לפי KeyBanc, חברות הענק הסיניות מבקשות לחתום על עסקאות אספקת זיכרון עם SK Hynix לטווח של עד 2035, וסין אינה מתכוונת לוותר על הגישה לרכיבים.",
-   "t": [
-    "000660"
-   ],
-   "title": "עליבאבא, טנסנט וביטדאנס מבקשות עסקאות זיכרון עם SK Hynix עד 2035",
+   "title": "CoreWeave סוגרת מסגרת מימון בדירוג השקעה בסך 4.3 מיליארד דולר",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQS0UycjZpUFlHVEV4NVM5NTdXNk1MZ3pOTXo5eFAzNDMya1QzaGJTTU84cDc1R1lZRDQtYndiZDlDbkZaa1l6aGFXdGltT0E0VVJ0V0FHcm5jeDVOLWZ2Rkc0ZlJXRDBRbjBrLXZfWldJLTF5UGFIS2tlLUs4SEJHZ1hkaWFzNVRtTzB2OTROMnpBTHpvVWw2T21Bb3pySEE5bDF4OWhZRnU2T1ByVTl5eE1fSV8xWk50ZElLM0hNa0hFSnJNMFdEbXZGcHpuSkxtOXpjNUFYWjI0bmNWaklzSzhrVWFMSlIxb1A5NldJeGhmWVZHR2MweVBtcUJMajFRSnhjSDYtaUg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSGtvSFh4V2k0N0ZVRm00WHZ4NzVSQjN1WElNYTJsX2d1el9BX2lRS010ekU0SGhRTVF2ekEtdnBxWi1IX0RzSEM4TnMxbDU4NFVOd19Mdk1UR2ZLNWNpUWN1QnRlVkFfVXdpeHFQcXhGZUE2MXhHTEE4a1VVY2NHT2Y3bUJuOVZmanEyT2lPSzFGOF8wWkNPSHcxT0VhSUlrVkMwb1l0UjZsN1NDSXVXT3YtMS16WEU2SXpGRGVjajQ1bkNhMGNzZlN2SUtBN1NSY0tHekpsOTNQS3V3eGxkU3J2TzNhWDF2ZDNSdDRJSUxIUF9NMXJYeA?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "אנרגיה",
    "d": "14.12.2026",
    "eff": {
-    "MRVL": "±",
-    "AVGO": "+"
+    "BE": "±"
    },
-   "impact": "ברודקום (AVGO) נהנית מביקוש ה-AI בעוד מרוול (MRVL) מציגה תנודתיות סביב הדוח הקרוב.",
-   "k": 2026121500,
-   "macro": "שוק השבבים ממשיך להפריד בין שמות שמציגים הכנסות AI מוכחות לבין שמות שממתינים לאישוש.",
+   "impact": "בלום אנרג׳י (BE) נמצאת במוקד ביקורת רגולטורית, אך הכתבה מציגה תרחיש שבו הביקורת מגבירה את הביקוש לפתרונות חלופיים.",
+   "k": 2026121506,
+   "macro": "מגמת מעבר לאנרגיה נקייה ולאספקת חשמל ישירה למרכזי נתונים מעצבת את שוק האנרגיה לענף ה-AI.",
    "src": "Yahoo Finance",
-   "sum": "מניית מרוול ירדה ב-8% לפני שהחברה צפויה להעלות את התחזית שלה, בעוד ברודקום מדווחת על קצב הכנסות AI שנתי של 125 מיליארד דולר.",
+   "sum": "סנטור תקף את טכנולוגיית הדלק של בלום אנרג׳י בטענה לזיהום מסוכן, והכתבה טוענת שהתקפה זו עשויה דווקא לחזק את החברה.",
    "t": [
-    "MRVL",
-    "AVGO"
+    "BE"
    ],
-   "title": "מרוול יורדת ב-8% לפני העלאת התחזית, בזמן שברודקום רוכבת על ריצת AI בקצב של 125 מיליארד דולר",
+   "title": "לבלום אנרג'י יש יותר להרוויח מהתקפה של סנטור על \"זיהום מסוכן\"",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPb28yVU5xYXRqbjRBRHNSbkpnUXhLUHBueGlKMVFnX2hkWnVpTGlPYTQ3Y3NybkZ5TGpFSEd0VWJVRVowMTVwRFlNeFZDbHhSNGszSW51aUtyM2pDNHNEMU1PNmZ1SFF3elMwSVBCRzBXUWFfUXUzb011bnlSZnpDNENvYjEyb2NOZ0RLRlA0cE56N05ra1B3cg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUFljOU1JY2xzYWlkYk91ZXpDZVJVUks0TDJKQ2R3d3FFMjl1dmZMQk9QYlJHTV9nNXRkUFlSZEhjNGxIM052WU5TbDQyNHAtdDlmZnJCMjBOdlNMNzBlTF9oUGtkS0xYSm1yNHIwRHNTTjBCeW1kYW5zQVJyMnk1UlZUUDY4YTB3MFhDOUhLNjFlUQ?oc=5",
    "auto": true
   },
   {
    "cat": "AI",
    "d": "14.12.2026",
    "eff": {
-    "AVGO": "-",
-    "AMZN": "-"
+    "ANT": "-",
+    "AMZN": "±",
+    "GOOG": "±"
    },
-   "impact": "ברודקום (AVGO) ואמזון (AMZN), החשופות לביקוש ממודלי אנתרופיק, עלולות לחוש בהאטה אפשרית.",
-   "k": 2026121501,
-   "macro": "הוויכוח על קצב פיתוח ה-AI והרגולציה עשוי להשפיע על תוכניות ההוצאה של ספקי הענן.",
-   "src": "TIKR.com",
-   "sum": "המשקיע המרכזי הראשון של Anthropic קורא להשהות אימון מודלי AI, קריאה שמעוררת חשש לקצב ההשקעות בתשתיות.",
+   "impact": "אנתרופיק (ANT) מושפעת מלחץ היצע צפוי עם שחרור המניות, ולכן גם אמזון (AMZN) וגוגל (GOOG), כמשקיעות מרכזיות, רגישות לתנועתה.",
+   "k": 2026121507,
+   "macro": "המירוץ בין חברות ה-AI הגדולות מעצב את תמחור מודלי השפה ואת הביקוש לתשתיות הענן שמשרתות אותם.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנתרופיק ירדה לקראת שחרור מגבלות המכירה (lockup), בעוד OpenAI מצמצמת את הפער מולה בתחום מודלי השפה.",
    "t": [
-    "AVGO",
-    "AMZN"
+    "ANT",
+    "AMZN",
+    "GOOG"
    ],
-   "title": "המשקיע המרכזי הראשון של אנתרופיק קורא להשהיית אימון מודלי AI",
+   "title": "מניית אנתרופיק יורדת לקראת שחרור מגבלות המכירה, בזמן ש-OpenAI מצמצמת את הפער",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdkpUZzN2UWoyQ0FUUk0wSVlOS3QyQlZya19sbU9YbW5vUzNjVk5PZ3hDYXphQnFOYnFPWjQyVDAwZmZGRjNvalJDcWY4bUNJWmN2QmVwRXBNS2xWTDMtbWNoTmI5N1hYUjZubUx3ZDd3WGUzaDI5WUNTYVNJTEZES1RtREtzMUxHM1MzRGdsTFd6amdtb0tRQUxCd1pHM09ZeVNfb2tHY2pKOUpBeFE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMzU0MTB2bDJOS3RBb0ljb0FYYnRYMjRkRnpYUUdJX2NEVjl0d3VSUTNNN3A2SzF5S2Z0QzBRUmJPRERzdlVXOWlTZldJX0Vwd2VwOEF4eGRKT1BfS0xkUkpmZVVyU0hiTnp3TWlWazl6ckhKdmc3XzJzNlQybU9lZzZka3cxOGtEbGd6ZWp0cUFIQVdCMnNYTFJxRFl0dUZLTjY2OFhKZVBGdFc5TTFEd091WkpSTXJxV2tkOGV5LUtFX0QtZVJwdmpR?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "AI",
    "d": "14.12.2026",
    "eff": {
-    "MU": "-",
-    "SNDK": "-"
+    "MSFT": "±",
+    "GOOG": "±",
+    "ANT": "±"
    },
-   "impact": "מיקרון (MU) וסאנדיסק (SNDK) חשופות לירידה אפשרית במחירי הזיכרון הספוט, אף שהחוזים לטווח ארוך מספקים בסיס.",
-   "k": 2026121502,
-   "macro": "מחזור הזיכרון מתפצל בין ביקוש AI חזק לבין סימני לחץ על מחירים בשוק הספוט.",
-   "src": "TIKR.com",
-   "sum": "בנק ההשקעות BofA אמר שלא יופתע אם מחירי הזיכרון הספוט ירדו ב-40% עד 50%, והעריך כי משקיעים בוחנים את המחיר הלא נכון.",
+   "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ואנתרופיק (ANT) נדרשות להשקיע יותר כדי לשמור על מקומן, מה שעשוי ללחוץ על המרווחים בטווח הקצר.",
+   "k": 2026121508,
+   "macro": "הוצאות ההון של ענקיות הטכנולוגיה על AI ממשיכות לגדול, והשוק בוחן מתי הן יתורגמו להכנסות.",
+   "src": "Yahoo Finance",
+   "sum": "OpenAI הציגה פריצה טכנולוגית חדשה, שמעלה את הרף התחרותי במירוץ הבינה המלאכותית בין השחקנים הגדולים.",
    "t": [
-    "MU",
-    "SNDK"
+    "MSFT",
+    "GOOG",
+    "ANT"
    ],
-   "title": "BofA: מחירי הזיכרון הספוט עשויים לרדת ב-40-50%",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaDlLOUFqSlhqZVVRYmpXc1M0T1ZCM3MyUm5NZlRZZnJFX3E0WFBOaENjUkdJMm8xWW9BU0VNamFhV05sZlVnY05wbHI2M0pFczQwR0ZLSkZFaHZoNzcyQWYwMTdJU1U5dlRpMWd2MjljZXFPSDRjRjBVaFd4OFpMLUhBcTlFajhfZkg2eEZzQTl6aXJXVy1JVHRoUkVvbGRiZFJ6WUJFWHJ0ZGpLcEdtdlVNLXEtb3FEdGxpOWZVV0ZxSFlsRW90Tg?oc=5",
+   "title": "הפריצה האחרונה של OpenAI מעלה את הסיכונים במירוץ הבינה המלאכותית",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVGFQQTMwWmpOSmVsVlp1M0d2R2ltZ1hjZE40c2ZYSmJyVEVCYm50VzA4UE8yVVZWTmtiN3lBLUZkU2xNUDBxeHl4Um1ndEE3SXBMcXducUtyU0lwQXhUSFB0VXRyZHJlT0xhRnBxZ1hEX2tMOWdKM0NMTmdqTU5ncWlta3E1LTV4M0txdnQ0OGd5enRTTDUzWW5RZ0pzTGFaMzBNaVFWLUc?oc=5",
    "auto": true
   }
  ]

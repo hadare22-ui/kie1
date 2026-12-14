@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) חשופה לפגיעה במוניטין ובאמון הלקוחות בשירותי הענן שלה, בעיקר לאור הפסקות חוזרות בתקופה האחרונה.",
+ "k": 2026121503,
+ "macro": "אמינות תשתיות הענן הופכת לנושא מרכזי ככל שהביקוש לתשתיות AI גדל, והשוק מתמחר יותר ויותר סיכוני תפעול.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרוסופט החלה לשחזר את שירותי האחסון של Azure לאחר הפסקה שפגעה במספר אזורים. עדיין לא ברור היקף הנזק המלא ללקוחות.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "מיקרוסופט משחזרת את שירותי Azure Storage לאחר הפסקה רב-אזורית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNck9XMEJKQXBLT2ZVUkdjV0g0dXoxVFlkaDJ2WE53SDVHMW9XbDd1bjNGYTBXWjQxSzhPSGxDTER3V213OF9TNlFWN2lMblJDMXpCYVFabWNxeXZ6TnVMU2JFU1c1RDU5VUo2VE9WODBZRzNHbWhQclVFNG5NSDF3ZWxfQW0zNUFNVGFPbw?oc=5",
+ "auto": true
+}
