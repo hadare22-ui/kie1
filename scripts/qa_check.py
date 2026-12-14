@@ -84,7 +84,7 @@ for _f, _k in (("data/hotnews.json", "links_hot"), ("data/hotnews_il.json", "lin
     if _l:
         info[_k] = {k: v for k, v in _l.items() if k != "blocked"}
         if _l.get("blocked"):
-            low("בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429), ידיעות מהם לא מתפרסמות: " + ", ".join(_l["blocked"][:12]))
+            low("בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: " + ", ".join(_l["blocked"][:12]))
 
 
 def unexplained(days, min_age_h):

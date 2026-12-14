@@ -2629,34 +2629,32 @@ class LinkGate(unittest.TestCase):
         ck = self.ck({b: ("dead", 404, b), c: ("unk", 403, c)})
         self.assertTrue(ck.publishable(a))
         self.assertFalse(ck.publishable(b))
-        self.assertFalse(ck.publishable(c))  # 403 — לא ברשימת המותרים
+        self.assertTrue(ck.publishable(c))  # 403 — לא ידוע, נשאר
         self.assertEqual(ck.state(c), "unk")
         ck.publishable(a); ck.publishable(b)
         self.assertEqual(len(ck.calls), 3)  # כל כתובת נבדקת פעם אחת
         self.assertEqual(ck.summary()["blocked"], ["cnbc.com"])
         self.assertEqual(ck.stats["dead"], 1)
-        with mock.patch.object(self.lk, "BOT_OK", ["cnbc.com"]):
-            self.assertTrue(ck.publishable(c))
         self.assertTrue(ck.keep_visible(c))  # ידיעה קיימת עם 403 — לא מוסתרת
 
     def test_transient_not_cached_and_homepage_redirect_is_dead(self):
         a, h = "https://www.cnbc.com/a", "https://www.cnbc.com/old/story"
         ck = self.ck({a: ("unk", 0, a), h: ("live", 200, "https://www.cnbc.com/")})
-        self.assertFalse(ck.publishable(a)); self.assertNotIn(a, ck.cache)
+        self.assertTrue(ck.publishable(a)); self.assertNotIn(a, ck.cache)  # תקלה זמנית — נשאר ולא נשמר
         self.assertFalse(ck.publishable(h))
         self.assertEqual(ck.state(h), "dead")
 
     def test_cap(self):
         ck = self.ck({}, cap=2)
         urls = [f"https://www.cnbc.com/{i}" for i in range(5)]
-        self.assertEqual([ck.publishable(u) for u in urls], [True, True, None, None, None])
+        self.assertEqual([ck.publishable(u) for u in urls], [True] * 5)
         self.assertEqual(len(ck.calls), 2)
         self.assertTrue(ck.keep_visible(urls[4]))  # לא נבדק — פריט קיים נשאר
 
-    def test_gn_and_paywall_never_publishable(self):
+    def test_gn_and_paywall_are_unknown_not_dead(self):
         ck = self.ck({})
-        self.assertFalse(ck.publishable(self.GN))
-        self.assertFalse(ck.keep_visible(self.GN))
+        self.assertTrue(ck.publishable(self.GN))
+        self.assertTrue(ck.keep_visible(self.GN))
         self.assertEqual(ck.calls, [])
 
     def test_gn_title_match_replace_and_no_match(self):
@@ -2678,9 +2676,9 @@ class LinkGate(unittest.TestCase):
         }
         ck = self.ck({"https://www.cnbc.com/dead": ("dead", 404, ""), "https://www.cnbc.com/old-dead": ("dead", 410, "")})
         out = self.na.link_gate_items(items, pool, ck, old_links={"https://www.cnbc.com/old-dead", "https://www.cnbc.com/old-ok"})
-        self.assertEqual(sorted(out), ["g1", "o2"])
+        self.assertEqual(sorted(out), ["g1", "g2", "o2"])  # g2: הפניה בלי התאמה — נשארת
         self.assertEqual(out["g1"]["link"], "https://www.cnbc.com/n")
-        self.assertEqual((ck.stats["replaced"], ck.stats["dropped"], ck.stats["hidden"]), (1, 2, 1))
+        self.assertEqual((ck.stats["replaced"], ck.stats["dropped"], ck.stats["hidden"]), (1, 1, 1))
 
     def test_hotnews_gate_hides_without_deleting(self):
         import datetime as dt
@@ -2693,11 +2691,11 @@ class LinkGate(unittest.TestCase):
         keep_links = {"https://www.cnbc.com/oldok", "https://www.cnbc.com/olddead", self.GN + "2"}
         ck = self.ck({"https://www.cnbc.com/olddead": ("dead", 404, ""), "https://www.cnbc.com/newdead": ("dead", 404, "")})
         hidden = self.cn.link_gate(all_days, keep_links, pool, ck, lambda d: d.strftime("%d.%m.%Y"))
-        self.assertEqual([i["title"] for i in all_days[d0]], ["A new"])
-        self.assertEqual([i["title"] for i in all_days[d1]], ["C"])
-        self.assertEqual(sorted((h["item"]["title"], h["why"]) for h in hidden), [("D", "dead"), ("Old GN", "gn")])  # הרשומה נשמרת בצד
+        self.assertEqual([i["title"] for i in all_days[d0]], ["A new", "Gone GN"])
+        self.assertEqual([i["title"] for i in all_days[d1]], ["C", "Old GN"])
+        self.assertEqual([(h["item"]["title"], h["why"]) for h in hidden], [("D", "dead")])  # הרשומה נשמרת בצד
         s = ck.stats
-        self.assertEqual((s["hidden"], s["dropped"]), (2, 2))
+        self.assertEqual((s["hidden"], s["dropped"]), (1, 1))
 
     def test_review_published_hides_flag_and_manifest_skips(self):
         import json, tempfile, pathlib, subprocess, sys
@@ -2709,10 +2707,10 @@ class LinkGate(unittest.TestCase):
             with mock.patch.object(self.na, "ROOT", td):
                 self.na.review_published(ck, [])
             rd = lambda n: json.loads((td / "content/news" / f"{n}.json").read_text(encoding="utf-8"))  # noqa: E731
-            self.assertTrue(rd("a1")["hide"]); self.assertTrue(rd("a3")["hide"]); self.assertNotIn("hide", rd("a2"))
+            self.assertNotIn("hide", rd("a1")); self.assertTrue(rd("a3")["hide"]); self.assertNotIn("hide", rd("a2"))
             self.assertEqual(rd("a1")["title"], "a1")  # לא נמחק דבר
             subprocess.run([sys.executable, str(ROOT / "scripts/make_manifest.py"), str(td / "content")], check=True, capture_output=True)
-            self.assertEqual(json.loads((td / "content/manifest.json").read_text(encoding="utf-8"))["news"], ["a2"])
+            self.assertEqual(json.loads((td / "content/manifest.json").read_text(encoding="utf-8"))["news"], ["a1", "a2"])
 
 
 class ValHistory(unittest.TestCase):

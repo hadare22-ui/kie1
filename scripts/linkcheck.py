@@ -1,6 +1,7 @@
 """בדיקת קישורי חדשות: ידיעה מתפרסמת רק אם הקישור ישיר לכתבה חיה באתר מאושר.
-- קישור הפניה של Google News: מחליפים בקישור ישיר של אותה כתבה מפידי RSS ישירים (כותרת דומה ≥0.85, אותו מקור, ±2 ימים); אין התאמה — לא מתפרסם.
-- בדיקת חיות: GET קל (Range, זמן קצוב 8 שניות); 2xx — חי; 404/410/DNS — מת; 403/429 — "לא ידוע" (מתפרסם רק לאתר ברשימת bot_blocking_ok בהגדרות).
+מצב רך: מסתירים/מסירים רק קישור שהוכח מת; כל מה שנפתח או שאי אפשר לאמת — נשאר.
+- הפניית Google News: מוחלפת בקישור ישיר של אותה כתבה מפידי RSS ישירים (כותרת דומה ≥0.85, אותו מקור, ±2 ימים); אין התאמה — נשארת כמות שהיא.
+- בדיקת חיות: GET קל (Range, 8 שניות); 404/410/DNS/הפניה לדף הבית — מת; 403/429/תקלה — "לא ידוע" ונשאר.
 - תוצאה נשמרת במטמון לפי כתובת (כל כתובת נבדקת פעם אחת); מספר הבדיקות לריצה מוגבל."""
 import datetime as dt
 import difflib
@@ -105,7 +106,7 @@ class Checker:
     def state(self, url, may_fetch=True):
         """'live' | 'dead' | 'unk' | None (לא נבדק — חרג מהמכסה)."""
         if not host_ok(url):
-            return "dead"
+            return "unk"  # הפניית Google News / אתר בחומת תשלום — אי אפשר לאמת, לא הוכח שמת
         c = self.cache.get(url)
         if c is None:
             if not may_fetch or self.stats["checked"] >= self.cap:
@@ -131,11 +132,8 @@ class Checker:
         return any(d == b or d.endswith("." + b) for b in BOT_OK)
 
     def publishable(self, url):
-        """True — מתפרסם; False — לא; None — עוד לא נבדק (מכסה)."""
-        s = self.state(url)
-        if s is None:
-            return None
-        return s == "live" or (s == "unk" and self.bot_ok(url))
+        """מצב רך: False רק כשהוכח שהקישור מת; אחרת (חי, לא ידוע, לא נבדק עקב מכסה) — True."""
+        return self.state(url) != "dead"
 
     def keep_visible(self, url):
         """פריט שכבר פורסם: מוסתר רק כשמת (404/410/DNS) או כשהפניית Google לא ניתנת לפענוח. "לא ידוע"/לא נבדק — נשאר."""

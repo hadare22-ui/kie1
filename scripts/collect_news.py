@@ -714,8 +714,7 @@ def digest_days(all_days, old_days, log):
 
 
 def link_gate(all_days, keep_links, pool, ck, day_key):
-    """שער קישורים: Google News → קישור ישיר מהפידים (או הסרה); חדשות חדשות — רק אם הכתבה חיה (החדשות קודם);
-    ידיעות שכבר פורסמו — נבדקות מהישנה לחדשה, ומוסתרות רק אם מתות. מחזיר רשימת מוסתרות (הרשומות נשמרות, לא נמחקות)."""
+    """שער קישורים: Google News → קישור ישיר מהפידים (אם יש; אחרת נשארת); מצב רך: חדשות חדשות וקיימות מוסרות/מוסתרות רק אם הקישור מת (החדשות נבדקות קודם, אחר כך הישנות). מחזיר רשימת מוסתרות (הרשומות נשמרות, לא נמחקות)."""
     ents = [(d, i) for d in all_days for i in all_days[d]]
     for d, i in ents:
         if lk.is_gn(i["link"]):
@@ -728,12 +727,12 @@ def link_gate(all_days, keep_links, pool, ck, day_key):
     old = sorted((e for e in ents if e[1]["link"] in keep_links), key=lambda e: (e[0], e[1].get("time", "")))
     out, gone = [], set()
     for d, i in new:
-        if ck.publishable(i["link"]) is not True:
+        if not ck.publishable(i["link"]):
             gone.add(id(i)); ck.stats["dropped"] += 1
     for d, i in old:
         if not ck.keep_visible(i["link"]):
             gone.add(id(i)); ck.stats["hidden"] += 1
-            out.append({"date": day_key(d), "why": "gn" if lk.is_gn(i["link"]) else "dead", "item": i})
+            out.append({"date": day_key(d), "why": "dead", "item": i})
     for d in all_days:
         all_days[d] = [i for i in all_days[d] if id(i) not in gone]
     return out
@@ -781,9 +780,8 @@ def main(out="data/hotnews.json", *flags):
         for i in by_day[d]:
             if lk.is_gn(i["link"]):
                 l = lk.match_direct({"title": i["title"], "src": i["src"], "_d": i["t"]}, pool)
-                if not l:
-                    ck.stats["dropped"] += 1; continue
-                i["link"] = l; i["direct"] = True; ck.stats["replaced"] += 1
+                if l:
+                    i["link"] = l; i["direct"] = True; ck.stats["replaced"] += 1
             rest.append(i)
         by_day[d] = rest
     paycache = dict((old.get("paycache") or {}) if keep else {})

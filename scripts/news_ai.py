@@ -107,9 +107,8 @@ def link_gate_items(items, pool, ck, old_links=()):
     for x in items.values():
         if lk.is_gn(x["link"]):
             l = lk.match_direct(x, pool)
-            if not l:
-                ck.stats["dropped"] += 1; continue
-            x = dict(x, link=l); ck.stats["replaced"] += 1
+            if l:
+                x = dict(x, link=l); ck.stats["replaced"] += 1
         out[x["id"]] = x
     old_links = set(old_links)
     order = sorted(out.values(), key=lambda x: (x["link"] in old_links, -_dkey(x)))
@@ -117,7 +116,7 @@ def link_gate_items(items, pool, ck, old_links=()):
         if x["link"] in old_links:
             if not ck.keep_visible(x["link"]):
                 ck.stats["hidden"] += 1; out.pop(x["id"])
-        elif ck.publishable(x["link"]) is not True:
+        elif not ck.publishable(x["link"]):
             ck.stats["dropped"] += 1; out.pop(x["id"])
     return out
 
@@ -140,7 +139,7 @@ def review_published(ck, pool):
             if l:
                 n["url"], changed = l, True; ck.stats["replaced"] += 1
         if not ck.keep_visible(n["url"]):
-            n["hide"], n["hide_why"], changed = True, "gn" if lk.is_gn(n["url"]) else "dead", True
+            n["hide"], n["hide_why"], changed = True, "dead", True
             ck.stats["hidden"] += 1
         if changed:
             p.write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
