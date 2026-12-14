@@ -2282,7 +2282,7 @@ function overlayDebt(B) { /* מקור אחד לחוב: data/debt.json גובר �
   var D = window.DEBT && DEBT.tickers; if (!B || !D || !B.companies) return;
   B.companies.forEach(function (c) {
     var r = D[c.t]; if (!r || r.cov === 'none' || !r.d || !okN(r.d.total) || r.cur !== 'USD') return;
-    var dd = Object.assign({}, c.debt, {total_bn: r.d.total / 1e9, asof: dbDate(r.asof)});
+    var dd = Object.assign({}, c.debt, {total_bn: r.d.total / 1e9, asof: (function (p) { return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; })(String(r.asof || '').split('-'))});
     if (okN(r.d.liquid)) { dd.cash_bn = r.d.liquid / 1e9; dd.net_bn = r.d.net / 1e9; }
     c.debt = dd; c.unit = 'מיליארד $';
   });
