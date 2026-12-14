@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "14.12.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "-"
+ },
+ "impact": "CoreWeave נפגעה מהוצאתה מהמדד, בעוד נביוס נהנית מהמעמד הייחודי אך נותרה תחת לחץ מכירות.",
+ "k": 2026121468,
+ "macro": "חברות הניאו-ענן נתונות לחשש מסיכוני מימון וביקוש, ומשקיעים בוחנים את התמחור שלהן מחדש.",
+ "src": "Yahoo Finance",
+ "sum": "במסגרת האיזון מחדש של מדד Nasdaq-100 הוצאה CoreWeave מהמדד, ונביוס נותרה הניאו-ענן היחידה בו. מניית CoreWeave נסחרה ב-40.75 דולר לאחר ירידה של 7.24% ביום המסחר האחרון, ונביוס ב-84.29 דולר לאחר ירידה של 6.58%.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "NBIS נותרת הניאו-ענן היחידה במדד Nasdaq-100 לאחר הוצאת CoreWeave",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeTB0dXRQNkJBdHlGenRFaFM3QUs1RU1lMXZOU1pjeWpjRDlpMVF6YUtTX1ZoaXBOanpueVZrTFA1SUg4N2dINnNMN0dXa1ZIS0JXY21hLUpMX0lYSUtpcVlVa0xGeU9wMWJEaFVQUnhva3RtSmxLV1hBNm44eEU4aF9QVGN4LVllVGh3QVRHSU9QVTR6TkwtM01vTXpSWEk?oc=5",
+ "auto": true
+}
