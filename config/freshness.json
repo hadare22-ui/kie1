@@ -295,7 +295,7 @@
    "rules": []
   },
   "data/hotnews.json": {
-   "generated": 3,
+   "generated": 14,
    "rules": [
     {
      "kind": "newest",
@@ -306,7 +306,7 @@
    ]
   },
   "data/hotnews_il.json": {
-   "generated": 3,
+   "generated": 14,
    "rules": [
     {
      "kind": "newest",
