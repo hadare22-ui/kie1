@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "14.12.2026",
+ "eff": {
+  "ANT": "±",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "אנתרופיק נמצאת במרכז הדיון, וחברות כמו גוגל ואמזון שתומכות בה עשויות להיחשף לדיון רגולטורי ולסיכוני מוניטין.",
+ "k": 2026121497,
+ "macro": "דיון ציבורי ורגולטורי על בטיחות AI מתחזק ככל שהחברות מתקדמות במודלים החזקים יותר.",
+ "src": "CNBC",
+ "sum": "מנכ״ל אנתרופיק אמר כי טכנולוגיית ה-AI בלתי צפויה, וכי מנהיגי התעשייה צריכים להיות מודאגים מאוד.",
+ "t": [
+  "ANT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "מנכ״ל אנתרופיק: טכנולוגיית ה-AI בלתי צפויה, ומנהיגי התעשייה צריכים לדאוג",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YNk1iM0VJb2dQTXN2MFhQRlp5QTdWNDEwUFVJRS1nRWJvcU5pV1BGVkZKVWxPc1BzMTQ2WXNkUDdpS1BRWE9JZzc2YTJGVGRRMDIyZzZvY1dzSnF4YjUtYU4wemZuZVRKaWtIdVVhTXpkRVhTUV9UVNIBfkFVX3lxTE9Ic01TRUJKcWNuVXFBNzZqVmRiTkxMMlgwQndNc0tQZGVRV1NCalJraWxlT0VuMGFSN24wQnQwbWNJSE41aTVKZEdGS0JvRk0zMmxrX0tHTzdwQ3ZET2FJOTFXUE5SWnZOUjZtdFgxVTFMbXAtVTJGek9HeWxFUQ?oc=5",
+ "auto": true
+}

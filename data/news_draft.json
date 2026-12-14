@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T14:14+02:00",
+  "generated": "2026-12-14T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 721,
+    "input_tokens": 1929,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 609,
+    "output_tokens": 2632,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23104,
+    "input_tokens": 531,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2771,
+    "output_tokens": 194,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22688,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2414,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,9 +52,11 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item rejected: Evercore מורידה את יעד המחיר של אנבידיה ל-151 דולר בשל סיכונ ['151']"
+  ],
   "rejected": 0,
-  "items_collected": 357,
+  "items_collected": 359,
   "items": 301,
   "model_turn": true,
   "il_items": {
@@ -60,111 +78,82 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 2,
+   "checked": 0,
    "dead": 0,
    "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 7,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "MU": "±"
+    "MU": "+",
+    "SNDK": "+",
+    "NVDA": "-"
    },
-   "impact": "אנבידיה (NVDA) במרכז; המלכודת משפיעה גם על שותפות בשרשרת האספקה כמו TSM ו-MU.",
-   "k": 2026121486,
-   "macro": "שיח הזהירות סביב מניות ה-AI מתגבר בשוק ככל שהערכות ההוצאות על תשתית מתחילות להיבחן מחדש.",
-   "src": "Yahoo Finance",
-   "sum": "כותרת מתריעה כי משקיעים באנבידיה עלולים להיכנס למלכודת. המניה נסחרה ב-127.53 דולר ועלתה ב-1.56% ביום המסחר האחרון שנרשם (11.12).",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU"
-   ],
-   "title": "משקיעים באנבידיה עלולים להיכנס למלכודת מסוכנת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSm5BOGhJX3ltZ2ZwSW45NENzcjlYTTJnWFBpS3RlQndUV0tEWXNTM2g3cTBXOVVQVUNCMUJkZlJzcHRWMjA5Vm8yQl90TEYwZmVIWkxaNUI4REJfSURieXNpYnZ5aWI5bk13VkxiZm5YRTJyRFBTZFFKc19nMVN0ZFZFSzVUOWJ2Um5heTBIUktwRGg2Wm84N00zRm01LTdJMEstWW5zWEJXN19zdU5Oa2JyLUdxblB0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "14.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "MRVL": "-",
-    "QCOM": "±"
-   },
-   "impact": "אנבידיה (NVDA) ועמיתים בסקטור השבבים כמו AVGO, MRVL ו-QCOM עשויים להיות מושפעים מהערכות הרווח המקוצצות.",
-   "k": 2026121487,
-   "macro": "קיצוצי ההערכות בסקטור השבבים מלמדים על לחץ על מודל הרווחיות של עולם ה-AI.",
-   "src": "CNBC",
-   "sum": "אנליסט טוען שאנבידיה צריכה להוריד את התחזית שלה, בעוד עמיתים בסקטור מקצצים הערכות רווחים. המניה נסחרה ב-127.53 דולר.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "MRVL",
-    "QCOM"
-   ],
-   "title": "אנבידיה צריכה להועיל לסקטור השבבים ולהוריד את התחזית שלה, אומר אנליסט בעוד עמיתים מקצצים הערכות רווחים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2pkSnBNY2x0M09xSEZieDRMdjFrcXBOME0zNjBWelhtWm9pZG5Iclk3VlIwTFdnbF9YWUNYODNMRUx2b210VHNzNnhzNFhCWGRTcmNaUEdqTGhlSzdoN0tHY2t3MUExSUY3dnJQTkgtNThKODF4RVE3Nmg1MjBTVWI2R3ZkeFJxVXlFOVJLYmlLM1NPTUs4b21weFZFYlFTVlRhNkQ5cnRjd9IBrwFBVV95cUxPSUpwM3lYWkpvVHJDZ29WanpQS29TTjkweDR6a00xcWUzRU5OMlJ4Tm5kck5YbXVNdGE5emdZVmZxZUpUeXI2MHhGZUgwVE1MWHBlaEZJVW1uQndmaU95bHhOandMZHdXaE9KLU4wWkI1bGJoWldPWjZFRWdjcDF3aVZYZ2F4MTE0LWx2S0d2Q2pHUzNDaUNHSk5kd2xCc0I5Y1VWel8zdVJESERhRG9N?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "14.12.2026",
-   "eff": {
-    "MRVL": "-",
-    "NVDA": "±"
-   },
-   "impact": "שבבי AI ותשתיות כמו MRVL ו-NVDA תלויים בהמשך השקעות ההון של ספקי הענן.",
-   "k": 2026121488,
-   "macro": "האטה אפשרית בהוצאות ההון של ספקי הענן מדאיגה את שוק ה-AI כולו.",
+   "impact": "מיקרון וסנדיסק נהנות מהעלייה בנתח הזיכרון, בעוד אנבידיה עשויה לספוג לחץ יחסי בתוך ההוצאות.",
+   "k": 2026121493,
+   "macro": "שינוי בתמהיל ההשקעות בתשתיות AI, עם משקל גובר של רכיבי זיכרון.",
    "src": "TIKR.com",
-   "sum": "אורח ב-CNBC מציין שהשקעות ההון ב-AI נתקלות בחיכוכים רבים, ושאנבידיה ממשיכה למכור לתוך הביקוש הזה. מניית מרוול נסחרה ב-148.86 דולר ועלתה ב-2.54%.",
+   "sum": "לפי דלויט, נתח הזיכרון בהוצאות ההוניות של ספקי הענן הגדולים צפוי לעלות ל-36%, לעומת כ-30% קודם. מיקרון מוזכרת כמרוויחה מהמגמה על חשבון אנבידיה.",
    "t": [
-    "MRVL",
+    "MU",
+    "SNDK",
     "NVDA"
    ],
-   "title": "השקעות ההון ב-AI נתקלות בהרבה מהחיכוכים שלהן, לפי אורח ב-CNBC",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMzNlWHF4aWhjbkZGX09SclUzRVV1QnV0RGtHV3pwNEtsRTBUT3F4TzVRRzNkbGNrS3VfeERRWnRwNUM3VlVCVnduWGs2eV9ueWdpSTRUU1AxZE1wTEpQZkpRbHFTQ1FvbVNQNEZ4b2tOOWpPMFZxX2JGTHVxSmcwd0N0YWZJMW9XWG1lazRFaFBKeEloR0dQR2kydjNjWERvN3Q4Zm5WU2llQ3dKSmY5dFpsQmk3Zk0?oc=5",
+   "title": "דלויט צופה שזיכרון יתפוס 36% מההוצאות ההוניות של ספקי הענן",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbGFQei1HWXVwX0ZUZnBJZ3JhTENvWlFzVEZQdFVGVm10MUN3OFB2X1VMQlNyMGd4UlBESF9qVXZPYU9lX18zMFFiXzBwRmlqVGZCZUZKSXItV1dva3JpU3Q4XzBlcnNCTkFLLVlRR1VHQmVyQXB2MW1GbFZnYktiVW5Id2RweUx0NEFha0VKemd6cW5VYk5zM1ZWWHhuOFBxeE5XOU0tTVJ4N1RBeGNHM2FCckhzVjA0LUhIblkzaE9BSklTbHU0SkUtbHBaQnh0ZmdiSGVVWG5tTWtSVHA5a1dVeFlGSWRpT2Q3WEs4Snlxd1hudjdhZWF2MA?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "AI",
    "d": "14.12.2026",
    "eff": {
-    "VRT": "-",
-    "CEG": "-",
-    "BE": "-",
-    "NVDA": "-",
-    "CRWV": "-"
+    "AMZN": "+",
+    "GOOG": "±"
    },
-   "impact": "מניות תשתיות מרכזי נתונים כמו VRT, CEG, BE ו-NVDA מושפעות ישירות מהאטת הבנייה.",
-   "k": 2026121489,
-   "macro": "האטה בבניית מרכזי הנתונים עלולה להשפיע על צמיחת התמ״ג ועל תחזיות ההוצאה על AI.",
-   "src": "Yahoo Finance",
-   "sum": "הכלכלן טורסטן סלוק צופה שבניית מרכזי הנתונים תאט בשנה הבאה. ניתן לראות את ההשפעה על מניות התשתית, למשל VRT שנסחרה ב-172.29 דולר ב-11.12.",
+   "impact": "אמזון ומשקיעים נוספים בתיק מושפעים מהמומנטום סביב אנתרופיק, שהיא שותפה עסקית מרכזית של אמזון וגוגל.",
+   "k": 2026121494,
+   "macro": "ההנפקה הצפויה של אנתרופיק נתפסת כאירוע מרכזי בשוק ה-AI הפרטי שנכנס לשוק הציבורי.",
+   "src": "Investing.com",
+   "sum": "בעקבות סיום תקופת השקט לפני ההנפקה, מתחילים בתי השקעות לכסות את מניית אנתרופיק. וולס פארגו פתחה כיסוי בדירוג Overweight ויעד של 150 דולר, ומורגן סטנלי בדירוג Overweight ויעד של 175 דולר.",
    "t": [
-    "VRT",
-    "CEG",
-    "BE",
-    "NVDA",
-    "CRWV"
+    "AMZN",
+    "GOOG"
    ],
-   "title": "בניית מרכזי הנתונים צפויה להאט בשנה הבאה, לפי טורסטן סלוק",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVWdvZ3dCUzRuSGpyTHpZSEVtYXB4UVB0Zy13SUZzQzVhX1hvRmswWTNnLW1EdXdmSm1pYWNaSkhBX0wycDNTZ0plcm1wcnR4a2twejhnTmVpR0hXR25SdmlNcjRjUVU0QUNabG9oSVRsZlBvSU5yLVNVMmkwTkM0TnZzNm5pYXoxTFJVYUxLclh5VGpvOVE5Wnh3?oc=5",
+   "title": "וול סטריט נכנסת להשקעה באנתרופיק עם סיום תקופת השקט לפני ההנפקה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPM3FtTVJwTTNoeEszWlVNYVA2MUtyck05ejNUelo4UTJZbTNhYnl0TjFaSDdheV9UN25NYWswZEI2YzZCVjV2NHhyQXk0Q3lMTFdsaUZIWkowQVFwTFRRWXlIUVNoVUtfUnBzVDBuQW9EX2t5UHVtNkZER2E0WVZnSUxHZzF0a2FGMkxuVlhRZ3FiVFJrOGpVYXB3cnFYRWdkREtraktSZUNBemRzVFo3UF9mNzNUOFFRaXdrZVFGaWRUZHNMa1FNZEtoVQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "14.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "TSM": "+",
+    "MRVL": "±"
+   },
+   "impact": "ברודקום נהנית מביקוש לשבבי AI מותאמים אישית, וגם TSM ו-MRVL עשויות להיות מושפעות מהמגמה בשוק השבבים.",
+   "k": 2026121495,
+   "macro": "שוק השבבים מתחלק בין מנצחים שמרוויחים משבבים מותאמים אישית לבין חברות שנדרשות להוכיח רווחיות.",
+   "src": "Yahoo Finance",
+   "sum": "מניית ברודקום זינקה ב-8.72% ל-350.80 דולר בעקבות דוח רבעוני חזק וחשיפה משמעותית להכנסות מבינה מלאכותית.",
+   "t": [
+    "AVGO",
+    "TSM",
+    "MRVL"
+   ],
+   "title": "ברודקום מזנקת לאחר דוח רבעוני חזק וחשיפה להכנסות AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVjhQTjkyTk9xSERoMklwTXJhem9ERnRPYVgwQjlkalZ0cHR2YTZhS1N0VEFTUVFXUk90WVIwSjAyeVlxQk9iaHJUUE5kQTd2V2ZrQ2xtTmhRUWo5TDVtd3lBcFJvVlVQSkp4ZGFMWGhVS3ZpMzZyeWdBZ3RiaG9aVW1ZMHRqMjJQRHJKcWFhZmdoUEdFXzRXbllVZ0E?oc=5",
    "auto": true
   },
   {
@@ -172,68 +161,43 @@
    "d": "14.12.2026",
    "eff": {
     "SNDK": "+",
-    "MU": "+",
-    "000660": "+"
+    "MU": "+"
    },
-   "impact": "סאנדיסק (SNDK) ומיקרון (MU) נהנות מהביקוש לזיכרון; אס-קיי הייניקס (000660) מושפעת מאותה מגמה.",
-   "k": 2026121490,
-   "macro": "הדינמיקה בשוק הזיכרון מתחזקת ומשפיעה על מחזור ההשקעות בתעשיית השבבים.",
+   "impact": "סנדיסק ומיקרון נהנות מביטחון גדול יותר בביקוש לטווח הקרוב, אך עדיין חשופות לתנודתיות במחירי הזיכרון.",
+   "k": 2026121496,
+   "macro": "רכיבי הזיכרון הופכים לחלק מרכזי מתשתיות ה-AI, ויציבות חוזית מסמנת שינוי במודל הרווחיות בסקטור.",
    "src": "TIKR.com",
-   "sum": "מנכ״ל סאנדיסק מציין כי זיכרון SLC NAND עשוי להניע עשרות אקסהבייט של ביקוש, וכי היצע הפלאש עשוי להתהדק. המניה נסחרה ב-85.59 דולר ב-11.12.",
+   "sum": "ה-CFO של סנדיסק אמר שללקוחות שמבטלים חוזים יש קנס, כלומר קיימת ערבות פיננסית. במקביל, מניית סנדיסק נסחרת ב-85.59 דולר ודי יציבה ביום האחרון.",
    "t": [
     "SNDK",
-    "MU",
-    "000660"
+    "MU"
    ],
-   "title": "זיכרון SLC NAND עשוי להתחיל להניע אולי עשרות אקסהבייט של ביקוש, לפי מנכ״ל סאנדיסק",
+   "title": "סנדיסק: לקוחות שמבטלים חוזים משלמים קנס, וה-CFO מדבר על רצפות מחירים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdm8teGg1YXphVTZLREVtZ0g4bFZpWGowWldER282eGd6RG9VOVBiZ0t2U1lvLVJOZ1JXV0ZobW91a3dqYnc2WHN1eEpUUldKZFNPdTdsR012cE1GeFFlckZ0TllPc0F2ZmtlZkFfcHFPUjFWZng3RlRoekdndXRRcGhQaVBJRlZZMlk2bTMtbngxUnJOdU5CVUROWVFwSDJhMkJTQkxNckFqamdKdlJWQ3VGOXh6NEV4cDhWaG9vNWpicFZrLTRHNVlrWFNEd1BDZHdJVw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeU50QldZY09NbU1KbjNIUTFQUHFFSlBVU2I0STVROW50ZDZCVWdCNm1UOVg1REJaVVV1QTlwbVdlQWZNOXpiRWJHbDRUaU9vUlFzZktyRUNVQ0tqUWdzRHZsbGVaOExKVDVmc2ZXZ200Y0liRG5IVW5MZnVWVWxMMExYUDB0VHlFbDNCQnJBaldaeDFQVkluVWZXTDBjaFpKTFo0N3ZUWmZ4QmlvdTJmWWRSQTFoWHhaSjJjb21nN1hkaXFxYk1JR3JCcDVvekxscUJyblBR?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "רגולציה",
    "d": "14.12.2026",
    "eff": {
-    "GOOG": "+",
-    "AMZN": "±",
-    "MSFT": "±"
-   },
-   "impact": "אלפאבית (GOOG) נהנית מההתחייבות הענקית; אמזון (AMZN) ומיקרוסופט (MSFT) מתחרות בשוק הענן.",
-   "k": 2026121491,
-   "macro": "הסכמי ענק עם חברות AI מחזקים את הקשר בין ספקי הענן לבין השקעות ההון בתחום.",
-   "src": "TIKR.com",
-   "sum": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בשירותי גוגל קלאוד. המניה של אלפאבית (GOOG) נסחרה ב-264.80 דולר וירדה ב-1.32% ב-11.12.",
-   "t": [
-    "GOOG",
-    "AMZN",
-    "MSFT"
-   ],
-   "title": "אנתרופיק התחייבה לפחות ל-121.3 מיליארד דולר בגוגל קלאוד",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUkVzZnlFM3NOLW5sOTVTTGVJZlVuV1QwM3R3RnN0NlJpTXBQVzYwUWZHZjQyNjBpcW1RUEVsRUhvWWxGSjBwMHdTOEFXTjhzcEtWX2tEbUYxa2tXN3NmYThJUkdmMUpGLVpxSGZhaGlWeDlyNmtxZGFGb2s1eVV2aGhYamtWWWZ6OWRHS3VDSmh3TTFhYVBjd09YOV9RNXRaRENOaG95aFRsajhqazN5OW5RTGdXcFE5LTNyS21JSWlIbS04SXdUV3NWRQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "14.12.2026",
-   "eff": {
-    "MSFT": "±",
+    "ANT": "±",
     "GOOG": "±",
-    "ANT": "±"
+    "AMZN": "±"
    },
-   "impact": "מיקרוסופט (MSFT) תלויה בהצלחת OpenAI; אלפאבית (GOOG) ואנתרופיק (ANT) מתחרות במודלים.",
-   "k": 2026121492,
-   "macro": "התחרות במודלי השפה הגדולים ממשיכה לעצב את שוק תוכנת ה-AI.",
-   "src": "TIKR.com",
-   "sum": "סם אלטמן מציג את מודל GPT-6.3 Astra, ומדווחים כי מיקרוסופט זקוקה לו כדי להחזיר את ההכנסות של OpenAI לתנועה. המניה של מיקרוסופט נסחרה ב-439.91 דולר ב-11.12.",
+   "impact": "אנתרופיק נמצאת במרכז הדיון, וחברות כמו גוגל ואמזון שתומכות בה עשויות להיחשף לדיון רגולטורי ולסיכוני מוניטין.",
+   "k": 2026121497,
+   "macro": "דיון ציבורי ורגולטורי על בטיחות AI מתחזק ככל שהחברות מתקדמות במודלים החזקים יותר.",
+   "src": "CNBC",
+   "sum": "מנכ״ל אנתרופיק אמר כי טכנולוגיית ה-AI בלתי צפויה, וכי מנהיגי התעשייה צריכים להיות מודאגים מאוד.",
    "t": [
-    "MSFT",
+    "ANT",
     "GOOG",
-    "ANT"
+    "AMZN"
    ],
-   "title": "סם אלטמן מציג את GPT-6.3 Astra; מיקרוסופט זקוקה לו כדי להחזיר את ההכנסות של OpenAI",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVTI4QzNlVklKbnpfTklUenowbWNIUm9ycXhEZlZuZFdzelAzUlhVTWtzNG5hY3lYNEJpdE5DbXNzYzZCYXhWVS0yQzdZOE1PVGlPMlJUZFJNdXkwSXhZbUpzYTV0VVE4VzdHd0ZMaFZRUW55QWpycEJtaGVsdEwxQ0xIQnAwbTJZR2ZGLU1lbWkzUlBmRXdPX2EtQ25MWWZ0czduSXJwbUtxcXhnNGRxb29PTEJCbnVzMldNZTVqUU9ITThkNEE?oc=5",
+   "title": "מנכ״ל אנתרופיק: טכנולוגיית ה-AI בלתי צפויה, ומנהיגי התעשייה צריכים לדאוג",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YNk1iM0VJb2dQTXN2MFhQRlp5QTdWNDEwUFVJRS1nRWJvcU5pV1BGVkZKVWxPc1BzMTQ2WXNkUDdpS1BRWE9JZzc2YTJGVGRRMDIyZzZvY1dzSnF4YjUtYU4wemZuZVRKaWtIdVVhTXpkRVhTUV9UVNIBfkFVX3lxTE9Ic01TRUJKcWNuVXFBNzZqVmRiTkxMMlgwQndNc0tQZGVRV1NCalJraWxlT0VuMGFSN24wQnQwbWNJSE41aTVKZEdGS0JvRk0zMmxrX0tHTzdwQ3ZET2FJOTFXUE5SWnZOUjZtdFgxVTFMbXAtVTJGek9HeWxFUQ?oc=5",
    "auto": true
   }
  ]
