@@ -79,6 +79,12 @@ for d in hot[:3]:
     if len(d.get("items", [])) < 10:
         low(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
 xl = load("data/hotnews.json").get("log") or {}
+for _f, _k in (("data/hotnews.json", "links_hot"), ("data/hotnews_il.json", "links_hot_il"), ("data/news_draft.json", "links_news")):
+    _l = (load(_f).get("log") or {}).get("links")  # בדיקת קישורי חדשות: נבדקו/מתים/הוחלפו/הוסרו
+    if _l:
+        info[_k] = {k: v for k, v in _l.items() if k != "blocked"}
+        if _l.get("blocked"):
+            low("בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429), ידיעות מהם לא מתפרסמות: " + ", ".join(_l["blocked"][:12]))
 
 
 def unexplained(days, min_age_h):

@@ -7,6 +7,7 @@ import datetime as dt, email.utils, urllib.error, html, json, pathlib, re, sys, 
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import paywall  # noqa: E402
+import linkcheck as lk  # noqa: E402
 
 Q_HE = ["בורסה", "כלכלה", "וול סטריט", "ריבית", "מניות", "שוק ההון"]
 Q_EN = ["stock market", "Wall Street", "Federal Reserve", "earnings", "Nvidia OR Microsoft OR Amazon OR Alphabet", "oil prices OR treasury yields"]
@@ -712,6 +713,32 @@ def digest_days(all_days, old_days, log):
     return out
 
 
+def link_gate(all_days, keep_links, pool, ck, day_key):
+    """שער קישורים: Google News → קישור ישיר מהפידים (או הסרה); חדשות חדשות — רק אם הכתבה חיה (החדשות קודם);
+    ידיעות שכבר פורסמו — נבדקות מהישנה לחדשה, ומוסתרות רק אם מתות. מחזיר רשימת מוסתרות (הרשומות נשמרות, לא נמחקות)."""
+    ents = [(d, i) for d in all_days for i in all_days[d]]
+    for d, i in ents:
+        if lk.is_gn(i["link"]):
+            l = lk.match_direct({"title": i["title"], "src": i["src"], "_d": d}, pool)
+            if l:
+                i["link"] = l; ck.stats["replaced"] += 1
+                if is_direct(l): i["dom"] = domain(l)
+                if i.get("tr"): i["tr"] = "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(l, safe="")
+    new = sorted((e for e in ents if e[1]["link"] not in keep_links), key=lambda e: (e[0], e[1].get("time", "")), reverse=True)
+    old = sorted((e for e in ents if e[1]["link"] in keep_links), key=lambda e: (e[0], e[1].get("time", "")))
+    out, gone = [], set()
+    for d, i in new:
+        if ck.publishable(i["link"]) is not True:
+            gone.add(id(i)); ck.stats["dropped"] += 1
+    for d, i in old:
+        if not ck.keep_visible(i["link"]):
+            gone.add(id(i)); ck.stats["hidden"] += 1
+            out.append({"date": day_key(d), "why": "gn" if lk.is_gn(i["link"]) else "dead", "item": i})
+    for d in all_days:
+        all_days[d] = [i for i in all_days[d] if id(i) not in gone]
+    return out
+
+
 def main(out="data/hotnews.json", *flags):
     global MARKET, PORT
     if flags[:2] == ("--market", "il"):
@@ -746,6 +773,19 @@ def main(out="data/hotnews.json", *flags):
             for i in parse(get(url), src, o.get("tz"), o.get("only")):
                 if i["t"].date() in by_day: by_day[i["t"].date()].append(dict(i, direct=True))
         except Exception: fails += 1  # פיד חסום/לא זמין — מדלגים
+    ck = lk.Checker(dict((old.get("linkcache") or {}) if keep else {}))
+    pool = [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": i["t"]} for d in by_day for i in by_day[d] if i.get("direct") and lk.host_ok(i["link"])] + \
+           [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": r["date"]} for r in (old.get("days", []) if keep else []) for i in r["items"] if lk.host_ok(i["link"])]
+    for d in fetch_days:  # הפניות Google News: קישור ישיר מהפידים, ואם אין — לא נכנסות לבחירה
+        rest = []
+        for i in by_day[d]:
+            if lk.is_gn(i["link"]):
+                l = lk.match_direct({"title": i["title"], "src": i["src"], "_d": i["t"]}, pool)
+                if not l:
+                    ck.stats["dropped"] += 1; continue
+                i["link"] = l; i["direct"] = True; ck.stats["replaced"] += 1
+            rest.append(i)
+        by_day[d] = rest
     paycache = dict((old.get("paycache") or {}) if keep else {})
     paywall_check([i for d in fetch_days for i in by_day[d]], paycache)
     il = MARKET == "il"
@@ -758,7 +798,10 @@ def main(out="data/hotnews.json", *flags):
             return [i for i in top10(by_day[d], N) if i["link"] not in skip] or keep.get(k, [])
         return keep.get(k) or top10(by_day[d], N)
     all_days = {d: day_items(d) for d in days}
+    keep_links = {i["link"] for v in keep.values() for i in v}
+    new_hidden = link_gate(all_days, keep_links, pool, ck, lambda d: d.strftime("%d.%m.%Y"))
     xlog = explain_news([it for d in days for it in all_days[d]], keep)
+    xlog["links"] = ck.summary()
     dropped = {}
     if il:  # מסירים "לא רלוונטי", ממיינים עיקרי קודם (יציב) ומשאירים 10
         RK = {"עיקרי": 0, "משני": 1, "כללי": 2}
@@ -771,9 +814,12 @@ def main(out="data/hotnews.json", *flags):
                 dropped[d] = [x for r in old.get("days", []) if r["date"] == d.strftime("%d.%m.%Y") for x in r.get("irrelevant", [])] if keep else []
     dg = digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
     xlog["digests"] = len(dg)
-    live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]}
+    dkeys = {d.strftime("%d.%m.%Y") for d in days}
+    hidden = [h for h in ((old.get("hidden") or []) if keep else []) if h.get("date") in dkeys and h["item"]["link"] not in {x["item"]["link"] for x in new_hidden}] + new_hidden
+    live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]} | {h["item"]["link"] for h in hidden}
     result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog,
               "paycache": {k: v for k, v in paycache.items() if k in live},  # לפי כתובת — כל כתובת נבדקת פעם אחת
+              "linkcache": {k: v for k, v in ck.cache.items() if k in live}, "hidden": hidden,  # hidden: ידיעות שהוסתרו (קישור מת/הפניה שלא נפתרה) — הרשומה נשמרת
               "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d], **({"digest": dg[d][0], "dsig": dg[d][1]} if d in dg else {}),
                         **({"irrelevant": dropped[d]} if dropped.get(d) else {})} for d in days if all_days[d]]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:

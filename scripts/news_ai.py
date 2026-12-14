@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 import paywall  # noqa: E402
+import linkcheck as lk  # noqa: E402
 from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers, fix_signs_obj  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -68,6 +69,83 @@ def clean_bad(t):
 
 
 # ---------------------------------------------------------------- 1. איסוף
+# ---------------------------------------------------------------- שער קישורים (קישור ישיר וחי בלבד)
+LINKCACHE = "data/linkcache.json"
+LINKCACHE_MAX = 6000
+
+
+def load_checker():
+    return lk.Checker(dict(load(LINKCACHE).get("cache") or {}))
+
+
+def save_checker(ck):
+    c = dict(list(ck.cache.items())[-LINKCACHE_MAX:])
+    (ROOT / LINKCACHE).write_text(json.dumps({"cache": c}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def direct_pool(items=()):
+    """מאגר כתבות ישירות לאיתור קישור ישיר במקום הפניית Google News: 10 הימים של 'החדשות החמות' (ארה״ב וישראל) + ידיעות ישירות שנאספו."""
+    pool = []
+    for f in ("data/hotnews.json", "data/hotnews_il.json"):
+        for r in load(f).get("days", []):
+            pool += [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": r["date"]} for i in r.get("items", []) if lk.host_ok(i.get("link"))]
+    pool += [{"title": x["title"], "src": x["src"], "link": x["link"], "_d": x["date"]} for x in items if lk.host_ok(x.get("link"))]
+    return pool
+
+
+def _dkey(x):
+    try:
+        return dt.datetime.strptime(x["date"], "%d.%m.%Y").toordinal()
+    except (KeyError, ValueError):
+        return 0
+
+
+def link_gate_items(items, pool, ck, old_links=()):
+    """הפניית GN → קישור ישיר מהפידים (או הסרה). ידיעה חדשה נשארת רק אם הכתבה חיה (החדשות קודם, עד מכסת הריצה);
+    ידיעה שכבר מוצגת (old_links) — נשארת אלא אם מתה."""
+    out = {}
+    for x in items.values():
+        if lk.is_gn(x["link"]):
+            l = lk.match_direct(x, pool)
+            if not l:
+                ck.stats["dropped"] += 1; continue
+            x = dict(x, link=l); ck.stats["replaced"] += 1
+        out[x["id"]] = x
+    old_links = set(old_links)
+    order = sorted(out.values(), key=lambda x: (x["link"] in old_links, -_dkey(x)))
+    for x in order:
+        if x["link"] in old_links:
+            if not ck.keep_visible(x["link"]):
+                ck.stats["hidden"] += 1; out.pop(x["id"])
+        elif ck.publishable(x["link"]) is not True:
+            ck.stats["dropped"] += 1; out.pop(x["id"])
+    return out
+
+
+def review_published(ck, pool):
+    """ידיעות שכבר בעמוד החדשות (content/news): מהישנה לחדשה, במסגרת המכסה. קישור מת או הפניית Google שלא נפתרה — מסומנת hide (הקובץ נשמר; המניפסט מדלג עליה)."""
+    rows = []
+    for p in (ROOT / "content/news").glob("*.json"):
+        try:
+            n = json.loads(p.read_text(encoding="utf-8"))
+            rows.append((dt.datetime.strptime(n.get("d", ""), "%d.%m.%Y").toordinal(), p.name, p, n))
+        except Exception:  # noqa: BLE001
+            continue
+    for _, _, p, n in sorted(rows, key=lambda r: r[:2]):
+        if n.get("hide") or not n.get("url"):
+            continue
+        u, changed = n["url"], False
+        if lk.is_gn(u):
+            l = lk.match_direct({"title": n.get("title"), "src": n.get("src"), "_d": n.get("d")}, pool)
+            if l:
+                n["url"], changed = l, True; ck.stats["replaced"] += 1
+        if not ck.keep_visible(n["url"]):
+            n["hide"], n["hide_why"], changed = True, "gn" if lk.is_gn(n["url"]) else "dead", True
+            ck.stats["hidden"] += 1
+        if changed:
+            p.write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def collect(now):
     rel = load("config/relations.json")
     research = load("data/research.json").get("tickers", {})
@@ -183,11 +261,14 @@ def collect_il(now, fetch=None):
     return items
 
 
-def main_il(now, key, model, log, fetch=None):
+def main_il(now, key, model, log, fetch=None, ck=None):
     """מניות ישראל → data/company_news_il.json. לא נוגע ב-content/news ובעמוד החדשות הראשי."""
     cfg = load("config/israel.json").get("stocks", {})
     names = {t: v["he"] for t, v in cfg.items()}
     items = shortlist(collect_il(now, fetch))
+    if ck is not None:
+        old = {r[6] for t in (load("data/company_news_il.json").get("tickers") or {}).values() for k in ("direct", "related") for r in t.get(k, [])}
+        items = link_gate_items(items, direct_pool(items.values()), ck, old)
     counts = {t: sum(1 for x in items.values() if x["t"] == t) for t in cfg}
     log["il_items"] = counts
     cache = process(items, names, key, model, log) if key and items else load("data/news_ai_cache.json", {})
@@ -445,6 +526,9 @@ def main():
                 items[i] = {"id": i, "t": t, "kind": "direct", "via": "", "rel": "", "date": n[0], "title": n[2], "src": n[3], "link": n[4]}
     log["items_collected"] = len(items)
     items = shortlist(items)
+    ck = load_checker()
+    old = {r[6] for t in (load("data/company_news.json").get("tickers") or {}).values() for k in ("direct", "related") for r in t.get(k, [])}
+    items = link_gate_items(items, direct_pool(items.values()), ck, old)
     log["items"] = len(items)
     cache = process(items, names, key, a.model, log) if key and turn else load("data/news_ai_cache.json", {})
     log["model_turn"] = bool(turn)
@@ -456,9 +540,12 @@ def main():
 
     try:  # מניות ישראל: כישלון לא מפיל את הצעד
         if not a.no_fetch:
-            main_il(now, key if turn else "", a.model, log)
+            main_il(now, key if turn else "", a.model, log, ck=ck)
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"il: {e}")
+    review_published(ck, direct_pool(items.values()))
+    log["links"] = ck.summary()
+    save_checker(ck)
     if key and not turn:  # עמוד החדשות הראשי והטיוטה נשארים כפי שהיו; ריצה זו רק רעננה את הכותרות
         print(json.dumps({"model_turn": False, "items": log.get("items")}, ensure_ascii=False))
         return 0
