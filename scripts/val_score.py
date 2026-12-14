@@ -205,8 +205,21 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
     def r(x):
         return None if x is None else round(x)
     shown = round(tot)  # הדירוג לפי אותו ציון מעוגל שמוצג — 44.6 מוצג 45 ולכן "הוגנת"
+    hs, hn = house_change_score(notes, today, cfg)
+    sur = surprise_score(earn_rows, cfg)
+    rv = raw.get("rev") or {}
+    keep = {k: round(float(raw[k]), 4) for k in ("roe", "opm", "opm_old", "lev", "fcf_conv", "eq_assets", "vol", "mdd", "beta", "div_yield") if isinstance(raw.get(k), (int, float))}
+    for k in ("d30", "d90"):
+        if isinstance(rv.get(k), (int, float)):
+            keep["rev_" + k] = round(float(rv[k]), 4)
+    if sur is not None:
+        keep["surprise_hit"] = round(sur)
+    if hn:
+        keep["house_changes"] = hn
+        keep["house_up_share"] = round(hs)
     return {"total": shown, "rating": rating_of(shown, cfg), "conf": confidence(kinds, n_recent, len(warns), cov, cfg), "value": r(v), "quality": r(q), "trend": r(tr), "risk": r(rk),
-            "txt": sentence(subs), "ex": None if ex is None else round(ex, 1)}
+            "txt": sentence(subs), "ex": None if ex is None else round(ex, 1), "raw": keep,
+            "w": dict(cfg["weights"]), "th": [cfg["rating"]["attractive"], cfg["rating"]["fair"]]}
 
 
 # ---- איסוף מיאהו (עם המתנה מדורגת ב-429) ------------------------------------------------------------------------

@@ -2389,6 +2389,9 @@ class ValScoreStage3(unittest.TestCase):
         self.assertTrue(0 <= s["total"] <= 100 and s["rating"] in ("אטרקטיבית", "הוגנת", "פחות אטרקטיבית"))
         self.assertEqual(set(("value", "quality", "trend", "risk", "conf", "txt")) - set(s), set())
         self.assertIsNone(sc.score_item("X", dict(item, upside=None), raw, uni, None, None, [], today))
+        # מדדי הגלם, המשקלים והספים נשמרים להצגה באתר
+        self.assertEqual((s["raw"]["roe"], s["raw"]["surprise_hit"], s["raw"]["house_changes"], s["raw"]["rev_d90"]), (0.3, 100, 3, 0.05))
+        self.assertEqual((s["w"]["value"], s["th"]), (40, [65, 45]))
 
     def test_value_cap_beta_clamp_and_old_format_fallback(self):
         sc, vs = self.sc, self.vs
@@ -2572,6 +2575,12 @@ class ValHistory(unittest.TestCase):
         p = pathlib.Path(d) / "val_history.json"
         p.write_text(json.dumps(obj or {"version": 1, "tickers": {}}), encoding="utf-8")
         return p
+
+    def test_history_point_keeps_components(self):
+        it = {"price": 100.0, "fair": 120.0, "score": {"total": 61, "rating": "הוגנת", "value": 70, "quality": 55, "trend": None, "risk": 40}}
+        pt = self.h.point_from_item(it, "2026-12-02")
+        self.assertEqual((pt["value"], pt["quality"], pt["risk"]), (70, 55, 40))
+        self.assertNotIn("trend", pt)
 
     def test_append_same_day_update_and_old_days_untouched(self):
         with tempfile.TemporaryDirectory() as d:
