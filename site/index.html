@@ -2097,6 +2097,8 @@ function vPortfolio() {
 }
 function route() {
   var h = curHash(), html;
+  var need = window.__needData && window.__needData(h); /* נתוני העמוד נטענים בכניסה הראשונה אליו (אתר חיצוני); ההצגה זהה מרגע שהם הגיעו */
+  if (need) { var lv = $('#view'); if (lv) lv.innerHTML = '<div class="hero"><h1 style="font-size:1.4rem">טוען את נתוני התיק…</h1></div>'; need.then(function () { if (curHash() === h) route(); }); return; }
   if (h === 'home' || h === '') html = vHome();
   else if (h === 'sectors') html = vSectors();
   else if (h.indexOf('sector-') === 0) html = vSector(h.slice(7));
@@ -2134,20 +2136,48 @@ route();
 window.EXTERNAL_SITE = (typeof claude === 'undefined');
 async function loadFromFiles() {
   var base = new URL('content/', document.baseURI).href;
-  var man = await (await fetch(base + 'manifest.json', { cache: 'default' })).json();
+  var manP = fetch(base + 'manifest.json', { cache: 'default' }).then(function (r) { return r.json(); }); /* במקביל לנתוני הליבה */
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'default' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json'), opt('debt.json'), opt('earnings_summaries.json')]);
-  window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.DEBT = market[24] || null; window.EARN = (market[18] && market[18].tickers) || {}; window.ESUM = (market[25] && market[25].items) || {};
-  window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
-  window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
-  window.ALERTS = (market[3] && market[3].items) || [];
+  /* קבצי הנתונים לפי מספר (market[i]). ליבה — נטענת באתחול (כותרת, דף הבית, שכבות על התוכן); קבוצות — נטענות בכניסה הראשונה לעמוד שצריך אותן (route → __needData). */
+  var FILES = ['stocks', 'rates', 'research', 'alerts', 'company_news', 'company_weekly', 'superinvestors', 'israel', 'indices', 'fx', 'index_profiles', 'index_drivers', 'israel_macro', 'israel_review', 'company_weekly_il', 'company_news_il', 'regulation', 'valuation', 'earnings', 'val_history', 'val_accuracy', 'insiders', 'portfolio_overview', 'regional', 'debt', 'earnings_summaries'];
+  var GROUPS = {
+    core: [0, 1, 2, 3, 6, 7, 8, 9, 17, 22, 24],
+    il: [10, 11, 12, 13, 14, 15],      /* ישראל והמדדים: פרופילי מדדים, מה מזיז, מאקרו, סקירה, חדשות ושבועי ישראל */
+    co: [4, 5, 16, 18, 19, 20, 21, 23, 25] /* עמודי חברה: חדשות, שבועי, בעלי עניין, דוחות, היסטוריית שווי, רגולציה, אזורים */
+  };
+  var market = FILES.map(function () { return null; });
+  function applyMarket() {
+    window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
+    window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.DEBT = market[24] || null; window.EARN = (market[18] && market[18].tickers) || {}; window.ESUM = (market[25] && market[25].items) || {};
+    window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
+    window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
+    window.ALERTS = (market[3] && market[3].items) || [];
+  }
+  var GSTATE = {}; /* שם קבוצה → true (נטענה) או Promise (בטעינה) */
+  function loadGroup(g) {
+    if (GSTATE[g] === true) return null;
+    if (GSTATE[g]) return GSTATE[g];
+    return GSTATE[g] = Promise.all(GROUPS[g].map(function (i) { return opt(FILES[i] + '.json').then(function (v) { market[i] = v; }); })).then(function () { applyMarket(); GSTATE[g] = true; });
+  }
+  /* אילו קבוצות צריך כל עמוד (נמדד לפי הנתונים שכל עמוד קורא בפועל). עמוד לא מוכר — הכול, כדי לא לפספס. */
+  function groupsFor(h) {
+    if (h === '' || h === 'home' || h === 'sectors' || h.indexOf('sector-') === 0 || h === 'companies' || h === 'reports' || h === 'glossary' || h === 'news' || h === 'present' || h === 'portfolio' || h === 'scenarios' || h === 'bonds') return [];
+    if (h === 'israel' || h.indexOf('idx-') === 0) return ['il'];
+    if (h.indexOf('co-') === 0 || h === 'brief' || h === 'val-method' || h === 'regulation' || h === 'asia' || h === 'europe') return ['co'];
+    return ['il', 'co']; /* il-*, calendar ואחרים */
+  }
+  window.__needData = function (h) { /* null — הכול כבר נטען; אחרת Promise שמסתיים כשהנתונים של העמוד הגיעו */
+    var ps = groupsFor(h).map(loadGroup).filter(Boolean);
+    return ps.length ? Promise.all(ps) : null;
+  };
+  var coreP = loadGroup('core'), man = await manP;
   return Promise.all(['site', 'companies', 'stocks', 'news', 'il', 'il_stocks'].map(async function (c) {
     var ids = man[c] || [], B = null;
     try { var rb = await fetch(base + c.replace('_', '-') + '.bundle.json', { cache: 'default' }); if (rb.ok) B = await rb.json(); } catch (e) { B = null; } /* חבילה אחת לאוסף (נבנית ל-dist); אם חסרה — קובץ לכל מסמך */
     var docs = await Promise.all(ids.map(async function (id) {
       var d = (B && B[id] !== undefined) ? B[id] : await (await fetch(base + c.replace('_', '-') + '/' + id + '.json', { cache: 'default' })).json();
+      await coreP; /* שכבות המספרים והמחקר דורשות את נתוני הליבה */
       if (c === 'stocks') { overlayStock(id, d, market[0]); overlayResearch(id, d, market[2]); }
       if (c === 'companies') overlayCompany(id, d, market[2]);
       if (c === 'site' && id === 'bonds') overlayBonds(d, market[1]);

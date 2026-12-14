@@ -122,3 +122,5 @@ jobs:
         run: |
           bash scripts/build_dist.sh
           node tests/live_test.js dist
+          VERIFY_DIST=dist node scripts/verify.js site/index.html content | tee /tmp/verify_ext.txt
+          tail -1 /tmp/verify_ext.txt | grep -q "VERIFY OK"

@@ -23,7 +23,7 @@ fs.writeFileSync('/tmp/dbv.html',html);
   await p.addInitScript(S=>{const mk=c=>({limit:()=>({get:async()=>{const docs=(S[c]||[]).map(x=>({id:x.id,data:()=>JSON.parse(JSON.stringify(x.d))}));return {docs,size:docs.length};}})});window.claude={use:async n=>n==='db'?{collection:mk}:null};},S);
   await p.addInitScript(X=>{Object.assign(window,X);},XD);
   await p.goto('file:///tmp/dbv.html');await p.waitForTimeout(500);
-  for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForTimeout(80);
+  for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForFunction(()=>!/^טוען את נתוני/.test(document.getElementById('view').innerText.trim()),null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(80);
    const o=await p.evaluate(()=>{const t=document.getElementById('view').innerText;return {len:t.length,bad:(t.match(/undefined|NaN|\bnull\b|\[object/g)||[]).slice(0,3),sw:document.documentElement.scrollWidth,err:/שגיאה בטעינת/.test(t)}});
    {const bb=await p.evaluate(()=>{const e=document.getElementById('backBtn');return e?{h:e.hidden||getComputedStyle(e).display==='none',l:e.getAttribute('aria-label')}:null});if(!bb||bb.l!=='חזרה'||bb.h!==(r==='home')){bad++;console.log('PROBLEM',w,r,'כפתור חזרה',JSON.stringify(bb));}}
    if(o.len<300||o.bad.length||o.err||(w===390&&o.sw>392)){bad++;console.log('PROBLEM',w,r,JSON.stringify(o));}
@@ -46,4 +46,19 @@ fs.writeFileSync('/tmp/dbv.html',html);
    if(r==='companies'){const n=await p.evaluate(()=>{const P=window.PORTFOLIO_LIST||[];return {pf:P.length,il:P.filter(t=>(window.IL_CO||{})[t]&&!(window.META.portfolio||[]).includes(t)).length};});if(n.pf!==(meta.portfolio||[]).length||n.il){bad++;console.log('PROBLEM portfolio list',JSON.stringify(n));}}
   }
   if(errs.length){bad++;console.log('JS ERRORS',w,errs.slice(0,5));}await p.close();}
+ /* שלב האתר החיצוני (VERIFY_DIST=dist): dist/ מוגש משרת מקומי; כל עמוד נפתח כקישור ישיר ואחריו ניווט פנימי, וממתינים לנתונים הנטענים בכניסה לעמוד */
+ if(process.env.VERIFY_DIST){const http=require('http'),path=require('path'),root=path.resolve(process.env.VERIFY_DIST),T={'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.png':'image/png','.webmanifest':'application/manifest+json'};
+  const srv=http.createServer((q,res)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end();}res.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f));}).listen(0);
+  const base='http://localhost:'+srv.address().port,loaded=t=>t.length>300&&!/^טוען את נתוני/.test(t.trim());
+  for(const w of [1300,390]){const errs=[];
+   for(const r of routes){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(r+' '+e.message));await p.route(/fonts\.(googleapis|gstatic)/,x=>x.abort());
+    await p.goto(base+'/#'+r);await p.waitForFunction(()=>{const t=document.getElementById('view').innerText;return t.length>300&&!/^טוען את נתוני/.test(t.trim());},null,{timeout:20000}).catch(()=>{});
+    const o=await p.evaluate(()=>{const t=document.getElementById('view').innerText;return {len:t.length,bad:(t.match(/undefined|NaN|\bnull\b|\[object/g)||[]).slice(0,3),err:/שגיאה בטעינת/.test(t),load:/^טוען את נתוני/.test(t.trim())};});
+    if(o.len<300||o.bad.length||o.err||o.load){bad++;console.log('PROBLEM external',w,r,JSON.stringify(o));}await p.close();}
+   /* ניווט פנימי רצוף מדף הבית — הקבוצות נטענות בכניסה הראשונה לכל עמוד */
+   const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push('nav '+e.message));await p.route(/fonts\.(googleapis|gstatic)/,x=>x.abort());await p.goto(base+'/#home');await p.waitForFunction(()=>window.META&&document.getElementById('view').innerText.length>300);
+   for(const r of routes){await p.evaluate(h=>{location.hash=h},r);await p.waitForFunction(()=>!/^טוען את נתוני/.test(document.getElementById('view').innerText.trim()),null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(60);
+    const t=await p.evaluate(()=>document.getElementById('view').innerText);if(!loaded(t)||/undefined|NaN|\[object/.test(t)){bad++;console.log('PROBLEM external nav',w,r,t.length);}}
+   await p.close();if(errs.length){bad++;console.log('JS ERRORS external',w,errs.slice(0,5));}}
+  srv.close();}
  await b.close();console.log(bad?'VERIFY FAIL '+bad:'VERIFY OK');})();
