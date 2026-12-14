@@ -59,25 +59,32 @@ def price_check(val, stocks, israel):
     return crit, low
 
 
-def stale_prose(root, closes_latest):
-    """טקסט שמציין "סגירת DD.MM" ותאריך ישן ביותר מ-7 ימים מהסגירה האחרונה."""
+def _plain_strings(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, list):
+        for x in o:
+            yield from _plain_strings(x)
+    elif isinstance(o, dict):
+        for x in o.values():
+            yield from _plain_strings(x)
+
+
+def stale_prose(root, closes_latest=None):
+    """מחיר נוכחי קבוע בטקסט ("(150.49$, סגירת 27.11)") במקום טוקן {{p:T}} — תמיד שגיאה, כי הוא מתיישן.
+    אזכור היסטורי (אירוע בתאריך, שינוי יומי, "מסגירת DD.MM") לא נספר (pxtokens.classify)."""
+    import pxtokens
     out = []
-    if not closes_latest:
-        return out
-    rx = re.compile(r"סגירת\s+(\d{1,2})\.(\d{1,2})(?:\.(20\d\d))?")
-    for p in sorted(glob.glob(str(root / "content/companies/*.json")) + glob.glob(str(root / "content/il-stocks/*.json")) + glob.glob(str(root / "content/il/*.json"))):
-        txt = pathlib.Path(p).read_text(encoding="utf-8")
-        for m in rx.finditer(txt):
-            y = int(m.group(3) or closes_latest.year)
-            try:
-                d = dt.date(y, int(m.group(2)), int(m.group(1)))
-            except ValueError:
-                continue
-            if d > closes_latest:
-                d = d.replace(year=d.year - 1)
-            if (closes_latest - d).days > 7:
-                out.append(f"{pathlib.Path(p).stem}: {m.group(0)}")
-                break  # דוגמה אחת לקובץ
+    for p in sorted(glob.glob(str(root / "content/companies/*.json")) + glob.glob(str(root / "content/stocks/*.json")) + glob.glob(str(root / "content/il-stocks/*.json")) + glob.glob(str(root / "content/il/*.json"))):
+        try:
+            d = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for sx in _plain_strings(d):
+            hit = next((m for k, m in pxtokens.classify(sx) if k == "current"), None)
+            if hit:
+                out.append(f"{pathlib.Path(p).stem}: {hit}")
+                break
     return out
 
 
@@ -218,7 +225,7 @@ def run(root, now=None):
     c, l = price_check(val, stocks, israel)
     add(C, "מחיר בשווי לא תואם לסגירה", c)
     latest = max([d for s in (stocks, israel) for x in (s.get("tickers") or {}).values() if (d := _d(x.get("pxDate")))] or [None]) if (stocks or israel) else None
-    add(L, "טקסט עם מחיר/סגירה ישנים", stale_prose(root, latest))
+    add(C, "מחיר נוכחי קבוע בטקסט (להמיר לטוקן)", stale_prose(root, latest))
     c, l = debt_check(ld("data/debt.json"), today)
     add(C, "חוב לא סביר", c)
     add(L, "חוב — מטבע", l)
