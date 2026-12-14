@@ -350,7 +350,7 @@ def call_model(prompt, key, model):
     res = ask({"model": model, "max_tokens": 16000,
                "messages": [{"role": "user", "content": prompt}]}, key)
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
-    return parse_json(text), res.get("usage", {})
+    return fix_signs_obj(parse_json(text)), res.get("usage", {})
 
 
 # ---------------------------------------------------------------- בדיקה
@@ -524,7 +524,8 @@ def direction_errors(text, facts_json):
     """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
     "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
     signs = _change_signs(facts_json)
-    errs = trailing_sign_errors(text)
+    text = fix_trailing_signs(text)  # סימן אחרי המספר מתוקן, לא נפסל; נפסלת רק סתירה לנתונים או למילת הכיוון
+    errs = []
     for a, b, n, sg, kind, pc in signed_numbers(text):
         if not pc:
             continue
