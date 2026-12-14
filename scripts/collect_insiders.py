@@ -79,12 +79,13 @@ def summarize(filings, ticker, today, days=DAYS, rows_n=12):
             rows.append({"d": d, "who": f.get("owner", ""), "role": f.get("role", ""), "k": "buy" if code == "P" else "sell",
                          "sh": round(sh), "v": round(sh * px)})
     if not rows:
-        return None
+        nf = sum(1 for f in filings.values() if f.get("t") == ticker and f.get("filed", "") >= since)
+        return {"days": days, "buy": 0, "sell": 0, "net": 0, "nb": 0, "ns": 0, "n": 0, "none": nf, "rows": []} if nf else None  # נסרקו טפסים ואין קנייה/מכירה בשוק הפתוח
     rows.sort(key=lambda r: (r["d"], r["v"]), reverse=True)
     buy = sum(r["v"] for r in rows if r["k"] == "buy")
     sell = sum(r["v"] for r in rows if r["k"] == "sell")
     return {"days": days, "buy": buy, "sell": sell, "net": buy - sell,
-            "nb": len({r["who"] for r in rows if r["k"] == "buy"}), "ns": len({r["who"] for r in rows if r["k"] == "sell"}),
+            "nb": len({r["who"] for r in rows if r["k"] == "buy"}), "ns": len({r["who"] for r in rows if r["k"] == "sell"}), "n": len(rows),
             "rows": rows[:rows_n]}
 
 

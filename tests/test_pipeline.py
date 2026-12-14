@@ -1635,6 +1635,11 @@ class InsidersTest(unittest.TestCase):
         self.assertEqual((s["buy"], s["sell"], s["net"], s["nb"], s["ns"]), (1000, 2000, -1000, 1, 2))
         self.assertEqual(len(s["rows"]), 3)
         self.assertIsNone(ins.summarize(fl, "Z", today))
+        self.assertEqual(s["n"], 3)
+        # טפסים נסרקו אך בלי קנייה/מכירה בשוק הפתוח — מצב מפורש, לא היעדר שקט
+        fl["0005"] = {"t": "W", "owner": "D", "role": "", "filed": "2026-12-05", "tx": []}
+        z = ins.summarize(fl, "W", today)
+        self.assertEqual((z["none"], z["rows"]), (1, []))
 
     def test_cache_is_append_only_and_fetched_once(self):
         today = dt.date(2026, 12, 13)
@@ -2442,6 +2447,18 @@ class ValScoreStage3(unittest.TestCase):
         # מדדי הגלם, המשקלים והספים נשמרים להצגה באתר
         self.assertEqual((s["raw"]["roe"], s["raw"]["surprise_hit"], s["raw"]["house_changes"], s["raw"]["rev_d90"]), (0.3, 100, 3, 0.05))
         self.assertEqual((s["w"]["value"], s["th"]), (40, [65, 45]))
+
+    def test_wide_fair_value_gate(self):
+        sc = self.sc
+        self.assertTrue(sc.is_wide(10, 25) and sc.is_wide(100, 40))
+        self.assertFalse(sc.is_wide(100, 150) or sc.is_wide(None, 5) or sc.is_wide(100, 200))
+        item = {"model": "dcf", "upside": 300.0, "coe": 0.09, "price": 4.0, "fair": 16.0, "methods": [{"kind": "pe", "w": 0.5}, {"kind": "fcf_dcf", "w": 0.3}, {"kind": "houses", "w": 0.2}]}
+        raw = {"roe": 0.3, "opm": 0.4, "opm_old": 0.3, "lev": 0, "fcf_conv": 1.1, "vol": 0.25, "mdd": 0.2, "beta": 1.1, "rev": {"d30": 0.05, "d90": 0.1}}
+        uni = {"roe": [0.1, 0.2, 0.3, 0.4, 0.05], "opm": [0.1, 0.2, 0.4, 0.5, 0.3], "opm_trend": [0, 0.1, -0.1, 0.05, 0.02], "lev": [0, 1, 2, 3, 4], "fcf_conv": [0.5, 0.9, 1.1, 1.3, 0.2]}
+        s = sc.score_item("X", item, raw, uni, [{"eps_surprise": 2}, {"eps_surprise": 1}], [], [], self.today)
+        self.assertTrue(s["wide"] and s["value"] <= 60 and s["total"] < 65 and s["rating"] != "אטרקטיבית" and s["conf"] == "נמוכה")
+        s2 = sc.score_item("X", dict(item, price=10.0, fair=14.0), raw, uni, [{"eps_surprise": 2}], [], [], self.today)
+        self.assertFalse(s2["wide"])
 
     def test_value_cap_beta_clamp_and_old_format_fallback(self):
         sc, vs = self.sc, self.vs
