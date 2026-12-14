@@ -1132,6 +1132,7 @@ function vCompany(t) {
     (valItem(c.t) ? SEC('c-fv', '05', 'הערכת שווי — שלושה תרחישים', valBlockIL(c.t)) : '') +
     SEC('c-val', '05', 'תמחור ומתחרות', (valBlock(c.t) ? '<div class="grid g2">' + valBlock(c.t) + '<div class="panel"><h3>מה המכפיל אומר</h3><p>' + compLead(S.comp) + '</p><p><a href="#co-' + t + '" data-jump="comp">להשוואה המלאה למתחרות ←</a></p></div></div>' : '') + (has ? peerTable(c.sector) : '')) +
     SEC('c-bal', '06', 'מאזן, נזילות ושורט', healthBlock(c.t)) +
+    (debtStock(c.t) ? SEC('c-debt', '06ב', 'החוב של החברה', debtStock(c.t)) : '') +
     SEC('c-tl', '07', 'ציר אירועים — 12 חודשים', tlBlock(c.t)) +
     SEC('c-news', '08', 'חדשות אחרונות', newsL.length ? '<div class="stack">' + newsL.slice(0, 3).map(newsCard).join('') + '</div><p><a href="#news">' + (newsL.length > 3 ? 'עוד ' + (newsL.length - 3) + ' כתבות על ' + c.he + ' בפיד ' : 'לכל החדשות ') + '←</a></p>' : '') +
     regS + coTail(c, content, regS ? '10' : '09', regS ? '11' : '10');
@@ -1228,6 +1229,45 @@ function vPresent() {
 }
 document.addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('[data-fs]') : null; if (!a) return; var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); });
 
+/* ---------- החוב של כל חברות התיק (data/debt.json): טבלת סיכום, פירוט לכל חברה ופרק קטן בעמוד המניה ---------- */
+function dbM(v, cur) { if (!okN(v)) return '—'; var a = Math.abs(v), s = a >= 1e9 ? (a / 1e9).toFixed(1) + ' מיליארד' : a >= 1e6 ? Math.round(a / 1e6) + ' מיליון' : Math.round(a).toLocaleString('en-US'); return (v < 0 ? '−' : '') + s + (cur && cur !== 'USD' ? ' ' + cur : ' $'); }
+function dbRate(r) { var a = r.items && r.items.avg_rate; if (a) return a[0] < 1 ? a[0] * 100 : a[0]; return r.d && okN(r.d.eff_rate) ? r.d.eff_rate : null; }
+function dbDate(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; }
+var DB_COV = {full: ['מלא', 'pos'], partial: ['חלקי', 'warn'], none: ['', '']};
+function dbMat(r) {
+  var m = r.items && r.items.mat; if (!m) return '';
+  var y = new Date(r.items.mat_date || r.asof).getFullYear(), cols = [['y1', 'שנה קרובה'], ['y2', String(y + 2)], ['y3', String(y + 3)], ['y4', String(y + 4)], ['y5', String(y + 5)], ['after', 'אחרי כן']].filter(function (c) { return okN(m[c[0]]); });
+  if (!cols.length) return '';
+  return '<div class="tbl-wrap"><table><thead><tr>' + cols.map(function (c) { return '<th class="num">' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody><tr>' + cols.map(function (c) { return '<td class="num">' + dbM(m[c[0]], r.cur) + '</td>'; }).join('') + '</tr></tbody></table></div><p class="note">לוח פירעונות הקרן לפי דוח מ-' + dbDate(r.items.mat_date) + '</p>';
+}
+function dbBody(t, r, rating) {
+  var H = r.he || {}, p = function (k, lab) { return H[k] ? '<p><b>' + lab + ':</b> ' + esc(H[k]) + '</p>' : ''; };
+  return '<div class="prose">' + p('comp', 'הרכב החוב') + p('formula', 'אופן החישוב') + p('net', 'חוב נטו') + p('interest', 'ריבית') + (dbMat(r) ? '<p><b>לוח פירעונות:</b></p>' + dbMat(r) : '') + p('lenders', 'מי המלווים') +
+    (rating ? '<p><span class="pill acc">דירוג</span> ' + rating + '</p>' : '') + (H.bond ? '<p><span class="pill warn">למחזיקי האג״ח</span> ' + esc(H.bond) + '</p>' : '') + (H.share ? '<p><span class="pill acc">לבעלי המניות</span> ' + esc(H.share) + '</p>' : '') +
+    '<p class="note">' + (r.src === 'sec' ? 'מקור: דוחות החברה לרשות ני״ע האמריקאית (XBRL)' : 'מקור: יאהו פייננס — כיסוי חלקי') + (r.link ? ' · <a href="' + r.link + '" target="_blank" rel="noopener">הדוחות באתר הרשות</a>' : '') + '</p></div>';
+}
+function dbRating(t) { var c = (window.BONDS && BONDS.companies || []).filter(function (x) { return x.t === t; })[0], r = c && c.rating; if (!r) return ''; var a = []; if (r.moodys) a.push('מודי׳ס ' + esc(r.moodys)); if (r.sp) a.push('S&amp;P ' + esc(r.sp)); if (r.fitch) a.push('פיץ׳ ' + esc(r.fitch)); return a.join(' · '); }
+function dbSection(idx) {
+  var D = window.DEBT && DEBT.tickers; if (!D) return '';
+  var ks = Object.keys(D); if (!ks.length) return '';
+  var nm = function (t) { var c = typeof byT !== 'undefined' && byT[t]; return c && c.he ? c.he : t; };
+  var rows = ks.map(function (t) {
+    var r = D[t], d = r.d || {}, cv = DB_COV[r.cov] || DB_COV.none, rt = dbRate(r), m = (r.items && r.items.mat) || {};
+    return '<tr><td><a class="mono" href="#co-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(nm(t)) + '</td><td class="num">' + dbM(d.total, r.cur) + '</td><td class="num">' + dbM(d.net, r.cur) + '</td><td class="num">' + (okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—') + '</td><td class="num">' + (okN(rt) ? rt.toFixed(1) + '%' : '—') + '</td><td class="num">' + (okN(d.cover) ? d.cover + 'x' : '—') + '</td><td class="num">' + dbM(m.y1, r.cur) + '</td><td>' + (cv[0] ? '<span class="pill ' + cv[1] + '">' + cv[0] + '</span>' : '') + '</td></tr>';
+  }).join('');
+  var det = ks.filter(function (t) { return D[t].cov !== 'none'; }).map(function (t) {
+    var r = D[t];
+    return '<details class="deep bd" id="bd-' + esc(t) + '"><summary><span class="num mono">' + esc(t) + '</span><b>' + esc(nm(t)) + '</b><small>חוב ' + dbM((r.d || {}).total, r.cur) + (okN((r.d || {}).net) ? ' · נטו ' + dbM(r.d.net, r.cur) : '') + ' · נכון ל-' + dbDate(r.asof) + '</small></summary>' + dbBody(t, r, dbRating(t)) + '</details>';
+  }).join('');
+  return '<section class="block" id="b-debt"><div class="sec-h"><span class="idx">' + idx + '</span><h2>החוב של כל חברות התיק — פירוט</h2><span class="note">' + ks.length + ' חברות</span></div>' +
+    '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th class="num">חוב כולל</th><th class="num">חוב נטו</th><th class="num">חוב נטו / EBITDA</th><th class="num">ריבית ממוצעת</th><th class="num">כיסוי ריבית</th><th class="num">פירעונות 12 חודשים</th><th>כיסוי נתונים</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="note">חוב נטו = חוב פיננסי פחות מזומן והשקעות לזמן קצר. כיסוי ריבית = רווח תפעולי חלקי הוצאות ריבית. כיסוי חלקי: חלק מהנתונים אינו מדווח במקור.</p>' + (det ? '<div class="deep-grid">' + det + '</div>' : '') + '</section>';
+}
+function debtStock(t) {
+  var r = window.DEBT && DEBT.tickers && DEBT.tickers[t]; if (!r || r.cov === 'none' || !r.d) return '';
+  var d = r.d, rt = dbRate(r), k = [['חוב כולל', dbM(d.total, r.cur)], ['חוב נטו', dbM(d.net, r.cur)], ['חוב נטו / EBITDA', okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—'], ['כיסוי ריבית', okN(d.cover) ? d.cover + 'x' : '—'], ['ריבית ממוצעת', okN(rt) ? rt.toFixed(1) + '%' : '—']];
+  return '<div class="grid g4">' + k.map(function (x) { return '<div class="panel"><small>' + x[0] + '</small><div class="num"><b>' + x[1] + '</b></div></div>'; }).join('') + '</div><details class="deep bd"><summary><b>הרכב, ריבית ולוח פירעונות</b><small>נכון ל-' + dbDate(r.asof) + '</small></summary>' + dbBody(t, r, '') + '</details>';
+}
 /* ---------- v36: bonds tab ---------- */
 function bpS(v) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' נ״ב'; }
 function curveSVG(pts) {
@@ -1277,6 +1317,7 @@ function vBonds() {
     '<section class="block" id="b-gl"><div class="sec-h"><span class="idx">04</span><h2>אג״ח ממשלתיות בעולם — 10 שנים</h2></div>' + bars(gl, {label: 'תשואת 10 שנים', suffix: '%'}) + '<div class="tbl-wrap"><table><thead><tr><th>מדינה</th><th class="num">תשואה</th><th>ניתוח</th></tr></thead><tbody>' + D.global.map(function (g) { return '<tr><td><b>' + g[0] + '</b></td><td class="num">' + g[1].toFixed(2) + '%</td><td>' + g[3] + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
     '<section class="block" id="b-houses"><div class="sec-h"><span class="idx">05</span><h2>מה צופים בתי ההשקעות</h2></div><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>התחזית</th><th>תאריך</th></tr></thead><tbody>' + D.houses.map(function (h) { return '<tr><td><b><a href="' + h[3] + '" target="_blank" rel="noopener">' + h[0] + '</a></b></td><td>' + h[1] + '</td><td class="num">' + h[2] + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
     '<section class="block" id="b-co"><div class="sec-h"><span class="idx">06</span><h2>החוב של החברות בתיק</h2><span class="note">' + comp.length + ' חברות</span></div>' + sum + '<div class="deep-grid">' + cards + '</div></section>' +
+    dbSection('06ב') +
     '<section class="block" id="b-imp"><div class="sec-h"><span class="idx">07</span><h2>ההשפעה על התיק</h2></div><div class="grid g2">' + D.impact.map(function (x) { return '<div class="panel"><h3><span class="pill ' + x[2] + '" style="white-space:normal;line-height:1.5">' + x[0] + '</span></h3><p class="prose">' + x[1] + '</p></div>'; }).join('') + '</div><p class="note">ניתוח ולא המלצה. מחירי אג״ח קונצרניות מוצגים רק כשהם מופיעים במקור מותר.</p></section>';
 }
 
@@ -2034,9 +2075,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json'), opt('debt.json')]);
   window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.EARN = (market[18] && market[18].tickers) || {};
+  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.DEBT = market[24] || null; window.EARN = (market[18] && market[18].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];

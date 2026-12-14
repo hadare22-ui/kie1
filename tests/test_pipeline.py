@@ -3060,6 +3060,118 @@ def test_sign_vs_data_and_verb_contradictions():
     assert not B.direction_errors("פלנטיר עלתה ב־‎+1.07%", facts)
 
 
+def debt_fixture(scale=1.0):
+    """companyfacts מדומה (ללא רשת): חוב, מזומן, ריבית, רווח תפעולי ולוח פירעונות."""
+    def inst(v, end="2026-09-30"):
+        return {"units": {"USD": [{"end": end, "val": v * scale, "form": "10-Q", "filed": "2026-10-30"}]}}
+
+    def ann(v, end="2025-12-31"):
+        return {"units": {"USD": [{"start": "2025-01-01", "end": end, "val": v * scale, "form": "10-K", "filed": "2026-02-01"}]}}
+    g = {"LongTermDebt": inst(50e9), "LongTermDebtNoncurrent": inst(46e9), "LongTermDebtCurrent": inst(4e9),
+         "CommercialPaper": inst(2e9), "SeniorNotes": inst(40e9), "LineOfCredit": inst(3e9),
+         "OperatingLeaseLiability": inst(6e9),
+         "CashAndCashEquivalentsAtCarryingValue": inst(20e9), "ShortTermInvestments": inst(10e9),
+         "InterestExpense": ann(2e9), "OperatingIncomeLoss": ann(30e9), "DepreciationDepletionAndAmortization": ann(10e9),
+         "DebtWeightedAverageInterestRate": {"units": {"pure": [{"end": "2026-09-30", "val": 0.041, "form": "10-Q", "filed": "2026-10-30"}]}}}
+    for k, c in zip(("y1", "y2", "y3", "y4", "y5", "after"), (
+            "InNextTwelveMonths", "InYearTwo", "InYearThree", "InYearFour", "InYearFive", "AfterYearFive")):
+        g["LongTermDebtMaturitiesRepaymentsOfPrincipal" + c] = inst({"y1": 4e9, "y2": 5e9, "y3": 6e9, "y4": 7e9, "y5": 8e9, "after": 20e9}[k])
+    return {"facts": {"us-gaap": g}}
+
+
+class TestDebt(unittest.TestCase):
+    def setUp(self):
+        self.cd = load_module("collect_debt")
+
+    def test_sec_full_coverage_and_numbers(self):
+        rec = self.cd.build_company("XYZ", 123, debt_fixture(), None)
+        self.assertEqual(rec["cov"], "full")
+        d = rec["d"]
+        self.assertEqual(d["total"], 52e9)            # חוב ארוך + ניירות מסחריים
+        self.assertEqual(d["net"], 22e9)              # פחות מזומן והשקעות
+        self.assertEqual(d["cover"], 15.0)            # 30/2
+        self.assertEqual(d["net_ebitda"], 0.6)        # 22/(30+10)=0.55
+        self.assertEqual(rec["items"]["mat"]["after"], 20e9)
+        self.assertEqual(rec["items"]["cash"][1], "2026-09-30")   # לכל מספר תאריך
+        self.assertIn("30.09.2026", rec["he"]["comp"])
+        self.assertIn("מחזיקי אג״ח", rec["he"]["lenders"])
+        self.assertIn("בנקים", rec["he"]["lenders"])
+        self.assertIn("4.10%", rec["he"]["interest"])
+
+    def _mod(self, add=None, drop=()):
+        f = debt_fixture()
+        g = f["facts"]["us-gaap"]
+        for k in drop:
+            g.pop(k)
+        for k, v in (add or {}).items():
+            g[k] = {"units": {"USD": [{"end": "2026-09-30", "val": v, "form": "10-Q", "filed": "2026-10-30"}]}}
+        return self.cd.build_company("XYZ", 1, f, None)
+
+    def test_total_no_double_count(self):
+        # LongTermDebt כולל חלות שוטפת; DebtCurrent לא מתווסף; ShortTermBorrowings מתווסף, ו-CP לא כשיש אותו
+        rec = self._mod({"DebtCurrent": 9e9, "ShortTermBorrowings": 1e9})
+        self.assertEqual(rec["d"]["total"], 51e9)
+        self.assertIn("הלוואות לזמן קצר", rec["he"]["formula"])
+        self.assertNotIn("ניירות מסחריים", rec["he"]["formula"])
+        self.assertTrue(rec["he"]["formula"].startswith("חוב כולל = "))
+
+    def test_combined_amount_style(self):
+        rec = self._mod({"DebtLongtermAndShorttermCombinedAmount": 55e9, "ShortTermBorrowings": 1e9, "FinanceLeaseLiability": 3e9})
+        self.assertEqual(rec["d"]["total"], 55e9)      # הסכום המשולב כפי שדווח, בלי תוספות
+
+    def test_noncurrent_plus_current_and_finance_lease(self):
+        rec = self._mod({"FinanceLeaseLiability": 3e9}, drop=("LongTermDebt", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 53e9)      # 46+4 + חכירה מימונית 3
+        self.assertIn("חכירות מימוניות", rec["he"]["formula"])
+
+    def test_lease_inclusive_tag_not_added_twice(self):
+        rec = self._mod({"LongTermDebtAndCapitalLeaseObligations": 48e9, "FinanceLeaseLiability": 3e9},
+                        drop=("LongTermDebt", "LongTermDebtNoncurrent", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 52e9)      # 48+4, בלי חכירה נוספת
+
+    def test_no_debt_concepts_is_none_and_no_invention(self):
+        self.assertEqual(self.cd.build_company("XYZ", 1, {"facts": {"us-gaap": {}}}, None), {"cov": "none"})
+
+    def test_yahoo_fallback_is_partial(self):
+        yf = lambda t: {"cur": "TWD", "lt_total": [100e9, "2026-06-30"], "cash": [300e9, "2026-06-30"],
+                        "interest": [1e9, "2025-12-31"], "ebit": [500e9, "2025-12-31"]}
+        rec = self.cd.build_company("TSM", None, None, yf)
+        self.assertEqual((rec["cov"], rec["src"], rec["cur"]), ("partial", "yf", "TWD"))
+        self.assertNotIn("mat", rec["items"])
+        self.assertIn("מזומן נטו", rec["he"]["net"])
+
+    def test_main_keeps_last_good_and_writes_all(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        outp = tmp / "debt.json"
+        cfg = json.loads((ROOT / "config" / "tickers.json").read_text(encoding="utf-8"))["portfolio"]
+        first = list(cfg)[0]
+        prev = {"tickers": {first: {"cov": "full", "marker": "old"}}}
+        outp.write_text(json.dumps(prev), encoding="utf-8")
+        cd2 = self.cd
+        ciks = {t.upper(): i + 1 for i, t in enumerate(cfg)}
+
+        def fake_get(url, headers, **k):
+            if "CIK0000000001" in url:
+                raise RuntimeError("403")
+            return json.dumps(debt_fixture())
+        # הרצה ישירה עם נתיב מוחלט (ROOT / absolute == absolute)
+        with mock.patch.object(cd2.cr, "sec_cik_map", return_value=ciks), mock.patch.object(cd2.cr, "get", fake_get), \
+                mock.patch.object(cd2, "yf_fetch", return_value=None), mock.patch.object(cd2.time, "sleep"), \
+                mock.patch.object(sys, "argv", ["x", "--out", str(outp)]):
+            self.assertEqual(cd2.main(), 0)
+        out = json.loads(outp.read_text(encoding="utf-8"))["tickers"]
+        self.assertEqual(len(out), 22)
+        self.assertEqual(out[first]["marker"], "old")          # נכשל — הערך הקודם נשמר
+        self.assertEqual(out[list(cfg)[1]]["cov"], "full")
+
+    def test_site_wiring(self):
+        html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        for needle in ("opt('debt.json')", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
+            self.assertIn(needle, html)
+        for wf in ("collect-data.yml", "pr-check.yml"):
+            self.assertIn("collect_debt.py", (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8"))
+
+
 # ---- חברות מובילות באזורים (collect_regional) — בלי רשת
 def _rg_raw(pb=1.5, fpe=10.0, **kw):
     info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.09,
