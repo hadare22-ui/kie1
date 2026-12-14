@@ -30,6 +30,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us  # noqa: E402
 import collect_research as cr  # noqa: E402
+import fred  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -355,13 +356,11 @@ def fred_macro(cfg):
         try:
             # 460 יום: שנתי (YoY) צריך 13 נקודות חודשיות, והנתון האחרון מתפרסם בפיגור של חודש
             since = (dt.date.today() - dt.timedelta(days=460)).isoformat()
-            txt = cr.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}", cr.WEB_UA, timeout=45)
             pts = []
-            for r in txt.strip().splitlines()[1:]:
-                parts = r.split(",")
+            for d0, v0 in fred.rows(sid, since, timeout=45, get=lambda u, t: cr.get(u, cr.WEB_UA, timeout=t)):
                 try:
-                    pts.append((parts[0], float(parts[1])))
-                except (ValueError, IndexError):
+                    pts.append((d0, float(v0)))
+                except ValueError:
                     continue  # ערך חסר ('.' או ריק)
             d, v = pts[-1]
             if k.endswith("_yoy") and len(pts) > 12:

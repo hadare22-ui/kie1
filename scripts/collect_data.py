@@ -22,6 +22,8 @@ import shutil
 import sys
 import tempfile
 import urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fred  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (kie1 data collector)"}
 
@@ -442,13 +444,11 @@ def is_conn_error(e):
 
 
 def fred_series(sid):
-    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={fred_since()}", timeout=45, tries=2)
+    raw = fred.rows(sid, fred_since(), timeout=45, get=lambda u, t: http_get(u, timeout=t, tries=2))
     pts = []
-    for row in csv.reader(io.StringIO(txt)):
-        if len(row) < 2 or row[0].lower().startswith("observation") or row[0] == "DATE":
-            continue
+    for d, v in raw:
         try:
-            pts.append((dt.date.fromisoformat(row[0]), float(row[1])))
+            pts.append((dt.date.fromisoformat(d), float(v)))
         except ValueError:
             continue  # FRED מסמן ימים חסרים ב-'.'
     if not pts:

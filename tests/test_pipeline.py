@@ -15,6 +15,7 @@ import unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.environ.pop("FRED_API_KEY", None)  # הבדיקות בלי רשת מדמות את ה-CSV; בדיקת הממשק (FredApi) קובעת את המפתח בעצמה
 # תדירות המודל (config/ai_schedule.json) תלויה בשעה; הבדיקות הקיימות מניחות ריצת מודל. בדיקות התזמון מנקות את המשתנים בעצמן.
 os.environ.setdefault("AI_NEWS_ALWAYS", "1")
 os.environ.setdefault("AI_RUN_SLOT", "morning")
@@ -2950,3 +2951,22 @@ class FredDownRule(unittest.TestCase):
     def test_connection_errors_trip(self):
         f = self._run(lambda u: ConnectionRefusedError("no") if ("A1" in u or "B1" in u) else None)
         self.assertNotIn("c", f)
+
+
+class FredApi(unittest.TestCase):
+    def test_api_used_when_key_present_and_csv_otherwise(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import fred
+        seen = []
+
+        def get(url, t):
+            seen.append(url)
+            if "api.stlouisfed.org" in url:
+                return json.dumps({"observations": [{"date": "2026-12-10", "value": "2.3"}, {"date": "2026-12-11", "value": "."}]})
+            return "observation_date,X\n2026-12-10,2.1\n"
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": "k"}):
+            self.assertEqual(fred.rows("X", "2026-01-01", get=get), [("2026-12-10", "2.3"), ("2026-12-11", ".")])
+            self.assertIn("api_key=k", seen[-1])
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": ""}):
+            self.assertEqual(fred.rows("X", "2026-01-01", get=get), [("2026-12-10", "2.1")])
+            self.assertIn("fredgraph.csv", seen[-1])
