@@ -3127,3 +3127,25 @@ def test_auto_pages_fin_facts_needs_two_financials():
     assert ap.fin_facts(None) is None and ap.fin_facts([row("bank", 1.0), row("flagship", 2.0)]) is None
     f = ap.fin_facts([row("bank", 1.0), row("insurer", 1.2), row("flagship", 3.0)])
     assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == "+20.00%" and f[0]["change_1y_pct"] == "-5.00%"
+
+
+def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    e = {"sym": "B", "he": "ב", "kind": "bank"}
+    raw = _rg_raw(financialCurrency="JPY")
+    raw["hist"] = [(f"{y}-12-31", 100.0) for y in (2022, 2023, 2024, 2025)] + [("2026-06-01", 100.0)]
+    raw["bv"] = [("2025-12-31", 50.0), ("2024-12-31", 50.0), ("2023-12-31", 50.0)]  # P/B היסטורי 2.0
+    assert rc.own_pb_median(raw) == 2.0
+    base = rc.build_item(e, dict(raw, bv=[]), 0.026)["fair"]
+    just = rc.vs.justified_pb_value(100 / 1.5, 0.15, 0.026 + 0.055, min(rc.vs.TG, 0.026))
+    assert abs(base - just) < 0.01  # אין היסטוריה — מכפיל מוצדק בלבד
+    blended = rc.build_item(e, raw, 0.026)["fair"]
+    assert abs(blended - (0.5 * just + 0.5 * 2.0 * 100 / 1.5)) < 0.01
+    assert rc.own_pb_median(dict(raw, info=dict(raw["info"], financialCurrency="CNY"))) is None  # מטבעות שונים — בלי עוגן
+    it = {"sym": "X", "fair": 170.0, "upside": 0.7}
+    assert rc.apply_hide(it) and it["fair"] is None and it["upside"] is None
+    it = {"sym": "X", "fair": 150.0, "upside": 0.5}
+    assert rc.apply_hide(it) is None and it["fair"] == 150.0
+    k = _rg_raw(priceToBook=None, financialCurrency="JPY"); k["bv"] = [("2025-12-31", 50.0)]
+    assert rc.build_item(e, k, 0.026)["pb"] == 2.0  # אין P/B מיאהו (קוריאה) — מחיר ÷ הון למניה

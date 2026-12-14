@@ -18,6 +18,8 @@ import val_score as vsc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ERP = 0.055
+MAX_UPSIDE = 0.6
+W_JUST = 0.5  # משקל המכפיל המוצדק; השאר — מכפיל ההון ההיסטורי של החברה
 RANGES = {"pb": (0.05, 15), "pe": (1, 200), "fpe": (2, 150), "roe": (-0.5, 0.6), "dy": (0, 0.2), "mcap": (1e8, 1e13), "fair": (0.4, 2.5), "target": (0.3, 3.0), "chg": (-0.9, 3.0)}
 SCALE = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01)}
 _FX = {}
@@ -61,14 +63,47 @@ def fetch(sym):
     import yfinance as yf
     t = yf.Ticker(sym)
     info = t.info or {}
-    h = t.history(period="1y")["Close"].dropna()
-    return {"info": info, "hist": [(i.strftime("%Y-%m-%d"), float(v)) for i, v in h.items()]}
+    h = t.history(period="5y")["Close"].dropna()
+    bv = []
+    try:  # הון עצמי ומספר מניות שנתיים — עוגן היסטורי למכפיל ההון ומכפיל הון כשיאהו לא מחזירה
+        bs = t.balance_sheet
+        for col in bs.columns[:4]:
+            e, n = num(bs.loc["Stockholders Equity", col]), num(bs.loc["Ordinary Shares Number", col])
+            if e and n and e > 0 and n > 0:
+                bv.append((col.strftime("%Y-%m-%d"), e / n))
+    except Exception:  # noqa: BLE001
+        pass
+    return {"info": info, "hist": [(i.strftime("%Y-%m-%d"), float(v)) for i, v in h.items()], "bv": bv}
 
 
 def chg(hist, back):
     if len(hist) <= back:
         return None
     return inr(hist[-1][1] / hist[-1 - back][1] - 1, "chg")
+
+
+def own_pb_median(raw, px_scale=1.0):
+    """חציון מכפיל ההון של החברה עצמה בסוף 3 השנים האחרונות (מחיר סוף שנה ÷ הון למניה שנתי). מטבע הדוחות שונה ממטבע המסחר — None."""
+    info, hist, bv = raw.get("info") or {}, raw.get("hist") or [], raw.get("bv") or []
+    ccy, fin = info.get("currency"), info.get("financialCurrency")
+    if not hist or len(bv) < 2 or (fin and SCALE.get(ccy, (ccy, 1.0))[0] != fin):
+        return None
+    k = SCALE.get(ccy, (ccy, 1.0))[1]
+    out = []
+    for d, b in bv[:3]:
+        prior = [p for dd, p in hist if dd <= d]
+        if prior and hist[0][0] <= d:
+            out.append(inr(prior[-1] * k / b, "pb"))
+    out = [x for x in out if x]
+    return statistics.median(out) if len(out) >= 2 else None
+
+
+def apply_hide(it):
+    """שווי הוגן ודירוג מוצגים רק כשהפוטנציאל עד ±60%; מעבר לכך מוסתרים (המדדים נשארים) ונרשם אזהרה."""
+    if it.get("upside") is not None and abs(it["upside"]) > MAX_UPSIDE:
+        it["fair"] = it["upside"] = None
+        return f"{it['sym']}: פוטנציאל מעל {int(MAX_UPSIDE * 100)}% — שווי הוגן הוסתר"
+    return None
 
 
 def build_item(entry, raw, rf, fxg=None):
@@ -80,6 +115,8 @@ def build_item(entry, raw, rf, fxg=None):
     ccy = info.get("currency")
     d = dt.date.fromisoformat(hist[-1][0]) if hist else None
     pb = inr(num(info.get("priceToBook")), "pb")
+    if pb is None and raw.get("bv") and (not info.get("financialCurrency") or SCALE.get(ccy, (ccy, 1.0))[0] == info.get("financialCurrency")):
+        pb = inr(px * SCALE.get(ccy, (ccy, 1.0))[1] / raw["bv"][0][1], "pb")  # יאהו לא מחזירה מכפיל הון — מחיר ÷ הון למניה בדוח האחרון
     fpe = inr(num(info.get("forwardPE")), "fpe")
     pe = inr(num(info.get("trailingPE")), "pe")
     roe = num(info.get("returnOnEquity"))
@@ -101,11 +138,14 @@ def build_item(entry, raw, rf, fxg=None):
     if entry["kind"] in ("bank", "insurer") and pb and roe is not None and coe:
         g = min(vs.TG, rf)
         fair = vs.justified_pb_value(px / pb, roe, coe, g)
+        own = own_pb_median(raw)
+        if own:
+            fair = W_JUST * fair + (1 - W_JUST) * own * px / pb
         if not (RANGES["fair"][0] <= fair / px <= RANGES["fair"][1]):
             fair = None
     r = lambda v, n=2: None if v is None else round(v, n)  # noqa: E731
     return {"sym": entry["sym"], "he": entry["he"], "kind": entry["kind"], "ccy": {"GBp": "GBX"}.get(ccy, ccy), "px": r(px), "date": d.strftime("%d.%m.%Y") if d else None,
-            "d1": r(chg(hist, 1), 4), "w1": r(chg(hist, 5), 4), "y1": r(chg(hist, len(hist) - 1) if len(hist) > 200 else None, 4),
+            "d1": r(chg(hist, 1), 4), "w1": r(chg(hist, 5), 4), "y1": r(chg(hist, 252) if len(hist) > 252 else None, 4),
             "pb": r(pb), "pe": r(pe, 1), "fpe": r(fpe, 1), "roe": r(roe, 4), "dy": r(dy, 4), "mcap_usd": r(mcap, 0),
             "fair": r(fair), "upside": r(fair / px - 1, 4) if fair else None, "target": r(tg), "coe": r(coe, 4), "_fpe": fpe}
 
@@ -186,6 +226,9 @@ def main():
                 f = it["px"] * m / it["_fpe"]
                 if RANGES["fair"][0] <= f / it["px"] <= RANGES["fair"][1]:
                     it["fair"], it["upside"] = round(f, 2), round(f / it["px"] - 1, 4)
+            w = apply_hide(it)
+            if w:
+                warns.append(w)
             add_score(it)
             it.pop("_fpe", None)
     try:
