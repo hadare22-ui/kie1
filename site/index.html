@@ -127,6 +127,7 @@ tbody tr:hover td{background:rgba(63,224,255,.03)}
 td.num,th.num{text-align:left}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.8rem;white-space:nowrap;border:1px solid transparent}
 .pill.pos{background:var(--pos-soft);color:var(--pos);border-color:rgba(47,230,160,.3)} .pill.neg{background:var(--neg-soft);color:var(--neg);border-color:rgba(255,93,125,.3)} .pill.warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,184,77,.3)} .pill.acc{background:var(--acc-soft);color:var(--cyan);border-color:rgba(63,224,255,.3)}
+.tbl-wrap small.pos{color:var(--pos)} .tbl-wrap small.neg{color:var(--neg)}
 .pill.mid{background:rgba(168,182,203,.12);color:var(--muted);border-color:rgba(168,182,203,.3)}
 .sc-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;align-items:center}.sc-big{text-align:center;min-width:92px}.sc-big b{display:block;font-size:2.1rem;line-height:1.1}.sc-big small{color:var(--muted)}
 .sc-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 16px}.sc-b small{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}.sc-b i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}.sc-b i u{display:block;height:100%;border-radius:3px;background:var(--cyan)}.sc-b i u.pos{background:var(--pos)}.sc-b i u.neg{background:var(--neg)}
@@ -622,12 +623,28 @@ function outlookBlock(key, idx) {
   var rows = L.map(function (x) { return '<tr><td><b>' + esc(x.house) + '</b>' + (x.market ? '<br><small class="note">' + esc(x.market) + '</small>' : '') + '</td><td>' + esc(x.index || '') + '</td><td class="num">' + (okN(x.target) ? N(Math.round(x.target).toLocaleString('en-US')) : (x.stance ? esc(x.stance) : '—')) + '</td><td class="num">' + esc(x.date || '') + '</td><td>' + esc(x.why || '') + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('');
   return '<section class="block cs" id="outlook-' + key + '"><div class="sec-h">' + (idx ? '<span class="idx">' + idx + '</span>' : '') + '<h2>מה בתי ההשקעות צופים ל-2027</h2></div><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>מדד / נושא</th><th class="num">יעד / עמדה</th><th>תאריך פרסום</th><th>הנימוק</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">מתוך דוחות בתי ההשקעות כפי שצוטטו בעיתונות הכלכלית' + (O.updated ? ' · נאסף ' + esc(O.updated) : '') + '. אינו המלצת השקעה.</p></section>';
 }
+/* חברות מובילות: בנקים וביטוח — data/regional.json (scripts/collect_regional.py, יאהו פייננס). אין נתונים למדינה — הפרק לא מוצג. */
+function regFinBlock(cid, para) {
+  var D = window.REG_FIN, L = D && D.countries && D.countries[cid]; if (!L || !L.length) return '';
+  var K = {bank: 'בנק', insurer: 'ביטוח', flagship: 'דגל'}, KC = {bank: 'acc', insurer: 'pos', flagship: 'mid'};
+  var pc = function (v, s) { return okN(v) ? N((s && v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%') : '–'; };
+  var rows = L.map(function (x) {
+    var up = okN(x.upside) ? '<br><small class="' + (x.upside >= 0 ? 'pos' : 'neg') + '">' + (x.upside >= 0 ? '+' : '') + Math.round(x.upside * 100) + '%</small>' : '';
+    return '<tr><td><b>' + esc(x.he) + '</b><br><small class="note">' + esc(x.sym) + '</small></td><td><span class="pill ' + (KC[x.kind] || 'mid') + '">' + (K[x.kind] || '') + '</span></td>' +
+      '<td>' + N(x.px.toLocaleString('en-US')) + ' <small class="note">' + esc(x.ccy || '') + '</small>' + (okN(x.d1) ? '<br><small class="' + (x.d1 >= 0 ? 'pos' : 'neg') + '">' + (x.d1 >= 0 ? '+' : '') + (x.d1 * 100).toFixed(1) + '% היום</small>' : '') + '</td>' +
+      '<td>' + pc(x.w1, 1) + '</td><td>' + pc(x.y1, 1) + '</td><td>' + (okN(x.pb) ? N(x.pb.toFixed(2)) : '–') + '</td><td>' + pc(x.roe) + '</td><td>' + pc(x.dy) + '</td>' +
+      '<td>' + (okN(x.fair) ? N(x.fair.toLocaleString('en-US')) + up : '–') + '</td><td>' + (x.rating ? '<span class="pill ' + (x.score >= 65 ? 'pos' : x.score >= 40 ? 'warn' : 'neg') + '">' + esc(x.rating) + '</span>' : '–') + '</td></tr>';
+  }).join('');
+  return '<h3>חברות מובילות: בנקים וביטוח</h3>' + (para ? '<div class="prose">' + para + '</div>' : '') +
+    '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th>סוג</th><th>מחיר</th><th>שבוע</th><th>שנה</th><th>מכפיל הון</th><th>ROE</th><th>דיבידנד</th><th>שווי הוגן</th><th>דירוג שווי</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="note">מחירים במטבע המקומי · נתונים: יאהו פייננס · שווי הוגן לבנקים ולביטוח: מכפיל הון מוצדק לפי ה-ROE הצפוי ועלות ההון; לדגלים: מכפיל הרווח הצפוי החציוני של הדגלים ברשימה.</p>';
+}
 function vRegion(key) {
   var R = window.REGIONS[key]; if (!R) return vHome();
   var cs = R.countries;
   return '<div class="hero"><div class="eyebrow">' + (key === 'asia' ? 'שווקי אסיה' : 'שווקי אירופה') + ' · ' + cs.length + ' מדינות</div><h1>' + R.title + '</h1><p class="lede">' + R.lede + '</p></div>' +
   '<div class="two"><nav class="toc" aria-label="בעמוד זה"><a href="#' + key + '" data-jump="r-sum">תמונה אזורית</a><a href="#' + key + '" data-jump="r-cmp">השוואה</a>' + cs.map(function (c) { return '<a href="#' + key + '" data-jump="r-' + c.id + '">' + c.name + '</a>'; }).join('') + '<a href="#' + key + '" data-jump="r-src">מקורות</a></nav><div>' +
-  '<section class="block" id="r-sum"><div class="sec-h"><span class="idx">01</span><h2>התמונה האזורית</h2></div><div class="prose">' + R.summary + '</div></section>' + outlookBlock(key === 'asia' ? 'asia' : 'eu') +
+  '<section class="block" id="r-sum"><div class="sec-h"><span class="idx">01</span><h2>התמונה האזורית</h2></div><div class="prose">' + R.summary + '</div>' + ((window.REG_FIN && window.REG_FIN.regions && window.REG_FIN.regions[key]) ? '<p class="prose">' + esc(window.REG_FIN.regions[key]) + '</p>' : '') + '</section>' + outlookBlock(key === 'asia' ? 'asia' : 'eu') +
   '<section class="block" id="r-cmp"><div class="sec-h"><span class="idx">02</span><h2>השוואה מהירה</h2></div><div class="tbl-wrap"><table><thead><tr><th>מדינה</th><th>צמיחה</th><th>ריבית</th><th>הנושא המרכזי</th><th>עמדה</th></tr></thead><tbody>' +
   R.compare.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td><span class="pill ' + r[4] + '">' + r[5] + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>' +
   cs.map(function (c, i) {
@@ -635,6 +652,7 @@ function vRegion(key) {
     return '<section class="block" id="r-' + c.id + '"><div class="sec-h"><span class="idx">' + (i < 7 ? '0' : '') + (i + 3) + '</span><h2>' + c.name + '</h2><span class="pill ' + c.tone + '">' + c.label + '</span></div>' +
       '<div class="grid g4">' + kpiTiles(c.kpis, c.t) + '</div>' +
       '<div class="prose"><h3>מאקרו</h3>' + c.macro + '<h3>גיאופוליטיקה</h3>' + c.geo + '<h3>מצב השוק</h3>' + c.market + '</div>' +
+      regFinBlock(c.id, c.fin) +
       '<h3>מגזרים וחברות מובילות</h3><div class="tbl-wrap"><table><thead><tr><th>מגזר</th><th>חברות מובילות</th><th>הערה</th></tr></thead><tbody>' + c.sectors.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<div class="prose"><h3>הקשר לתיק שלך</h3>' + c.portfolio + '</div>' +
       '<div class="bb"><div class="panel bull"><h3>בעד</h3><ul>' + c.bull.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="panel bear"><h3>נגד</h3><ul>' + c.bear.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
@@ -2016,9 +2034,9 @@ async function loadFromFiles() {
   var man = await (await fetch(base + 'manifest.json', { cache: 'no-store' })).json();
   var dataBase = new URL('data/', document.baseURI).href;
   async function opt(name) { try { var r = await fetch(dataBase + name, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json')]);
+  var market = await Promise.all([opt('stocks.json'), opt('rates.json'), opt('research.json'), opt('alerts.json'), opt('company_news.json'), opt('company_weekly.json'), opt('superinvestors.json'), opt('israel.json'), opt('indices.json'), opt('fx.json'), opt('index_profiles.json'), opt('index_drivers.json'), opt('israel_macro.json'), opt('israel_review.json'), opt('company_weekly_il.json'), opt('company_news_il.json'), opt('regulation.json'), opt('valuation.json'), opt('earnings.json'), opt('val_history.json'), opt('val_accuracy.json'), opt('insiders.json'), opt('portfolio_overview.json'), opt('regional.json')]);
   window.IL_DATA = market[7]; window.IDX_DATA = market[8]; window.FX_DATA = market[9]; window.IDX_PROF = market[10]; window.IDX_DRV = market[11]; window.IL_MACRO = market[12]; window.IL_REV = market[13]; window.CO_WEEK_IL = market[14] || {}; window.CO_NEWS_IL = (market[15] && market[15].tickers) || {}; /* עמוד ישראל ועמודי המדדים — קובץ חסר: null */
-  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.EARN = (market[18] && market[18].tickers) || {};
+  window.CO_NEWS = (market[4] && market[4].tickers) || {}; window.REG = market[16] || null; window.VAL = market[17] || null; window.VHIST = market[19] || null; window.VACC = market[20] || null; window.INS = (market[21] && market[21].tickers) || {}; window.PFV = market[22] || null; window.REG_FIN = market[23] || null; window.EARN = (market[18] && market[18].tickers) || {};
   window.CO_WEEK = market[5] || {}; window.SUPER = market[6] || null;
   window.RESEARCH = (market[2] && market[2].tickers) || {}; window.RESEARCH_AT = market[2] && market[2].generated;
   window.ALERTS = (market[3] && market[3].items) || [];

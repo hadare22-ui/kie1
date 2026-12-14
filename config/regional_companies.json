@@ -1,0 +1,239 @@
+{
+ "_doc": "חברות מובילות לפי מדינה בעמודי אסיה ואירופה (scripts/collect_regional.py). סימול בפורמט יאהו פייננס; סימול שלא מחזיר נתונים נושר בשקט.",
+ "japan": [
+  {
+   "sym": "8306.T",
+   "he": "מיצובישי UFJ",
+   "kind": "bank"
+  },
+  {
+   "sym": "8316.T",
+   "he": "סומיטומו מיצוי (SMFG)",
+   "kind": "bank"
+  },
+  {
+   "sym": "8411.T",
+   "he": "מיזוהו",
+   "kind": "bank"
+  },
+  {
+   "sym": "8766.T",
+   "he": "טוקיו מרין",
+   "kind": "insurer"
+  },
+  {
+   "sym": "8750.T",
+   "he": "דאיצ׳י לייף",
+   "kind": "insurer"
+  },
+  {
+   "sym": "7203.T",
+   "he": "טויוטה",
+   "kind": "flagship"
+  },
+  {
+   "sym": "6758.T",
+   "he": "סוני",
+   "kind": "flagship"
+  }
+ ],
+ "china": [
+  {
+   "sym": "1398.HK",
+   "he": "ICBC",
+   "kind": "bank"
+  },
+  {
+   "sym": "0939.HK",
+   "he": "בנק הבנייה הסיני (CCB)",
+   "kind": "bank"
+  },
+  {
+   "sym": "2318.HK",
+   "he": "פינג אן",
+   "kind": "insurer"
+  },
+  {
+   "sym": "2628.HK",
+   "he": "סין לייף",
+   "kind": "insurer"
+  },
+  {
+   "sym": "0700.HK",
+   "he": "טנסנט",
+   "kind": "flagship"
+  }
+ ],
+ "india": [
+  {
+   "sym": "HDFCBANK.NS",
+   "he": "HDFC בנק",
+   "kind": "bank"
+  },
+  {
+   "sym": "ICICIBANK.NS",
+   "he": "ICICI בנק",
+   "kind": "bank"
+  },
+  {
+   "sym": "SBIN.NS",
+   "he": "הבנק הממלכתי SBI",
+   "kind": "bank"
+  },
+  {
+   "sym": "LICI.NS",
+   "he": "LIC הודו",
+   "kind": "insurer"
+  },
+  {
+   "sym": "RELIANCE.NS",
+   "he": "ריליאנס",
+   "kind": "flagship"
+  },
+  {
+   "sym": "INFY.NS",
+   "he": "אינפוסיס",
+   "kind": "flagship"
+  }
+ ],
+ "south-korea": [
+  {
+   "sym": "105560.KS",
+   "he": "KB פיננסי",
+   "kind": "bank"
+  },
+  {
+   "sym": "055550.KS",
+   "he": "שינהאן",
+   "kind": "bank"
+  },
+  {
+   "sym": "032830.KS",
+   "he": "סמסונג לייף",
+   "kind": "insurer"
+  },
+  {
+   "sym": "000810.KS",
+   "he": "סמסונג פייר",
+   "kind": "insurer"
+  },
+  {
+   "sym": "005930.KS",
+   "he": "סמסונג אלקטרוניקס",
+   "kind": "flagship"
+  }
+ ],
+ "taiwan": [
+  {
+   "sym": "2882.TW",
+   "he": "קאתיי פיננסי",
+   "kind": "insurer"
+  },
+  {
+   "sym": "2881.TW",
+   "he": "פובון פיננסי",
+   "kind": "insurer"
+  },
+  {
+   "sym": "2891.TW",
+   "he": "CTBC פיננסי",
+   "kind": "bank"
+  },
+  {
+   "sym": "2330.TW",
+   "he": "TSMC",
+   "kind": "flagship"
+  }
+ ],
+ "uk": [
+  {
+   "sym": "HSBA.L",
+   "he": "HSBC",
+   "kind": "bank"
+  },
+  {
+   "sym": "BARC.L",
+   "he": "בארקליז",
+   "kind": "bank"
+  },
+  {
+   "sym": "LLOY.L",
+   "he": "לויידס",
+   "kind": "bank"
+  },
+  {
+   "sym": "NWG.L",
+   "he": "נאטווסט",
+   "kind": "bank"
+  },
+  {
+   "sym": "PRU.L",
+   "he": "פרודנשל",
+   "kind": "insurer"
+  },
+  {
+   "sym": "AV.L",
+   "he": "אביבה",
+   "kind": "insurer"
+  },
+  {
+   "sym": "LGEN.L",
+   "he": "לגל אנד ג׳נרל",
+   "kind": "insurer"
+  },
+  {
+   "sym": "SHEL.L",
+   "he": "של",
+   "kind": "flagship"
+  },
+  {
+   "sym": "AZN.L",
+   "he": "אסטרהזניקה",
+   "kind": "flagship"
+  }
+ ],
+ "france": [
+  {
+   "sym": "BNP.PA",
+   "he": "BNP פריבה",
+   "kind": "bank"
+  },
+  {
+   "sym": "GLE.PA",
+   "he": "סוסיאטה ז׳נרל",
+   "kind": "bank"
+  },
+  {
+   "sym": "ACA.PA",
+   "he": "קרדיט אגריקול",
+   "kind": "bank"
+  },
+  {
+   "sym": "CS.PA",
+   "he": "אקסה",
+   "kind": "insurer"
+  },
+  {
+   "sym": "MC.PA",
+   "he": "LVMH",
+   "kind": "flagship"
+  }
+ ],
+ "poland": [
+  {
+   "sym": "PKO.WA",
+   "he": "PKO בנק פולסקי",
+   "kind": "bank"
+  },
+  {
+   "sym": "PEO.WA",
+   "he": "בנק פקאו",
+   "kind": "bank"
+  },
+  {
+   "sym": "PZU.WA",
+   "he": "PZU",
+   "kind": "insurer"
+  }
+ ]
+}

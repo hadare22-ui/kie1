@@ -374,6 +374,20 @@ def fred_macro(cfg):
     return out
 
 
+def fin_facts(R):
+    """עובדות לפסקת 'חברות מובילות' של מדינה, מ-data/regional.json (collect_regional.py). אין נתונים — None (ללא קריאת מודל)."""
+    rows = []
+    for x in (R or []):
+        if x.get("kind") not in ("bank", "insurer") or x.get("pb") is None:
+            continue
+        rows.append({"name": x["he"], "kind": "בנק" if x["kind"] == "bank" else "ביטוח", "pb": x["pb"],
+                     **({"roe_pct": round(x["roe"] * 100, 1)} if x.get("roe") is not None else {}),
+                     **({"div_yield_pct": round(x["dy"] * 100, 1)} if x.get("dy") is not None else {}),
+                     **({"upside_to_fair_value_pct": signed(round(x["upside"] * 100))} if x.get("upside") is not None else {}),
+                     **({"change_1y_pct": signed(round(x["y1"] * 100))} if x.get("y1") is not None else {})})
+    return rows if len(rows) >= 2 else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
@@ -385,6 +399,7 @@ def main():
     research = load("data/research.json").get("tickers", {})
     rates = load("data/rates.json")
     cnews = load("data/company_news.json").get("tickers", {})
+    RF = load("data/regional.json")
     alerts = load("data/alerts.json").get("items", [])
     portfolio = load("content/site/meta.json").get("portfolio", [])
     names = {t: load(f"content/companies/{t}.json").get("he", t) for t in portfolio}
@@ -416,6 +431,11 @@ def main():
                          f"כתוב את פסקת 'מצב השוק' של {c['name']}: מה עשה שוק המניות לאחרונה ולמה, לפי המדד והחדשות. פסקה אחת או שתיים.",
                          lambda cc=cc: {"index": idx_facts(I, cc["index"]) if cc.get("index") else None, "news": news(cc["q"])},
                          "", 900))
+            fin = fin_facts(RF.get("countries", {}).get(c["id"]))
+            if fin:
+                jobs.append((f"regions.{reg}.{c['id']}.fin", ("country", reg, c["id"], "fin"),
+                             f"כתוב פסקה קצרה (עד 4 משפטים) בנושא 'חברות מובילות: בנקים וביטוח' של {c['name']}: איך נסחרים הבנקים וחברות הביטוח המובילות לפי מכפיל ההון, ה-ROE, תשואת הדיבידנד והשווי ההוגן, ואיך זה משתווה בין החברות. מקור: (יאהו פייננס).",
+                             lambda fin=fin: {"companies": fin}, c.get("fin", ""), 900))
             if weekly:
                 for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
                     jobs.append((f"regions.{reg}.{c['id']}.{fld}", ("country", reg, c["id"], fld),

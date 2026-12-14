@@ -72,6 +72,12 @@ LABEL = {"fcf_dcf": "היוון תזרים חופשי", "houses": "יעדי בת
          "pb": "מכפיל הון מול המתחרות", "nav": "שווי נכסי נטו (EPRA)", "an": "טווח יעדי האנליסטים"}
 
 
+def justified_pb_value(bv, roe, coe, g=None):
+    """מכפיל הון מוצדק: P/B* = (ROE − g)/(coe − g); השווי = הון למניה × P/B* (ROE ≤ g → 0). משותף לבנקים בישראל ולעמודי האזורים."""
+    g = TG if g is None else g
+    return bv * max(roe - g, 0.0) / (coe - g)
+
+
 def load_curated_peers(path=None):
     """מתחרות שנבחרו ידנית: {טיקר: [סימולים]}. חסר/שגוי → ריק (חוזרים לרשימה האוטומטית)."""
     try:
@@ -530,7 +536,7 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
         if bv and eps1 and eps1[1] > 0 and es[0] > 0:
             roe = [e / bv for e in es]
             c3 = [coe + 0.005, coe, coe - 0.005] if rep_usd else [0.1025, 0.10, 0.0975]
-            M["bank"] = [bv * r * max(roe[i] - TG, 0.0) / (c3[i] - TG) for i in range(3)]
+            M["bank"] = [justified_pb_value(bv * r, roe[i], c3[i]) for i in range(3)]
             res["bvps"] = round(bv * r, 2)
             res["coe3"] = c3
             res["roe"] = [round(x, 3) for x in roe]

@@ -77,6 +77,8 @@ jobs:
         run: python3 scripts/run_step.py "הערכת שווי" -- python3 scripts/val_scenarios.py --out data/valuation.json
       - name: Attractiveness score (value / quality / trend / risk) on top of the valuation — non-blocking
         run: python3 scripts/run_step.py "ציון אטרקטיביות" -- python3 scripts/val_score.py
+      - name: Regional leading companies — banks, insurers, flagships (Asia and Europe pages) — non-blocking
+        run: python3 scripts/run_step.py "חברות מובילות באזורים" -- python3 scripts/collect_regional.py
       - name: Portfolio overview (exposure, score, upside, volatility, correlation) — non-blocking
         run: python3 scripts/run_step.py "מבט על התיק" -- python3 scripts/portfolio_overview.py
       # היסטוריית שווי ומעקב בתי השקעות — רק מוסיפים. בנייה ראשונית מ-git (נטען עומק מלא רק אם הקבצים עדיין לא קיימים); קובץ חסר/פגום לא נדרס.
