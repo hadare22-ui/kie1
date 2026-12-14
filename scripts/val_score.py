@@ -135,6 +135,14 @@ def total_score(subs, cfg=None):
     return sum(W[k] * v for k, v in have.items()) / sum(W[k] for k in have)
 
 
+def is_wide(price, fair, cfg=None):
+    """שווי הוגן רחוק מהמחיר (מעל פי 2 או מתחת למחצית) — ההערכה לא אמינה מספיק להצגה כנקודה בודדת."""
+    w = (cfg or SC).get("wide") or {"hi": 2.0, "lo": 0.5}
+    if not isinstance(price, (int, float)) or not isinstance(fair, (int, float)) or price <= 0 or fair <= 0:
+        return False
+    return fair / price > w["hi"] or fair / price < w["lo"]
+
+
 def rating_of(score, cfg=None):
     r = (cfg or SC)["rating"]
     return RATING["hi"] if score >= r["attractive"] else RATING["mid"] if score >= r["fair"] else RATING["lo"]
@@ -185,6 +193,9 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
     if coe is None and isinstance(item.get("coe3"), list) and item["coe3"]:
         coe = item["coe3"][len(item["coe3"]) // 2]
     v, ex = value_score(item.get("upside"), raw.get("div_yield"), coe, cfg)
+    wide = is_wide(item.get("price"), item.get("fair"), cfg)
+    if wide and v is not None:
+        v = min(v, cfg["value"].get("single_method_cap", 60))  # שווי רחוק מהמחיר — אותו חיתוך כמו שיטה בודדת
     kinds = [m["kind"] for m in item.get("methods") or [] if m.get("w", 1) > 0]
     if v is not None and (len(set(kinds)) <= 1 or not set(kinds) - {"houses", "an"}):
         v = min(v, cfg["value"].get("single_method_cap", 60))  # שווי שנשען על שיטה אחת / בתי השקעות בלבד
@@ -204,7 +215,12 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
 
     def r(x):
         return None if x is None else round(x)
-    shown = round(tot)  # הדירוג לפי אותו ציון מעוגל שמוצג — 44.6 מוצג 45 ולכן "הוגנת"
+    conf = confidence(kinds, n_recent, len(warns), cov, cfg)
+    shown = round(tot)
+    if wide:
+        shown = min(shown, cfg["rating"]["attractive"] - 1)  # שווי רחוק מהמחיר — לא מדורגים "אטרקטיבית" ממנו
+        conf = CONF["lo"]
+    # הדירוג לפי אותו ציון מעוגל שמוצג — 44.6 מוצג 45 ולכן "הוגנת"
     hs, hn = house_change_score(notes, today, cfg)
     sur = surprise_score(earn_rows, cfg)
     rv = raw.get("rev") or {}
@@ -217,7 +233,7 @@ def score_item(t, item, raw, uni, earn_rows, notes, warns, today, cfg=None):
     if hn:
         keep["house_changes"] = hn
         keep["house_up_share"] = round(hs)
-    return {"total": shown, "rating": rating_of(shown, cfg), "conf": confidence(kinds, n_recent, len(warns), cov, cfg), "value": r(v), "quality": r(q), "trend": r(tr), "risk": r(rk),
+    return {"total": shown, "rating": rating_of(shown, cfg), "conf": conf, "wide": wide, "value": r(v), "quality": r(q), "trend": r(tr), "risk": r(rk),
             "txt": sentence(subs), "ex": None if ex is None else round(ex, 1), "raw": keep,
             "w": dict(cfg["weights"]), "th": [cfg["rating"]["attractive"], cfg["rating"]["fair"]]}
 

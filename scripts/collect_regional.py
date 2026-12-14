@@ -73,13 +73,43 @@ def fetch(sym):
                 bv.append((col.strftime("%Y-%m-%d"), e / n))
     except Exception:  # noqa: BLE001
         pass
-    return {"info": info, "hist": [(i.strftime("%Y-%m-%d"), float(v)) for i, v in h.items()], "bv": bv}
+    ni = None
+    try:  # רווח נקי שנתי אחרון והון עצמי (סוף שנה אחרונה וקודמתה) — ROE על הון ממוצע
+        n = t.financials.loc["Net Income Common Stockholders"].dropna()
+        e = t.balance_sheet.loc["Stockholders Equity"].dropna()
+        ni = [float(n.iloc[0]), float(e.iloc[0]), float(e.iloc[1])] if len(n) and len(e) > 1 else None
+    except Exception:  # noqa: BLE001
+        pass
+    try:  # דיבידנדים בשנה האחרונה, באותה יחידה של המחיר (פני לליש״ט)
+        dv = [(i.strftime("%Y-%m-%d"), float(v)) for i, v in t.dividends.items()]
+    except Exception:  # noqa: BLE001
+        dv = []
+    return {"info": info, "hist": [(i.strftime("%Y-%m-%d"), float(v)) for i, v in h.items()], "bv": bv, "ni": ni, "div": dv}
 
 
 def chg(hist, back):
     if len(hist) <= back:
         return None
     return inr(hist[-1][1] / hist[-1 - back][1] - 1, "chg")
+
+
+def div_yield(raw, px):
+    """תשואת דיבידנד = דיבידנדים ב-12 החודשים האחרונים (באותה יחידה של המחיר) ÷ מחיר. 0–15% אחרת — מוסתר."""
+    dv, hist = raw.get("div") or [], raw.get("hist") or []
+    if not dv or not hist or not px:
+        return None
+    end = dt.date.fromisoformat(hist[-1][0])
+    lo = (end - dt.timedelta(days=365)).isoformat()
+    tot = sum(v for d, v in dv if lo < d <= end.isoformat())
+    return inr(tot / px, "dy") if tot > 0 else None
+
+
+def roe_of(raw, kind):
+    """ROE = רווח נקי שנתי ÷ ממוצע ההון (דוחות שנתיים, אותו מטבע); בהיעדרו — returnOnEquity של יאהו. פיננסיים: −20%..40%, דגלים: −20%..60%."""
+    ni = raw.get("ni")
+    v = ni[0] / ((ni[1] + ni[2]) / 2) if ni and ni[1] + ni[2] > 0 else num((raw.get("info") or {}).get("returnOnEquity"))
+    hi = 0.4 if kind in ("bank", "insurer") else 0.6
+    return v if v is not None and -0.2 <= v <= hi else None
 
 
 def own_pb_median(raw, px_scale=1.0):
@@ -119,14 +149,8 @@ def build_item(entry, raw, rf, fxg=None):
         pb = inr(px * SCALE.get(ccy, (ccy, 1.0))[1] / raw["bv"][0][1], "pb")  # יאהו לא מחזירה מכפיל הון — מחיר ÷ הון למניה בדוח האחרון
     fpe = inr(num(info.get("forwardPE")), "fpe")
     pe = inr(num(info.get("trailingPE")), "pe")
-    roe = num(info.get("returnOnEquity"))
-    if pb and fpe:
-        roe = pb / fpe  # ROE צפוי = (מחיר/הון) ÷ (מחיר/רווח צפוי) — ניטרלי למטבע, כמו ה-ROE הצפוי של בנקי ישראל
-    roe = inr(roe, "roe")
-    dy = num(info.get("trailingAnnualDividendYield"))
-    if dy is None and num(info.get("dividendYield")) is not None:
-        dy = num(info.get("dividendYield")) / 100  # יאהו החדשה מחזירה אחוזים
-    dy = inr(dy, "dy")
+    roe = roe_of(raw, entry["kind"])
+    dy = div_yield(raw, px)
     fx = fx_usd(ccy, fxg)
     mc = num(info.get("marketCap"))
     mcap = inr(mc * fx, "mcap") if mc and fx else None
