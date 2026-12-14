@@ -1224,7 +1224,7 @@ function dbMat(r) {
 }
 function dbBody(t, r, rating) {
   var H = r.he || {}, p = function (k, lab) { return H[k] ? '<p><b>' + lab + ':</b> ' + esc(H[k]) + '</p>' : ''; };
-  return '<div class="prose">' + p('comp', 'הרכב החוב') + p('net', 'חוב נטו') + p('interest', 'ריבית') + (dbMat(r) ? '<p><b>לוח פירעונות:</b></p>' + dbMat(r) : '') + p('lenders', 'מי המלווים') +
+  return '<div class="prose">' + p('comp', 'הרכב החוב') + p('formula', 'אופן החישוב') + p('net', 'חוב נטו') + p('interest', 'ריבית') + (dbMat(r) ? '<p><b>לוח פירעונות:</b></p>' + dbMat(r) : '') + p('lenders', 'מי המלווים') +
     (rating ? '<p><span class="pill acc">דירוג</span> ' + rating + '</p>' : '') + (H.bond ? '<p><span class="pill warn">למחזיקי האג״ח</span> ' + esc(H.bond) + '</p>' : '') + (H.share ? '<p><span class="pill acc">לבעלי המניות</span> ' + esc(H.share) + '</p>' : '') +
     '<p class="note">' + (r.src === 'sec' ? 'מקור: דוחות החברה לרשות ני״ע האמריקאית (XBRL)' : 'מקור: יאהו פייננס — כיסוי חלקי') + (r.link ? ' · <a href="' + r.link + '" target="_blank" rel="noopener">הדוחות באתר הרשות</a>' : '') + '</p></div>';
 }

@@ -94,16 +94,42 @@ def latest_annual(cf, concepts, end=None, unit="USD"):
 def extract_sec(cf):
     """companyfacts -> dict פיננסי עם [ערך, תאריך] לכל מספר; None אם אין חוב כלל."""
     r = {}
+    comb = latest_instant(cf, ("DebtLongtermAndShorttermCombinedAmount",))
     tot = latest_instant(cf, ("LongTermDebt",))
+    lease_in = latest_instant(cf, ("LongTermDebtAndCapitalLeaseObligations",))  # כולל חכירות מימוניות, ללא החלות שוטפות
     nonc = latest_instant(cf, ("LongTermDebtNoncurrent",))
-    base = (tot or nonc or [None, None])[1]
+    base = (comb or tot or nonc or lease_in or [None, None])[1]
     if not base:
         return None
-    cur = latest_instant(cf, ("LongTermDebtCurrent", "DebtCurrent"), base)
-    if tot and tot[1] == base:
-        r["lt_total"] = tot
-    elif nonc:
-        r["lt_total"] = [nonc[0] + (cur[0] if cur else 0), base]
+    cur = latest_instant(cf, ("LongTermDebtCurrent",), base)
+    formula, includes_lease = [], False
+    if comb and comb[1] == base:
+        t0, includes_lease = comb[0], False
+        formula.append("חוב משולב (ארוך וקצר) כפי שדווח")
+    elif tot and tot[1] == base:
+        t0 = tot[0]  # כולל החלות שוטפות — לא מוסיפים DebtCurrent
+        formula.append("חוב ארוך טווח כולל חלות שוטפות")
+    else:
+        src = nonc if nonc and nonc[1] == base else lease_in
+        cur = cur or latest_instant(cf, ("DebtCurrent",), base)
+        t0 = src[0] + (cur[0] if cur else 0)
+        includes_lease = src is lease_in
+        formula.append("חוב ארוך טווח" + (" וחכירות מימוניות" if includes_lease else "") + (" + חלות שוטפת" if cur else ""))
+    r["lt_total"] = [t0, base]
+    total = t0
+    if not (comb and comb[1] == base):
+        stb = latest_instant(cf, ("ShortTermBorrowings",), base)
+        cp = latest_instant(cf, ("CommercialPaper",), base)
+        if stb:
+            total += stb[0]
+            formula.append("הלוואות לזמן קצר")
+        elif cp:
+            total += cp[0]
+            formula.append("ניירות מסחריים (דווחו בנפרד)")
+        if stb:
+            r["stb"] = stb
+    if cur:
+        r["current"] = cur
     if nonc and nonc[1] == base:
         r["noncurrent"] = nonc
     if cur:
@@ -122,6 +148,11 @@ def extract_sec(cf):
         if fl:
             fc = latest_instant(cf, ("FinanceLeaseLiabilityCurrent",), base)
             r["fin_lease"] = [fl[0] + (fc[0] if fc else 0), base]
+    if r.get("fin_lease") and not includes_lease and not (comb and comb[1] == base):
+        total += r["fin_lease"][0]
+        formula.append("חכירות מימוניות")
+    r["total_debt"] = [total, base]
+    r["formula"] = " + ".join(formula)
     if "op_lease" not in r:
         ol = latest_instant(cf, ("OperatingLeaseLiabilityNoncurrent",), base)
         if ol:
@@ -233,7 +264,10 @@ def derive(r):
     lt = val(r, "lt_total")
     if lt is None:
         return d
-    total = lt + (val(r, "cp") or 0) + (val(r, "fin_lease") or 0)
+    total = val(r, "total_debt")
+    if total is None:  # מקור יאהו: סך החוב כפי שדווח
+        total = lt
+        r["formula"] = "סך החוב כפי שדווח"
     d["total"] = total
     liq = (val(r, "cash") or 0) + (val(r, "sti") or 0)
     if r.get("cash") or r.get("sti"):
@@ -253,7 +287,7 @@ def derive(r):
 
 NAMES = {"notes": "אג״ח וניירות חוב לא מובטחים", "convertible": "אג״ח להמרה", "secured": "חוב מובטח",
          "term_loan": "הלוואות לזמן ארוך מבנקים", "revolver": "מסגרת אשראי מתחדשת שנוצלה",
-         "cp": "ניירות מסחריים", "fin_lease": "חכירות מימוניות"}
+         "cp": "ניירות מסחריים", "stb": "הלוואות לזמן קצר", "fin_lease": "חכירות מימוניות"}
 
 
 def build_he(r, d, cur, cov):
@@ -262,7 +296,7 @@ def build_he(r, d, cur, cov):
     if "total" not in d:
         return he
     asof = hd(r["lt_total"][1])
-    parts = [f"{NAMES[k]}: {money(r[k][0], cur)}" for k, _ in COMP if k in r]
+    parts = [f"{NAMES[k]}: {money(r[k][0], cur)}" for k, _ in COMP + [("stb", 0)] if k in r]
     s = f"סך החוב הפיננסי הוא {money(d['total'], cur)} (נכון ל-{asof})"
     s += ", ובהם " + "; ".join(parts) + "." if parts else "."
     if cov == "partial" and not parts:
@@ -270,6 +304,8 @@ def build_he(r, d, cur, cov):
     if r.get("op_lease"):
         s += f" בנוסף, התחייבויות חכירה תפעוליות בסך {money(r['op_lease'][0], cur)} אינן נכללות בסכום החוב."
     he["comp"] = s
+    if r.get("formula"):
+        he["formula"] = "חוב כולל = " + r["formula"]
     if "net" in d:
         c = r.get("cash"), r.get("sti")
         what = "מזומן" + (" והשקעות לזמן קצר" if r.get("sti") else "")

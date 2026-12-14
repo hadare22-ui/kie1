@@ -3098,6 +3098,37 @@ class TestDebt(unittest.TestCase):
         self.assertIn("בנקים", rec["he"]["lenders"])
         self.assertIn("4.10%", rec["he"]["interest"])
 
+    def _mod(self, add=None, drop=()):
+        f = debt_fixture()
+        g = f["facts"]["us-gaap"]
+        for k in drop:
+            g.pop(k)
+        for k, v in (add or {}).items():
+            g[k] = {"units": {"USD": [{"end": "2026-09-30", "val": v, "form": "10-Q", "filed": "2026-10-30"}]}}
+        return self.cd.build_company("XYZ", 1, f, None)
+
+    def test_total_no_double_count(self):
+        # LongTermDebt כולל חלות שוטפת; DebtCurrent לא מתווסף; ShortTermBorrowings מתווסף, ו-CP לא כשיש אותו
+        rec = self._mod({"DebtCurrent": 9e9, "ShortTermBorrowings": 1e9})
+        self.assertEqual(rec["d"]["total"], 51e9)
+        self.assertIn("הלוואות לזמן קצר", rec["he"]["formula"])
+        self.assertNotIn("ניירות מסחריים", rec["he"]["formula"])
+        self.assertTrue(rec["he"]["formula"].startswith("חוב כולל = "))
+
+    def test_combined_amount_style(self):
+        rec = self._mod({"DebtLongtermAndShorttermCombinedAmount": 55e9, "ShortTermBorrowings": 1e9, "FinanceLeaseLiability": 3e9})
+        self.assertEqual(rec["d"]["total"], 55e9)      # הסכום המשולב כפי שדווח, בלי תוספות
+
+    def test_noncurrent_plus_current_and_finance_lease(self):
+        rec = self._mod({"FinanceLeaseLiability": 3e9}, drop=("LongTermDebt", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 53e9)      # 46+4 + חכירה מימונית 3
+        self.assertIn("חכירות מימוניות", rec["he"]["formula"])
+
+    def test_lease_inclusive_tag_not_added_twice(self):
+        rec = self._mod({"LongTermDebtAndCapitalLeaseObligations": 48e9, "FinanceLeaseLiability": 3e9},
+                        drop=("LongTermDebt", "LongTermDebtNoncurrent", "CommercialPaper"))
+        self.assertEqual(rec["d"]["total"], 52e9)      # 48+4, בלי חכירה נוספת
+
     def test_no_debt_concepts_is_none_and_no_invention(self):
         self.assertEqual(self.cd.build_company("XYZ", 1, {"facts": {"us-gaap": {}}}, None), {"cov": "none"})
 
