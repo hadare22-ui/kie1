@@ -8,6 +8,9 @@ const files = {
   "/data/israel.json": { tickers: { ESLT: { he: "אלביט מערכות", pxDate: "14.12.2026" } } },
 };
 globalThis.fetch = async u => { const p = u.replace(O, ""); return files[p] ? { ok: true, json: async () => files[p] } : { ok: false }; };
+const old = await buildMeta(O, "000660"); ok(old.dest === "/", "קישור שיתוף ישן 000660 מופנה לסימול החדש (כאן אין נתוני דמה → ברירת מחדל) " + old.dest);
+files["/data/valuation.json"].items.SKHY = { market: "us", sym: "$", price: 131.45, fair: 221.49, upside: 68.5, score: { rating: "אטרקטיבית" } }; files["/content/companies/SKHY.json"] = { he: "אס-קיי הייניקס" };
+const sk = await buildMeta(O, "000660"); ok(sk.dest === "/#co-skhy" && sk.path === "/s/SKHY", "000660 → SKHY " + sk.dest);
 const nv = await buildMeta(O, "nvda"), h = render(O, nv);
 ok(nv.title === "אנבידיה (NVDA) · F4U", "כותרת " + nv.title);
 ok(nv.desc === "סגירה 128$ (11.12) · שווי הוגן 207$ (+63%) · אטרקטיבית", "תיאור " + nv.desc);

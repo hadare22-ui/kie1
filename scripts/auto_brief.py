@@ -138,7 +138,7 @@ def build_facts(now):
         if not s or not s.get("px", {}).get("last"):
             continue
         px = s["px"]
-        cur = "$"  # 000660 נאסף מ-SKHY בנאסד״ק, בדולרים
+        cur = "$"  # SKHY נסחרת בנאסד״ק, בדולרים
         hi = (s.get("w52") or [None, None])[1]
         r = research.get(t, {})
         tg = (r.get("targets") or {}).get("mean")
@@ -647,7 +647,7 @@ def prices_table(old_rows, F):
             continue
         new = list(old)
         new[1] = f"{r['price']} ({r['d1']})"
-        new[2] = r["date"] + (" (תעודת מניה אמריקאית)" if t in ("TSM", "000660") else "")
+        new[2] = r["date"] + (" (תעודת מניה אמריקאית)" if t in ("TSM", "SKHY") else "")
         new[3] = r.get("pe", "—")
         new[4] = r.get("forward_pe", "—")
         if r.get("target_mean"):

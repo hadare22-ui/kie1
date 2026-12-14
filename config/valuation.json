@@ -420,7 +420,7 @@
    ],
    "metric": "fpe"
   },
-  "000660": {
+  "SKHY": {
    "model": "cyclical",
    "src": "SKHY",
    "peers": [

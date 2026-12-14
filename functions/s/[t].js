@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replac
 const num = (v, sym) => { const a = Math.abs(v), d = a >= 100 ? 0 : a >= 10 ? 1 : 2; return (+v.toFixed(d)).toLocaleString("en-US") + sym; };
 const getJson = async (origin, p) => { try { const r = await fetch(origin + p); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 export async function buildMeta(origin, tk, fetchJson = getJson) {
-  const T = String(tk || "").toUpperCase();
+  const T0 = String(tk || "").toUpperCase(), T = T0 === "000660" ? "SKHY" : T0; // קישורי שיתוף ישנים של SK hynix
   const out = { title: "F4U · Finance for You", desc: "ניתוחים מעודכנים של מניות: שווי הוגן, דירוג ופוטנציאל", dest: "/", path: "/" };
   if (!/^[A-Z0-9]{1,10}$/.test(T)) return out;
   const val = await fetchJson(origin, "/data/valuation.json"), v = val && val.items && val.items[T];

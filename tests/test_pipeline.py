@@ -221,7 +221,7 @@ class StockRetryAndFallback(unittest.TestCase):
         self.assertTrue(kept and kept[0].startswith("B:"))
 
     def test_source_going_back_a_day_keeps_newer_value(self):
-        # 000660 בלילה של 02.12: יאהו החזירה סדרה שנגמרת ב-01.12 אף שב-02.12 כבר נשמרה סגירה — לא חוזרים אחורה
+        # SKHY בלילה של 02.12: יאהו החזירה סדרה שנגמרת ב-01.12 אף שב-02.12 כבר נשמרה סגירה — לא חוזרים אחורה
         prev = dict(self.prev, B=cd.price_block(days(261), 66))
         with mock.patch.object(cd, "history", side_effect=lambda s, period="2y": days(260)):
             out, kept = cd.collect_stocks(self.cfg, prev)
@@ -3387,7 +3387,7 @@ class TestDebt(unittest.TestCase):
         yf = lambda t: {"cur": "USD", "lt_total": [133e9, "2026-09-30"], "cash": [131e9, "2026-09-30"]}
         self.assertEqual(self.cd.build_company("ANT", None, None, yf, today=self.TODAY), {"cov": "none"})
         yk = lambda t: {"cur": "KRW", "lt_total": [1e12, "2026-09-30"]}
-        self.assertEqual(self.cd.build_company("000660", None, None, yk, today=self.TODAY, fx=lambda c: None), {"cov": "none"})
+        self.assertEqual(self.cd.build_company("SKHY", None, None, yk, today=self.TODAY, fx=lambda c: None), {"cov": "none"})
 
     def test_site_single_source_and_names(self):
         html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")

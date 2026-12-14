@@ -205,7 +205,7 @@ def collect_stocks(cfg, previous=None):
                 raise CollectError(f"רק {len(rows)} ימי מסחר")
             out[t] = price_block(rows, cfg.get("candles_days", 66), sym)
             if older_than_previous(out[t], previous.get(t)):
-                # המקור החזיר סדרה שנגמרת לפני מה שכבר נשמר (כך 000660 ב-02.12 בלילה: היום האחרון נעלם ונחזר ל-01.12) —
+                # המקור החזיר סדרה שנגמרת לפני מה שכבר נשמר (כך SKHY ב-02.12 בלילה: היום האחרון נעלם ונחזר ל-01.12) —
                 # לא חוזרים אחורה: נשאר הערך השמור, שהוא חדש יותר
                 kept.append(f"{t}: המקור החזיר נתונים עד {out[t]['pxDate']} — נשאר הערך החדש יותר מ-{previous[t]['pxDate']}")
                 out[t] = previous[t]

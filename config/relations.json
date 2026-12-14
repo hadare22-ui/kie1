@@ -8,7 +8,7 @@
   "AVGO": [{"q": "Google TPU", "why": "גוגל היא הלקוחה הגדולה של שבבי ה-AI של ברודקום"}, {"q": "custom AI chips ASIC", "why": "השוק המרכזי של ברודקום"}, {"q": "Nvidia", "why": "המתחרה המרכזית בשבבי AI"}],
   "TSM": [{"q": "Nvidia", "why": "הלקוחה הגדולה ביותר של TSMC בשבבי AI"}, {"q": "Apple iPhone demand", "why": "אפל היא לקוחה מרכזית"}, {"q": "Taiwan China tensions", "why": "סיכון גיאופוליטי ישיר"}],
   "MU": [{"q": "Samsung memory", "why": "המתחרה הגדולה בזיכרון"}, {"q": "SK hynix HBM", "why": "המתחרה בזיכרון ל-AI"}, {"q": "DRAM prices", "why": "מחירי הזיכרון קובעים את הרווחיות"}],
-  "000660": [{"q": "Samsung memory", "why": "המתחרה הישירה"}, {"q": "Nvidia HBM", "why": "אנבידיה היא הלקוחה הגדולה של זיכרון HBM"}, {"q": "KOSPI", "why": "המניה הכבדה בבורסה הקוריאנית"}],
+  "SKHY": [{"q": "Samsung memory", "why": "המתחרה הישירה"}, {"q": "Nvidia HBM", "why": "אנבידיה היא הלקוחה הגדולה של זיכרון HBM"}, {"q": "KOSPI", "why": "המניה הכבדה בבורסה הקוריאנית"}],
   "SNDK": [{"q": "NAND flash prices", "why": "מחירי הפלאש קובעים את ההכנסות"}, {"q": "Kioxia", "why": "שותפה בייצור ומתחרה"}, {"q": "Western Digital", "why": "חברת האם לשעבר"}],
   "QCOM": [{"q": "Apple modem", "why": "אפל עוברת למודם עצמי"}, {"q": "smartphone demand", "why": "רוב ההכנסות מטלפונים"}, {"q": "Arm Holdings", "why": "ספקית ארכיטקטורה ומתחרה"}],
   "MRVL": [{"q": "Amazon Trainium", "why": "אמזון היא לקוחה מרכזית של שבבים מותאמים"}, {"q": "custom AI chips ASIC", "why": "השוק המרכזי של מרוול"}, {"q": "Broadcom", "why": "המתחרה הישירה"}],
@@ -28,8 +28,8 @@
  },
  "themes": [
   {"id": "fed", "he": "הפד והריבית", "q": "Federal Reserve rate decision", "t": ["SOFI", "HOOD", "CRWV", "NBIS", "PLTR"]},
-  {"id": "export", "he": "מגבלות ייצוא שבבים", "q": "chip export controls", "t": ["NVDA", "AVGO", "TSM", "MU", "000660", "QCOM", "MRVL"]},
-  {"id": "capex", "he": "השקעות בתשתית AI", "q": "AI capex data centers", "t": ["NVDA", "AVGO", "MRVL", "VRT", "CEG", "BE", "CRWV", "NBIS", "MU", "000660", "SNDK"]},
+  {"id": "export", "he": "מגבלות ייצוא שבבים", "q": "chip export controls", "t": ["NVDA", "AVGO", "TSM", "MU", "SKHY", "QCOM", "MRVL"]},
+  {"id": "capex", "he": "השקעות בתשתית AI", "q": "AI capex data centers", "t": ["NVDA", "AVGO", "MRVL", "VRT", "CEG", "BE", "CRWV", "NBIS", "MU", "SKHY", "SNDK"]},
   {"id": "tariffs", "he": "מכסים", "q": "semiconductor tariffs", "t": ["TSM", "QCOM", "NVDA", "AVGO", "MU"]},
   {"id": "power", "he": "חשמל למרכזי נתונים", "q": "data center power grid", "t": ["CEG", "BE", "VRT"]},
   {"id": "boi", "he": "בנק ישראל", "q": "Bank of Israel", "t": ["ONDS"]}

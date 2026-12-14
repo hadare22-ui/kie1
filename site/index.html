@@ -2074,7 +2074,7 @@ function isoNums(root) {
 }
 /* ---------- router ---------- */
 var NAV_H = null;
-function curHash() { if (NAV_H) return NAV_H.slice(1); var h = ''; try { h = location.hash; } catch (e) {} return (h || '#home').slice(1); }
+function curHash() { var h = ''; if (NAV_H) h = NAV_H; else { try { h = location.hash; } catch (e) {} } h = (h || '#home').slice(1); if (/^co-000660$/i.test(h)) { h = 'co-skhy'; try { history.replaceState(null, '', '#co-skhy'); } catch (e) {} } return h; } /* קישורים ישנים של SK hynix (#co-000660) מועברים לסימול SKHY */
 document.addEventListener('click', function (e) {
   if (e.defaultPrevented) return;
   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || a.hasAttribute('data-jump')) return;
