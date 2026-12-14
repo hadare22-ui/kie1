@@ -1623,7 +1623,7 @@ class InsidersTest(unittest.TestCase):
         x = F4.format("".join(f4tx(c, 100, 10) for c in "PSAMFG"))
         p = ins.parse_form4(x)
         self.assertEqual([t[1] for t in p["tx"]], ["P", "S"])
-        self.assertEqual((p["owner"], p["role"]), ("Doe Jane", "סמנכ״ל כספים"))
+        self.assertEqual((p["owner"], p["role"]), ("Jane Doe", "סמנכ״ל כספים"))
 
     def test_summary_net_counts_window_and_dedupe(self):
         today = dt.date(2026, 12, 13)
@@ -1665,12 +1665,58 @@ class InsidersTest(unittest.TestCase):
             self.assertEqual(doc2["tickers"]["X"]["ns"], 1)
 
     def test_doc_cap_per_ticker(self):
-        n = 12
+        n = ins.MAX_DOCS + 5
         sub = {"filings": {"recent": {"form": ["4"] * n, "filingDate": ["2026-12-05"] * n, "accessionNumber": [f"A-{i}" for i in range(n)], "primaryDocument": ["a.xml"] * n}}}
         got = []
         fl = {}
         ins.fetch_ticker("X", 1, fl, dt.date(2026, 12, 13), lambda u, h: (got.append(u), json.dumps(sub) if "submissions" in u else F4.format(""))[1], 0)
         self.assertEqual(len(fl), ins.MAX_DOCS)
+
+
+class InsidersFullSetTest(unittest.TestCase):
+    TODAY = dt.date(2026, 12, 13)
+
+    def test_names_and_roles(self):
+        for raw, he in (("Kress Colette", "Colette Kress"), ("TETER TIMOTHY S.", "Timothy S. Teter"), ("Doe, Jane", "Jane Doe"),
+                        ("Smith John Jr", "John Smith Jr"), ("Vanguard Group Inc", "Vanguard Group Inc")):
+            self.assertEqual(ins.fix_name(raw), he)
+        for t, he in (("EVP and CFO", "סמנכ״ל כספים"), ("President and CEO", "מנכ״ל"), ("EVP & General Counsel", "יועץ משפטי ראשי"),
+                      ("President", "נשיא"), ("", "בעל עניין")):
+            self.assertEqual(ins.role_he(t, False, False), he)
+        self.assertEqual((ins.role_he("", True, False), ins.role_he("", False, True)), ("דירקטור", "בעל מניות 10%"))
+
+    def test_parse_after_and_10b5_1(self):
+        t1 = f4tx("S", 100, 10).replace("</nonDerivativeTransaction>", "<postTransactionAmounts><sharesOwnedFollowingTransaction><value>5000</value></sharesOwnedFollowingTransaction></postTransactionAmounts><transactionCoding2><footnoteId id=\"F1\"/></transactionCoding2></nonDerivativeTransaction>")
+        t2 = f4tx("S", 50, 10)
+        x = F4.format(t1 + t2).replace("</ownershipDocument>", "<footnotes><footnote id=\"F1\">Sold under a Rule 10b5-1 trading plan adopted 2026.</footnote></footnotes></ownershipDocument>")
+        p = ins.parse_form4(x)
+        self.assertEqual([(t[4], t[5]) for t in p["tx"]], [(5000.0, True), (None, False)])
+        self.assertTrue(all(t[5] for t in ins.parse_form4(F4.format(t2).replace("<nonDerivativeTable>", "<aff10b5One>1</aff10b5One><nonDerivativeTable>"))["tx"]))
+
+    def test_aggregation_per_day_and_headline_equals_sum(self):
+        fl = {"1": {"t": "X", "v": 2, "owner": "Jensen Huang", "role": "מנכ״ל", "tx": [["2026-12-01", "S", 100, 10.0, 900, True], ["2026-12-01", "S", 300, 20.0, 600, True]]},
+              "2": {"t": "X", "v": 2, "owner": "Jensen Huang", "role": "מנכ״ל", "tx": [["2026-12-02", "S", 1000, 30.0, 100, True]]},
+              "3": {"t": "X", "v": 2, "owner": "Colette Kress", "role": "סמנכ״ל כספים", "tx": [["2026-12-02", "S", 10, 10.0, 50, False], ["2026-12-03", "P", 5, 10.0, 55, False]]}}
+        s = ins.summarize(fl, "X", self.TODAY)
+        r = {(x["d"], x["who"], x["k"]): x for x in s["rows"]}
+        a = r[("2026-12-01", "Jensen Huang", "sell")]
+        self.assertEqual((a["sh"], a["v"], a["px"], a["after"], a["plan"], a["n"]), (400, 7000, 17.5, 600, True, 2))  # מחיר משוקלל, יתרה אחרונה
+        self.assertEqual([x["d"] for x in s["rows"]], sorted((x["d"] for x in s["rows"]), reverse=True))
+        self.assertEqual(s["sell"], 37100)
+        self.assertEqual(s["buy"], 50)
+        self.assertEqual(sum(x["v"] for x in s["rows"] if x["k"] == "sell"), s["sell"])  # כותרת = סכום הטבלה
+        self.assertEqual(sum(p["sell"] for p in s["people"]), s["sell"])
+        self.assertEqual(sum(p["buy"] for p in s["people"]), s["buy"])
+        self.assertEqual((s["people"][0]["who"], s["people"][0]["n"], s["n"]), ("Jensen Huang", 3, 5))
+        self.assertEqual((s["ns"], s["nb"]), (2, 1))
+        self.assertGreaterEqual(s["plan"], 0.99)
+        self.assertEqual(len(s["rows"]), 4)  # אין קיצוץ
+
+    def test_old_format_cache_entries_are_refetched_not_deleted(self):
+        sub = {"filings": {"recent": {"form": ["4"], "filingDate": ["2026-12-05"], "accessionNumber": ["A-1"], "primaryDocument": ["a.xml"]}}}
+        fl = {"A-1": {"t": "X", "owner": "Doe Jane", "role": "נושא משרה", "tx": [["2026-12-01", "S", 1, 1.0]]}}
+        ins.fetch_ticker("X", 1, fl, self.TODAY, lambda u, h: json.dumps(sub) if "submissions" in u else F4.format(f4tx("S", 10, 5.0)), 0)
+        self.assertEqual((fl["A-1"]["v"], fl["A-1"]["owner"]), (2, "Jane Doe"))
 
 
 class PortfolioOverviewTest(unittest.TestCase):

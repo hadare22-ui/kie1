@@ -2060,12 +2060,15 @@ window.addEventListener('popstate', function () { NAV_H = null; route(); });
 function insFmt(n) { return '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
 function insBlock(t) {
   var I = window.INS && INS[t]; if (I && I.none && !(I.rows || []).length) return '<p class="ins-sum">בטפסי 4 שהוגשו ב-' + (I.days || 90) + ' הימים האחרונים (' + N(I.none) + ' טפסים) לא נמצאו קניות או מכירות של בעלי עניין בשוק הפתוח; מענקים וניכוי מס אינם נספרים.</p>'; if (!I || !I.rows || !I.rows.length) return '';
-  var net = okN(I.net) ? I.net : (I.buy || 0) - (I.sell || 0);
-  var line = '<p class="ins-sum"><b>' + (net >= 0 ? 'קנייה נטו' : 'מכירה נטו') + ' ' + insFmt(net) + '</b> · ' + (I.nb || 0) + ' בעלי עניין קנו, ' + (I.ns || 0) + ' מכרו ב-' + (I.days || 90) + ' הימים האחרונים (שוק פתוח בלבד' + (I.n ? ', סך הכול ' + I.n + ' עסקאות' : '') + ').</p>';
-  return line + '<div class="tbl-wrap"><table class="ins-t"><thead><tr><th>תאריך</th><th>שם</th><th>תפקיד</th><th>פעולה</th><th>מניות</th><th>שווי</th></tr></thead><tbody>' + I.rows.map(function (r) {
+  var net = okN(I.net) ? I.net : (I.buy || 0) - (I.sell || 0), days = I.days || 90;
+  var line = '<p class="ins-sum"><b>' + (net >= 0 ? 'קניות נטו ' : 'מכירות נטו ') + insFmt(net) + ' ב-' + days + ' יום</b> · ' + (I.ns || 0) + ' בעלי עניין מכרו, ' + (I.nb || 0) + ' קנו' + (I.n ? ' · ' + I.n + ' עסקאות' : '') + ' (שוק פתוח בלבד)</p>' +
+    (okN(I.plan) && I.plan >= 0.8 && (I.sell || 0) >= (I.buy || 0) ? '<p class="note">רוב המכירות בוצעו במסגרת תוכניות מכירה מתוכננות מראש.</p>' : '');
+  var ppl = (I.people && I.people.length) ? '<div class="tbl-wrap"><table class="ins-t"><thead><tr><th>בעל עניין</th><th>תפקיד</th><th>מכר</th><th>קנה</th><th>עסקאות</th></tr></thead><tbody>' + I.people.map(function (p) {
+    return '<tr><td>' + esc(p.who) + '</td><td>' + esc(p.role) + '</td><td>' + (p.sell ? insFmt(p.sell) : '—') + '</td><td>' + (p.buy ? insFmt(p.buy) : '—') + '</td><td>' + p.n + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
+  return line + ppl + '<h3 style="margin-top:12px">פירוט לפי יום</h3><div class="tbl-wrap"><table class="ins-t"><thead><tr><th>תאריך</th><th>שם</th><th>תפקיד</th><th>פעולה</th><th>מניות</th><th>מחיר ממוצע</th><th>שווי</th><th>מניות אחרי העסקה</th><th></th></tr></thead><tbody>' + I.rows.map(function (r) {
     var d = String(r.d).split('-');
-    return '<tr><td>' + d[2] + '.' + d[1] + '.' + d[0] + '</td><td>' + esc(r.who) + '</td><td>' + esc(r.role) + '</td><td><span class="pill ' + (r.k === 'buy' ? 'pos' : 'neg') + '">' + (r.k === 'buy' ? 'קנייה' : 'מכירה') + '</span></td><td>' + r.sh.toLocaleString('en-US') + '</td><td>' + insFmt(r.v) + '</td></tr>';
-  }).join('') + '</tbody></table></div>' + ((I.n ? I.n > I.rows.length : I.rows.length >= 12) ? '<p class="note">בטבלה העסקאות האחרונות' + (I.n ? ' (' + I.rows.length + ' מתוך ' + I.n + ')' : '') + '; הסכום למעלה כולל את כל העסקאות ב-' + (I.days || 90) + ' הימים.</p>' : '');
+    return '<tr><td>' + d[2] + '.' + d[1] + '.' + d[0] + '</td><td>' + esc(r.who) + '</td><td>' + esc(r.role) + '</td><td><span class="pill ' + (r.k === 'buy' ? 'pos' : 'neg') + '">' + (r.k === 'buy' ? 'קנייה' : 'מכירה') + '</span></td><td>' + r.sh.toLocaleString('en-US') + '</td><td>' + (okN(r.px) ? '$' + r.px.toFixed(2) : '') + '</td><td>' + insFmt(r.v) + '</td><td>' + (okN(r.after) ? r.after.toLocaleString('en-US') : '') + '</td><td>' + (r.plan ? '<span class="pill">תוכנית 10b5-1</span>' : '') + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
 }
 /* מבט על התיק (data/portfolio_overview.json) */
 function pfBars(rows) {
