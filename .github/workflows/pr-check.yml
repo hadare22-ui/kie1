@@ -24,6 +24,8 @@ permissions:
 concurrency:
   group: pr-check-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
+env:
+  FRED_API_KEY: ${{ secrets.FRED_API_KEY }}  # הממשק הרשמי של FRED (14.12.2026)
 jobs:
   check:
     runs-on: ubuntu-latest

@@ -16,6 +16,8 @@ import pathlib
 import subprocess
 import sys
 import urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fred  # noqa: E402
 
 TOL_PX = 0.011        # דולר/יחידה — עיגול
 TOL_D1 = 0.06         # נקודות אחוז
@@ -56,19 +58,16 @@ def fred_last(sid):
     if FRED_DOWN:
         raise RuntimeError("FRED לא זמין")
     since = (dt.date.today() - dt.timedelta(days=35)).isoformat()
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}"
     try:
-        r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (kie1-audit)"}), timeout=20)
+        raw = fred.rows(sid, since, timeout=20)
     except Exception:
         FRED_DOWN = True
         raise
-    with r:
-        rows = list(csv.reader(io.StringIO(r.read().decode())))
     out = {}
-    for row in rows[1:]:
+    for d, v in raw:
         try:
-            out[dt.date.fromisoformat(row[0])] = float(row[1])
-        except (ValueError, IndexError):
+            out[dt.date.fromisoformat(d)] = float(v)
+        except ValueError:
             continue
     return out
 

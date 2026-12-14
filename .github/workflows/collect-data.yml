@@ -16,6 +16,8 @@ permissions:
 concurrency:
   group: collect-data
   cancel-in-progress: false
+env:
+  FRED_API_KEY: ${{ secrets.FRED_API_KEY }}  # הממשק הרשמי של FRED (14.12.2026)
 jobs:
   # התזמון של GitHub הוא גיבוי בלבד: אם kie1-cron כבר הריץ איסוף מוצלח ב-8 השעות האחרונות (GitHub מעכב את הגיבוי בשעות) — מדלגים (חוסך כפל ריצה ודקות).
   guard:
