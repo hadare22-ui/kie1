@@ -28,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import api_credit  # noqa: E402
 import garble  # noqa: E402
+import market_session  # noqa: E402
 IL = ZoneInfo("Asia/Jerusalem")
 DAYS = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
 IDX_HE = {
@@ -117,7 +118,8 @@ def build_facts(now):
     us_open = market_open_us(now)
     F = {"today": now.strftime("%d.%m.%Y"), "weekday": DAYS[now.weekday()],
          "session": "morning" if now.hour < 15 else "closing",
-         "us_market_open_now": us_open}
+         "us_market_open_now": us_open,
+         "market_session": market_session.text_facts(now)}
 
     F["indices"] = []
     for k, v in idx.items():
@@ -146,6 +148,9 @@ def build_facts(now):
             "d1": sp(px.get("d1") or 0), "week": sp(pct(px["last"], px.get("w")) or 0),
             "date": ddmm(s.get("pxDate")), "from_52w_high": sp(pct(px["last"], hi) or 0),
         }
+        if s.get("intraday"):  # נר של יום מסחר שטרם נסגר: מחיר בזמן המסחר, לא סגירה — המחיר וכל השינויים למעלה הם של הסגירה האחרונה
+            it = s["intraday"]
+            row["intraday"] = {"price": f"{f2(it['p'])}$", "time": it.get("t"), "date": ddmm(it.get("d")), "note": "מחיר בזמן המסחר — אינו סגירה"}
         v = r.get("val") or {}
         if v.get("pe"):
             row["pe"] = f"{v['pe']:.1f}"
@@ -554,7 +559,7 @@ def direction_errors(text, facts_json):
     return errs
 
 
-def validate(out, F):
+def validate(out, F, now=None):
     errs = []
     if not isinstance(out, dict) or not out.get("headline") or not isinstance(out.get("points"), list):
         return ["מבנה JSON שגוי"]
@@ -583,6 +588,7 @@ def validate(out, F):
                 errs.append(f"{where}: ביטוי אסור '{f}'")
         if re.search(r"[A-Za-z]{25,}", t):
             errs.append(f"{where}: קטע ארוך באנגלית")
+        errs += [f"{where}: {e}" for e in market_session.check_text(t, now)] if now else []
         if not F.get("us_market_open_now") and re.search(r"תוך[- ]יומי|המסחר נמשך|עדיין פתוח|במסחר בוול סטריט|במהלך המסחר היום", t):
             errs.append(f"{where}: מתאר מסחר פתוח בארה״ב, אבל הבורסה סגורה עכשיו — המחירים הם של הסגירה האחרונה")
     if not (60 <= len(out.get("market_note", "")) <= 1200):
@@ -659,7 +665,7 @@ def main():
     ap.add_argument("--fake-output", help="לבדיקה: קובץ JSON במקום קריאה למודל")
     a = ap.parse_args()
 
-    now = dt.datetime.now(IL)
+    now = market_session.now_utc().astimezone(IL) if os.environ.get("MARKET_SESSION_NOW") else dt.datetime.now(IL)
     from ai_schedule import run_allowed
     if not run_allowed("brief", now) and not a.fake_output:  # תדירות המודל (config/ai_schedule.json): בריצת ערב התדריך הקיים נשאר — בלי מודל ובלי דריסה בתבנית
         print("brief: לא ריצת מודל (ערב) — התדריך הקיים נשאר")
@@ -671,14 +677,14 @@ def main():
     if key or a.fake_output:
         prompt = PROMPT.format(today=F["today"], weekday=F["weekday"],
                                session_he="בוקר" if F["session"] == "morning" else "סגירה",
-                               facts=json.dumps(F, ensure_ascii=False, indent=0))
+                               facts=json.dumps(F, ensure_ascii=False, indent=0)) + market_session.SESSION_PROMPT
         for attempt in range(2):
             try:
                 if a.fake_output:
                     cand, usage = json.loads(pathlib.Path(a.fake_output).read_text(encoding="utf-8")), {}
                 else:
                     cand, usage = call_model(prompt, key, a.model)
-                errs = validate(cand, F)
+                errs = validate(cand, F, now)
                 log["attempts"].append({"errors": errs, "usage": usage})
                 if not errs:
                     out = cand

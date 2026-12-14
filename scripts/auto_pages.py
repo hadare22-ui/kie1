@@ -28,6 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import market_session  # noqa: E402
 from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us, fix_signs_obj  # noqa: E402
 import garble  # noqa: E402
 import collect_research as cr  # noqa: E402
@@ -35,7 +36,7 @@ import fred  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
-NOW = dt.datetime.now(IL)
+NOW = (market_session.now_utc().astimezone(IL) if os.environ.get("MARKET_SESSION_NOW") else dt.datetime.now(IL))
 TODAY = NOW.date()
 LOG = {"generated": NOW.isoformat(timespec="minutes"), "written": [], "rejected": [], "errors": []}
 
@@ -271,7 +272,7 @@ def clean(o):
     return o
 
 
-def check(text, facts, old=""):
+def check(text, facts, old="", now=None):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in unknown_numbers(plain, fj)]
@@ -285,6 +286,8 @@ def check(text, facts, old=""):
         errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
+    if now:
+        errs += market_session.check_text(plain, now)
     return errs
 
 
@@ -292,7 +295,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
     """מחזיר טקסט HTML מאומת, או None (והעמוד נשאר עם הטקסט הקודם)."""
     if not KEY:
         return None
-    facts = clean(dict(facts, us_market_open_now=market_open_us(NOW)))
+    facts = clean(dict(facts, us_market_open_now=market_open_us(NOW), market_session=market_session.text_facts(NOW)))
     prompt = (f"אתה כותב בעמוד מחקר שוק בעברית, באתר שמוצג לציבור. {instructions}\n"
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
@@ -300,7 +303,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
               "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
               "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
               "שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אם us_market_open_now הוא true, המסחר בוול סטריט עדיין פתוח — כתוב 'במסחר', לא 'נסגר'. "
-              f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n"
+              f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n" + market_session.SESSION_PROMPT +
               "החזר רק את הטקסט עצמו (HTML), בלי שום דבר לפניו או אחריו.\n\n"
               f"<facts>\n{json.dumps(facts, ensure_ascii=False)}\n</facts>\n" + (f"<existing>\n{old}\n</existing>\n" if old else ""))
     errs = []
@@ -317,7 +320,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
-        errs = check(text, facts, old)
+        errs = check(text, facts, old, NOW)
         if not errs:
             LOG["written"].append(name)
             return text
