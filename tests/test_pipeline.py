@@ -3382,7 +3382,7 @@ class TestDebt(unittest.TestCase):
 
     def test_site_wiring(self):
         html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-        for needle in ("opt('debt.json')", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
+        for needle in ("'debt', 'earnings_summaries']", "core: [0, 1, 2, 3, 6, 7, 8, 9, 17, 22, 24]", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
             self.assertIn(needle, html)
         for wf in ("collect-data.yml", "pr-check.yml"):
             self.assertIn("collect_debt.py", (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8"))
