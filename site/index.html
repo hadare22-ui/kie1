@@ -996,7 +996,30 @@ function pgClose(t, px) {
   var o = Object.assign({}, px || {}); if (!px || px.last !== V.price) delete o.d1; o.last = V.price;
   return {px: o, date: vxClose(V, t)};
 }
+function pxTok(t, h) { /* מחירים דינמיים בטקסט: {{p:T}} {{d:T}} {{ab:T:L}} {{up:T:L}} {{upa:T:L}} {{pe:T}} — מחיר ותאריך סגירה זהים לבלוק הערכת השווי */
+  if (typeof h !== 'string' || h.indexOf('{{') < 0) return h;
+  var pc = null, V = null, sy = '$';
+  try { pc = pgClose(t, CH.px[t]); V = typeof valItem === 'function' ? valItem(t) : null; sy = (typeof CUR === 'function' ? CUR(t) : '$') || '$'; } catch (e) { pc = null; }
+  var P = pc && pc.px && okN(pc.px.last) ? pc.px.last : null, D = pc && pc.date ? String(pc.date).slice(0, 5) : '';
+  var f = function (x) { var a = Math.abs(x); return (a >= 10 ? Math.round(a) : a.toFixed(1)) + '%'; };
+  var val = function (k, l) {
+    var L = parseFloat(l);
+    if (k === 'p') return P != null ? vxF(P, sy) : null;
+    if (k === 'd') return D || null;
+    if (k === 'pe') { var e = V && okN(V.eps1) && V.eps1 > 0 && P != null ? P / V.eps1 : null; return e != null && e > 0 ? String(Math.round(e)) : null; }
+    if (P == null || !okN(L) || L <= 0) return null;
+    if (k === 'ab') return f(pct(P, L));
+    if (k === 'upa') return f(pct(L, P));
+    if (k === 'up') { var u = pct(L, P); return (u > 0 ? '+' : u < 0 ? '−' : '') + f(u); }
+    return null;
+  };
+  var bad = false;
+  var out = h.replace(/\{\{(p|d|ab|upa|up|pe):([A-Za-z0-9.]+)(?::([\d.]+))?\}\}/g, function (m, k, tk, l) { var r = val(k, l); if (r == null) { bad = true; return '\u0001'; } return r; });
+  if (bad) out = out.replace(/\s*\([^()]*\u0001[^()]*\)/g, '').replace(/\s*(?:ו)?במכפיל של כ-\u0001[^,.<—;]*/g, '').replace(/,?\s*כ-\u0001\S*(?:\s+(?:מעל|מתחת ל?)\S*){0,3}/g, '').replace(/[^\s<>]*\u0001[^\s<>]*/g, '').replace(/\u0001/g, '');
+  return out;
+}
 function takeFix(t, h) {
+  h = pxTok(t, h);
   var V = typeof valItem === 'function' ? valItem(t) : null; if (!V || !okN(V.price) || !h) return h;
   var M = vxModel(V), sy = V.sym || '$', cl = vxClose(V, t);
   return h.replace(/היעד הממוצע[^—;]*?\([^)]*\d\d\.\d\d\)/g, function () {
@@ -1190,7 +1213,7 @@ function stalePx(t, h) { /* משפט "נסגרה ב-<תאריך ישן> במחי
   return takeFix(t, h).replace(/נסגרה ב-\d\d\.\d\d(?:\.\d{2,4})? (?:על בסיס מחיר אחרון של|במחיר של) [\d.,]+ ?(?:ש״ח|ש"ח|ש&quot;ח|₪|\$)(?: מיום \d\d\.\d\d(?:\.\d{2,4})?)?(?:[^<.…]|\.\d)*[….]?/g, 'נסגרה ב-' + cl + ' במחיר של ' + vxF(V.price, sy) + '.');
 }
 function coTail(c, content, i1, i2) {
-  var raw = content; content = {}; Object.keys(raw).forEach(function (k) { content[k] = stalePx(c.t, raw[k]); });
+  var raw = content; content = {}; Object.keys(raw).forEach(function (k) { content[k] = stalePx(c.t, pxTok(c.t, raw[k])); });
   var deep = SECTION_ORDER.filter(function (x) { return content[x[0]]; });
   return '<section class="block cs" id="c-deep"><div class="sec-h"><span class="idx">' + i1 + '</span><h2>ניתוח מעמיק</h2><span class="note">' + deep.length + ' פרקים · לחצו לפתיחה</span></div><div class="deep-grid">' +
     deep.map(function (x, i) { var txt = String(content[x[0]]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return '<details class="deep" id="' + x[0] + '"' + (i < 2 ? ' open' : '') + '><summary><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b>' + x[1] + '</b><small>' + txt.slice(0, 120) + '…</small></summary><div class="prose">' + content[x[0]] + '</div></details>'; }).join('') + '</div></section>' +
@@ -1934,7 +1957,7 @@ function rtTxt(r) { return String(r).replace(/Strong Buy/gi, 'קנייה חזק�
 function vIlFull(c, k, s, lnk, pxSec) {
   var t = k.toLowerCase(), S = c.s, q = CH.qrev && CH.qrev[k];
   var WKI = window.CO_WEEK_IL || {}, wti = (WKI.texts || {})[k];
-  var content = coContent(c, (wti ? '<h3>היום ב' + c.he + '</h3><p>' + esc(wti) + ' <span class="note">(סיכום יומי, ' + esc((WKI.date || '').slice(0, 5)) + ')</span></p>' : '') + '<h3>' + c.he + ' עכשיו</h3>' + ilMarket(c, k) + (S.market || '') + (function () { var o = []; coNewsHtml((window.CO_NEWS_IL || {})[k], c, null, o); return o.join(''); })());
+  var content = coContent(c, (wti ? '<h3>היום ב' + c.he + '</h3><p>' + esc(pxTok(k, wti)) + ' <span class="note">(סיכום יומי, ' + esc((WKI.date || '').slice(0, 5)) + ')</span></p>' : '') + '<h3>' + c.he + ' עכשיו</h3>' + ilMarket(c, k) + (S.market || '') + (function () { var o = []; coNewsHtml((window.CO_NEWS_IL || {})[k], c, null, o); return o.join(''); })());
   var est = (CH.eps && CH.eps[k] ? P_eps(c) : '') + (q ? '<div class="panel"><h3>הכנסות רבעוניות ומרווח</h3>' + revSVG(q.unit, q.data, q.mlab) + '<p class="note">' + ((CH.qrevNote || {})[k] || '') + '</p></div>' : '');
   var secs = [['il-ov', 'סקירה', '<div class="grid g4">' + kpiTiles(c.kpis, k, ilKpiPx) + '</div><p class="note" style="margin-top:8px">' + (c.kpiNote || '') + '</p>'], ['il-px', 'גרף ומחיר', null], ['il-val', 'הערכת שווי — שלושה תרחישים', valBlockIL(k)], ['il-est', 'דוחות', est], ['il-bal', 'מאזן ונזילות', healthBlock(k)], ['il-tl', 'ציר אירועים — 12 חודשים', tlBlock(k)]].filter(function (x) { return x[2] !== ''; });
   var nav = secs.map(function (x) { return [x[0], x[1].split(' — ')[0]]; }).concat([['c-deep', 'ניתוח מעמיק'], ['c-verdict', 'שורה תחתונה'], ['sources', 'מקורות']]);
@@ -2276,7 +2299,7 @@ function autoMarket(c) {
     out.push('<h3>סיכום הדוח האחרון</h3><div class="esum"><p class="note">' + esc(ES.date || '') + eq + '</p><ul>' + ES.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + (/^https:\/\/www\.sec\.gov\//.test(ES.url || '') ? '<p class="note"><a href="' + esc(ES.url) + '" target="_blank" rel="noopener">ההודעה הרשמית לעיתונות (SEC)</a></p>' : '') + '</div>');
   }
   var WK = window.CO_WEEK || {}, wt = (WK.texts || {})[t];
-  if (wt) out.unshift('<h3>השבוע ב' + c.he + '</h3><p>' + esc(wt) + ' <span class="note">(סיכום שבועי, ' + esc((WK.date || '').slice(0, 5)) + ')</span></p>');
+  if (wt) out.unshift('<h3>השבוע ב' + c.he + '</h3><p>' + esc(pxTok(t, wt)) + ' <span class="note">(סיכום שבועי, ' + esc((WK.date || '').slice(0, 5)) + ')</span></p>');
   var M = function (v) { return v >= 1e12 ? (v / 1e12).toFixed(2) + ' טריליון' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' מיליארד' : (v / 1e6).toFixed(0) + ' מיליון'; };
   if (X.quant) {
     var FQ = {value: 'שווי', growth: 'צמיחה', profit: 'רווחיות', momentum: 'מומנטום', revisions: 'שינויי תחזיות'};

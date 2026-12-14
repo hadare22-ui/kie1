@@ -3750,3 +3750,63 @@ class TestConsistency(unittest.TestCase):
             self.assertEqual(len(self.c.json_validity(root)), 1)
             c, _ = self.c.run(root)
             self.assertTrue(any("JSON" in x for x in c))
+
+
+class TestPxTokens(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        cls.p = load_module("pxtokens")
+
+    def test_classifier(self):
+        c = self.p.classify
+        self.assertEqual(c("גבוה בכ-60% מהמחיר (150.49$, סגירת 27.11)")[0][0], "current")
+        self.assertEqual(c("ובסגירת 27.11 עמדה על 254.12$ — כ-6%")[0][0], "current")
+        self.assertEqual(c("ל-84.29$, כ-17% פחות מסגירת 04.12.")[0][0], "historical")
+        self.assertEqual(c("81.35$ בסגירת 20.11 (‎−16.07%) ביום")[0][0], "historical")
+        self.assertEqual(c("ב-27.11 המניה ירדה ל-89$ אחרי הדוח"), [])
+
+    def test_convert(self):
+        out = self.p.convert("היעד (כ-242$) גבוה בכ-60% מהמחיר (150.49$, סגירת 27.11) — x", "NVDA")
+        self.assertEqual(out, "היעד (כ-242$) גבוה בכ-{{upa:NVDA:242}} מהמחיר ({{p:NVDA}}, סגירת {{d:NVDA}}) — x")
+        out = self.p.convert("ל-150.49$ בסגירת 27.11, כ-38% מתחת לשיא של 243.37$ (06.10) ובמכפיל של כ-9 על הרווח הצפוי. ב-30.11", "NVDA")
+        self.assertIn("{{p:NVDA}} בסגירת {{d:NVDA}}, כ-{{ab:NVDA:243.37}} מתחת", out)
+        self.assertIn("כ-{{pe:NVDA}} על", out)
+        hist = "81.35$ בסגירת 20.11 (‎−16.07%) וכ-17% פחות מסגירת 04.12"
+        self.assertEqual(self.p.convert(hist, "NBIS"), hist)
+        self.assertFalse(self.p.has_current(out))
+
+    def test_generator_output_converted(self):
+        o = {"date": "x", "texts": {"AMZN": "היעד כ-326$, כ-28% מעל המחיר (254.12$, סגירת 27.11).", "IBM": "ב-27.11 ירדה ל-89$"}}
+        r = self.p.convert_obj(o)
+        self.assertIn("{{p:AMZN}}", r["texts"]["AMZN"])
+        self.assertEqual(r["texts"]["IBM"], o["texts"]["IBM"])
+        self.assertEqual(self.p.convert_obj({"t": "MU", "b": ["(646.95$, סגירת 27.11)"]})["b"][0], "({{p:MU}}, סגירת {{d:MU}})")
+
+    def test_content_has_no_hardcoded_current(self):
+        c = load_module("consistency")
+        self.assertEqual(c.stale_prose(ROOT, None), [])
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / "content/companies").mkdir(parents=True)
+            (pathlib.Path(d) / "content/companies/X.json").write_text(json.dumps({"s": "מהמחיר (10$, סגירת 01.01)"}, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(len(c.stale_prose(pathlib.Path(d), None)), 1)
+
+    def test_js_render_math(self):
+        import shutil
+        import subprocess
+        import tempfile
+        if not shutil.which("node"):
+            self.skipTest("no node")
+        src = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        a = src.index("function pxTok("); b = src.index("function takeFix(")
+        js = ("var CH={px:{X:{last:100}}};function okN(v){return typeof v==='number'&&isFinite(v);}function pct(a,b){return (a/b-1)*100;}"
+              "function vxF(v,s){return Math.round(v)+' '+s;}function CUR(){return '$';}function valItem(){return {eps1:10};}"
+              "function pgClose(t,px){return t==='X'?{px:px,date:'11.12'}:{px:null,date:''};}" + src[a:b] +
+              "console.log(JSON.stringify([pxTok('X','({{p:X}}, סגירת {{d:X}}) {{up:X:188}} {{upa:X:60}} {{ab:X:200}} {{pe:X}}'),"
+              "pxTok('Y','מהמחיר ({{p:Y}}, סגירת {{d:Y}}) ובמכפיל של כ-{{pe:Y}} על הרווח הצפוי.')]));")
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(js)
+        r = json.loads(subprocess.check_output(["node", f.name]).decode())
+        self.assertEqual(r[0], "(100 $, סגירת 11.12) +88% 40% 50% 10")
+        self.assertNotIn("סגירת", r[1]); self.assertNotIn("{{", r[1]); self.assertNotIn("\u0001", r[1])
