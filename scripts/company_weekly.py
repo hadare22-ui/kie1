@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import garble  # noqa: E402
 from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, fix_signs_obj  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -148,6 +149,7 @@ def write_one(t, F, key, model, tmpl=None):
             text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
         except Exception as e:  # noqa: BLE001
             return t, None, f"{t}: {e}"
+        text = garble.scrub_text(text, f"company_weekly.{t}")
         errs = check(text, F)
         if not errs:
             return t, text, None

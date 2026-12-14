@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 import paywall  # noqa: E402
+import garble  # noqa: E402
 from auto_brief import ask, parse_json, NUM, norm, FORBIDDEN, unknown_numbers, fix_signs_obj  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -190,7 +191,7 @@ def main_il(now, key, model, log, fetch=None):
     items = shortlist(collect_il(now, fetch))
     counts = {t: sum(1 for x in items.values() if x["t"] == t) for t in cfg}
     log["il_items"] = counts
-    cache = process(items, names, key, model, log) if key and items else load("data/news_ai_cache.json", {})
+    cache = process(items, names, key, model, log) if key and items else load_cache()
     cn = company_news(items, cache, now)
     (ROOT / "data/company_news_il.json").write_text(json.dumps(
         {"generated": now.isoformat(timespec="minutes"), "tickers": cn}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -212,8 +213,20 @@ PROMPT_ITEMS = """אתה עורך חדשות פיננסיות בעברית לא�
 </items>"""
 
 
+def load_cache():
+    """המטמון נטען עם ניקוי משפטים משובשים (אות לטינית בתוך מילה עברית): כותרת שהתרוקנה → הידיעה נחשבת 'לא טובה' (כמו הסבר שנפסל) ולא מוצגת."""
+    c = load("data/news_ai_cache.json", {})
+    for v in c.values():
+        if isinstance(v, dict) and (garble.has(v.get("he", "")) or garble.has(v.get("why", ""))):
+            v["he"] = garble.scrub_text(v.get("he", ""), "news.cache.he")
+            v["why"] = garble.scrub_text(v.get("why", ""), "news.cache.why")
+            if not v["he"] or not v["why"]:
+                v["he"] = v["why"] = ""
+    return c
+
+
 def process(items, names, key, model, log):
-    cache = load("data/news_ai_cache.json", {})
+    cache = load_cache()
     todo = [x for x in items.values() if x["id"] not in cache]
     batches = [todo[i:i + 25] for i in range(0, len(todo), 25)]
 
@@ -446,7 +459,7 @@ def main():
     log["items_collected"] = len(items)
     items = shortlist(items)
     log["items"] = len(items)
-    cache = process(items, names, key, a.model, log) if key and turn else load("data/news_ai_cache.json", {})
+    cache = process(items, names, key, a.model, log) if key and turn else load_cache()
     log["model_turn"] = bool(turn)
     if not key:
         log["errors"].append("אין ANTHROPIC_API_KEY — חדשות בלי תרגום ובלי עיבוד")
