@@ -68,6 +68,10 @@ jobs:
       - name: 3א. עסקאות בעלי עניין (טופס 4) — לא חוסם
         continue-on-error: true
         run: python3 scripts/collect_insiders.py
+      - name: 3א3. סיכום הדוח (זיהוי ושליפה בלבד, בלי מודל) — לא חוסם
+        continue-on-error: true
+        run: python3 scripts/earnings_summary.py --dry
+
       - name: 3ב. מבט על התיק (חישוב דטרמיניסטי)
         run: python3 scripts/portfolio_overview.py
 

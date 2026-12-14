@@ -3542,3 +3542,99 @@ def test_trailing_sign_fixed_not_rejected():
     assert not B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": -4.28}}))
     assert any("סימן" in e for e in B.direction_errors("המניה ב־4.28%-", json.dumps({"x": {"d1": 4.28}})))
     assert B.fix_signs_obj({"p": ["נקודה 4.28%-"]}) == {"p": ["נקודה ‎−4.28%"]}
+
+
+# ---------- סיכום הדוח (8-K סעיף 2.02) ----------
+def _es():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    return load_module("earnings_summary")
+
+
+ES_RELEASE = ("<html><head><style>x{}</style></head><body><p>Contoso Reports Third Quarter Results</p>"
+              "<p>Revenue was $92.3 billion, up 19%. EPS was $4.92. Outlook: Q4 revenue $95.0 billion.</p></body></html>")
+ES_GOOD = ("- ההכנסות הגיעו ל-92.3 מיליארד דולר, עלייה של 19%\n- הרווח למניה עמד על 4.92 דולר\n"
+           "- ההנהלה צופה הכנסות של 95.0 מיליארד דולר ברבעון הבא\n- השווי ההוגן שלנו 461.99 דולר, פוטנציאל של +5.0%\n")
+
+
+def _es_sub(today="2026-12-14"):
+    return {"filings": {"recent": {
+        "form": ["8-K", "8-K", "10-Q", "8-K"], "filingDate": [today, today, today, "2026-11-01"],
+        "accessionNumber": ["0001-26-1", "0001-26-2", "0001-26-3", "0001-26-4"],
+        "primaryDocument": ["a.htm", "b.htm", "c.htm", "d.htm"],
+        "items": ["2.02,9.01", "5.02", "", "2.02"]}}}
+
+
+def _es_getter(url, headers, **kw):
+    if url.endswith("company_tickers.json"):
+        return json.dumps({"0": {"ticker": "MSFT", "cik_str": 1}})
+    if "submissions" in url:
+        return json.dumps(_es_sub())
+    if url.endswith("index.json"):
+        return json.dumps({"directory": {"item": [{"name": "a.htm"}, {"name": "ex99-1.htm"}]}})
+    return ES_RELEASE
+
+
+class EarningsSummaryTest(unittest.TestCase):
+    def setUp(self):
+        self.m = _es()
+        self.tmp = pathlib.Path(tempfile.mkdtemp()) / "es.json"
+        self.cfg = {"MSFT": {}}
+        self.now = dt.date(2026, 12, 14)
+
+    def test_detects_only_recent_item_202_8k(self):
+        r = self.m.find_results_8k(_es_sub(), 3, self.now)
+        self.assertEqual([x["acc"] for x in r], ["0001-26-1"])
+
+    def test_exhibit_pick_and_text(self):
+        self.assertEqual(self.m.pick_exhibit(["a.htm", "ex99-1.htm", "ex10.htm"], "a.htm"), "ex99-1.htm")
+        self.assertIsNone(self.m.pick_exhibit(["a.htm"], "a.htm"))
+        t = self.m.html_to_text(ES_RELEASE)
+        self.assertIn("$92.3 billion", t)
+        self.assertNotIn("x{}", t)
+        self.assertLessEqual(len(self.m.html_to_text("a" * 50000)), 12000)
+
+    def _run(self, text, asker_calls=None, **kw):
+        def asker(payload, key):
+            if asker_calls is not None:
+                asker_calls.append(payload)
+            return {"content": [{"type": "text", "text": text}]}
+        return self.m.run(self.cfg, {"MSFT": 1}, self.tmp, kw.pop("key", "k"), "haiku", today=self.now, getter=_es_getter, asker=asker, **kw)
+
+    def test_good_summary_cached_once_append_only(self):
+        calls = []
+        self._run(ES_GOOD, calls)
+        d = json.loads(self.tmp.read_text(encoding="utf-8"))
+        self.assertEqual(list(d["items"]), ["0001-26-1"])
+        self.assertEqual(len(d["items"]["0001-26-1"]["bullets"]), 4)
+        self.assertTrue(d["items"]["0001-26-1"]["url"].startswith("https://www.sec.gov/Archives/edgar/data/1/000126"))
+        self.assertEqual(len(calls), 1)
+        d["items"]["old"] = {"t": "X", "bullets": ["נקודה ישנה מאוד ארוכה"]}
+        self.tmp.write_text(json.dumps(d), encoding="utf-8")
+        self._run(ES_GOOD, calls)  # אותו 8-K — לא נקרא שוב, והישן לא נמחק
+        self.assertEqual(len(calls), 1)
+        d2 = json.loads(self.tmp.read_text(encoding="utf-8"))
+        self.assertIn("old", d2["items"])
+        self.assertIn("0001-26-1", d2["items"])
+
+    def test_unknown_number_rejected_twice_nothing_kept(self):
+        calls = []
+        bad = ES_GOOD.replace("92.3", "97.7")
+        self._run(bad, calls)
+        self.assertEqual(len(calls), 2)  # ניסיון + תיקון אחד
+        d = json.loads(self.tmp.read_text(encoding="utf-8"))
+        self.assertEqual(d["items"], {})
+        self.assertEqual(d["failed"]["0001-26-1"]["n"], 1)
+        self.assertTrue(any("rejected" in e for e in d["errors"]))
+
+    def test_direction_conflict_rejected(self):
+        bad = ES_GOOD.replace("עלייה של 19%", "ירידה של 19%")
+        self.assertTrue(self.m.check(self.m.parse_bullets(bad), {"a": {"rev_yoy_change": "+19%"}}, ES_RELEASE))
+
+    def test_dry_and_no_key_never_call_model_or_write(self):
+        calls = []
+        r = self._run(ES_GOOD, calls, dry=True)
+        self.assertEqual((len(calls), r["pending"]), (0, 1))
+        self.assertFalse(self.tmp.exists())
+        self._run(ES_GOOD, calls, key="")
+        self.assertEqual(len(calls), 0)
+        self.assertFalse(self.tmp.exists())
