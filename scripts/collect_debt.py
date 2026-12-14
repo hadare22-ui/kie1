@@ -51,29 +51,39 @@ def facts_of(cf, concept, unit="USD"):
     return []
 
 
-def latest_instant(cf, concepts, only_end=None, unit="USD"):
-    """(ערך, תאריך) האחרון של מושג מצב (מאזן). only_end: דורש תאריך זהה."""
+def _pick(per_concept):
+    """מועמד לכל מושג -> הנבחר: סוף התקופה המאוחר ביותר; שוויון — המושג המוקדם ברשימה."""
     best = None
+    for c in per_concept:
+        if c and (best is None or c[2] > best[2]):
+            best = c
+    return [best[0], best[2]] if best else None
+
+
+def latest_instant(cf, concepts, only_end=None, unit="USD"):
+    """[ערך, תאריך] האחרון של מושג מצב (מאזן): בין כל המושגים נבחר הסוף המאוחר ביותר (שוויון — הדוח שהוגש אחרון).
+    only_end: דורש תאריך זהה (המושג הראשון שיש לו אותו)."""
+    out = []
     for c in concepts:
+        best = None
         for x in facts_of(cf, c, unit):
-            if "start" in x or x.get("val") is None:
-                continue
-            if only_end and x["end"] != only_end:
+            if "start" in x or x.get("val") is None or (only_end and x["end"] != only_end):
                 continue
             k = (x["end"], x.get("filed", ""))
             if best is None or k > best[0]:
                 best = (k, float(x["val"]), x["end"])
-        if best and not only_end:
-            break  # המושג הראשון שקיים מנצח
-        if best and only_end:
-            break
-    return [best[1], best[2]] if best else None
+        if best:
+            out.append((best[1], best[0][1], best[2]))
+            if only_end:
+                break
+    return _pick(out)
 
 
 def latest_annual(cf, concepts, end=None, unit="USD"):
-    """ערך שנתי (350-380 יום) אחרון. end: תאריך סיום מבוקש."""
-    best = None
+    """ערך שנתי (350-380 יום) עם סוף התקופה המאוחר ביותר מבין כל המושגים. end: תאריך סיום מבוקש."""
+    out = []
     for c in concepts:
+        best = None
         for x in facts_of(cf, c, unit):
             if "start" not in x or x.get("val") is None:
                 continue
@@ -87,20 +97,41 @@ def latest_annual(cf, concepts, end=None, unit="USD"):
             if best is None or k > best[0]:
                 best = (k, float(x["val"]), x["end"])
         if best:
-            break
-    return [best[1], best[2]] if best else None
+            out.append((best[1], best[0][1], best[2]))
+    return _pick(out)
 
 
-def extract_sec(cf):
-    """companyfacts -> dict פיננסי עם [ערך, תאריך] לכל מספר; None אם אין חוב כלל."""
+NO_DEBT_USD = 5e6      # מתחת לזה — "ללא חוב פיננסי"
+MAX_RATE_PCT = 20      # ריבית אפקטיבית/ממוצעת מעל זה — כנראה שגיאת נתון, לא מוצגת
+UNVERIFIED_YF = {"ANT"}  # נתון יאהו שלא אומת מול דוחות החברה (חוב ומזומן כמעט זהים וגדולים) — מוסתר
+MONEY = ("lt_total", "noncurrent", "current", "cash", "sti", "interest", "ebit", "da")
+MAX_AGE_DAYS = 548   # 18 חודשים: מבוגר מזה — לא מוצג
+MAX_GAP_DAYS = 120   # רכיבי מאזן חייבים להיות מאותה תקופה (עד ~רבעון)
+ANNUAL_BACK = 550    # נתון שנתי (ריבית/EBIT) לא ישן ביותר משנה וחצי מהמאזן
+
+
+def _gap(a, b):
+    return abs((_d(a) - _d(b)).days)
+
+
+def extract_sec(cf, today=None):
+    """companyfacts -> dict פיננסי עם [ערך, תאריך] לכל מספר; None אם אין חוב עדכני (ואז יאהו/אין)."""
+    today = today or dt.date.today()
     r = {}
     comb = latest_instant(cf, ("DebtLongtermAndShorttermCombinedAmount",))
     tot = latest_instant(cf, ("LongTermDebt",))
     lease_in = latest_instant(cf, ("LongTermDebtAndCapitalLeaseObligations",))  # כולל חכירות מימוניות, ללא החלות שוטפות
     nonc = latest_instant(cf, ("LongTermDebtNoncurrent",))
-    base = (comb or tot or nonc or lease_in or [None, None])[1]
+    ends = [x[1] for x in (comb, tot, nonc, lease_in) if x]
+    base = max(ends) if ends else None
     if not base:
         return None
+    cash0 = latest_instant(cf, ("CashAndCashEquivalentsAtCarryingValue", "Cash"))
+    anchor = max(base, cash0[1]) if cash0 else base
+    if _gap(anchor, base) > MAX_GAP_DAYS or (today - _d(anchor)).days > MAX_AGE_DAYS:
+        return None  # תג החוב ישן מהמאזן העדכני (החברה עברה לתג אחר) או שהתקופה ישנה מ-18 חודשים
+    # כל "מועמד" חייב להיות בדיוק בתאריך הבסיס; ברירת המחדל כאן היא האחרון בתאריך
+    comb, tot, nonc, lease_in = [x if x and x[1] == base else None for x in (comb, tot, nonc, lease_in)]
     cur = latest_instant(cf, ("LongTermDebtCurrent",), base)
     formula, includes_lease = [], False
     if comb and comb[1] == base:
@@ -141,6 +172,8 @@ def extract_sec(cf):
     for key, cons in (("op_lease", ("OperatingLeaseLiability",)), ("cash", ("CashAndCashEquivalentsAtCarryingValue", "Cash")),
                       ("sti", STI)):
         v = latest_instant(cf, cons, base) or (latest_instant(cf, cons) if key != "op_lease" else None)
+        if v and _gap(v[1], base) > MAX_GAP_DAYS:
+            v = None
         if v:
             r[key] = v
     if "fin_lease" not in r:
@@ -158,27 +191,26 @@ def extract_sec(cf):
         if ol:
             oc = latest_instant(cf, ("OperatingLeaseLiabilityCurrent",), base)
             r["op_lease"] = [ol[0] + (oc[0] if oc else 0), base]
-    intr = latest_annual(cf, INTEREST)
+    def recent(v):  # נתון שנתי: לא ישן ביותר מ-ANNUAL_BACK ימים לפני המאזן
+        return v if v and (_d(anchor) - _d(v[1])).days <= ANNUAL_BACK else None
+    intr = recent(latest_annual(cf, INTEREST))
     if intr:
         r["interest"] = [abs(intr[0]), intr[1]]
-        ebit = latest_annual(cf, ("OperatingIncomeLoss",), intr[1])
-        if ebit:
-            r["ebit"] = ebit
-        da = latest_annual(cf, DA, intr[1])
+    ebit = (latest_annual(cf, ("OperatingIncomeLoss",), intr[1]) if intr else None) or recent(latest_annual(cf, ("OperatingIncomeLoss",)))
+    if ebit:
+        r["ebit"] = ebit
+        da = latest_annual(cf, DA, ebit[1])
         if da:
             r["da"] = da
-    elif latest_annual(cf, ("OperatingIncomeLoss",)):
-        r["ebit"] = latest_annual(cf, ("OperatingIncomeLoss",))
-        da = latest_annual(cf, DA, r["ebit"][1])
-        if da:
-            r["da"] = da
+    if "interest" in r and "ebit" in r and r["ebit"][1] != r["interest"][1]:
+        r.pop("interest")  # ריבית ו-EBIT חייבים לבוא מאותה שנה, אחרת הכיסוי שגוי
     for key, cons in (("avg_rate", ("DebtWeightedAverageInterestRate",)),
                       ("stated_rate", ("DebtInstrumentInterestRateStatedPercentage",))):
         v = latest_instant(cf, cons, unit="pure")
-        if v:
+        if v and _gap(v[1], base) <= 400:
             r[key] = v
     m = latest_instant(cf, (MAT_KEYS[0][1],))
-    if m:
+    if m and _gap(m[1], base) <= MAX_GAP_DAYS:
         mat = {}
         for k, c in MAT_KEYS:
             v = latest_instant(cf, (c,), m[1])
@@ -274,10 +306,17 @@ def derive(r):
         d["liquid"] = liq
         d["net"] = total - liq
     ebit, intr = val(r, "ebit"), val(r, "interest")
-    if ebit is not None and intr:
+    if total < NO_DEBT_USD:
+        d["no_debt"] = True  # ללא חוב מהותי: אין משמעות לריבית ולכיסוי
+        intr = None
+    if ebit is not None and ebit <= 0:
+        d["neg_ebit"] = True  # רווח תפעולי שלילי: לא מציגים מספר כיסוי
+    elif ebit is not None and intr:
         d["cover"] = round(ebit / intr, 1)
     if intr is not None and total:
-        d["eff_rate"] = round(intr / total * 100, 1)
+        er = intr / total * 100
+        if er <= MAX_RATE_PCT:
+            d["eff_rate"] = round(er, 1)
     if ebit is not None and val(r, "da") is not None:
         d["ebitda"] = ebit + val(r, "da")
     if d.get("net") is not None and d.get("ebitda") and d["ebitda"] > 0:
@@ -296,6 +335,11 @@ def build_he(r, d, cur, cov):
     if "total" not in d:
         return he
     asof = hd(r["lt_total"][1])
+    if d.get("no_debt"):
+        he["comp"] = f"לחברה אין חוב פיננסי מהותי (נכון ל-{asof})."
+        if "net" in d and d["net"] < 0:
+            he["net"] = f"המזומן וההשקעות לזמן קצר מסתכמים ב-{money(d['liquid'], cur)}."
+        return he
     parts = [f"{NAMES[k]}: {money(r[k][0], cur)}" for k, _ in COMP + [("stb", 0)] if k in r]
     s = f"סך החוב הפיננסי הוא {money(d['total'], cur)} (נכון ל-{asof})"
     s += ", ובהם " + "; ".join(parts) + "." if parts else "."
@@ -313,13 +357,16 @@ def build_he(r, d, cur, cov):
                      (f"החוב נטו הוא {money(d['net'], cur)}." if d["net"] >= 0 else f"לחברה מזומן נטו בסך {money(-d['net'], cur)}."))
     if r.get("interest"):
         i = f"הוצאות הריבית השנתיות הן {money(r['interest'][0], cur)} (שנה שהסתיימה ב-{hd(r['interest'][1])})."
-        if r.get("avg_rate"):
+        ar = r.get("avg_rate") and r["avg_rate"][0] * (100 if r["avg_rate"][0] < 1 else 1)
+        if ar and ar <= MAX_RATE_PCT:
             i += f" הריבית הממוצעת המשוקללת שדווחה: {r['avg_rate'][0] * (100 if r['avg_rate'][0] < 1 else 1):.2f}% ({hd(r['avg_rate'][1])})."
         elif "eff_rate" in d:
             i += f" ריבית אפקטיבית משוערת (הוצאות ריבית חלקי חוב): {d['eff_rate']}%."
         if r.get("stated_rate"):
             i += f" ריבית נקובה שדווחה: {r['stated_rate'][0] * (100 if r['stated_rate'][0] < 1 else 1):.2f}%."
-        if "cover" in d:
+        if d.get("neg_ebit"):
+            i += " הרווח התפעולי שלילי, ולכן אין כיסוי ריבית."
+        elif "cover" in d:
             i += f" כיסוי ריבית (רווח תפעולי חלקי ריבית): {d['cover']} פעמים."
         i += " סוג הריבית (קבועה או משתנה) וריבית כל סדרה מפורטים בביאור החוב בדוח."
         he["interest"] = i
@@ -371,21 +418,56 @@ def coverage(r, d, src):
     return "partial"
 
 
-def build_company(t, cik, cf, yf_get):
-    """רשומה לחברה: SEC אם קיים, אחרת יאהו. None אם אין כלום."""
+def fx_rate(cur):
+    """יחידות של מטבע מקומי לדולר (למשל TWD=X). None אם אין מקור."""
+    try:
+        d = json.loads((ROOT / "data/fx.json").read_text(encoding="utf-8"))["items"].get("USD" + cur)
+        if d and d["px"]["last"]:
+            return float(d["px"]["last"])
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import yfinance as yf
+        h = yf.Ticker(f"{cur}=X").history(period="5d")["Close"].dropna()
+        return float(h.iloc[-1]) if len(h) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def to_usd(r, rate):
+    """ממיר את כל הסכומים לדולר; שיעורים ויחסים לא משתנים."""
+    for k in MONEY:
+        if r.get(k):
+            r[k] = [r[k][0] / rate, r[k][1]]
+
+
+def build_company(t, cik, cf, yf_get, today=None, fx=None):
+    """רשומה לחברה: SEC אם קיים ועדכני, אחרת יאהו (חלקי). {"cov":"none"} אם אין כלום או שהנתון ישן/לא אומת."""
+    today = today or dt.date.today()
     r, src = None, None
     if cf:
-        r, src = extract_sec(cf), "sec"
-    if not r:
+        r, src = extract_sec(cf, today), "sec"
+    if not r and t not in UNVERIFIED_YF:
         r, src = (yf_get(t) if yf_get else None), "yf"
     if not r:
         return {"cov": "none"}
     cur = r.pop("cur", "USD")
+    if (today - _d(r["lt_total"][1])).days > MAX_AGE_DAYS:
+        return {"cov": "none"}
+    loc = None
+    if cur != "USD":
+        rate = (fx or fx_rate)(cur)
+        if not rate:
+            return {"cov": "none"}
+        loc = {"cur": cur, "rate": round(rate, 4), "total": r["lt_total"][0]}
+        to_usd(r, rate)
     d = derive(r)
     cov = coverage(r, d, src)
     if cov == "none":
         return {"cov": "none"}
-    rec = {"cov": cov, "src": src, "cur": cur, "asof": r["lt_total"][1], "items": r, "d": d, "he": build_he(r, d, cur, cov)}
+    rec = {"cov": cov, "src": src, "cur": "USD", "asof": r["lt_total"][1], "items": r, "d": d, "he": build_he(r, d, "USD", cov)}
+    if loc:
+        rec["loc"] = loc
     if cik:
         rec["link"] = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik:010d}&type=10-&dateb=&owner=include&count=10"
     return rec
@@ -417,8 +499,10 @@ def main():
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t}: {e}")
             rec = None
-        if rec and (rec["cov"] != "none" or t not in res):
-            res[t] = rec
+        old = res.get(t)
+        fresh_old = old and old.get("cov") != "none" and old.get("asof") and (dt.date.today() - _d(old["asof"])).days <= MAX_AGE_DAYS
+        if rec and (rec["cov"] != "none" or not fresh_old):
+            res[t] = rec  # כשל/אין נתון: נשמר הקודם רק אם הוא עדכני (עד 18 חודשים)
         time.sleep(0.15)
     out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "src": "SEC EDGAR (XBRL) + Yahoo Finance", "tickers": res, "errors": errors[:30]}
@@ -426,7 +510,7 @@ def main():
     tmp = outp.with_suffix(".tmp")
     tmp.write_text(jsonsafe.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tmp.replace(outp)
-    print("debt:", {t: v.get("cov") for t, v in res.items()}, "errors:", len(errors), errors[:5])
+    print("debt:", {t: [v.get("cov"), v.get("asof")] for t, v in res.items()}, "errors:", len(errors), errors[:5])
     return 0
 
 

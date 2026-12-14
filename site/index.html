@@ -1259,7 +1259,10 @@ document.addEventListener('click', function (e) { var a = e.target.closest ? e.t
 
 /* ---------- החוב של כל חברות התיק (data/debt.json): טבלת סיכום, פירוט לכל חברה ופרק קטן בעמוד המניה ---------- */
 function dbM(v, cur) { if (!okN(v)) return '—'; var a = Math.abs(v), s = a >= 1e9 ? (a / 1e9).toFixed(1) + ' מיליארד' : a >= 1e6 ? Math.round(a / 1e6) + ' מיליון' : Math.round(a).toLocaleString('en-US'); return (v < 0 ? '−' : '') + s + (cur && cur !== 'USD' ? ' ' + cur : ' $'); }
-function dbRate(r) { var a = r.items && r.items.avg_rate; if (a) return a[0] < 1 ? a[0] * 100 : a[0]; return r.d && okN(r.d.eff_rate) ? r.d.eff_rate : null; }
+function dbRate(r) { if (r.d && r.d.no_debt) return null; var a = r.items && r.items.avg_rate, v = a ? (a[0] < 1 ? a[0] * 100 : a[0]) : (r.d && okN(r.d.eff_rate) ? r.d.eff_rate : null); return okN(v) && v > 0 && v <= 20 ? v : null; }
+function dbCover(r) { var d = r.d || {}; return d.no_debt ? '—' : d.neg_ebit ? '<small>רווח תפעולי שלילי</small>' : okN(d.cover) && d.cover > 0 ? d.cover + 'x' : '—'; }
+function dbTot(r) { var d = r.d || {}; return d.no_debt ? '<small>ללא חוב פיננסי</small>' : dbM(d.total, r.cur); }
+function dbTip(r) { return r.loc ? ' title="' + esc('במטבע הדיווח: ' + Math.round(r.loc.total / 1e9).toLocaleString('en-US') + ' מיליארד ' + r.loc.cur + ' · שער ' + r.loc.rate) + '"' : ''; }
 function dbDate(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; }
 var DB_COV = {full: ['מלא', 'pos'], partial: ['חלקי', 'warn'], none: ['', '']};
 function dbMat(r) {
@@ -1278,22 +1281,22 @@ function dbRating(t) { var c = (window.BONDS && BONDS.companies || []).filter(fu
 function dbSection(idx) {
   var D = window.DEBT && DEBT.tickers; if (!D) return '';
   var ks = Object.keys(D); if (!ks.length) return '';
-  var nm = function (t) { var c = typeof byT !== 'undefined' && byT[t]; return c && c.he ? c.he : t; };
+  var nm = function (t) { var c = typeof byT !== 'undefined' && byT[t.toLowerCase()]; return c && c.he ? c.he : t; };
   var rows = ks.map(function (t) {
     var r = D[t], d = r.d || {}, cv = DB_COV[r.cov] || DB_COV.none, rt = dbRate(r), m = (r.items && r.items.mat) || {};
-    return '<tr><td><a class="mono" href="#co-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(nm(t)) + '</td><td class="num">' + dbM(d.total, r.cur) + '</td><td class="num">' + dbM(d.net, r.cur) + '</td><td class="num">' + (okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—') + '</td><td class="num">' + (okN(rt) ? rt.toFixed(1) + '%' : '—') + '</td><td class="num">' + (okN(d.cover) ? d.cover + 'x' : '—') + '</td><td class="num">' + dbM(m.y1, r.cur) + '</td><td>' + (cv[0] ? '<span class="pill ' + cv[1] + '">' + cv[0] + '</span>' : '') + '</td></tr>';
+    return '<tr><td><a class="mono" href="#co-' + t.toLowerCase() + '">' + esc(t) + '</a> · ' + esc(nm(t)) + '</td><td class="num"' + dbTip(r) + '>' + dbTot(r) + '</td><td class="num"' + dbTip(r) + '>' + dbM(d.net, r.cur) + '</td><td class="num">' + (okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—') + '</td><td class="num">' + (okN(rt) ? rt.toFixed(1) + '%' : '—') + '</td><td class="num">' + dbCover(r) + '</td><td class="num">' + dbM(m.y1, r.cur) + '</td><td class="num"><small>' + dbDate(r.asof) + '</small></td><td>' + (cv[0] ? '<span class="pill ' + cv[1] + '">' + cv[0] + '</span>' : '') + '</td></tr>';
   }).join('');
   var det = ks.filter(function (t) { return D[t].cov !== 'none'; }).map(function (t) {
     var r = D[t];
-    return '<details class="deep bd" id="bd-' + esc(t) + '"><summary><span class="num mono">' + esc(t) + '</span><b>' + esc(nm(t)) + '</b><small>חוב ' + dbM((r.d || {}).total, r.cur) + (okN((r.d || {}).net) ? ' · נטו ' + dbM(r.d.net, r.cur) : '') + ' · נכון ל-' + dbDate(r.asof) + '</small></summary>' + dbBody(t, r, dbRating(t)) + '</details>';
+    return '<details class="deep bd" id="bd-' + esc(t) + '"><summary><span class="num mono">' + esc(t) + '</span><b>' + esc(nm(t)) + '</b><small>' + ((r.d || {}).no_debt ? 'ללא חוב פיננסי' : 'חוב ' + dbM((r.d || {}).total, r.cur)) + (okN((r.d || {}).net) ? ' · נטו ' + dbM(r.d.net, r.cur) : '') + ' · נכון ל-' + dbDate(r.asof) + '</small></summary>' + dbBody(t, r, dbRating(t)) + '</details>';
   }).join('');
   return '<section class="block" id="b-debt"><div class="sec-h"><span class="idx">' + idx + '</span><h2>החוב של כל חברות התיק — פירוט</h2><span class="note">' + ks.length + ' חברות</span></div>' +
-    '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th class="num">חוב כולל</th><th class="num">חוב נטו</th><th class="num">חוב נטו / EBITDA</th><th class="num">ריבית ממוצעת</th><th class="num">כיסוי ריבית</th><th class="num">פירעונות 12 חודשים</th><th>כיסוי נתונים</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="tbl-wrap"><table><thead><tr><th>חברה</th><th class="num">חוב כולל</th><th class="num">חוב נטו</th><th class="num">חוב נטו / EBITDA</th><th class="num">ריבית ממוצעת</th><th class="num">כיסוי ריבית</th><th class="num">פירעונות 12 חודשים</th><th class="num">נכון ל</th><th>כיסוי נתונים</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="note">חוב נטו = חוב פיננסי פחות מזומן והשקעות לזמן קצר. כיסוי ריבית = רווח תפעולי חלקי הוצאות ריבית. כיסוי חלקי: חלק מהנתונים אינו מדווח במקור.</p>' + (det ? '<div class="deep-grid">' + det + '</div>' : '') + '</section>';
 }
 function debtStock(t) {
   var r = window.DEBT && DEBT.tickers && DEBT.tickers[t]; if (!r || r.cov === 'none' || !r.d) return '';
-  var d = r.d, rt = dbRate(r), k = [['חוב כולל', dbM(d.total, r.cur)], ['חוב נטו', dbM(d.net, r.cur)], ['חוב נטו / EBITDA', okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—'], ['כיסוי ריבית', okN(d.cover) ? d.cover + 'x' : '—'], ['ריבית ממוצעת', okN(rt) ? rt.toFixed(1) + '%' : '—']];
+  var d = r.d, rt = dbRate(r), k = [['חוב כולל', dbTot(r)], ['חוב נטו', dbM(d.net, r.cur)], ['חוב נטו / EBITDA', okN(d.net_ebitda) ? d.net_ebitda + 'x' : '—'], ['כיסוי ריבית', dbCover(r)], ['ריבית ממוצעת', okN(rt) ? rt.toFixed(1) + '%' : '—']];
   return '<div class="grid g4">' + k.map(function (x) { return '<div class="panel"><small>' + x[0] + '</small><div class="num"><b>' + x[1] + '</b></div></div>'; }).join('') + '</div><details class="deep bd"><summary><b>הרכב, ריבית ולוח פירעונות</b><small>נכון ל-' + dbDate(r.asof) + '</small></summary>' + dbBody(t, r, '') + '</details>';
 }
 /* ---------- v36: bonds tab ---------- */
@@ -2275,7 +2278,17 @@ function autoMarket(c) {
   coNewsHtml((window.CO_NEWS || {})[t], c, X, out);
   return out.length ? out.join('') : '';
 }
+function overlayDebt(B) { /* מקור אחד לחוב: data/debt.json גובר על המספרים הידניים בטבלת "החוב של החברות בתיק" */
+  var D = window.DEBT && DEBT.tickers; if (!B || !D || !B.companies) return;
+  B.companies.forEach(function (c) {
+    var r = D[c.t]; if (!r || r.cov === 'none' || !r.d || !okN(r.d.total) || r.cur !== 'USD') return;
+    var dd = Object.assign({}, c.debt, {total_bn: r.d.total / 1e9, asof: (function (p) { return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; })(String(r.asof || '').split('-'))});
+    if (okN(r.d.liquid)) { dd.cash_bn = r.d.liquid / 1e9; dd.net_bn = r.d.net / 1e9; }
+    c.debt = dd; c.unit = 'מיליארד $';
+  });
+}
 function overlayBonds(B, R) {
+  overlayDebt(B);
   if (!B || !R) return;
   var U = B.us, F = R.fred || {};
   if (U && R.us && R.us.curve && U.curve) {

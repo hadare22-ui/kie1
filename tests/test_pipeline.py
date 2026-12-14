@@ -3253,14 +3253,88 @@ class TestDebt(unittest.TestCase):
                         drop=("LongTermDebt", "LongTermDebtNoncurrent", "CommercialPaper"))
         self.assertEqual(rec["d"]["total"], 52e9)      # 48+4, בלי חכירה נוספת
 
+    TODAY = dt.date(2026, 12, 14)
+
+    def _old_tag(self, extra=None):
+        """חברה שעברה מ-LongTermDebt (2015) ל-LongTermDebtNoncurrent (2026): חייב לבחור את העדכני."""
+        f = debt_fixture()
+        g = f["facts"]["us-gaap"]
+        g["LongTermDebt"] = {"units": {"USD": [{"end": "2015-03-31", "val": 31.8e9, "form": "10-K", "filed": "2015-05-01"}]}}
+        g.pop("CommercialPaper")
+        return f
+
+    def test_latest_period_wins_over_stale_concept(self):
+        rec = self.cd.build_company("MSFT", 1, self._old_tag(), None, today=self.TODAY)
+        self.assertEqual(rec["asof"], "2026-09-30")
+        self.assertEqual(rec["d"]["total"], 50e9)      # 46 + 4 מהתג העדכני, לא 31.8 מ-2015
+
+    def test_stale_debt_tag_with_fresh_cash_is_rejected(self):
+        f = self._old_tag()
+        for k in ("LongTermDebtNoncurrent", "LongTermDebtCurrent"):
+            f["facts"]["us-gaap"].pop(k)
+        self.assertIsNone(self.cd.extract_sec(f, self.TODAY))   # תג החוב היחיד ישן מ-2015 -> אין SEC
+        yf = lambda t: {"cur": "USD", "lt_total": [5e9, "2026-09-30"], "cash": [2e9, "2026-09-30"]}
+        rec = self.cd.build_company("MSFT", 1, f, yf, today=self.TODAY)
+        self.assertEqual((rec["src"], rec["cov"]), ("yf", "partial"))
+
+    def test_all_old_period_is_none(self):
+        self.assertEqual(self.cd.build_company("IBM", 1, debt_fixture(), None, today=dt.date(2028, 6, 1)), {"cov": "none"})
+
+    def test_mixed_annual_periods_drop_mismatched_interest(self):
+        f = debt_fixture()
+        f["facts"]["us-gaap"]["OperatingIncomeLoss"] = {"units": {"USD": [
+            {"start": "2024-07-01", "end": "2025-06-30", "val": 25e9, "form": "10-K", "filed": "2025-08-01"}]}}
+        r = self.cd.extract_sec(f, self.TODAY)
+        self.assertEqual(r["ebit"][1], "2025-06-30")
+        self.assertNotIn("interest", r)                 # שנים שונות -> אין כיסוי מטעה
+
+    def test_annual_too_old_dropped(self):
+        f = debt_fixture()
+        f["facts"]["us-gaap"]["InterestExpense"] = {"units": {"USD": [
+            {"start": "2023-01-01", "end": "2023-12-31", "val": 2e9, "form": "10-K", "filed": "2024-02-01"}]}}
+        self.assertNotIn("interest", self.cd.extract_sec(f, self.TODAY))
+
+    def test_sanity_flags(self):
+        g = debt_fixture()
+        g["facts"]["us-gaap"]["OperatingIncomeLoss"] = {"units": {"USD": [
+            {"start": "2025-01-01", "end": "2025-12-31", "val": -1e9, "form": "10-K", "filed": "2026-02-01"}]}}
+        rec = self.cd.build_company("X", 1, g, None, today=self.TODAY)
+        self.assertTrue(rec["d"]["neg_ebit"]); self.assertNotIn("cover", rec["d"])
+        self.assertIn("שלילי", rec["he"]["interest"])
+        nd = debt_fixture()
+        for k in ("LongTermDebt", "LongTermDebtNoncurrent", "LongTermDebtCurrent", "CommercialPaper", "SeniorNotes", "LineOfCredit"):
+            nd["facts"]["us-gaap"].pop(k, None)
+        nd["facts"]["us-gaap"]["LongTermDebt"] = {"units": {"USD": [{"end": "2026-09-30", "val": 0, "form": "10-Q", "filed": "2026-10-30"}]}}
+        rec = self.cd.build_company("SNDK", 1, nd, None, today=self.TODAY)
+        self.assertTrue(rec["d"]["no_debt"]); self.assertNotIn("cover", rec["d"]); self.assertNotIn("eff_rate", rec["d"])
+        self.assertIn("אין חוב פיננסי", rec["he"]["comp"])
+        hi = debt_fixture()
+        hi["facts"]["us-gaap"]["InterestExpense"] = {"units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 40e9, "form": "10-K", "filed": "2026-02-01"}]}}
+        self.assertNotIn("eff_rate", self.cd.build_company("X", 1, hi, None, today=self.TODAY)["d"])  # >20%
+
+    def test_unverified_yahoo_hidden_and_missing_fx(self):
+        yf = lambda t: {"cur": "USD", "lt_total": [133e9, "2026-09-30"], "cash": [131e9, "2026-09-30"]}
+        self.assertEqual(self.cd.build_company("ANT", None, None, yf, today=self.TODAY), {"cov": "none"})
+        yk = lambda t: {"cur": "KRW", "lt_total": [1e12, "2026-09-30"]}
+        self.assertEqual(self.cd.build_company("000660", None, None, yk, today=self.TODAY, fx=lambda c: None), {"cov": "none"})
+
+    def test_site_single_source_and_names(self):
+        html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("overlayDebt(B)", html)
+        self.assertIn("byT[t.toLowerCase()]", html)
+        qa = (ROOT / "scripts" / "qa_check.py").read_text(encoding="utf-8")
+        self.assertIn("נתוני חוב ישנים", qa)
+
     def test_no_debt_concepts_is_none_and_no_invention(self):
         self.assertEqual(self.cd.build_company("XYZ", 1, {"facts": {"us-gaap": {}}}, None), {"cov": "none"})
 
     def test_yahoo_fallback_is_partial(self):
         yf = lambda t: {"cur": "TWD", "lt_total": [100e9, "2026-06-30"], "cash": [300e9, "2026-06-30"],
                         "interest": [1e9, "2025-12-31"], "ebit": [500e9, "2025-12-31"]}
-        rec = self.cd.build_company("TSM", None, None, yf)
-        self.assertEqual((rec["cov"], rec["src"], rec["cur"]), ("partial", "yf", "TWD"))
+        rec = self.cd.build_company("TSM", None, None, yf, fx=lambda c: 32.0)
+        self.assertEqual((rec["cov"], rec["src"], rec["cur"]), ("partial", "yf", "USD"))
+        self.assertEqual(rec["items"]["lt_total"][0], 100e9 / 32.0)   # הומר לדולר
+        self.assertEqual(rec["loc"]["cur"], "TWD")
         self.assertNotIn("mat", rec["items"])
         self.assertIn("מזומן נטו", rec["he"]["net"])
 
