@@ -648,7 +648,8 @@ def session_block(now):
 
 
 def utcnow():
-    return dt.datetime.now(dt.timezone.utc)
+    import market_session
+    return market_session.now_utc()
 
 
 def session_errs(text, now, port=None):

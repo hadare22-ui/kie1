@@ -116,7 +116,7 @@ def close_on_or_before(rows, day):
 
 
 def now_utc():
-    return dt.datetime.now(dt.timezone.utc)
+    return market_session.now_utc()
 
 
 def split_partial(rows, symbol, now=None):

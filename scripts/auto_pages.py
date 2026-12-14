@@ -36,7 +36,7 @@ import fred  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
-NOW = dt.datetime.now(IL)
+NOW = (market_session.now_utc().astimezone(IL) if os.environ.get("MARKET_SESSION_NOW") else dt.datetime.now(IL))
 TODAY = NOW.date()
 LOG = {"generated": NOW.isoformat(timespec="minutes"), "written": [], "rejected": [], "errors": []}
 

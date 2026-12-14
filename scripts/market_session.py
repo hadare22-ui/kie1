@@ -21,6 +21,16 @@ DEFAULTS = {
 _CACHE = {}
 
 
+def now_utc():
+    """השעה הנוכחית (UTC). משתנה הסביבה MARKET_SESSION_NOW (ISO, למשל 2026-12-14T11:00:00+00:00) קובע שעון קבוע — לבדיקות."""
+    import os
+    v = os.environ.get("MARKET_SESSION_NOW")
+    if v:
+        d = dt.datetime.fromisoformat(v)
+        return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+    return dt.datetime.now(dt.timezone.utc)
+
+
 def _cfg():
     if "c" not in _CACHE:
         try:

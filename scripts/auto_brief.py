@@ -665,7 +665,7 @@ def main():
     ap.add_argument("--fake-output", help="לבדיקה: קובץ JSON במקום קריאה למודל")
     a = ap.parse_args()
 
-    now = dt.datetime.now(IL)
+    now = market_session.now_utc().astimezone(IL) if os.environ.get("MARKET_SESSION_NOW") else dt.datetime.now(IL)
     from ai_schedule import run_allowed
     if not run_allowed("brief", now) and not a.fake_output:  # תדירות המודל (config/ai_schedule.json): בריצת ערב התדריך הקיים נשאר — בלי מודל ובלי דריסה בתבנית
         print("brief: לא ריצת מודל (ערב) — התדריך הקיים נשאר")

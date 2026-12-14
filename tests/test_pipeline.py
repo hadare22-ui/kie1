@@ -21,6 +21,10 @@ os.environ.setdefault("AI_NEWS_ALWAYS", "1")
 os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
+# שעון קבוע לכל הבדיקות (לא תלוי בשעון הקיר): שני 14.12.2026 16:00 UTC = מסחר רגיל פתוח בארה״ב. אפשר לדרוס מבחוץ (MARKET_SESSION_NOW) כדי לוודא שהכול ירוק גם במסחר מוקדם.
+os.environ.setdefault("MARKET_SESSION_NOW", "2026-12-14T16:00:00+00:00")
+
+
 def load_module(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
@@ -30,7 +34,7 @@ def load_module(name):
 
 cd = load_module("collect_data")
 cd.RETRY_WAIT = (0, 0)  # בלי המתנה אמיתית בבדיקות
-cd.now_utc = lambda: dt.datetime(2030, 1, 2, 23, 0, tzinfo=dt.timezone.utc)  # השעון קבוע: אחרי סגירת המסחר — כל הנרות הסינתטיים הם סגירות שהושלמו
+cd.now_utc = lambda: dt.datetime(2030, 1, 2, 23, 0, tzinfo=dt.timezone.utc)  # הנרות הסינתטיים (days) מגיעים עד סוף 2026 — כולם סגירות שהושלמו
 
 
 def days(n, start=dt.date(2026, 1, 2), px=100.0):
@@ -665,6 +669,7 @@ class NewsExplain(unittest.TestCase):
     """10 החדשות החמות: הסבר בעברית — מה דווח, ההשלכות, המניות בתיק, ורמת חשיבות. נבדק בקוד לפני שעולה."""
 
     def setUp(self):
+        _p = mock.patch.dict(os.environ, {"MARKET_SESSION_NOW": "2026-12-14T16:00:00+00:00"}); _p.start(); self.addCleanup(_p.stop)  # שעון מוצמד: מסחר פתוח
         sys.path.insert(0, str(ROOT / "scripts"))
         self.cn = load_module("collect_news")
         self.port = {"NVDA": "אנבידיה", "MSFT": "מיקרוסופט"}
@@ -2947,6 +2952,7 @@ class AiSchedule(unittest.TestCase):
     IL = dt.timezone(dt.timedelta(hours=2))
 
     def setUp(self):
+        _p = mock.patch.dict(os.environ, {"MARKET_SESSION_NOW": "2026-12-14T16:00:00+00:00"}); _p.start(); self.addCleanup(_p.stop)  # שעון מוצמד: מסחר פתוח
         sys.path.insert(0, str(ROOT / "scripts"))
         self.s = load_module("ai_schedule")
         self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": "3"})
