@@ -1767,6 +1767,24 @@ class PortfolioOverviewTest(unittest.TestCase):
         self.assertNotIn("idx", o2["vol"])
 
 
+
+class BundleTests(unittest.TestCase):
+    """חבילות התוכן ל-dist: אותו תוכן כמו הקבצים הבודדים, לפי המניפסט."""
+
+    def test_bundles_match_files(self):
+        mb = load_module("make_bundles")
+        with tempfile.TemporaryDirectory() as td:
+            out = pathlib.Path(td)
+            files = mb.build_bundles(ROOT / "content", out)
+            self.assertEqual(len(files), 6)
+            man = json.loads((ROOT / "content/manifest.json").read_text(encoding="utf-8"))
+            for c in mb.COLLECTIONS:
+                b = json.loads((out / (c.replace("_", "-") + ".bundle.json")).read_text(encoding="utf-8"))
+                self.assertEqual(list(b), man.get(c, []))
+                for i in man.get(c, [])[:3]:
+                    src = json.loads((ROOT / "content" / c.replace("_", "-") / (i + ".json")).read_text(encoding="utf-8"))
+                    self.assertEqual(b[i], src)
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -3410,7 +3428,7 @@ class TestDebt(unittest.TestCase):
 
     def test_site_wiring(self):
         html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-        for needle in ("opt('debt.json')", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
+        for needle in ("'debt', 'earnings_summaries']", "core: [0, 1, 2, 3, 6, 7, 8, 9, 17, 22, 24]", "dbSection('06ב')", "debtStock(c.t)", "id=\"b-debt\""):
             self.assertIn(needle, html)
         for wf in ("collect-data.yml", "pr-check.yml"):
             self.assertIn("collect_debt.py", (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8"))
