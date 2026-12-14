@@ -73,6 +73,19 @@ stale = [t for t, v in stocks.items() if v.get("pxDate") and
 if stale:
     crit("מחיר ישן (מעל 5 ימים): " + ", ".join(stale))
 
+# נתוני חוב ישנים (מעל 18 חודשים) — מסמנים; האיסוף כבר לא מציג אותם, אבל אם נכנסו — זה באג
+try:
+    _dbt = json.loads((ROOT / "data/debt.json").read_text(encoding="utf-8")).get("tickers", {})
+    _old = [t for t, v in _dbt.items() if v.get("cov") != "none" and v.get("asof") and
+            (now.date() - dt.date.fromisoformat(v["asof"])).days > 548]
+    info["debt_asof_old"] = _old
+    if _old:
+        crit("נתוני חוב ישנים (מעל 18 חודשים): " + ", ".join(_old))
+except FileNotFoundError:
+    pass
+except Exception as _e:
+    low(f"data/debt.json: לא נקרא ({_e})")
+
 hot = load("data/hotnews.json").get("days", [])
 info["news_days"] = len(hot)
 for d in hot[:3]:
