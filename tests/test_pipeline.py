@@ -2760,7 +2760,7 @@ class AiSchedule(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(ROOT / "scripts"))
         self.s = load_module("ai_schedule")
-        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": ""})
+        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": "3"})
         self.env.start()
         self.mods = mock.patch.dict(sys.modules, {"ai_schedule": self.s})  # אותו מופע לכל המודולים — כדי שעקיפת il_now תחול
         self.mods.start()
@@ -2774,7 +2774,7 @@ class AiSchedule(unittest.TestCase):
 
     def test_config_values(self):
         c = self.s.config()
-        self.assertEqual(c["news_every_h"], 3)
+        self.assertEqual(c["news_every_h"], 1)
         self.assertEqual((c["brief_runs"], c["pages_runs"]), (["morning"], ["morning"]))
 
     def test_news_hour_in_israel_time_winter_and_summer(self):
@@ -3170,3 +3170,94 @@ class TestDebt(unittest.TestCase):
             self.assertIn(needle, html)
         for wf in ("collect-data.yml", "pr-check.yml"):
             self.assertIn("collect_debt.py", (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8"))
+
+
+# ---- חברות מובילות באזורים (collect_regional) — בלי רשת
+def _rg_raw(pb=1.5, fpe=10.0, **kw):
+    info = {"currentPrice": 100.0, "currency": "JPY", "priceToBook": pb, "forwardPE": fpe, "trailingPE": 12.0, "returnOnEquity": 0.09,
+            "trailingAnnualDividendYield": 0.03, "marketCap": 1e12, "beta": 1.0, "targetMeanPrice": 120.0}
+    info.update(kw)
+    hist = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 80.0 + i * 0.1) for i in range(300)]
+    return {"info": info, "hist": hist}
+
+
+def test_regional_bank_fair_value_uses_justified_pb_and_scores():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    it = rc.build_item({"sym": "8306.T", "he": "בנק", "kind": "bank"}, _rg_raw(), 0.026)
+    vs = rc.vs
+    coe = max(0.026 + (0.67 * 1.0 + 0.33) * 0.055, vs.COE_MIN)
+    exp = vs.justified_pb_value(100.0 / 1.5, 1.5 / 10.0, coe, min(vs.TG, 0.026))
+    assert abs(it["fair"] - round(exp, 2)) < 0.01
+    assert it["roe"] == 0.15 and it["mcap_usd"] == 1e12 * 0.0065 and it["y1"] is not None and it["d1"] is not None
+    rc.add_score(it)
+    assert it["rating"] in ("אטרקטיבית", "הוגנת", "פחות אטרקטיבית") and 0 <= it["score"] <= 100
+    json.loads(rc.jsonsafe.dumps(it))
+
+
+def test_regional_gates_drop_implausible_values_and_no_rf_skips_fair():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    e = {"sym": "X", "he": "x", "kind": "bank"}
+    it = rc.build_item(e, _rg_raw(pb=40.0, returnOnEquity=float("nan"), trailingAnnualDividendYield=0.9, forwardPE=None), 0.026)
+    assert it["pb"] is None and it["roe"] is None and it["dy"] is None and it["fair"] is None
+    it = rc.build_item(e, _rg_raw(), None)  # אין ריבית מקומית — בלי שווי הוגן
+    assert it["fair"] is None and it["pb"] == 1.5
+    assert rc.build_item(e, {"info": {}, "hist": []}, 0.02) is None
+    raw = _rg_raw(); raw["info"]["targetMeanPrice"] = 900.0
+    assert rc.build_item(e, raw, 0.026)["target"] is None
+
+
+def test_regional_pence_currency_and_flagship_peer_median():
+    rc = load_module("collect_regional")
+    rc._FX["GBP"] = 1.3
+    assert abs(rc.fx_usd("GBp") - 0.013) < 1e-9
+    it = rc.build_item({"sym": "SHEL.L", "he": "של", "kind": "flagship"}, _rg_raw(currency="GBp", forwardPE=8.0), 0.04)
+    assert it["mcap_usd"] == 1e12 * 0.013 and it["fair"] is None and it["ccy"] == "GBX"
+    mk = lambda f: {"kind": "flagship", "_fpe": f}  # noqa: E731
+    assert rc.flagship_fair({"a": [mk(10), mk(20)]}) is None
+    assert rc.flagship_fair({"a": [mk(10), mk(20)], "b": [mk(30)]}) == 20
+
+
+def test_regional_region_line_vs_israel_banks_and_config_matches_pages():
+    rc = load_module("collect_regional")
+    b = [{"pb": 1.0, "roe": 0.10}, {"pb": 2.0, "roe": 0.20}]
+    assert rc.region_line(b, 1.45, 0.15, "אסיה") == "בנקי אסיה ברשימה: מכפיל הון חציוני 1.50 ו-ROE חציוני 15.0% — לעומת 1.45 ו-15.0% בבנקי ישראל."
+    assert "לעומת" not in rc.region_line(b, None, None, "אירופה") and rc.region_line(b[:1], 1, 1, "x") is None
+    isr = {"tickers": {"A": {"px": {"last": 20.0}}, "B": {"px": {"last": 30.0}}}}
+    val = {"items": {"A": {"model": "bank", "bvps": 10.0, "roe": [0, 0.1, 0]}, "B": {"model": "bank", "bvps": 10.0, "roe": [0, 0.2, 0]}}}
+    assert rc.israel_banks(isr, val) == (2.5, 0.15000000000000002) or abs(rc.israel_banks(isr, val)[1] - 0.15) < 1e-9
+    cfg = json.loads((ROOT / "config/regional_companies.json").read_text(encoding="utf-8"))
+    reg = json.loads((ROOT / "content/site/regions.json").read_text(encoding="utf-8"))
+    ids = {c["id"] for r in reg.values() for c in r["countries"]}
+    assert {k for k in cfg if k != "_doc"} <= ids and all(x["kind"] in ("bank", "insurer", "flagship") for k, v in cfg.items() if k != "_doc" for x in v)
+
+
+def test_auto_pages_fin_facts_needs_two_financials():
+    ap = load_module("auto_pages")
+    row = lambda k, pb: {"he": "ה", "kind": k, "pb": pb, "roe": 0.1, "dy": 0.03, "upside": 0.2, "y1": -0.05}  # noqa: E731
+    assert ap.fin_facts(None) is None and ap.fin_facts([row("bank", 1.0), row("flagship", 2.0)]) is None
+    f = ap.fin_facts([row("bank", 1.0), row("insurer", 1.2), row("flagship", 3.0)])
+    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == "+20.00%" and f[0]["change_1y_pct"] == "-5.00%"
+
+
+def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
+    rc = load_module("collect_regional")
+    rc._FX["JPY"] = 0.0065
+    e = {"sym": "B", "he": "ב", "kind": "bank"}
+    raw = _rg_raw(financialCurrency="JPY")
+    raw["hist"] = [(f"{y}-12-31", 100.0) for y in (2022, 2023, 2024, 2025)] + [("2026-06-01", 100.0)]
+    raw["bv"] = [("2025-12-31", 50.0), ("2024-12-31", 50.0), ("2023-12-31", 50.0)]  # P/B היסטורי 2.0
+    assert rc.own_pb_median(raw) == 2.0
+    base = rc.build_item(e, dict(raw, bv=[]), 0.026)["fair"]
+    just = rc.vs.justified_pb_value(100 / 1.5, 0.15, 0.026 + 0.055, min(rc.vs.TG, 0.026))
+    assert abs(base - just) < 0.01  # אין היסטוריה — מכפיל מוצדק בלבד
+    blended = rc.build_item(e, raw, 0.026)["fair"]
+    assert abs(blended - (0.5 * just + 0.5 * 2.0 * 100 / 1.5)) < 0.01
+    assert rc.own_pb_median(dict(raw, info=dict(raw["info"], financialCurrency="CNY"))) is None  # מטבעות שונים — בלי עוגן
+    it = {"sym": "X", "fair": 170.0, "upside": 0.7}
+    assert rc.apply_hide(it) and it["fair"] is None and it["upside"] is None
+    it = {"sym": "X", "fair": 150.0, "upside": 0.5}
+    assert rc.apply_hide(it) is None and it["fair"] == 150.0
+    k = _rg_raw(priceToBook=None, financialCurrency="JPY"); k["bv"] = [("2025-12-31", 50.0)]
+    assert rc.build_item(e, k, 0.026)["pb"] == 2.0  # אין P/B מיאהו (קוריאה) — מחיר ÷ הון למניה
