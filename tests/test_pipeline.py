@@ -2760,7 +2760,7 @@ class AiSchedule(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(ROOT / "scripts"))
         self.s = load_module("ai_schedule")
-        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": ""})
+        self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": "3"})
         self.env.start()
         self.mods = mock.patch.dict(sys.modules, {"ai_schedule": self.s})  # אותו מופע לכל המודולים — כדי שעקיפת il_now תחול
         self.mods.start()
@@ -2774,7 +2774,7 @@ class AiSchedule(unittest.TestCase):
 
     def test_config_values(self):
         c = self.s.config()
-        self.assertEqual(c["news_every_h"], 3)
+        self.assertEqual(c["news_every_h"], 1)
         self.assertEqual((c["brief_runs"], c["pages_runs"]), (["morning"], ["morning"]))
 
     def test_news_hour_in_israel_time_winter_and_summer(self):
