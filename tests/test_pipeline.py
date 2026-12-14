@@ -15,6 +15,7 @@ import unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.environ.pop("FRED_API_KEY", None)  # הבדיקות בלי רשת מדמות את ה-CSV; בדיקת הממשק (FredApi) קובעת את המפתח בעצמה
 # תדירות המודל (config/ai_schedule.json) תלויה בשעה; הבדיקות הקיימות מניחות ריצת מודל. בדיקות התזמון מנקות את המשתנים בעצמן.
 os.environ.setdefault("AI_NEWS_ALWAYS", "1")
 os.environ.setdefault("AI_RUN_SLOT", "morning")
