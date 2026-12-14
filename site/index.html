@@ -530,11 +530,14 @@ function links(c) {
   return '<div class="links">' + L.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'; }).join('') + '<a href="/s/' + t + '" data-share="' + t + '">שיתוף</a>' + '</div>';
 }
 function nbU(s) { return String(s).replace(/ (\$|₩|%|מיליארד|מיליון|טריליון)/g, '\u00a0$1'); }
+function intraNote(t) { /* נר של יום מסחר שטרם נסגר נשמר בנפרד (data: intraday) — הסגירה בכל האתר היא הסגירה האחרונה שהושלמה */
+  var i = CH.intra && CH.intra[t]; return i && okN(i.p) && i.t ? 'מחיר בזמן המסחר ' + i.t + ': ' + f2(i.p) : '';
+}
 function kpiPx(t) { /* כרטיס "מחיר מניה" — מהנתונים (ומהשכבה החיה), לא מהטקסט השבועי (02.12.2026: סאנדיסק הציגה 79.27$ מ-20.11 מול 89$ בפועל) */
   var px = CH.px && CH.px[t]; if (!px) return null;
   var sym = CUR(t), L = CH.pxLive && CH.pxLive[t];
   var when = L ? (Date.now() / 1000 - L.t < 1200 ? 'מסחר · ' : 'סגירה · ') + new Date(L.t * 1000).toLocaleString('he-IL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}) : 'סגירה ' + ((CH.pxDate && CH.pxDate[t]) || CH.lastDate || '');
-  return [(sym === '$' ? '' : '') + f2(px.last) + (sym === '$' ? '$' : ' ' + sym), when + ' · ' + fmtP(px.d1, 2) + ' ביום'];
+  return [(sym === '$' ? '' : '') + f2(px.last) + (sym === '$' ? '$' : ' ' + sym), when + ' · ' + fmtP(px.d1, 2) + ' ביום' + (!L && intraNote(t) ? ' · ' + intraNote(t) : '')];
 }
 function kpiTiles(list, t, pxFn) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? (pxFn || kpiPx)(t) : null; if (live) k = [k[0], live[0], live[1]]; return '<div class="kpi' + (live && !pxFn ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
@@ -1088,7 +1091,7 @@ function priceBox(c) {
   var t = c.t, px = CH.px[t]; if (!px) return '';
   var sym = CUR(t);
   var L = CH.pxLive && CH.pxLive[t], lab = L ? '<span class="fresh f-ok"><i></i>' + (Date.now() / 1000 - L.t < 1200 ? 'מסחר · ' : 'סגירה · ') + new Date(L.t * 1000).toLocaleString('he-IL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}) + '</span>' : fresh(CH.pxDate && CH.pxDate[t] || CH.lastDate, 'סגירה');
-  return '<div class="pbox"><small>' + lab + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span></div>';
+  return '<div class="pbox"><small>' + lab + '</small><b class="num">' + (sym === '$' ? '$' : '') + f2(px.last) + (sym === '₩' ? ' ₩' : '') + '</b><span class="num ' + cls(px.d1) + '">' + fmtP(px.d1, 2) + ' ביום</span>' + (!L && intraNote(t) ? '<small class="intra">' + intraNote(t) + '</small>' : '') + '</div>';
 }
 /* panels split out of QUICK_HTML for the v27 company layout */
 function P_quick(c) { var v = c.verdict; return '<div class="panel quick"><h3>השורה התחתונה</h3><p class="qh"><b>' + v.label + ' · ' + N(v.score + '/10') + '</b> — ' + v.headline + '</p><ul>' + v.bull.slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
@@ -2226,6 +2229,7 @@ function overlayStock(t, d, M) {
   }
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
   if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
+  if (x.intraday) d.intra = x.intraday; else delete d.intra;
   if (x.pxDate) d.pxDate = String(x.pxDate).slice(0, 5); /* dd.mm — התאריך של המחיר שנאסף, לא של התוכן */
 }
 /* שכבת המחקר: data/research.json (יעדים, המלצות, דוחות, SEC, חדשות — נאסף אוטומטית) גובר על content/. */
@@ -2429,7 +2433,7 @@ function overlayBonds(B, R) {
     W.PORTFOLIO_LIST = W.COMPANIES.map(function (c) { return c.t; });
     var CH = Object.assign({}, M.charts || {}), P = S.peers || {};
     CH.peers = P.peers || {}; CH.peerNote = P.peerNote || {}; CH.houses = S.houses; CH.scen = S.scen;
-    ['px','w52','tg','rt','eps','epsNote','qrev','qrevNote','cur','pxDate','cd','et','multi','val','health','tl','inst'].forEach(function (k) { CH[k] = {}; });
+    ['px','w52','tg','rt','eps','epsNote','qrev','qrevNote','cur','pxDate','intra','cd','et','multi','val','health','tl','inst'].forEach(function (k) { CH[k] = {}; });
     cols[2].docs.forEach(function (d) { var o = d.data(); Object.keys(o).forEach(function (k) { (CH[k] = CH[k] || {})[d.id] = o[k]; }); });
     W.PORTFOLIO_LIST = W.PORTFOLIO_LIST.filter(function (t) { return CH.px[t]; });
     /* ניתוחי מניות ישראל (content/il, content/il-stocks) — נפרדים מהתיק: לא נכנסים ל-COMPANIES/PORTFOLIO_LIST.

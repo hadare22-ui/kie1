@@ -21,6 +21,10 @@ os.environ.setdefault("AI_NEWS_ALWAYS", "1")
 os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
+# שעון קבוע לכל הבדיקות (לא תלוי בשעון הקיר): שני 14.12.2026 16:00 UTC = מסחר רגיל פתוח בארה״ב. אפשר לדרוס מבחוץ (MARKET_SESSION_NOW) כדי לוודא שהכול ירוק גם במסחר מוקדם.
+os.environ.setdefault("MARKET_SESSION_NOW", "2026-12-14T16:00:00+00:00")
+
+
 def load_module(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
@@ -30,6 +34,7 @@ def load_module(name):
 
 cd = load_module("collect_data")
 cd.RETRY_WAIT = (0, 0)  # בלי המתנה אמיתית בבדיקות
+cd.now_utc = lambda: dt.datetime(2030, 1, 2, 23, 0, tzinfo=dt.timezone.utc)  # הנרות הסינתטיים (days) מגיעים עד סוף 2026 — כולם סגירות שהושלמו
 
 
 def days(n, start=dt.date(2026, 1, 2), px=100.0):
@@ -664,6 +669,7 @@ class NewsExplain(unittest.TestCase):
     """10 החדשות החמות: הסבר בעברית — מה דווח, ההשלכות, המניות בתיק, ורמת חשיבות. נבדק בקוד לפני שעולה."""
 
     def setUp(self):
+        _p = mock.patch.dict(os.environ, {"MARKET_SESSION_NOW": "2026-12-14T16:00:00+00:00"}); _p.start(); self.addCleanup(_p.stop)  # שעון מוצמד: מסחר פתוח
         sys.path.insert(0, str(ROOT / "scripts"))
         self.cn = load_module("collect_news")
         self.port = {"NVDA": "אנבידיה", "MSFT": "מיקרוסופט"}
@@ -2946,6 +2952,7 @@ class AiSchedule(unittest.TestCase):
     IL = dt.timezone(dt.timedelta(hours=2))
 
     def setUp(self):
+        _p = mock.patch.dict(os.environ, {"MARKET_SESSION_NOW": "2026-12-14T16:00:00+00:00"}); _p.start(); self.addCleanup(_p.stop)  # שעון מוצמד: מסחר פתוח
         sys.path.insert(0, str(ROOT / "scripts"))
         self.s = load_module("ai_schedule")
         self.env = mock.patch.dict(os.environ, {"AI_NEWS_ALWAYS": "", "AI_RUN_SLOT": "", "AI_NEWS_EVERY_H": "3"})
@@ -3644,6 +3651,9 @@ class EarningsSummaryTest(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp()) / "es.json"
         self.cfg = {"MSFT": {}}
         self.now = dt.date(2026, 12, 14)
+        # הבדיקה סגורה: לא קוראת את data/ החי (המחיר והשווי ההוגן שם משתנים מדי יום) — נתוני הערכה קבועים
+        fixed = {"data/valuation.json": {"items": {"MSFT": {"price": 440.0, "fair": 461.99}}}}
+        self.m.load = lambda p, d=None: fixed.get(p, {})
 
     def test_detects_only_recent_item_202_8k(self):
         r = self.m.find_results_8k(_es_sub(), 3, self.now)
@@ -3810,3 +3820,93 @@ class TestPxTokens(unittest.TestCase):
         r = json.loads(subprocess.check_output(["node", f.name]).decode())
         self.assertEqual(r[0], "(100 $, סגירת 11.12) +88% 40% 50% 10 מתחת מעל נמוך מעל")
         self.assertNotIn("סגירת", r[1]); self.assertNotIn("{{", r[1]); self.assertNotIn("\u0001", r[1])
+
+
+# ---------- מצב המסחר (scripts/market_session.py): מסחר מוקדם / סשן שטרם נסגר ----------
+class MarketSessionTest(unittest.TestCase):
+    ms = load_module("market_session")
+    U = lambda self, *a: dt.datetime(*a, tzinfo=dt.timezone.utc)  # noqa: E731
+
+    def test_us_states_and_last_completed(self):
+        s = self.ms.session
+        mon = lambda h, m: s(self.U(2026, 12, 14, h, m), "us")  # חורף: ET = UTC-5
+        self.assertEqual(mon(8, 0)["state"], "closed")        # 03:00 ET
+        self.assertEqual(mon(10, 0)["state"], "premarket")    # 05:00 ET
+        self.assertEqual(mon(14, 29)["state"], "premarket")
+        self.assertEqual(mon(14, 58)["state"], "open")        # 09:58 ET — השעה שבה נאסף נר NVDA של 14.12
+        self.assertEqual(mon(21, 0)["state"], "afterhours")   # 16:00 ET
+        self.assertEqual(mon(1 + 24 - 24, 0)["state"], "closed")
+        self.assertEqual(mon(10, 0)["last_completed"], dt.date(2026, 12, 11))
+        self.assertEqual(mon(14, 58)["last_completed"], dt.date(2026, 12, 11))
+        self.assertEqual(mon(21, 5)["last_completed"], dt.date(2026, 12, 14))
+        self.assertEqual(s(self.U(2026, 12, 13, 15, 0), "us")["state"], "closed")  # שבת/ראשון
+        self.assertEqual(s(self.U(2026, 12, 13, 15, 0), "us")["last_completed"], dt.date(2026, 12, 11))
+        # חג (config/freshness.json calendar.us): 25.12.2026 סגור, הסשן האחרון 24.12
+        self.assertEqual(s(self.U(2026, 12, 25, 15, 0), "us")["state"], "closed")
+
+    def test_tase_hours_from_repo_calendar(self):
+        s = self.ms.session
+        self.assertEqual(s(self.U(2026, 12, 14, 9, 0), "il")["state"], "open")     # 11:00 שעון ישראל, יום שני
+        self.assertEqual(s(self.U(2026, 12, 14, 9, 0), "il")["last_completed"], dt.date(2026, 12, 11))
+        self.assertEqual(s(self.U(2026, 12, 14, 16, 0), "il")["state"], "closed")  # 18:00
+        self.assertEqual(s(self.U(2026, 12, 14, 16, 0), "il")["last_completed"], dt.date(2026, 12, 14))
+        self.assertEqual(s(self.U(2026, 12, 11, 12, 30), "il")["state"], "closed")  # שישי 14:30 — אחרי סגירה מקוצרת
+        self.assertEqual(s(self.U(2026, 12, 12, 9, 0), "il")["state"], "closed")    # שבת
+
+    def test_price_block_drops_open_session_bar_into_intraday(self):
+        rows = [(dt.date(2026, 12, 10), 126.0, 128.0, 125.0, 127.0, 100), (dt.date(2026, 12, 11), 127.0, 129.0, 126.0, 128.0, 110),
+                (dt.date(2026, 12, 14), 127.25, 129.67, 126.88, 128.07, 39400205)]
+        b = cd.price_block(rows, 10, "NVDA", self.U(2026, 12, 14, 14, 58))
+        self.assertEqual(b["pxDate"], "11.12.2026")
+        self.assertEqual(b["px"]["last"], 128.0)
+        self.assertEqual(b["cd"][-1][0], "11.12")
+        self.assertEqual(b["intraday"], {"d": "14.12.2026", "t": "16:58", "p": 128.07, "o": 127.25, "h": 129.67, "l": 126.88, "v": 39400205})
+        # אחרי הסגירה — הנר הוא סגירה מלאה
+        b2 = cd.price_block(rows, 10, "NVDA", self.U(2026, 12, 14, 21, 30))
+        self.assertEqual((b2["pxDate"], b2["px"]["last"]), ("14.12.2026", 128.07))
+        self.assertNotIn("intraday", b2)
+        # בלי symbol / שוק לא מוכר — לא משתנה
+        self.assertEqual(cd.price_block(rows, 10)["pxDate"], "14.12.2026")
+        self.assertEqual(cd.price_block(rows, 10, "000660.KS", self.U(2026, 12, 14, 14, 58))["pxDate"], "14.12.2026")
+        # ת"א בזמן מסחר
+        il = cd.price_block(rows, 10, "TEVA.TA", self.U(2026, 12, 14, 9, 0))
+        self.assertEqual(il["pxDate"], "11.12.2026")
+        self.assertEqual(il["intraday"]["t"], "11:00")
+
+    def test_check_text_premarket(self):
+        pre, reg = self.U(2026, 12, 14, 11, 0), self.U(2026, 12, 14, 16, 0)
+        bad = "קורוויב, IREN ונביוס ירדו בחדות."
+        self.assertTrue(self.ms.check_text(bad, pre, ["קורוויב"]))
+        self.assertTrue(self.ms.check_text("מניות השבבים עלו בחדות.", pre))
+        self.assertEqual(self.ms.check_text("קורוויב, IREN ונביוס ירדו בחדות במסחר המוקדם.", pre), [])
+        self.assertEqual(self.ms.check_text("אנבידיה ירדה ב-11.12 אחרי הדוח.", pre), [])
+        self.assertEqual(self.ms.check_text(bad, reg), [])  # באמצע המסחר הרגיל — תקין
+        self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
+        self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
+
+    def test_digest_retry_fixes_premarket_wording(self):
+        cn, ab = load_module("collect_news"), load_module("auto_brief")
+        mk = lambda k: {"title": f"S{k}", "link": f"L{k}", "title_he": f"סיפור {k}", "what": "קורוויב, IREN ונביוס בלטו.", "why": "משפיע על סנטימנט.", "ctx": {}}
+        bad = "היום בבוקר נשלטו הידיעות על חברות תשתית הבינה המלאכותית: קורוויב, IREN ונביוס ירדו בחדות, והמשקיעים עוקבים אחר המשך היום ואחר ההשפעה על כלל מגזר הטכנולוגיה בוול סטריט."
+        good = bad.replace("ירדו בחדות", "ירדו בחדות במסחר המוקדם")
+        reply = lambda t: {"content": [{"type": "text", "text": json.dumps({"digest": t}, ensure_ascii=False)}]}
+        prompts, log = [], {"errors": [], "rejected": []}
+        replies = iter([reply(bad), reply(good)])
+        def ask(payload, key):
+            prompts.append(payload["messages"][0]["content"])
+            return next(replies)
+        pre = self.U(2026, 12, 14, 11, 0)
+        out = cn.make_digest([mk(1), mk(2), mk(3)], "m", "k", ask, ab.parse_json, log, pre)
+        self.assertEqual(out, good)
+        self.assertEqual(len(prompts), 2)
+        self.assertIn('"us_session": "premarket"', prompts[0])
+        self.assertIn("במסחר המוקדם", prompts[0])  # הנחיה נוספת
+        self.assertIn("תנועת מניה אמריקאית", prompts[1])  # סיבת הפסילה מוחזרת למודל
+
+    def test_brief_and_pages_validators_flag_unqualified_move(self):
+        ap = load_module("auto_pages")
+        pre = self.U(2026, 12, 14, 11, 0)
+        facts = {"x": 1}
+        txt = "<p>" + "מניות הטכנולוגיה ירדו בחדות לפני פתיחת השבוע ומשקיעים עוקבים אחר הנתונים הבאים מהכלכלה האמריקאית והעולמית (יאהו פייננס).</p>"
+        self.assertEqual([e for e in ap.check(txt, facts, "", None) if "מסחר" in e], [])
+        self.assertTrue(any("מסחר" in e for e in ap.check(txt.replace("לפני פתיחת השבוע ", ""), facts, "", pre)))
