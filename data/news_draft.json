@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-14T14:24+02:00",
+  "generated": "2026-12-14T15:13+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1929,
+    "input_tokens": 2984,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2632,
+    "output_tokens": 4372,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 531,
+    "input_tokens": 1265,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 194,
+    "output_tokens": 1466,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22688,
+    "input_tokens": 532,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2414,
+    "output_tokens": 169,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23224,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2087,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,11 +68,9 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: Evercore מורידה את יעד המחיר של אנבידיה ל-151 דולר בשל סיכונ ['151']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 359,
+  "items_collected": 358,
   "items": 301,
   "model_turn": true,
   "il_items": {
@@ -67,7 +81,7 @@
    "FIBI": 5,
    "HARL": 1,
    "PHOE": 1,
-   "CLIS": 6,
+   "CLIS": 5,
    "MGDL": 6,
    "TASE": 0,
    "ESLT": 6,
@@ -80,7 +94,7 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -90,114 +104,106 @@
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "ענן",
    "d": "14.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "NVDA": "-"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "מיקרון וסנדיסק נהנות מהעלייה בנתח הזיכרון, בעוד אנבידיה עשויה לספוג לחץ יחסי בתוך ההוצאות.",
-   "k": 2026121493,
-   "macro": "שינוי בתמהיל ההשקעות בתשתיות AI, עם משקל גובר של רכיבי זיכרון.",
+   "impact": "קורוויב ו-Nebius (NBIS) חשופות במיוחד לסיכון המימון והאשראי בענף הניאו-ענן.",
+   "k": 2026121498,
+   "macro": "הדיון הרגולטורי סביב חברות ה-AI מתחדד, ומשקיעים בוחנים מחדש את תלות הענף במימון חיצוני.",
    "src": "TIKR.com",
-   "sum": "לפי דלויט, נתח הזיכרון בהוצאות ההוניות של ספקי הענן הגדולים צפוי לעלות ל-36%, לעומת כ-30% קודם. מיקרון מוזכרת כמרוויחה מהמגמה על חשבון אנבידיה.",
+   "sum": "הסנטור אדם שיף אמר שאף חברת AI אינה גדולה מכדי להיכשל, והעיר כי קורוויב ואורקל לא צריכות לסמוך על תמיכת וושינגטון.",
    "t": [
-    "MU",
-    "SNDK",
-    "NVDA"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "דלויט צופה שזיכרון יתפוס 36% מההוצאות ההוניות של ספקי הענן",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbGFQei1HWXVwX0ZUZnBJZ3JhTENvWlFzVEZQdFVGVm10MUN3OFB2X1VMQlNyMGd4UlBESF9qVXZPYU9lX18zMFFiXzBwRmlqVGZCZUZKSXItV1dva3JpU3Q4XzBlcnNCTkFLLVlRR1VHQmVyQXB2MW1GbFZnYktiVW5Id2RweUx0NEFha0VKemd6cW5VYk5zM1ZWWHhuOFBxeE5XOU0tTVJ4N1RBeGNHM2FCckhzVjA0LUhIblkzaE9BSklTbHU0SkUtbHBaQnh0ZmdiSGVVWG5tTWtSVHA5a1dVeFlGSWRpT2Q3WEs4Snlxd1hudjdhZWF2MA?oc=5",
+   "title": "סנטור שיף: אף חברת AI אינה גדולה מכדי ליפול",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjVZbi1BeFlhUFdkNUx6RW9XSFVHUTJoVzExdW5sQTRkYXpRTGxsYXRINnhmWkM2TS1RU2sxcS1qaTV1Snd0bDZjWk4tSGs3V1U3eEtST1hKSFI3TnJSSGp6bFZhc3J6elMxbnRCOTFPdW9WMlQzNUVYRVJITW9zU1dYNGkzOEVDQ2tXbXU4ZldJRThtV0pEQVh5ZUppMk1YckkzcHhZaTJ3TTBpam5fNjhDMGUtZEptZF9DbU8tVkJJdFQ1M1hIZw?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "AMZN": "+",
-    "GOOG": "±"
+    "000660": "+"
    },
-   "impact": "אמזון ומשקיעים נוספים בתיק מושפעים מהמומנטום סביב אנתרופיק, שהיא שותפה עסקית מרכזית של אמזון וגוגל.",
-   "k": 2026121494,
-   "macro": "ההנפקה הצפויה של אנתרופיק נתפסת כאירוע מרכזי בשוק ה-AI הפרטי שנכנס לשוק הציבורי.",
-   "src": "Investing.com",
-   "sum": "בעקבות סיום תקופת השקט לפני ההנפקה, מתחילים בתי השקעות לכסות את מניית אנתרופיק. וולס פארגו פתחה כיסוי בדירוג Overweight ויעד של 150 דולר, ומורגן סטנלי בדירוג Overweight ויעד של 175 דולר.",
+   "impact": "אס-קיי הייניקס (000660) עשויה ליהנות מביקוש ארוך טווח וחוזים יציבים מהשוק הסיני.",
+   "k": 2026121499,
+   "macro": "ביקוש הזיכרון לתשתיות AI נשאר חזק גם בתוך מגבלות הייצוא והמתחים הגיאופוליטיים.",
+   "src": "TIKR.com",
+   "sum": "לפי KeyBanc, חברות הענק הסיניות מבקשות לחתום על עסקאות אספקת זיכרון עם SK Hynix לטווח של עד 2035, וסין אינה מתכוונת לוותר על הגישה לרכיבים.",
    "t": [
-    "AMZN",
-    "GOOG"
+    "000660"
    ],
-   "title": "וול סטריט נכנסת להשקעה באנתרופיק עם סיום תקופת השקט לפני ההנפקה",
+   "title": "עליבאבא, טנסנט וביטדאנס מבקשות עסקאות זיכרון עם SK Hynix עד 2035",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPM3FtTVJwTTNoeEszWlVNYVA2MUtyck05ejNUelo4UTJZbTNhYnl0TjFaSDdheV9UN25NYWswZEI2YzZCVjV2NHhyQXk0Q3lMTFdsaUZIWkowQVFwTFRRWXlIUVNoVUtfUnBzVDBuQW9EX2t5UHVtNkZER2E0WVZnSUxHZzF0a2FGMkxuVlhRZ3FiVFJrOGpVYXB3cnFYRWdkREtraktSZUNBemRzVFo3UF9mNzNUOFFRaXdrZVFGaWRUZHNMa1FNZEtoVQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQS0UycjZpUFlHVEV4NVM5NTdXNk1MZ3pOTXo5eFAzNDMya1QzaGJTTU84cDc1R1lZRDQtYndiZDlDbkZaa1l6aGFXdGltT0E0VVJ0V0FHcm5jeDVOLWZ2Rkc0ZlJXRDBRbjBrLXZfWldJLTF5UGFIS2tlLUs4SEJHZ1hkaWFzNVRtTzB2OTROMnpBTHpvVWw2T21Bb3pySEE5bDF4OWhZRnU2T1ByVTl5eE1fSV8xWk50ZElLM0hNa0hFSnJNMFdEbXZGcHpuSkxtOXpjNUFYWjI0bmNWaklzSzhrVWFMSlIxb1A5NldJeGhmWVZHR2MweVBtcUJMajFRSnhjSDYtaUg?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "14.12.2026",
    "eff": {
-    "AVGO": "+",
-    "TSM": "+",
-    "MRVL": "±"
+    "MRVL": "±",
+    "AVGO": "+"
    },
-   "impact": "ברודקום נהנית מביקוש לשבבי AI מותאמים אישית, וגם TSM ו-MRVL עשויות להיות מושפעות מהמגמה בשוק השבבים.",
-   "k": 2026121495,
-   "macro": "שוק השבבים מתחלק בין מנצחים שמרוויחים משבבים מותאמים אישית לבין חברות שנדרשות להוכיח רווחיות.",
+   "impact": "ברודקום (AVGO) נהנית מביקוש ה-AI בעוד מרוול (MRVL) מציגה תנודתיות סביב הדוח הקרוב.",
+   "k": 2026121500,
+   "macro": "שוק השבבים ממשיך להפריד בין שמות שמציגים הכנסות AI מוכחות לבין שמות שממתינים לאישוש.",
    "src": "Yahoo Finance",
-   "sum": "מניית ברודקום זינקה ב-8.72% ל-350.80 דולר בעקבות דוח רבעוני חזק וחשיפה משמעותית להכנסות מבינה מלאכותית.",
+   "sum": "מניית מרוול ירדה ב-8% לפני שהחברה צפויה להעלות את התחזית שלה, בעוד ברודקום מדווחת על קצב הכנסות AI שנתי של 125 מיליארד דולר.",
+   "t": [
+    "MRVL",
+    "AVGO"
+   ],
+   "title": "מרוול יורדת ב-8% לפני העלאת התחזית, בזמן שברודקום רוכבת על ריצת AI בקצב של 125 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPb28yVU5xYXRqbjRBRHNSbkpnUXhLUHBueGlKMVFnX2hkWnVpTGlPYTQ3Y3NybkZ5TGpFSEd0VWJVRVowMTVwRFlNeFZDbHhSNGszSW51aUtyM2pDNHNEMU1PNmZ1SFF3elMwSVBCRzBXUWFfUXUzb011bnlSZnpDNENvYjEyb2NOZ0RLRlA0cE56N05ra1B3cg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "14.12.2026",
+   "eff": {
+    "AVGO": "-",
+    "AMZN": "-"
+   },
+   "impact": "ברודקום (AVGO) ואמזון (AMZN), החשופות לביקוש ממודלי אנתרופיק, עלולות לחוש בהאטה אפשרית.",
+   "k": 2026121501,
+   "macro": "הוויכוח על קצב פיתוח ה-AI והרגולציה עשוי להשפיע על תוכניות ההוצאה של ספקי הענן.",
+   "src": "TIKR.com",
+   "sum": "המשקיע המרכזי הראשון של Anthropic קורא להשהות אימון מודלי AI, קריאה שמעוררת חשש לקצב ההשקעות בתשתיות.",
    "t": [
     "AVGO",
-    "TSM",
-    "MRVL"
+    "AMZN"
    ],
-   "title": "ברודקום מזנקת לאחר דוח רבעוני חזק וחשיפה להכנסות AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVjhQTjkyTk9xSERoMklwTXJhem9ERnRPYVgwQjlkalZ0cHR2YTZhS1N0VEFTUVFXUk90WVIwSjAyeVlxQk9iaHJUUE5kQTd2V2ZrQ2xtTmhRUWo5TDVtd3lBcFJvVlVQSkp4ZGFMWGhVS3ZpMzZyeWdBZ3RiaG9aVW1ZMHRqMjJQRHJKcWFhZmdoUEdFXzRXbllVZ0E?oc=5",
+   "title": "המשקיע המרכזי הראשון של אנתרופיק קורא להשהיית אימון מודלי AI",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdkpUZzN2UWoyQ0FUUk0wSVlOS3QyQlZya19sbU9YbW5vUzNjVk5PZ3hDYXphQnFOYnFPWjQyVDAwZmZGRjNvalJDcWY4bUNJWmN2QmVwRXBNS2xWTDMtbWNoTmI5N1hYUjZubUx3ZDd3WGUzaDI5WUNTYVNJTEZES1RtREtzMUxHM1MzRGdsTFd6amdtb0tRQUxCd1pHM09ZeVNfb2tHY2pKOUpBeFE?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "14.12.2026",
    "eff": {
-    "SNDK": "+",
-    "MU": "+"
+    "MU": "-",
+    "SNDK": "-"
    },
-   "impact": "סנדיסק ומיקרון נהנות מביטחון גדול יותר בביקוש לטווח הקרוב, אך עדיין חשופות לתנודתיות במחירי הזיכרון.",
-   "k": 2026121496,
-   "macro": "רכיבי הזיכרון הופכים לחלק מרכזי מתשתיות ה-AI, ויציבות חוזית מסמנת שינוי במודל הרווחיות בסקטור.",
+   "impact": "מיקרון (MU) וסאנדיסק (SNDK) חשופות לירידה אפשרית במחירי הזיכרון הספוט, אף שהחוזים לטווח ארוך מספקים בסיס.",
+   "k": 2026121502,
+   "macro": "מחזור הזיכרון מתפצל בין ביקוש AI חזק לבין סימני לחץ על מחירים בשוק הספוט.",
    "src": "TIKR.com",
-   "sum": "ה-CFO של סנדיסק אמר שללקוחות שמבטלים חוזים יש קנס, כלומר קיימת ערבות פיננסית. במקביל, מניית סנדיסק נסחרת ב-85.59 דולר ודי יציבה ביום האחרון.",
+   "sum": "בנק ההשקעות BofA אמר שלא יופתע אם מחירי הזיכרון הספוט ירדו ב-40% עד 50%, והעריך כי משקיעים בוחנים את המחיר הלא נכון.",
    "t": [
-    "SNDK",
-    "MU"
+    "MU",
+    "SNDK"
    ],
-   "title": "סנדיסק: לקוחות שמבטלים חוזים משלמים קנס, וה-CFO מדבר על רצפות מחירים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeU50QldZY09NbU1KbjNIUTFQUHFFSlBVU2I0STVROW50ZDZCVWdCNm1UOVg1REJaVVV1QTlwbVdlQWZNOXpiRWJHbDRUaU9vUlFzZktyRUNVQ0tqUWdzRHZsbGVaOExKVDVmc2ZXZ200Y0liRG5IVW5MZnVWVWxMMExYUDB0VHlFbDNCQnJBaldaeDFQVkluVWZXTDBjaFpKTFo0N3ZUWmZ4QmlvdTJmWWRSQTFoWHhaSjJjb21nN1hkaXFxYk1JR3JCcDVvekxscUJyblBR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "14.12.2026",
-   "eff": {
-    "ANT": "±",
-    "GOOG": "±",
-    "AMZN": "±"
-   },
-   "impact": "אנתרופיק נמצאת במרכז הדיון, וחברות כמו גוגל ואמזון שתומכות בה עשויות להיחשף לדיון רגולטורי ולסיכוני מוניטין.",
-   "k": 2026121497,
-   "macro": "דיון ציבורי ורגולטורי על בטיחות AI מתחזק ככל שהחברות מתקדמות במודלים החזקים יותר.",
-   "src": "CNBC",
-   "sum": "מנכ״ל אנתרופיק אמר כי טכנולוגיית ה-AI בלתי צפויה, וכי מנהיגי התעשייה צריכים להיות מודאגים מאוד.",
-   "t": [
-    "ANT",
-    "GOOG",
-    "AMZN"
-   ],
-   "title": "מנכ״ל אנתרופיק: טכנולוגיית ה-AI בלתי צפויה, ומנהיגי התעשייה צריכים לדאוג",
+   "title": "BofA: מחירי הזיכרון הספוט עשויים לרדת ב-40-50%",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YNk1iM0VJb2dQTXN2MFhQRlp5QTdWNDEwUFVJRS1nRWJvcU5pV1BGVkZKVWxPc1BzMTQ2WXNkUDdpS1BRWE9JZzc2YTJGVGRRMDIyZzZvY1dzSnF4YjUtYU4wemZuZVRKaWtIdVVhTXpkRVhTUV9UVNIBfkFVX3lxTE9Ic01TRUJKcWNuVXFBNzZqVmRiTkxMMlgwQndNc0tQZGVRV1NCalJraWxlT0VuMGFSN24wQnQwbWNJSE41aTVKZEdGS0JvRk0zMmxrX0tHTzdwQ3ZET2FJOTFXUE5SWnZOUjZtdFgxVTFMbXAtVTJGek9HeWxFUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaDlLOUFqSlhqZVVRYmpXc1M0T1ZCM3MyUm5NZlRZZnJFX3E0WFBOaENjUkdJMm8xWW9BU0VNamFhV05sZlVnY05wbHI2M0pFczQwR0ZLSkZFaHZoNzcyQWYwMTdJU1U5dlRpMWd2MjljZXFPSDRjRjBVaFd4OFpMLUhBcTlFajhfZkg2eEZzQTl6aXJXVy1JVHRoUkVvbGRiZFJ6WUJFWHJ0ZGpLcEdtdlVNLXEtb3FEdGxpOWZVV0ZxSFlsRW90Tg?oc=5",
    "auto": true
   }
  ]

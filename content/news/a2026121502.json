@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "14.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-"
+ },
+ "impact": "מיקרון (MU) וסאנדיסק (SNDK) חשופות לירידה אפשרית במחירי הזיכרון הספוט, אף שהחוזים לטווח ארוך מספקים בסיס.",
+ "k": 2026121502,
+ "macro": "מחזור הזיכרון מתפצל בין ביקוש AI חזק לבין סימני לחץ על מחירים בשוק הספוט.",
+ "src": "TIKR.com",
+ "sum": "בנק ההשקעות BofA אמר שלא יופתע אם מחירי הזיכרון הספוט ירדו ב-40% עד 50%, והעריך כי משקיעים בוחנים את המחיר הלא נכון.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "BofA: מחירי הזיכרון הספוט עשויים לרדת ב-40-50%",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaDlLOUFqSlhqZVVRYmpXc1M0T1ZCM3MyUm5NZlRZZnJFX3E0WFBOaENjUkdJMm8xWW9BU0VNamFhV05sZlVnY05wbHI2M0pFczQwR0ZLSkZFaHZoNzcyQWYwMTdJU1U5dlRpMWd2MjljZXFPSDRjRjBVaFd4OFpMLUhBcTlFajhfZkg2eEZzQTl6aXJXVy1JVHRoUkVvbGRiZFJ6WUJFWHJ0ZGpLcEdtdlVNLXEtb3FEdGxpOWZVV0ZxSFlsRW90Tg?oc=5",
+ "auto": true
+}
