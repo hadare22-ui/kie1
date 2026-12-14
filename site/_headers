@@ -1,0 +1,13 @@
+# Cloudflare Pages — כותרות מטמון. הדף עצמו תמיד נבדק מחדש; נתונים: 5 דקות + רענון ברקע; תמונות האפליקציה: שבוע.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/content/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+/app/*
+  Cache-Control: public, max-age=604800
