@@ -33,15 +33,16 @@ async function dispatch(env, reason, wf = 'collect-data.yml') {
   console.log(wf, 'dispatched:', reason);
   return LAST;
 }
+const NEWS_HOURS = [10, 14, 18, 22]; // שעון ישראל
 let LAST = null; // תוצאת ההפעלה האחרונה (בזיכרון של המופע; לאבחון בלבד)
 
 export default {
   async scheduled(event, env) {
     // כל שעה (דקה 23): 10 החדשות החמות
     if (event.cron === '23 * * * *') {
-      // 07:23–23:23 שעון ישראל בלבד. בלילה אין צורך — הריצה של 07:23 אוספת גם את הלילה (חוסך ~7 ריצות ביום).
+      // 14.12.2026: כל 4 שעות — 10:23, 14:23, 18:23, 22:23 שעון ישראל (חיסכון בדקות GitHub Actions). איסוף הבוקר והערב מעדכנים גם את חדשות החברות.
       const h = Number(israelNow(new Date(event.scheduledTime)).hhmm.slice(0, 2));
-      if (h < 7) { console.log('skip night news', h); return; }
+      if (!NEWS_HOURS.includes(h)) { console.log('skip news hour', h); return; }
       await dispatch(env, 'hourly news', 'news.yml');
       return;
     }
