@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "14.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "MU": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "NVDA, TSM, MU, QCOM ו-MRVL עלולות להיפגע אם הגבלות הייצוא יתעמקו ויגבילו את שרשרת האספקה.",
+ "k": 2026121511,
+ "macro": "מתיחות גיאופוליטית בין ארה״ב לסין על טכנולוגיות מתקדמות ממשיכה להוות גורם סיכון לשוק השבבים.",
+ "src": "CNBC",
+ "sum": "ASML, ספקית מרכזית לתהליכי הייצור של שבבי AI, נקלעה למחלוקת על מגבלות ייצוא לקראת פסגת ה-G20. אנבידיה עלתה ב-0.42% ביום האחרון.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "MU",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "ASML מעורבת במחלוקת על מגבלות ייצוא לקראת ה-G20",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9uR3Vvb1BjYkZxdDhzaTMxamMyNlFhT0pmUElKSnc0T2xTVFJ0d2czOVNiT0RVb19oLW16M0tBbVQyRkJ2VEM5a211NzFRc2J3TEJkMFRyWUc4a2tMdXBkNWdLdzZodnRvcjlCeWxQTdIBdEFVX3lxTE1aSXFPTzFhRHFRTUowN3ZTVHVtbDgwY0VneWsyUkh1d0w1bXVfMGNzdEJkLWI0SjhTMWZVcE9fRnRmWWhaVUtVRWVyUC1WTW1yN0Y1YWNUYXpLdmh2c2dKVlgycW56SEpmVklyZlZXZDhxUy1a?oc=5",
+ "auto": true
+}
