@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, fix_signs_obj  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IL = ZoneInfo("Asia/Jerusalem")
@@ -202,7 +202,7 @@ def main_il(a, now):
             if t not in texts and any(e.startswith(f"{t}:") for e in errs):
                 texts[t] = x
         out = {"generated": now.isoformat(timespec="minutes"), "date": now.strftime("%d.%m.%Y"), "texts": texts, "errors": errs}
-    OUT_IL.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    OUT_IL.write_text(json.dumps(fix_signs_obj(out), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"company_weekly_il: {len(texts)} written, {len(errs)} errors", errs[:5])
     return 0
 
@@ -243,7 +243,7 @@ def main_portfolio(a, now):
             if t not in texts and any(e.startswith(f"{t}:") for e in errs):
                 texts[t] = x
         out = {"generated": now.isoformat(timespec="minutes"), "date": now.strftime("%d.%m.%Y"), "texts": texts, "errors": errs}
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    OUT.write_text(json.dumps(fix_signs_obj(out), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"company_weekly: {len(texts)} written, {len(errs)} errors", errs[:5])
     return 0
 

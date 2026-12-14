@@ -778,7 +778,7 @@ def main(out="data/hotnews.json", *flags):
                         **({"irrelevant": dropped[d]} if dropped.get(d) else {})} for d in days if all_days[d]]}
     if not result["days"] or not result["days"][0]["items"] and len(result["days"]) < 3:
         print("FAIL: no news collected", fails, file=sys.stderr); return 1
-    pathlib.Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    pathlib.Path(out).write_text(json.dumps(__import__("auto_brief").fix_signs_obj(result), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print({r["date"]: len(r["items"]) for r in result["days"]}, "fails:", fails)
     return 0
 

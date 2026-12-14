@@ -418,8 +418,8 @@ def allowed_numbers(F):
     return ok
 
 
-UP = re.compile(r"(עלה|עלתה|עלו|זינק|זינקה|זינקו|טיפס|טיפסה|קפץ|קפצה|התחזק|התחזקה|הוסיף|הוסיפה|בעלייה)")
-DOWN = re.compile(r"(ירד|ירדה|ירדו|צנח|צנחה|נפל|נפלה|איבד|איבדה|נסוג|נסוגה|נחלש|נחלשה|בירידה)")
+UP = re.compile(r"(עלייה|עלה|עלתה|עלו|זינק|זינקה|זינקו|טיפס|טיפסה|קפץ|קפצה|התחזק|התחזקה|הוסיף|הוסיפה|בעלייה)")
+DOWN = re.compile(r"(ירידה|ירד|ירדה|ירדו|צנח|צנחה|נפל|נפלה|איבד|איבדה|נסוג|נסוגה|נחלש|נחלשה|בירידה)")
 
 
 def _change_signs(facts_json):
@@ -457,12 +457,78 @@ def _change_signs(facts_json):
             add(m.group(2), "-" if m.group(1) in "-−" else "+")
     return signs
 
+# ---------------------------------------------------------------- סימן אחרי המספר (bidi)
+# בעברית (RTL) המודל כותב לפעמים "1.07%-" — המסך מציג את זה כשלילי. הסימן יכול לבוא לפני או אחרי המספר.
+_RTLM = "‎‏؜⁦⁧⁨⁩‪-‮"
+_SGN = "+\\-−"
+# סימן אחרי: מספר עם % או עשרוני, סימן צמוד (אולי סימני כיווניות), ואחריו לא ספרה/אות. "5.08% + בטא" ו-"1-2%" לא נתפסים.
+_TRAIL = re.compile(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(%?)[" + _RTLM + r"]*([" + _SGN + r"])(?![\d\w])")
+# סימן לפני: לא צמוד לאות/ספרה (כך ש"ב-1.07%" — מקף של תחילית — אינו סימן)
+_LEAD = re.compile(r"(?<![\w" + _RTLM + r"])[" + _RTLM + r"]*([" + _SGN + r"])[" + _RTLM + r"]*(\d[\d,]*(?:\.\d+)?)(%?)")
+_SIGN_BEFORE = re.compile(r"(?<![\w])[" + _SGN + r"][" + _RTLM + r"]*$")
+
+
+def _trail_is_sign(m):
+    """"20%+" / "30+" = "ומעלה", לא סימן; סימן אחרי נחשב רק ל-% או לשבר עשרוני (מינוס), ולשבר עשרוני בלבד (פלוס)."""
+    pc, dec, sg = bool(m.group(2)), "." in m.group(1), m.group(3)
+    return (pc or dec) if sg != "+" else dec
+
+
+def signed_numbers(text):
+    """[(start, end, מספר, '+'/'-', 'lead'/'trail', יש_%)] — סימן לפני או אחרי המספר."""
+    out, taken = [], []
+    for m in _LEAD.finditer(text):
+        out.append((m.start(1), m.end(), m.group(2), "-" if m.group(1) in "-−" else "+", "lead", bool(m.group(3))))
+        taken.append(m.start(2))
+    for m in _TRAIL.finditer(text):
+        if m.start(1) in taken or not _trail_is_sign(m):
+            continue
+        out.append((m.start(1), m.end(), m.group(1), "-" if m.group(3) in "-−" else "+", "trail", bool(m.group(2))))
+    return sorted(out)
+
+
+def trailing_sign_errors(text):
+    return [f"סימן אחרי המספר: '{text[a:b]}'" for a, b, n, sg, kind, pc in signed_numbers(text) if kind == "trail"]
+
+
+def fix_trailing_signs(text):
+    """סימן שבא אחרי המספר עובר לפניו, בעטיפת LRM: "1.07%-" → "‎−1.07%". סימן קיים לפני המספר נשאר."""
+    if not isinstance(text, str):
+        return text
+
+    def rep(m):
+        if not _trail_is_sign(m) or _SIGN_BEFORE.search(text[max(0, m.start(1) - 6):m.start(1)]):
+            return m.group(0)
+        return f"‎{'-' if m.group(3) in '-' + chr(0x2212) else '+'}{m.group(1)}{m.group(2)}".replace("-", "−")
+    return _TRAIL.sub(rep, text)
+
+
+def fix_signs_obj(o):
+    """מנרמל רקורסיבית כל מחרוזת באובייקט JSON לפני פרסום."""
+    if isinstance(o, str):
+        return fix_trailing_signs(o)
+    if isinstance(o, list):
+        return [fix_signs_obj(x) for x in o]
+    if isinstance(o, dict):
+        return {k: fix_signs_obj(v) for k, v in o.items()}
+    return o
+
 
 def direction_errors(text, facts_json):
     """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
     "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
     signs = _change_signs(facts_json)
-    errs = []
+    errs = trailing_sign_errors(text)
+    for a, b, n, sg, kind, pc in signed_numbers(text):
+        if not pc:
+            continue
+        ds = signs.get(norm(n))
+        if ds and len(ds) == 1 and sg not in ds:
+            errs.append(f"סימן שגוי: '{text[a:b]}' — בנתונים {'חיובי' if '+' in ds else 'שלילי'}")
+        ctx = text[max(0, a - 22):a]
+        up, down = UP.findall(ctx), DOWN.findall(ctx)
+        if (up and not down and sg == "-") or (down and not up and sg == "+"):
+            errs.append(f"סתירה בין הפועל לסימן: '{(ctx + text[a:b]).strip()[-22:]}'")
     for m in re.finditer(r"(\d+(?:\.\d+)?)%", text):
         sg = signs.get(norm(m.group(1)))
         if not sg or len(sg) != 1:

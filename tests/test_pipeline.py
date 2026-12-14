@@ -2970,3 +2970,32 @@ class FredApi(unittest.TestCase):
         with mock.patch.dict(os.environ, {"FRED_API_KEY": ""}):
             self.assertEqual(fred.rows("X", "2026-01-01", get=get), [("2026-12-10", "2.1")])
             self.assertIn("fredgraph.csv", seen[-1])
+
+
+# ---- סימן אחרי המספר (bidi)
+def test_trailing_sign_detection_and_no_false_positives():
+    import auto_brief as B
+    for t in ["פלנטיר ב־1.07%- עלתה", "עלייה של 4.68%− ביום", "ירד ב־2.03%‎- בשבוע", "המדד עלה ב-0.99+ אחוזים", "ב־1.73%+ עלו"]:
+        assert B.trailing_sign_errors(t), t
+    for t in ["בשנים 2024-2025", "טווח 1-2% בשנה", "5.08% + בטא 1.50", "עולות 20%+ ב-2027", "מ-5- עד 5+", "ירד ב־1.07%", "ל-37 – כ", "ב-‎−1.07%"]:
+        assert not B.trailing_sign_errors(t), t
+
+
+def test_trailing_sign_normalization():
+    import auto_brief as B
+    assert B.fix_trailing_signs("פלנטיר ב־1.07%- ו־IBM ב־1.73%+") == "פלנטיר ב־‎−1.07% ו־IBM ב־‎+1.73%"
+    assert B.fix_trailing_signs("עלייה של 4.68%−") == "עלייה של ‎−4.68%"
+    assert B.fix_trailing_signs("2024-2025 ו-1-2% ו-5.08% + בטא") == "2024-2025 ו-1-2% ו-5.08% + בטא"
+    once = B.fix_trailing_signs("ב־1.07%-")
+    assert B.fix_trailing_signs(once) == once
+    assert B.fix_signs_obj({"a": ["x 3.5%-"]}) == {"a": ["x ‎−3.5%"]}
+
+
+def test_sign_vs_data_and_verb_contradictions():
+    import auto_brief as B
+    facts = json.dumps({"PLTR": {"w_change_pct": 1.07}, "ANT": {"d1": 4.68}})
+    assert any("סימן" in e for e in B.direction_errors("פלנטיר ב־1.07%-", facts))
+    assert any("סימן" in e for e in B.direction_errors("ירידה של ‎−4.68%", facts)) or any("סתירה" in e for e in B.direction_errors("ירידה של ‎+4.68%", facts))
+    assert any("סתירה" in e for e in B.direction_errors("עלייה של ‎−3.20%", "{}"))
+    assert any("סתירה" in e for e in B.direction_errors("המניה ירדה ב־‎+2.50%", "{}"))
+    assert not B.direction_errors("פלנטיר עלתה ב־‎+1.07%", facts)

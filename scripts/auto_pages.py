@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us  # noqa: E402
+from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us, fix_signs_obj  # noqa: E402
 import collect_research as cr  # noqa: E402
 import fred  # noqa: E402
 
@@ -511,7 +511,7 @@ def main():
                                                            ensure_ascii=False, indent=1), encoding="utf-8")
     if a.mode == "live":
         for k in changed:
-            (ROOT / f"content/site/{k}.json").write_text(json.dumps(S[k], ensure_ascii=False, indent=1), encoding="utf-8")
+            (ROOT / f"content/site/{k}.json").write_text(json.dumps(fix_signs_obj(S[k]), ensure_ascii=False, indent=1), encoding="utf-8")
         if weekly and KEY and ai_ok:
             (ROOT / "data/pages_state.json").write_text(json.dumps({"weekly": NOW.isoformat(timespec="minutes")}), encoding="utf-8")
     print(json.dumps({"weekly": weekly, "written": len(LOG["written"]), "rejected": LOG["rejected"][:6], "errors": LOG["errors"][:6]}, ensure_ascii=False))
