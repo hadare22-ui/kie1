@@ -1979,6 +1979,56 @@ class RegulationTracking(unittest.TestCase):
         res = self.cr.render({"us": [it]}, self.cfg, self.TODAY, log, [])
         self.assertEqual(res["markets"]["us"], [])
 
+    def esg_item(self, market, title, text="", agency="x", kind="press"):
+        return {"market": market, "src": "S", "agencies": [agency], "kind": kind, "url": "https://x/" + title[:12].replace(" ", "-"), "title": title,
+                "text": (title + " " + text).strip(), "pub": "2026-12-05", "fr": {}}
+
+    def test_esg_term_matching(self):
+        for mk, t in (("eu", "Commission proposes Omnibus package to simplify sustainability reporting (CSRD, CSDDD)"), ("eu", "CBAM definitive period"),
+                      ("us", "SEC statement on climate-related disclosure rules"), ("asia", "ISSB standards IFRS S2 adoption consultation"),
+                      ("il", "רשות ניירות ערך: דיווח קיימות ו-ESG לחברות ציבוריות"), ("il", "הנחיות אקלים לגופים מוסדיים")):
+            self.assertTrue(self.cr.is_esg(self.esg_item(mk, t), self.cfg), t)
+        for mk, t in (("eu", "Commission approves merger of two steel makers"), ("us", "SEC charges adviser with fraud"), ("us", "Rule on esgrima equipment")):
+            self.assertFalse(self.cr.is_esg(self.esg_item(mk, t), self.cfg), t)
+        # מונחים בעברית חלים רק על ישראל
+        self.assertFalse(self.cr.is_esg(self.esg_item("us", "קיימות"), self.cfg))
+
+    def test_esg_tagging_keeps_market_list_and_wide_without_ticker(self):
+        its = [self.esg_item("eu", "Commission simplifies CSRD reporting", "sustainability omnibus", "european-commission"),
+               self.esg_item("asia", "SFC consults on ISSB climate-related disclosure", agency="sfc-hk"),
+               self.esg_item("us", "Quarterly bulletin on bananas")]
+        res = self.cr.build(its, self.cfg, self.TODAY)
+        self.assertEqual([i.get("cat") for i in res["eu"]], ["esg"])  # נשאר ברשימת השוק, עם תג
+        self.assertEqual([i.get("cat") for i in res["asia"]], ["esg"])
+        self.assertEqual(res["us"], [])
+
+    def test_esg_ticker_mapping_and_cbam(self):
+        it = self.esg_item("eu", "CBAM extended to downstream products", "carbon border adjustment", "european-commission")
+        self.assertIn("ICL", self.mapped(it))
+        disc = self.esg_item("us", "SEC climate-related disclosure update", agency="securities-and-exchange-commission", kind="Rule")
+        self.assertTrue({"MSFT", "NVDA", "TEVA"} <= set(self.mapped(disc)))
+        self.assertNotIn("HOOD", self.mapped(disc))
+
+    def test_esg_prompt_is_appended_only_for_esg_batches(self):
+        prompts = []
+
+        def ask(payload, key):
+            prompts.append(payload["messages"][0]["content"])
+            return {"content": [{"type": "text", "text": json.dumps([{"i": 0, "relevant": True, "title_he": "דיווח קיימות", "what": "הנציבות הציעה לפשט דיווח.", "status": "הצעה",
+                                                                   "level": "כללי", "dates": [], "impact": {}}], ensure_ascii=False)}]}
+        base = self.esg_item("eu", "Commission simplifies CSRD reporting", "sustainability omnibus", "european-commission")
+        for cat in ("esg", None):
+            it = dict(base, id=self.cr.iid(base["url"] + str(cat)), map={}, topic="", status="הצעה", dates=[], **({"cat": cat} if cat else {}))
+            log = {"cached": 0, "explained": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+            with mock.patch.object(self.cr, "ask", ask), mock.patch.object(self.cr, "roles_map", return_value={}), \
+                    mock.patch("ai_schedule.run_allowed", return_value=True, create=True):
+                self.cr.explain({"eu": [it]}, {}, self.TODAY, log, "k")
+        self.assertIn('"esg": true', prompts[0]); self.assertNotIn('"esg": true', prompts[1])
+        self.assertIn("הוראה נוספת לפריטים עם esg=true", prompts[0])
+        self.assertNotIn("הוראה נוספת לפריטים עם esg=true", prompts[1])
+        row = self.cr.render({"eu": [dict(it, cat="esg", state="ok", title_he="x", what="y", level="כללי")]}, self.cfg, self.TODAY, log, [])["markets"]["eu"][0]
+        self.assertEqual(row["cat"], "esg")
+
     def test_no_key_writes_pending_items_and_exits_zero(self):
         bis = {"results": [{"title": "Additions to the Entity List", "type": "Rule", "abstract": "advanced computing integrated circuits", "publication_date": "2026-12-01",
                             "html_url": "https://www.federalregister.gov/documents/a", "agencies": [{"slug": "industry-and-security-bureau", "name": "BIS"}],

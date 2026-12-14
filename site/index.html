@@ -1041,7 +1041,7 @@ function regItem(r, t, c) {
   var ok = r.state === 'ok', tk = (r.tickers || []).filter(function (x) { return x.t === t; })[0];
   var title = ok ? esc(r.title_he) : '<span dir="ltr" style="unicode-bidi:isolate">' + esc(r.title) + '</span>';
   var dates = (r.dates || []).map(function (d) { return (REG_DK[d.k] || 'מועד') + ' ' + regFd(d.d); }).join(' · ');
-  var line = '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + title + '</a> ' + (r.kind === 'opinion' ? '<span class="pill warn">טור דעה</span>' : '<span class="pill ' + (REG_ST[r.status] || '') + '">' + esc(r.status) + '</span>') +
+  var line = '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + title + '</a> ' + (r.cat === 'esg' ? '<span class="pill pos">ESG</span> ' : '') + (r.kind === 'opinion' ? '<span class="pill warn">טור דעה</span>' : '<span class="pill ' + (REG_ST[r.status] || '') + '">' + esc(r.status) + '</span>') +
     (ok && r.level ? ' <span class="pill ' + (r.level === 'עיקרי' ? 'acc' : '') + '">' + esc(r.level) + '</span>' : '') +
     '<br><span class="note">' + esc(r.src) + ' · ' + regFd(r.pub) + (dates ? ' · ' + dates : '') + '</span>';
   if (ok && r.what) line += '<br><span class="note">' + esc(r.what) + '</span>';
@@ -1065,16 +1065,21 @@ function vRegulation() {
   var head = '<div class="hero"><div class="eyebrow">רגולציה' + (R && R.generated ? ' · עודכן ' + esc(String(R.generated).replace('T', ' ').slice(0, 16)) : '') + '</div><h1>מעקב <span class="hl">רגולציה</span> לפי שוק</h1>' +
     '<p class="lede">חקיקה, הצעות, החלטות וחקירות שמשפיעות על החברות ברשימה — ארה״ב, אירופה, ישראל ואסיה. כל פריט מקושר למקור וליחידות הנפגעות.</p></div>';
   if (!R || !R.markets) return head + '<p class="note">אין נתוני רגולציה כרגע.</p>';
-  var tabs = Object.keys(REG_MK).map(function (m) {
-    return '<a href="#regulation" data-regm="' + m + '"' + (m === REG_TAB ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + REG_MK[m] + ' (' + ((R.markets[m] || []).filter(function (r) { return r.state === 'ok'; }).length) + ')</a>';
-  }).join('');
-  var ix = regIdx(), today = new Date().toISOString().slice(0, 10), items = (R.markets[REG_TAB] || []).filter(function (r) { return r.state === 'ok'; });
-  var up = (R.upcoming || []).filter(function (u) { return u.market === REG_TAB && ix[u.id]; });
+  var esgSeen = {}, esgAll = [];
+  Object.keys(REG_MK).forEach(function (m) { (R.markets[m] || []).forEach(function (r) { if (r.state === 'ok' && r.cat === 'esg' && !esgSeen[r.id]) { esgSeen[r.id] = 1; esgAll.push(r); } }); });
+  esgAll.sort(function (a, b) { return a.pub < b.pub ? 1 : a.pub > b.pub ? -1 : 0; });
+  if (REG_TAB === 'esg' && !esgAll.length) REG_TAB = 'us';
+  var isEsg = REG_TAB === 'esg';
+  var tabOf = function (m, label, n) { return '<a href="#regulation" data-regm="' + m + '"' + (m === REG_TAB ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + label + ' (' + n + ')</a>'; };
+  var tabs = Object.keys(REG_MK).map(function (m) { return tabOf(m, REG_MK[m], (R.markets[m] || []).filter(function (r) { return r.state === 'ok'; }).length); }).join('') + (esgAll.length ? tabOf('esg', 'ESG', esgAll.length) : '');
+  var esgIntro = isEsg ? '<p class="note">רגולציית ESG היא הכללים שקובעים אילו נתונים על השפעה סביבתית, חברתית וממשלית (כמו פליטות והתנהלות תאגידית) חברות חייבות לדווח ולעמוד בהם. היא משפיעה על עלויות הציות, על הגילוי לבעלי המניות ולעיתים על הגישה לשווקים ולמימון.</p>' : '';
+  var ix = regIdx(), today = new Date().toISOString().slice(0, 10), items = isEsg ? esgAll : (R.markets[REG_TAB] || []).filter(function (r) { return r.state === 'ok'; });
+  var up = (R.upcoming || []).filter(function (u) { return ix[u.id] && (isEsg ? ix[u.id].cat === 'esg' : u.market === REG_TAB); });
   var tk = function (r) { return (r.tickers || []).map(function (x) { return '<a href="' + regTkHref(x.t) + '">' + esc(x.t) + '</a>'; }).join(' '); };
   var upT = up.length ? '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>מועדים קרובים</h2></div><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>סוג</th><th>מה</th><th>מניות</th></tr></thead><tbody>' +
     up.map(function (u) { var r = ix[u.id]; return '<tr><td class="num">' + regFd(u.date) + '</td><td>' + esc(REG_DK[u.k] || 'מועד') + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + (r.state === 'ok' ? esc(r.title_he) : '<span dir="ltr" style="unicode-bidi:isolate">' + esc(r.title) + '</span>') + '</a></td><td>' + (tk(r) || '—') + '</td></tr>'; }).join('') +
     '</tbody></table></div></section>' : '<p class="note">אין כרגע מועדים עתידיים ידועים בשוק הזה.</p>';
-  var list = items.length ? '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>פריטים אחרונים — ' + REG_MK[REG_TAB] + '</h2><span class="note">' + items.length + ' פריטים</span></div><ul class="reg-ul">' +
+  var list = items.length ? '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>פריטים אחרונים — ' + (isEsg ? 'ESG' : REG_MK[REG_TAB]) + '</h2><span class="note">' + items.length + ' פריטים</span></div><ul class="reg-ul">' +
     items.map(function (r) {
       var line = regItem(r, null, null).replace(/<\/li>$/, '');
       var tag = (r.tickers || []).length ? '<br><span class="note">מניות: ' + tk(r) + '</span>' : (r.state === 'ok' ? '<br><span class="note">רקע כלל-שוקי</span>' : '');
@@ -1082,8 +1087,8 @@ function vRegulation() {
       return line + imp + tag + '</li>';
     }).join('') + '</ul></section>' : '<p class="note">לא נמצאו פריטים בשוק הזה בתקופה האחרונה.</p>';
   var pend = items.filter(function (r) { return r.state !== 'ok'; }).length;
-  return head + '<div class="links" style="margin:8px 0 16px">' + tabs + '</div>' + upT + list +
-    '<p class="note">מקורות: Federal Register, SEC, משרד המשפטים האמריקאי, הנציבות האירופית ואתרי חדשות כלכליים.</p>';
+  return head + '<div class="links" style="margin:8px 0 16px">' + tabs + '</div>' + esgIntro + upT + list +
+    '<p class="note">מקורות: Federal Register, SEC, משרד המשפטים האמריקאי, הנציבות האירופית, רשות ני״ע של הונג קונג ואתרי חדשות כלכליים.</p>';
 }
 document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-regm]') : null; if (!f) return; e.preventDefault(); REG_TAB = f.getAttribute('data-regm'); route(); });
 function vCompany(t) {
