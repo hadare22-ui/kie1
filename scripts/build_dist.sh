@@ -7,6 +7,7 @@ rm -rf dist && mkdir -p dist
 cp site/index.html dist/index.html
 cp site/manifest.webmanifest site/sw.js dist/
 cp -r site/app dist/app
+cp site/og.png dist/og.png
 cp -r content dist/content
 cp -r data dist/data
 find dist -name .gitkeep -delete
