@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "15.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) חשופה לסיכון ההכנסות מהשוק הסיני; ספקים ושותפים בשרשרת האספקה כמו טי-אס-אם-סי (TSM), CoreWeave (CRWV) ונביוס (NBIS) עשויים להיות מושפעים מהשינוי בביקוש לשבבים.",
+ "k": 2026121564,
+ "macro": "המתח הרגולטורי בין ארה״ב לסין והדיון סביב מגבלות הייצוא ממשיכים להשפיע על שרשראות האספקה של שבבי AI.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווחים, אנבידיה השעתה משלוחי שבבי AI שאושרו על ידי ארה״ב לסין, בעקבות בדיקה רגולטורית. מניית אנבידיה (NVDA) נסחרה ב-123.62 דולר לאחר ירידה של 3.07%.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה השעתה משלוחי שבבי AI שאושרו בארה״ב לסין",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQemNhZDZQS2ZXT2dxMV9pWWo2X1pVS1EwVkxHdXJqY0xCVjJ4V21xNTFqcXJZblJ2MWFWNmxiLUFGTUY0SDdxbFYzOGVaenNJWVFES1llSFVRUVBZMW0tblhGcktTa3pWS3lJZWd4VzhoOGw5N2NWeTlnTXQwX2ZPS3NEVWhiWi15S1pjb0txeWdqaGd0UmdacHVoc29fMjJXQWJ5MzVB?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-15T10:24+02:00",
+  "generated": "2026-12-15T14:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2910,
+    "input_tokens": 3004,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4105,
+    "output_tokens": 4492,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 924,
+    "input_tokens": 2905,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 949,
+    "output_tokens": 4210,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,7 +36,23 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 722,
+    "input_tokens": 1619,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2411,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 693,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
@@ -52,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23326,
+    "input_tokens": 22965,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2135,
+    "output_tokens": 2473,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,9 +85,9 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items_collected": 328,
-  "items": 296,
+  "rejected": 0,
+  "items_collected": 331,
+  "items": 295,
   "model_turn": true,
   "il_items": {
    "LUMI": 4,
@@ -79,7 +95,7 @@
    "DSCT": 2,
    "MZTF": 6,
    "FIBI": 3,
-   "HARL": 2,
+   "HARL": 3,
    "PHOE": 2,
    "CLIS": 4,
    "MGDL": 6,
@@ -92,36 +108,55 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 1,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "אנרגיה",
    "d": "15.12.2026",
    "eff": {
-    "SKHY": "±",
-    "MU": "±"
+    "BE": "+",
+    "CEG": "+"
    },
-   "impact": "אס-קיי הייניקס (SKHY) ישירות, ומיקרון (MU) כמתחרה בשוק הזיכרון.",
-   "k": 2026121556,
-   "macro": "הרחבת קיבולת ייצור הזיכרון נמשכת בזמן שהשוק מתמודד עם שאלות על ביקוש ותמחור.",
-   "src": "Reuters",
-   "sum": "לפי דיווח של ניקיי, אס-קיי הייניקס מתכננת להקים מתקן לייצור מוליכים למחצה ביפן. הדיווח מופיע כחלק מתמונה רחבה של הרחבת הייצור בתחום הזיכרון.",
+   "impact": "בלום אנרג׳י (BE) נהנית מהביקוש לאספקת חשמל למרכזי נתונים של בינה מלאכותית.",
+   "k": 2026121562,
+   "macro": "הביקוש הגובר למרכזי נתונים מחזק את הדרישה לפתרונות כוח חדשים ומגביר את חשיבות תשתית האנרגיה לתעשיית ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית בלום אנרג׳י (BE) זוכה לתשומת לב מוסדית חדשה ככל שנושא כוח לחוות שרתים של בינה מלאכותית מתחזק. המניה נסחרה ב-176.65 דולר ועלתה ב-0.40% ביום המסחר האחרון.",
    "t": [
-    "SKHY",
-    "MU"
+    "BE",
+    "CEG"
    ],
-   "title": "אס-קיי הייניקס תקים מתקן מוליכים למחצה ביפן",
+   "title": "בלום אנרג׳י מושכת תשומת לב מוסדית חדשה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUTJTckU4RUNfODhxWS1oVFpWS0ttd29UZGNSU2pjQmM2MzlLdEgzcmExQm9uZ01fVjVSby1iTWhzcmhvVlhtX0h0UmlfWGJUaXRuOEEzYVp1d3NxLXdENFFma1hpRVdkSWQwZlpSUEd4UUtGcDZtb0FsS3BVZDI0NjBGb2s4SnZVQ1czYkh3WFpOc283dU91R0hVUTJaUTJkTHJkbQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "15.12.2026",
+   "eff": {
+    "ONDS": "±"
+   },
+   "impact": "אונדס (ONDS) עשויה להיות מושפעת מהביקוש הגובר לפתרונות נגד רחפנים בצבא ארה״ב.",
+   "k": 2026121563,
+   "macro": "הדגש על מערכות נגד רחפנים והרובוטיקה בשדה הקרב מחזק את הביקוש לטכנולוגיות הגנה בישראל ובארה״ב.",
+   "src": "The Jerusalem Post",
+   "sum": "חברה ישראלית לביטחון מתקדם זכתה בחוזה של 200 מיליון דולר עם הצבא האמריקאי למערכות נגד רחפנים. בתיק קיימת חשיפה לתחום רחפנים ונגד-רחפנים דרך אונדס (ONDS), שנסחרה ב-3.72 דולר לאחר ירידה של 7.00%.",
+   "t": [
+    "ONDS"
+   ],
+   "title": "חברת הגנה ישראלית זוכה בחוזה של 200 מיליון דולר עם הצבא האמריקאי",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAyOWxfS2FabTRpblJPVm1MVjVxZVVxM2hmcFJMblNFRXVwbHhaZ2F2UVdmdWwxRS1QU2xSbDF1c3VWeWgxZTcwYmUybkxNU1ZhNkZXNWlsV2xLQmNlcDExWjhmUQ?oc=5",
    "auto": true
   },
   {
@@ -129,98 +164,68 @@
    "d": "15.12.2026",
    "eff": {
     "NVDA": "-",
-    "AMZN": "+"
+    "TSM": "±",
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "אנבידיה (NVDA) עשויה לשלם מחיר במחזור המזומנים או בתנאי ההתקשרות, ואמזון (AMZN) נהנית מתנאים נוחים יותר.",
-   "k": 2026121557,
-   "macro": "תנאי המימון של ספקי ה-AI נבחנים כחלק מהשאלה כמה מההוצאות על תשתיות יתממשו.",
-   "src": "Reuters",
-   "sum": "לפי דיווח של פייננשל טיימס, אנבידיה מציעה לאמזון תנאי תשלום של עד שנה עבור שבבי AI. מנגנון כזה מעיד על לחץ תחרותי או על ביקוש שמחייב מימון.",
+   "impact": "אנבידיה (NVDA) חשופה לסיכון ההכנסות מהשוק הסיני; ספקים ושותפים בשרשרת האספקה כמו טי-אס-אם-סי (TSM), CoreWeave (CRWV) ונביוס (NBIS) עשויים להיות מושפעים מהשינוי בביקוש לשבבים.",
+   "k": 2026121564,
+   "macro": "המתח הרגולטורי בין ארה״ב לסין והדיון סביב מגבלות הייצוא ממשיכים להשפיע על שרשראות האספקה של שבבי AI.",
+   "src": "Yahoo Finance",
+   "sum": "על פי דיווחים, אנבידיה השעתה משלוחי שבבי AI שאושרו על ידי ארה״ב לסין, בעקבות בדיקה רגולטורית. מניית אנבידיה (NVDA) נסחרה ב-123.62 דולר לאחר ירידה של 3.07%.",
    "t": [
     "NVDA",
-    "AMZN"
+    "TSM",
+    "CRWV",
+    "NBIS"
    ],
-   "title": "אנבידיה מציעה לאמזון עד שנה לשלם עבור שבבי בינה מלאכותית",
+   "title": "אנבידיה השעתה משלוחי שבבי AI שאושרו בארה״ב לסין",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZWFmMmVRSFFHQVhoWVdwenplb2xZZUN0ZHdOcXZXbkxEWEdValdnQzBIZW41M1IzcnlTejk4STRHQWFHX2daZ09rNGFnNmVTcnZXRE0xdVpxV014WnZCekg0S2s5dzVlS2F5NS1EdUVVNnAtVmNnakhZSjZaN1ZRUEFtemJIYS1ZLVlSdnVBMC00RmhYUWRtN1ZqNDBXX3ZnUVo2QVZfXzBoNTR3OEN3cG9UNA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQemNhZDZQS2ZXT2dxMV9pWWo2X1pVS1EwVkxHdXJqY0xCVjJ4V21xNTFqcXJZblJ2MWFWNmxiLUFGTUY0SDdxbFYzOGVaenNJWVFES1llSFVRUVBZMW0tblhGcktTa3pWS3lJZWd4VzhoOGw5N2NWeTlnTXQwX2ZPS3NEVWhiWi15S1pjb0txeWdqaGd0UmdacHVoc29fMjJXQWJ5MzVB?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "זיכרון",
    "d": "15.12.2026",
    "eff": {
-    "AMZN": "+"
+    "MU": "-",
+    "SNDK": "-",
+    "SKHY": "-"
    },
-   "impact": "אמזון (AMZN) מושפעת כשותפה בתשתית הענן וכמשקיעה באנתרופיק.",
-   "k": 2026121558,
-   "macro": "ההתחייבויות לתשתיות ענן ל-AI ממשיכות לגדול, ועימן שאלת היקף ההוצאות ההוניות בענף.",
+   "impact": "מיקרון (MU), סאנדיסק (SNDK) ואס-קיי הייניקס (SKHY) חשופות למחזור המחירים בשוק הזיכרון.",
+   "k": 2026121565,
+   "macro": "שוק הזיכרון מאופיין בתנודתיות מחירים; ציפיות לעודף היצע בטווח הבינוני מגבילות את ההערכה לשיפור רווחיות.",
    "src": "Reuters",
-   "sum": "לפי רויטרס, אנתרופיק חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה. העסקה מצטרפת להתחייבויות תשתית נוספות של החברה.",
+   "sum": "על פי דיווח של רויטרס, מחירי שבבי הזיכרון צפויים לרדת החל משנת 2028, כאשר ההיצע צפוי לעלות על הביקוש. מניית מיקרון (MU) נסחרה ב-739.65 דולר לאחר ירידה של 2.26%.",
    "t": [
-    "AMZN"
+    "MU",
+    "SNDK",
+    "SKHY"
    ],
-   "title": "אנתרופיק חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdldvVlo0WDlINFNmZWc1bzhXSmlNUndCNW9DNFEwTC1mU2phd2wtMkR4cE9Ba2JRYUZZWE43UmdCMGRDSGw0dmx1TEJCY1pfaUNrTThjVGpydDBHVGplemtqSmVITXNLTm0yMnp2anM3SVp5U19YTzBKdmpQa2tSc0R0TEtzWFNRa25fTFJnOFZkaXdabGpXQ2Y1ODRNa2VnMlJIWm85aXlBaFgtb2hiejgxNmpQSFdpQm9UUXE1YUp3Y21BRTBnRkF0NDk1UQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון (AMZN) מושפעת בעקיפין כחלק מאקוסיסטם הענן והמשקיעה באנתרופיק.",
-   "k": 2026121559,
-   "macro": "הביקוש למרכזי נתונים לאימון והפעלת מודלים ממשיך להיות הנושא המרכזי בענף התשתיות.",
-   "src": "Investing.com",
-   "sum": "לפי Investing.com, Macquarie Tech חתמה על חוזה בשווי 709 מיליון דולר למרכז נתונים עם Anthropic. העסקה מחזקת את הביקוש לקיבולת מרכזי נתונים מתמחים.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "Macquarie Tech חתמה על חוזה בשווי 709 מיליון דולר למרכז נתונים עם Anthropic",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXV0a2lKa0VrVmFQYlYxQ2xNZ0NyVi1kb0VoU1pJZ3hMZmRvTm1rQ01VYzFzMWVLX0tPVUQ2ME5JRXlYRzBrV0pWUWdqSXBHdVpSSFB2c0pKbUhRb3Z6SjduSEZMUXpCdEx6M3p5Nm5UVnYybDF2YVhCMHNhTVRfeUZiWm5peU9iajU2QjlINkFMOE9ZLUZ3RXJ3dmdvem9pZ2NvTDdTZF9rMFVIclVhODl2RF9IYVkwSS05WEtB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "15.12.2026",
-   "eff": {
-    "PLTR": "+"
-   },
-   "impact": "פלנטיר (PLTR) ישירות, בהקשר של הזמנות ביטחוניות ותוכנות AI.",
-   "k": 2026121560,
-   "macro": "הוצאות ביטחוניות על בינה מלאכותית מהוות מנוע צמיחה חלופי לשוק הפרטי.",
-   "src": "Yahoo Finance",
-   "sum": "לפי Yahoo Finance, פלנטיר זכתה באתגר פרס של הפנטגון הקשור לבינה מלאכותית לצי רחפנים. הזכייה מדגישה את המעורבות של החברה בפרויקטים ביטחוניים.",
-   "t": [
-    "PLTR"
-   ],
-   "title": "פלנטיר טכנולוגיות זכתה באתגר הפרס של הפנטגון לבינה מלאכותית לצי הרחפנים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOazdDaHp6QkZWem9mLWZURVdUbUZaYXdQeWQ1cVBXM2x0OFh2UHZSTTlDR3JlZldKOVJyb1d0ajIzcUk5SkdzTy1UXzJac3Fic3U1WW9ONlRzamFBS1FVeFFOSnJ3dHQyaXZyWFdiN1hhUnNIOHVMT2ROdE5wMmhEcklUM2lfdEx5VXFqY3FCRXVfajVWa2hVTWhzX2c2cktZY0ZLd08zYw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "NBIS": "±",
-    "CRWV": "±"
-   },
-   "impact": "נביוס (NBIS) ישירות, ובעקיפין מניות ניאו-הענן האחרות בתיק כמו CoreWeave (CRWV).",
-   "k": 2026121561,
-   "macro": "מניות הניאו-ענן מתמודדות עם שאלות מימון וביקוש, וכך גם הפער בין הציפיות לביצועים.",
-   "src": "CNBC",
-   "sum": "לפי CNBC, אנקור קרופורד מאלג״ר צופה שנביוס תשרוד, אך שהדרך תהיה תנודתית. ההערכה מגיעה על רקע ירידות חדות במניות הניאו-ענן.",
-   "t": [
-    "NBIS",
-    "CRWV"
-   ],
-   "title": "בסופו של דבר נביוס תשרוד, אך הדרך תהיה תנודתית, אומר אנקור קרופורד מאלג״ר",
+   "title": "מחירי שבבי הזיכרון צפויים לרדת החל משנת 2028",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaWEzdUUyUWt5SDB6QTdybUNlRWl5eFNGVU5TYkxXRTMzdlotUTdiOEFzVnpuQ1hZTVkwS3hnMjZjYVJPUGF5Nm5NZnNiTjRKYWJYellVWnhjbFJIQXdVTTBBUjZTQXdNTG0xUzNodlRnQXExdC1iOTEzTjFsYm9FaVRka0t5ekJzRTNmWGVZdGVvRFFLejliRHlyVWhDbnh5cE5NNG10WElROXkxYmhwVTl6b29RcGN5NVd2S0wtVGVVVTZRdEV1a2MzZTZlZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMExJOE55VEhzNkNYVFpPekJaaDd3SlVvSFNJekl4ZXZsN1BRd3RLUW5uYklEd3gyemJ0anJjSWRJbkV0WkdsWDltTEw3NzdzdTk2Z1JFX3VPaDNJVy1mazJDRG5WTDNGRW5meFdlNWNNMnkzaGN2bWZzMXEwZ1pBS09BRFQxMDVWWmc5NHAtMzlVRTRiS05JMGdEdWFNeTZ6MTlmV3VR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "15.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "MSFT": "±"
+   },
+   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) עשויות להיות מושפעות אם יוקם מסלול ציבורי למחשוב מתקדם שיצמצם את חלקן בשוק.",
+   "k": 2026121566,
+   "macro": "הדיון הציבורי על ממשל ושליטה במחשוב AI מתרחב ועשוי להשפיע על מדיניות ההשקעות בתשתיות.",
+   "src": "TIKR.com",
+   "sum": "נשיא מיקרוסופט ברד סמית העלה רעיון להעביר מחשוב AI מתקדם ל״מעבדה לאומית״ במקום לספקי ענן מסחריים כמו מיקרוסופט או AWS. מניית אמזון (AMZN) נסחרה ב-253.28 דולר לאחר עלייה של 0.35%.",
+   "t": [
+    "AMZN",
+    "MSFT"
+   ],
+   "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdlM5RnBHYjBycmVIbkhkbVBSZDBGeDNsV3Z3c2NsczJDSkJpVzhSXzV5U0tFVFE3WllfTzJ6WTBhNnUzZFBWTWRfenpydDJoUUhyb2toNmViMjItUUZrTXl0RFZfd1d6bTZtZ1B1SXpUOFZoZ2lpc1FqN2RvWG5vMjF2MjJrQzdfSHphUzBqWQ?oc=5",
    "auto": true
   }
  ]

@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "15.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "MSFT": "±"
+ },
+ "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) עשויות להיות מושפעות אם יוקם מסלול ציבורי למחשוב מתקדם שיצמצם את חלקן בשוק.",
+ "k": 2026121566,
+ "macro": "הדיון הציבורי על ממשל ושליטה במחשוב AI מתרחב ועשוי להשפיע על מדיניות ההשקעות בתשתיות.",
+ "src": "TIKR.com",
+ "sum": "נשיא מיקרוסופט ברד סמית העלה רעיון להעביר מחשוב AI מתקדם ל״מעבדה לאומית״ במקום לספקי ענן מסחריים כמו מיקרוסופט או AWS. מניית אמזון (AMZN) נסחרה ב-253.28 דולר לאחר עלייה של 0.35%.",
+ "t": [
+  "AMZN",
+  "MSFT"
+ ],
+ "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdlM5RnBHYjBycmVIbkhkbVBSZDBGeDNsV3Z3c2NsczJDSkJpVzhSXzV5U0tFVFE3WllfTzJ6WTBhNnUzZFBWTWRfenpydDJoUUhyb2toNmViMjItUUZrTXl0RFZfd1d6bTZtZ1B1SXpUOFZoZ2lpc1FqN2RvWG5vMjF2MjJrQzdfSHphUzBqWQ?oc=5",
+ "auto": true
+}
