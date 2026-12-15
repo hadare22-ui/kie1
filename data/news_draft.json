@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-15T17:51+02:00",
+  "generated": "2026-12-15T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2709,
+    "input_tokens": 2783,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3757,
+    "output_tokens": 3601,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,94 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2796,
+    "input_tokens": 24674,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3530,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2926,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4149,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2926,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4086,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3235,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4789,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1653,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2191,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24094,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2051,
+    "output_tokens": 2288,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -118,11 +38,11 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 344,
-  "items": 299,
+  "items_collected": 349,
+  "items": 301,
   "model_turn": true,
   "il_items": {
-   "LUMI": 4,
+   "LUMI": 0,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
@@ -142,7 +62,7 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -152,135 +72,133 @@
  },
  "main": [
   {
+   "cat": "זיכרון",
+   "d": "15.12.2026",
+   "eff": {
+    "MU": "±",
+    "GOOG": "±"
+   },
+   "impact": "מיקרון וגוגל (GOOG) עשויות להיות מושפעות מהתחרות על חוזי הזיכרון ארוכי הטווח.",
+   "k": 2026121573,
+   "macro": "הביקוש לזיכרון ארוך טווח מצביע על חשיבות שוק ה-HBM וה-DRAM בהמשך מחזור ה-AI.",
+   "src": "TIKR.com",
+   "sum": "לפי פוסט של משקיעים, גוגל מבקשת עסקאות זיכרון לטווח של עד 2035, והחוזים של מיקרון ל-2031 אולי אינם הארוכים ביותר בשוק. המניה לא נמצאת בין המניות שנסחרו ביום האחרון באופן מיוחד.",
+   "t": [
+    "MU",
+    "GOOG"
+   ],
+   "title": "גוגל מבקשת עסקאות זיכרון עד 2035",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOeEhVNjhYR1lNZ2tLVUZZWWYzV0w3RGRvMGt2QjZYQWxfWTQ5YkEwbzdvTFlhcnI2NVJGdVdFUi1ud2lybEZTY09tdHQ4ZllRUU5tM3BxbWNUQlNJVkJzY2FnajhrRlRoWUlJRjBWdXhnalduYThta0lZTXhNQnh2Nm9VR0VsM0I4TGpuR2VUcmM2em9yTUI2YjN2UG9WMzVrZ2lTNWhJVXJJOHFnV1F3NG92WUdZdHFkbTF6SV9uTkdyYVFUX1MtS01LX1E5TnhBRUtVTlN3VVJXaTZONVNvcTA1VzdSajlHUlFTZW9jcUxCY3ByWjhLcWx3UXoyWVhIX0l0bU1n?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "15.12.2026",
+   "eff": {
+    "SKHY": "+",
+    "MU": "±"
+   },
+   "impact": "אס-קיי הייניקס (SKHY) ומיקרון (MU) עשויות להפיק תועלת מביקוש סיני ארוך טווח לזיכרון, ככל שהוא יתממש.",
+   "k": 2026121574,
+   "macro": "הביקוש הסיני לזיכרון ממשיך להתמודד עם מגבלות הייצוא האמריקאיות.",
+   "src": "TIKR.com",
+   "sum": "לפי KeyBanc, חברות הענק הסיניות מבקשות עסקאות זיכרון עם SK Hynix לטווח של עד 2035, וסין אינה מתכוונת לוותר על הנושא.",
+   "t": [
+    "SKHY",
+    "MU"
+   ],
+   "title": "עליבאבא, טנסנט וביטדאנס מבקשות עסקאות זיכרון עם אס-קיי הייניקס עד 2035",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWnZicHZHbjkzT1pxQVB6VS1WZjRydm4yeTF0bDRYOXFOYlZUYnRoZDdsdjVNZzc3cU5mcWFhS0ZaZkJCMkxIV1VSRXhzM2VVNHIwNHVWX0NHV2NNVHVxODBQMUJSdjNDUm5HcEJHRmdfSDZZdm9paGFqZTd4cXNUUnUtRzI0OHJ4Wl85bFJ0bWVWLUJpLU4xTjVwSTU1eGlUVkZrYmdtYTV3VVJNTWJZbjg4elc3alZJdEstZ3M2MWM0MmVnckg4bE1YaW4wRy1mXzFHZ3NmNEhlTkFhTU5MMm9zbw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "15.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "±"
+   },
+   "impact": "אנבידיה (NVDA) נמצאת בלחץ כפול — רגולטורי ותפעולי — ומשפיעה על שרשרת השבבים בתיק, כולל ברודקום וטייוואן סמיקונדקטור (TSM).",
+   "k": 2026121575,
+   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה לעצב את שוק השבבים.",
+   "src": "YNET",
+   "sum": "לאנבידיה מיוחס כתב אישום חדש בפרשת הברחת שבבים, והדוח הרבעוני שלה מעוכב. המניה נסחרה ב-123.62 דולר לאחר ירידה של 3.07% ביום המסחר הקודם.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM"
+   ],
+   "title": "הלחץ על אנבידיה מחריף: כתב אישום חדש בפרשת הברחת השבבים ודוח רבעוני מעוכב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8wZ2lnYVdSMXNTLWNrcVNlZHlrSGFJVEE0WWVSaGM0azhjRmR1a0M1Qk5NR3R3Qks4T09MUVhtZXZNTS00V1hrR0p4X19fdjQ5SG81UE9ydjlTQVRpQUJTU0NFYnBUeUdvNFE3aGEwd2d1Y2J2VFBpaWw2NTM?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "15.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AMZN": "+"
+   },
+   "impact": "אנבידיה (NVDA) ואמזון (AMZN) קשורות לעסקה; תנאי תשלום מתארכים עשויים להשפיע על תזרים המזומנים של אנבידיה.",
+   "k": 2026121576,
+   "macro": "תנאי המימון בשוק תשתיות ה-AI הופכים לגורם מרכזי בתמחור.",
+   "src": "ביזפורטל",
+   "sum": "לפי הדיווח, אנבידיה העניקה לאמזון מועד תשלום של עד שנה עבור שבבי בינה מלאכותית. המניה של אמזון נסחרה ב-253.28 דולר.",
+   "t": [
+    "NVDA",
+    "AMZN"
+   ],
+   "title": "אנבידיה נתנה לאמזון עד שנה לשלם על שבבי AI",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ONC1HVERVLTkxOHNaU25YNGQwQTUwOVVmTGdVQ2ZUUFlOd0toNHZxZTFyUmhCck4zdmRRZXJEa0NkUVhpSWJnLWcyTUI3Y1o3Mmd3dWZYejViNUJVWkVvYl9LZFNKbTYzc3h1dg?oc=5",
+   "auto": true
+  },
+  {
    "cat": "תוכנה",
    "d": "15.12.2026",
    "eff": {
-    "MSFT": "+"
+    "MSFT": "±",
+    "GOOG": "±",
+    "ANT": "±"
    },
-   "impact": "מיקרוסופט עצמה, והמשך הדיון על הכנסות הענן וה-AI שלה.",
-   "k": 2026121567,
-   "macro": "הדיון במניות הענקיות של ה-AI נמשך לאור דאגות מהוצאות ההון של הענקיות בתחום.",
-   "src": "Investing.com",
-   "sum": "הבנק הוסיף את מיקרוסופט לרשימת המיקוד שלו ודחה חששות מגל מכירות במניה. המניה נסגרה אתמול ב-428.19 דולר, ירידה של 2.66%.",
+   "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) מתחרות ישירות בתחום הסוכנים החכמים; אנתרופיק (ANT) נמצאת בלב אותו מירוץ.",
+   "k": 2026121577,
+   "macro": "מירוץ הסוכנים החכמים מעצב מחדש את תחרות תוכנות הבינה המלאכותית.",
+   "src": "CNBC",
+   "sum": "OpenAI השיקה את כלי Skydive, המאפשר למשתמשים לשלוט במחשב באמצעות שיחה עם מערכת בינה מלאכותית. אנתרופיק נסחרת ב-123.21 דולר.",
    "t": [
-    "MSFT"
+    "MSFT",
+    "GOOG",
+    "ANT"
    ],
-   "title": "ג׳י פי מורגן צ׳ייס מוסיף את מיקרוסופט לרשימת המיקוד",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lbEVDTXFyV1U1dUc0RjRQZGNGdkpLV01Zdzg3NlBNU1Zua25yWTlpVXpaVklzSUdxQnZvZWwyemtKSkJHbHkxaXlFSVRQWGc5OE5YUmF5S2w2Vk4yTnNXRmQ5Y21PazRuaE84a2EyU0g?oc=5",
+   "title": "OpenAI משיקה את כלי הבינה המלאכותית ״Skydive״ המאפשר שליטה במחשב בשיחה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcGdrZGtRRjRrckRjYzdwdUF5SlNNMlF1ZWNMWHRLclpnUkZuQ3FIcG5FWGxMajk3dzJERms3MHB5VHdKY1ltZzR2X19SNjZsYWFGWXRDMGdnSmk2QnljM2VEM3Rxa1ZFOGlSQ19PZDllbmlmYi1LNWN3UGxsZF92bXNpN1dkV2h3VXlMVGVTYlFwMjZXcmVBanY1U0ZkLTFEWGhxZFJrQUVLVUJVdWpsai1zci1vcUhOY0p4SG5YTl9VWHZfeHc?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "מאקרו",
    "d": "15.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "±"
+    "TSM": "±",
+    "NVDA": "±"
    },
-   "impact": "אנבידיה וברודקום, שתיהן חשופות לביקוש שבבי ה-AI והתחרות ביניהן.",
-   "k": 2026121568,
-   "macro": "מניות השבבים נסחרות בתנודתיות לאור שאלות על קצב הביקוש ל-AI.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על ברודקום לחצו על מניית אנבידיה, שנסגרה אתמול ב-123.62 דולר, ירידה של 3.07%. ברודקום נסחרה ב-348.12 דולר, ירידה של 0.76%.",
+   "impact": "טייוואן סמיקונדקטור (TSM) ואנבידיה (NVDA) רגישות לכל שינוי במדיניות הסחר והייצוא בין ארה״ב לסין.",
+   "k": 2026121578,
+   "macro": "הסכמי הסחר בין שתי המעצמות עשויים להגדיר את תנאי הייצוא לשבבים בשנה הבאה.",
+   "src": "Reuters",
+   "sum": "לקראת פסגת G20, ארה״ב וסין נכנסות לשלב רגיש, כאשר הפסקת הסחר הקיימת מתקרבת למועד סיום. טייוואן סמיקונדקטור נסחרה ב-323.20 דולר לאחר ירידה של 2.35%.",
    "t": [
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "ברודקום הוסיפה עוד סבל למשקיעי אנבידיה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZXdQWGFBZnYyN0dqWTBreVVscWp5T2M5S0FQNndSdncyUkZvb0tGWk1GZ2xuQ25xeDlyakl0T2drVDY4RkFvZjh1RW9lY2YyYzdfNi1CTzNtUldnMWc4VWozdEJaMVZvRGdiV0tNanNoMGFtN2s2NUFPNlA0d1dmYlVZMUZHSjgxb043bU53SVBlOXN4RzlDMXFlaFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "15.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "MU": "±",
-    "SKHY": "±",
-    "NBIS": "±",
-    "CRWV": "±"
-   },
-   "impact": "אנבידיה ישירות, וגם ספקי הזיכרון והיציקה שמעורבים בשרשרת האספקה לשבבי ה-AI.",
-   "k": 2026121569,
-   "macro": "מדיניות הייצוא בין ארה״ב לסין ממשיכה לעצב את שוק השבבים.",
-   "src": "TechCrunch",
-   "sum": "לפי דיווחים, אנבידיה השהתה משלוחי שבבי AI לסין, לאחר שאושרו בארה״ב. מניית אנבידיה ירדה 3.07% אתמול ל-123.62 דולר.",
-   "t": [
-    "NVDA",
     "TSM",
-    "MU",
-    "SKHY",
-    "NBIS",
-    "CRWV"
+    "NVDA"
    ],
-   "title": "אנבידיה מושהית לפי הדיווחים את משלוחי שבבי הבינה המלאכותית לסין",
+   "title": "טראמפ וצ׳ינפינג במרכז הבמה בפסגת G20, כשהפסקת הסחר מתקרבת לסיום",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQkJrNlBvYnY0RElzZDF3RFdtQ0hjS1o3THlPRVEwcE9seDJLWHBLbFBDLU9QeWRlbUh6RFctLTNjRHdSb3JJOWEwUC1ZdTVDc29kTlFYQUJpQnU5UG84NHY4bXVkbzFtN2doUG9qWkRsQWR1a01qWE4wZFVNcUdQODlnaE5xTnFMSEE1R012WQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "15.12.2026",
-   "eff": {
-    "MU": "-",
-    "SKHY": "-",
-    "SNDK": "-"
-   },
-   "impact": "מיקרון ו-SK Hynix, שרווחיהן תלויים במחירי הזיכרון.",
-   "k": 2026121570,
-   "macro": "מחזור הזיכרון ממשיך להיות גורם מרכזי בהערכות הרווחיות של תעשיית השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "לפי תחזית Omdia, מחירי ה-DRAM עשויים לרדת החל מ-2028, בעוד סמסונג ו-SK Hynix רואות מחסור היצע ממושך יותר. מניית מיקרון נסחרה אתמול ב-739.65 דולר, ירידה של 2.26%.",
-   "t": [
-    "MU",
-    "SKHY",
-    "SNDK"
-   ],
-   "title": "מחירי DRAM עשויים לרדת החל מ-2028, לפי תחזית Omdia",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbmQ3WmRBSktNMnNVMC1scXlLNklQUFVHQW9QUEdWc083UTZQSjRoMXJTd0J1WjNzZUhaZDJLbHpNeEcwSzJuUHZoeUxDa0hrSzBZOEZNVXBkc0s3alFXOEtIQnE2SkxTWmdiQzZKSk9ZLVBHenNNRjR0aGNiNlVFcW40MXpybUI4enBxUWtQVGVtUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "15.12.2026",
-   "eff": {
-    "MU": "±"
-   },
-   "impact": "מיקרון עצמה, ומשקיעים בזיכרון שעוקבים אחרי ציפיות הרווח.",
-   "k": 2026121571,
-   "macro": "תנודתיות גבוהה מאפיינת את מניות הזיכרון בתקופה זו.",
-   "src": "פאנדר",
-   "sum": "מיקרון חוותה תנודתיות חדה, עם צניחה של 56% ולאחריה זינוק של 43%. המניה נסחרה אתמול ב-739.65 דולר.",
-   "t": [
-    "MU"
-   ],
-   "title": "מיקרון נפלה ב-56% ואז זינקה ב-43%. האם רווח למניה גבוה פי שמונה יספיק?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ubXJvTkdUd2RiZXlLV0NrMi1hbkpUQWRVM1ZGWnd5TzBBX0J0Vk1DSS1DQUI3TGRZaHpqNmFoUEk3VUdEdklqMldTNmtNa0xD?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "15.12.2026",
-   "eff": {
-    "CEG": "±",
-    "BE": "±"
-   },
-   "impact": "קונסטליישן אנרג׳י, שחשופה לביקוש לחשמל ממרכזי הנתונים.",
-   "k": 2026121572,
-   "macro": "מרכזי הנתונים של ה-AI מגדילים את הביקוש לחשמל, אך משקיעים נותרים זהירים.",
-   "src": "TIKR.com",
-   "sum": "המניה ירדה ב-38% במהלך השנה האחרונה, ובנק וולס פרגו שומר על יעד מחיר של 352 דולר. אתמול המניה נסחרה ב-235.70 דולר, עליה של 4.32%.",
-   "t": [
-    "CEG",
-    "BE"
-   ],
-   "title": "קונסטליישן אנרג׳י איבדה 38% בשנה. וולס פרגו עדיין רואה 352 דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVGlGQnViQ0Y2bG9aWFdTd3QzeWtQaVZPSjZ6NlhTMUZNdEpJTDExVVgxMmpGT3BKby1lVF82MnRXTERJNmU4NmdVX2VHdlhNWnlLU1pvWmF1ajlHNnRUUHB1S2VKN1ZGTVRMRG42X2tLTjlmMEJaX3d2bzdSS05iQXFVakw4YllQMk0wM2ZpRXI5NFZwMFRCYVZSU3hJdC1IQ0VQZnBaWElGbUI3Tm8zMGRXdXlLX1VHRkZDRkc5bW5uOUJJM3ZKSGkyLURRT3hpX3RzQ1gySXM4RTVhVVRN?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
    "auto": true
   }
  ]
