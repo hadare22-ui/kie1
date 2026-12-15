@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "15.12.2026",
+ "eff": {
+  "NBIS": "±",
+  "CRWV": "±"
+ },
+ "impact": "נביוס (NBIS) ישירות, ובעקיפין מניות ניאו-הענן האחרות בתיק כמו CoreWeave (CRWV).",
+ "k": 2026121561,
+ "macro": "מניות הניאו-ענן מתמודדות עם שאלות מימון וביקוש, וכך גם הפער בין הציפיות לביצועים.",
+ "src": "CNBC",
+ "sum": "לפי CNBC, אנקור קרופורד מאלג״ר צופה שנביוס תשרוד, אך שהדרך תהיה תנודתית. ההערכה מגיעה על רקע ירידות חדות במניות הניאו-ענן.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "בסופו של דבר נביוס תשרוד, אך הדרך תהיה תנודתית, אומר אנקור קרופורד מאלג״ר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaWEzdUUyUWt5SDB6QTdybUNlRWl5eFNGVU5TYkxXRTMzdlotUTdiOEFzVnpuQ1hZTVkwS3hnMjZjYVJPUGF5Nm5NZnNiTjRKYWJYellVWnhjbFJIQXdVTTBBUjZTQXdNTG0xUzNodlRnQXExdC1iOTEzTjFsYm9FaVRka0t5ekJzRTNmWGVZdGVvRFFLejliRHlyVWhDbnh5cE5NNG10WElROXkxYmhwVTl6b29RcGN5NVd2S0wtVGVVVTZRdEV1a2MzZTZlZw?oc=5",
+ "auto": true
+}

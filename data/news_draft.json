@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-15T08:43+02:00",
+  "generated": "2026-12-15T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2660,
+    "input_tokens": 2910,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4464,
+    "output_tokens": 4105,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2922,
+    "input_tokens": 924,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3752,
+    "output_tokens": 949,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2956,
+    "input_tokens": 722,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4374,
+    "output_tokens": 512,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,62 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2980,
+    "input_tokens": 23326,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4525,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2021,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2285,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 526,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 157,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23268,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2848,
+    "output_tokens": 2135,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -117,18 +69,18 @@
    }
   ],
   "errors": [],
-  "rejected": 2,
-  "items_collected": 331,
-  "items": 298,
+  "rejected": 1,
+  "items_collected": 328,
+  "items": 296,
   "model_turn": true,
   "il_items": {
-   "LUMI": 6,
+   "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
    "FIBI": 3,
-   "HARL": 1,
-   "PHOE": 1,
+   "HARL": 2,
+   "PHOE": 2,
    "CLIS": 4,
    "MGDL": 6,
    "TASE": 0,
@@ -148,128 +100,28 @@
    "blocked": []
   },
   "main_items": 6,
-  "pruned": [
-   "a2026120521.json",
-   "a2026120451.json",
-   "a2026120492.json",
-   "a2026120506.json",
-   "a2026120450.json",
-   "a2026120537.json",
-   "a2026120531.json",
-   "a2026120520.json",
-   "a2026120530.json",
-   "a2026120454.json",
-   "a2026120463.json",
-   "a2026120462.json",
-   "a2026120534.json",
-   "a2026120493.json",
-   "a2026120497.json",
-   "a2026120477.json",
-   "a2026120508.json",
-   "a2026120473.json",
-   "a2026120527.json",
-   "a2026120547.json",
-   "a2026120500.json",
-   "a2026120536.json",
-   "a2026120509.json",
-   "a2026120490.json",
-   "a2026120539.json",
-   "a2026120543.json",
-   "a2026120501.json",
-   "a2026120526.json",
-   "a2026120481.json",
-   "a2026120540.json",
-   "a2026120464.json",
-   "a2026120457.json",
-   "a2026120514.json",
-   "a2026120513.json",
-   "a2026120476.json",
-   "a2026120544.json",
-   "a2026120517.json",
-   "a2026120479.json",
-   "a2026120510.json",
-   "a2026120507.json",
-   "a2026120524.json",
-   "a2026120545.json",
-   "a2026120529.json",
-   "a2026120472.json",
-   "a2026120491.json",
-   "a2026120512.json",
-   "a2026120504.json",
-   "a2026120528.json",
-   "a2026120498.json",
-   "a2026120523.json",
-   "a2026120494.json",
-   "a2026120480.json",
-   "a2026120459.json",
-   "a2026120532.json",
-   "a2026120483.json",
-   "a2026120505.json",
-   "a2026120503.json",
-   "a2026120453.json",
-   "a2026120456.json",
-   "a2026120475.json",
-   "a2026120466.json",
-   "a2026120478.json",
-   "a2026120519.json",
-   "a2026120482.json",
-   "a2026120533.json",
-   "a2026120522.json",
-   "a2026120471.json",
-   "a2026120542.json",
-   "a2026120525.json",
-   "a2026120485.json",
-   "a2026120516.json",
-   "a2026120469.json",
-   "a2026120458.json",
-   "a2026120468.json",
-   "a2026120495.json",
-   "a2026120535.json",
-   "a2026120452.json",
-   "a2026120470.json",
-   "a2026120499.json",
-   "a2026120486.json",
-   "a2026120488.json",
-   "a2026120518.json",
-   "a2026120496.json",
-   "a2026120489.json",
-   "a2026120484.json",
-   "a2026120461.json",
-   "a2026120474.json",
-   "a2026120467.json",
-   "a2026120515.json",
-   "a2026120541.json",
-   "a2026120487.json",
-   "a2026120538.json",
-   "a2026120511.json",
-   "a2026120546.json",
-   "a2026120502.json",
-   "a2026120548.json",
-   "a2026120465.json",
-   "a2026120460.json",
-   "a2026120455.json"
-  ]
+  "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "זיכרון",
    "d": "15.12.2026",
    "eff": {
-    "TSM": "+",
-    "NVDA": "±"
+    "SKHY": "±",
+    "MU": "±"
    },
-   "impact": "טי-אס-אם-סי (TSM) נהנית ישירות מהשיא בנתח השוק; אנבידיה (NVDA) תלויה בקיבולת היציקה של טי-אס-אם-סי לייצור השבבים שלה.",
-   "k": 2026121550,
-   "macro": "הריכוזיות הגבוהה של ייצור השבבים המתקדם במספר ספקים מעטים ממשיכה להיות גורם מרכזי בשרשרת האספקה של תעשיית הבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "על פי דיווח של Yahoo Finance, טי-אס-אם-סי הגיעה לנתח שוק של 74% בשוק היציקה העולמי, שיא חדש. המניה נסחרה ב-323.2 דולר, בירידה של 2.35% ביום המסחר האחרון (14.12).",
+   "impact": "אס-קיי הייניקס (SKHY) ישירות, ומיקרון (MU) כמתחרה בשוק הזיכרון.",
+   "k": 2026121556,
+   "macro": "הרחבת קיבולת ייצור הזיכרון נמשכת בזמן שהשוק מתמודד עם שאלות על ביקוש ותמחור.",
+   "src": "Reuters",
+   "sum": "לפי דיווח של ניקיי, אס-קיי הייניקס מתכננת להקים מתקן לייצור מוליכים למחצה ביפן. הדיווח מופיע כחלק מתמונה רחבה של הרחבת הייצור בתחום הזיכרון.",
    "t": [
-    "TSM",
-    "NVDA"
+    "SKHY",
+    "MU"
    ],
-   "title": "טי-אס-אם-סי הגיעה לשיא של 74% מנתח שוק היציקה העולמי",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQblkwOVN5U0R6YXVxUWpROXpCTl9BQ1FDQ3BSMEhVV1VzRnJ3Q0lkSTdUNFdtUHp4aW5QdUN4NVlIWFkwT1A2eHF0ZEVsNmlXVGtnR2FKSXpkalU2cE4xZ1NSX3RGbXBBbk4tOHhGTDViOWdscE5fNW1RUU5RU3BiLW93YWlXRWxOWkI0cUxHLWFOUzZRMUE?oc=5",
+   "title": "אס-קיי הייניקס תקים מתקן מוליכים למחצה ביפן",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
    "auto": true
   },
   {
@@ -277,108 +129,98 @@
    "d": "15.12.2026",
    "eff": {
     "NVDA": "-",
-    "MRVL": "±",
-    "AVGO": "±"
+    "AMZN": "+"
    },
-   "impact": "אנבידיה (NVDA) חשופה להפסד הכנסות מהשוק הסיני; מרוול (MRVL) וברודקום (AVGO) עשויות להיות מושפעות מאותו שינוי בביקוש לשבבי AI מותאמים לייצוא.",
-   "k": 2026121551,
-   "macro": "מגבלות הייצוא בין ארה״ב לסין ממשיכות לעצב את שרשרת הערך של שבבי הבינה המלאכותית ואת הביקוש הגלובלי.",
+   "impact": "אנבידיה (NVDA) עשויה לשלם מחיר במחזור המזומנים או בתנאי ההתקשרות, ואמזון (AMZN) נהנית מתנאים נוחים יותר.",
+   "k": 2026121557,
+   "macro": "תנאי המימון של ספקי ה-AI נבחנים כחלק מהשאלה כמה מההוצאות על תשתיות יתממשו.",
    "src": "Reuters",
-   "sum": "על פי מקורות שדווחו ל-Reuters, אנבידיה עצרה משלוחי שבבי AI לסין, גם כאלה שעומדים בכללי הייצוא האמריקאיים. אנבידיה נסחרה ב-123.62 דולר, בירידה של 3.07% ביום המסחר האחרון.",
+   "sum": "לפי דיווח של פייננשל טיימס, אנבידיה מציעה לאמזון תנאי תשלום של עד שנה עבור שבבי AI. מנגנון כזה מעיד על לחץ תחרותי או על ביקוש שמחייב מימון.",
    "t": [
     "NVDA",
-    "MRVL",
-    "AVGO"
+    "AMZN"
    ],
-   "title": "בלעדי: אנבידיה עוצרת משלוחי שבבי בינה מלאכותית לסין שעומדים בכללי הייצוא האמריקאיים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "AMZN": "+",
-    "GOOG": "+",
-    "MSFT": "-"
-   },
-   "impact": "אמזון (AMZN) וגוגל (GOOG) נהנות מההשוואה החיובית; מיקרוסופט (MSFT) נדרשת לתחרות מול שתי החברות בשוק הענן.",
-   "k": 2026121552,
-   "macro": "התחרות בשוק ספקי הענן והבינה המלאכותית מתגברת, והיקף ההשקעות בתשתיות הופך לגורם מכריע בחלוקת הנתח.",
-   "src": "CNBC",
-   "sum": "אנליסטים של ג׳פריז, כפי שדווח ב-CNBC, סבורים שלאמזון ולגוגל יש יכולות טכנולוגיות רחבות יותר בערימת הענן והבינה המלאכותית מאשר לאורקל. אמזון נסחרה ב-253.28 דולר (+0.35%), וגוגל ב-263.04 דולר (-0.66%).",
-   "t": [
-    "AMZN",
-    "GOOG",
-    "MSFT"
-   ],
-   "title": "לפי ג׳פריז, לאמזון וגוגל יש יותר מהסטאק המלא מאשר לאורקל",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcWd6c1Y3VmpYQ0EzZXNnbWpCeHUzeEVfckJxdzR1MDh2XzV2UWREM3JNejN6ejFGaUhEdGNWazI5R19KamppVXNnS3RVbkxXMkIzajVrSE54Um94UFVKc1E1em5wYzZ3OFFvQTVvYW9ad0NSNlZPY1BYZ3JlUGxmaDVEVVZnM0I0VWxkWGREZms3SGFYdjVLRFdheGpGMU5iMktaUWl0NEduNTJpV05V?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "AMZN": "+",
-    "GOOG": "+"
-   },
-   "impact": "אמזון (AMZN) וגוגל (GOOG), שמחזיקות בקשר הדוק עם Anthropic, עשויות להרוויח מהגידול בהוצאות התשתית של החברה; Anthropic עצמה נסחרת כחברה פרטית, כך שאין מניה ישירה בתיק.",
-   "k": 2026121553,
-   "macro": "הוצאות ההון על מרכזי נתונים לבינה מלאכותית ממשיכות להתרחב, וחוזים ארוכי טווח הופכים לסימן מרכזי לביקוש.",
-   "src": "Investing.com",
-   "sum": "על פי Reuters, Anthropic חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה, בעסקה בשווי 1.9 מיליארד דולר. במקביל דווח כי Macquarie Tech חתמה עם החברה על חוזה בשווי 709 מיליון דולר למרכז נתונים.",
-   "t": [
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "Anthropic חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה בעסקה בשווי 1.9 מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMnBXczRZb1dhUld3eUtVaFJPUjdldzE0enV2TTczNTNQNDA1bkZVWDY1cGFGUkt3RWltN2wyM3dfUjRRV01HVUEyWENhYTdPa1duZkcyNENrWVNBYzQwbU5DSEF3bFN2Nms2T3VJR2VFbk1LVldhMk5vdjh3WUE3TzJRTUZHYjdRU1djM09CT1EtQmxKbTdqbkk0SDhpMVdTdFdaMDhCTGQ5dkxOSUZ1WFpnaXJNVEtrallVVU41VXlZU21tMG03UF91OGVlWERBanJJaFBn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "±"
-   },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS), שתיהן בתחום הניאו-ענן, נהנות מהגישה למימון זול יותר, בעוד ששאר המניות בתיק מושפעות בעקיפין דרך תחושת השוק כלפי מימון תשתיות AI.",
-   "k": 2026121554,
-   "macro": "מקורות המימון של חברות הניאו-ענן נמצאים בקשב רב של המשקיעים, לאור ההשקעות ההוניות הגבוהות בתחום.",
-   "src": "Yahoo Finance",
-   "sum": "על פי Yahoo Finance, קורוויב (CRWV) הבטיחה הלוואה בדירוג השקעה בסך 4.3 מיליארד דולר, במטרה להרחיב את תשתית ה-AI ולהוריד עוד את עלויות החוב. המניה נסחרה ב-39.55 דולר, בירידה של 2.94% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב מבטיחה הלוואה בדירוג השקעה בסך 4.3 מיליארד דולר להרחבת תשתית ה-AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPamlyTDhUS1UzLXpVX250Q2NmUGJoS0djcEYxazhSSzhaamdibFBZSV9vaDlxWEg4b2ZaakV2cjhHb0g4aHJ5VFFlSGZsQy10OS1lcmY1REYwaVhmRXJVWWhUOU1fcG5kcjlFQTVHSUhjdG9TSkgxeFhyQ25hMWN3LUR3aUlOM2FxNHUzWF8xODFDdDM5YUljLUxHd3dnUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "15.12.2026",
-   "eff": {
-    "BE": "±",
-    "CEG": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) חשופה לסיכון רגולטורי אך גם לביקוש גובר לאנרגיה נקייה לחוות הנתונים; קונסטליישן אנרג׳י (CEG) עשויה להיות מושפעת מאותו נושא של אנרגיה לחוות AI.",
-   "k": 2026121555,
-   "macro": "הדיון הרגולטורי על פליטות ומקורות אנרגיה לחוות הנתונים מתחדד ככל שהביקוש לחשמל מבינה מלאכותית גדל.",
-   "src": "TIKR.com",
-   "sum": "על פי TIKR, סנאטור תקף את בלום אנרג׳י בטענה לזיהום מסוכן, אך הכותב סבור שהחברה עשויה להרוויח מהתקפה זו בשל הביקוש לאנרגיה מקומית לחוות שרתים. המניה נסחרה ב-176.65 דולר (+0.40%).",
-   "t": [
-    "BE",
-    "CEG"
-   ],
-   "title": "סנאטור תקף את בלום אנרג׳י על ״זיהום מסוכן״; המניה נסחרה ב-176.65 דולר",
+   "title": "אנבידיה מציעה לאמזון עד שנה לשלם עבור שבבי בינה מלאכותית",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUG84b0ppX3Z4SW5tR2pZWmhpcGRZemhraEFCTTlNWDRJZ1ZQbXBBQ09jek9kbnVwY3FtTHRhOGk1NndFUUJuQ3RuXzlneUh4OFRScnVkR19iSS03Z21XMG1hWHVGd1hZSElXSzU3VWdGSU1wMGJMMmdDems3VEJwLXNfVXh2V2pIUjFxUlNYdHg1Ti1BMW5tb0JLRlB5RXJPQmdzVGYxOEMydlRneFhpazQtWkNKMkcxc19oSWpqejZiM00?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZWFmMmVRSFFHQVhoWVdwenplb2xZZUN0ZHdOcXZXbkxEWEdValdnQzBIZW41M1IzcnlTejk4STRHQWFHX2daZ09rNGFnNmVTcnZXRE0xdVpxV014WnZCekg0S2s5dzVlS2F5NS1EdUVVNnAtVmNnakhZSjZaN1ZRUEFtemJIYS1ZLVlSdnVBMC00RmhYUWRtN1ZqNDBXX3ZnUVo2QVZfXzBoNTR3OEN3cG9UNA?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "15.12.2026",
+   "eff": {
+    "AMZN": "+"
+   },
+   "impact": "אמזון (AMZN) מושפעת כשותפה בתשתית הענן וכמשקיעה באנתרופיק.",
+   "k": 2026121558,
+   "macro": "ההתחייבויות לתשתיות ענן ל-AI ממשיכות לגדול, ועימן שאלת היקף ההוצאות ההוניות בענף.",
+   "src": "Reuters",
+   "sum": "לפי רויטרס, אנתרופיק חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה. העסקה מצטרפת להתחייבויות תשתית נוספות של החברה.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "אנתרופיק חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdldvVlo0WDlINFNmZWc1bzhXSmlNUndCNW9DNFEwTC1mU2phd2wtMkR4cE9Ba2JRYUZZWE43UmdCMGRDSGw0dmx1TEJCY1pfaUNrTThjVGpydDBHVGplemtqSmVITXNLTm0yMnp2anM3SVp5U19YTzBKdmpQa2tSc0R0TEtzWFNRa25fTFJnOFZkaXdabGpXQ2Y1ODRNa2VnMlJIWm85aXlBaFgtb2hiejgxNmpQSFdpQm9UUXE1YUp3Y21BRTBnRkF0NDk1UQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "15.12.2026",
+   "eff": {
+    "AMZN": "+"
+   },
+   "impact": "אמזון (AMZN) מושפעת בעקיפין כחלק מאקוסיסטם הענן והמשקיעה באנתרופיק.",
+   "k": 2026121559,
+   "macro": "הביקוש למרכזי נתונים לאימון והפעלת מודלים ממשיך להיות הנושא המרכזי בענף התשתיות.",
+   "src": "Investing.com",
+   "sum": "לפי Investing.com, Macquarie Tech חתמה על חוזה בשווי 709 מיליון דולר למרכז נתונים עם Anthropic. העסקה מחזקת את הביקוש לקיבולת מרכזי נתונים מתמחים.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "Macquarie Tech חתמה על חוזה בשווי 709 מיליון דולר למרכז נתונים עם Anthropic",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXV0a2lKa0VrVmFQYlYxQ2xNZ0NyVi1kb0VoU1pJZ3hMZmRvTm1rQ01VYzFzMWVLX0tPVUQ2ME5JRXlYRzBrV0pWUWdqSXBHdVpSSFB2c0pKbUhRb3Z6SjduSEZMUXpCdEx6M3p5Nm5UVnYybDF2YVhCMHNhTVRfeUZiWm5peU9iajU2QjlINkFMOE9ZLUZ3RXJ3dmdvem9pZ2NvTDdTZF9rMFVIclVhODl2RF9IYVkwSS05WEtB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "15.12.2026",
+   "eff": {
+    "PLTR": "+"
+   },
+   "impact": "פלנטיר (PLTR) ישירות, בהקשר של הזמנות ביטחוניות ותוכנות AI.",
+   "k": 2026121560,
+   "macro": "הוצאות ביטחוניות על בינה מלאכותית מהוות מנוע צמיחה חלופי לשוק הפרטי.",
+   "src": "Yahoo Finance",
+   "sum": "לפי Yahoo Finance, פלנטיר זכתה באתגר פרס של הפנטגון הקשור לבינה מלאכותית לצי רחפנים. הזכייה מדגישה את המעורבות של החברה בפרויקטים ביטחוניים.",
+   "t": [
+    "PLTR"
+   ],
+   "title": "פלנטיר טכנולוגיות זכתה באתגר הפרס של הפנטגון לבינה מלאכותית לצי הרחפנים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOazdDaHp6QkZWem9mLWZURVdUbUZaYXdQeWQ1cVBXM2x0OFh2UHZSTTlDR3JlZldKOVJyb1d0ajIzcUk5SkdzTy1UXzJac3Fic3U1WW9ONlRzamFBS1FVeFFOSnJ3dHQyaXZyWFdiN1hhUnNIOHVMT2ROdE5wMmhEcklUM2lfdEx5VXFqY3FCRXVfajVWa2hVTWhzX2c2cktZY0ZLd08zYw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "15.12.2026",
+   "eff": {
+    "NBIS": "±",
+    "CRWV": "±"
+   },
+   "impact": "נביוס (NBIS) ישירות, ובעקיפין מניות ניאו-הענן האחרות בתיק כמו CoreWeave (CRWV).",
+   "k": 2026121561,
+   "macro": "מניות הניאו-ענן מתמודדות עם שאלות מימון וביקוש, וכך גם הפער בין הציפיות לביצועים.",
+   "src": "CNBC",
+   "sum": "לפי CNBC, אנקור קרופורד מאלג״ר צופה שנביוס תשרוד, אך שהדרך תהיה תנודתית. ההערכה מגיעה על רקע ירידות חדות במניות הניאו-ענן.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "בסופו של דבר נביוס תשרוד, אך הדרך תהיה תנודתית, אומר אנקור קרופורד מאלג״ר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaWEzdUUyUWt5SDB6QTdybUNlRWl5eFNGVU5TYkxXRTMzdlotUTdiOEFzVnpuQ1hZTVkwS3hnMjZjYVJPUGF5Nm5NZnNiTjRKYWJYellVWnhjbFJIQXdVTTBBUjZTQXdNTG0xUzNodlRnQXExdC1iOTEzTjFsYm9FaVRka0t5ekJzRTNmWGVZdGVvRFFLejliRHlyVWhDbnh5cE5NNG10WElROXkxYmhwVTl6b29RcGN5NVd2S0wtVGVVVTZRdEV1a2MzZTZlZw?oc=5",
    "auto": true
   }
  ]
