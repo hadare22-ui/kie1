@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "15.12.2026",
+ "eff": {
+  "MU": "-",
+  "SKHY": "-",
+  "SNDK": "-"
+ },
+ "impact": "מיקרון ו-SK Hynix, שרווחיהן תלויים במחירי הזיכרון.",
+ "k": 2026121570,
+ "macro": "מחזור הזיכרון ממשיך להיות גורם מרכזי בהערכות הרווחיות של תעשיית השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי תחזית Omdia, מחירי ה-DRAM עשויים לרדת החל מ-2028, בעוד סמסונג ו-SK Hynix רואות מחסור היצע ממושך יותר. מניית מיקרון נסחרה אתמול ב-739.65 דולר, ירידה של 2.26%.",
+ "t": [
+  "MU",
+  "SKHY",
+  "SNDK"
+ ],
+ "title": "מחירי DRAM עשויים לרדת החל מ-2028, לפי תחזית Omdia",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbmQ3WmRBSktNMnNVMC1scXlLNklQUFVHQW9QUEdWc083UTZQSjRoMXJTd0J1WjNzZUhaZDJLbHpNeEcwSzJuUHZoeUxDa0hrSzBZOEZNVXBkc0s3alFXOEtIQnE2SkxTWmdiQzZKSk9ZLVBHenNNRjR0aGNiNlVFcW40MXpybUI4enBxUWtQVGVtUQ?oc=5",
+ "auto": true
+}
