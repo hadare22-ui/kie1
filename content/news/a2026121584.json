@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "15.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) מובילה את הירידה, וההשפעה נוגעת לכלל התיק כרכיב מרכזי בשוק.",
+ "k": 2026121584,
+ "macro": "הריכוזיות במדדים רחבים הופכת את תנועות מניות ה-AI למשפיעות על כלל השוק.",
+ "src": "פאנדר",
+ "sum": "לפי פאנדר, ירידתה של אנבידיה מסבירה כ-39% מהירידה במדד S&P 500. נתון זה מדגיש את הריכוזיות הגבוהה של המדד במניה אחת.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "הנפילה של אנבידיה מסבירה כ-39% מהירידה במדד S&P 500",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rNGNfcnQwQ1NHZGRObUNIYU5sTVdZQlllNDNHWldzMDJqSjBVRVdfYkFvY3Bvd0hTNzQtNlNCRkNwS1lGTVFBSFhWY2pnc2Fq?oc=5",
+ "auto": true
+}

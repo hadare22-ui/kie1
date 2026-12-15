@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "15.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "-"
+ },
+ "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) מושפעות ישירות מהחשש לפגיעה בהכנסות.",
+ "k": 2026121579,
+ "macro": "הדיווח מתווסף לשיח רחב יותר על לחץ על הכנסות ענקיות הטכנולוגיה בתקופת השקעות ה-AI.",
+ "src": "מעריב",
+ "sum": "דיווח במעריב מעלה סיכון שמיקרוסופט וגוגל יאבדו כ-5% מהכנסותיהן. הכותרת אינה מפרטת את מקור הסיכון.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "מיקרוסופט וגוגל עלולות לאבד כ-5% מההכנסה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92VUhKeURrVmZPS0JVWlpfcEFmTXY3Uk84SlVld3pnRDZWVGRWMXptU1FMTmZ5dE5JbnBXdFFGX1dhNE1fblozNmo0TVZXbkNxVFQzclUyM0FYekstVjZ6VVFJZw?oc=5",
+ "auto": true
+}
