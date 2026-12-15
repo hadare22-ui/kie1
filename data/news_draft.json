@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-15T22:25+02:00",
+  "generated": "2026-12-15T23:37+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3150,
+    "input_tokens": 2616,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4294,
+    "output_tokens": 3523,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3066,
+    "input_tokens": 3051,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3964,
+    "output_tokens": 4243,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2865,
+    "input_tokens": 2477,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3531,
+    "output_tokens": 3466,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,46 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2249,
+    "input_tokens": 24893,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2904,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 632,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 311,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24677,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2201,
+    "output_tokens": 2081,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -101,12 +69,12 @@
    }
   ],
   "errors": [],
-  "rejected": 1,
-  "items_collected": 345,
-  "items": 298,
+  "rejected": 0,
+  "items_collected": 350,
+  "items": 300,
   "model_turn": true,
   "il_items": {
-   "LUMI": 5,
+   "LUMI": 0,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
@@ -126,7 +94,7 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -136,129 +104,121 @@
  },
  "main": [
   {
-   "cat": "תוכנה",
-   "d": "15.12.2026",
-   "eff": {
-    "MSFT": "-",
-    "GOOG": "-"
-   },
-   "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) מושפעות ישירות מהחשש לפגיעה בהכנסות.",
-   "k": 2026121579,
-   "macro": "הדיווח מתווסף לשיח רחב יותר על לחץ על הכנסות ענקיות הטכנולוגיה בתקופת השקעות ה-AI.",
-   "src": "מעריב",
-   "sum": "דיווח במעריב מעלה סיכון שמיקרוסופט וגוגל יאבדו כ-5% מהכנסותיהן. הכותרת אינה מפרטת את מקור הסיכון.",
-   "t": [
-    "MSFT",
-    "GOOG"
-   ],
-   "title": "מיקרוסופט וגוגל עלולות לאבד כ-5% מההכנסה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92VUhKeURrVmZPS0JVWlpfcEFmTXY3Uk84SlVld3pnRDZWVGRWMXptU1FMTmZ5dE5JbnBXdFFGX1dhNE1fblozNmo0TVZXbkNxVFQzclUyM0FYekstVjZ6VVFJZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "15.12.2026",
-   "eff": {
-    "ANT": "±"
-   },
-   "impact": "אנתרופיק (ANT) נמצאת במרכז הסיפור; עניין הרשימה השחורה עלול להשפיע על יחסיה עם הממשל והפנטגון.",
-   "k": 2026121580,
-   "macro": "היחסים בין חברות ה-AI לממשל האמריקאי נבחנים מחדש, כולל מדיניות ביטחונית ורגולציה.",
-   "src": "CNBC",
-   "sum": "לפי CNBC, הממונה על הסייבר שמינה טראמפ רכש השקעה באנתרופיק, לאחר שסייע לפנטגון להכניס את החברה לרשימה שחורה. הדיווח מעלה שאלות על ניגוד עניינים בחלק הממשלתי.",
-   "t": [
-    "ANT"
-   ],
-   "title": "הממונה על הסייבר של טראמפ השקיע באנתרופיק לאחר סיוע לחסימתה בפנטגון",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOempUNWtCQW10SFJaNFVqU0RNSElKOXB6NnhIdk5zWTBId2ZPbWxDOFR0RHZiXzZBbmR6T1NQQU4zS0t0UHlPbUpXR0gzWHJzYkJLQTd5cVhhRllYMGpVSWUyR2R1WkMwTllrcGx1R3h1Z2w4dlM2M21jVEpfT1JMNndNUm9XZm9ZeGx0S2NnTdIBlAFBVV95cUxPa19JZDFOOVZPN0EzWEZuSG1hMzMxTXdwMGRRdGhtTlBZODZMUzl3QTluLXFQMHFPMUUxbnB6UVJvb1dBeEJHeEdDM25nTU4yVVgwaFFyRlZ5Zkc2QlV3QUc2WnBYTHhtMVo5WkRWV0hfN3lfbndwTzM3Z0dUUW5XOWlEWERVTnYxSUJXZXpOcXlMT2pw?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "15.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "NVDA": "-"
    },
-   "impact": "אנבידיה (NVDA) בתיק נמצאת במרכז הירידה; ברודקום (AVGO), TSMC, CoreWeave ונביוס (NBIS) נסחרות בכותרות באותו סיפור.",
-   "k": 2026121581,
-   "macro": "הירידה משקפת מתח בסקטור השבבים והניאו-ענן ומשפיעה על מדדי ה-AI בכלל.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה ירדה ב-2% במסחר, בדרך לסגירה הנמוכה ביותר מאז מאי 2025. לפי מחירי הסגירה האחרונים, המניה ירדה ב-3.07% ל-123.62 דולר.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "מניית אנבידיה צונחת ב-2%, בדרך לסגירה הנמוכה ביותר מאז מאי 2025",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRVBVZTA4d0FMZFE2TFh1dGFXa01VdTJFdVpBbExjUWdVSWNuRlRsS2Q3VEFaSlZZcVdTTE9nM2plZktIQkVIcksxekZMWFhxczVKOWw1R0IzX3dGQ3NKLVd5N3RodlBYcGd3aVdNZUVCN0Q2aC1QSnVJNlBudUdDZ3hRUmpXNGR1MEhiSDF0OU1SdExoUUdrZTF4SzNSZHliWTRLdF9BNEJoeE85Rm04cEphVnIwNTVySHh1SQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "15.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה (NVDA) רגישה לכל שינוי במגבלות הייצוא לסין, שהיא שוק חשוב עבורה.",
-   "k": 2026121582,
-   "macro": "מדיניות הייצוא לסין נותרת נושא פוליטי פתוח לקראת פסגת G20 וסיום הפסקת הסחר.",
-   "src": "Yahoo News Canada",
-   "sum": "סנאטורים אמריקאים מבקרים את הדרך שבה משרד המסחר מנהל את בקרות ייצוא השבבים. במקביל, לוטניק מאשים את ביידן בעניין רישומו מול סין.",
+   "impact": "אנבידיה (NVDA) נחשפת ישירות לסיכון מדיניות הייצוא, והחשיפה משפיעה גם על שרשרת האספקה הרחבה בתיק.",
+   "k": 2026121585,
+   "macro": "המתיחות הסחרית בין ארה״ב לסין ממשיכה להכביד על ענף השבבים, בעוד ועידת ה-G20 מתקרבת.",
+   "src": "ביזפורטל",
+   "sum": "לפי דיווחים, אנבידיה השהתה משלוחים לסין של ארבעה דגמי שבבים שמותר לייצא. המניה ירדה ב-3.56% ל-119.22 דולר.",
    "t": [
     "NVDA"
    ],
-   "title": "סנאטורים מטילים ספק בטיפול משרד המסחר בבקרות ייצוא השבבים",
+   "title": "אנבידיה משהה משלוחים לסין של ארבעה דגמי שבבים מותרים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBVQWI0WkFTQjZibmlCSmVCSjMtWDZ4b25aaDZDc1hMSnpFekt3TFk0eks5X3hwd01mS1JnM0h3aDdfRG03NUw0bXlsTTNaMGF0MVRYdEMxSnlTWGFaLXZHQVg4bVJ1UHU4S2x3aUdnTWw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "15.12.2026",
+   "eff": {
+    "MSFT": "+"
+   },
+   "impact": "מיקרוסופט (MSFT) מציגה צמיחה חזקה באימוץ כלי ה-AI, אך המניה נסחרה בירידה קלה באותו היום.",
+   "k": 2026121586,
+   "macro": "אימוץ מוצרי AI צומח במהירות, והשוק בוחן האם ההכנסות מהם יצדיקו את ההשקעות הענקיות בתשתיות.",
+   "src": "Investing.com",
+   "sum": "מיקרוסופט Copilot הגיעה ל-80 מיליון משתמשים שבועיים, יותר מכפל לעומת אשתקד. המניה ירדה ב-1.38% ל-422.28 דולר.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "Copilot של מיקרוסופט מגיעה ל-80 מיליון משתמשים שבועיים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rQUYxWnhBS1hUMi1abDZfMXdlX2hfNWZFUG5ZeVhFaVloU0pfRzdSZDJZRWFzMzlUenR5ME5mUkM1Q3JISWFFeVJxeWJTc1M4alplRGpQbzQ4ckpoaXAtZnhjRWxlbHAyRmtwN01PSF8?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "15.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "קורוויב (CRWV) ונביוס (NBIS), שתיהן ניאו-ענן, נהנות מהפגת החששות לגבי מימון התשתית.",
+   "k": 2026121587,
+   "macro": "מניות הניאו-ענן נותרות תנודתיות, וכל שינוי בתנאי המימון משפיע עליהן במיוחד.",
+   "src": "Yahoo Finance",
+   "sum": "קורוויב עלתה ב-4.27% ל-41.24 דולר, לאחר דוחות חיוביים של אורקל וקניית רחוב שהפיגה חששות מימון.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "קורוויב עולה ב-5% לאחר דוחות חיוביים של אורקל וקניית רחוב שהפיגה חששות מימון",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeXBiSzFhVWpZNnBrYzNYdkc5bkwyeFVEdDB2enRkTUVCa1d3bjlpZ0Fyd1UxWC1iclRBV2dpSUhSVmw0c3dmcGZyTkR4MHhFRk9rMEFUZHFMc0UtLUd0dnV1UzVJVXRxeXl2TjlvNUVYb2Z4eUgwSGs4emxZdFRyUlIxclI2VkQ3X3pkS3FUTDNvZGN5SFg2Q3dR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "15.12.2026",
+   "eff": {
+    "NBIS": "-"
+   },
+   "impact": "נביוס (NBIS) נתונה ללחץ מימוני משמעותי, וביצוע התוכנית תלוי בגיוס הון.",
+   "k": 2026121588,
+   "macro": "הניאו-ענן מתמודד עם שאלה מרכזית: האם ההון יעמוד בקצב ההרחבה הנדרש.",
+   "src": "Yahoo Finance",
+   "sum": "נביוס איבדה 60% בשלושה חודשים, ותוכנית ההשקעה שלה ל-2027 בהיקף 45 מיליארד דולר עדיין דורשת מימון. המניה עלתה ב-1.39% ל-85.57 דולר ביום המסחר.",
+   "t": [
+    "NBIS"
+   ],
+   "title": "נביוס איבדה 60% בשלושה חודשים; תוכנית 2027 בהיקף 45 מיליארד דולר חייבת להיות מומנת",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNN1hZYTI1Y1JCRzhQMV96VnJtU0JZaEsxSlB0LU1BYVVwVXJBSWJaOEVycWpBSUlESVpRMUV5UXJrcmpPZkNvUlRrd1NyNURFeGlPbldYZ3UtQjAzUkIyMmRfbVhVMkt3NldzVWdJX0NXQnpGNEhDOUFUWHpWbzNUUGtVQW44cFk?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWlxYTZzNnN1WTgyalYzVUc3NXJMbXdkT3hVc2NtMnd4SE5RYkdCbUtwTF9iWGZDOGtmNmVBTFFER0d5eEt4bldEcHQxSHEtSUFlWDUzWFJNcE85WFZyc3U1dzZoMFppQXhOSHBjSXNkNk1UZTVCZFlnYWtwTzlSV1pHQVZvczNQQzBmU1Y2dFZGYUNLQ1Zv?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "15.12.2026",
+   "eff": {
+    "MSFT": "+"
+   },
+   "impact": "מיקרוסופט (MSFT) מקבלת המלצה חיובית מבנק גדול, בעוד המניה נסחרת בירידה קלה.",
+   "k": 2026121589,
+   "macro": "הבנקים מבחינים בין חששות מוגזמים לבין ביצועים בפועל של ענקיות הענן והתוכנה.",
+   "src": "CNBC",
+   "sum": "JPMorgan הוסיפה את מיקרוסופט לרשימת המניות המועדפות שלה וציינה כי המניה זולה. המניה ירדה ב-1.38% ל-422.28 דולר.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "JPMorgan מוסיפה את מיקרוסופט לרשימת המניות המועדפות שלה, ומציינת כי היא זולה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM3BxQjNRaEowOGJ6bk4xV2p1N3JqeEh5TWF5dkVGaG5aeW1qTTl5WWJ1SzF5eU43ZnpyRExSeVBOVXhfZ2M4UnFBMzVUb1UyMFBfNUdab1BYcW45d1lDWkR0S0xIVlkwTjdGSE1IYWJBbkY1TkhuU25mMFBXeVJZeDJSTm5lUDI5ckphMGV3ZXAxM0VoSlBiMVdqYUNnQ2RhZHlZ?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "15.12.2026",
    "eff": {
-    "MU": "-",
-    "SKHY": "-"
+    "MU": "+",
+    "SNDK": "±"
    },
-   "impact": "מיקרון (MU) ואס-קיי הייניקס (SKHY) חשופות לתחרות מהירה יותר בזיכרון ה-HBM.",
-   "k": 2026121583,
-   "macro": "מירוץ הזיכרון ל-AI מתגבר, והלחץ על נתחי השוק והתמחור של יצרניות הזיכרון גדל.",
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) נהנות מביקוש לזיכרון, אך סנדיסק ירדה ב-4.58% באותו יום.",
+   "k": 2026121590,
+   "macro": "מחירי הזיכרון והאספקה נותרים נקודת מפתח לשוק ה-AI, והשוק מתמחר גם סיכוני מחזור.",
    "src": "Yahoo Finance",
-   "sum": "לפי דיווחים, סמסונג מקדמת בשלושה חודשים את משלוחי HBM4E לאנבידיה עבור Rubin Ultra, למרץ. זה מאיים על נתח השוק של מיקרון ואס-קיי הייניקס בזיכרון ה-HBM.",
+   "sum": "מיקרון נסחרת ב-743.26 דולר, כשהביקוש לזיכרון נותר חזק למרות בחינה מצד השוק.",
    "t": [
     "MU",
-    "SKHY"
+    "SNDK"
    ],
-   "title": "סמסונג מקדמת את HBM4E עבור Rubin Ultra של אנבידיה לרבעון הראשון של 2027",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTEQwSlhUZ1Z5aUQtVHRxeTZBb3pTdHY1SDFuT2c2Qk0wTWppOVpRWEhwLWRHWllrOE9vTXItTjJVRW1sMFRaYmhvdmpHZHNDcTFyNHcxTnMtWUlwQUpMOFpvQzVLRXVTSk1fNWpadDVMZ1FqUzYtWnY4all1ZXdTWGlxNUg0VzIxU2wxNVlaWlRHdTZqcXdtX0dmSGp3VVU?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "15.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) מובילה את הירידה, וההשפעה נוגעת לכלל התיק כרכיב מרכזי בשוק.",
-   "k": 2026121584,
-   "macro": "הריכוזיות במדדים רחבים הופכת את תנועות מניות ה-AI למשפיעות על כלל השוק.",
-   "src": "פאנדר",
-   "sum": "לפי פאנדר, ירידתה של אנבידיה מסבירה כ-39% מהירידה במדד S&P 500. נתון זה מדגיש את הריכוזיות הגבוהה של המדד במניה אחת.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "הנפילה של אנבידיה מסבירה כ-39% מהירידה במדד S&P 500",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rNGNfcnQwQ1NHZGRObUNIYU5sTVdZQlllNDNHWldzMDJqSjBVRVdfYkFvY3Bvd0hTNzQtNlNCRkNwS1lGTVFBSFhWY2pnc2Fq?oc=5",
+   "title": "מיקרון טכנולוגיה במצב טוב לביקוש מתמשך למרות בחינה מצד השוק",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaXlSTjFuaHlsbFdYQjV2aVlqRXVxOTJCWlFMR01ndnp1Ti1WY09GbW5kTnlfRTBFaFkyblNtQjBXZTBvYmEySUljX1pxRVlsbUlOVVY5bEhTNXZIN2ZEZEpsUWlrVURtU19qb3pYSVBDRTdSc09YZVQ1UHpHNFBhaGtFNi1qZ1pGT2Y5UmJaTmd2N1FETjh2UGdyTjZjU1I5QzFyYjh5T1FfUQ?oc=5",
    "auto": true
   }
  ]

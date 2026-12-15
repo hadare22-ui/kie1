@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "15.12.2026",
+ "eff": {
+  "NBIS": "-"
+ },
+ "impact": "נביוס (NBIS) נתונה ללחץ מימוני משמעותי, וביצוע התוכנית תלוי בגיוס הון.",
+ "k": 2026121588,
+ "macro": "הניאו-ענן מתמודד עם שאלה מרכזית: האם ההון יעמוד בקצב ההרחבה הנדרש.",
+ "src": "Yahoo Finance",
+ "sum": "נביוס איבדה 60% בשלושה חודשים, ותוכנית ההשקעה שלה ל-2027 בהיקף 45 מיליארד דולר עדיין דורשת מימון. המניה עלתה ב-1.39% ל-85.57 דולר ביום המסחר.",
+ "t": [
+  "NBIS"
+ ],
+ "title": "נביוס איבדה 60% בשלושה חודשים; תוכנית 2027 בהיקף 45 מיליארד דולר חייבת להיות מומנת",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWlxYTZzNnN1WTgyalYzVUc3NXJMbXdkT3hVc2NtMnd4SE5RYkdCbUtwTF9iWGZDOGtmNmVBTFFER0d5eEt4bldEcHQxSHEtSUFlWDUzWFJNcE85WFZyc3U1dzZoMFppQXhOSHBjSXNkNk1UZTVCZFlnYWtwTzlSV1pHQVZvczNQQzBmU1Y2dFZGYUNLQ1Zv?oc=5",
+ "auto": true
+}
