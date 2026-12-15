@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T21:32:48+00:00",
+ "generated": "2026-12-15T06:37:37+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -9759,6 +9759,14 @@
      false
     ]
    ]
+  },
+  "0001871006-26-000014": {
+   "t": "HOOD",
+   "filed": "2026-12-14",
+   "v": 2,
+   "owner": "Vladimir Tenev",
+   "role": "מנכ״ל",
+   "tx": []
   }
  },
  "tickers": {
@@ -9829,19 +9837,19 @@
   "CRWV": {
    "days": 90,
    "buy": 0,
-   "sell": 110394119,
-   "net": -110394119,
+   "sell": 85190021,
+   "net": -85190021,
    "nb": 0,
    "ns": 9,
-   "n": 67,
-   "plan": 0.801,
+   "n": 59,
+   "plan": 0.742,
    "people": [
     {
      "who": "Michael N Intrator",
      "role": "מנכ״ל",
      "buy": 0,
-     "sell": 86048977,
-     "n": 32
+     "sell": 60844879,
+     "n": 24
     },
     {
      "who": "Nitin Agrawal",
@@ -10224,30 +10232,18 @@
      "after": 132596,
      "plan": true,
      "n": 5
-    },
-    {
-     "d": "2026-09-15",
-     "who": "Michael N Intrator",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 307692,
-     "v": 25204098,
-     "px": 81.91,
-     "after": 0,
-     "plan": true,
-     "n": 8
     }
    ]
   },
   "NBIS": {
    "days": 90,
    "buy": 330441,
-   "sell": 143433471,
-   "net": -143103030,
+   "sell": 142094759,
+   "net": -141764318,
    "nb": 1,
    "ns": 7,
-   "n": 68,
-   "plan": 0.867,
+   "n": 59,
+   "plan": 0.866,
    "people": [
     {
      "who": "Ophir Nave",
@@ -10271,18 +10267,18 @@
      "n": 1
     },
     {
-     "who": "John Wilson Boynton IV",
-     "role": "דירקטור",
-     "buy": 0,
-     "sell": 4047844,
-     "n": 39
-    },
-    {
      "who": "Danila Shtan",
      "role": "סמנכ״ל טכנולוגיות",
      "buy": 0,
      "sell": 3406091,
      "n": 1
+    },
+    {
+     "who": "John Wilson Boynton IV",
+     "role": "דירקטור",
+     "buy": 0,
+     "sell": 2709132,
+     "n": 30
     },
     {
      "who": "Marc Boroditsky",
@@ -10582,18 +10578,6 @@
      "after": 410782,
      "plan": true,
      "n": 1
-    },
-    {
-     "d": "2026-09-15",
-     "who": "John Wilson Boynton IV",
-     "role": "דירקטור",
-     "k": "sell",
-     "sh": 6364,
-     "v": 1338712,
-     "px": 210.36,
-     "after": 410832,
-     "plan": true,
-     "n": 9
     }
    ]
   },
@@ -12483,12 +12467,12 @@
   "HOOD": {
    "days": 90,
    "buy": 14996970,
-   "sell": 124016928,
-   "net": -109019958,
+   "sell": 122750140,
+   "net": -107753170,
    "nb": 1,
    "ns": 6,
-   "n": 52,
-   "plan": 0.87,
+   "n": 46,
+   "plan": 0.869,
    "people": [
     {
      "who": "Vladimir Tenev",
@@ -12526,17 +12510,17 @@
      "n": 5
     },
     {
-     "who": "Shiv Verma",
-     "role": "סמנכ״ל כספים",
-     "buy": 0,
-     "sell": 1630397,
-     "n": 10
-    },
-    {
      "who": "Dara Bazzano",
      "role": "חשב ראשי",
      "buy": 0,
      "sell": 381615,
+     "n": 4
+    },
+    {
+     "who": "Shiv Verma",
+     "role": "סמנכ״ל כספים",
+     "buy": 0,
+     "sell": 363609,
      "n": 4
     }
    ],
@@ -12840,18 +12824,6 @@
      "after": 0,
      "plan": true,
      "n": 2
-    },
-    {
-     "d": "2026-09-15",
-     "who": "Shiv Verma",
-     "role": "סמנכ״ל כספים",
-     "k": "sell",
-     "sh": 11472,
-     "v": 1266788,
-     "px": 110.42,
-     "after": 56858,
-     "plan": true,
-     "n": 6
     }
    ]
   },
@@ -12948,12 +12920,12 @@
   "SNDK": {
    "days": 90,
    "buy": 0,
-   "sell": 59357055,
-   "net": -59357055,
+   "sell": 57788225,
+   "net": -57788225,
    "nb": 0,
-   "ns": 5,
-   "n": 28,
-   "plan": 0.96,
+   "ns": 4,
+   "n": 27,
+   "plan": 0.959,
    "people": [
     {
      "who": "David Goeckeler",
@@ -12975,13 +12947,6 @@
      "buy": 0,
      "sell": 1735920,
      "n": 2
-    },
-    {
-     "who": "Luis Felipe Visoso",
-     "role": "סמנכ״ל כספים",
-     "buy": 0,
-     "sell": 1568830,
-     "n": 1
     },
     {
      "who": "Alper Ilkbahar",
@@ -13063,18 +13028,6 @@
      "after": 382865,
      "plan": true,
      "n": 15
-    },
-    {
-     "d": "2026-09-15",
-     "who": "Luis Felipe Visoso",
-     "role": "סמנכ״ל כספים",
-     "k": "sell",
-     "sh": 1000,
-     "v": 1568830,
-     "px": 1568.83,
-     "after": 130976,
-     "plan": true,
-     "n": 1
     }
    ]
   },
@@ -13530,11 +13483,11 @@
   "PLTR": {
    "days": 90,
    "buy": 122253519,
-   "sell": 246022333,
-   "net": -123768814,
+   "sell": 243260041,
+   "net": -121006522,
    "nb": 1,
    "ns": 8,
-   "n": 149,
+   "n": 142,
    "plan": 1.0,
    "people": [
     {
@@ -13566,18 +13519,18 @@
      "n": 18
     },
     {
-     "who": "Alexander D. Moore",
-     "role": "דירקטור",
-     "buy": 0,
-     "sell": 8623258,
-     "n": 22
-    },
-    {
      "who": "David A. Glazer",
      "role": "נושא משרה",
      "buy": 0,
      "sell": 6247149,
      "n": 17
+    },
+    {
+     "who": "Alexander D. Moore",
+     "role": "דירקטור",
+     "buy": 0,
+     "sell": 5860966,
+     "n": 15
     },
     {
      "who": "Lauren Elaina Friedman Stat",
@@ -13889,30 +13842,18 @@
      "after": 51428,
      "plan": true,
      "n": 1
-    },
-    {
-     "d": "2026-09-15",
-     "who": "Alexander D. Moore",
-     "role": "דירקטור",
-     "k": "sell",
-     "sh": 16000,
-     "v": 2762292,
-     "px": 172.64,
-     "after": 1063095,
-     "plan": true,
-     "n": 7
     }
    ]
   },
   "MRVL": {
    "days": 90,
    "buy": 0,
-   "sell": 11701913,
-   "net": -11701913,
+   "sell": 10026488,
+   "net": -10026488,
    "nb": 0,
    "ns": 4,
-   "n": 8,
-   "plan": 0.974,
+   "n": 7,
+   "plan": 0.97,
    "people": [
     {
      "who": "Chris Koopmans",
@@ -13925,8 +13866,8 @@
      "who": "Matthew J Murphy",
      "role": "מנכ״ל",
      "buy": 0,
-     "sell": 4540500,
-     "n": 3
+     "sell": 2865075,
+     "n": 2
     },
     {
      "who": "Sandeep Bharathi",
@@ -14025,18 +13966,6 @@
      "v": 2620500,
      "px": 262.05,
      "after": 207941,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-15",
-     "who": "Matthew J Murphy",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 7500,
-     "v": 1675425,
-     "px": 223.39,
-     "after": 775686,
      "plan": true,
      "n": 1
     }

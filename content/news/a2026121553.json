@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "15.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+"
+ },
+ "impact": "אמזון (AMZN) וגוגל (GOOG), שמחזיקות בקשר הדוק עם Anthropic, עשויות להרוויח מהגידול בהוצאות התשתית של החברה; Anthropic עצמה נסחרת כחברה פרטית, כך שאין מניה ישירה בתיק.",
+ "k": 2026121553,
+ "macro": "הוצאות ההון על מרכזי נתונים לבינה מלאכותית ממשיכות להתרחב, וחוזים ארוכי טווח הופכים לסימן מרכזי לביקוש.",
+ "src": "Investing.com",
+ "sum": "על פי Reuters, Anthropic חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה, בעסקה בשווי 1.9 מיליארד דולר. במקביל דווח כי Macquarie Tech חתמה עם החברה על חוזה בשווי 709 מיליון דולר למרכז נתונים.",
+ "t": [
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "Anthropic חתמה על חוזה שכירות ל-15 שנה למרכז נתונים נוסף באוסטרליה בעסקה בשווי 1.9 מיליארד דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMnBXczRZb1dhUld3eUtVaFJPUjdldzE0enV2TTczNTNQNDA1bkZVWDY1cGFGUkt3RWltN2wyM3dfUjRRV01HVUEyWENhYTdPa1duZkcyNENrWVNBYzQwbU5DSEF3bFN2Nms2T3VJR2VFbk1LVldhMk5vdjh3WUE3TzJRTUZHYjdRU1djM09CT1EtQmxKbTdqbkk0SDhpMVdTdFdaMDhCTGQ5dkxOSUZ1WFpnaXJNVEtrallVVU41VXlZU21tMG03UF91OGVlWERBanJJaFBn?oc=5",
+ "auto": true
+}

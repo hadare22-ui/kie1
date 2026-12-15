@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "15.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+",
+  "MSFT": "-"
+ },
+ "impact": "אמזון (AMZN) וגוגל (GOOG) נהנות מההשוואה החיובית; מיקרוסופט (MSFT) נדרשת לתחרות מול שתי החברות בשוק הענן.",
+ "k": 2026121552,
+ "macro": "התחרות בשוק ספקי הענן והבינה המלאכותית מתגברת, והיקף ההשקעות בתשתיות הופך לגורם מכריע בחלוקת הנתח.",
+ "src": "CNBC",
+ "sum": "אנליסטים של ג׳פריז, כפי שדווח ב-CNBC, סבורים שלאמזון ולגוגל יש יכולות טכנולוגיות רחבות יותר בערימת הענן והבינה המלאכותית מאשר לאורקל. אמזון נסחרה ב-253.28 דולר (+0.35%), וגוגל ב-263.04 דולר (-0.66%).",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "לפי ג׳פריז, לאמזון וגוגל יש יותר מהסטאק המלא מאשר לאורקל",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcWd6c1Y3VmpYQ0EzZXNnbWpCeHUzeEVfckJxdzR1MDh2XzV2UWREM3JNejN6ejFGaUhEdGNWazI5R19KamppVXNnS3RVbkxXMkIzajVrSE54Um94UFVKc1E1em5wYzZ3OFFvQTVvYW9ad0NSNlZPY1BYZ3JlUGxmaDVEVVZnM0I0VWxkWGREZms3SGFYdjVLRFdheGpGMU5iMktaUWl0NEduNTJpV05V?oc=5",
+ "auto": true
+}
