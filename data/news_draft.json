@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-15T23:37+02:00",
+  "generated": "2026-12-16T04:47+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2616,
+    "input_tokens": 2938,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3523,
+    "output_tokens": 3848,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3051,
+    "input_tokens": 3069,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4243,
+    "output_tokens": 4190,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2477,
+    "input_tokens": 2795,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3466,
+    "output_tokens": 3938,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24893,
+    "input_tokens": 1777,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2081,
+    "output_tokens": 2112,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 520,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24887,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2537,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,11 +102,11 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 350,
-  "items": 300,
+  "items_collected": 346,
+  "items": 298,
   "model_turn": true,
   "il_items": {
-   "LUMI": 0,
+   "LUMI": 4,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
@@ -100,125 +132,203 @@
    "blocked": []
   },
   "main_items": 6,
-  "pruned": []
+  "pruned": [
+   "a2026120613.json",
+   "a2026120568.json",
+   "a2026120573.json",
+   "a2026120606.json",
+   "a2026120591.json",
+   "a2026120569.json",
+   "a2026120585.json",
+   "a2026120612.json",
+   "a2026120557.json",
+   "a2026120602.json",
+   "a2026120599.json",
+   "a2026120555.json",
+   "a2026120589.json",
+   "a2026120563.json",
+   "a2026120614.json",
+   "a2026120600.json",
+   "a2026120584.json",
+   "a2026120607.json",
+   "a2026120596.json",
+   "a2026120594.json",
+   "a2026120558.json",
+   "a2026120552.json",
+   "a2026120554.json",
+   "a2026120559.json",
+   "a2026120608.json",
+   "a2026120597.json",
+   "a2026120595.json",
+   "a2026120566.json",
+   "a2026120598.json",
+   "a2026120576.json",
+   "a2026120583.json",
+   "a2026120590.json",
+   "a2026120567.json",
+   "a2026120605.json",
+   "a2026120565.json",
+   "a2026120553.json",
+   "a2026120581.json",
+   "a2026120560.json",
+   "a2026120593.json",
+   "a2026120582.json",
+   "a2026120587.json",
+   "a2026120611.json",
+   "a2026120561.json",
+   "a2026120580.json",
+   "a2026120575.json",
+   "a2026120571.json",
+   "a2026120586.json",
+   "a2026120609.json",
+   "a2026120603.json",
+   "a2026120556.json",
+   "a2026120592.json",
+   "a2026120550.json",
+   "a2026120610.json",
+   "a2026120601.json",
+   "a2026120562.json",
+   "a2026120588.json",
+   "a2026120564.json",
+   "a2026120578.json",
+   "a2026120604.json",
+   "a2026120551.json",
+   "a2026120574.json",
+   "a2026120570.json",
+   "a2026120579.json",
+   "a2026120572.json",
+   "a2026120577.json"
+  ]
  },
  "main": [
   {
-   "cat": "שבבים",
-   "d": "15.12.2026",
+   "cat": "מאקרו",
+   "d": "16.12.2026",
    "eff": {
-    "NVDA": "-"
+    "GOOG": "±",
+    "ANT": "±"
    },
-   "impact": "אנבידיה (NVDA) נחשפת ישירות לסיכון מדיניות הייצוא, והחשיפה משפיעה גם על שרשרת האספקה הרחבה בתיק.",
-   "k": 2026121585,
-   "macro": "המתיחות הסחרית בין ארה״ב לסין ממשיכה להכביד על ענף השבבים, בעוד ועידת ה-G20 מתקרבת.",
-   "src": "ביזפורטל",
-   "sum": "לפי דיווחים, אנבידיה השהתה משלוחים לסין של ארבעה דגמי שבבים שמותר לייצא. המניה ירדה ב-3.56% ל-119.22 דולר.",
+   "impact": "המשקיעים בגוגל (GOOG) ואנתרופיק (ANT) עשויים לשקול את ההערכה מחדש לצד מסגרת הניתוח של ARK.",
+   "k": 2026121650,
+   "macro": "התחרות בין חברות ה-AI הגדולות והשאלה מי ייהנה מהכלכלה של הבינה המלאכותית ממשיכות לעצב את הדיון בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "ARK של קתי ווד מציגה ניתוח שלפיו SpaceX של מאסק מנצחת את OpenAI, Anthropic וגוגל בתרחישי AI, כאשר SPCX עשויה להניב מכירות של 42 טריליון דולר. מדובר בתרחיש אנליטי ולא בתוצאה.",
    "t": [
-    "NVDA"
+    "GOOG",
+    "ANT"
    ],
-   "title": "אנבידיה משהה משלוחים לסין של ארבעה דגמי שבבים מותרים",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBVQWI0WkFTQjZibmlCSmVCSjMtWDZ4b25aaDZDc1hMSnpFekt3TFk0eks5X3hwd01mS1JnM0h3aDdfRG03NUw0bXlsTTNaMGF0MVRYdEMxSnlTWGFaLXZHQVg4bVJ1UHU4S2x3aUdnTWw?oc=5",
+   "title": "ARK של קתי ווד: SpaceX של מאסק מנצחת את OpenAI ואנתרופיק בתרחישי AI",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkNDaGU2UV9jXzgxNUJoYUdZVFNkY3N6SDZnTHVaQkpsR0xMR3JYY0ZDUEpLLUZySG9vUXUyQm0wMXprcGpYdm1aQXFnZVNGXzZVMG55NXRjM3NHTFVWNE15YTY5czhxQnk0SmNSRnpGcnd5cV91VlNOU3JOUVFweXJnV1JWUy1OMGlvZXJCcGZzRUk?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
-   "d": "15.12.2026",
+   "cat": "שבבים",
+   "d": "16.12.2026",
    "eff": {
-    "MSFT": "+"
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±"
    },
-   "impact": "מיקרוסופט (MSFT) מציגה צמיחה חזקה באימוץ כלי ה-AI, אך המניה נסחרה בירידה קלה באותו היום.",
-   "k": 2026121586,
-   "macro": "אימוץ מוצרי AI צומח במהירות, והשוק בוחן האם ההכנסות מהם יצדיקו את ההשקעות הענקיות בתשתיות.",
-   "src": "Investing.com",
-   "sum": "מיקרוסופט Copilot הגיעה ל-80 מיליון משתמשים שבועיים, יותר מכפל לעומת אשתקד. המניה ירדה ב-1.38% ל-422.28 דולר.",
+   "impact": "אנבידיה (NVDA) נמצאת במרכז הסיכון הגיאופוליטי והרגולטורי, בעוד שברודקום (AVGO) וטי-אס-אם-סי (TSM) חשופות לאותה מערכת יחסי סחר ויצוא שבבים.",
+   "k": 2026121651,
+   "macro": "יחסי ארה״ב-סין והגבלות היצוא על שבבי AI נשארים גורם מרכזי לתנודתיות בסקטור השבבים.",
+   "src": "CNBC",
+   "sum": "הנשיא טראמפ מסר כי שוחח עם נשיא סין שי צ'ינפינג על הטענות נגד ג׳נסן הואנג, מנכ״ל אנבידיה. המניה ירדה ב-3.56% ביום האחרון ל-119.22 דולר.",
    "t": [
-    "MSFT"
+    "NVDA",
+    "AVGO",
+    "TSM"
    ],
-   "title": "Copilot של מיקרוסופט מגיעה ל-80 מיליון משתמשים שבועיים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rQUYxWnhBS1hUMi1abDZfMXdlX2hfNWZFUG5ZeVhFaVloU0pfRzdSZDJZRWFzMzlUenR5ME5mUkM1Q3JISWFFeVJxeWJTc1M4alplRGpQbzQ4ckpoaXAtZnhjRWxlbHAyRmtwN01PSF8?oc=5",
+   "title": "טראמפ אומר שדיבר עם שי על הטענות נגד מנכ״ל אנבידיה, ג׳נסן הואנג",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CTVRHeTIyaWFfamZUUGJQcF9jWE81bmdMbVJ6VnN4enlTbmJ2M2szNEVTZUw5aU9ldDR0V2dHQjd4VVEwYkotbTFJRlhaYnF0TUJQcVNPRk5iam5oUWFuVHBRcElZM0VRMlHSAW9BVV95cUxNT3NqYkFYN0ZFV0ZJVHprTHpRVzJJZHkwd1IwUTlvWDg1M2xEel84bVFaZnItSy0teE1LTXFqbzJaZUxjUU1YWXpleWYyeEhTNWwtRmpsZkZSN3lHTnlBdWg5UW44TW5abzlqSlpsX2c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "16.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "ANT": "+"
+   },
+   "impact": "אנבידיה (NVDA) נחלשת בעוד שאנתרופיק (ANT) נהנית מביקוש מוסדי, ומשקף פיצול בין שמות ה-AI השונים בשוק.",
+   "k": 2026121652,
+   "macro": "השוק עובר לתמחור סלקטיבי של מניות ה-AI, תוך הפרדה בין מובילי התשתיות לחברות התוכנה והמודלים.",
+   "src": "גלובס",
+   "sum": "וול סטריט ננעלה בירידות, כשאנבידיה נסחרת בשפל חדש של 52 שבועות ואנתרופיק מגיעה לשיא תוך-יומי לאחר ההנפקה. אנבידיה ירדה ב-3.56% ל-119.22 דולר ואנתרופיק עלתה ב-4.88% ל-129.22 דולר.",
+   "t": [
+    "NVDA",
+    "ANT"
+   ],
+   "title": "וול סטריט ננעלה בירידות; אנתרופיק בשיא, אנבידיה בשפל חדש",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBtbTRKMW9ZWU5XVU8xVC0wSk5tRW5MSkQ4eFpNbnJrTUd1cW0yWXFDaUlIWnB6M3ZEdFpLYnVGVWR3ajJYN3UxRTRsR1dmN0xnUTZsWXdsYkh5LXZENjBVUnBzeF9LRGND?oc=5",
    "auto": true
   },
   {
    "cat": "ענן",
-   "d": "15.12.2026",
+   "d": "16.12.2026",
    "eff": {
     "CRWV": "+",
     "NBIS": "+"
    },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS), שתיהן ניאו-ענן, נהנות מהפגת החששות לגבי מימון התשתית.",
-   "k": 2026121587,
-   "macro": "מניות הניאו-ענן נותרות תנודתיות, וכל שינוי בתנאי המימון משפיע עליהן במיוחד.",
+   "impact": "CoreWeave (CRWV) נהנית משיפור תנאי המימון, ובעקיפין נביוס (NBIS) נחשבת לשחקנית באותו סקטור ניאו-ענן.",
+   "k": 2026121653,
+   "macro": "מימון תשתיות ה-AI הופך לנושא מרכזי, וחברות הענן מתחרות על הון זול להרחבת קיבולת.",
    "src": "Yahoo Finance",
-   "sum": "קורוויב עלתה ב-4.27% ל-41.24 דולר, לאחר דוחות חיוביים של אורקל וקניית רחוב שהפיגה חששות מימון.",
+   "sum": "CoreWeave גייסה הלוואה בסך 4.3 מיליארד דולר בשיעור נמוך משמעותית משיעור אג״ח הזבל שלה. המניה עלתה ב-4.27% ל-41.24 דולר ביום האחרון.",
    "t": [
     "CRWV",
     "NBIS"
    ],
-   "title": "קורוויב עולה ב-5% לאחר דוחות חיוביים של אורקל וקניית רחוב שהפיגה חששות מימון",
+   "title": "CoreWeave גייסה 4.3 מיליארד דולר בהלוואה בדירוג השקעה",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeXBiSzFhVWpZNnBrYzNYdkc5bkwyeFVEdDB2enRkTUVCa1d3bjlpZ0Fyd1UxWC1iclRBV2dpSUhSVmw0c3dmcGZyTkR4MHhFRk9rMEFUZHFMc0UtLUd0dnV1UzVJVXRxeXl2TjlvNUVYb2Z4eUgwSGs4emxZdFRyUlIxclI2VkQ3X3pkS3FUTDNvZGN5SFg2Q3dR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "15.12.2026",
-   "eff": {
-    "NBIS": "-"
-   },
-   "impact": "נביוס (NBIS) נתונה ללחץ מימוני משמעותי, וביצוע התוכנית תלוי בגיוס הון.",
-   "k": 2026121588,
-   "macro": "הניאו-ענן מתמודד עם שאלה מרכזית: האם ההון יעמוד בקצב ההרחבה הנדרש.",
-   "src": "Yahoo Finance",
-   "sum": "נביוס איבדה 60% בשלושה חודשים, ותוכנית ההשקעה שלה ל-2027 בהיקף 45 מיליארד דולר עדיין דורשת מימון. המניה עלתה ב-1.39% ל-85.57 דולר ביום המסחר.",
-   "t": [
-    "NBIS"
-   ],
-   "title": "נביוס איבדה 60% בשלושה חודשים; תוכנית 2027 בהיקף 45 מיליארד דולר חייבת להיות מומנת",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWlxYTZzNnN1WTgyalYzVUc3NXJMbXdkT3hVc2NtMnd4SE5RYkdCbUtwTF9iWGZDOGtmNmVBTFFER0d5eEt4bldEcHQxSHEtSUFlWDUzWFJNcE85WFZyc3U1dzZoMFppQXhOSHBjSXNkNk1UZTVCZFlnYWtwTzlSV1pHQVZvczNQQzBmU1Y2dFZGYUNLQ1Zv?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "15.12.2026",
-   "eff": {
-    "MSFT": "+"
-   },
-   "impact": "מיקרוסופט (MSFT) מקבלת המלצה חיובית מבנק גדול, בעוד המניה נסחרת בירידה קלה.",
-   "k": 2026121589,
-   "macro": "הבנקים מבחינים בין חששות מוגזמים לבין ביצועים בפועל של ענקיות הענן והתוכנה.",
-   "src": "CNBC",
-   "sum": "JPMorgan הוסיפה את מיקרוסופט לרשימת המניות המועדפות שלה וציינה כי המניה זולה. המניה ירדה ב-1.38% ל-422.28 דולר.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "JPMorgan מוסיפה את מיקרוסופט לרשימת המניות המועדפות שלה, ומציינת כי היא זולה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM3BxQjNRaEowOGJ6bk4xV2p1N3JqeEh5TWF5dkVGaG5aeW1qTTl5WWJ1SzF5eU43ZnpyRExSeVBOVXhfZ2M4UnFBMzVUb1UyMFBfNUdab1BYcW45d1lDWkR0S0xIVlkwTjdGSE1IYWJBbkY1TkhuU25mMFBXeVJZeDJSTm5lUDI5ckphMGV3ZXAxM0VoSlBiMVdqYUNnQ2RhZHlZ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOF82OWpWUFVzWmFnUllkVjVnWlFUNHhkajBNeXQxb0ZtVHdnU05fWWJOMzd2d3pPazJ4ZmVkOW5CS0wtYjVsQ1B5Y1BfdWU2bkFybGZRYThNbFZYOGxzUG1fR3Axb1AtSTlydFRlOUJ5Vmlsa0VUYkZ3RHdLc0ZhSTRZSkNPdUhaT2hxSm0zN2NNMXc5U0Q4?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
-   "d": "15.12.2026",
+   "d": "16.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "±"
+    "SNDK": "-",
+    "MU": "±",
+    "SKHY": "-"
    },
-   "impact": "מיקרון (MU) וסנדיסק (SNDK) נהנות מביקוש לזיכרון, אך סנדיסק ירדה ב-4.58% באותו יום.",
-   "k": 2026121590,
-   "macro": "מחירי הזיכרון והאספקה נותרים נקודת מפתח לשוק ה-AI, והשוק מתמחר גם סיכוני מחזור.",
+   "impact": "סנדיסק (SNDK), מיקרון (MU) ואס-קיי הייניקס (SKHY) חשופות למגמת מחירי הזיכרון, כאשר סנדיסק ו-SKHY נחלשו ביום האחרון.",
+   "k": 2026121654,
+   "macro": "מחזור הזיכרון מבוסס על ביקוש AI, אך התמתנות מחירים צפויה להעמיד את הרווחיות במבחן בשנים הבאות.",
    "src": "Yahoo Finance",
-   "sum": "מיקרון נסחרת ב-743.26 דולר, כשהביקוש לזיכרון נותר חזק למרות בחינה מצד השוק.",
+   "sum": "מניית סנדיסק ירדה ב-4.58% ל-82.25 דולר, בעקבות חששות מהתמתנות מחירי הזיכרון, גם כשמנכ״ל החברה צופה צמיחה ארוכת טווח ב-NAND.",
    "t": [
+    "SNDK",
     "MU",
-    "SNDK"
+    "SKHY"
    ],
-   "title": "מיקרון טכנולוגיה במצב טוב לביקוש מתמשך למרות בחינה מצד השוק",
+   "title": "סנדיסק יורדת ב-4.58% לאחר ירידה בביקוש לזיכרון ומחירים מתמתנים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT2RsVHVUWHg1WEg4eEJvak54bzVac2NHMjg3cHplTjRjcjF1eWtBaXRqOHRPT2Z1bXhaaGVsOFNteVNKSzBFUXVIWmZWT0hoaXRMVHFCYWxRdnhESE1oOC1PRFFSSTF4cHFja0ZNYnFJZzR3Rjh3OVBITHpGdGptVUZ4WHRyNHI3YUdzZXZxU1A1R09YY3RibFhn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "16.12.2026",
+   "eff": {
+    "CEG": "±",
+    "BE": "±"
+   },
+   "impact": "קונסטליישן (CEG) ובלום אנרג'י (BE) נחשבות לשחקניות באנרגיה לתשתיות AI, ומחזור ההשקעה במרכזי נתונים משפיע על שתיהן.",
+   "k": 2026121655,
+   "macro": "בניית מרכזי הנתונים והביקוש לחשמל מצד ה-AI נותרים נושא מרכזי, אך שוק המניות מגיב בזהירות לשאלת ההיקפים.",
+   "src": "TIKR.com",
+   "sum": "מניית קונסטליישן אנרג'י ירדה כ-36% מתחילת 2026 למרות זינוק של 66% ברווחים, והמניה עלתה ב-2.79% ל-242.28 דולר ביום האחרון. וולס פארגו עדיין מציינת יעד של 352 דולר.",
+   "t": [
+    "CEG",
+    "BE"
+   ],
+   "title": "קונסטליישן אנרג'י איבדה 36% מתחילת השנה למרות זינוק של 66% ברווחים",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaXlSTjFuaHlsbFdYQjV2aVlqRXVxOTJCWlFMR01ndnp1Ti1WY09GbW5kTnlfRTBFaFkyblNtQjBXZTBvYmEySUljX1pxRVlsbUlOVVY5bEhTNXZIN2ZEZEpsUWlrVURtU19qb3pYSVBDRTdSc09YZVQ1UHpHNFBhaGtFNi1qZ1pGT2Y5UmJaTmd2N1FETjh2UGdyTjZjU1I5QzFyYjh5T1FfUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSmhUbEJnY3V0ZEFhTHk4Rk0wYWpKMHFhUnNaZ0lIVE1WajAyZUtwYjczcmFsRllTYjZGZnY0YXF1b0hKTG9Bdmc3aUdVd0gwZ1BZWm5QSGZVaDZtQU9nODZNa3JEZTlaUVpGM3VTWTlTcHhGX0xYVEd0S3RQSC1hRWNSbU5hS3JQckFabXQ4U0hUQVRXMVFMN3VRaUlTeVk3S0lKSUU1QXI0WUty?oc=5",
    "auto": true
   }
  ]

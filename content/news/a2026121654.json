@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "16.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "±",
+  "SKHY": "-"
+ },
+ "impact": "סנדיסק (SNDK), מיקרון (MU) ואס-קיי הייניקס (SKHY) חשופות למגמת מחירי הזיכרון, כאשר סנדיסק ו-SKHY נחלשו ביום האחרון.",
+ "k": 2026121654,
+ "macro": "מחזור הזיכרון מבוסס על ביקוש AI, אך התמתנות מחירים צפויה להעמיד את הרווחיות במבחן בשנים הבאות.",
+ "src": "Yahoo Finance",
+ "sum": "מניית סנדיסק ירדה ב-4.58% ל-82.25 דולר, בעקבות חששות מהתמתנות מחירי הזיכרון, גם כשמנכ״ל החברה צופה צמיחה ארוכת טווח ב-NAND.",
+ "t": [
+  "SNDK",
+  "MU",
+  "SKHY"
+ ],
+ "title": "סנדיסק יורדת ב-4.58% לאחר ירידה בביקוש לזיכרון ומחירים מתמתנים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT2RsVHVUWHg1WEg4eEJvak54bzVac2NHMjg3cHplTjRjcjF1eWtBaXRqOHRPT2Z1bXhaaGVsOFNteVNKSzBFUXVIWmZWT0hoaXRMVHFCYWxRdnhESE1oOC1PRFFSSTF4cHFja0ZNYnFJZzR3Rjh3OVBITHpGdGptVUZ4WHRyNHI3YUdzZXZxU1A1R09YY3RibFhn?oc=5",
+ "auto": true
+}

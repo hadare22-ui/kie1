@@ -1,0 +1,21 @@
+{
+ "cat": "מאקרו",
+ "d": "16.12.2026",
+ "eff": {
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "המשקיעים בגוגל (GOOG) ואנתרופיק (ANT) עשויים לשקול את ההערכה מחדש לצד מסגרת הניתוח של ARK.",
+ "k": 2026121650,
+ "macro": "התחרות בין חברות ה-AI הגדולות והשאלה מי ייהנה מהכלכלה של הבינה המלאכותית ממשיכות לעצב את הדיון בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "ARK של קתי ווד מציגה ניתוח שלפיו SpaceX של מאסק מנצחת את OpenAI, Anthropic וגוגל בתרחישי AI, כאשר SPCX עשויה להניב מכירות של 42 טריליון דולר. מדובר בתרחיש אנליטי ולא בתוצאה.",
+ "t": [
+  "GOOG",
+  "ANT"
+ ],
+ "title": "ARK של קתי ווד: SpaceX של מאסק מנצחת את OpenAI ואנתרופיק בתרחישי AI",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkNDaGU2UV9jXzgxNUJoYUdZVFNkY3N6SDZnTHVaQkpsR0xMR3JYY0ZDUEpLLUZySG9vUXUyQm0wMXprcGpYdm1aQXFnZVNGXzZVMG55NXRjM3NHTFVWNE15YTY5czhxQnk0SmNSRnpGcnd5cV91VlNOU3JOUVFweXJnV1JWUy1OMGlvZXJCcGZzRUk?oc=5",
+ "auto": true
+}

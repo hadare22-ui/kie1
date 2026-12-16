@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת במרכז הסיכון הגיאופוליטי והרגולטורי, בעוד שברודקום (AVGO) וטי-אס-אם-סי (TSM) חשופות לאותה מערכת יחסי סחר ויצוא שבבים.",
+ "k": 2026121651,
+ "macro": "יחסי ארה״ב-סין והגבלות היצוא על שבבי AI נשארים גורם מרכזי לתנודתיות בסקטור השבבים.",
+ "src": "CNBC",
+ "sum": "הנשיא טראמפ מסר כי שוחח עם נשיא סין שי צ'ינפינג על הטענות נגד ג׳נסן הואנג, מנכ״ל אנבידיה. המניה ירדה ב-3.56% ביום האחרון ל-119.22 דולר.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "טראמפ אומר שדיבר עם שי על הטענות נגד מנכ״ל אנבידיה, ג׳נסן הואנג",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CTVRHeTIyaWFfamZUUGJQcF9jWE81bmdMbVJ6VnN4enlTbmJ2M2szNEVTZUw5aU9ldDR0V2dHQjd4VVEwYkotbTFJRlhaYnF0TUJQcVNPRk5iam5oUWFuVHBRcElZM0VRMlHSAW9BVV95cUxNT3NqYkFYN0ZFV0ZJVHprTHpRVzJJZHkwd1IwUTlvWDg1M2xEel84bVFaZnItSy0teE1LTXFqbzJaZUxjUU1YWXpleWYyeEhTNWwtRmpsZkZSN3lHTnlBdWg5UW44TW5abzlqSlpsX2c?oc=5",
+ "auto": true
+}
