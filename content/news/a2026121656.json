@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה ונביוס עשויות להיות מושפעות מכל התפתחות בתחום יחסי ארה״ב–סין ובשאלת הרשאות הייצוא לשבבים.",
+ "k": 2026121656,
+ "macro": "הקשר המדיני בין וושינגטון לבייג׳ין נשאר גורם מרכזי בתמחור מניות השבבים.",
+ "src": "Reuters",
+ "sum": "הנשיא טראמפ מסר שדיבר עם נשיא סין שי ג׳ינפינג בנוגע לטענות נגד מנכ״ל אנבידיה, ג׳נסן הואנג. פרטי השיחה וההשלכות על יחסי הסחר אינם ידועים מהמקור.",
+ "t": [
+  "NVDA",
+  "NBIS"
+ ],
+ "title": "טראמפ אומר שדיבר עם שי ג׳ינפינג על ג׳נסן הואנג מאנבידיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXBsSnZveWZtOFk3NzFlQ1NHbkFKWElER2VIZHE0MXgtRC01ZGtiaVdOLUc5NUZvTENiWTlSdDM0T2FlbklxTTNyaVpLbEhFSjk4VU40OXZoVnZsV0FqXzJrZjJnVmxIN1B1czVhUk9oV2dRSU9vRWhiT2ZnZVFOSE9Ha0VuVjN5ekdUOUNoT2NkNllzbm9RR2JsXzZzUQ?oc=5",
+ "auto": true
+}

@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±",
+  "MU": "±",
+  "SKHY": "±"
+ },
+ "impact": "הידיעה מחזקת את החשש מפני דליפת שבבים דרך ערוצים עקיפים, ולכן רלוונטית לאנבידיה, לברודקום ולמיקרון.",
+ "k": 2026121660,
+ "macro": "אכיפת בקרות הייצוא על סין נותרת בליבת הדיון הרגולטורי בתעשיית השבבים.",
+ "src": "Reuters",
+ "sum": "לפי מסמכים שנבדקו על ידי רויטרס, חברות הקשורות ל-Inspur, שנמצאת ברשימה השחורה האמריקאית, שלחו שרתים בשווי כ-4 מיליארד דולר לבייטדאנס. המקור אינו מפרט אילו שבבים נכללו.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY"
+ ],
+ "title": "בלעדי: שרתים בשווי 4 מיליארד דולר נשלחו לבייטדאנס דרך חברות הקשורות ל-Inspur",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5",
+ "auto": true
+}

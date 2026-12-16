@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-16T04:47+02:00",
+  "generated": "2026-12-16T08:42+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2938,
+    "input_tokens": 2813,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3848,
+    "output_tokens": 3939,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3069,
+    "input_tokens": 2988,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4190,
+    "output_tokens": 4569,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2795,
+    "input_tokens": 2152,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3938,
+    "output_tokens": 3107,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1777,
+    "input_tokens": 516,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2112,
+    "output_tokens": 147,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,30 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 520,
+    "input_tokens": 24909,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 137,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24887,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2537,
+    "output_tokens": 2869,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -102,22 +86,22 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 346,
-  "items": 298,
+  "items_collected": 348,
+  "items": 299,
   "model_turn": true,
   "il_items": {
-   "LUMI": 4,
+   "LUMI": 3,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
    "FIBI": 4,
    "HARL": 3,
    "PHOE": 2,
-   "CLIS": 4,
+   "CLIS": 3,
    "MGDL": 6,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 0,
+   "NICE": 1,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
@@ -132,94 +116,95 @@
    "blocked": []
   },
   "main_items": 6,
-  "pruned": [
-   "a2026120613.json",
-   "a2026120568.json",
-   "a2026120573.json",
-   "a2026120606.json",
-   "a2026120591.json",
-   "a2026120569.json",
-   "a2026120585.json",
-   "a2026120612.json",
-   "a2026120557.json",
-   "a2026120602.json",
-   "a2026120599.json",
-   "a2026120555.json",
-   "a2026120589.json",
-   "a2026120563.json",
-   "a2026120614.json",
-   "a2026120600.json",
-   "a2026120584.json",
-   "a2026120607.json",
-   "a2026120596.json",
-   "a2026120594.json",
-   "a2026120558.json",
-   "a2026120552.json",
-   "a2026120554.json",
-   "a2026120559.json",
-   "a2026120608.json",
-   "a2026120597.json",
-   "a2026120595.json",
-   "a2026120566.json",
-   "a2026120598.json",
-   "a2026120576.json",
-   "a2026120583.json",
-   "a2026120590.json",
-   "a2026120567.json",
-   "a2026120605.json",
-   "a2026120565.json",
-   "a2026120553.json",
-   "a2026120581.json",
-   "a2026120560.json",
-   "a2026120593.json",
-   "a2026120582.json",
-   "a2026120587.json",
-   "a2026120611.json",
-   "a2026120561.json",
-   "a2026120580.json",
-   "a2026120575.json",
-   "a2026120571.json",
-   "a2026120586.json",
-   "a2026120609.json",
-   "a2026120603.json",
-   "a2026120556.json",
-   "a2026120592.json",
-   "a2026120550.json",
-   "a2026120610.json",
-   "a2026120601.json",
-   "a2026120562.json",
-   "a2026120588.json",
-   "a2026120564.json",
-   "a2026120578.json",
-   "a2026120604.json",
-   "a2026120551.json",
-   "a2026120574.json",
-   "a2026120570.json",
-   "a2026120579.json",
-   "a2026120572.json",
-   "a2026120577.json"
-  ]
+  "pruned": []
  },
  "main": [
   {
-   "cat": "מאקרו",
+   "cat": "שבבים",
    "d": "16.12.2026",
    "eff": {
-    "GOOG": "±",
-    "ANT": "±"
+    "NVDA": "±",
+    "NBIS": "±"
    },
-   "impact": "המשקיעים בגוגל (GOOG) ואנתרופיק (ANT) עשויים לשקול את ההערכה מחדש לצד מסגרת הניתוח של ARK.",
-   "k": 2026121650,
-   "macro": "התחרות בין חברות ה-AI הגדולות והשאלה מי ייהנה מהכלכלה של הבינה המלאכותית ממשיכות לעצב את הדיון בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "ARK של קתי ווד מציגה ניתוח שלפיו SpaceX של מאסק מנצחת את OpenAI, Anthropic וגוגל בתרחישי AI, כאשר SPCX עשויה להניב מכירות של 42 טריליון דולר. מדובר בתרחיש אנליטי ולא בתוצאה.",
+   "impact": "אנבידיה ונביוס עשויות להיות מושפעות מכל התפתחות בתחום יחסי ארה״ב–סין ובשאלת הרשאות הייצוא לשבבים.",
+   "k": 2026121656,
+   "macro": "הקשר המדיני בין וושינגטון לבייג׳ין נשאר גורם מרכזי בתמחור מניות השבבים.",
+   "src": "Reuters",
+   "sum": "הנשיא טראמפ מסר שדיבר עם נשיא סין שי ג׳ינפינג בנוגע לטענות נגד מנכ״ל אנבידיה, ג׳נסן הואנג. פרטי השיחה וההשלכות על יחסי הסחר אינם ידועים מהמקור.",
    "t": [
-    "GOOG",
+    "NVDA",
+    "NBIS"
+   ],
+   "title": "טראמפ אומר שדיבר עם שי ג׳ינפינג על ג׳נסן הואנג מאנבידיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXBsSnZveWZtOFk3NzFlQ1NHbkFKWElER2VIZHE0MXgtRC01ZGtiaVdOLUc5NUZvTENiWTlSdDM0T2FlbklxTTNyaVpLbEhFSjk4VU40OXZoVnZsV0FqXzJrZjJnVmxIN1B1czVhUk9oV2dRSU9vRWhiT2ZnZVFOSE9Ha0VuVjN5ekdUOUNoT2NkNllzbm9RR2JsXzZzUQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "16.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "+",
+    "ANT": "+"
+   },
+   "impact": "הגריעה ממדד מזוהה כלחץ מכירות פסיבי על CoreWeave, ומשמעותה לנביוס כחברה היחידה בתחום הניאו-ענן במדד.",
+   "k": 2026121657,
+   "macro": "שינויי ההרכב במדד הטכנולוגי משקפים את הפיזור המחודש של משקיעים בין שמות תשתית ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "על פי הדיווח, CoreWeave צפויה לעזוב את מדד נאסד״ק-100 במסגרת שינויי ההרכב של המדד. לאחר ההודעה המניה נסחרה ב-41.24 דולר, עם עלייה של 4.27% ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS",
     "ANT"
    ],
-   "title": "ARK של קתי ווד: SpaceX של מאסק מנצחת את OpenAI ואנתרופיק בתרחישי AI",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWkNDaGU2UV9jXzgxNUJoYUdZVFNkY3N6SDZnTHVaQkpsR0xMR3JYY0ZDUEpLLUZySG9vUXUyQm0wMXprcGpYdm1aQXFnZVNGXzZVMG55NXRjM3NHTFVWNE15YTY5czhxQnk0SmNSRnpGcnd5cV91VlNOU3JOUVFweXJnV1JWUy1OMGlvZXJCcGZzRUk?oc=5",
+   "title": "CoreWeave צפויה להיגרע ממדד נאסד״ק-100",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNekpkQ2NKbGdoc3NNTW5hZGtGc1VLY3dmTWgwXzc4T0hIUi1ESVlQQjRGM2FTdG0wSlV6c3BsTE1ZZ1A2SUp6MkI3dHlvaGdlZFNCOVBPakhWTmFpQ3NFNWpteUNWUjd1cW1SdkRjUzJwejVXcjVkbWYxLTR6eDJjTEJHM3Q0SE5WV1VJenVNSHN1Sm1GbEFpUXhQel9RdTZ1?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "16.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "NVDA": "-",
+    "ANT": "-"
+   },
+   "impact": "CoreWeave, נביוס ו-AMD חשופות לחשש מפני עיכוב במימון מרכזי נתונים, בעוד אנבידיה נחשפת לאותו סיכון דרך לקוחות הניאו-ענן.",
+   "k": 2026121658,
+   "macro": "השאלה אם הוצאות ההון על תשתית AI ימומנו במלואן נותרת הסיכון המרכזי של הסקטור.",
+   "src": "TIKR.com",
+   "sum": "לפי הדיווחים, Nscale השהתה מרכז נתונים של Anthropic בשווי 45 מיליארד דולר, ובעקבות זאת צנחה AMD ב-7% על חששות מימון. מניות הניאו-ענן נפלו גם הן בתגובה לאזהרת אנבידיה מעיכובים במימון.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "NVDA",
+    "ANT"
+   ],
+   "title": "חששות מימון בתשתית AI: הנפילה בניאו-ענן לאחר השהיית מרכז נתונים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQREFja3k3Q2pRYkVQT2lpNzQ3VEtfdnpUektFcVo1ZjhyQnljUm5MT0dpUy0ybUFEZzJ1c2JUYVdCZGFsZ1lqaTkySlhqYmF4YVYxc2t5V29FcW54WHlaZnA1MGV5WDZ6a1MxVEtKM2d1eENTOUo3c2h5UW1rdU5WWWhrMU9ROVNrMG8wY0NPOGJDdk5aRGliR1hEb1Y5eVN0Q0FYTVVIdFlLSUZlUzZjeXMwWQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ממשל תאגידי",
+   "d": "16.12.2026",
+   "eff": {
+    "NVDA": "-"
+   },
+   "impact": "אנבידיה עשויה להיחשף לסיכון ממשלי וממשל תאגידי בשל הבדיקה, ומרבית המשקיעים ממתינים לבירור.",
+   "k": 2026121659,
+   "macro": "מבחן הממשל התאגידי מתעצם במניות הטכנולוגיה המובילות בשוק.",
+   "src": "כלכליסט",
+   "sum": "לפי דיווחים בעיתונות הכלכלית והכללית, מנכ״ל אנבידיה ג׳נסן הואנג הודה בניהול קשרים נוספים. ניו יורק בודקת את ידיעת דירקטוריון אנבידיה על עניינים ועסקאות לקוחות של הואנג, לפי דיווח ה-WSJ.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "ג׳נסן הואנג הודה בקשרים נוספים עם נשים שאינן אמריקאיות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0yeHFyRkZMNC1JY0YzYVJ1Ri1veTQwRjBHMGNQTG03QVhkelRsZTlUT0RuUldkQkI5YzE1dm9Ucm9BaXZTRElOWU81dVVrQ1RuanpGVzhUZ1ZNZE43QWdWZnZB?oc=5",
    "auto": true
   },
   {
@@ -228,107 +213,46 @@
    "eff": {
     "NVDA": "-",
     "AVGO": "±",
-    "TSM": "±"
+    "TSM": "±",
+    "MU": "±",
+    "SKHY": "±"
    },
-   "impact": "אנבידיה (NVDA) נמצאת במרכז הסיכון הגיאופוליטי והרגולטורי, בעוד שברודקום (AVGO) וטי-אס-אם-סי (TSM) חשופות לאותה מערכת יחסי סחר ויצוא שבבים.",
-   "k": 2026121651,
-   "macro": "יחסי ארה״ב-סין והגבלות היצוא על שבבי AI נשארים גורם מרכזי לתנודתיות בסקטור השבבים.",
-   "src": "CNBC",
-   "sum": "הנשיא טראמפ מסר כי שוחח עם נשיא סין שי צ'ינפינג על הטענות נגד ג׳נסן הואנג, מנכ״ל אנבידיה. המניה ירדה ב-3.56% ביום האחרון ל-119.22 דולר.",
+   "impact": "הידיעה מחזקת את החשש מפני דליפת שבבים דרך ערוצים עקיפים, ולכן רלוונטית לאנבידיה, לברודקום ולמיקרון.",
+   "k": 2026121660,
+   "macro": "אכיפת בקרות הייצוא על סין נותרת בליבת הדיון הרגולטורי בתעשיית השבבים.",
+   "src": "Reuters",
+   "sum": "לפי מסמכים שנבדקו על ידי רויטרס, חברות הקשורות ל-Inspur, שנמצאת ברשימה השחורה האמריקאית, שלחו שרתים בשווי כ-4 מיליארד דולר לבייטדאנס. המקור אינו מפרט אילו שבבים נכללו.",
    "t": [
     "NVDA",
     "AVGO",
-    "TSM"
-   ],
-   "title": "טראמפ אומר שדיבר עם שי על הטענות נגד מנכ״ל אנבידיה, ג׳נסן הואנג",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CTVRHeTIyaWFfamZUUGJQcF9jWE81bmdMbVJ6VnN4enlTbmJ2M2szNEVTZUw5aU9ldDR0V2dHQjd4VVEwYkotbTFJRlhaYnF0TUJQcVNPRk5iam5oUWFuVHBRcElZM0VRMlHSAW9BVV95cUxNT3NqYkFYN0ZFV0ZJVHprTHpRVzJJZHkwd1IwUTlvWDg1M2xEel84bVFaZnItSy0teE1LTXFqbzJaZUxjUU1YWXpleWYyeEhTNWwtRmpsZkZSN3lHTnlBdWg5UW44TW5abzlqSlpsX2c?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "16.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "ANT": "+"
-   },
-   "impact": "אנבידיה (NVDA) נחלשת בעוד שאנתרופיק (ANT) נהנית מביקוש מוסדי, ומשקף פיצול בין שמות ה-AI השונים בשוק.",
-   "k": 2026121652,
-   "macro": "השוק עובר לתמחור סלקטיבי של מניות ה-AI, תוך הפרדה בין מובילי התשתיות לחברות התוכנה והמודלים.",
-   "src": "גלובס",
-   "sum": "וול סטריט ננעלה בירידות, כשאנבידיה נסחרת בשפל חדש של 52 שבועות ואנתרופיק מגיעה לשיא תוך-יומי לאחר ההנפקה. אנבידיה ירדה ב-3.56% ל-119.22 דולר ואנתרופיק עלתה ב-4.88% ל-129.22 דולר.",
-   "t": [
-    "NVDA",
-    "ANT"
-   ],
-   "title": "וול סטריט ננעלה בירידות; אנתרופיק בשיא, אנבידיה בשפל חדש",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBtbTRKMW9ZWU5XVU8xVC0wSk5tRW5MSkQ4eFpNbnJrTUd1cW0yWXFDaUlIWnB6M3ZEdFpLYnVGVWR3ajJYN3UxRTRsR1dmN0xnUTZsWXdsYkh5LXZENjBVUnBzeF9LRGND?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "16.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "CoreWeave (CRWV) נהנית משיפור תנאי המימון, ובעקיפין נביוס (NBIS) נחשבת לשחקנית באותו סקטור ניאו-ענן.",
-   "k": 2026121653,
-   "macro": "מימון תשתיות ה-AI הופך לנושא מרכזי, וחברות הענן מתחרות על הון זול להרחבת קיבולת.",
-   "src": "Yahoo Finance",
-   "sum": "CoreWeave גייסה הלוואה בסך 4.3 מיליארד דולר בשיעור נמוך משמעותית משיעור אג״ח הזבל שלה. המניה עלתה ב-4.27% ל-41.24 דולר ביום האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "CoreWeave גייסה 4.3 מיליארד דולר בהלוואה בדירוג השקעה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOF82OWpWUFVzWmFnUllkVjVnWlFUNHhkajBNeXQxb0ZtVHdnU05fWWJOMzd2d3pPazJ4ZmVkOW5CS0wtYjVsQ1B5Y1BfdWU2bkFybGZRYThNbFZYOGxzUG1fR3Axb1AtSTlydFRlOUJ5Vmlsa0VUYkZ3RHdLc0ZhSTRZSkNPdUhaT2hxSm0zN2NNMXc5U0Q4?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "16.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "±",
-    "SKHY": "-"
-   },
-   "impact": "סנדיסק (SNDK), מיקרון (MU) ואס-קיי הייניקס (SKHY) חשופות למגמת מחירי הזיכרון, כאשר סנדיסק ו-SKHY נחלשו ביום האחרון.",
-   "k": 2026121654,
-   "macro": "מחזור הזיכרון מבוסס על ביקוש AI, אך התמתנות מחירים צפויה להעמיד את הרווחיות במבחן בשנים הבאות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית סנדיסק ירדה ב-4.58% ל-82.25 דולר, בעקבות חששות מהתמתנות מחירי הזיכרון, גם כשמנכ״ל החברה צופה צמיחה ארוכת טווח ב-NAND.",
-   "t": [
-    "SNDK",
+    "TSM",
     "MU",
     "SKHY"
    ],
-   "title": "סנדיסק יורדת ב-4.58% לאחר ירידה בביקוש לזיכרון ומחירים מתמתנים",
+   "title": "בלעדי: שרתים בשווי 4 מיליארד דולר נשלחו לבייטדאנס דרך חברות הקשורות ל-Inspur",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT2RsVHVUWHg1WEg4eEJvak54bzVac2NHMjg3cHplTjRjcjF1eWtBaXRqOHRPT2Z1bXhaaGVsOFNteVNKSzBFUXVIWmZWT0hoaXRMVHFCYWxRdnhESE1oOC1PRFFSSTF4cHFja0ZNYnFJZzR3Rjh3OVBITHpGdGptVUZ4WHRyNHI3YUdzZXZxU1A1R09YY3RibFhn?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "שבבים",
    "d": "16.12.2026",
    "eff": {
-    "CEG": "±",
-    "BE": "±"
+    "AVGO": "+",
+    "MRVL": "+"
    },
-   "impact": "קונסטליישן (CEG) ובלום אנרג'י (BE) נחשבות לשחקניות באנרגיה לתשתיות AI, ומחזור ההשקעה במרכזי נתונים משפיע על שתיהן.",
-   "k": 2026121655,
-   "macro": "בניית מרכזי הנתונים והביקוש לחשמל מצד ה-AI נותרים נושא מרכזי, אך שוק המניות מגיב בזהירות לשאלת ההיקפים.",
+   "impact": "ברודקום היא המוקד הישיר של הנתון, ו-Coherent וכן מרוול נחשבות כחברות שמושפעות ממגמת הביקוש לשבבי AI.",
+   "k": 2026121661,
+   "macro": "הביקוש לשבבי AI ממשיך להתרכז בשמות ספציפיים בתעשייה.",
    "src": "TIKR.com",
-   "sum": "מניית קונסטליישן אנרג'י ירדה כ-36% מתחילת 2026 למרות זינוק של 66% ברווחים, והמניה עלתה ב-2.79% ל-242.28 דולר ביום האחרון. וולס פארגו עדיין מציינת יעד של 352 דולר.",
+   "sum": "לפי דיווח TIKR, מנכ״ל ברודקום אמר שהכנסות שבבי ה-AI של החברה עלו ב-245% לעומת השנה הקודמת. Coherent זינקה ב-5% בעקבות הדברים, ומניית ברודקום נסחרה ב-349.95 דולר.",
    "t": [
-    "CEG",
-    "BE"
+    "AVGO",
+    "MRVL"
    ],
-   "title": "קונסטליישן אנרג'י איבדה 36% מתחילת השנה למרות זינוק של 66% ברווחים",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSmhUbEJnY3V0ZEFhTHk4Rk0wYWpKMHFhUnNaZ0lIVE1WajAyZUtwYjczcmFsRllTYjZGZnY0YXF1b0hKTG9Bdmc3aUdVd0gwZ1BZWm5QSGZVaDZtQU9nODZNa3JEZTlaUVpGM3VTWTlTcHhGX0xYVEd0S3RQSC1hRWNSbU5hS3JQckFabXQ4U0hUQVRXMVFMN3VRaUlTeVk3S0lKSUU1QXI0WUty?oc=5",
+   "title": "ברודקום: הכנסות שבבי ה-AI עלו ב-245% משנה לשנה",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdERfU0VVeFlIdUpZZTRtMlM2LWIyNzQxNkItY3hiYkJ3enY4dGIxYk1GTjNNS3pSVko5T2RyREM0M3NZTEpRdHhDVHk1TVJfNWhRNnVjcXJEWDBMbUo3cnlQSTVpa2FBSWhZcHZjMDhtUVVQdlVrS0gtMVJKWkxTa2pTeGFNTWJFUU1RN3dTREJNalgxVzI2d01adWVvN1dWQmFvei1hSGdwbVNC?oc=5",
    "auto": true
   }
  ]

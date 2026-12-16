@@ -1,0 +1,25 @@
+{
+ "cat": "ענן",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "NVDA": "-",
+  "ANT": "-"
+ },
+ "impact": "CoreWeave, נביוס ו-AMD חשופות לחשש מפני עיכוב במימון מרכזי נתונים, בעוד אנבידיה נחשפת לאותו סיכון דרך לקוחות הניאו-ענן.",
+ "k": 2026121658,
+ "macro": "השאלה אם הוצאות ההון על תשתית AI ימומנו במלואן נותרת הסיכון המרכזי של הסקטור.",
+ "src": "TIKR.com",
+ "sum": "לפי הדיווחים, Nscale השהתה מרכז נתונים של Anthropic בשווי 45 מיליארד דולר, ובעקבות זאת צנחה AMD ב-7% על חששות מימון. מניות הניאו-ענן נפלו גם הן בתגובה לאזהרת אנבידיה מעיכובים במימון.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA",
+  "ANT"
+ ],
+ "title": "חששות מימון בתשתית AI: הנפילה בניאו-ענן לאחר השהיית מרכז נתונים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQREFja3k3Q2pRYkVQT2lpNzQ3VEtfdnpUektFcVo1ZjhyQnljUm5MT0dpUy0ybUFEZzJ1c2JUYVdCZGFsZ1lqaTkySlhqYmF4YVYxc2t5V29FcW54WHlaZnA1MGV5WDZ6a1MxVEtKM2d1eENTOUo3c2h5UW1rdU5WWWhrMU9ROVNrMG8wY0NPOGJDdk5aRGliR1hEb1Y5eVN0Q0FYTVVIdFlLSUZlUzZjeXMwWQ?oc=5",
+ "auto": true
+}

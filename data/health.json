@@ -1,22 +1,23 @@
 {
- "generated": "2026-12-16T04:49+02:00",
- "ok": true,
- "critical": [],
+ "generated": "2026-12-16T08:44+02:00",
+ "ok": false,
+ "critical": [
+  "טריות data/index_drivers.json [המקור לא פרסם]: items.VIX.date 2026-12-14 (פיגור 1 ימי מסחר)"
+ ],
  "minor": [
   "חדשות 15.12.2026: רק 9 מתוך 10",
   "10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "רגולציה: 11 פריטים בלי הסבר בעברית",
-  "מאקרו ישראל: exports: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה); imports: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה); trade_bal: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה)",
+  "עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית קאתיי פיננסי עלתה ב-41%, פובון פיננ']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
   "עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
   "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
  ],
  "issues": [
+  "חשוב: טריות data/index_drivers.json [המקור לא פרסם]: items.VIX.date 2026-12-14 (פיגור 1 ימי מסחר)",
   "משני: חדשות 15.12.2026: רק 9 מתוך 10",
   "משני: 10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "משני: 10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "משני: רגולציה: 11 פריטים בלי הסבר בעברית",
-  "משני: מאקרו ישראל: exports: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה); imports: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה); trade_bal: נשאר הערך מ-11.2026 (ValueError: יצוא/יבוא חסרים בתשובה)",
+  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית קאתיי פיננסי עלתה ב-41%, פובון פיננ']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
   "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
   "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
  ],
@@ -27,7 +28,7 @@
   "age_h_rates": 0.2,
   "age_h_research": 0.1,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 6.4,
+  "age_h_hotnews": 10.3,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
@@ -53,12 +54,12 @@
   },
   "news_pending": 1,
   "news_pending_old": 1,
-  "news_items": 298,
+  "news_items": 299,
   "news_main": 6,
   "news_rejected": 0,
   "brief_source": "model",
   "content_bonds_days": 1,
-  "content_brief_days": 1,
+  "content_brief_days": 0,
   "content_events_days": 0,
   "content_houses_days": 3,
   "content_ilmarket_days": 10,
@@ -67,16 +68,27 @@
   "content_regions_days": 12,
   "content_reports_days": 7,
   "content_scen_days": 3,
-  "content_sectors_days": 1
+  "content_sectors_days": 0
  },
  "freshness": {
   "checked": 465,
   "counts": {
    "auto": 0,
-   "source": 0,
+   "source": 1,
    "manual": 1
   },
   "stale": [
+   {
+    "file": "data/index_drivers.json",
+    "path": "items.VIX.date",
+    "date": "2026-12-14",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "lag_sessions": 1,
+    "tol": 0,
+    "market": "us"
+   },
    {
     "file": "content/val/analysts.json",
     "path": "TASE",

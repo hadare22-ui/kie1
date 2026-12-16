@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "+",
+  "ANT": "+"
+ },
+ "impact": "הגריעה ממדד מזוהה כלחץ מכירות פסיבי על CoreWeave, ומשמעותה לנביוס כחברה היחידה בתחום הניאו-ענן במדד.",
+ "k": 2026121657,
+ "macro": "שינויי ההרכב במדד הטכנולוגי משקפים את הפיזור המחודש של משקיעים בין שמות תשתית ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "על פי הדיווח, CoreWeave צפויה לעזוב את מדד נאסד״ק-100 במסגרת שינויי ההרכב של המדד. לאחר ההודעה המניה נסחרה ב-41.24 דולר, עם עלייה של 4.27% ביום המסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "ANT"
+ ],
+ "title": "CoreWeave צפויה להיגרע ממדד נאסד״ק-100",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNekpkQ2NKbGdoc3NNTW5hZGtGc1VLY3dmTWgwXzc4T0hIUi1ESVlQQjRGM2FTdG0wSlV6c3BsTE1ZZ1A2SUp6MkI3dHlvaGdlZFNCOVBPakhWTmFpQ3NFNWpteUNWUjd1cW1SdkRjUzJwejVXcjVkbWYxLTR6eDJjTEJHM3Q0SE5WV1VJenVNSHN1Sm1GbEFpUXhQel9RdTZ1?oc=5",
+ "auto": true
+}
