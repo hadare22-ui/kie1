@@ -1,98 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-16T18:24+02:00",
+  "generated": "2026-12-16T19:46+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2951,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4122,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2761,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4054,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1834,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2447,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 602,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 329,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25849,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2280,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
-  "items_collected": 357,
-  "items": 304,
+  "items_collected": 358,
+  "items": 302,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 1,
    "MZTF": 6,
    "FIBI": 4,
    "HARL": 3,
@@ -110,132 +29,14 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 6,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "אנרגיה",
-   "d": "16.12.2026",
-   "eff": {
-    "CEG": "+"
-   },
-   "impact": "קונסטליישן אנרג'י (CEG) מושפעת ישירות מהחדשות על הגרעין, ובתוכה גם תחום האנרגיה הגרעינית שמזין את ביקוש מרכזי הנתונים.",
-   "k": 2026121669,
-   "macro": "הביקוש לחשמל ממרכזי נתונים של בינה מלאכותית ממשיך להניע את סקטור האנרגיה והגרעין בארה״ב.",
-   "src": "Yahoo Finance",
-   "sum": "דווח על חדשות צמיחה חדשות בתחום הגרעין של קונסטליישן אנרג'י. המניה נסחרה ב-242.28 דולר בסגירה האחרונה (15.12), עם עלייה של 2.79% ביום המסחר.",
-   "t": [
-    "CEG"
-   ],
-   "title": "קונסטליישן אנרג'י: צמיחה חדשה בגרעין עשויה להפוך את המניה לסבירה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGctTlI1QUNGcFRVWEJpTzlRNWhmOHI2d3Q3ckJVYVRxbTBsc01jYWZSTDdlLW9VekFDTE1BQlJOWkRfOXNKQnppWlRBU3VSUlBKaU5mRDFxczBWMnpYMnJYZkJSLS14cVl3ajhfNXRaaFpVM3RJY0V5SWlTcmo2ZFJHa1J4TFNTcTZkbzRicGY5Q2J5NzkwNW82dXJsa1kx?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "AI / מימון",
-   "d": "16.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "GOOG": "±"
-   },
-   "impact": "הקושי של OpenAI בגיוס מימון עשוי להשפיע על מיקרוסופט (MSFT), שמחזיקה בשותפות עמוקה עם החברה, ועל אלפבית (GOOG) בהקשר של תחרות ה-AI.",
-   "k": 2026121670,
-   "macro": "מירוץ ה-AI דורש הון עצום, ושינוי במצב המימון של השחקנים המובילים משפיע על כל שרשרת האספקה של הסקטור.",
-   "src": "Reuters",
-   "sum": "לפי מקורות שפרסם רויטרס, OpenAI מתקשה לגייס אשראי נוסף מבנקים. הכותרת אינה מפרטת את היקף הבקשה.",
-   "t": [
-    "MSFT",
-    "GOOG"
-   ],
-   "title": "OpenAI נתקלת בהתנגדות מבנקים בניסיון לגייס אשראי נוסף",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVHotY04xVXdXcWwzd3A1bjcxbUNBbGdNNzVFQ05kdmd5dU9YTUlVMGExbmhWYmR6YUZUY2xacDdYVVFiZnJwdFV3clJPT2ZZN2J2TTVWczdhb1BvYUdQend2Tl9vSzdRcmExcXNQbWRyS0hDbXNJaE9zdEJWMkVuS3FGWi1kLThheFVfWnk0TDUxME1wU1F2aFpCWHhpQXBZLXVnUWZDdEg?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "16.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) מושפעת מסיכון מוניטין וממתח סביב ההנהלה הבכירה, בזמן שהמניה כבר נמצאת בלחץ מכירות.",
-   "k": 2026121671,
-   "macro": "סקטור השבבים נמצא תחת בחינה רגולטורית ופוליטית מוגברת בארה״ב ובסין.",
-   "src": "YNET",
-   "sum": "מנכ״ל אנבידיה ג׳נסן הואנג הודה בקשרים נוספים עם נשים שאינן אמריקאיות, לפי הדיווח. אנבידיה נסחרה ב-119.22 דולר בסגירה של 15.12 לאחר ירידה של 3.56%.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "מנכ״ל אנבידיה הודה בקשרים נוספים עם נשים שאינן אמריקאיות",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5aUG9DczdYQTFzWnU1eXNLTEV5S2FmUkNzWlFKQmtFNlJHQ2N5M3FNWFZiR0tCNlBYZzFuSS1UMElEUVBjVHpMTVFISk9KdEZ2UG5hYnpyMVVlMUNzN1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן / מימון",
-   "d": "16.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "הסיכון למימון משפיע בעיקר על CoreWeave (CRWV) ועל נביוס (NBIS), שחשופות ישירות לתשתיות ה-AI.",
-   "k": 2026121672,
-   "macro": "חששות מימון בתשתית ה-AI הם נושא חוזר בשוק, והם עשויים להשפיע על כל ענף מרכזי הנתונים.",
-   "src": "TIKR.com",
-   "sum": "אנליסט שוק הזהיר שאורקל עלולה להיות ״הדבקה״ לשאר תחום ה-AI אם תנאי המימון יתהדקו, וציין כי CoreWeave היא הבאה בתור. כותרות אחרות מאותו יום ציינו ירידות חדות בניאו-ענן.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "אנליסט: אורקל עלולה להדביק את שאר תחום ה-AI אם המימון יתהדק",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQWF0aDVpRUF2UlFxakFmT0JYSmdJU1dQMlV2X19WazZGT2NWOURNWkQ2dFNqeU4zRTduaENBY2JHMHlzWEhTMFFYMVhWM3ZMZGNWQzc5UlYwM2pIV24xVVd1cHo2Ymx0WXQwSDVhc1lMR1oxRHpQczZnRmdlblFaM1BZNThyTkdTU2pRUUowSXZIQjdDazVRYnhRZy1BQjdkMVo2aElRZ0hmNXhPY0dYcU0zYVBuS3AwM2tJNXc5S3pIakdIbkFOdXh0TQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "16.12.2026",
-   "eff": {
-    "ONDS": "±"
-   },
-   "impact": "אונדס (ONDS) נכללת בתחום הרחפנים, ולכן החדשות על הסקטור רלוונטיות לה.",
-   "k": 2026121673,
-   "macro": "ביטחון ורחפנים הפכו לנושא השקעה מרכזי, במיוחד לאחר שינויים בדוקטרינות צבאיות ומעבר לטכנולוגיות אוטונומיות.",
-   "src": "Yahoo Finance",
-   "sum": "דווח על שלוש מניות בתחום הרחפנים שכדאי לעקוב אחרי התקדמותן המסחרית לקראת 2027. ידיעה זו מציגה תחזית מגמה ולא אירוע מוגדר.",
-   "t": [
-    "ONDS"
-   ],
-   "title": "שלוש מניות רחפנים לעקוב אחריהן להתקדמות מסחרית ב-2027",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZWtqLVBaMlJPb21WVzRQYnA1UWhVSl8tRFhiMS1leFZ1UTRQekZBNkdTWGtSMHp4SXNyWl9qREc5RU93SGlnQ1hKaFktTlgzeDNuVmY4d1pQRnhtb0VvaGE0WVpabVN5dTFjMFZnc01CaEhTcE5GbExiaVZieHBlSWZoUFhzQm9uaDhuZEZWYmJIb04yUHFv?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "AI / סייבר",
-   "d": "16.12.2026",
-   "eff": {
-    "GOOG": "+"
-   },
-   "impact": "אלפבית (GOOG) מושפעת מהשקת המוצר החדש בתחום הסייבר, שמוסיף לתיק הבינה המלאכותית שלה. המניה נסחרה ב-258.92 דולר ביום המסחר האחרון, בירידה של 1.57%.",
-   "k": 2026121674,
-   "macro": "מודלי AI לסייבר מעלים שאלות על סיכונים בטחוניים, והדיון הרגולטורי על בטיחות המודלים מתחזק.",
-   "src": "CNBC",
-   "sum": "גוגל השיקה מודל Gemini Titanium המיועד לסייבר. מעבדות מתחרות שוקלות סיכוני פריצה במקביל להשקה, לפי דיווח CNBC.",
-   "t": [
-    "GOOG"
-   ],
-   "title": "גוגל משיקה את Gemini Titanium לאבטחת סייבר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYnRVREZseGtiakhiOExiSE03VEtXaXFaOG9hUGN2MS0zTzJ4OUxtc2FZempHR2hiOFRpVm92QjJnNHRuVDFOOF9TTW5GR2VXUVpMNUtaUkZnRG5xM3Rzb19YSDFmVmQwQm0zSnIyRXZyTWtybjlIOUZseTE2d0pUc19HSGNPcC1OU29lYzRPUVY3LWtkNkRKV3VMdmI?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }

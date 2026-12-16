@@ -1,23 +1,20 @@
 {
- "generated": "2026-12-16T08:44+02:00",
- "ok": false,
- "critical": [
-  "טריות data/index_drivers.json [המקור לא פרסם]: items.VIX.date 2026-12-14 (פיגור 1 ימי מסחר)"
- ],
+ "generated": "2026-12-16T19:47+02:00",
+ "ok": true,
+ "critical": [],
  "minor": [
-  "חדשות 15.12.2026: רק 9 מתוך 10",
-  "10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
-  "10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית קאתיי פיננסי עלתה ב-41%, פובון פיננ']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
+  "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
+  "10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
+  "10 החדשות החמות: 3 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "רגולציה: 4 פריטים בלי הסבר בעברית",
   "עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
   "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
  ],
  "issues": [
-  "חשוב: טריות data/index_drivers.json [המקור לא פרסם]: items.VIX.date 2026-12-14 (פיגור 1 ימי מסחר)",
-  "משני: חדשות 15.12.2026: רק 9 מתוך 10",
-  "משני: 10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
-  "משני: 10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית קאתיי פיננסי עלתה ב-41%, פובון פיננ']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
+  "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
+  "משני: 10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
+  "משני: 10 החדשות החמות: 3 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "משני: רגולציה: 4 פריטים בלי הסבר בעברית",
   "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
   "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
  ],
@@ -28,37 +25,37 @@
   "age_h_rates": 0.2,
   "age_h_research": 0.1,
   "age_h_company_news": 0.0,
-  "age_h_hotnews": 10.3,
+  "age_h_hotnews": 1.4,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
-   "checked": 5,
+   "checked": 3,
    "dead": 0,
-   "replaced": 11,
+   "replaced": 9,
    "dropped": 0,
    "hidden": 0
   },
   "links_hot_il": {
-   "checked": 3,
+   "checked": 4,
    "dead": 0,
-   "replaced": 13,
+   "replaced": 17,
    "dropped": 0,
    "hidden": 0
   },
   "links_news": {
    "checked": 0,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0
   },
-  "news_pending": 1,
-  "news_pending_old": 1,
-  "news_items": 299,
-  "news_main": 6,
+  "news_pending": 3,
+  "news_pending_old": 2,
+  "news_items": 302,
+  "news_main": 0,
   "news_rejected": 0,
   "brief_source": "model",
-  "content_bonds_days": 1,
+  "content_bonds_days": 0,
   "content_brief_days": 0,
   "content_events_days": 0,
   "content_houses_days": 3,
@@ -74,21 +71,10 @@
   "checked": 465,
   "counts": {
    "auto": 0,
-   "source": 1,
+   "source": 0,
    "manual": 1
   },
   "stale": [
-   {
-    "file": "data/index_drivers.json",
-    "path": "items.VIX.date",
-    "date": "2026-12-14",
-    "cls": "source",
-    "level": "crit",
-    "label": "",
-    "lag_sessions": 1,
-    "tol": 0,
-    "market": "us"
-   },
    {
     "file": "content/val/analysts.json",
     "path": "TASE",
