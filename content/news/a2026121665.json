@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) עשויות להיות מושפעות מהאטה בבניית מרכזי הנתונים לעסקאות AI גדולות.",
+ "k": 2026121665,
+ "macro": "האטה בהקמת מרכזי נתונים מעוררת שאלות לגבי קצב הוצאות ההון בתשתיות AI בשנה הבאה.",
+ "src": "TIKR.com",
+ "sum": "לפי הדיווח, Nscale השהתה את הקמת מרכז הנתונים בשווי 45 מיליארד דולר הקשור לעסקת Anthropic, והמהלך מתואר כ״הפחתה מנוהלת״. קורוויב (CRWV) נסחרה ב-41.24 דולר, בעליה של 4.27% ביום המסחר האחרון (15.12).",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "קטרפילר צונחת ב-6% לאחר שנסקל הקמת מרכז הנתונים בשווי 45 מיליארד דולר לעסקת Anthropic",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQndZWjZfWURkaGdaUl82bUl4b004WEplWDhwa0NFZ2NoUGs3VnNjWEZEQTJGNzlQWjQ1RWk4TkVtRC1YSzZldnllOE15TUdSdXExajhsY2VyR0phQzNNZlRyNHRKQWFuaUhZX0tzM2V3dEhXbHNCajFNNlRlQnE4c3U0Y19hSldseVVTS0FqS3o0aGRrWVBLZmR3M3FKclRSLVVkaG1pRWp3VV90bWFzQ1lwT2JZSERjVHlyYkN6N29vWkFGNkE?oc=5",
+ "auto": true
+}

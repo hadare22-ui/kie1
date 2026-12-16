@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "16.12.2026",
+ "eff": {
+  "NBIS": "-",
+  "CRWV": "-",
+  "NVDA": "±"
+ },
+ "impact": "נביוס (NBIS) וקורוויב (CRWV) עשויות להיות מושפעות מתחרות ישירה מצד אנבידיה ומהפחתת היתרון של מודל הניאו-ענן.",
+ "k": 2026121666,
+ "macro": "מודל ההשכרה של אנבידיה מתמודד עם שאלות לגבי רווחיות ותחרות בשוק התשתיות לבינה מלאכותית.",
+ "src": "TIKR.com",
+ "sum": "לפי TIKR, אנבידיה תשכיר בעצמה את השבבים שלה, וג'ים צ'אנוס שאל מה נותר מתעלת ההגנה של חברות הניאו-ענן. נביוס (NBIS) נסחרה ב-85.57 דולר, בעליה של 1.39% ביום המסחר האחרון.",
+ "t": [
+  "NBIS",
+  "CRWV",
+  "NVDA"
+ ],
+ "title": "אנבידיה תשכיר את השבבים שלה, וג'ים צ'אנוס מטיל ספק ביתרון של הניאו-ענן",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOam1xdnZQVXRaMTFwWDIweGRZTnIxRGZqVnE3T3FTLUQ2QmIxcm9zMkRXczdfa1VjMHcwQmU3WHh4dXNWVTdqa0pTbGNqRjFUY2hHY1ZFUHE1WWRXT2FNMC10SFYtVWNiblh4SmFlWGFDQlV0a3h5VFk1QnBPVVZKTGc4OFVzQ3A5bzBCRExrVFFkbF9ZTkxTQUNmZ3Bmd2EzX3pCSEhtczcySGNmaU1PTXl0cnJqclQwVDUwSWVWNWlBeXlSSkdPdW1xTGdHa0lXNFFjbUxQYXVSZUdCSUp4b0dXSUNQX2c?oc=5",
+ "auto": true
+}

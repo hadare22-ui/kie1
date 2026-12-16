@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) ושרשרת האספקה שלה עשויות להיות מושפעות מחשש לחשיפה בשרשרת האספקה ולפגיעה בלוגיסטיקה של שבבים.",
+ "k": 2026121664,
+ "macro": "בתוך לחץ רגולטורי והברחות שבבים שמעסיקים את הסקטור, אירוע כזה מחזק את הדגש על אבטחת השרשרת.",
+ "src": "ביזפורטל",
+ "sum": "שבבי אנבידיה בשווי כ-200 מיליון דולר נמצאו בשתי משאיות גנובות בקליפורניה. הכותרות אינן מפרטות את היקף הנזק או את המשך החקירה.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "שבבי אנבידיה בשווי 200 מיליון דולר נמצאו במשאיות גנובות בקליפורניה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UVXNTcGhCeU9UME82cFhtNUFYcmt3QVRHd0FRZEZCa3YzcHN4clRfQTJpOFJjY0hRanJnYk5tWXhUSGR5ZWVMR3Q3YlR0bEFZYmpxTlBna3E4NktlRUJpakNDSlFZRzJIMzFTbEVjVXk?oc=5",
+ "auto": true
+}

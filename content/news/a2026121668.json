@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "±",
+  "GOOG": "±"
+ },
+ "impact": "קורוויב (CRWV) עשויה לחוות לחץ מכירות כתוצאה מהגריעה, ונביוס (NBIS) נותרת החברה היחידה מהסקטור במדד.",
+ "k": 2026121668,
+ "macro": "הרכב מדד נאסד״ק-100 משקף את המעבר של משקיעים מחברות תשתית לחברות מודלים וחברות AI חדשות.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הכותרות, Anthropic, GM והילטון יצטרפו למדד נאסד״ק-100, בעוד CoreWeave צפויה להיגרע ממנו. נביוס נותרת הניאו-ענן היחידה במדד.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "GOOG"
+ ],
+ "title": "Anthropic מצטרפת למדד נאסד״ק-100, וקורוויב צפויה לצאת ממנו",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcUQwc2p3OElibTcxb2ZNMkRWb1djQk9TNzU5TGZxdzRhMURFUDBBNzRFWmQ0MWVEdWdDUzdES1hhRnBVd2NuOE5KN3JCRF9nUnZ2S1BTTmkzbHFXdUcxVjh0c25BUVBvd19rTGZSZ2pDNmJfa1A0TTIyeVF0LWNtNmJudDdyTzFWTUQ3SkJYdG90UTIyOUNVQl9YVC1tbzRkek1oWGpoaGNXdw?oc=5",
+ "auto": true
+}

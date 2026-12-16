@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-16T10:24+02:00",
+  "generated": "2026-12-16T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2964,
+    "input_tokens": 2969,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4097,
+    "output_tokens": 3900,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1922,
+    "input_tokens": 2881,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2696,
+    "output_tokens": 3949,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 625,
+    "input_tokens": 1487,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 335,
+    "output_tokens": 1706,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24884,
+    "input_tokens": 662,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2497,
+    "output_tokens": 378,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 25392,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2528,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,12 +85,12 @@
    }
   ],
   "errors": [],
-  "rejected": 0,
-  "items_collected": 350,
-  "items": 300,
+  "rejected": 1,
+  "items_collected": 353,
+  "items": 302,
   "model_turn": true,
   "il_items": {
-   "LUMI": 4,
+   "LUMI": 5,
    "POLI": 6,
    "DSCT": 2,
    "MZTF": 6,
@@ -85,45 +101,152 @@
    "MGDL": 6,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 1,
+   "NICE": 0,
    "TEVA": 0,
    "ICL": 1,
    "AZRG": 1,
    "NWMD": 0
   },
   "links": {
-   "checked": 2,
+   "checked": 3,
    "dead": 0,
-   "replaced": 6,
+   "replaced": 7,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 1,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "אנרגיה",
+   "cat": "שבבים",
    "d": "16.12.2026",
    "eff": {
-    "CEG": "±",
-    "BE": "±",
-    "VRT": "±"
+    "NVDA": "-"
    },
-   "impact": "קונסטליישן אנרג׳י (CEG) נמצאת במוקד, וחברות כמו בלום אנרג׳י (BE) וורטיב (VRT) מושפעות מאותו נושא של ביקוש לתשתיות חשמל למרכזי נתונים.",
-   "k": 2026121662,
-   "macro": "שוק האנרגיה למרכזי הנתונים נבחן מחדש לנוכח דיווחים על מרכזי נתונים מתוכננים שחסרים לקוחות.",
-   "src": "TIKR.com",
-   "sum": "מניית קונסטליישן אנרג׳י נסחרת לאחר ירידה של כ-38% במהלך השנה האחרונה, בעוד וולס פארגו שומרת על יעד מחיר של 352 דולר. המניה נסגרה ב-242.28 דולר ביום 15.12 בעלייה של 2.79%.",
+   "impact": "אנבידיה (NVDA) עשויה להיות מושפעת מהחשש לפגיעה במוניטין ובממשל התאגידי, ומהבדיקה הרגולטורית המתמשכת סביב החברה.",
+   "k": 2026121663,
+   "macro": "הלחץ על מניות ה-AI מתגבר, והמשקיעים בוחנים מחדש את הסיכון הממשלי והרגולטורי בסקטור השבבים.",
+   "src": "גלובס",
+   "sum": "לפי דיווח בגלובס, מנכ\"ל אנבידיה ג'נסן הואנג הודה בקיום קשרים נוספים עם נשים שאינן אמריקאיות. מניית אנבידיה נסחרה ב-119.22 דולר, בירידה של 3.56% ביום המסחר האחרון (15.12).",
    "t": [
-    "CEG",
-    "BE",
-    "VRT"
+    "NVDA"
    ],
-   "title": "קונסטליישן אנרג׳י איבדה כ-38% בשנה, וולס פארגו עדיין רואה יעד של 352 דולר",
+   "title": "מנכ\"ל אנבידיה הודה בקשרים נוספים עם נשים שאינן אמריקאיות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBfSlp0YUtLcEwtem1OWDJaU2hQR1FzT0ZkRS00WnhfdFlScWxiNkVuM1hrTHhMNjhmV2lpenBPdTlnOUZIemlOZ1ZNSE1pa0FJUjBla2h4cjhJbEZuUGgzQ096Z1o0RVlE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "16.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "TSM": "±"
+   },
+   "impact": "אנבידיה (NVDA) ושרשרת האספקה שלה עשויות להיות מושפעות מחשש לחשיפה בשרשרת האספקה ולפגיעה בלוגיסטיקה של שבבים.",
+   "k": 2026121664,
+   "macro": "בתוך לחץ רגולטורי והברחות שבבים שמעסיקים את הסקטור, אירוע כזה מחזק את הדגש על אבטחת השרשרת.",
+   "src": "ביזפורטל",
+   "sum": "שבבי אנבידיה בשווי כ-200 מיליון דולר נמצאו בשתי משאיות גנובות בקליפורניה. הכותרות אינן מפרטות את היקף הנזק או את המשך החקירה.",
+   "t": [
+    "NVDA",
+    "TSM"
+   ],
+   "title": "שבבי אנבידיה בשווי 200 מיליון דולר נמצאו במשאיות גנובות בקליפורניה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UVXNTcGhCeU9UME82cFhtNUFYcmt3QVRHd0FRZEZCa3YzcHN4clRfQTJpOFJjY0hRanJnYk5tWXhUSGR5ZWVMR3Q3YlR0bEFZYmpxTlBna3E4NktlRUJpakNDSlFZRzJIMzFTbEVjVXk?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "16.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) עשויות להיות מושפעות מהאטה בבניית מרכזי הנתונים לעסקאות AI גדולות.",
+   "k": 2026121665,
+   "macro": "האטה בהקמת מרכזי נתונים מעוררת שאלות לגבי קצב הוצאות ההון בתשתיות AI בשנה הבאה.",
+   "src": "TIKR.com",
+   "sum": "לפי הדיווח, Nscale השהתה את הקמת מרכז הנתונים בשווי 45 מיליארד דולר הקשור לעסקת Anthropic, והמהלך מתואר כ״הפחתה מנוהלת״. קורוויב (CRWV) נסחרה ב-41.24 דולר, בעליה של 4.27% ביום המסחר האחרון (15.12).",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "קטרפילר צונחת ב-6% לאחר שנסקל הקמת מרכז הנתונים בשווי 45 מיליארד דולר לעסקת Anthropic",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQndZWjZfWURkaGdaUl82bUl4b004WEplWDhwa0NFZ2NoUGs3VnNjWEZEQTJGNzlQWjQ1RWk4TkVtRC1YSzZldnllOE15TUdSdXExajhsY2VyR0phQzNNZlRyNHRKQWFuaUhZX0tzM2V3dEhXbHNCajFNNlRlQnE4c3U0Y19hSldseVVTS0FqS3o0aGRrWVBLZmR3M3FKclRSLVVkaG1pRWp3VV90bWFzQ1lwT2JZSERjVHlyYkN6N29vWkFGNkE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "16.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "-",
+    "NVDA": "±"
+   },
+   "impact": "נביוס (NBIS) וקורוויב (CRWV) עשויות להיות מושפעות מתחרות ישירה מצד אנבידיה ומהפחתת היתרון של מודל הניאו-ענן.",
+   "k": 2026121666,
+   "macro": "מודל ההשכרה של אנבידיה מתמודד עם שאלות לגבי רווחיות ותחרות בשוק התשתיות לבינה מלאכותית.",
+   "src": "TIKR.com",
+   "sum": "לפי TIKR, אנבידיה תשכיר בעצמה את השבבים שלה, וג'ים צ'אנוס שאל מה נותר מתעלת ההגנה של חברות הניאו-ענן. נביוס (NBIS) נסחרה ב-85.57 דולר, בעליה של 1.39% ביום המסחר האחרון.",
+   "t": [
+    "NBIS",
+    "CRWV",
+    "NVDA"
+   ],
+   "title": "אנבידיה תשכיר את השבבים שלה, וג'ים צ'אנוס מטיל ספק ביתרון של הניאו-ענן",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOam1xdnZQVXRaMTFwWDIweGRZTnIxRGZqVnE3T3FTLUQ2QmIxcm9zMkRXczdfa1VjMHcwQmU3WHh4dXNWVTdqa0pTbGNqRjFUY2hHY1ZFUHE1WWRXT2FNMC10SFYtVWNiblh4SmFlWGFDQlV0a3h5VFk1QnBPVVZKTGc4OFVzQ3A5bzBCRExrVFFkbF9ZTkxTQUNmZ3Bmd2EzX3pCSEhtczcySGNmaU1PTXl0cnJqclQwVDUwSWVWNWlBeXlSSkdPdW1xTGdHa0lXNFFjbUxQYXVSZUdCSUp4b0dXSUNQX2c?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "16.12.2026",
+   "eff": {
+    "SNDK": "-",
+    "MU": "-",
+    "SKHY": "-"
+   },
+   "impact": "סנדיסק (SNDK), מיקרון (MU) ו-SK Hynix (SKHY) מושפעות ממגמת המחירים והביקוש בשוק הזיכרון.",
+   "k": 2026121667,
+   "macro": "שוק הזיכרון, שהיה מוביל בתקופה האחרונה, נכנס לשלב של בחינה מחדש של מחירים וביקוש.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סנדיסק נסחרה ב-82.25 דולר, בירידה של 4.58% ביום המסחר האחרון (15.12), לאחר דיווחים על ירידה בביקוש לזיכרון ומתינות במחירים. לפי הכותרות, JPMorgan צופה תשואות זיכרון גם בהתקררות מחירים.",
+   "t": [
+    "SNDK",
+    "MU",
+    "SKHY"
+   ],
+   "title": "סנדיסק יורדת ב-4.58% לאחר ירידה בביקוש לזיכרון ומחירים מתמתנים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOWhyS1M0R1Zad3NwY0FaOFRrd0RuR05ST1NPQVdFQnI4MUx4M0JGeEhRR0tha3NXd1E2NkZBQW1lTjYyU1Z4dHRwTDQ0U255OXVYTV83UE9EWHRscmNBYUs4djVXLXVIQU5ZWTI0aWpnLUFkbVJ5Z050VDZFVmlGekN5SEpiemkwSm95aDNjWUNGclAxVHo3djNjenJ4VlF2cVFRbEVB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "16.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "±",
+    "GOOG": "±"
+   },
+   "impact": "קורוויב (CRWV) עשויה לחוות לחץ מכירות כתוצאה מהגריעה, ונביוס (NBIS) נותרת החברה היחידה מהסקטור במדד.",
+   "k": 2026121668,
+   "macro": "הרכב מדד נאסד״ק-100 משקף את המעבר של משקיעים מחברות תשתית לחברות מודלים וחברות AI חדשות.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הכותרות, Anthropic, GM והילטון יצטרפו למדד נאסד״ק-100, בעוד CoreWeave צפויה להיגרע ממנו. נביוס נותרת הניאו-ענן היחידה במדד.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "GOOG"
+   ],
+   "title": "Anthropic מצטרפת למדד נאסד״ק-100, וקורוויב צפויה לצאת ממנו",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNm9CaF9Yc2w3YmtfZnZEME13M2FJcElBdUlIV1dqRTNUMU5HeU4wSTgzNVBJN1BjOGNSZ0Z3Q1VDd1NpeUN3aWJ4SDg5cVUwUnM2amlKUmxGU25uTXpZNzZGbEZkS1REeGtzOU5vcEp3cFAzRXE3SE9NOE05N2lZUzhaNWZKVHk1WUxhQ2Jfb3gtdGg3czV3Sy0xLXAtcVg4TlNaMnpXYTRiR3FV?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcUQwc2p3OElibTcxb2ZNMkRWb1djQk9TNzU5TGZxdzRhMURFUDBBNzRFWmQ0MWVEdWdDUzdES1hhRnBVd2NuOE5KN3JCRF9nUnZ2S1BTTmkzbHFXdUcxVjh0c25BUVBvd19rTGZSZ2pDNmJfa1A0TTIyeVF0LWNtNmJudDdyTzFWTUQ3SkJYdG90UTIyOUNVQl9YVC1tbzRkek1oWGpoaGNXdw?oc=5",
    "auto": true
   }
  ]
