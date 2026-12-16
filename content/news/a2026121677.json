@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "הירידה בשוק הבינה המלאכותית משפיעה על אנבידיה, ברודקום, טי-אס-אם-סי ומניות הניאו-ענן CoreWeave ו-Nebius.",
+ "k": 2026121677,
+ "macro": "שוק ה-AI עובר תיקון ומשקיעים בוחנים מחדש את ההוצאות על תשתיות.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה ירדה ב-42% מאז השיא, ונשאלת השאלה האם תוכל להתאושש; היום היא נסחרה ב-119.22 דולר לאחר ירידה של 3.56%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית אנבידיה ירדה ב-42%: האם היא יכולה לחזור?",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZDFwLVRscVVHN0ZrSnBMbXZRYkJJcEM0NlM1XzJ5LS1lb1h6OGdaRG1IWDlWSEtia1ZybU9uNGQzVHhKZG1kYXk1eU0wMVUwbEc1VDN4dXlSbHVMRTdKTkhGbGhZN3pNT2JFeUVUZjVfMEYyd1hMWmxlc2YtbDNwVG1wSlZPMXpLbHhpUXN3NFB0Uno1cldnWDFR?oc=5",
+ "auto": true
+}
