@@ -1,0 +1,21 @@
+{
+ "cat": "AI / מימון",
+ "d": "16.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "הקושי של OpenAI בגיוס מימון עשוי להשפיע על מיקרוסופט (MSFT), שמחזיקה בשותפות עמוקה עם החברה, ועל אלפבית (GOOG) בהקשר של תחרות ה-AI.",
+ "k": 2026121670,
+ "macro": "מירוץ ה-AI דורש הון עצום, ושינוי במצב המימון של השחקנים המובילים משפיע על כל שרשרת האספקה של הסקטור.",
+ "src": "Reuters",
+ "sum": "לפי מקורות שפרסם רויטרס, OpenAI מתקשה לגייס אשראי נוסף מבנקים. הכותרת אינה מפרטת את היקף הבקשה.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "OpenAI נתקלת בהתנגדות מבנקים בניסיון לגייס אשראי נוסף",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVHotY04xVXdXcWwzd3A1bjcxbUNBbGdNNzVFQ05kdmd5dU9YTUlVMGExbmhWYmR6YUZUY2xacDdYVVFiZnJwdFV3clJPT2ZZN2J2TTVWczdhb1BvYUdQend2Tl9vSzdRcmExcXNQbWRyS0hDbXNJaE9zdEJWMkVuS3FGWi1kLThheFVfWnk0TDUxME1wU1F2aFpCWHhpQXBZLXVnUWZDdEg?oc=5",
+ "auto": true
+}

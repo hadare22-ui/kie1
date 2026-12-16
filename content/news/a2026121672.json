@@ -1,0 +1,21 @@
+{
+ "cat": "ענן / מימון",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "הסיכון למימון משפיע בעיקר על CoreWeave (CRWV) ועל נביוס (NBIS), שחשופות ישירות לתשתיות ה-AI.",
+ "k": 2026121672,
+ "macro": "חששות מימון בתשתית ה-AI הם נושא חוזר בשוק, והם עשויים להשפיע על כל ענף מרכזי הנתונים.",
+ "src": "TIKR.com",
+ "sum": "אנליסט שוק הזהיר שאורקל עלולה להיות ״הדבקה״ לשאר תחום ה-AI אם תנאי המימון יתהדקו, וציין כי CoreWeave היא הבאה בתור. כותרות אחרות מאותו יום ציינו ירידות חדות בניאו-ענן.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנליסט: אורקל עלולה להדביק את שאר תחום ה-AI אם המימון יתהדק",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQWF0aDVpRUF2UlFxakFmT0JYSmdJU1dQMlV2X19WazZGT2NWOURNWkQ2dFNqeU4zRTduaENBY2JHMHlzWEhTMFFYMVhWM3ZMZGNWQzc5UlYwM2pIV24xVVd1cHo2Ymx0WXQwSDVhc1lMR1oxRHpQczZnRmdlblFaM1BZNThyTkdTU2pRUUowSXZIQjdDazVRYnhRZy1BQjdkMVo2aElRZ0hmNXhPY0dYcU0zYVBuS3AwM2tJNXc5S3pIakdIbkFOdXh0TQ?oc=5",
+ "auto": true
+}
