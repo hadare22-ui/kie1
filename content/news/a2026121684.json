@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "16.12.2026",
+ "eff": {
+  "BE": "+",
+  "VRT": "+",
+  "CEG": "+"
+ },
+ "impact": "בלום אנרג׳י (BE) ו-וֶרטיב (VRT) מושפעות מביקוש לתשתיות חשמל למרכזי נתונים.",
+ "k": 2026121684,
+ "macro": "שוק כוח ה-AI מגיב לשינויי מצב הרוח הרחבים במניות הבינה המלאכותית ולשאלות על קצב בניית מרכזי הנתונים.",
+ "src": "Yahoo Finance",
+ "sum": "מניות כוח ה-AI התאוששו מירידה, כשבלום אנרג׳י זינקה ב-7% וג״י וֶרנובה עלתה ב-8%. המניה נסחרה ב-192.02 דולר.",
+ "t": [
+  "BE",
+  "VRT",
+  "CEG"
+ ],
+ "title": "בלום אנרג׳י זינקה ב-7%, וג״י וֶרנובה עלתה ב-8%",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcjNLR2Npbl94OG1Fdk1pSnppd2xfcDByX1EzQjZXakR5elpxeDVfbnN3MlhFWTlrTk9PdGJhdm42TTRHSFhKblc2OWRnVjBVVE9SajZFeWRLakJlYXdLc3ZXeUdwcjZzMWdWUkRBb1FFcjBMT25ObnozLUx4MXQ2bzhBVUtQOHdqcUZCeWZNcUIzQQ?oc=5",
+ "auto": true
+}

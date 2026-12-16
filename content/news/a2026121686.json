@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "16.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "CRWV": "-"
+ },
+ "impact": "אנבידיה (NVDA) מובילה את ירידות מניות ה-AI, ותנודתיות זו משפיעה על מניות השבבים והענן בתיק.",
+ "k": 2026121686,
+ "macro": "הירידה החדה של אנבידיה תורמת לחולשה בשוק הרחב ומעוררת שאלות על תמחור מניות הבינה המלאכותית.",
+ "src": "ביזפורטל",
+ "sum": "מניית אנבידיה איבדה כמחצית משוויה בתוך פחות משלושה חודשים, בעוד המניה נסחרת כעת ב-123.28 דולר לאחר עלייה יומית של 3.41%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "CRWV"
+ ],
+ "title": "אנבידיה איבדה כמחצית משוויה בתוך קצת יותר מחודשיים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBYdGFfMUtwRWNNR0hIQS01WEV6WlNQa1Y0U25MQWlFWXFGa0dMRWRwVXE1eUkyZWdsZVY0ajFyWWNQRjkxUUp5bHdQd1pXWDdvN29MdFlsM3AtZE82ZUNObXRNdGtIcHBOWFZyRmlHNXM?oc=5",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "16.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות ישירות מהתאוששות מניות הניאו-ענן.",
+ "k": 2026121681,
+ "macro": "הסקטור חווה תנודתיות חדה לאחר ירידות שנה-שנתיות, והתאוששות זו משקפת שינוי במצב הרוח בשוק ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "מניית קורוויב זינקה ב-12% לאחר ביצועי AI חזקים של ג׳ייבל, במסגרת התאוששות רחבה במניות ה-AI. מניית נביוס עלתה גם היא בהתאמה.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "קורוויב זינקה ב-12% בעקבות התאוששות מניות ה-AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaWFoTjdDV1hOOFB3NS11T25tYmxFMTBCTDNmTWg5WVgzcS0xT3g1RTZ6bXJZajlpZjJiRXRSY09Pd0JBd1dpcnJHZm02WEhtM25VRjk4eGxiUXhRZ1pYMEVPdU1haWVlRzF2MF9aUmdLTFk2S2VxMVg3ZEpObHo2bGc5R3BlY3o3WU02a0FJMUhJMTAzZVBN?oc=5",
+ "auto": true
+}

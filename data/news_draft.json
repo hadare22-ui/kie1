@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-16T22:25+02:00",
+  "generated": "2026-12-16T23:40+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2968,
+    "input_tokens": 2550,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4113,
+    "output_tokens": 3362,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 871,
+    "input_tokens": 2920,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 875,
+    "output_tokens": 4639,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 536,
+    "input_tokens": 1547,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 186,
+    "output_tokens": 2153,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 26053,
+    "input_tokens": 26027,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2204,
+    "output_tokens": 2332,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -70,8 +70,8 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 357,
-  "items": 301,
+  "items_collected": 362,
+  "items": 302,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -104,6 +104,92 @@
  },
  "main": [
   {
+   "cat": "ענן",
+   "d": "16.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) מושפעות ישירות מהתאוששות מניות הניאו-ענן.",
+   "k": 2026121681,
+   "macro": "הסקטור חווה תנודתיות חדה לאחר ירידות שנה-שנתיות, והתאוששות זו משקפת שינוי במצב הרוח בשוק ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית קורוויב זינקה ב-12% לאחר ביצועי AI חזקים של ג׳ייבל, במסגרת התאוששות רחבה במניות ה-AI. מניית נביוס עלתה גם היא בהתאמה.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "קורוויב זינקה ב-12% בעקבות התאוששות מניות ה-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaWFoTjdDV1hOOFB3NS11T25tYmxFMTBCTDNmTWg5WVgzcS0xT3g1RTZ6bXJZajlpZjJiRXRSY09Pd0JBd1dpcnJHZm02WEhtM25VRjk4eGxiUXhRZ1pYMEVPdU1haWVlRzF2MF9aUmdLTFk2S2VxMVg3ZEpObHo2bGc5R3BlY3o3WU02a0FJMUhJMTAzZVBN?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "16.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "NVDA": "±"
+   },
+   "impact": "ברודקום (AVGO) נהנית מביקוש לשירותי תכנון שבבים מותאמים אישית, אך המהלך עשוי גם להעיד על תחרות עתידית מלקוחות שמפתחים פתרונות בעצמם.",
+   "k": 2026121682,
+   "macro": "מגמת הלקוחות הגדולים לפתח שבבי AI פנימיים ממשיכה להתרחב ומשנה את מפת הביקוש בשוק השבבים.",
+   "src": "Reuters",
+   "sum": "לפי מקורות שהגיעו לרויטרס, ספייסX מפתחת שבב בינה מלאכותית פנימי בשיתוף ברודקום, מהלך שמעיד על חדירה של לקוחות גדולים לפיתוח שבבים עצמאי.",
+   "t": [
+    "AVGO",
+    "NVDA"
+   ],
+   "title": "ספייסX מפתחת שבב AI פנימי בשיתוף ברודקום",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdFFINHVCZm4zcDFHbHc1UjQ5a1lrNDRVLXZXbHlzc0RQaXhNMWxVV3k2TVZIMFdWRi15aXl2dkNKa0V4U21heEZCZUpXNjg5MS1LdE1RTm5nVDVycENWY196N0NEUkcxVzhTVXlIMHZ4RlZvaWQwdmdOVl90Q0JxZGlGQTlTLWR3SW5mdFhEVzVJWndjaGkwdnFNMHAxYm1SQkdSYXJhcDdZR0ZSbVdwRWpUb0tfRVdPZ1Aw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "16.12.2026",
+   "eff": {
+    "TSM": "+",
+    "NVDA": "+"
+   },
+   "impact": "טי-אס-אם-סי (TSM) מחזקת את נוכחותה בייצור בארה״ב, ובעקבותיה גם אנבידיה (NVDA) עשויה להפיק תועלת מיכולת ייצור מקומית.",
+   "k": 2026121683,
+   "macro": "ההשקעה מתיישבת עם מגמת הבאת ייצור השבבים לארה״ב על רקע מתחים גיאופוליטיים ומגבלות ייצוא.",
+   "src": "Yahoo Finance",
+   "sum": "טי-אס-אם-סי תבנה מפעל ייצור שבבים בטקסס בהשקעה של 22.6 מיליארד דולר, שיעסיק יותר מ-2,000 עובדים. המניה עלתה ב-5% ביום המסחר.",
+   "t": [
+    "TSM",
+    "NVDA"
+   ],
+   "title": "טי-אס-אם-סי מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObHB6TlFvTXBEaWNsWnVocnNuS1V0bHp3eGRwWUg2eXlBTXp0V1p6eERDVFRrblRXWGJlZEdzeW94MGRkMENoSkZRZ1ZEVWdQbmZWcVRXSmlvcnFkUzdPUWlFVHRQWjRzMmMtYWRQaVREZjFfUTV6Z3hITktzSlV1S25NZXNFYUl0OWl3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "16.12.2026",
+   "eff": {
+    "BE": "+",
+    "VRT": "+",
+    "CEG": "+"
+   },
+   "impact": "בלום אנרג׳י (BE) ו-וֶרטיב (VRT) מושפעות מביקוש לתשתיות חשמל למרכזי נתונים.",
+   "k": 2026121684,
+   "macro": "שוק כוח ה-AI מגיב לשינויי מצב הרוח הרחבים במניות הבינה המלאכותית ולשאלות על קצב בניית מרכזי הנתונים.",
+   "src": "Yahoo Finance",
+   "sum": "מניות כוח ה-AI התאוששו מירידה, כשבלום אנרג׳י זינקה ב-7% וג״י וֶרנובה עלתה ב-8%. המניה נסחרה ב-192.02 דולר.",
+   "t": [
+    "BE",
+    "VRT",
+    "CEG"
+   ],
+   "title": "בלום אנרג׳י זינקה ב-7%, וג״י וֶרנובה עלתה ב-8%",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcjNLR2Npbl94OG1Fdk1pSnppd2xfcDByX1EzQjZXakR5elpxeDVfbnN3MlhFWTlrTk9PdGJhdm42TTRHSFhKblc2OWRnVjBVVE9SajZFeWRLakJlYXdLc3ZXeUdwcjZzMWdWUkRBb1FFcjBMT25ObnozLUx4MXQ2bzhBVUtQOHdqcUZCeWZNcUIzQQ?oc=5",
+   "auto": true
+  },
+  {
    "cat": "זיכרון",
    "d": "16.12.2026",
    "eff": {
@@ -111,42 +197,19 @@
     "SNDK": "+",
     "SKHY": "+"
    },
-   "impact": "מיקרון, סנדיסק ו-SK hynix נהנות מהערכה לפיה מחזור הזיכרון נמשך; מי שחשוף לתנודתיות במחירים עשוי לראות תנודות חדות.",
-   "k": 2026121675,
-   "macro": "שוק הזיכרון נותר מרכזי בתשתית ה-AI, וההערכות לגבי תזמון מחזור המחירים נשארות שנויות במחלוקת.",
-   "src": "TIKR.com",
-   "sum": "מניית מיקרון זינקה בשבוע שלפני פרסום הדוחות, בעוד RBC מעריכה שמחזור העלייה במחירי DRAM ימשך עוד 4-5 רבעונים.",
+   "impact": "מיקרון (MU) נהנית מביקוש מוגבר לזיכרון, ומניות זיכרון נוספות בתיק כמו סנדיסק (SNDK) וSK Hynix (SKHY) עלו גם הן.",
+   "k": 2026121685,
+   "macro": "השוק ממתין לדוחות ולהערכות לגבי מחירי הזיכרון והמשך הביקוש מתעשיית ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "מניית מיקרון זינקה לאחר הרחבת שותפות עם אפל בזיכרונות תוצרת אמריקאית, לפני פרסום הדוחות הרבעוניים. המניה נסחרה ב-801.79 דולר ועלתה ב-7.87%.",
    "t": [
     "MU",
     "SNDK",
     "SKHY"
    ],
-   "title": "מניית מיקרון זינקה ב-12% בשבוע שלפני הדוחות",
+   "title": "מיקרון זינקה בעקבות הרחבת העסקה עם אפל לפני הדוחות",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQTVYVEZQTThUMlRwZ05WdThqc1l2eVRPN2g4LVpsdWoxRFNBUi1TNjNhTnNTMkpPdmFia0NFT2FFU2Q5ZnpYT0wzbzZiZlNoMkRPelV2WDNjMGN1TEFMNllWVlpjYW5odElJZFJsUjktcXQwRVNsYkxlZzI1cFV4VnhoSU0tbVYyNEJOdldWaTFRLXdiSlRhdEt5ZU9DeGtIdGdKODFtYmVOcldQR2wzaHQ2MUZvZDZTdEVFUm82N1h2bUdy?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "16.12.2026",
-   "eff": {
-    "MU": "±",
-    "SNDK": "±",
-    "SKHY": "±"
-   },
-   "impact": "הערכות מנוגדות לגבי 2028 משפיעות על תמחור מיקרון, סנדיסק ו-SK hynix לטווח הארוך.",
-   "k": 2026121676,
-   "macro": "ההסכמה בשוק על המגמה העתידית של מחירי הזיכרון חלקית בלבד, והמחלוקת נוגעת לתזמון.",
-   "src": "TIKR.com",
-   "sum": "Omdia צופה שמחירי DRAM ירדו ב-12% ב-2028, בעוד מנכ״ל מיקרון מכנה את אותה שנה הדוקה יותר בהיצע.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "Omdia צופה ירידה של 12% במחירי DRAM ב-2028, מנכ״ל מיקרון מציג תמונה הדוקה יותר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMjRCLXFLRVdIVnRBWEczeXZFNGc5TVV4b2MyMWhFRmxpUmxGTmFlZ0QzcTVOcEJhdDU2ZmxUNWd4dWY0MHo5UVBYenIzSU40ckFBVmNjQllKUDUzVkVmOVMxY2FveURmcmU0TWQxTjUtNEZxbnNselNJTExCVklObkVpckhqQUdSR0dOd3lfSzZkWkcwUHhIOURwQ0ZGc1ZidjZLT2F2UF9TSlNUdWc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUFpDZVJ1NkIzaEduR3lReUpxWndLZXQwNi01NWlGRHJSZkJZNHFaQlhUdFBwRUYtVlFNSm8zV3RRNktBSmFoLS0wR1lpRWpfU3JpOUl3MFVFTFlWSzZ6RlpwNy1pT3NOM3dxdXRCZ3pLdnFhNDFMbHotMHNYSTRSdXdmcS1HQlpkcm5vS1dvRHMyU1NrX043akdWdEdSeVhmb3FpMXJrZk5VRDFKS09laWpSNC1tVUdudU4wRVJYOXR0azlTMklBQXN2Tm9VU1puLUFqNDhWcjlFNHNfRmhZRkFn?oc=5",
    "auto": true
   },
   {
@@ -155,84 +218,21 @@
    "eff": {
     "NVDA": "-",
     "AVGO": "-",
-    "TSM": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "CRWV": "-"
    },
-   "impact": "הירידה בשוק הבינה המלאכותית משפיעה על אנבידיה, ברודקום, טי-אס-אם-סי ומניות הניאו-ענן CoreWeave ו-Nebius.",
-   "k": 2026121677,
-   "macro": "שוק ה-AI עובר תיקון ומשקיעים בוחנים מחדש את ההוצאות על תשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה ירדה ב-42% מאז השיא, ונשאלת השאלה האם תוכל להתאושש; היום היא נסחרה ב-119.22 דולר לאחר ירידה של 3.56%.",
+   "impact": "אנבידיה (NVDA) מובילה את ירידות מניות ה-AI, ותנודתיות זו משפיעה על מניות השבבים והענן בתיק.",
+   "k": 2026121686,
+   "macro": "הירידה החדה של אנבידיה תורמת לחולשה בשוק הרחב ומעוררת שאלות על תמחור מניות הבינה המלאכותית.",
+   "src": "ביזפורטל",
+   "sum": "מניית אנבידיה איבדה כמחצית משוויה בתוך פחות משלושה חודשים, בעוד המניה נסחרת כעת ב-123.28 דולר לאחר עלייה יומית של 3.41%.",
    "t": [
     "NVDA",
     "AVGO",
-    "TSM",
-    "CRWV",
-    "NBIS"
+    "CRWV"
    ],
-   "title": "מניית אנבידיה ירדה ב-42%: האם היא יכולה לחזור?",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZDFwLVRscVVHN0ZrSnBMbXZRYkJJcEM0NlM1XzJ5LS1lb1h6OGdaRG1IWDlWSEtia1ZybU9uNGQzVHhKZG1kYXk1eU0wMVUwbEc1VDN4dXlSbHVMRTdKTkhGbGhZN3pNT2JFeUVUZjVfMEYyd1hMWmxlc2YtbDNwVG1wSlZPMXpLbHhpUXN3NFB0Uno1cldnWDFR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "16.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "CoreWeave נהנית מהפגת חששות המימון; מניות ניאו-ענן נוספות בתיק, כמו נביוס, מושפעות מאותו סנטימנט.",
-   "k": 2026121678,
-   "macro": "מימון תשתיות ה-AI הוא נושא מרכזי בשוק, וכל שינוי בזמינותו משפיע על כלל הסקטור.",
-   "src": "Investing.com",
-   "sum": "מניית CoreWeave עלתה ב-4.27% ונסחרה ב-41.24 דולר, לאחר שהחברה גייסה הלוואה בדירוג השקעה בסך 4.3 מיליארד דולר שהפיגה חששות מימון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "מדוע מניית CoreWeave מזנקת היום?",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYjRveDhtYUhZZk02eHZfUW5iUEVMcGJsNk5oYWhFMHYwUS1sSFRSMDctc2YwNUhCcTlkdllHV2JYYTFSRE9jdnJtdDVZbWFNN0dhVnNOOElFV1QtNUZUN3NCa05aR0I4XzRSYUVhNWVhdGE1U2t0LXhVdU5qWXVVUld4Yld1eXdiYlhnLTRhcVBCSWJmVThBQ3gxVGMwdW55?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "16.12.2026",
-   "eff": {
-    "CEG": "±"
-   },
-   "impact": "קונסטליישן אנרג׳י נסחרת בפער גדול מיעד האנליסט, והתיק חשוף לתנודתיות בסקטור האנרגיה לענן.",
-   "k": 2026121679,
-   "macro": "הביקוש לחשמל ממרכזי נתונים הוא אחד המנועים של שוק ה-AI, אך תזמון הבנייה עשוי להאט.",
-   "src": "TIKR.com",
-   "sum": "מניית קונסטליישן אנרג׳י איבדה כ-38% בשנה האחרונה, בעוד וולס פרגו שומרת על יעד של 352 דולר; המניה נסחרה ב-242.28 דולר ביום המסחר האחרון.",
-   "t": [
-    "CEG"
-   ],
-   "title": "קונסטליישן אנרג׳י איבדה 38% בשנה, וולס פרגו עדיין רואה יעד של 352 דולר",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOa3JDanBybHppVzBjLVFMSUJKUzZ6LXVKRVp6NU1mN1p1aDRNdXNmOE0zWHJtRjBHbGtCOW5HR040NXktbFM4eWROSmVHMWVGbFdwbVVuRi1ONUhhcDlNMl9tNWJRN21lV18zdHVxTHJjenpMWG41MFFJMFBhZWd1OXpONnl4ZmNmU2JWRDIzUEZPTTMyQjhNNE53VQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "16.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "האירוע עשוי להעלות שאלות על שרשרת האספקה של אנבידיה, אך אין בו השפעה ישירה מוכחת על הדוחות.",
-   "k": 2026121680,
-   "macro": "מגבלות הייצוא ורגישות שרשרת האספקה של השבבים ממשיכות להיות נושא פוליטי ורגולטורי.",
-   "src": "CNBC",
-   "sum": "שבבי אנבידיה בשווי כ-200 מיליון דולר נמצאו במשאיות נגררות גנובות בקליפורניה.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "שבבי אנבידיה בשווי 200 מיליון דולר נמצאו במשאיות גנובות בקליפורניה",
+   "title": "אנבידיה איבדה כמחצית משוויה בתוך קצת יותר מחודשיים",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBPUDZDa3BuMmIyQ2Z3UkpTZTVJZGZHenZVNHhaalhTWjh0V0dpam9oMEtWRHZYY2F6XzRlUEJfTE1aTWQzMGZGaVVlNWRIUGo0dVYyQW9ITW5fZFJ4d2dpeWNsOFh4aUZ0UVU3b2tmVnlsOWJRS1otTzhVd0kzZ9IBgwFBVV95cUxObklBV1VRZVhvdEhGc2NFeEYxWnpiODVSUHJjcmVWeXNTRkJIamlqX25hVkhxT3dRYXdrVmVrQjRIQ0Mxb0wzelRtN3E2TzZHWVpUS21Sdkw1RDhnbWVweTRjZjJNUFNRVW02clFQWmNiYTcxck5XaWRsaU13MlhSQ1l2OA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBYdGFfMUtwRWNNR0hIQS01WEV6WlNQa1Y0U25MQWlFWXFGa0dMRWRwVXE1eUkyZWdsZVY0ajFyWWNQRjkxUUp5bHdQd1pXWDdvN29MdFlsM3AtZE82ZUNObXRNdGtIcHBOWFZyRmlHNXM?oc=5",
    "auto": true
   }
  ]
