@@ -271,12 +271,13 @@ def top10(items, n=10):
         else:
             clusters.append({"lead": it, "mem": [it], "w": w, "srcs": {it["src"]}, "n": 1, "alts": [], "descs": [it["desc"]] if it.get("desc") else []})
     for c in clusters:
-        # אותה ידיעה בכמה מקורות: קישור ישיר שנפתח בחינם קודם; חומת תשלום — רק אם אין חלופה (אז נשארת עם pay)
+        # אותה ידיעה בכמה מקורות: קישור ישיר שנפתח בחינם קודם; ידיעה שכל המקורות שלה נעולים למנויים — יורדת (בהמשך)
         L0 = c["lead"]
         c["lead"] = min(c["mem"], key=lambda m: (bool(m.get("pay")), not is_direct(m.get("link")), m["t"]))
         if c["lead"] is not L0:
             c["alts"] = [a for a in c["alts"] if not a.startswith(c["lead"]["title"] + " (")]
         c["op"] = is_opinion(c["lead"]["title"], c["lead"].get("link", ""), c["lead"]["src"])
+    clusters = [c for c in clusters if not c["lead"].get("pay")]  # 17.12.2026: כתבות למנויים לא מופיעות ב-10 החדשות החמות
     def score(c):
         port = any(p.lower() in c["lead"]["title"].lower() for p in PORT)
         return len(c["srcs"]) * 2 + c["n"] * 0.3 + (1.5 if port else 0)
@@ -298,7 +299,6 @@ def top10(items, n=10):
         res.append({"title": L["title"], "link": L["link"], "src": L["src"], "sources": sorted(c["srcs"])[:6], "n": len(c["srcs"]),
                     "time": L["t"].strftime("%H:%M"), "he": he, "ctx": {"alts": c["alts"], "descs": c["descs"]},
                     **({"kind": "opinion"} if c["op"] else {}),
-                    **({"pay": True} if L.get("pay") else {}),
                     **({"dom": domain(L["link"])} if is_direct(L["link"]) else {}),
                     **({} if he else {"tr": "https://translate.google.com/translate?sl=auto&tl=iw&u=" + urllib.parse.quote(L["link"], safe="")})})
     return res
@@ -779,9 +779,9 @@ def main(out="data/hotnews.json", *flags):
         keep = {r["date"]: r["items"] for r in old.get("days", [])}
     except Exception:  # noqa: BLE001
         pass
-    dirty = any(not allowed(i.get("src"), i.get("link")) or not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"]
-                for lst in keep.values() for i in lst)  # ימים ישנים עם פריט שלא עובר את המסננים (כולל מקור עם חומת תשלום) — נבנים מחדש
-    keep = {k: [i for i in v if allowed(i.get("src"), i.get("link"))] for k, v in keep.items()}
+    dirty = any(i.get("pay") or not allowed(i.get("src"), i.get("link")) or not relevant(i["title"], i.get("link", ""), i.get("src")) or clean_title(i["title"]) != i["title"]
+                for lst in keep.values() for i in lst)  # ימים ישנים עם פריט שלא עובר את המסננים (כולל חומת תשלום) — נבנים מחדש
+    keep = {k: [i for i in v if allowed(i.get("src"), i.get("link")) and not i.get("pay")] for k, v in keep.items()}
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)
