@@ -83,7 +83,7 @@
   "hy_oas": "BAMLH0A0HYM2",
   "fedfunds_upper": "DFEDTARU"
  },
- "candles_days": 66,
+ "candles_days": 120,
  "yields": {
   "UST3M": "^IRX",
   "UST5Y": "^FVX",
