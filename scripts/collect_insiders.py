@@ -17,7 +17,7 @@ ROOT = cr.ROOT
 DAYS = 90
 MAX_DOCS = 80
 SLEEP = 0.15
-FORM_V = 2  # גרסת הפרסור במטמון; רשומה בגרסה ישנה בתוך החלון נשלפת מחדש (המספר נשאר, לא נמחק)
+FORM_V = 3  # 3: מנפיק (icik) ותוכנית מניות לעובדים (ESPP) נשמרים. גרסת הפרסור במטמון; רשומה בגרסה ישנה בתוך החלון נשלפת מחדש (המספר נשאר, לא נמחק)
 MAX_TOTAL = 600  # תקרת טפסים לריצה (כל הטפסים נשלפים פעם אחת בלבד, אז זו עלות חד-פעמית)
 SUFFIX = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"}
 ORG = re.compile(r"\b(inc|llc|l\.?p|ltd|trust|fund|capital|partners|holdings|corp|co|group|foundation|company|n\.?v)\b\.?", re.I)
@@ -67,6 +67,7 @@ def parse_form4(xml_text):
     role = role_he(rel.findtext("officerTitle") if rel is not None else "", on(rel, "isDirector"), on(rel, "isTenPercentOwner"))
     flag = (x.findtext("aff10b5One") or "").strip().lower() in ("1", "true")
     notes = {f.get("id"): (f.text or "") for f in x.findall(".//footnotes/footnote")}
+    icik = (x.findtext(".//issuer/issuerCik") or "").strip()
     tx = []
     for t in x.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
         code = (t.findtext("transactionCoding/transactionCode") or "").strip().upper()
@@ -78,26 +79,34 @@ def parse_form4(xml_text):
         if not sh or sh <= 0 or not px or px <= 0 or not d:
             continue
         after = _f(t.findtext("postTransactionAmounts/sharesOwnedFollowingTransaction/value"))
-        plan = flag or any(re.search(r"10b5-?1", notes.get(e.get("id"), ""), re.I) for e in t.iter("footnoteId"))
-        tx.append([d, code, sh, px, after, plan])
-    return {"v": FORM_V, "owner": owner, "role": role, "tx": tx}
+        fn = " ".join(notes.get(e.get("id"), "") for e in t.iter("footnoteId"))
+        plan = flag or bool(re.search(r"10b5-?1", fn, re.I))
+        # רכישה במסגרת תוכנית מניות לעובדים (TSM: 98 "קניות" כאלה, 16.12) — לא קנייה בשוק הפתוח
+        espp = code == "P" and bool(re.search(r"employee stock purchase|\bESPP\b|employee share purchase", fn, re.I))
+        tx.append([d, code, sh, px, after, plan, espp])
+    return {"v": FORM_V, "owner": owner, "role": role, "tx": tx, **({"icik": int(icik)} if icik.isdigit() else {})}
 
 
-def summarize(filings, ticker, today, days=DAYS):
+def summarize(filings, ticker, today, days=DAYS, splits=None):
     """מהמטמון: כל עסקאות השוק הפתוח של מניה ב-days הימים האחרונים (בלי קיצוץ — הסיכום והטבלה מאותה קבוצה).
     אותה עסקה בשני טפסים (מגישים משותפים) נספרת פעם אחת. שורות הטבלה מצטברות לפי (יום, בעל עניין, כיוון)."""
     since = (today - dt.timedelta(days=days)).isoformat()
     seen, trades = set(), []
     for acc in sorted(filings):
         f = filings[acc]
-        if f.get("t") != ticker:
+        if f.get("t") != ticker or f.get("other"):
             continue
         for k, tx in enumerate(f.get("tx", [])):
             d, code, sh, px = tx[:4]
             after, plan = (tx[4] if len(tx) > 4 else None), (bool(tx[5]) if len(tx) > 5 else False)
-            if d < since or d > today.isoformat():
+            if d < since or d > today.isoformat() or (len(tx) > 6 and tx[6]):
                 continue
-            key = (d, f.get("owner"), code, round(sh), round(px, 4))
+            for sd, ratio in (splits or []):  # עסקה לפני פיצול — במונחי המניה אחרי הפיצול (SNDK 8:1)
+                if d < sd.isoformat():
+                    sh, px = sh * ratio, px / ratio
+                    after = after * ratio if after else after
+            # "after" מבדיל בין שורת אחזקה ישירה לעקיפה באותו טופס (ANT: שלוש קניות של Liddell, שתיים זהות במספר ובמחיר)
+            key = (d, f.get("owner"), code, round(sh), round(px, 4), round(after) if after else None)
             if key in seen:
                 continue
             seen.add(key)
@@ -159,6 +168,8 @@ def fetch_ticker(t, cik, filings, today, getter=cr.get, sleep=SLEEP, max_docs=MA
             continue
         time.sleep(sleep)
         filings[acc] = {"t": t, "filed": r["filingDate"][i], **p}
+        if p.get("icik") and p["icik"] != int(cik):
+            filings[acc]["other"] = True  # טופס על מנפיק אחר שהחברה מגישה כבעלת עניין (HOOD → Robinhood Ventures Fund, 16.12)
     return n
 
 
@@ -178,7 +189,8 @@ def run(tickers, cik_of, path, today=None, getter=cr.get, sleep=SLEEP):
             fetch_ticker(t, cik, filings, today, getter, sleep, budget=budget)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t}: {e}")
-    out = {t: s for t in tickers if (s := summarize(filings, t, today))}
+    sp = {t: cr.splits_of(t) for t in tickers} if getter is cr.get else {}
+    out = {t: s for t in tickers if (s := summarize(filings, t, today, splits=sp.get(t)))}
     doc = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "by": "scripts/collect_insiders.py",
            "src": "SEC — טופס 4", "filings": filings, "tickers": out, "errors": errors[:10]}
     pathlib.Path(path).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

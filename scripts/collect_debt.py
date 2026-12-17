@@ -35,7 +35,8 @@ COMP = [("notes", ("SeniorNotes", "NotesPayable", "UnsecuredDebt", "LongTermNote
         ("cp", ("CommercialPaper",)),
         ("fin_lease", ("FinanceLeaseLiability",))]
 INTEREST = ("InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestAndDebtExpense")
-STI = ("ShortTermInvestments", "MarketableSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent")
+# DebtSecuritiesCurrent: NVDA מדווחת כך 24.4 מיליארד $ ניירות ערך סחירים (בלעדיהם "חוב נטו 3.3" במקום מזומן נטו ~21, 16.12)
+STI = ("ShortTermInvestments", "MarketableSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesCurrent")
 DA = ("DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "DepreciationAmortizationAndAccretionNet")
 
 

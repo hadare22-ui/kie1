@@ -40,6 +40,11 @@ def parse_infotable(xml, patterns):
                 o["shares"] += sh
                 o["value"] += val
                 break
+    # חלק מהמגישים מדווחים באלפי דולרים (Duquesne, Baupost: AMZN 772,600 מניות "בשווי" 192,493) — שווי למניה מתחת ל-1$ = אלפים
+    per = sorted(o["value"] / o["shares"] for o in out.values() if o["shares"] > 0)
+    if per and per[len(per) // 2] < 1.0:
+        for o in out.values():
+            o["value"] *= 1000
     return out
 
 

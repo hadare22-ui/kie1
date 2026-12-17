@@ -15,6 +15,7 @@
 import json
 import jsonsafe  # noqa: E402
 import math
+import re
 import pathlib
 import statistics
 import sys
@@ -398,6 +399,36 @@ def recent_notes(notes, today, days=RECENT_DAYS):
     return out
 
 
+HOUSE_ALIAS = [("bofa", r"בנק אוף אמריקה|bank of america|bofa|merrill"), ("jpm", r"גיי פי מורגן|j ?p ?morgan"), ("ms", r"מורגן סטנלי|morgan stanley"),
+               ("jef", r"גפריס|jefferies"), ("barc", r"ברקליס|barclays"), ("citizens", r"citizens|סיטיזנס"), ("citi", r"^(סיטי|citi|citigroup|סיטיגרופ)( |$)"),
+               ("ubs", r"ubs|יו בי אס"), ("gs", r"goldman|גולדמן"), ("oppen", r"oppenheimer|אופנהיימר"), ("bern", r"bernstein|ברנשטיין"),
+               ("mizuho", r"mizuho|מיזוחו"), ("poalim", r"הפועלים|poalim"), ("ibi", r"^(ibi|איי בי איי)( |$)"), ("leumi", r"לאומי|leumi")]
+
+
+def house_key(h):
+    """שם בית השקעות מנורמל (כמו vxHouseKey באתר): Jefferies ו"ג'פריס" הם אותו בית (16.12: TASE ו-ESLT נספרו פעמיים)."""
+    t = re.sub(r"\([^)]*\)", " ", str(h or "")).lower()
+    t = re.sub(r"['׳\"״]", "", t)
+    t = re.sub(r"\s+", " ", re.sub(r"[.,&\-]", " ", t)).strip()
+    for k, rx in HOUSE_ALIAS:
+        if re.search(rx, t):
+            return k
+    return t
+
+
+def latest_per_house(notes):
+    """יעד אחד לכל בית — האחרון (יעד שבית עדכן מאז לא נספר; הראל: Jefferies 150 הישן לצד 215 החדש, 16.12)."""
+    best = {}
+    for n in notes or []:
+        d = parse_date(n.get("date"))
+        if d is None or not isinstance(n.get("target"), (int, float)) or n["target"] <= 0:
+            continue
+        k = house_key(n.get("house")) or f"#{len(best)}"  # בלי שם בית — כל יעד בפני עצמו
+        if k not in best or d > parse_date(best[k].get("date")):
+            best[k] = n
+    return list(best.values())
+
+
 def houses_component(notes, cons, px, today, market, src_ta, usdils, fx_us=1.0, max_age=None, prefer_cons=False):
     """רכיב 'בתי השקעות': [נמוך, חציון, גבוה] סימטרי סביב החציון (כך שהתוחלת = החציון) במטבע המסחר, או None.
     notes: יעדים עם תאריך dd.mm.yyyy; רק מ-max_age הימים האחרונים. ישראל: סימול דולרי (src לא .TA) → כל היעדים בדולר ומוכפלים ב-fx_us; סימול .TA: יעד עם usd=True
@@ -430,7 +461,7 @@ def houses_component(notes, cons, px, today, market, src_ta, usdils, fx_us=1.0, 
         if c:
             return c
     seen, vals = set(), []
-    for n in notes or []:
+    for n in latest_per_house(notes):
         t = n.get("target")
         if not isinstance(t, (int, float)) or t <= 0 or not fresh(n.get("date")) or parse_date(n.get("date")) is None:
             continue
@@ -445,6 +476,8 @@ def houses_component(notes, cons, px, today, market, src_ta, usdils, fx_us=1.0, 
                 t = t * usdils
             elif px and t > 20 * px:
                 t = t / 100  # אגורות
+            elif px and t < 0.5 * px and 0.4 <= t * usdils / px <= 2.5:
+                t = t * usdils  # יעד בדולר בלי סימון (אלביט: JPMorgan 900$ מול מחיר 2,767 ₪)
         vals.append(float(t))
     if vals:
         ref = (cons or {}).get("avg") or statistics.median(vals)

@@ -1713,7 +1713,8 @@ function vxDist(V, k) { var M = vxModel(V), D = M && M.dist; return D && D.b + D
 function vxStance(D) { var n = D.b + D.h + D.s; return D.b / n >= 0.6 ? ['קנייה', 1] : D.s / n >= 0.3 ? ['מכירה', -1] : ['החזקה', 0]; }
 var VX_ALIAS = [['bofa', /בנק אוף אמריקה|bank of america|bofa|merrill/], ['jpm', /גיי פי מורגן|j ?p ?morgan/], ['ms', /מורגן סטנלי|morgan stanley/], ['jef', /גפריס|jefferies/], ['barc', /ברקליס|barclays/], ['citizens', /citizens|סיטיזנס/], ['citi', /^(סיטי|citi|citigroup|סיטיגרופ)( |$)/], ['ubs', /ubs|יו בי אס/], ['gs', /goldman|גולדמן/], ['stonex', /stonex|סטונאקס/], ['melius', /melius|מליוס/], ['oppen', /oppenheimer|אופנהיימר/], ['ives', /ives|דן איבס|yorkville/], ['tdc', /td cowen|טי די קאוון/], ['hcw', /wainwright|וויינרייט/], ['rosen', /rosenblatt|רוזנבלט/], ['bern', /bernstein|ברנשטיין/], ['baird', /baird|ביירד/], ['mizuho', /mizuho|מיזוחו/], ['poalim', /הפועלים|poalim/], ['ibi', /^(ibi|איי בי איי)( |$)/], ['leumi', /לאומי|leumi/]];
 function vxHouseKey(h) {
-  var t = String(h).replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/[.,'׳"״&\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  /* גרש נמחק (לא רווח): "ג'פריס" → "גפריס" — אחרת לא זוהה כ-Jefferies ונספר פעמיים (16.12) */
+  var t = String(h).replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/['׳"״]/g, '').replace(/[.,&\-]/g, ' ').replace(/\s+/g, ' ').trim();
   for (var i = 0; i < VX_ALIAS.length; i++) if (VX_ALIAS[i][1].test(t)) return VX_ALIAS[i][0];
   return t;
 }
@@ -1724,7 +1725,8 @@ function vxModel(V) { /* מודל אנליסטים אחד: שמות מנורמל
   vxNotes(V).filter(function (n) { return okN(n.target) && n.target > 0; }).forEach(function (n) { var k = vxHouseKey(n.house), o = all[k];
     if (!o || vxD(n.date) > vxD(o.date) || (vxD(n.date) === vxD(o.date) && !o.rating && n.rating)) { var m = Object.assign({}, n); if (o) { if (!m.rating && o.rating && vxD(o.date) === vxD(n.date)) m.rating = o.rating; } all[k] = m; } });
   var L = Object.keys(all).map(function (k) { return all[k]; }), days = 90, set = L.filter(function (n) { return vxD(n.date) >= ref - 90 * 864e5; });
-  if (set.length < 3) { set = L; days = 0; }
+  /* מעט יעדים טריים: עד 120 יום (כמו המודל) — יעד ישן יותר לא מוצג כעדכני (16.12: BofA ו-Barclays מאפריל ומרץ בבנקים) */
+  if (set.length < 3) { set = L.filter(function (n) { return vxD(n.date) >= ref - 120 * 864e5; }); days = 120; }
   if (!set.length) return (V._an = null);
   var T = set.map(function (n) { return vxCv(V, n); }), dist = {b: 0, h: 0, s: 0, u: 0}, rc = 0, cu = 0;
   set.forEach(function (n) { dist[vxRtClass(n.rating)]++; if (okN(n.prev) && n.prev > 0 && vxD(n.date) >= ref - 90 * 864e5) { if (n.target > n.prev) rc++; else if (n.target < n.prev) cu++; } });
@@ -1807,7 +1809,7 @@ function vxHouses(V, k, P) {
       '<div class="kpi"><span class="k">חציון · טווח</span><span class="v">' + vxF(M.med, sy) + '</span><span class="n">בין ' + vxF(M.lo) + ' ל-' + vxF(M.hi, sy) + '</span></div>' +
       '<div class="kpi"><span class="k">בתי השקעות</span><span class="v">' + N(M.n) + '</span><span class="n">' + (D ? 'קנייה ' + N(D.b) + ' · החזקה ' + N(D.h) + ' · מכירה ' + N(D.s) + (D.u ? ' · ללא דירוג ' + N(D.u) : '') : 'הערה אחרונה לכל בית') + '</span></div>';
     if (M.rc + M.cu) kp += '<div class="kpi"><span class="k">שינויי יעד ב-90 יום</span><span class="v">↑ ' + N(M.rc) + ' · ↓ ' + N(M.cu) + '</span><span class="n">העלאות מול הורדות</span></div>';
-    h += '<div class="grid g4">' + kp + '</div><p class="note">כל המספרים כאן מחושבים מאותה קבוצה: ההערה האחרונה של כל בית השקעות' + (M.days ? ' ב-90 הימים האחרונים' : '') + ' (' + N(M.n) + ' בתים).</p>';
+    h += '<div class="grid g4">' + kp + '</div><p class="note">כל המספרים כאן מחושבים מאותה קבוצה: ההערה האחרונה של כל בית השקעות' + (M.days ? ' ב-' + M.days + ' הימים האחרונים' : '') + ' (' + N(M.n) + ' בתים).</p>';
     var srt = M.notes.slice().sort(function (a, b) { return vxD(b.date) - vxD(a.date); });
     if (il) srt = srt.filter(function (x) { return VX_IL_HOUSE.test(x.house); }).concat(srt.filter(function (x) { return !VX_IL_HOUSE.test(x.house); }));
     h += '<div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>תאריך</th><th>המלצה</th><th class="num">יעד</th><th class="num">שינוי</th><th class="num">פוטנציאל</th><th>נימוק</th><th>מקור</th></tr></thead><tbody>' + srt.map(function (x) {

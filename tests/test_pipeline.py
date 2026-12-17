@@ -1722,7 +1722,7 @@ class InsidersFullSetTest(unittest.TestCase):
         sub = {"filings": {"recent": {"form": ["4"], "filingDate": ["2026-12-05"], "accessionNumber": ["A-1"], "primaryDocument": ["a.xml"]}}}
         fl = {"A-1": {"t": "X", "owner": "Doe Jane", "role": "נושא משרה", "tx": [["2026-12-01", "S", 1, 1.0]]}}
         ins.fetch_ticker("X", 1, fl, self.TODAY, lambda u, h: json.dumps(sub) if "submissions" in u else F4.format(f4tx("S", 10, 5.0)), 0)
-        self.assertEqual((fl["A-1"]["v"], fl["A-1"]["owner"]), (2, "Jane Doe"))
+        self.assertEqual((fl["A-1"]["v"], fl["A-1"]["owner"]), (ins.FORM_V, "Jane Doe"))
 
 
 class PortfolioOverviewTest(unittest.TestCase):
@@ -3952,3 +3952,53 @@ def test_consistency_flags_broken_url_and_inverted_value_score(tmp_path):
                      "MSFT": {"fair": 450, "price": 420, "upside": 7.2, "score": {"value": 55, "ex": -1.2}}}}
     c, _ = cs.valuation_check(val, {}, {})
     assert len(c) == 1 and c[0].startswith("TASE")
+
+
+# ---------- סבב ב' (17.12): שגיאות באיסוף שנמצאו בבדיקה המלאה ----------
+def test_earnings_total_revenue_and_split_adjust():
+    ce = load_module("collect_earnings")
+    q = lambda s, e, v, f="2026-11-05": {"start": s, "end": e, "val": v, "filed": f, "form": "10-Q"}  # noqa: E731
+    facts = {"facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [q("2026-07-01", "2026-09-30", 163e6)]}},
+        "RevenuesNetOfInterestExpense": {"units": {"USD": [q("2026-07-01", "2026-09-30", 1385e6)]}},
+        "EarningsPerShareDiluted": {"units": {"USD/shares": [q("2026-07-04", "2026-10-02", 52.6, "2026-10-30")]}}}}}
+    rows = ce.build_rows(facts, [], splits=[(dt.date(2026, 11, 19), 8.0)])
+    assert rows[-1]["rev"] == 1385e6                      # SOFI: הכנסה כוללת, לא עמלות
+    assert rows[0]["eps"] == 6.58                          # SNDK: 52.60 לפני פיצול 8:1
+    ce2 = ce.build_rows(facts, [], yq={dt.date(2026, 12, 31): (2e9, None)})
+    assert ce2[0]["q"] == "2026-12-31" and ce2[0]["src"] == "yahoo" and "eps" not in ce2[0]
+
+
+def test_insiders_issuer_espp_dedup_and_split():
+    ci = load_module("collect_insiders")
+    x = lambda code, sh, px, after, note="": f"""<ownershipDocument><issuer><issuerCik>0002130357</issuerCik></issuer>
+      <reportingOwner><reportingOwnerId><rptOwnerName>Doe John</rptOwnerName></reportingOwnerId><reportingOwnerRelationship><isDirector>1</isDirector></reportingOwnerRelationship></reportingOwner>
+      <nonDerivativeTable><nonDerivativeTransaction><transactionDate><value>2026-11-10</value></transactionDate><transactionCoding><transactionCode>{code}</transactionCode></transactionCoding>
+      <transactionAmounts><transactionShares><value>{sh}</value></transactionShares><transactionPricePerShare><value>{px}</value></transactionPricePerShare></transactionAmounts>
+      <postTransactionAmounts><sharesOwnedFollowingTransaction><value>{after}</value></sharesOwnedFollowingTransaction></postTransactionAmounts>{'<footnoteId id="F1"/>' if note else ''}</nonDerivativeTransaction></nonDerivativeTable>
+      <footnotes><footnote id="F1">{note}</footnote></footnotes></ownershipDocument>"""  # noqa: E731
+    p = ci.parse_form4(x("P", 100, 80, 5000, "purchased by the administrator of the ESPP"))
+    assert p["icik"] == 2130357 and p["tx"][0][6] is True
+    a, b = ci.parse_form4(x("P", 18072, 83, 30622)), ci.parse_form4(x("P", 18072, 83, 18072))
+    today = dt.date(2026, 12, 16)
+    s = ci.summarize({"A1": {"t": "ANT", **a}, "A2": {"t": "ANT", **b}, "E": {"t": "ANT", **p}, "O": {"t": "ANT", "other": True, **a}}, "ANT", today)
+    assert round(s["buy"]) == 2 * 18072 * 83              # שתי שורות (ישיר ועקיף) נספרות; ESPP ומנפיק אחר לא
+    s2 = ci.summarize({"A1": {"t": "SNDK", **a}}, "SNDK", today, splits=[(dt.date(2026, 11, 19), 8.0)])
+    assert round(s2["buy"]) == 18072 * 83                 # שווי לא משתנה בפיצול
+
+
+def test_house_key_aliases_and_latest_per_house():
+    vs = load_module("val_scenarios")
+    assert vs.house_key("Jefferies (Sheila K)") == vs.house_key("ג'פריס") == "jef"
+    assert vs.house_key("J.P. Morgan") == vs.house_key("ג'יי.פי. מורגן") == "jpm"
+    L = vs.latest_per_house([{"house": "Jefferies", "date": "26.08.2026", "target": 150}, {"house": "ג'פריס", "date": "23.11.2026", "target": 215},
+                             {"house": "BofA", "date": "20.04.2026", "target": 90}])
+    assert sorted(n["target"] for n in L) == [90, 215]
+
+
+def test_13f_values_in_thousands_scaled():
+    f = load_module("collect_13f")
+    xml = "<infoTable><nameOfIssuer>AMAZON.COM INC</nameOfIssuer><value>192493</value><shrsOrPrnAmt><sshPrnamt>772600</sshPrnamt></shrsOrPrnAmt></infoTable>"
+    pats = {"AMZN": "^AMAZON[ .]?COM"}
+    o = f.parse_infotable(xml, pats)
+    assert o["AMZN"]["value"] == 192493000
