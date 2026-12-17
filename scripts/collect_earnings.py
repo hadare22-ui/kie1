@@ -18,7 +18,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_research as cr  # noqa: E402
 
 ROOT = cr.ROOT
-REV_CONCEPTS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+# RevenuesNetOfInterestExpense ראשון: בבנקים/פינטק (SOFI) זו ההכנסה הכוללת; RevenueFromContract... שם הוא עמלות בלבד (163M מול 1,385M, 16.12)
+REV_CONCEPTS = ("RevenuesNetOfInterestExpense", "Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "SalesRevenueGoodsNet")
 EPS_CONCEPT = "EarningsPerShareDiluted"
 
@@ -81,13 +82,65 @@ def match_estimate(end, hist):
     return best
 
 
-def build_rows(facts, hist, n=4):
+def split_adjust(facts, splits):
+    """רווח למניה שדווח לפני פיצול — מחולק ביחס הפיצול (SNDK 8:1 ב-19.11: 52.60 → 6.58). דוחות שהוגשו אחרי הפיצול כבר מותאמים."""
+    if not splits:
+        return facts
+    import copy
+    f = copy.deepcopy(facts)
+    ents = f.get("facts", {}).get("us-gaap", {}).get(EPS_CONCEPT, {}).get("units", {}).get("USD/shares", [])
+    for e in ents:
+        try:
+            filed, end = _d(e.get("filed", "")), _d(e["end"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        for sd, ratio in splits:
+            if filed < sd and end < sd:
+                e["val"] = float(e["val"]) / ratio
+    return f
+
+
+def yahoo_quarters(t):
+    """גיבוי כשה-API של SEC (companyfacts) עוד לא קלט דוח שכבר פורסם (CEG רבעון 3 הוגש 09.11 ולא נקלט): {סוף רבעון: (הכנסות, רווח מדולל)}."""
+    try:
+        import yfinance as yf
+        q = yf.Ticker(t).quarterly_income_stmt
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    if q is None or getattr(q, "empty", True):
+        return out
+    for col in q.columns:
+        try:
+            rk = next((k for k in ("Total Revenue", "Operating Revenue") if k in q.index), None)  # CEG: רק Operating Revenue
+            rev = q.loc[rk, col] if rk else None
+            eps = q.loc["Diluted EPS", col] if "Diluted EPS" in q.index else None
+            rev = float(rev) if rev is not None and rev == rev else None
+            eps = float(eps) if eps is not None and eps == eps else None
+            if rev or eps is not None:
+                out[col.date()] = (rev, eps)
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def build_rows(facts, hist, n=4, splits=None, yq=None):
+    facts = split_adjust(facts, splits)
     rev = pick_series(facts, REV_CONCEPTS, "USD")
     eps = pick_series(facts, (EPS_CONCEPT,), "USD/shares")
+    src = {}
+    last = max(set(rev) | set(eps)) if (rev or eps) else None
+    for en, (rv, ep) in sorted((yq or {}).items()):
+        if last is None or (en - last).days > 60:  # רבעון חדש שעוד לא ב-SEC
+            if rv:
+                rev[en] = rv
+            if ep is not None:
+                eps[en] = ep
+            src[en] = "yahoo"
     ends = sorted(set(rev) | set(eps))[-n:]
     rows = []
     for en in ends:
-        r = {"q": en.isoformat()}
+        r = {"q": en.isoformat(), **({"src": src[en]} if en in src else {})}
         if en in rev:
             r["rev"] = rev[en]
             r["rev_yoy"] = yoy(rev, en)
@@ -105,6 +158,22 @@ def build_rows(facts, hist, n=4):
                     r["eps_surprise"] = round((rep - est) / abs(est) * 100, 1)
         rows.append(r)
     return rows[::-1]
+
+
+def needs_fallback(facts, hist):
+    """דוח שיאהו כבר רשמה (תאריך דיווח) אחרי הרבעון האחרון ב-SEC + 30 יום → חסר רבעון ב-companyfacts."""
+    ends = set(pick_series(facts, REV_CONCEPTS, "USD")) | set(pick_series(facts, (EPS_CONCEPT,), "USD/shares"))
+    if not ends or not hist:
+        return False
+    last = max(ends)
+    for h in hist:
+        try:
+            d = dt.datetime.strptime(h[0], "%d.%m.%Y").date()
+        except (ValueError, TypeError):
+            continue
+        if (d - last).days > 100:
+            return True
+    return False
 
 
 def main():
@@ -133,7 +202,9 @@ def main():
             continue
         try:
             facts = json.loads(cr.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json", cr.SEC_UA))
-            rows = build_rows(facts, ((research.get(t) or {}).get("earnings") or {}).get("history"))
+            hist = ((research.get(t) or {}).get("earnings") or {}).get("history")
+            yq = yahoo_quarters(t) if needs_fallback(facts, hist) else None
+            rows = build_rows(facts, hist, splits=cr.splits_of(t), yq=yq)
             if rows:
                 res[t] = rows
         except Exception as e:  # noqa: BLE001

@@ -343,6 +343,22 @@ def quant_scores(res, stocks):
 
 # ---------- SEC ----------
 
+def splits_of(sym, getter=None, years=2):
+    """פיצולי מניה מיאהו (chart events=split): [(תאריך, יחס)] — 8:1 → 8.0. כשל → []."""
+    try:
+        raw = (getter or get)(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={years}y&interval=1mo&events=split",
+                              {"User-Agent": "Mozilla/5.0"})
+        ev = ((json.loads(raw).get("chart", {}).get("result") or [{}])[0].get("events") or {}).get("splits") or {}
+        out = []
+        for s in ev.values():
+            num, den = float(s.get("numerator") or 0), float(s.get("denominator") or 0)
+            if num > 0 and den > 0 and num != den:
+                out.append((dt.datetime.fromtimestamp(int(s["date"]), dt.timezone.utc).date(), num / den))
+        return sorted(out)
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def sec_cik_map():
     data = json.loads(get("https://www.sec.gov/files/company_tickers.json", SEC_UA))
     return {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
