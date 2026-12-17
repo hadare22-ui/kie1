@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "AMZN": "±"
+ },
+ "impact": "אנבידיה – הביקוש של לקוחות AI גדולים ממשיך לתמוך במכירות השבבים. אמזון, שמשקיעה באנתרופיק, נשארת במצב של המשך חשיפה.",
+ "k": 2026121761,
+ "macro": "מימון ההשקעות בתשתית AI נשען על הון פרטי וחוב, ומעורר שאלות על היקף המינוף בסקטור.",
+ "src": "Reuters",
+ "sum": "לפי דיווח של Reuters, אנתרופיק מנהלת שיחות לגיוס מימון של 17 מיליארד דולר לרכישת שבבי אנבידיה. אנבידיה עלתה ב-3.41% ביום האחרון.",
+ "t": [
+  "NVDA",
+  "AMZN"
+ ],
+ "title": "אנתרופיק בשיחות לגיוס מימון של 17 מיליארד דולר לרכישת שבבי אנבידיה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5",
+ "auto": true
+}

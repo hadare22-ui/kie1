@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "TSM": "+",
+  "SKHY": "+",
+  "NVDA": "+"
+ },
+ "impact": "TSM, SKHY – כספקי ייצור מרכזיים הם נהנים מהביקוש המתמשך לשבבי AI.",
+ "k": 2026121762,
+ "macro": "שרשרת האספקה של שבבי AI מרוכזת בכמה ספקים מרכזיים, ומעניקה להם כוח תמחור.",
+ "src": "Investing.com",
+ "sum": "ניתוח של Investing.com מזהה את ספקי הייצור והזיכרון שייהנו מעסקאות השבבים של אנבידיה. טי-אס-אם-סי נסחרת ב-333.4 דולר לאחר עלייה של 5.04%, ו-SK הייניקס עלתה ב-9.27%.",
+ "t": [
+  "TSM",
+  "SKHY",
+  "NVDA"
+ ],
+ "title": "הנהנים מעסקת השבבים של אנבידיה: TSMC, SK Hynix וספקי זיכרון",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQcDJQa3hZMFRYbXVPS3VtSDh4VkxpWWkxZmh5ZGIwc1VLb05tbDhhTHF6VXVYQkFBSXVFTmhnUHdvUjlXVkxCQ1NuQmFSRlRUbHpOSFRYcm9BTWVEV2tZUnMwcURQb3FSR2V3OHZVWmNNMmxnd09WQmVtakRnU0g5YURIUHZWTS1zN1ZDMXZrS1Bjc0FTZFVfZVNxV0doampfcVZ2dnZFUjVCU1p3SjIzQWNSTGIzaWRvZjZFaTNpVkExb3YwMlE?oc=5",
+ "auto": true
+}

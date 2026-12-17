@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "MSFT": "+",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט ואמזון – הצטרפות להסכם מחזקת את מעמדן מול הרגולציה ומאותתת על שיתוף פעולה עם הממשל.",
+ "k": 2026121757,
+ "macro": "המסגור של מדיניות בינה מלאכותית בארה״ב נע בין פיקוח רשמי להסכמים התנדבותיים, והשחקנים הגדולים מעצבים את הכללים.",
+ "src": "Reuters",
+ "sum": "הנשיא טראמפ הודיע כי אמזון ומיקרוסופט יצטרפו להסכם ההתנדבותי של הבית הלבן בתחום הבינה המלאכותית. מיקרוסופט נסחרת ללא שינוי ביום המסחר האחרון, ואמזון ירדה ב-0.23%.",
+ "t": [
+  "MSFT",
+  "AMZN"
+ ],
+ "title": "טראמפ: אמזון ומיקרוסופט יורשו לחתום על הסכם הבית הלבן לבינה מלאכותית",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMmk3SGxQTkt3TTJJbm1wVmpJNjVCZTNzTXljNGJjSi1BMVlrOG5fWDlBWG13N1dQRWE1M3h6bFN6UjIyemFDR2luTnNaLVozdlR6UW5mdzl1OEk4VHRfa1ZnSkJhTWJMWGhOU2RMc1RFdnlDVmZxV3pXV0Ezd00tOEdXdl91S0xmcXo1LTlqcW8yTWkySXJULVVIZmN6cWZkQVAxeV8zLXFOaThPVEhDNnFmRllBRXRQb1RaVExzcWRMek80UHJn?oc=5",
+ "auto": true
+}
