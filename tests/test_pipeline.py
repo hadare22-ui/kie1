@@ -1772,6 +1772,14 @@ class PortfolioOverviewTest(unittest.TestCase):
         self.assertNotIn("corr", o2)  # פחות מ-3 מניות עם היסטוריה מספקת
         self.assertNotIn("idx", o2["vol"])
 
+    def test_main_skips_tickers_without_company_page(self):
+        cfg = json.loads((ROOT / "config" / "tickers.json").read_text(encoding="utf-8"))["portfolio"]
+        seen = {}
+        with mock.patch.object(pfo, "build", side_effect=lambda t, *a: seen.setdefault("t", t) and None):
+            pfo.main()
+        self.assertEqual(seen["t"], [t for t in cfg if (ROOT / "content" / "companies" / f"{t}.json").exists()])
+        self.assertIn("MSFT", seen["t"])
+
 
 
 class BundleTests(unittest.TestCase):
