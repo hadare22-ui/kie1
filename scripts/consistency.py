@@ -133,6 +133,13 @@ def valuation_check(val, research, houses):
         rating = (it.get("score") or {}).get("rating")
         if _num(fair) and _num(px) and px > 0 and not 0.5 <= fair / px <= 2.0 and rating == "אטרקטיבית":
             crit.append(f"{t}: שווי הוגן {fair} מול מחיר {px} ובכל זאת אטרקטיבית")
+        sc = it.get("score") or {}
+        up = it.get("upside")
+        # רכיב השווי חייב להתאים לכיוון הפוטנציאל (16–17.12: NaN הפך ל-100 ו-IBM/TASE דורגו אטרקטיביות עם פוטנציאל שלילי)
+        if _num(sc.get("value")) and _num(up) and up < 0 and sc["value"] >= 50:
+            crit.append(f"{t}: רכיב שווי {sc['value']} עם פוטנציאל {up}%")
+        elif _num(sc.get("value")) and sc.get("ex") is None and _num(up):
+            crit.append(f"{t}: רכיב שווי {sc['value']} בלי תשואה עודפת מחושבת")
     for t, r in (research.get("tickers") or {}).items():
         rt = r.get("ratings") or {}
         if rt.get("n") is not None:
@@ -194,6 +201,25 @@ def text_check(root):
     return res
 
 
+def url_check(root):
+    """קישור עם רווח או אותיות לא-לטיניות (16.12: "GPU" בכתובת של קורוויב תורגם ל"מעבדים גרפיים" והקישור נשבר)."""
+    bad = []
+    for p in text_files(root):
+        try:
+            o = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        rel = str(p.relative_to(root))
+        for path, s in _strings(o):
+            key = path.rsplit(".", 1)[-1].split("[")[0].lower()
+            if (key in ("url", "src", "href", "link") or s.startswith("http")) and s.startswith("http") and (re.search(r"\s", s) or not s.isascii()):
+                bad.append(f"{rel}{path}: {s[:70]}")
+            for m in re.finditer(r'href="(http[^"]*)"', s):
+                if re.search(r"\s", m.group(1)) or not m.group(1).isascii():
+                    bad.append(f"{rel}{path}: {m.group(1)[:70]}")
+    return bad
+
+
 def json_validity(root):
     bad = []
     for p in sorted(glob.glob(str(root / "data/*.json"))):
@@ -236,6 +262,7 @@ def run(root, now=None):
     add(L, "אנליסטים: התפלגות/כפילויות", l)
     for k, v in text_check(root).items():
         add(C, k, v)
+    add(C, "קישור שבור (רווח או עברית בכתובת)", url_check(root))
     add(C, "JSON לא תקין ב-data", json_validity(root))
     return C, L
 

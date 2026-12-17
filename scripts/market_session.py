@@ -85,7 +85,7 @@ def session(now, market, cfg=None):
         state = "open" if trading and _hm(sp["open"]) <= t < c else "closed"
     done = trading and t >= c
     last = today if done else cal.last_before(today, market)
-    return {"market": market, "state": state, "last_completed": last, "today": today, "local": loc}
+    return {"market": market, "state": state, "last_completed": last, "today": today, "local": loc, "trading": trading}
 
 
 def is_partial(bar_date, now, market):
@@ -114,8 +114,24 @@ SESSION_PROMPT = (
 
 MOVE_RX = re.compile(r"ירד(?:ה|ו)?\b|עלת(?:ה)?\b|עלו\b|עלה\b|צנח(?:ה|ו)\b|זינק(?:ה|ו)\b|נפל(?:ה|ו)\b|קרס(?:ה|ו)\b|קפצ(?:ה|ו)\b|התרסק(?:ה|ו)\b|הידרדר(?:ה|ו)\b")
 QUAL_RX = re.compile(r"מסחר(?: ה)?מוקדם|פרה-?מרקט|פרמרקט|premarket|pre-market|מסחר(?: ה)?מאוחר|אפטר|אחרי (?:ה)?סגירה|לפני (?:ה)?פתיחה|בחוזים|חוזים|אתמול|שלשום|"
-                     r"ביום (?:שני|שלישי|רביעי|חמישי|שישי|ראשון)|בסשן|בסגירה|בסיום המסחר|בשבוע|\d{1,2}\.\d{1,2}")
+                     r"ביום (?:שני|שלישי|רביעי|חמישי|שישי|ראשון)|בסשן|בסגירה|בסיום המסחר|בשבוע|\d{1,2}\.\d{1,2}|"
+                     # תקופה ולא תנועה של היום: תשואה שנתית/חודשית/מתחילת השנה (כך נפסלו בטעות פסקאות בנקי אסיה, 16.12)
+                     r"בשנה|לשנה|שנה אחורה|בשנה האחרונה|השנה|מתחילת השנה|ב-?12 החודשים|בחודש|בחודשים|בשבועות|ב-?52 השבועות|בתשואה|בטווח של|מאז")
 STOCK_RX = re.compile(r"\b[A-Z]{2,5}\b|מניית|מניות|וול[ -]סטריט|נאסד|S&P|ענקיות|חברות הטכנולוגיה")
+# ראשי תיבות שאינם מניה אמריקאית: מדדים, מדדי שוק זרים, מונחים פיננסיים ובנקים זרים (כך "מדד הפחד VIX ירד" הפיל את התדריך, 17.12)
+NOT_STOCK = set("VIX VXN MOVE ROE ROA EPS CEO CFO CTO ETF IPO GDP CPI PPI PCE FOMC FED ECB BOJ BOE BOI PBOC IMF OECD BIS AI USD EUR GBP JPY ILS NIS KRW "
+                 "TWD HKD CNY INR PLN OAS HY IG YTD ESG NAV TTM DCF PEG CET API ICBC CCB SBI HDFC LIC KB PKO PZU BNP HSBC CTBC SPX NDX "
+                 "COMP DJI RUT SOX TWII KOSPI NIFTY SSE HSI DAX CAC FTSE STOXX TA".split())
+
+
+def _names_stock(sen, names):
+    if any(n and n in sen for n in names):
+        return True
+    for m in STOCK_RX.finditer(sen):
+        tok = m.group(0)
+        if not (tok.isascii() and tok.isalpha() and tok.isupper()) or tok not in NOT_STOCK:
+            return True
+    return False
 
 
 def text_facts(now):
@@ -130,11 +146,13 @@ def text_facts(now):
 def check_text(text, now, names=()):
     """תנועה בלשון עבר במניה אמריקאית 'היום' בלי ציון סשן, כשהמסחר הרגיל טרם נפתח — רשימת שגיאות (ריקה = תקין)."""
     s = session(now, "us")
-    pre_open = s["state"] == "premarket" or (s["state"] == "closed" and s["last_completed"] < s["today"] and s["local"].time() < _hm(_spec("us")["open"]))
+    # לפני פתיחה רק ביום מסחר: בסוף שבוע ובחג אין "היום" שטרם נפתח, והתנועה האחרונה היא של הסשן שנסגר
+    pre_open = s["state"] == "premarket" or (s.get("trading", True) and s["state"] == "closed" and s["last_completed"] < s["today"]
+                                            and s["local"].time() < _hm(_spec("us")["open"]))
     if not pre_open:
         return []
     errs = []
     for sen in re.split(r"(?<=[.!?])\s+|\n+", str(text or "")):
-        if MOVE_RX.search(sen) and (STOCK_RX.search(sen) or any(n and n in sen for n in names)) and not QUAL_RX.search(sen):
+        if MOVE_RX.search(sen) and _names_stock(sen, names) and not QUAL_RX.search(sen):
             errs.append("תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): " + sen.strip()[:60])
     return errs[:3]

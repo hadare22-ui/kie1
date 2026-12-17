@@ -22,6 +22,8 @@ WEAK = {"value": "הפוטנציאל לשווי ההוגן מוגבל מול ע�
 
 # ---- פונקציות טהורות (נבדקות בלי רשת) ---------------------------------------------------------------------------
 def clamp(x, lo=0.0, hi=100.0):
+    if x is None or not math.isfinite(x):  # NaN → None (לא 100: כך IBM/TASE קיבלו "אטרקטיבית" כשיאהו החזירה סגירה ריקה, 16–17.12)
+        return None
     return max(lo, min(hi, x))
 
 
@@ -52,7 +54,8 @@ def value_score(upside, div_yield, coe, cfg=None):
     if upside is None:
         return None, None
     coe = c["coe_default"] if coe is None else coe
-    ex = upside + (div_yield or 0) * 100 - coe * 100
+    dy = div_yield if isinstance(div_yield, (int, float)) and math.isfinite(div_yield) else 0
+    ex = upside + dy * 100 - coe * 100
     return band(ex, c["lo"], c["hi"]), ex
 
 
@@ -340,6 +343,7 @@ def fetch_raw(sym, site_closes=None):
         raw["beta"] = float(info["beta"])
     h = _retry(lambda: t.history(period="1y", auto_adjust=True))
     closes = [float(x) for x in h["Close"].tolist()] if h is not None else (site_closes or [])
+    closes = [c for c in closes if math.isfinite(c) and c > 0]  # יאהו מחזירה לפעמים יום עם סגירה ריקה
     raw.update(risk_from_closes(closes))
     try:
         d = t.dividends

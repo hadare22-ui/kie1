@@ -482,6 +482,14 @@ def model_of(cfg):
     return cfg.get("model")
 
 
+def eps_in_price_ccy(eps, info, max_margin=0.9):
+    """תחזית רווח למניה שלא יכולה להיות בדולרים: רווח × מניות גבוה מ-90% מההכנסות (בדולר) — אז היא במטבע המסחר (שקלים)."""
+    sh, rev = f(info.get("sharesOutstanding")), f(info.get("totalRevenue"))
+    if not (eps and eps > 0 and sh and rev and rev > 0):
+        return False
+    return eps * sh > max_margin * rev
+
+
 def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     info, ee, re_, fcf = Y(cfg["src"])
     p_src = f(info.get("currentPrice") or info.get("regularMarketPrice"))
@@ -506,6 +514,12 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
         res_note = "אין תחזית אנליסטים מפורטת — " + ("רווח צפוי" if te == fe_ else "רווח 12 החודשים האחרונים") + " ±10%"
     else:
         res_note = None
+    eps_ils = False
+    if usd_tase and eps1 and eps_in_price_ccy(eps1[1], info):
+        # מניה בת"א שמדווחת בדולר, אבל תחזית הרווח של יאהו כבר בשקלים (NWMD: 1.72 ₪) — מעבירים לדולר כדי שלא תוכפל בשער פעמיים (16.12)
+        eps1 = [e / usdils for e in eps1]
+        eps0 = eps0 / usdils if eps0 else eps0
+        eps_ils = True
     es = shrink3(eps1) if eps1 else None  # רווח לתרחישים: קצוות מוקטנים (K_EPS)
     rev1 = trio_from(re_, "+1y")
     g_eps = (eps1[1] / eps0 - 1) if eps1 and eps0 and eps0 > 0 and eps1[1] > 0 else None
@@ -525,6 +539,8 @@ def company(t, cfg, market, site_px, rf_us, rf_il, usdils):
     model = cfg["model"]
     if res_note:
         res["notes"].append(res_note)
+    if eps_ils:
+        res.setdefault("warn", []).append("תחזית הרווח של יאהו במטבע המסחר (שקלים) — הומרה לדולר לפני החישוב")
     if model == "nav":
         nav = json.loads((ROOT / "content" / "val" / "AZRG.json").read_text(encoding="utf-8"))
         nrv = nav["methods"][0]["p"]["nav_ps"]

@@ -629,7 +629,7 @@ function alertsBlock() {
 /* תחזיות בתי ההשקעות לשווקים — content/site/outlook.json (us/eu/asia/il) */
 function outlookBlock(key, idx) {
   var O = window.OUTLOOK, L = O && O[key]; if (!L || !L.length) return '';
-  var rows = L.map(function (x) { return '<tr><td><b>' + esc(x.house) + '</b>' + (x.market ? '<br><small class="note">' + esc(x.market) + '</small>' : '') + '</td><td>' + esc(x.index || '') + '</td><td class="num">' + (okN(x.target) ? N(Math.round(x.target).toLocaleString('en-US')) : (x.stance ? esc(x.stance) : '—')) + '</td><td class="num">' + esc(x.date || '') + '</td><td>' + esc(x.why || '') + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('');
+  var rows = L.map(function (x) { return '<tr><td><b>' + esc(x.house) + '</b>' + (x.market ? '<br><small class="note">' + esc(x.market) + '</small>' : '') + '</td><td>' + esc(x.index || '') + '</td><td class="num">' + (okN(x.target) ? N(x.target.toLocaleString('en-US', { maximumFractionDigits: 2 })) + (x.stance ? '<br><small class="note">' + esc(x.stance) + '</small>' : '') : (x.stance ? esc(x.stance) : '—')) + '</td><td class="num">' + esc(x.date || '') + '</td><td>' + esc(x.why || '') + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td></tr>'; }).join('');
   return '<section class="block cs" id="outlook-' + key + '"><div class="sec-h">' + (idx ? '<span class="idx">' + idx + '</span>' : '') + '<h2>מה בתי ההשקעות צופים ל-2027</h2></div><div class="tbl-wrap"><table><thead><tr><th>בית השקעות</th><th>מדד / נושא</th><th class="num">יעד / עמדה</th><th>תאריך פרסום</th><th>הנימוק</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">מתוך דוחות בתי ההשקעות כפי שצוטטו בעיתונות הכלכלית' + (O.updated ? ' · נאסף ' + esc(O.updated) : '') + '. אינו המלצת השקעה.</p></section>';
 }
 /* חברות מובילות: בנקים וביטוח — data/regional.json (scripts/collect_regional.py, יאהו פייננס). אין נתונים למדינה — הפרק לא מוצג. */
@@ -2225,7 +2225,8 @@ function overlayStock(t, d, M) {
   if (x.px && okN(x.px.last)) {
     /* מניה שנסחרת פחות משנה (x.listed — למשל SKHY מיולי 2026): רק מה שנאסף; שדה שלפני ההנפקה לא נלקח מ-content (שם הוא במטבע אחר) */
     var px = x.listed ? {} : Object.assign({}, d.px || {}); Object.keys(x.px).forEach(function (k) { if (okN(x.px[k])) px[k] = x.px[k]; });
-    if (['last', 'd1', 'w', 'm'].concat(x.listed ? [] : ['ytd', 'y1']).every(function (k) { return okN(px[k]); })) d.px = px;
+    /* מניה חדשה (listed) — מספיקים מחיר ושינוי יומי: לאנתרופיק (מ-19.11) אין עדיין תשואה חודשית, והדרישה ל-m השאירה את מחיר 27.11 (16.12) */
+    if ((x.listed ? ['last', 'd1'] : ['last', 'd1', 'w', 'm', 'ytd', 'y1']).every(function (k) { return okN(px[k]); })) d.px = px;
   }
   if (x.w52 && okN(x.w52[0]) && okN(x.w52[1])) d.w52 = x.w52;
   if (x.cd && (x.cd.length > 20 || x.listed)) d.cd = x.cd;
