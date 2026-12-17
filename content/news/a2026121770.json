@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואמזון (AMZN) עשויות להיות מושפעות מכך שהן נכנסות להסדר פיקוח ותיאום מול הממשל.",
+ "k": 2026121770,
+ "macro": "הרגולציה על הבינה המלאכותית בארה״ב מתגבשת לכדי מסגרות מחייבות יותר, והשחקנים הגדולים מתיישרים איתה.",
+ "src": "Investing.com",
+ "sum": "הנשיא טראמפ הודיע שמיקרוסופט ואמזון יצטרפו להסכם הבית הלבן בנושא בינה מלאכותית. המניות לא הגיבו בצורה חדה במסחר האחרון.",
+ "t": [
+  "MSFT",
+  "AMZN"
+ ],
+ "title": "טראמפ: מיקרוסופט ואמזון יצטרפו להסכם הבינה המלאכותית של הבית הלבן",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JY3pLdEIzbUZyVzdLZlVUVFFPUVFLQndialpuVGNWUlFfa0ZURVktaWFtZTV4TmdNMHVFSkV6T3d4MWZ3ck0wcVZLME9zQk03bnhmcUozMDc4T3ZzZGFlUnduT3NMSlloU1lZeTFYLS0?oc=5",
+ "auto": true
+}

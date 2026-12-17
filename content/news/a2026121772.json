@@ -1,0 +1,31 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "TSM": "±",
+  "MU": "±",
+  "SKHY": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU) ו-SK Hynix (SKHY) עשויות להיות מושפעות מכל שינוי בכללי הייצוא לסין.",
+ "k": 2026121772,
+ "macro": "הפוליטיזציה של מדיניות השבבים בארה״ב מוסיפה אי-ודאות רגולטורית לשרשרת האספקה הגלובלית של ה-AI.",
+ "src": "Reuters",
+ "sum": "שר המסחר לוטניק הכחיש טענות לפיהן עיכב כלל בקרת ייצוא שבבים לסין כדי להרוויח כלכלית. הוויכוח סביב המדיניות נמשך.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "לוטניק מכחיש שדחה את כלל בקרת הייצוא על שבבים לסין לטובת רווח כלכלי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LZko4SG9hX0FlRkF2dlExR3B3YUtxaVNFMzk1MW1rUE5FcHFRZ0FOWUJ2WjRVQ0RYcGl0cmJVbGhrbXAzQ05PRlMyZ3dVMWVNaWdUYXR2QXhWT1VtUWo3RXN6ZmtjLTQ?oc=5",
+ "auto": true
+}
