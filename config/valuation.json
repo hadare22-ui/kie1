@@ -496,6 +496,114 @@
     "CRWV"
    ],
    "metric": "ps"
+  },
+  "AAPL": {
+   "model": "dcf",
+   "src": "AAPL",
+   "peers": [
+    "MSFT",
+    "GOOG",
+    "META",
+    "AMZN",
+    "SONY"
+   ],
+   "metric": "fpe"
+  },
+  "TSLA": {
+   "model": "growth",
+   "src": "TSLA",
+   "peers": [
+    "GM",
+    "F",
+    "TM",
+    "RIVN",
+    "BYDDY"
+   ],
+   "metric": "ps"
+  },
+  "AMD": {
+   "model": "dcf",
+   "src": "AMD",
+   "peers": [
+    "NVDA",
+    "AVGO",
+    "INTC",
+    "QCOM",
+    "MRVL"
+   ],
+   "metric": "fpe"
+  },
+  "META": {
+   "model": "dcf",
+   "src": "META",
+   "peers": [
+    "GOOG",
+    "MSFT",
+    "AMZN",
+    "SNAP",
+    "PINS"
+   ],
+   "metric": "fpe"
+  },
+  "WMT": {
+   "model": "dcf",
+   "src": "WMT",
+   "peers": [
+    "COST",
+    "TGT",
+    "AMZN",
+    "KR",
+    "DG"
+   ],
+   "metric": "fpe"
+  },
+  "INTC": {
+   "model": "cyclical",
+   "src": "INTC",
+   "peers": [
+    "AMD",
+    "NVDA",
+    "TXN",
+    "QCOM",
+    "MU"
+   ],
+   "metric": "fpe"
+  },
+  "ORCL": {
+   "model": "dcf",
+   "src": "ORCL",
+   "peers": [
+    "MSFT",
+    "AMZN",
+    "GOOG",
+    "SAP",
+    "IBM"
+   ],
+   "metric": "fpe"
+  },
+  "CVX": {
+   "model": "cyclical",
+   "src": "CVX",
+   "peers": [
+    "XOM",
+    "SHEL",
+    "TTE",
+    "COP",
+    "BP"
+   ],
+   "metric": "fpe"
+  },
+  "NOW": {
+   "model": "dcf",
+   "src": "NOW",
+   "peers": [
+    "CRM",
+    "WDAY",
+    "ADBE",
+    "SAP",
+    "INTU"
+   ],
+   "metric": "fpe"
   }
  }
 }

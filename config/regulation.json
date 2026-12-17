@@ -1315,6 +1315,120 @@
    "topics": [
     "il_gas"
    ]
+  },
+  "AAPL": {
+   "names": [
+    "Apple",
+    "אפל"
+   ],
+   "topics": [
+    "antitrust_tech",
+    "eu_dma",
+    "ai_policy",
+    "semi_tariffs",
+    "esg_disclosure"
+   ]
+  },
+  "TSLA": {
+   "names": [
+    "Tesla",
+    "טסלה"
+   ],
+   "topics": [
+    "ai_policy",
+    "semi_tariffs",
+    "esg_disclosure"
+   ]
+  },
+  "AMD": {
+   "names": [
+    "AMD"
+   ],
+   "topics": [
+    "export_controls",
+    "export_controls_news",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "esg_disclosure"
+   ]
+  },
+  "META": {
+   "names": [
+    "Meta Platforms",
+    "Facebook",
+    "מטא"
+   ],
+   "topics": [
+    "ai_policy",
+    "antitrust_tech",
+    "eu_ai_act",
+    "eu_dma",
+    "esg_disclosure"
+   ]
+  },
+  "WMT": {
+   "names": [
+    "Walmart",
+    "וולמארט"
+   ],
+   "topics": [
+    "esg_disclosure"
+   ]
+  },
+  "INTC": {
+   "names": [
+    "Intel",
+    "אינטל"
+   ],
+   "topics": [
+    "export_controls",
+    "semi_tariffs",
+    "asia_cn_controls",
+    "eu_chips",
+    "esg_disclosure"
+   ]
+  },
+  "ORCL": {
+   "names": [
+    "Oracle",
+    "אורקל"
+   ],
+   "topics": [
+    "ai_cloud_export",
+    "ai_policy",
+    "data_center_power",
+    "eu_cloud",
+    "esg_disclosure"
+   ]
+  },
+  "CVX": {
+   "names": [
+    "Chevron",
+    "שברון"
+   ],
+   "topics": [
+    "il_gas",
+    "esg_disclosure",
+    "esg_cbam"
+   ]
+  },
+  "NOW": {
+   "names": [
+    "ServiceNow"
+   ],
+   "topics": [
+    "ai_policy",
+    "eu_ai_act",
+    "esg_disclosure"
+   ]
+  },
+  "DXYZ": {
+   "names": [
+    "Destiny Tech100"
+   ],
+   "topics": [
+    "sec_retail"
+   ]
   }
  },
  "exclude": [

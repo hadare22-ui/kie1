@@ -38,6 +38,15 @@
   "CRWV": ["NBIS", "ORCL", "APLD", "IREN"],
   "NBIS": ["CRWV", "ORCL", "APLD", "IREN"],
   "ONDS": ["AVAV", "KTOS", "RCAT"],
-  "ANT": ["PLTR", "NOW", "SNOW", "CRWV"]
+  "ANT": ["PLTR", "NOW", "SNOW", "CRWV"],
+  "AAPL": ["MSFT", "GOOG", "META", "AMZN", "SONY"],
+  "TSLA": ["GM", "F", "TM", "RIVN", "BYDDY"],
+  "AMD": ["NVDA", "AVGO", "INTC", "QCOM", "MRVL"],
+  "META": ["GOOG", "MSFT", "AMZN", "SNAP", "PINS"],
+  "WMT": ["COST", "TGT", "AMZN", "KR", "DG"],
+  "INTC": ["AMD", "NVDA", "TXN", "QCOM", "MU"],
+  "ORCL": ["MSFT", "AMZN", "GOOG", "SAP", "IBM"],
+  "CVX": ["XOM", "SHEL", "TTE", "COP", "BP"],
+  "NOW": ["CRM", "WDAY", "ADBE", "SAP", "INTU"]
  }
 }

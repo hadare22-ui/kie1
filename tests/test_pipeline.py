@@ -1365,7 +1365,7 @@ class ScenarioRuleV2(unittest.TestCase):
         cur = vs.load_curated_peers()
         cfg = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
         names = set(cfg["il"]) | set(cfg["us"])
-        self.assertEqual(len(names), 38)
+        self.assertEqual(len(names), 47)
         self.assertEqual(names - set(cur), set())
         for t, ps in cur.items():
             self.assertGreaterEqual(len(ps), 3, t)
@@ -1771,6 +1771,14 @@ class PortfolioOverviewTest(unittest.TestCase):
         self.assertEqual(o2["vol"]["n"], 2)
         self.assertNotIn("corr", o2)  # פחות מ-3 מניות עם היסטוריה מספקת
         self.assertNotIn("idx", o2["vol"])
+
+    def test_main_skips_tickers_without_company_page(self):
+        cfg = json.loads((ROOT / "config" / "tickers.json").read_text(encoding="utf-8"))["portfolio"]
+        seen = {}
+        with mock.patch.object(pfo, "build", side_effect=lambda t, *a: seen.setdefault("t", t) and None):
+            pfo.main()
+        self.assertEqual(seen["t"], [t for t in cfg if (ROOT / "content" / "companies" / f"{t}.json").exists()])
+        self.assertIn("MSFT", seen["t"])
 
 
 
@@ -3429,7 +3437,7 @@ class TestDebt(unittest.TestCase):
                 mock.patch.object(sys, "argv", ["x", "--out", str(outp)]):
             self.assertEqual(cd2.main(), 0)
         out = json.loads(outp.read_text(encoding="utf-8"))["tickers"]
-        self.assertEqual(len(out), 22)
+        self.assertEqual(len(out), len(cfg))
         self.assertEqual(out[first]["marker"], "old")          # נכשל — הערך הקודם נשמר
         self.assertEqual(out[list(cfg)[1]]["cov"], "full")
 

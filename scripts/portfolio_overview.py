@@ -123,7 +123,8 @@ def build(tickers, comps, sectors, val, stocks, indices, wcfg, today=None):
 
 def main():
     cfg = load("config/tickers.json", {})
-    tickers = list((cfg.get("portfolio") or {}).keys())
+    # רק מניות שיש להן עמוד חברה: מניה שנוספה לאיסוף לפני שעמוד החברה שלה נכתב לא נכנסת למבט על התיק (קישור שבור)
+    tickers = [t for t in (cfg.get("portfolio") or {}) if (ROOT / "content" / "companies" / f"{t}.json").exists()]
     comps = {t: load(f"content/companies/{t}.json", {}) for t in tickers}
     sectors = {s["id"]: s.get("short") or s["name"] for s in (load("content/site/sectors.json", {}) or {}).get("list", [])}
     doc = build(tickers, comps, sectors, (load("data/valuation.json", {}) or {}).get("items", {}),
