@@ -92,7 +92,7 @@ for d in hot[:3]:
     if len(d.get("items", [])) < 10:
         low(f"חדשות {d.get('date')}: רק {len(d.get('items', []))} מתוך 10")
 xl = load("data/hotnews.json").get("log") or {}
-for _f, _k in (("data/hotnews.json", "links_hot"), ("data/hotnews_il.json", "links_hot_il"), ("data/news_draft.json", "links_news")):
+for _f, _k in (("data/hotnews.json", "links_hot"), ("data/hotnews_il.json", "links_hot_il"), ("data/hotnews_vc.json", "links_hot_vc"), ("data/news_draft.json", "links_news")):
     _l = (load(_f).get("log") or {}).get("links")  # בדיקת קישורי חדשות: נבדקו/מתים/הוחלפו/הוסרו
     if _l:
         info[_k] = {k: v for k, v in _l.items() if k != "blocked"}
@@ -143,6 +143,14 @@ if (ROOT / "data/hotnews_il.json").exists():
         low(f"חדשות ישראל: {xi['pending']} ידיעות בלי הסבר בעברית" + (" — " + "; ".join(xi.get("errors", []))[:200] if xi.get("errors") else ""))
     if xi.get("rejected"):
         low(f"חדשות ישראל: {len(xi['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
+
+# חדשות הון סיכון (data/hotnews_vc.json) — אזהרות משניות; קובץ חסר = עדיין לא נאסף
+if (ROOT / "data/hotnews_vc.json").exists():
+    xv = load("data/hotnews_vc.json").get("log") or {}
+    if xv.get("pending"):
+        low(f"חדשות הון סיכון: {xv['pending']} ידיעות בלי הסבר בעברית" + (" — " + "; ".join(xv.get("errors", []))[:200] if xv.get("errors") else ""))
+    if xv.get("rejected"):
+        low(f"חדשות הון סיכון: {len(xv['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 
 # רגולציה (data/regulation.json) — אזהרות משניות בלבד; קובץ חסר = עדיין לא נאסף
 if (ROOT / "data/regulation.json").exists():

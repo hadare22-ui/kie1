@@ -33,6 +33,14 @@ MAX_PAY_FETCH = 30  # בדיקות חומת תשלום לריצה (דפים של
 # שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
 IL_Q_HE = ["בורסת תל אביב", 'ת"א 35', 'ת"א 125', "מדד הבנקים", "בנק ישראל ריבית", "שוק ההון", "שקל דולר"]
 IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR shekel"]
+# הון סיכון וסטארטאפים (--market vc): גיוסים, עסקאות, הנפקות וטכנולוגיה חדשה; "התיק" = שלוש קרנות ההון סיכון הנסחרות (content/site/vc.json)
+VC_Q_HE = ["הון סיכון", "סטארטאפ גיוס", "גייסה סבב", "אקזיט סטארטאפ", "הנפקה ראשונית הייטק"]
+VC_Q_EN = ["venture capital", "startup raises Series funding", "AI startup funding round valuation", "tech IPO filing",
+           "startup acquisition billion", "Anthropic OR OpenAI OR SpaceX OR Databricks valuation"]
+DIRECT_VC = [("TechCrunch", "https://techcrunch.com/category/venture/feed/"),
+             ("Crunchbase News", "https://news.crunchbase.com/feed/"),
+             ("גיקטיים", "https://www.geektime.co.il/feed/")]
+VC_CATS = ("גיוס", "עסקה", "הנפקה", "טכנולוגיה", "קרנות", "דוח")
 MARKET = "us"
 # רק האתרים שהוגדרו — מקור אחד לכל האתר: config/sources.json (כדי להוסיף אתר — משנים שם, לא כאן).
 _SRC = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config" / "sources.json").read_text(encoding="utf-8"))
@@ -306,7 +314,8 @@ def top10(items, n=10):
 LEVELS = ("עיקרי", "משני", "כללי")
 NOT_REL = "לא רלוונטי"  # שוק ישראל בלבד: ידיעה שלא על המשק, שוק ההון או חברות ישראליות — מוסרת
 IL_CAND = 14  # שוק ישראל: מועמדות ליום; אחרי הסרת "לא רלוונטי" נשארות עד 10
-EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level", "xv")
+EXPLAIN_FIELDS = ("title_he", "what", "why", "tickers", "level", "xv", "cat")  # cat — רק בהון סיכון
+XV_VC = 1  # הון סיכון: גרסת ההסבר
 XV_IL = 7  # שוק ישראל: כינויים, כלל מניות בקוד ורמת "לא רלוונטי" — הסברים ישנים מוסברים מחדש
 XV = 6  # 6 (03.12.2026): בגרסה 5 הבדיקה השנייה נכשלה בפענוח ו-48 הסברים עלו בלי בדיקה — נבדקים מחדש. 5 (03.12.2026): בדיקה שנייה של תרגום הכותרת (שם "אליס" תורגם "אלכס", "2 Words" תורגם "שני משפטים"); מניה בלי קשר לא מסומנת. גרסת ההסבר. 3: מחזיקים גדולים, כל מניות התיק נסחרות, בלי עצות. 4: כותרות מסקרנות — בלי לנחש את התוכן המוסתר. 02.12.2026: גרסה 1 כתבה הערות על המקורות ("אין פירוט בכותרות") ופירשה כותרות עמומות — מוסבר מחדש
 # הערות על המקורות או ניחושים — אסורים באתר (מראה רשמי): הגולש לא צריך לדעת מאיפה ההסבר נבנה
@@ -333,6 +342,25 @@ def il_names():
 def il_port_words():
     """כל השמות והכינויים — למסנן השירות (לוח דוחות וכו' מותר רק על אחת החברות)."""
     return [a for v in il_cfg()["stocks"].values() for a in [v["he"]] + v.get("aliases", [])]
+
+
+def vc_cfg():
+    root = pathlib.Path(__file__).resolve().parent.parent
+    return json.loads((root / "content/site/vc.json").read_text(encoding="utf-8"))
+
+
+def vc_port_words():
+    """שמות הקרנות והחברות הגדולות שהן מחזיקות — לניקוד ולמסנן השירות."""
+    w = []
+    for f in vc_cfg()["funds"]:
+        w += [f["t"], f["he"]] + [h[0] for h in f.get("holdings", [])] + f.get("aliases", [])
+    return sorted(set(w))
+
+
+def vc_info():
+    """הקרנות לפרומפט: שם, מה היא, והאחזקות הגדולות."""
+    return {f["t"]: f'{f["he"]} ({f["name"]}) — קרן הון סיכון סגורה שנסחרת בבורסה · אחזקות גדולות: ' + ", ".join(h[0] for h in f.get("holdings", [])[:6])
+            for f in vc_cfg()["funds"]}
 
 
 def il_queries():
@@ -367,6 +395,8 @@ def il_ticker_ok(t, src):
 def portfolio_info():
     if MARKET == "il":
         return il_info()
+    if MARKET == "vc":
+        return vc_info()
     root = pathlib.Path(__file__).resolve().parent.parent
     meta = json.loads((root / "content/site/meta.json").read_text(encoding="utf-8"))
     out = {}
@@ -437,7 +467,8 @@ def check_explained(o, it, port, now=None):
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
     errs += session_errs(what + "\n" + why, now, port)
     IL = MARKET == "il"
-    level = o.get("level") if o.get("level") in LEVELS + ((NOT_REL,) if IL else ()) else None
+    FILT = MARKET in ("il", "vc")  # שוקי משנה: "לא רלוונטי" מותר, ועיקרי לא חייב מניה
+    level = o.get("level") if o.get("level") in LEVELS + ((NOT_REL,) if FILT else ()) else None
     if not level:
         errs.append("רמה לא תקינה")
     tickers = []
@@ -447,15 +478,22 @@ def check_explained(o, it, port, now=None):
         if t in port and how and not unknown_numbers(how, src) and not NOLINK.search(how):
             if IL and (level == NOT_REL or not il_ticker_ok(t, src)):
                 continue  # שוק ישראל: מניה בלי כינוי (או ענף) במקורות — לא מסומנת
+            if MARKET == "vc" and level == NOT_REL:
+                continue
             tickers.append({"t": t, "how": how})
-    if level == "עיקרי" and not tickers and not IL:  # בישראל עיקרי בלי מניה = מזיז את כל השוק
+    if level == "עיקרי" and not tickers and not FILT:  # בישראל עיקרי בלי מניה = מזיז את כל השוק
         errs.append("עיקרי בלי מניה מהתיק")
     lost = [] if it.get("he") else sorted(title_numbers(it["title"]) - title_numbers(title_he))
     if lost:
         errs.append(f"מספר מהכותרת חסר בתרגום (צריך בספרות): {lost[:3]}")
     title_ok = bool(re.search(r"[\u0590-\u05FF]", title_he)) and not unknown_numbers(title_he, src) and len(title_he) <= 220 \
         and not (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he) and not lost
-    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV, "title_ok": title_ok}
+    cat = None
+    if MARKET == "vc" and level != NOT_REL:
+        cat = o.get("cat") if o.get("cat") in VC_CATS else None
+        if not cat:
+            errs.append("קטגוריה לא תקינה")
+    return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV, "title_ok": title_ok, "cat": cat}
 
 
 def verify_titles(pairs, model, key, ask, parse_json, log):
@@ -556,12 +594,16 @@ def explain_news(items, keep):
                 + ("- level: \"עיקרי\" — נוגע ישירות לאחת מ-16 המניות הישראליות ברשימה או מזיז את כל השוק הישראלי (ריבית בנק ישראל, שקל, ת״א 35, מלחמה וביטחון, תקציב); \"משני\" — נוגע בעקיפין; \"כללי\" — עוסק בכלכלה או בשוק ההון הישראליים אבל לא נוגע לרשימה;\n"
                    "  \"לא רלוונטי\" — לא עוסק במשק הישראלי, בשוק ההון הישראלי או בחברות ישראליות (למשל מטבע זר, חברה זרה, אדם פרטי בעל שם דומה לשם חברה). tickers: רק חברה שמופיעה בשמה במקורות (או ענף בנקים/ביטוח כשהידיעה עליו).\n"
                    "הרשימה היא 16 מניות בבורסה בתל אביב (לא תיק אמריקאי). \"tickers\" — הסימולים כפי שברשימה.\n" if MARKET == "il" else
+                   "- level: \"עיקרי\" — גיוס, עסקה או הנפקה גדולים בעולם ההון סיכון, או ידיעה על אחת משלוש הקרנות ברשימה או על חברה גדולה שהן מחזיקות; \"משני\" — גיוס, עסקה או טכנולוגיה חדשה של חברה אחרת;\n"
+                   "  \"כללי\" — עוסק בסטארטאפים או בהון סיכון באופן כללי; \"לא רלוונטי\" — לא עוסק בסטארטאפים, בהון סיכון, בגיוסים, בעסקאות, בהנפקות או בטכנולוגיה חדשה.\n"
+                   "  \"התיק\" כאן הוא שלוש קרנות הון סיכון שנסחרות בבורסה (DXYZ, VCX, RVI). tickers: רק קרן שהידיעה עליה או על חברה שהיא מחזיקה (לפי \"אחזקות גדולות\"), עם how — איך.\n"
+                   "- cat: אחד מ: \"גיוס\" (סבב גיוס של חברה), \"עסקה\" (מיזוג, רכישה או מכירת מניות בשוק המשני), \"הנפקה\" (הנפקה ראשונית או כוונה להנפיק), \"טכנולוגיה\" (מוצר או טכנולוגיה חדשה), \"קרנות\" (קרנות הון סיכון ומשקיעים), \"דוח\" (דוח, נתונים או סקר על השוק).\n" if MARKET == "vc" else
                    "- level: \"עיקרי\" — נוגע ישירות למניה בתיק או מזיז את כל השוק; \"משני\" — נוגע בעקיפין; \"כללי\" — לא נוגע לתיק.\n")
                 +
                 "שמות חברות בעברית כמקובל (אנבידיה, מיקרוסופט...). בקיצורים עבריים השתמש בגרשיים ״. בלי הערות על המקורות או על ההוראות.\n"
                 + ("תיקון: בניסיון הקודם נפסלו — " + "; ".join(f'{x["i"]}: {x["e"]}' for x in batch_errs) + "\n" if attempt and batch_errs else "")
                 + session_block(now_)
-                + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"}.\n\n"
+                + "החזר JSON בלבד: רשימה של {\"i\", \"title_he\", \"what\", \"why\", \"tickers\": [{\"t\", \"how\"}], \"level\"" + (", \"cat\"" if MARKET == "vc" else "") + "}.\n\n"
                 + "התיק: " + json.dumps(port, ensure_ascii=False) + "\n\nהידיעות:\n"
                 + json.dumps([{"i": k, "title": it["title"], "other_headlines": it.get("ctx", {}).get("alts", []),
                                "summaries": it.get("ctx", {}).get("descs", []), "sources": it.get("sources", []),
@@ -594,7 +636,8 @@ def explain_news(items, keep):
                             it["title_he"] = val["title_he"]  # לפחות כותרת בעברית, בלי הסבר
                     continue
                 for f in EXPLAIN_FIELDS:
-                    it[f] = val[f]
+                    if val.get(f) is not None or f != "cat":
+                        it[f] = val.get(f)
                 it.pop("xt", None)
                 accepted.append(int(o.get("i")))
             # בדיקה שנייה (עורך נוסף): הכותרת בעברית נאמנה לכותרת באנגלית ותואמת להסבר — שם, מגדר, מספר, משמעות
@@ -641,7 +684,7 @@ def digest_sig(items):
 
 def session_block(now):
     """הנחיה + עובדות מצב המסחר (ריק בשוק הישראלי)."""
-    if MARKET == "il" or now is None:
+    if MARKET != "us" or now is None:
         return ""
     import market_session
     return market_session.SESSION_PROMPT + "market_session: " + json.dumps(market_session.text_facts(now), ensure_ascii=False) + "\n"
@@ -654,7 +697,7 @@ def utcnow():
 
 def session_errs(text, now, port=None):
     """מסחר מוקדם/מאוחר מול סשן רגיל — רק בשוק האמריקאי (market_session.check_text)."""
-    if MARKET == "il" or now is None:
+    if MARKET != "us" or now is None:
         return []
     import market_session
     return market_session.check_text(text, now, [str(v).split(" (")[0] for v in (port or {}).values()])
@@ -766,9 +809,11 @@ def link_gate(all_days, keep_links, pool, ck, day_key):
 
 def main(out="data/hotnews.json", *flags):
     global MARKET, PORT
+    global XV
     if flags[:2] == ("--market", "il"):
-        global XV
         MARKET = "il"; PORT = il_port_words(); XV = XV_IL
+    elif flags[:2] == ("--market", "vc"):
+        MARKET = "vc"; PORT = vc_port_words(); XV = XV_VC
     today = dt.datetime.now(TZ).date()
     days = [today - dt.timedelta(days=i) for i in range(10)]
     # ימים קודמים לא משתנים: נאספים מחדש רק היום ואתמול; השאר נשמרים מהקובץ הקיים (חוסך ~80% מהבקשות ומזמן הריצה).
@@ -784,7 +829,7 @@ def main(out="data/hotnews.json", *flags):
     keep = {k: [i for i in v if allowed(i.get("src"), i.get("link")) and not i.get("pay")] for k, v in keep.items()}
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
-    qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (Q_HE, Q_EN)
+    qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (VC_Q_HE, VC_Q_EN) if MARKET == "vc" else (Q_HE, Q_EN)
     jobs = [(q, d, True) for d in fetch_days for q in qhe] + [(q, d, False) for d in fetch_days for q in qen]
     by_day = {d: [] for d in days}; fails = 0
     with ThreadPoolExecutor(8) as ex:
@@ -792,7 +837,7 @@ def main(out="data/hotnews.json", *flags):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
-    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT):
+    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT_VC if MARKET == "vc" else DIRECT):
         o = o[0] if o else {}
         try:
             for i in parse(get(url), src, o.get("tz"), o.get("only")):
@@ -812,7 +857,7 @@ def main(out="data/hotnews.json", *flags):
         by_day[d] = rest
     paycache = dict((old.get("paycache") or {}) if keep else {})
     paywall_check([i for d in fetch_days for i in by_day[d]], paycache)
-    il = MARKET == "il"
+    il = MARKET in ("il", "vc")  # שוקי משנה: מועמדות נוספות, ו"לא רלוונטי" מוסר
     N = IL_CAND if il else 10
     # שוק ישראל: ידיעות שכבר נקבע שאינן רלוונטיות (באותה גרסה) לא מוסברות שוב כל שעה
     skip = {x["link"] for r in (old.get("days", []) if keep else []) for x in r.get("irrelevant", []) if x.get("xv") == XV} if il else set()
@@ -836,7 +881,7 @@ def main(out="data/hotnews.json", *flags):
         for d in days:  # הסרות של ימים שלא נאספו מחדש נשמרות
             if d not in fetch_days:
                 dropped[d] = [x for r in old.get("days", []) if r["date"] == d.strftime("%d.%m.%Y") for x in r.get("irrelevant", [])] if keep else []
-    dg = digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
+    dg = {} if MARKET == "vc" else digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
     xlog["digests"] = len(dg)
     dkeys = {d.strftime("%d.%m.%Y") for d in days}
     hidden = [h for h in ((old.get("hidden") or []) if keep else []) if h.get("date") in dkeys and h["item"]["link"] not in {x["item"]["link"] for x in new_hidden}] + new_hidden
