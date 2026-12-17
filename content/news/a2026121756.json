@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "17.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "CRWV": "+"
+ },
+ "impact": "נביוס, כחלק מקבוצת הניאו-ענן, מושפעת ישירות ממגמת ההתאוששות בשוק ה-AI.",
+ "k": 2026121756,
+ "macro": "מניות ה-AI עוברות תנודתיות חדה בין חששות מימון להתאוששות בביקוש לתשתיות.",
+ "src": "Yahoo Finance",
+ "sum": "נביוס זינקה ב-8% בעקבות התאוששות מניות ה-AI, למרות קיצוץ יעד המחיר של בירד. במקביל, חברת ASE Technology Holding עלתה גם היא ב-8%.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס זינקה ב-8%, והתאוששות מניות ה-AI מגיעה גם לאסיה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSVFFTmVyZnlOMmhfSTVycHNndlRpbExWVS14Y3F6U1EtZm1Well1MzhqcWJsSEpCYnBvZFRWQURmbFZ3TWxBZFJnbk00dTgyMXdyeE15TGZxU1NfeXdLblduQjlnS1NQZ0hlMXVOM1hMc29nWVR5VGJPbzgwU21pNHl6c09vdkhpaEw4dWV1WTFua29GOGdHNUJ3?oc=5",
+ "auto": true
+}

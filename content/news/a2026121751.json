@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "17.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "CoreWeave ונביוס, שתיהן ניאו-ענן, נהנות מהתאוששות מניות ה-AI, אך התנודתיות נותרה גבוהה.",
+ "k": 2026121751,
+ "macro": "מגמת ההתאוששות במניות ה-AI משתלבת בחששות מתמשכים מפני מימון תשתיות הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "מניית CoreWeave זינקה ב-14.35% ביום האחרון ונסחרה ב-47.16 דולר, לאחר התאוששות כללית במניות ה-AI. בהמשך לכך, Citizens JMP טענה כי הירידה של 70% במניה הייתה מוגזמת.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית CoreWeave (CRWV) בריצה חזקה",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeE15YXk1d05ibkZESnhrdDdUZ21KMkVITkF2ZVRXbUF5WEMyMUQzU3p3MlRRSEs5YmFLM19HZHgzYWlQVVZEczVtUldoZ0hvb1pDTm0zeGtfWnd6NVgyRFlUUTk4bkxhZG5FbWZBalRnX3VsOURlQU12VDhpYWhQU2VqdjV0Zl9OUF9pbTJoaVNfOV9adHhvbnJ0VDY4QQ?oc=5",
+ "auto": true
+}

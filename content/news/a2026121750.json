@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט ואמזון מושפעות ישירות מההצטרפות להסכם, שעשוי להשפיע על עלויות הציות ועל אופן פיתוח מודלי ה-AI שלהן.",
+ "k": 2026121750,
+ "macro": "רגולציית ה-AI בארה״ב נשארת במתכונת התנדבותית, והחברות הגדולות מתאמות את עמדתן מול הממשל.",
+ "src": "ביזפורטל",
+ "sum": "הנשיא טראמפ הודיע כי אמזון ומיקרוסופט יצטרפו להסכם ההתנדבותי לבטיחות בינה מלאכותית שנחתם בבית הלבן. ההצטרפות מרחיבה את מעגל החברות המשתתפות בהסכם.",
+ "t": [
+  "MSFT",
+  "AMZN"
+ ],
+ "title": "טראמפ מרחיב את אמנת הבינה המלאכותית: אמזון ומיקרוסופט מצטרפות",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5eEl4QkhLQ2R5LWZ1UGFkSnV1VVlKb3JFU3REZ3RyWDNmTkR6SFJuUjc2dVlCLXhLRnl3Z25fS0ZLX1RGczZzWjh4RmhEV282SDFDOExOZUpQTzZRajhyZ0QyVEZULVpXYktrRjlZLUc?oc=5",
+ "auto": true
+}

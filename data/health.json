@@ -1,24 +1,25 @@
 {
- "generated": "2026-12-16T23:40+02:00",
- "ok": true,
- "critical": [],
+ "generated": "2026-12-17T08:45+02:00",
+ "ok": false,
+ "critical": [
+  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מדד הפחד VIX ירד בחדות, אך נשאר גבוה ביחס לשנה.\"], \"usage\": {\"input_tokens\": 17366, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation\": {\"ephemeral_5m_input_tokens\""
+ ],
  "minor": [
   "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
   "10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
   "10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "רגולציה: 5 פריטים בלי הסבר בעברית",
-  "מאקרו ישראל: cpi_m: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); cpi_12m: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); gdp_q: נשאר הערך מ-רבעון 3 2026 (URLError: <urlopen error timed out>); exports: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); imports: נשאר הערך מ-11.202",
-  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
+  "עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית CTBC פיננסי עלתה ב-30%, קאתיי פיננס']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
+  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (11), regions (13)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (156 ימים>120)"
  ],
  "issues": [
+  "חשוב: התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מדד הפחד VIX ירד בחדות, אך נשאר גבוה ביחס לשנה.\"], \"usage\": {\"input_tokens\": 17366, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation\": {\"ephemeral_5m_input_tokens\"",
   "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
   "משני: 10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
   "משני: 10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "משני: רגולציה: 5 פריטים בלי הסבר בעברית",
-  "משני: מאקרו ישראל: cpi_m: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); cpi_12m: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); gdp_q: נשאר הערך מ-רבעון 3 2026 (URLError: <urlopen error timed out>); exports: נשאר הערך מ-11.2026 (URLError: <urlopen error timed out>); imports: נשאר הערך מ-11.202",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (10), regions (12)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (155 ימים>120)"
+  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.taiwan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): במבט של שנה אחורה, מניית CTBC פיננסי עלתה ב-30%, קאתיי פיננס']; regions.asia.japan.fin: ['תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): בתשואה לשנה, מניות הבנקים עלו ב",
+  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (11), regions (13)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (156 ימים>120)"
  ],
  "info": {
   "age_h_stocks": 0.2,
@@ -26,8 +27,8 @@
   "age_h_fx": 0.2,
   "age_h_rates": 0.2,
   "age_h_research": 0.1,
-  "age_h_company_news": 0.0,
-  "age_h_hotnews": 1.3,
+  "age_h_company_news": 0.1,
+  "age_h_hotnews": 10.4,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
@@ -47,26 +48,26 @@
   "links_news": {
    "checked": 0,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0
   },
   "news_pending": 2,
   "news_pending_old": 2,
-  "news_items": 302,
-  "news_main": 6,
+  "news_items": 303,
+  "news_main": 7,
   "news_rejected": 0,
-  "brief_source": "model",
-  "content_bonds_days": 0,
+  "brief_source": "template",
+  "content_bonds_days": 1,
   "content_brief_days": 0,
   "content_events_days": 0,
-  "content_houses_days": 3,
-  "content_ilmarket_days": 10,
-  "content_macro_days": 5,
-  "content_outlook_days": 6,
-  "content_regions_days": 12,
-  "content_reports_days": 7,
-  "content_scen_days": 3,
+  "content_houses_days": 4,
+  "content_ilmarket_days": 11,
+  "content_macro_days": 6,
+  "content_outlook_days": 7,
+  "content_regions_days": 13,
+  "content_reports_days": 0,
+  "content_scen_days": 4,
   "content_sectors_days": 0
  },
  "freshness": {
@@ -84,7 +85,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 155,
+    "age_days": 156,
     "max_days": 120
    }
   ],

@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה עשויה לספוג נזק תדמיתי וסיכוני שרשרת אספקה, אך ההשפעה הכלכלית הישירה נראית מוגבלת.",
+ "k": 2026121754,
+ "macro": "ביקוש עצום לשבבי AI הופך את הרכיבים למטרה מפתה לגניבה ולהברחה, במקביל למתחים רגולטוריים סביב ייצוא שבבים.",
+ "src": "Reuters",
+ "sum": "משטרת קליפורניה איתרה שבבי אנבידיה גנובים בשווי של יותר מ-200 מיליון דולר, שנמצאו במשאיות גנובות. מדובר באירוע פלילי שאינו נובע מתפקוד החברה.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "משטרת קליפורניה תפסה שבבי אנבידיה גנובים בשווי של יותר מ-200 מיליון דולר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRl9SbEFObUd1dldtMy1kenYwY0F0X1pscUI0dnlYbUxnWDBuaEloeTJvVnRUNHVsWHUySGxnMUJqRS03OVpURXllNjROSnJVaVhwWjFuM1FDT2NuT2NpWUFSYTZ4dUViSTB0QUhuQXV5RTd1b1F3TFQtcFM4VmR6em5SX285YkxOQjBFa3Q0NC1idjJjcEFjZjdvSFFJd3RlUHVqYjUxU3E5S2tC?oc=5",
+ "auto": true
+}
