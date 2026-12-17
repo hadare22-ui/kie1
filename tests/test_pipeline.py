@@ -1452,7 +1452,7 @@ class DirectNewsPaywallDigest(unittest.TestCase):
         self.assertTrue(d("Yahoo Finance Premium", "https://finance.yahoo.com/x"))
         self.assertFalse(d('{"isAccessibleForFree": true}', "https://x.com/a"))
 
-    def test_paywalled_dropped_when_alternative_exists_else_flagged(self):
+    def test_paywalled_replaced_by_free_source_else_dropped(self):
         pay = self.mk("Fed holds rates steady in surprise move", "https://pay.com/a", "Yahoo Finance")
         free = self.mk("Fed holds rates steady in surprise move today", "https://www.cnbc.com/b", "CNBC", 5)
         gn = self.mk("Fed holds rates steady in surprise move today", "https://news.google.com/rss/articles/x", "Reuters", 9)
@@ -1462,8 +1462,8 @@ class DirectNewsPaywallDigest(unittest.TestCase):
         res = self.cn.top10([pay, free, gn, lone])
         fed = next(r for r in res if "Fed" in r["title"])
         self.assertEqual(fed["link"], "https://www.cnbc.com/b"); self.assertNotIn("pay", fed); self.assertEqual(fed["dom"], "cnbc.com")
-        nv = next(r for r in res if "Nvidia" in r["title"])
-        self.assertTrue(nv["pay"])
+        self.assertFalse([r for r in res if "Nvidia" in r["title"]])  # רק מקור נעול — לא מופיעה
+        self.assertFalse([r for r in res if r.get("pay")])
 
     def test_direct_beats_google_news_and_check_limit_and_cache(self):
         gn = self.mk("Oil prices jump as OPEC cuts output", "https://news.google.com/rss/articles/x", "Reuters")
