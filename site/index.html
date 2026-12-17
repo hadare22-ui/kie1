@@ -578,7 +578,7 @@ $('#status').innerHTML = BAR_HTML(window.CHARTS ? window.CHARTS.bar : [], (windo
 /* ---------- views ---------- */
 function vHome() { return window.HOME_HTML(bars) + outlookBlock('us'); }
 function vSectors() {
-  return '<div class="hero"><div class="eyebrow">סקטורים</div><h1>חמישה סקטורים, <span class="hl">שרשרת ערך אחת</span> סביב הבינה המלאכותית ועוד שני עוגנים שאינם בינה מלאכותית</h1><p class="lede">כל עמוד סקטור פותח בניתוח הענף ובתובנות, ואחריו סיכום של כל חברה מהתיק שנמצאת בו.</p></div>' +
+  return '<div class="hero"><div class="eyebrow">סקטורים</div><h1>שבעה סקטורים: <span class="hl">שרשרת ערך אחת</span> סביב הבינה המלאכותית, ולצידה פינטק, ביטחון, צריכה והשקעות פרטיות</h1><p class="lede">כל עמוד סקטור פותח בניתוח הענף ובתובנות, ואחריו סיכום של כל חברה מהתיק שנמצאת בו.</p></div>' +
   '<div class="grid g2">' + SECT.map(function (s) { return '<a class="panel" href="#sector-' + s.id + '"><div class="eyebrow">' + s.members.join(' · ') + '</div><h3>' + s.name + '</h3><p class="note" style="font-size:.9rem">' + s.tag + '</p><span><span class="pill ' + s.tone + '">' + s.stance + '</span></span></a>'; }).join('') + '</div>';
 }
 function vSector(id) {
