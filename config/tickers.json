@@ -22,7 +22,17 @@
   "PLTR": {},
   "MRVL": {},
   "IBM": {},
-  "ANT": {}
+  "ANT": {},
+  "AAPL": {},
+  "TSLA": {},
+  "AMD": {},
+  "META": {},
+  "WMT": {},
+  "INTC": {},
+  "ORCL": {},
+  "CVX": {},
+  "NOW": {},
+  "DXYZ": {}
  },
  "indices": {
   "SPX": "^GSPC",

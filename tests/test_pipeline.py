@@ -1365,7 +1365,7 @@ class ScenarioRuleV2(unittest.TestCase):
         cur = vs.load_curated_peers()
         cfg = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
         names = set(cfg["il"]) | set(cfg["us"])
-        self.assertEqual(len(names), 38)
+        self.assertEqual(len(names), 47)
         self.assertEqual(names - set(cur), set())
         for t, ps in cur.items():
             self.assertGreaterEqual(len(ps), 3, t)
@@ -3429,7 +3429,7 @@ class TestDebt(unittest.TestCase):
                 mock.patch.object(sys, "argv", ["x", "--out", str(outp)]):
             self.assertEqual(cd2.main(), 0)
         out = json.loads(outp.read_text(encoding="utf-8"))["tickers"]
-        self.assertEqual(len(out), 22)
+        self.assertEqual(len(out), len(cfg))
         self.assertEqual(out[first]["marker"], "old")          # נכשל — הערך הקודם נשמר
         self.assertEqual(out[list(cfg)[1]]["cov"], "full")
 

@@ -24,14 +24,24 @@
   "AMZN": [{"q": "AWS cloud", "why": "מנוע הרווח של אמזון"}, {"q": "Anthropic", "why": "אמזון משקיעה מרכזית"}, {"q": "consumer spending holiday", "why": "המסחר הקמעונאי"}],
   "PLTR": [{"q": "Pentagon AI contracts", "why": "הלקוח הממשלתי הגדול"}, {"q": "enterprise AI software", "why": "הצמיחה המסחרית"}, {"q": "defense budget", "why": "תקציב הביטחון קובע את ההכנסות הממשלתיות"}],
   "IBM": [{"q": "Red Hat", "why": "יחידת התוכנה המרכזית"}, {"q": "quantum computing", "why": "תחום השקעה ארוך טווח"}, {"q": "enterprise IT spending", "why": "ההוצאה של לקוחות עסקיים"}],
-  "ANT": [{"q": "Amazon Anthropic", "why": "אמזון משקיעה ושותפה בענן"}, {"q": "Google Anthropic", "why": "גוגל משקיעה וספקית שבבים"}, {"q": "OpenAI", "why": "המתחרה הישירה"}]
+  "ANT": [{"q": "Amazon Anthropic", "why": "אמזון משקיעה ושותפה בענן"}, {"q": "Google Anthropic", "why": "גוגל משקיעה וספקית שבבים"}, {"q": "OpenAI", "why": "המתחרה הישירה"}],
+  "AAPL": [{"q": "iPhone sales", "why": "האייפון הוא כחצי מההכנסות"}, {"q": "App Store antitrust", "why": "דמי האפסטור והתביעות עליהם"}, {"q": "Apple China", "why": "סין היא שוק וגם בסיס ייצור"}],
+  "TSLA": [{"q": "Tesla robotaxi", "why": "שירות הרובוטקסי הוא עיקר התזה"}, {"q": "electric vehicle sales", "why": "ביקוש לרכב חשמלי"}, {"q": "BYD", "why": "המתחרה הגדולה בעולם"}],
+  "AMD": [{"q": "OpenAI AMD", "why": "עסקת השבבים הגדולה עם OpenAI"}, {"q": "Nvidia", "why": "המתחרה העיקרית בשבבי AI"}, {"q": "TSMC", "why": "מייצרת את השבבים של AMD"}],
+  "META": [{"q": "Meta AI capex", "why": "ההשקעות בתשתית AI"}, {"q": "digital advertising market", "why": "פרסום הוא כמעט כל ההכנסות"}, {"q": "Meta lawsuit", "why": "תביעות ורגולציה"}],
+  "WMT": [{"q": "US consumer spending", "why": "ההוצאה של הצרכן האמריקאי"}, {"q": "tariffs retail prices", "why": "מכסים על סחורות מיובאות"}, {"q": "Amazon retail", "why": "המתחרה הגדולה במסחר מקוון"}],
+  "INTC": [{"q": "Intel foundry", "why": "עסק הייצור לחברות אחרות"}, {"q": "TSMC", "why": "המתחרה בייצור שבבים"}, {"q": "PC market", "why": "מכירות המחשבים האישיים"}],
+  "ORCL": [{"q": "OpenAI Oracle", "why": "החוזה הגדול על מרכזי נתונים"}, {"q": "Oracle data center financing", "why": "מימון ההשקעות בחוב"}, {"q": "Microsoft Azure", "why": "המתחרה בענן"}],
+  "CVX": [{"q": "oil prices", "why": "מחיר הנפט קובע את הרווח"}, {"q": "Leviathan gas", "why": "שברון מפעילה את ליוויתן ותמר"}, {"q": "OPEC", "why": "החלטות התפוקה של אופ\"ק"}],
+  "NOW": [{"q": "enterprise software AI agents", "why": "סוכני AI בתוכנה לארגונים"}, {"q": "Salesforce", "why": "המתחרה העיקרית"}, {"q": "enterprise IT spending", "why": "ההוצאה של לקוחות עסקיים"}],
+  "DXYZ": [{"q": "SpaceX", "why": "אחת האחזקות הגדולות בקרן"}, {"q": "OpenAI", "why": "אחזקה גדולה בקרן"}, {"q": "Anthropic", "why": "האחזקה הגדולה בקרן"}]
  },
  "themes": [
-  {"id": "fed", "he": "הפד והריבית", "q": "Federal Reserve rate decision", "t": ["SOFI", "HOOD", "CRWV", "NBIS", "PLTR"]},
-  {"id": "export", "he": "מגבלות ייצוא שבבים", "q": "chip export controls", "t": ["NVDA", "AVGO", "TSM", "MU", "SKHY", "QCOM", "MRVL"]},
-  {"id": "capex", "he": "השקעות בתשתית AI", "q": "AI capex data centers", "t": ["NVDA", "AVGO", "MRVL", "VRT", "CEG", "BE", "CRWV", "NBIS", "MU", "SKHY", "SNDK"]},
-  {"id": "tariffs", "he": "מכסים", "q": "semiconductor tariffs", "t": ["TSM", "QCOM", "NVDA", "AVGO", "MU"]},
-  {"id": "power", "he": "חשמל למרכזי נתונים", "q": "data center power grid", "t": ["CEG", "BE", "VRT"]},
+  {"id": "fed", "he": "הפד והריבית", "q": "Federal Reserve rate decision", "t": ["SOFI", "HOOD", "CRWV", "NBIS", "PLTR", "DXYZ"]},
+  {"id": "export", "he": "מגבלות ייצוא שבבים", "q": "chip export controls", "t": ["NVDA", "AVGO", "TSM", "MU", "SKHY", "QCOM", "MRVL", "AMD", "INTC"]},
+  {"id": "capex", "he": "השקעות בתשתית AI", "q": "AI capex data centers", "t": ["NVDA", "AVGO", "MRVL", "VRT", "CEG", "BE", "CRWV", "NBIS", "MU", "SKHY", "SNDK", "AMD", "ORCL", "META"]},
+  {"id": "tariffs", "he": "מכסים", "q": "semiconductor tariffs", "t": ["TSM", "QCOM", "NVDA", "AVGO", "MU", "AAPL", "AMD", "INTC"]},
+  {"id": "power", "he": "חשמל למרכזי נתונים", "q": "data center power grid", "t": ["CEG", "BE", "VRT", "ORCL"]},
   {"id": "boi", "he": "בנק ישראל", "q": "Bank of Israel", "t": ["ONDS"]}
  ]
 }
