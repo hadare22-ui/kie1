@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-17T18:24+02:00",
+  "generated": "2026-12-17T22:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2989,
+    "input_tokens": 2845,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4039,
+    "output_tokens": 4218,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2791,
+    "input_tokens": 2780,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3963,
+    "output_tokens": 3690,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2755,
+    "input_tokens": 2743,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4125,
+    "output_tokens": 3744,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2822,
+    "input_tokens": 1610,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3916,
+    "output_tokens": 2271,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,46 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1355,
+    "input_tokens": 23891,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1649,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 532,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 151,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23924,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2768,
+    "output_tokens": 2447,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -117,12 +85,11 @@
    }
   ],
   "errors": [
-   "main item rejected: SpaceX מפתחת שבב AI מותאם בשיתוף פעולה עם ברודקום ['245']",
    "main item rejected: מדוע מניית CoreWeave מזנקת היום? ['4.3']"
   ],
-  "rejected": 0,
-  "items_collected": 449,
-  "items": 365,
+  "rejected": 1,
+  "items_collected": 450,
+  "items": 366,
   "model_turn": true,
   "il_items": {
    "LUMI": 5,
@@ -145,7 +112,7 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -155,120 +122,110 @@
  },
  "main": [
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
    "d": "17.12.2026",
    "eff": {
-    "MSFT": "±",
-    "AMZN": "±"
+    "AVGO": "+"
    },
-   "impact": "מיקרוסופט (MSFT) ואמזון (AMZN) עשויות להיות מושפעות מכך שהן נכנסות להסדר פיקוח ותיאום מול הממשל.",
-   "k": 2026121770,
-   "macro": "הרגולציה על הבינה המלאכותית בארה״ב מתגבשת לכדי מסגרות מחייבות יותר, והשחקנים הגדולים מתיישרים איתה.",
+   "impact": "ברודקום (AVGO) נהנית מהרחבת הקשר עם לקוח AI חדש, בזמן שהשוק בוחן את הביקוש לשבבים מותאמים.",
+   "k": 2026121775,
+   "macro": "תחרות גוברת על שבבי AI מותאמים בין הלקוחות הגדולים מאיצה את המעבר מ-GPU מוכנים לפתרונות פנימיים.",
    "src": "Investing.com",
-   "sum": "הנשיא טראמפ הודיע שמיקרוסופט ואמזון יצטרפו להסכם הבית הלבן בנושא בינה מלאכותית. המניות לא הגיבו בצורה חדה במסחר האחרון.",
+   "sum": "לפי דיווח Investing.com, SpaceX מפתחת שבב AI מותאם אישית בשיתוף פעולה עם ברודקום. מניית ברודקום עלתה ב-3.07% אתמול (16.12).",
    "t": [
-    "MSFT",
-    "AMZN"
+    "AVGO"
    ],
-   "title": "טראמפ: מיקרוסופט ואמזון יצטרפו להסכם הבינה המלאכותית של הבית הלבן",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JY3pLdEIzbUZyVzdLZlVUVFFPUVFLQndialpuVGNWUlFfa0ZURVktaWFtZTV4TmdNMHVFSkV6T3d4MWZ3ck0wcVZLME9zQk03bnhmcUozMDc4T3ZzZGFlUnduT3NMSlloU1lZeTFYLS0?oc=5",
+   "title": "SpaceX פועלת לפיתוח שבב AI מותאם בשיתוף ברודקום",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lNXpXY3Q1X19QTnFJWVp5YjJUY3JwSUtYYmtSWGZRYlk4d2JHUG1zVU0tWldsMGZYRm1DQlN4RWZWSk9RNXdPcENLbTFBUVdIRGZ4aXFOMVF2cWxERGs0OXlDUHJ0RUpqN2Q4aEJDRDc?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "TSM": "+",
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "אנבידיה (NVDA) היא המושפעת הישירה; גם TSMC, CoreWeave ו-Nebius נהנות מהמורל החיובי בתחום ה-AI.",
-   "k": 2026121771,
-   "macro": "מדיניות הייצוא האמריקאית לסין נותרת נושא מרכזי בשוק השבבים והשפעתה על הרווחיות של היצרניות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה זינקה בעקבות דיון שהסיר חשש מרכזי בנוגע למכירות שבבים לסין. המניה נסחרה ב-123.28 דולר, בעלייה של 3.41% אתמול.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "אנבידיה מוסיפה 300 מיליארד דולר לאחר דיון עם לוטניק שהסיר חשש מרכזי בנוגע לשבבים לסין",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUHMxNEp5cVlHcnNWTW9JazBZRHdjekgtQlhiSUNkTWxQM2pvV3lFdjJ1bDRIaGhyazNQZVN0VHJlY0hIWmxGTGpFUWZDRG12cWNCQTQzSTN0TUpuU2pNVkVadUN4d0Etc1NYNzBUbDlFN3hSX2ZaTkJzeWVwUVBJNDVSSEVYNDVZa3UzYlNBczY2Nm02blRUQkE4Yy0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
    "d": "17.12.2026",
    "eff": {
     "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±"
+    "CRWV": "+",
+    "NBIS": "+",
+    "TSM": "+"
    },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU) ו-SK Hynix (SKHY) עשויות להיות מושפעות מכל שינוי בכללי הייצוא לסין.",
-   "k": 2026121772,
-   "macro": "הפוליטיזציה של מדיניות השבבים בארה״ב מוסיפה אי-ודאות רגולטורית לשרשרת האספקה הגלובלית של ה-AI.",
+   "impact": "אנבידיה (NVDA) נהנית מהבהירות הרגולטורית, אך נשארת חשופה לכל שינוי במדיניות היצוא. CoreWeave (CRWV) ו-Nebius (NBIS) מושפעות מאותו סנטימנט של תשתיות AI.",
+   "k": 2026121776,
+   "macro": "מתח רגולטורי סביב יצוא שבבים לסין נמשך, וסנאטורים מטילים ספק בטיפול משרד המסחר.",
    "src": "Reuters",
-   "sum": "שר המסחר לוטניק הכחיש טענות לפיהן עיכב כלל בקרת ייצוא שבבים לסין כדי להרוויח כלכלית. הוויכוח סביב המדיניות נמשך.",
+   "sum": "לפי Reuters, מזכיר המסחר לוטניק הגן על בקרות הייצוא לשבבים לסין, והשוק הגיב בעליות במניות השבבים. מניית אנבידיה עלתה ב-3.41% אתמול.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
+    "CRWV",
+    "NBIS",
+    "TSM"
    ],
-   "title": "לוטניק מכחיש שדחה את כלל בקרת הייצוא על שבבים לסין לטובת רווח כלכלי",
+   "title": "מניות אנבידיה מזנקות לאחר שלוטניק מגן על בקרות השבבים לסין",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LZko4SG9hX0FlRkF2dlExR3B3YUtxaVNFMzk1MW1rUE5FcHFRZ0FOWUJ2WjRVQ0RYcGl0cmJVbGhrbXAzQ05PRlMyZ3dVMWVNaWdUYXR2QXhWT1VtUWo3RXN6ZmtjLTQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONmJLemlPaE03SzVpaGVvSWNBaGZ3SDZ4MXZMa09fc2pjVW9FZ292WGl5aEZlQ3hQNHVOSTB6REdoNUl3MGIwMFNXN2diZG16eFM0WHdMV3ZMWGhMd3FydU9VWTJlR3VUTVA1SVhHSmVfOHRCYWJyRUloWHgwdE5ZSkQ1T0NhRk16RzgtZEJvNlhaZFpzYmlWM0RkcXZzOFE2N2dBb2xfSVQ?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "רגולציה",
    "d": "17.12.2026",
    "eff": {
-    "MSFT": "-",
-    "GOOG": "±"
+    "NVDA": "-"
    },
-   "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) עשויות להיות מושפעות מהדיון על יציבות השחקנים בתחום המודלים השפתיים.",
-   "k": 2026121773,
-   "macro": "השוק בוחן את הכדאיות של השקעות ה-AI המשמעותיות ואת סיכוני הריכוז אצל כמה ספקים בלבד.",
-   "src": "Yahoo Finance",
-   "sum": "ג'ים קרמר הזהיר שהחשש מ-OpenAI עלול להתברר כטעות אסטרטגית, וכי החשיפה של מיקרוסופט ואורקל ל-OpenAI מהווה סיכון משמעותי. מניית MSFT נסחרה ב-422.29 דולר.",
+   "impact": "אנבידיה (NVDA) עלולה לספוג לחץ רגולטורי ותדמיתי נוסף, שעשוי להשפיע על תזמון משלוחים ועל אמון המשקיעים.",
+   "k": 2026121777,
+   "macro": "הרגולציה על ייצוא טכנולוגיה מתקדמת הופכת לנושא פוליטי דו-מפלגתי בוושינגטון.",
+   "src": "Reuters",
+   "sum": "לפי Reuters, לוטניק מתמודד עם זעם דו-מפלגתי בסנאט ומסיט את האחריות מעצמו בפרשת ההברחה של שבבי אנבידיה. ועדת סנאט מאיימת לחייב את הדירקטוריון של אנבידיה להעיד.",
    "t": [
-    "MSFT",
-    "GOOG"
+    "NVDA"
    ],
-   "title": "ג'ים קרמר: \"אולי OpenAI היא Yahoo\". זה סיכון גדול עבור מיקרוסופט ואורקל",
+   "title": "סנאטורים מציקים לשר המסחר לוטניק בנוגע להברחת שבבים של אנבידיה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTklkc2M1LWhwNUIyaGtkWnZoWDY5TGNaZm5ZMmYtaTZSdE1WU01uYnNxdW5rR2w5X3MtOVpSUGpHYnJlTEFiUFN0TnV0RFVLb2N3YmliSVY2SVoxcVV0OEI2ZnRfTEVVZ3Jzd2I2MkoyR0FENzFIVnBWV2VsOFNiejBac0xqSXNMNnBiQTBLQ2FSai1sSk5URg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "17.12.2026",
    "eff": {
-    "QCOM": "+"
+    "GOOG": "+",
+    "NVDA": "-"
    },
-   "impact": "קוואלקום (QCOM) מחזקת את מעמדה בתחום הרכב החכם והנהיגה האוטונומית.",
-   "k": 2026121774,
-   "macro": "שוק הרכב האוטונומי והשבבים לרכב ממשיך להתפתח, עם תחרות גוברת מצד ספקים מובילים.",
-   "src": "Investing.com Canada",
-   "sum": "קוואלקום השלימה את רכישת AiMotive לשילוב בפלטפורמת Snapdragon Ride לרכב אוטונומי. המניה עלתה ב-7.69% אתמול ל-157.21 דולר.",
+   "impact": "אלפבית (GOOG) מחזקת את מעמדה כספקית תשתית AI עצמאית. אנבידיה (NVDA) עלולה לספוג לחץ תחרותי בתמחור.",
+   "k": 2026121778,
+   "macro": "המירוץ בין שבבי ה-ASIC הפנימיים לבין GPU של אנבידיה מתחדד, והשוק מתגמל את מי שמוכיח יעילות עלות.",
+   "src": "Yahoo Finance",
+   "sum": "לפי Yahoo Finance, מניית אלפבית זינקה 5% בגל העליות של מניות ה-AI, בעקבות טענה כי ה-TPU שלה מספק עד 3.24 פעמים יותר טוקנים לדולר מ-GB300 של אנבידיה.",
    "t": [
-    "QCOM"
+    "GOOG",
+    "NVDA"
    ],
-   "title": "מניית קוואלקום מזנקת לאחר השלמת רכישת AiMotive",
+   "title": "אלפבית מזנקת 5% בגל ה-AI, ה-TPU שלה מספק עד פי 3.24 טוקנים לדולר לעומת GB300",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNV0hyNUtmTlJ1Y052bFdvclhqSmdMM1puZDMya1B4RjllTmZMOVNIOGZVTk95amQzWXRPX1lNTVU1LW54c0RCM2luYllMajRKTjVpTGhoRVdRazFSenZjM1lNZ1RMeUdoX00zZmh6cVdyREVyQll0NFllZTFGN2RzcGl5c1VIS2ljRGJBV3R5RnlsY05vYVE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWFN1Qk8zR1k2RU1ncTIwdC1QSFlEN2o0bFIyRVlxM0JidHVZVU1TUk1VM3YyNEJKTC15Tk1uVkJteTZwYzNnT0N6cGt3akQwaGlCMF9YOFppbmluSDRXbEtLVEotU2xRc1h3YV8xbGE2TWNIcHpfWmRMMGhTbGtoT0hvRzVEQjJudTBpTXBMd0xBazg?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "17.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "MSFT": "+",
+    "GOOG": "+"
+   },
+   "impact": "אמזון (AMZN) נהנית מתזה ארוכת טווח חיובית על AWS, אך התנועה היומית מלמדת על ציפיות מתונות לטווח הקצר.",
+   "k": 2026121779,
+   "macro": "השוק מתמחר את ההכנסות העתידיות מ-AI בענני הענק, בזמן שהשקעות ההון הכבדות ממשיכות להעלות שאלות על החזרים.",
+   "src": "Yahoo Finance",
+   "sum": "לפי Yahoo Finance, מנכ\"ל אמזון צופה שבינה מלאכותית תדחוף את AWS להכנסות שנתיות של טריליון דולר. מניית אמזון ירדה במעט אתמול (-0.23%) ונסחרת ב-250.29 דולר.",
+   "t": [
+    "AMZN",
+    "MSFT",
+    "GOOG"
+   ],
+   "title": "מנכ״ל אמזון סבור שה-AI יעזור ל-AWS להגיע להכנסות שנתיות של טריליון דולר",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYjVGdjZtTV81SjlOSG9Xck9vMS1KdGEzcVhsMWdEc0hwanFRZVVjeDBncnJlSk1iTE9HRUtqTTFXX2R1N0R1R2hNQTQyeVgwV3BkSlRxTmZrY0dXcm82N296UW0xYWlBRUxyMkpRZDFkODFCcEZ5YlNNVmZ5cHhQMVJpS1g1M3dBMFNFT1lUUkhzMDg?oc=5",
    "auto": true
   }
  ]
