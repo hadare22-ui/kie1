@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה – סיכון רגולטורי ומוניטין סביב יצוא שבבי AI לסין, בשילוב עם בדיקות נוספות על ההברחות.",
+ "k": 2026121765,
+ "macro": "הפיקוח האמריקאי על יצוא שבבים לסין מחמיר, והמתח הגיאופוליטי סביב הטכנולוגיה נמשך.",
+ "src": "Reuters",
+ "sum": "לפי דיווח בלעדי של Reuters, ועדה בסנאט האמריקאי מאיימת לחייב את דירקטוריון אנבידיה להעיד בנושא יצוא שבבים לסין. אנבידיה נסחרה ב-123.28 דולר לאחר עלייה של 3.41%.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "בלעדי: ועדת סנאט אמריקאית מאיימת לחייב את הדירקטוריון של אנבידיה להעיד על יצוא שבבים לסין",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdzdJaUdCUWV3VDJLTjQ3NVFTZGh6MGd0S2gwX2F6ejlDbUk3RzB0bS1fQ0NsNzhLT3RyTlREeG1qZ0Z4WktIc25lcFNqemh0SU0yWUpIWXF3RG5nYW50aGVWdHZ4ZFpxS3F1TWtfUkJ6V25wb0lYVEhWWHdJMlRQbXdDWHRQdzI2Zk1kOEpBZWFXVkNsRC1kNzFYTkNIWG95UEV4SDBVMEt4YUNJUll6LWdkX0s?oc=5",
+ "auto": true
+}

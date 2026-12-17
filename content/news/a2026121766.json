@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "TSM": "+",
+  "NVDA": "±"
+ },
+ "impact": "TSM – הרחבת קיבולת ייצור בארה״ב; לאנבידיה, ללקוחותיה הגדולים של TSMC, יש חשיפה עקיפה להשקעה.",
+ "k": 2026121766,
+ "macro": "השקעות ייצור שבבים בארה״ב ממשיכות למשוך הון, במסגרת מגמת ההעברה של שרשרת האספקה.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הדיווח, TSMC מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר. TSM נסחרה ב-333.4 דולר לאחר עלייה של 5.04%.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "TSMC הטייוונית מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSTU3UFZxejZfeEJEanQwT2JfMmVjSnNHV005bU9FaWhrTlluZS1QSmU5YmQ2Q29pc2dPZDNSQVdLdHFyZTJPZ2E1ZjItTlgxWVpCZmFIdjJoRjlpendpeEJ1T212S19EaXd3Q2ZQSEtEWk8zWFQ1T0gyUmhDaXB0SkVfdzBaeFgzeGpuQg?oc=5",
+ "auto": true
+}

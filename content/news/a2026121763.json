@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט ואמזון – הצטרפות להסכם עשויה לחזק את מעמדן מול הרגולציה, אך מדובר בהתחייבות התנדבותית בלבד.",
+ "k": 2026121763,
+ "macro": "מדיניות ה-AI של וושינגטון ממשיכה להתגבש דרך הסכמים מרצון ולא דרך חקיקה מחייבת.",
+ "src": "CNBC",
+ "sum": "לפי הדיווחים, מיקרוסופט ואמזון מצטרפות להסכם ההתנדבותי לבטיחות בינה מלאכותית שמקדם הבית הלבן. מיקרוסופט נסחרה ב-422.29 דולר ביום המסחר הקודם ללא שינוי, ואמזון ירדה ב-0.23%.",
+ "t": [
+  "MSFT",
+  "AMZN"
+ ],
+ "title": "מיקרוסופט ואמזון מצטרפות להסכם הבטיחות ההתנדבותי של טראמפ בתחום הבינה המלאכותית",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4WEl5MWhzWWFwckRDMERfSDFGelgtNWJXbzNBQ3diSDlhSGtRRkcyRmtWZXdFbWhKRi1kaS1OR0xUNzBkeW4yUUZjTmxYWjgtSzRGakxaRG9PaUxhZmRCZkxudFFZNjV3WWlESmN0OHhRWmdVN2fSAXtBVV95cUxPSjJWOGpPdXQyc2NwY2RuSVVqbnlZYkNqVTZSS2hWeGpsVE82NENmVnJRc05CTU5sb1V5X3hCZlZoMzB0LVVCckRiU2w4VExFYlNBclZVTVBRNTA3LXlnV0FrYmZnQWowZkljWGRsWG90RmswYkJ3aTZJejg?oc=5",
+ "auto": true
+}
