@@ -1,80 +1,15 @@
 {
  "log": {
-  "generated": "2026-12-17T10:24+02:00",
+  "generated": "2026-12-17T14:26+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2811,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3913,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 531,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 221,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 620,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 292,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23261,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2355,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
+  "usage": [],
   "errors": [],
   "rejected": 0,
   "items_collected": 365,
-  "items": 302,
+  "items": 299,
   "model_turn": true,
   "il_items": {
-   "LUMI": 6,
+   "LUMI": 0,
    "POLI": 6,
    "DSCT": 1,
    "MZTF": 5,
@@ -87,149 +22,21 @@
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
-   "ICL": 1,
-   "AZRG": 1,
+   "ICL": 0,
+   "AZRG": 0,
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 5,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 6,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "רגולציה",
-   "d": "17.12.2026",
-   "eff": {
-    "MSFT": "+",
-    "AMZN": "±"
-   },
-   "impact": "מיקרוסופט ואמזון – הצטרפות להסכם מחזקת את מעמדן מול הרגולציה ומאותתת על שיתוף פעולה עם הממשל.",
-   "k": 2026121757,
-   "macro": "המסגור של מדיניות בינה מלאכותית בארה״ב נע בין פיקוח רשמי להסכמים התנדבותיים, והשחקנים הגדולים מעצבים את הכללים.",
-   "src": "Reuters",
-   "sum": "הנשיא טראמפ הודיע כי אמזון ומיקרוסופט יצטרפו להסכם ההתנדבותי של הבית הלבן בתחום הבינה המלאכותית. מיקרוסופט נסחרת ללא שינוי ביום המסחר האחרון, ואמזון ירדה ב-0.23%.",
-   "t": [
-    "MSFT",
-    "AMZN"
-   ],
-   "title": "טראמפ: אמזון ומיקרוסופט יורשו לחתום על הסכם הבית הלבן לבינה מלאכותית",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMmk3SGxQTkt3TTJJbm1wVmpJNjVCZTNzTXljNGJjSi1BMVlrOG5fWDlBWG13N1dQRWE1M3h6bFN6UjIyemFDR2luTnNaLVozdlR6UW5mdzl1OEk4VHRfa1ZnSkJhTWJMWGhOU2RMc1RFdnlDVmZxV3pXV0Ezd00tOEdXdl91S0xmcXo1LTlqcW8yTWkySXJULVVIZmN6cWZkQVAxeV8zLXFOaThPVEhDNnFmRllBRXRQb1RaVExzcWRMek80UHJn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "NVDA": "±"
-   },
-   "impact": "ברודקום – השותפות החדשה מחזקת את תזת שבבי ה-AI המותאמים, אך ריכוז הלקוחות מעלה סיכון.",
-   "k": 2026121758,
-   "macro": "הביקוש לשבבי AI מותאמים גדל מחוץ לשוק הענקיות המסורתיות, ושחקנים חדשים מצטרפים לתחרות על התשתית.",
-   "src": "Yahoo Finance",
-   "sum": "ברודקום חושפת כי SpaceX שותפה לפיתוח שבב AI מותאם אישית, וכי כמחצית מהכנסותיה מגיעות מחמישה לקוחות בלבד. המניה עלתה ב-3.07% ביום המסחר האחרון.",
-   "t": [
-    "AVGO",
-    "NVDA"
-   ],
-   "title": "ברודקום משתפת פעולה עם SpaceX; מחצית מההכנסות מגיעות מחמישה לקוחות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZUxIbEo3aVc1Q3lTazd6UWJmRWJxV1VFWmkxXzk4UXJ1WnRBRWVFQU1HX2JEMzlzN05FaFFjajY0S0s2b2R4eDFxV01pbngxVWhxQjdhWWlyLTBKVnNvX1VzRklNQVFaYWhURkJyQVZSa29RWnVjQjJJdy0zaG5JSmxCNGc4R2lEQkFyNkN3N0xWSE1ZcFdWeUtITkhreHd2VXVONGNuRXdSeFZmLUEySnFWa2R3OGtBWnZBdUVMemYxbmpXZndmRmNWM1ZIVDAzLWN1bnVJdENpLTZjV2pLMHZqZjFDTFAwRFE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "17.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "SKHY": "+"
-   },
-   "impact": "מיקרון, סנדיסק, SK הייניקס – העליות משקפות חזרת תיאבון לסקטור הזיכרון והשבבים.",
-   "k": 2026121759,
-   "macro": "מניות הטכנולוגיה והשבבים מובילות את השוק האמריקאי, בעוד מדדי הזיכרון מתנהגים בתנודתיות גבוהה.",
-   "src": "גלובס",
-   "sum": "וול סטריט ננעלה בעליות, בהובלת מניות השבבים. מיקרון זינקה ב-7.87% ביום המסחר האחרון, ונסחרת במחיר של 801.79 דולר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "מגמה חיובית בוול סטריט; מיקרון מובילה את מניות השבבים לעליות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TX1NKUUU5cXJJRUN1RE0wRkRjMHVOY3VLU05pUUJueGR3WmNCTk1NT2hoQXJPb0JJVm1EVndDdWloT1Z5bGNqeUtxUTdQYzFCU3NtRDFvVFRqemZLdmp4am51Z2daUTll?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה – הפרשה מעלה שאלות על שרשרת האספקה והבקרה על שבביה, אך אינה משנה את הביקוש הבסיסי.",
-   "k": 2026121760,
-   "macro": "שרשראות האספקה של שבבי AI נתונות ללחץ, לצד בקרות ייצוא מחמירות בין ארה״ב לסין.",
-   "src": "כלכליסט",
-   "sum": "רשויות קליפורניה איתרו שבבי אנבידיה גנובים בשווי של כ-200 מיליון דולר, שנמצאו במשאיות. אנבידיה נסחרת ב-123.28 דולר לאחר עלייה של 3.41% ביום האחרון.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "״סינדיקט פשע מתוחכם״: שבבי אנבידיה גנובים בשווי 200 מיליון דולר אותרו בקליפורניה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9Gc2ZuSnJNcDNQaTZycHBFUGpsZDRqaDROWXVVa3dkX1A2SXhYVzRHamtYVmJucFMtUS1hMC1rOXgweDhiSmozX2pZNHVTUUxxNS1NTWZQMXl0dUY1bzFlQTJHVXZCX3hza0hV?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "AMZN": "±"
-   },
-   "impact": "אנבידיה – הביקוש של לקוחות AI גדולים ממשיך לתמוך במכירות השבבים. אמזון, שמשקיעה באנתרופיק, נשארת במצב של המשך חשיפה.",
-   "k": 2026121761,
-   "macro": "מימון ההשקעות בתשתית AI נשען על הון פרטי וחוב, ומעורר שאלות על היקף המינוף בסקטור.",
-   "src": "Reuters",
-   "sum": "לפי דיווח של Reuters, אנתרופיק מנהלת שיחות לגיוס מימון של 17 מיליארד דולר לרכישת שבבי אנבידיה. אנבידיה עלתה ב-3.41% ביום האחרון.",
-   "t": [
-    "NVDA",
-    "AMZN"
-   ],
-   "title": "אנתרופיק בשיחות לגיוס מימון של 17 מיליארד דולר לרכישת שבבי אנבידיה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "TSM": "+",
-    "SKHY": "+",
-    "NVDA": "+"
-   },
-   "impact": "TSM, SKHY – כספקי ייצור מרכזיים הם נהנים מהביקוש המתמשך לשבבי AI.",
-   "k": 2026121762,
-   "macro": "שרשרת האספקה של שבבי AI מרוכזת בכמה ספקים מרכזיים, ומעניקה להם כוח תמחור.",
-   "src": "Investing.com",
-   "sum": "ניתוח של Investing.com מזהה את ספקי הייצור והזיכרון שייהנו מעסקאות השבבים של אנבידיה. טי-אס-אם-סי נסחרת ב-333.4 דולר לאחר עלייה של 5.04%, ו-SK הייניקס עלתה ב-9.27%.",
-   "t": [
-    "TSM",
-    "SKHY",
-    "NVDA"
-   ],
-   "title": "הנהנים מעסקת השבבים של אנבידיה: TSMC, SK Hynix וספקי זיכרון",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQcDJQa3hZMFRYbXVPS3VtSDh4VkxpWWkxZmh5ZGIwc1VLb05tbDhhTHF6VXVYQkFBSXVFTmhnUHdvUjlXVkxCQ1NuQmFSRlRUbHpOSFRYcm9BTWVEV2tZUnMwcURQb3FSR2V3OHZVWmNNMmxnd09WQmVtakRnU0g5YURIUHZWTS1zN1ZDMXZrS1Bjc0FTZFVfZVNxV0doampfcVZ2dnZFUjVCU1p3SjIzQWNSTGIzaWRvZjZFaTNpVkExb3YwMlE?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
