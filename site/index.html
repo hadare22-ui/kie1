@@ -1134,6 +1134,8 @@ function regIdx() {
   Object.defineProperty(R, '_idx', {value: o, enumerable: false}); return o;
 }
 function regFd(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : esc(iso || ''); }
+/* סימול אחר של אותה חברה (מניית Class A מול Class C) — לעמוד החברה הקיים */
+function coAlias(t) { var l = String(t).toLowerCase(); return ({googl: 'goog'})[l] || l; }
 function regTkHref(t) { var l = String(t).toLowerCase(); return (typeof byT !== 'undefined' && byT[l]) ? '#co-' + l : '#il-' + l; }
 function regItem(r, t, c) {
   var ok = r.state === 'ok', tk = (r.tickers || []).filter(function (x) { return x.t === t; })[0];
@@ -2005,7 +2007,7 @@ function profBlock(k) {
   if (okN(P.pe)) tiles.push('<div class="kpi"><span class="k">מכפיל רווח (קרן הסל ' + esc(P.etf) + ')</span><span class="v">' + N(P.pe.toFixed(1)) + '</span><span class="n">לפי הרכב הקרן</span></div>');
   if (okN(P.top10_w)) tiles.push('<div class="kpi"><span class="k">משקל 10 הגדולות</span><span class="v">' + N(P.top10_w.toFixed(1) + '%') + '</span><span class="n">מתוך הקרן ' + esc(P.etf) + '</span></div>');
   var top = '<div class="panel"><h3>10 ההחזקות הגדולות</h3><div class="tbl-wrap"><table><thead><tr><th>#</th><th>סימול</th><th>שם</th><th class="num">משקל</th></tr></thead><tbody>' + P.top.slice(0, 10).map(function (h, i) {
-    var tl = String(h.t).toLowerCase(), tk = byT[tl] ? '<a class="mono" href="#co-' + esc(tl) + '">' + esc(h.t) + '</a>' : '<span class="mono">' + esc(h.t) + '</span>';
+    var tl = coAlias(h.t), tk = byT[tl] ? '<a class="mono" href="#co-' + esc(tl) + '">' + esc(h.t) + '</a>' : '<span class="mono">' + esc(h.t) + '</span>';
     return '<tr><td class="num">' + (i + 1) + '</td><td>' + tk + '</td><td dir="ltr" style="text-align:right">' + esc(h.name) + '</td><td class="num">' + (okN(h.w) ? h.w.toFixed(2) + '%' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
   var S = P.sectors || [], mx = Math.max.apply(null, S.map(function (x) { return x.w; }).concat([1]));
   var sec = S.length ? '<div class="panel"><h3>חלוקה לסקטורים</h3><div class="wbars">' + S.map(function (x) {
@@ -2031,7 +2033,7 @@ function drvBody(k, p) {
       (okN(C.sum[p]) ? '<div class="kpi"><span class="k">תרומת ' + rows.length + ' המניות</span><span class="v">' + fmtPP(C.sum[p]) + '</span><span class="n">' + (C.partial ? 'מתוך המניות שבמעקב' : C.basis === 'top10' ? 'ההחזקות הגדולות' : 'כל חברי המדד') + '</span></div>' : '') +
       (okN(C.share[p]) ? '<div class="kpi"><span class="k">חלק מוסבר</span><span class="v">' + N(C.share[p] + '%') + '</span><span class="n">מתשואת המדד</span></div>' : '');
     var tb = rows.map(function (x) {
-      var tl = String(x.t).toLowerCase(), href = byT[tl] ? '#co-' + tl : ilT()[x.t] ? '#il-' + tl : '';
+      var tl = coAlias(x.t), href = byT[tl] ? '#co-' + tl : ilT()[x.t] ? '#il-' + tl : '';
       var nm = (href ? '<a class="mono" href="' + href + '">' + esc(x.t) + '</a>' : '<span class="mono">' + esc(x.t) + '</span>') + ' <small class="note dnm">' + esc(x.name || '') + '</small>';
       return '<tr><td>' + nm + '</td><td class="num">' + x.w.toFixed(2) + '%</td><td class="num rc ' + cls(x.r[p]) + '">' + fmtP(x.r[p], 2) + '</td><td class="dc ' + cls(x.c[p]) + '">' + fmtPP(x.c[p]) + '</td><td class="dtd">' + dTrack(x.c[p], mx) + '</td></tr>';
     }).join('');
