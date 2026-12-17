@@ -539,7 +539,23 @@ function kpiPx(t) { /* כרטיס "מחיר מניה" — מהנתונים (ומ
   var when = L ? (Date.now() / 1000 - L.t < 1200 ? 'מסחר · ' : 'סגירה · ') + new Date(L.t * 1000).toLocaleString('he-IL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem'}) : 'סגירה ' + ((CH.pxDate && CH.pxDate[t]) || CH.lastDate || '');
   return [(sym === '$' ? '' : '') + f2(px.last) + (sym === '$' ? '$' : ' ' + sym), when + ' · ' + fmtP(px.d1, 2) + ' ביום' + (!L && intraNote(t) ? ' · ' + intraNote(t) : '')];
 }
-function kpiTiles(list, t, pxFn) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? (pxFn || kpiPx)(t) : null; if (live) k = [k[0], live[0], live[1]]; return '<div class="kpi' + (live && !pxFn ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
+/* מכפיל נוכחי: מחיר הסגירה האחיד ÷ הרווח הצפוי (כמו בפרק השווי); בלי חישוב — הערך שבתוכן */
+function curMult(t, v) { var VV = typeof valItem === 'function' ? valItem(t) : null; if (v && /רווח צפוי/.test(v.metric) && VV && VV.market === 'us' && okN(VV.price) && okN(VV.eps1) && VV.eps1 > 0) return VV.price / VV.eps1; return v && okN(v.cur) ? v.cur : null; }
+function bigSum(x, sym) { return x >= 1e12 ? N((x / 1e12).toFixed(2)) + ' טריליון ' + sym : N((x / 1e9).toFixed(1)) + ' מיליארד ' + sym; }
+/* אריחי סקירה שהמספר בהם משתנה עם המחיר: מחושבים מהנתונים שנאספו (16.12: שווי השוק של אלביט ויעדי MSFT/MRVL היו קפואים מיום הכתיבה) */
+function kpiLive(k, t, il) {
+  var lab = k[0], R = ((window.RESEARCH || {})[t]) || {}, rv = R.val || {}, tg = R.targets || {};
+  if (lab === 'שווי שוק') {
+    if (il) { var b = ((window.IL_DATA || {}).tickers || {})[t] || {}, f = b.fund || {}, q = typeof lqQ === 'function' ? lqQ('il', t) : null, p = q && okN(q.px.last) ? q.px.last : (b.px || {}).last;
+      if (okN(f.shares) && okN(p)) return [lab, bigSum(f.shares * p, '₪'), (okN(f.eps_ttm) && f.eps_ttm > 0 ? N((p / f.eps_ttm).toFixed(0)) + ' פעמים הרווח של 12 החודשים האחרונים · ' : '') + 'לפי המחיר האחרון (יאהו פייננס)']; return null; }
+    var c = (window.CHARTS && CHARTS.px || {})[t]; if (okN(rv.mcap)) { var m = rv.mcap; if (c && okN(c.last) && okN(tg.current) && tg.current > 0) m = m * c.last / tg.current; return [lab, bigSum(m, '$'), (okN(rv.pe) ? N(rv.pe.toFixed(0)) + ' פעמים הרווח של 12 החודשים האחרונים · ' : '') + 'לפי המחיר האחרון (יאהו פייננס)']; }
+    return null;
+  }
+  if (!il && /^יעד (ממוצע )?אנליסטים$/.test(lab) && okN(tg.mean)) { var n = (R.ratings || {}).n; return [lab, '$' + N(f2(tg.mean)), 'ממוצע' + (n ? ' של ' + N(n) + ' אנליסטים' : '') + (okN(tg.low) && okN(tg.high) ? ', טווח $' + N(f2(tg.low)) + '–$' + N(f2(tg.high)) : '') + ' (יאהו פייננס)']; }
+  if (!il && lab === 'מכפיל רווח צפוי') { var cm = curMult(t, ((window.CHARTS || {}).val || {})[t] || {metric: 'רווח צפוי'}); if (okN(cm)) return [lab, N(f2(cm, 1)), 'מחיר הסגירה ÷ הרווח הצפוי לשנה הקרובה']; }
+  return null;
+}
+function kpiTiles(list, t, pxFn) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? (pxFn || kpiPx)(t) : null; if (live) k = [k[0], live[0], live[1]]; else if (t) { var kl = kpiLive(k, t, pxFn === ilKpiPx); if (kl) k = kl; } return '<div class="kpi' + (live && !pxFn ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
 /* ---------- chrome: status, tabs, tape ---------- */
 var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['regulation','רגולציה'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['portfolio','מבט על התיק'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
@@ -1081,7 +1097,7 @@ function scoreStrip(c) {
     ['עד יעד ממוצע', up != null ? fmtP(up) : '—', cls(up)],
     ['קונצנזוס', cons || '—', ''],
     ['עדכוני תחזית 60 יום', et != null ? fmtP(et) : '—', cls(et)],
-    [v ? v.metric.replace('מכפיל ', 'מכפיל ') : 'מכפיל', v && v.cur != null ? f2(v.cur, 1) + 'x' : '—', v && v.med != null ? (v.cur > v.med ? 'dn' : 'up') : ''],
+    (function () { var c = curMult(t, v); return [v ? v.metric : 'מכפיל', c != null ? f2(c, 1) + 'x' : '—', v && v.med != null && c != null ? (c > v.med ? 'dn' : 'up') : '']; })(),
     ['מיקום בטווח 52ש׳', pos52 != null ? pos52 + '%' : '—', ''],
     ['מאזן', h ? h.grade : '—', h ? (h.grade === 'חזקה' ? 'up' : h.grade === 'חלשה' ? 'dn' : '') : '']
   ];

@@ -4002,3 +4002,13 @@ def test_13f_values_in_thousands_scaled():
     pats = {"AMZN": "^AMAZON[ .]?COM"}
     o = f.parse_infotable(xml, pats)
     assert o["AMZN"]["value"] == 192493000
+
+
+# ---------- סבב ג' (17.12): לשון עתיד על תאריך שעבר ----------
+def test_past_future_tense_detection():
+    cs = load_module("consistency")
+    t = dt.date(2026, 12, 16)
+    assert cs.past_future("מדד המחירים לנובמבר יפורסם ב-15.12.", t) == ["יפורסם ב-15.12"]
+    assert cs.past_future("והשוק מתמחר העלאה נוספת ב-09.12 בסבירות של 98%", t)
+    assert cs.past_future("הדוח יפורסם ב-20.01.2027", t) == [] and cs.past_future("מדד דצמבר יפורסם ב-15.01", t) == []
+    assert cs.past_future("המדד פורסם ב-15.12", t) == []
