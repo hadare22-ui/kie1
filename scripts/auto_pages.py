@@ -288,6 +288,9 @@ def check(text, facts, old="", now=None, session=True):
         errs.append("קצר מדי")
     if now and session:
         errs += market_session.check_text(plain, now)
+    if now:
+        import consistency
+        errs += [f"לשון עתיד על תאריך שכבר עבר: {x}" for x in consistency.past_future(plain, now.date() if hasattr(now, "date") else now)]
     return errs
 
 

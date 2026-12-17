@@ -201,6 +201,39 @@ def text_check(root):
     return res
 
 
+PAST_FUT = re.compile(r"(יפורס(?:ם|מו)|יתפרס(?:ם|מו)|תתפרסם|יוגשו?|תוגש|תתקיים|יתקיים|ידווחו?|תדווח|יכריזו?|תכריז|יחליטו?|תחליט|צפוי(?:ה|ים|ות)? להתפרסם|"
+                      r"מתמחר(?:ים|ת)? (?:העלאה|הורדה|הפחתה))(?:\s+[^.\d]{0,25}?)?\s+(?:ב-?|ביום [א-ת]+ ?\(?)(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?")
+
+
+def past_future(text, today):
+    """לשון עתיד על תאריך שכבר עבר ("מדד נובמבר יפורסם ב-15.12" ב-16.12) — רשימת קטעים."""
+    out = []
+    for m in PAST_FUT.finditer(re.sub(r"<[^>]+>", " ", str(text or ""))):
+        y = int(m.group(4)) if m.group(4) else today.year
+        try:
+            d = dt.date(y, int(m.group(3)), int(m.group(2)))
+        except ValueError:
+            continue
+        if not m.group(4) and d > today + dt.timedelta(days=200):
+            d = dt.date(y - 1, d.month, d.day)
+        if d < today and (today - d).days < 200:
+            out.append(m.group(0)[:60])
+    return out
+
+
+def past_future_check(root, today):
+    bad = []
+    for p in text_files(root):
+        try:
+            o = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for path, s in _strings(o):
+            for x in past_future(s, today)[:1]:
+                bad.append(f"{p.relative_to(root)}{path}: {x}")
+    return bad
+
+
 def url_check(root):
     """קישור עם רווח או אותיות לא-לטיניות (16.12: "GPU" בכתובת של קורוויב תורגם ל"מעבדים גרפיים" והקישור נשבר)."""
     bad = []
@@ -263,6 +296,7 @@ def run(root, now=None):
     for k, v in text_check(root).items():
         add(C, k, v)
     add(C, "קישור שבור (רווח או עברית בכתובת)", url_check(root))
+    add(L, "לשון עתיד על תאריך שעבר (לעדכן את הטקסט)", past_future_check(root, today))
     add(C, "JSON לא תקין ב-data", json_validity(root))
     return C, L
 
