@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "ANT": "±",
+  "AMZN": "±"
+ },
+ "impact": "NVDA מרוויחה ממימון שיאפשר רכישות נוספות; ANT עצמה נמצאת במרכז העסקה, וAMZN קשורה לה דרך השקעות ושותפויות.",
+ "k": 2026121784,
+ "macro": "מימון חוב גדול לתשתיות AI מעלה שאלות בשוק על יכולת ההחזר והמינוף בענף.",
+ "src": "ביזפורטל",
+ "sum": "אנתרופיק מנהלת שיחות לגיוס חוב בהיקף של 17 מיליארד דולר, שייועד לרכישת שבבי אנבידיה. המידע מופיע כחלק מדיווחים על מימון תשתיות ה-AI.",
+ "t": [
+  "NVDA",
+  "ANT",
+  "AMZN"
+ ],
+ "title": "אנת׳רופיק במגעים לגיוס חוב של 17 מיליארד דולר לרכישת שבבי אנבידיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Tb3F6eWh1b2xrSFl0VVlJRUJsMnZrR3d0a2tGYjQxNTU0bEZaYmJpWEc2NVZnMlNsSHlpUG5udFpTcTA5MmwySENFdXZHM18xRUExelRZdXdSaU5rTkF6X2QzYzBMZ0pjUTNoUEhDUDk?oc=5",
+ "auto": true
+}

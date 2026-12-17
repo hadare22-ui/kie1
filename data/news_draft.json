@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-17T22:24+02:00",
+  "generated": "2026-12-17T23:41+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2845,
+    "input_tokens": 2575,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4218,
+    "output_tokens": 3875,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2780,
+    "input_tokens": 2555,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3690,
+    "output_tokens": 3736,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2743,
+    "input_tokens": 2504,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3744,
+    "output_tokens": 3407,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1610,
+    "input_tokens": 2999,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2271,
+    "output_tokens": 3716,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,78 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23891,
+    "input_tokens": 2867,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2447,
+    "output_tokens": 4321,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2873,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4543,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2577,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3445,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1643,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2483,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23520,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2439,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,12 +148,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: מדוע מניית CoreWeave מזנקת היום? ['4.3']"
-  ],
+  "errors": [],
   "rejected": 1,
-  "items_collected": 450,
-  "items": 366,
+  "items_collected": 496,
+  "items": 418,
   "model_turn": true,
   "il_items": {
    "LUMI": 5,
@@ -117,115 +179,144 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "AVGO": "+"
-   },
-   "impact": "ברודקום (AVGO) נהנית מהרחבת הקשר עם לקוח AI חדש, בזמן שהשוק בוחן את הביקוש לשבבים מותאמים.",
-   "k": 2026121775,
-   "macro": "תחרות גוברת על שבבי AI מותאמים בין הלקוחות הגדולים מאיצה את המעבר מ-GPU מוכנים לפתרונות פנימיים.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח Investing.com, SpaceX מפתחת שבב AI מותאם אישית בשיתוף פעולה עם ברודקום. מניית ברודקום עלתה ב-3.07% אתמול (16.12).",
-   "t": [
-    "AVGO"
-   ],
-   "title": "SpaceX פועלת לפיתוח שבב AI מותאם בשיתוף ברודקום",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lNXpXY3Q1X19QTnFJWVp5YjJUY3JwSUtYYmtSWGZRYlk4d2JHUG1zVU0tWldsMGZYRm1DQlN4RWZWSk9RNXdPcENLbTFBUVdIRGZ4aXFOMVF2cWxERGs0OXlDUHJ0RUpqN2Q4aEJDRDc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "±",
-    "CRWV": "+",
-    "NBIS": "+",
-    "TSM": "+"
-   },
-   "impact": "אנבידיה (NVDA) נהנית מהבהירות הרגולטורית, אך נשארת חשופה לכל שינוי במדיניות היצוא. CoreWeave (CRWV) ו-Nebius (NBIS) מושפעות מאותו סנטימנט של תשתיות AI.",
-   "k": 2026121776,
-   "macro": "מתח רגולטורי סביב יצוא שבבים לסין נמשך, וסנאטורים מטילים ספק בטיפול משרד המסחר.",
-   "src": "Reuters",
-   "sum": "לפי Reuters, מזכיר המסחר לוטניק הגן על בקרות הייצוא לשבבים לסין, והשוק הגיב בעליות במניות השבבים. מניית אנבידיה עלתה ב-3.41% אתמול.",
-   "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS",
-    "TSM"
-   ],
-   "title": "מניות אנבידיה מזנקות לאחר שלוטניק מגן על בקרות השבבים לסין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONmJLemlPaE03SzVpaGVvSWNBaGZ3SDZ4MXZMa09fc2pjVW9FZ292WGl5aEZlQ3hQNHVOSTB6REdoNUl3MGIwMFNXN2diZG16eFM0WHdMV3ZMWGhMd3FydU9VWTJlR3VUTVA1SVhHSmVfOHRCYWJyRUloWHgwdE5ZSkQ1T0NhRk16RzgtZEJvNlhaZFpzYmlWM0RkcXZzOFE2N2dBb2xfSVQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה (NVDA) עלולה לספוג לחץ רגולטורי ותדמיתי נוסף, שעשוי להשפיע על תזמון משלוחים ועל אמון המשקיעים.",
-   "k": 2026121777,
-   "macro": "הרגולציה על ייצוא טכנולוגיה מתקדמת הופכת לנושא פוליטי דו-מפלגתי בוושינגטון.",
-   "src": "Reuters",
-   "sum": "לפי Reuters, לוטניק מתמודד עם זעם דו-מפלגתי בסנאט ומסיט את האחריות מעצמו בפרשת ההברחה של שבבי אנבידיה. ועדת סנאט מאיימת לחייב את הדירקטוריון של אנבידיה להעיד.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "סנאטורים מציקים לשר המסחר לוטניק בנוגע להברחת שבבים של אנבידיה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "GOOG": "+",
-    "NVDA": "-"
-   },
-   "impact": "אלפבית (GOOG) מחזקת את מעמדה כספקית תשתית AI עצמאית. אנבידיה (NVDA) עלולה לספוג לחץ תחרותי בתמחור.",
-   "k": 2026121778,
-   "macro": "המירוץ בין שבבי ה-ASIC הפנימיים לבין GPU של אנבידיה מתחדד, והשוק מתגמל את מי שמוכיח יעילות עלות.",
-   "src": "Yahoo Finance",
-   "sum": "לפי Yahoo Finance, מניית אלפבית זינקה 5% בגל העליות של מניות ה-AI, בעקבות טענה כי ה-TPU שלה מספק עד 3.24 פעמים יותר טוקנים לדולר מ-GB300 של אנבידיה.",
-   "t": [
-    "GOOG",
-    "NVDA"
-   ],
-   "title": "אלפבית מזנקת 5% בגל ה-AI, ה-TPU שלה מספק עד פי 3.24 טוקנים לדולר לעומת GB300",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWFN1Qk8zR1k2RU1ncTIwdC1QSFlEN2o0bFIyRVlxM0JidHVZVU1TUk1VM3YyNEJKTC15Tk1uVkJteTZwYzNnT0N6cGt3akQwaGlCMF9YOFppbmluSDRXbEtLVEotU2xRc1h3YV8xbGE2TWNIcHpfWmRMMGhTbGtoT0hvRzVEQjJudTBpTXBMd0xBazg?oc=5",
-   "auto": true
-  },
-  {
    "cat": "ענן",
    "d": "17.12.2026",
    "eff": {
-    "AMZN": "+",
-    "MSFT": "+",
-    "GOOG": "+"
+    "CRWV": "+",
+    "NBIS": "+"
    },
-   "impact": "אמזון (AMZN) נהנית מתזה ארוכת טווח חיובית על AWS, אך התנועה היומית מלמדת על ציפיות מתונות לטווח הקצר.",
-   "k": 2026121779,
-   "macro": "השוק מתמחר את ההכנסות העתידיות מ-AI בענני הענק, בזמן שהשקעות ההון הכבדות ממשיכות להעלות שאלות על החזרים.",
-   "src": "Yahoo Finance",
-   "sum": "לפי Yahoo Finance, מנכ\"ל אמזון צופה שבינה מלאכותית תדחוף את AWS להכנסות שנתיות של טריליון דולר. מניית אמזון ירדה במעט אתמול (-0.23%) ונסחרת ב-250.29 דולר.",
+   "impact": "CRWV ו-NBIS (Nebius) מושפעות ישירות מתנועה זו, שכן שתיהן פועלות בתחום ענן ה-AI הניאו-ענני.",
+   "k": 2026121780,
+   "macro": "ההתאוששות במניות ה-AI מתרחשת על רקע שאלות בשוק בדבר היקף המימון הנדרש לתשתיות הבינה המלאכותית.",
+   "src": "Investing.com",
+   "sum": "מניית CoreWeave עולה כ-9.4% ל-51.61 דולר במסחר היום, בדומה לזינוק של מניות ענן ה-AI האחרות בתיק. הזינוק מגיע לאחר תקופה של חששות מימון סביב החברה.",
    "t": [
-    "AMZN",
-    "MSFT",
-    "GOOG"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מנכ״ל אמזון סבור שה-AI יעזור ל-AWS להגיע להכנסות שנתיות של טריליון דולר",
+   "title": "מניית CoreWeave זינקה היום בעקבות התאוששות מניות ה-AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeXNGZWtxNldmYWJzNm1uM292ejVUWUVVQUFQQk5ETktLOU5ZRFdCSE5qblRHUEhZTC15cEp2OWtvTU1oVDZMU0RnR1Y4ZHB6VURVVENVRWRhcUh5YVpIdUJDT2JUdlRKamN5dEFuME1LRGVnME55cTZJaVlHX09MUjJFUnFvbV9BWU54NzJQN0c4dU1wbExCMUJFT3EyeVU?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "17.12.2026",
+   "eff": {
+    "MU": "+",
+    "SKHY": "+",
+    "SNDK": "±"
+   },
+   "impact": "MU מובילה את התנועה; SKHY (SK Hynix) וSNDK (סאנדיסק) מושפעות מאותו ביקוש לזיכרון, כאשר SNDK ירדה כ-4.9% בתקופה הסמוכה לבד.",
+   "k": 2026121781,
+   "macro": "הביקוש לזיכרון מונע מהתפשטות שבבי ה-AI, אך במקביל מדווחים על צפי לירידות מחירים בשנים הבאות.",
+   "src": "Reuters",
+   "sum": "מיקרון דיווחה על תוצאות שיא ברבעון הראשון של שנת הכספים 2027 והכנסותיה יותר מכפילות את עצמן פי ארבעה, ותחזית ההכנסות לרבעון השני גבוהה מהערכות. המניה עלתה כ-7.2% ל-859.81 דולר.",
+   "t": [
+    "MU",
+    "SKHY",
+    "SNDK"
+   ],
+   "title": "מיקרון צופה הכנסות לרבעון השני מעל התחזיות בשל ביקוש יציב לשבבי זיכרון",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQjBfSTVZaGxKWTVNczluN0ZIQ09xUFNNRXlsY2JUTVFPV21PTjd3dENJaWk1X3A5UC1jMjhnTDhERENQMzVoekVrbFlwUFM2ZUhMSXJxVENLcWdUbS1rSUIyMzc2aGExTHRxOWVfSXFWUzVHbTEyNzliLS04cC1TMmRZUnoyZ05DZ0ZDcUU4Y1B1TE1KSjN6djdDd1RBaHZRdWhac0ZqTDQ2a3RSa3lzckJjdHFLcG9DbVlwdTk3VS1FdmdWdEFXbTlOQ3g5M3d2?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "17.12.2026",
+   "eff": {
+    "AVGO": "±",
+    "TSM": "±"
+   },
+   "impact": "AVGO מושפעת מהתלות בלקוחות מעטים ומהשאלה אם שותפות חדשה תתממש; TSM מושפעת כספקית שבבים רחבה בשרשרת.",
+   "k": 2026121782,
+   "macro": "ריכוזיות הלקוחות בשוק שבבי ה-AI מעלה שאלות על יציבות ההכנסות בענף כולו.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום מסרה כי חמישה לקוחות מייצרים מחצית מהמכירות שלה, ומאסק חלק על דיווח לפיו SpaceX פועלת מול ברודקום לפיתוח שבב AI. המניה עלתה כ-7.9% ל-389.05 דולר.",
+   "t": [
+    "AVGO",
+    "TSM"
+   ],
+   "title": "ברודקום: חמישה לקוחות מניעים מחצית ממכירותיה; מאסק חולק על דיווח על שבב ל-SpaceX",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU2RrWDEzdHo4SlhnRzdUWFVtRzZfanhGYk5zdk04aVA5S3NHVHVVeWRyUHh1clVmcDYwTEV5RXROTUFsQ3ZjWE9TREpyWk0zek1KWWRnbXFhUC1yM3FTMUNpYU5UZGZWb09peC1kYmNYR2MwNkpMTmg3Zk4yMVhPZGdnbHJsa0twclAwcDFPdXh6VlNabkpPeVpORUZ0SHFKZFd1eU01bmZhLU1LUFRPekkyX1YzRmRZNXhqd056M01MMS1QVEV2ZWJ3akJiODVneV9mb25yUUNsQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "17.12.2026",
+   "eff": {
+    "NVDA": "+",
+    "TSM": "+",
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "NVDA מובילה את התנועה; ספקיות שבבים ותשתית כמו TSM, CRWV ו-NBIS נהנות מאותה מגמה של התחדשות הביקוש.",
+   "k": 2026121783,
+   "macro": "המסחר במניות הבינה המלאכותית חזר לתנודתיות גבוהה לאחר ירידות חדות בחודשים האחרונים.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנבידיה עלתה כ-11.8% ל-137.77 דולר לאחר דיווח על מודל עסקי חדש בתחום הענן, במסגרת התאוששות רחבה של מסחר מניות ה-AI.",
+   "t": [
+    "NVDA",
+    "TSM",
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "מניית אנבידיה זינקה כ-12% על רקע דיווח על מודל עסקי בענן",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "17.12.2026",
+   "eff": {
+    "NVDA": "+",
+    "ANT": "±",
+    "AMZN": "±"
+   },
+   "impact": "NVDA מרוויחה ממימון שיאפשר רכישות נוספות; ANT עצמה נמצאת במרכז העסקה, וAMZN קשורה לה דרך השקעות ושותפויות.",
+   "k": 2026121784,
+   "macro": "מימון חוב גדול לתשתיות AI מעלה שאלות בשוק על יכולת ההחזר והמינוף בענף.",
+   "src": "ביזפורטל",
+   "sum": "אנתרופיק מנהלת שיחות לגיוס חוב בהיקף של 17 מיליארד דולר, שייועד לרכישת שבבי אנבידיה. המידע מופיע כחלק מדיווחים על מימון תשתיות ה-AI.",
+   "t": [
+    "NVDA",
+    "ANT",
+    "AMZN"
+   ],
+   "title": "אנת׳רופיק במגעים לגיוס חוב של 17 מיליארד דולר לרכישת שבבי אנבידיה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Tb3F6eWh1b2xrSFl0VVlJRUJsMnZrR3d0a2tGYjQxNTU0bEZaYmJpWEc2NVZnMlNsSHlpUG5udFpTcTA5MmwySENFdXZHM18xRUExelRZdXdSaU5rTkF6X2QzYzBMZ0pjUTNoUEhDUDk?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "17.12.2026",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±",
+    "SKHY": "±"
+   },
+   "impact": "MU עצמה מושפעת מהפער בין הדוחות החזקים לתחזית הפחות מרשימה; SNDK ו-SKHY נמצאות באותו ענף זיכרון.",
+   "k": 2026121785,
+   "macro": "הפער בין ציפיות לתחזיות הוא מוקד מרכזי בוול סטריט בתקופה של הערכות גבוהות לענף השבבים.",
+   "src": "גלובס",
+   "sum": "לפי גלובס, הכנסות מיקרון ברבעון זינקו ב-366%, אך התחזית להמשך נתפסה כמאכזבת והמניה ירדה במסחר. בסוף היום המניה עלתה בפועל כ-7.2%.",
+   "t": [
+    "MU",
+    "SNDK",
+    "SKHY"
+   ],
+   "title": "הכנסות מיקרון זינקו ב-366%, אך התחזית להמשך אכזבה והמניה ירדה",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYjVGdjZtTV81SjlOSG9Xck9vMS1KdGEzcVhsMWdEc0hwanFRZVVjeDBncnJlSk1iTE9HRUtqTTFXX2R1N0R1R2hNQTQyeVgwV3BkSlRxTmZrY0dXcm82N296UW0xYWlBRUxyMkpRZDFkODFCcEZ5YlNNVmZ5cHhQMVJpS1g1M3dBMFNFT1lUUkhzMDg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QQU1QZ3F0TTFyR1BsNmlKV1hNS2RsZDYtWWJsOVRYTklSTnRTZFhhR2JZTHgxMDZCVUNhMzhYV3NLYjNlZkZvNUFQZmFCbDlwYXplempvTHJoUlMyV24xXzVMNEpFRV9F?oc=5",
    "auto": true
   }
  ]

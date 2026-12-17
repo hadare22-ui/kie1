@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "17.12.2026",
+ "eff": {
+  "MU": "±",
+  "SNDK": "±",
+  "SKHY": "±"
+ },
+ "impact": "MU עצמה מושפעת מהפער בין הדוחות החזקים לתחזית הפחות מרשימה; SNDK ו-SKHY נמצאות באותו ענף זיכרון.",
+ "k": 2026121785,
+ "macro": "הפער בין ציפיות לתחזיות הוא מוקד מרכזי בוול סטריט בתקופה של הערכות גבוהות לענף השבבים.",
+ "src": "גלובס",
+ "sum": "לפי גלובס, הכנסות מיקרון ברבעון זינקו ב-366%, אך התחזית להמשך נתפסה כמאכזבת והמניה ירדה במסחר. בסוף היום המניה עלתה בפועל כ-7.2%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "הכנסות מיקרון זינקו ב-366%, אך התחזית להמשך אכזבה והמניה ירדה",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QQU1QZ3F0TTFyR1BsNmlKV1hNS2RsZDYtWWJsOVRYTklSTnRTZFhhR2JZTHgxMDZCVUNhMzhYV3NLYjNlZkZvNUFQZmFCbDlwYXplempvTHJoUlMyV24xXzVMNEpFRV9F?oc=5",
+ "auto": true
+}
