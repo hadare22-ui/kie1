@@ -93,6 +93,24 @@ def history(symbol, period="2y"):
         h.loc[last_close[0], "High"] = max(float(h.loc[last_close[0], "High"] or 0), last_close[1])
         lo = h.loc[last_close[0], "Low"]
         h.loc[last_close[0], "Low"] = min(float(lo), last_close[1]) if lo is not None and math.isfinite(float(lo)) else last_close[1]
+    # סגירה ריקה באמצע הסדרה (16.12: יום 15.12 בלי סגירה בניקיי, קוספי, טאיוואן, VIX ועוד) — משלימים מנרות שעתיים,
+    # אחרת השורה נמחקת והשינוי "היומי" נמדד מול יומיים קודם
+    fin = lambda v: v is not None and math.isfinite(float(v))  # noqa: E731
+    if len(h) > 1:
+        lim = h.index[-1] - dt.timedelta(days=40)
+        mid = [i for i in h.index[:-1] if i >= lim and not fin(h.loc[i, "Close"]) and fin(h.loc[i, "Open"])]
+        if mid:
+            try:
+                hd = {r[0]: r for r in hourly_days(symbol)}
+            except Exception:  # noqa: BLE001
+                hd = {}
+            for i in mid:
+                r = hd.get(i.date() if hasattr(i, "date") else i)
+                if r:
+                    h.loc[i, "Close"] = r[4]
+                    h.loc[i, "High"] = max(r[2], r[4])
+                    h.loc[i, "Low"] = min(r[3], r[4])
+                    print(f"[history] {symbol}: סגירה ריקה ב-{r[0]} הושלמה משעתי ({r[4]})", file=sys.stderr)
     # אחרי פיצול יאהו מחזירה לפעמים ימים עם סגירה אבל בלי פתיחה/גבוה/נמוך — לא לזרוק אותם (כך SNDK נתקעה ב-19.11)
     h = h.dropna(subset=["Close"])
     for col in ("Open", "High", "Low"):

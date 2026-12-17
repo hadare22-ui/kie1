@@ -144,6 +144,11 @@ def build_item(entry, raw, rf, fxg=None):
         return None
     ccy = info.get("currency")
     d = dt.date.fromisoformat(hist[-1][0]) if hist else None
+    rmt = info.get("regularMarketTime")
+    if isinstance(rmt, (int, float)) and rmt > 0 and (info.get("currentPrice") or info.get("regularMarketPrice")):
+        dq = dt.datetime.fromtimestamp(rmt, dt.timezone.utc).date()
+        if d is None or dq > d:
+            d = dq  # המחיר הוא מהציטוט — התאריך שלו, לא של השורה האחרונה בסדרה (16.12: מחירי 15.12 תויגו 14.12)
     pb = inr(num(info.get("priceToBook")), "pb")
     if pb is None and raw.get("bv") and (not info.get("financialCurrency") or SCALE.get(ccy, (ccy, 1.0))[0] == info.get("financialCurrency")):
         pb = inr(px * SCALE.get(ccy, (ccy, 1.0))[1] / raw["bv"][0][1], "pb")  # יאהו לא מחזירה מכפיל הון — מחיר ÷ הון למניה בדוח האחרון

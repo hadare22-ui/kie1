@@ -3507,7 +3507,8 @@ def test_auto_pages_fin_facts_needs_two_financials():
     row = lambda k, pb: {"he": "ה", "kind": k, "pb": pb, "roe": 0.1, "dy": 0.03, "upside": 0.2, "y1": -0.05}  # noqa: E731
     assert ap.fin_facts(None) is None and ap.fin_facts([row("bank", 1.0), row("flagship", 2.0)]) is None
     f = ap.fin_facts([row("bank", 1.0), row("insurer", 1.2), row("flagship", 3.0)])
-    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == 20 and f[0]["change_1y_pct"] == 5 and f[0]["change_1y_direction"] == "ירידה"
+    assert len(f) == 2 and f[0]["roe_pct"] == 10.0 and f[1]["upside_to_fair_value_pct"] == 20 and f[0]["change_1y_pct"] == -5
+    assert f[0]["fair_value_vs_price"] == "השווי ההוגן גבוה ב-20% מהמחיר"
 
 
 def test_regional_fair_blends_justified_with_own_median_pb_and_hide_rule():
@@ -3605,7 +3606,13 @@ def test_auto_pages_tidy_fin_prose():
     assert "+" not in t and "51%" in t and "22%" in t and "ו-SBI" in t and "וSBI" not in t and "ו-S " in t and "8.3%" in t
     assert ap.tidy_fin("בנק וה-HSBC וגם") == "בנק וה-HSBC וגם"
     f = ap.fin_facts([{"he": "ה", "kind": "bank", "pb": 1, "upside": -0.2, "y1": 0.5}, {"he": "ו", "kind": "bank", "pb": 1}])
-    assert f[0]["upside_to_fair_value_pct"] == 20 and f[0]["fair_value_direction"] == "מתחת למחיר" and f[0]["change_1y_pct"] == 50
+    # ערכים עם סימן (16.12: ערך מוחלט + מילת כיוון גרמו להיפוך הכיוון בטקסט ולפסילת ירידות אמיתיות)
+    assert f[0]["upside_to_fair_value_pct"] == -20 and f[0]["fair_value_vs_price"] == "השווי ההוגן נמוך ב-20% מהמחיר" and f[0]["change_1y_pct"] == 50
+    ab = load_module("auto_brief")
+    import json as _j
+    assert ab.direction_errors("HDFC ירד ב-12% בשנה האחרונה.", _j.dumps({"companies": [{"change_1y_pct": -12}]}, ensure_ascii=False)) == []
+    assert ab.direction_errors("HDFC עלה ב-12% בשנה האחרונה.", _j.dumps({"companies": [{"change_1y_pct": -12}]}, ensure_ascii=False))
+    assert "−" not in ap.tidy_fin("HDFC בנק ירד ב-−11% והמניה נמוכה ב־‎−5%") and "ב-11%" in ap.tidy_fin("HDFC בנק ירד ב-−11%")
 
 
 def test_trailing_sign_fixed_not_rejected():
@@ -3881,6 +3888,12 @@ class MarketSessionTest(unittest.TestCase):
         self.assertEqual(self.ms.check_text("קורוויב, IREN ונביוס ירדו בחדות במסחר המוקדם.", pre), [])
         self.assertEqual(self.ms.check_text("אנבידיה ירדה ב-11.12 אחרי הדוח.", pre), [])
         self.assertEqual(self.ms.check_text(bad, reg), [])  # באמצע המסחר הרגיל — תקין
+        # 16–17.12: מדד ותשואה שנתית אינם תנועת מניה של היום; בסוף שבוע אין "לפני פתיחה"
+        self.assertEqual(self.ms.check_text("מדד הפחד VIX ירד בחדות, אך נשאר גבוה ביחס לשנה.", pre), [])
+        self.assertEqual(self.ms.check_text("במבט של שנה אחורה, מניית קאתיי פיננסי עלתה ב-41%.", pre), [])
+        self.assertEqual(self.ms.check_text("בתשואה לשנה, מניות הבנקים עלו ב-18% עד 27%.", pre), [])
+        self.assertEqual(self.ms.check_text(bad, self.U(2026, 12, 13, 7, 25), ["קורוויב"]), [])  # ראשון
+        self.assertTrue(self.ms.check_text("אנבידיה ו-VIX ירדו בחדות.", pre, ["אנבידיה"]))
         self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
         self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
 
@@ -3910,3 +3923,32 @@ class MarketSessionTest(unittest.TestCase):
         txt = "<p>" + "מניות הטכנולוגיה ירדו בחדות לפני פתיחת השבוע ומשקיעים עוקבים אחר הנתונים הבאים מהכלכלה האמריקאית והעולמית (יאהו פייננס).</p>"
         self.assertEqual([e for e in ap.check(txt, facts, "", None) if "מסחר" in e], [])
         self.assertTrue(any("מסחר" in e for e in ap.check(txt.replace("לפני פתיחת השבוע ", ""), facts, "", pre)))
+
+
+# ---------- סבב א' (17.12): ציון NaN, תחזית רווח בשקלים, קישור שבור, כיוון רכיב השווי ----------
+def test_val_score_nan_never_becomes_100():
+    vs = load_module("val_score")
+    assert vs.clamp(float("nan")) is None and vs.clamp(150) == 100
+    v, ex = vs.value_score(-24.8, float("nan"), 0.09)
+    assert ex is not None and ex < 0 and v == 0
+
+
+def test_eps_in_price_currency_guard():
+    vsn = load_module("val_scenarios")
+    nwmd = {"sharesOutstanding": 1175829179, "totalRevenue": 919600000}
+    teva = {"sharesOutstanding": 1166826784, "totalRevenue": 17230000128}
+    assert vsn.eps_in_price_ccy(1.72, nwmd) is True     # 1.72$ × 1.18 מיליארד > ההכנסות → בשקלים
+    assert vsn.eps_in_price_ccy(2.77, teva) is False    # תחזית בדולר
+    assert vsn.eps_in_price_ccy(1.72, {}) is False
+
+
+def test_consistency_flags_broken_url_and_inverted_value_score(tmp_path):
+    cs = load_module("consistency")
+    (tmp_path / "content/site").mkdir(parents=True)
+    (tmp_path / "content/site/bonds.json").write_text(json.dumps({"a": {"src": "https://x.com/for-מעבדים גרפיים-Backed"}, "b": {"url": "https://ok.com/a"}}, ensure_ascii=False), encoding="utf-8")
+    bad = cs.url_check(tmp_path)
+    assert len(bad) == 1 and "bonds.json" in bad[0]
+    val = {"items": {"TASE": {"fair": 118, "price": 139, "upside": -14.9, "score": {"value": 100, "ex": None, "rating": "אטרקטיבית"}},
+                     "MSFT": {"fair": 450, "price": 420, "upside": 7.2, "score": {"value": 55, "ex": -1.2}}}}
+    c, _ = cs.valuation_check(val, {}, {})
+    assert len(c) == 1 and c[0].startswith("TASE")

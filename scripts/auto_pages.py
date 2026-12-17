@@ -272,7 +272,7 @@ def clean(o):
     return o
 
 
-def check(text, facts, old="", now=None):
+def check(text, facts, old="", now=None, session=True):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in unknown_numbers(plain, fj)]
@@ -286,7 +286,7 @@ def check(text, facts, old="", now=None):
         errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
-    if now:
+    if now and session:
         errs += market_session.check_text(plain, now)
     return errs
 
@@ -320,7 +320,8 @@ def write(name, instructions, facts, old="", maxlen=1400):
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
-        errs = check(text, facts, old, NOW)
+        # פסקאות על שווקים באסיה ובאירופה אינן על המסחר בארה״ב — בודק הסשן האמריקאי לא חל עליהן
+        errs = check(text, facts, old, NOW, session=not re.match(r"regions\.(asia|europe)\.", name))
         if not errs:
             LOG["written"].append(name)
             return text
@@ -383,6 +384,8 @@ def fred_macro(cfg):
 def tidy_fin(text):
     """ניקוי קוסמטי לפסקת 'חברות מובילות': בלי '+' אחרי ב־/ב-, עד ספרה אחת אחרי הנקודה, ומקף בין קידומת עברית לשם לועזי (וSBI → ו-SBI)."""
     text = re.sub(r"([בלמכ][\-־]?)[\u200e\u200f]*\+(\d)", r"\1\2", text)
+    # "ירד ב-−11%" — סימן כפול אחרי מילת ירידה
+    text = re.sub(r"((?:ירד\w*|ירידה|נמוכ\w*|נמוך|צנח\w*|איבד\w*)\s+(?:של\s+)?ב?[\-־]?)[\u200e\u200f]*[\-−](\d)", r"\1\2", text)
     text = re.sub(r"(\d+)\.(\d)\d+%", r"\1.\2%", text)
     text = re.sub(r"(\d+)\.0%", r"\1%", text)
     return re.sub(r"(?<![\u05d0-\u05ea])([ובלמכשה])(?=[A-Z])", r"\1-", text)
@@ -397,8 +400,12 @@ def fin_facts(R):
         rows.append({"name": x["he"], "kind": "בנק" if x["kind"] == "bank" else "ביטוח", "pb": x["pb"],
                      **({"roe_pct": round(x["roe"] * 100, 1)} if x.get("roe") is not None else {}),
                      **({"div_yield_pct": round(x["dy"] * 100, 1)} if x.get("dy") is not None else {}),
-                     **({"upside_to_fair_value_pct": abs(round(x["upside"] * 100)), "fair_value_direction": "מעל המחיר" if x["upside"] >= 0 else "מתחת למחיר"} if x.get("upside") is not None else {}),
-                     **({"change_1y_pct": abs(round(x["y1"] * 100)), "change_1y_direction": "עלייה" if x["y1"] >= 0 else "ירידה"} if x.get("y1") is not None else {})})
+                     # ערכים עם סימן (חיובי = השווי ההוגן מעל המחיר / עלייה), ועוד משפט מוכן — ערך מוחלט עם מילת כיוון נפרדת
+                     # גרם למודל להפוך את הכיוון ולבודק הכיוון לפסול ירידות אמיתיות (16.12)
+                     **({"upside_to_fair_value_pct": round(x["upside"] * 100),
+                         "fair_value_vs_price": (f"השווי ההוגן גבוה ב-{abs(round(x['upside'] * 100))}% מהמחיר" if x["upside"] >= 0
+                                                 else f"השווי ההוגן נמוך ב-{abs(round(x['upside'] * 100))}% מהמחיר")} if x.get("upside") is not None else {}),
+                     **({"change_1y_pct": round(x["y1"] * 100)} if x.get("y1") is not None else {})})
     return rows if len(rows) >= 2 else None
 
 
@@ -448,7 +455,7 @@ def main():
             fin = fin_facts(RF.get("countries", {}).get(c["id"]))
             if fin:
                 jobs.append((f"regions.{reg}.{c['id']}.fin", ("country", reg, c["id"], "fin"),
-                             f"כתוב פסקה קצרה (עד 4 משפטים) בנושא 'חברות מובילות: בנקים וביטוח' של {c['name']}: איך נסחרים הבנקים וחברות הביטוח המובילות לפי מכפיל ההון, ה-ROE, תשואת הדיבידנד והשווי ההוגן, ואיך זה משתווה בין החברות. מקור: (יאהו פייננס). כתוב אחוזים בלי סימן פלוס ובלי ספרות אחרי הנקודה מעבר לאחת (למשל 'ב-51%'); לפני שם לועזי השתמש במקף (למשל 'ו-SBI').",
+                             f"כתוב פסקה קצרה (עד 4 משפטים) בנושא 'חברות מובילות: בנקים וביטוח' של {c['name']}: איך נסחרים הבנקים וחברות הביטוח המובילות לפי מכפיל ההון, ה-ROE, תשואת הדיבידנד והשווי ההוגן, ואיך זה משתווה בין החברות. מקור: (יאהו פייננס). כתוב אחוזים בלי סימן פלוס או מינוס ובלי ספרות אחרי הנקודה מעבר לאחת (למשל 'ב-51%'); ערך שלילי ב-change_1y_pct הוא ירידה — כתוב 'ירדה ב-12%'. את היחס לשווי ההוגן כתוב רק כפי שמופיע ב-fair_value_vs_price (ערך שלילי ב-upside_to_fair_value_pct = המחיר מעל השווי ההוגן); לפני שם לועזי השתמש במקף (למשל 'ו-SBI').",
                              lambda fin=fin: {"companies": fin}, c.get("fin", ""), 900))
             if weekly:
                 for fld, what in (("macro", "המאקרו (צמיחה, אינפלציה, ריבית, מטבע)"), ("geo", "הגיאופוליטיקה")):
