@@ -17,5 +17,7 @@
  "title": "מדוע מניית Bloom Energy זוכה לתשומת לב בעקבות הצעה של SpaceX למרכז נתונים",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbFl5eGJDZHVfdW1XRVRvZENnUG5lTEM5c3o2dXB3di1ZNlBSeUdlTThSd1pGTFMyMUhCZUxSS3Q2dUh4V05mVDlTRndaZzVjU0NBU2F6TkxDU01UUTZFeTQyclRhYWxiTVZSd1ktVmQ0S0s5UFpXN0pvcTd0cExYbWY3Tm1MekZQOGZTbW5kMjR6NXBwOWEyOUtUdUlIZ1drN0E?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

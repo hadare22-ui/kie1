@@ -17,5 +17,7 @@
  "title": "Baird מעלה את יעד המחיר של ברודקום ל-690 דולר על רקע צמיחה ב-AI",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORTl3ZWk5T0lmUXFaTkFWa3pyZEFrVHVrUjFXYzhubkRFaUEtZjVVV1J0TTZkbHVnb2hKSUlyYzlJSjdlNmlxUTkxbm5yZGZsaDM2YWx6eWhLVWlUbkJzYVVYbkE2REtkamtHSl9QTHN1bWZtM0tLLWdqSjQ0WGZ0VWhxM2FWdkdobW1VYVM2S0xBdnZWMEc5b0VRZzRtdmdEeFh0eFBKZ3Y0WnNhWm5NRmRmSGx1SFpSa0J3QQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

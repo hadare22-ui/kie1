@@ -142,6 +142,8 @@ def review_published(ck, pool):
         if not ck.keep_visible(n["url"]):
             n["hide"], n["hide_why"], changed = True, "dead", True
             ck.stats["hidden"] += 1
+        elif not _cn().allowed(n.get("src", ""), n["url"]):
+            n["hide"], n["hide_why"], changed = True, "source", True  # מקור שאינו ברשימה / חומת תשלום — הקובץ נשמר
         if changed:
             p.write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -419,15 +421,15 @@ def main_news(items, cache, names, now, key, model, mode, log):
     for x in items.values():
         c = cache.get(x["id"], {})
         if x["date"] in recent and c.get("impact", 0) >= 2:
-            if paywall.host_pay(x["link"]):
-                continue
+            if paywall.host_pay(x["link"]) or not _cn().allowed(x["src"], x["link"]):
+                continue  # 16.12: כרטיסים מ-Seeking Alpha / TradingView / Bloomberg עקפו את רשימת המקורות
             k = hid(x["link"])
             cands.setdefault(k, {"id": k, "title": x["title"], "he": c.get("he", ""), "source": x["src"], "link": x["link"], "date": x["date"], "tickers": []})
             cands[k]["tickers"].append(x["t"])
     for d in hot[:2]:
         for it in d.get("items", [])[:10]:
-            if paywall.host_pay(it.get("link")):
-                continue  # חומת תשלום — לא מפרסמים כידיעה
+            if paywall.host_pay(it.get("link")) or it.get("pay") or not _cn().allowed(it.get("src", ""), it.get("link", "")):
+                continue  # חומת תשלום / מקור שלא ברשימה — לא מפרסמים כידיעה
             k = hid(it.get("link", ""))
             cands.setdefault(k, {"id": k, "title": it.get("title"), "he": "", "source": it.get("src"), "link": it.get("link"),
                                  "date": d.get("date"), "tickers": []})
@@ -435,7 +437,7 @@ def main_news(items, cache, names, now, key, model, mode, log):
         log["main"] = "no candidates"
         return []
     news_dir = ROOT / "content/news"
-    existing, existing_urls = [], set()
+    existing, existing_urls, week_titles = [], set(), []
     for p in news_dir.glob("*.json"):
         try:
             n = json.loads(p.read_text(encoding="utf-8"))
@@ -444,6 +446,11 @@ def main_news(items, cache, names, now, key, model, mode, log):
         existing_urls.add(n.get("url", ""))
         if n.get("d") in recent or n.get("d") == (now - dt.timedelta(days=2)).strftime("%d.%m.%Y"):
             existing.append(n.get("title", ""))
+        try:
+            if (now.date() - dt.datetime.strptime(n.get("d", ""), "%d.%m.%Y").date()).days <= 7 and not n.get("hide"):
+                week_titles.append(n.get("title", ""))
+        except ValueError:
+            pass
     cands = {k: v for k, v in cands.items() if v["link"] not in existing_urls}
     # ריצה כל שעה: בלי מועמדים חדשים מאז הריצה הקודמת (מצב live) — אין קריאה למודל (עלות)
     sig = hashlib.sha1(("|".join(sorted(cands)) + "|" + mode).encode()).hexdigest()
@@ -478,6 +485,9 @@ def main_news(items, cache, names, now, key, model, mode, log):
         if not good or not clean_bad(txt) or not HEB.search(str(o.get("title", ""))) or not ts:
             log["errors"].append(f"main item rejected: {o.get('title', '')[:60]} {bad[:5]}")
             continue
+        if any(same_story(o["title"], w) for w in week_titles + [r["title"] for r in res]):
+            log["errors"].append(f"main item duplicate: {o.get('title', '')[:60]}")  # 16.12: אותו סיפור 4 ימים ברצף
+            continue
         k = int(now.strftime("%Y%m%d")) * 100 + 50 + i
         res.append({"cat": str(o.get("cat", ""))[:20], "d": now.strftime("%d.%m.%Y"),
                     "eff": {t: (o.get("eff") or {}).get(t, "±") for t in ts},
@@ -494,6 +504,21 @@ def main_news(items, cache, names, now, key, model, mode, log):
             taken.add(f"a{n['k']}")
             (news_dir / f"a{n['k']}.json").write_text(json.dumps(fix_signs_obj(n), ensure_ascii=False, indent=1), encoding="utf-8")
     return res
+
+
+def _cn():
+    import collect_news as cn
+    return cn
+
+
+def _words(t):
+    return {w for w in re.sub(r"[^\u0590-\u05ffA-Za-z0-9 ]", " ", str(t or "")).lower().split() if len(w) > 2}
+
+
+def same_story(a, b, thr=0.6):
+    """שתי כותרות עבריות על אותו סיפור: חפיפת מילים ≥ thr מהכותרת הקצרה."""
+    wa, wb = _words(a), _words(b)
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= thr
 
 
 def prune_old(now):

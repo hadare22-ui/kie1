@@ -17,5 +17,7 @@
  "title": "מורגן סטנלי: עלייה של כ-70% בהשקעות ההון של ספקי הענן",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbGJreVhuR0NHeUVRMGtHb1Y0dm1CSVF2dVBpREtucktlclotUWF5bEVvOEFDSjN3cWhhZTViNDdMOG9GZ0hyZEpidTRXS0RQdnlJQVFKS1FpYm93S2RtTDV1dEJjaXJWaW12MTdqd2luSlA3TGd5WEpGV3VuOW5uUWtVQmlUdnJKNnZnTXJCUVdxR2dEUXljZG1aS3o?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

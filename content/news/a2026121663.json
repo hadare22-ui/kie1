@@ -15,5 +15,7 @@
  "title": "מנכ\"ל אנבידיה הודה בקשרים נוספים עם נשים שאינן אמריקאיות",
  "tone": "neg",
  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBfSlp0YUtLcEwtem1OWDJaU2hQR1FzT0ZkRS00WnhfdFlScWxiNkVuM1hrTHhMNjhmV2lpenBPdTlnOUZIemlOZ1ZNSE1pa0FJUjBla2h4cjhJbEZuUGgzQ096Z1o0RVlE?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

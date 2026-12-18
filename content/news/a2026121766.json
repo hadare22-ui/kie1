@@ -17,5 +17,7 @@
  "title": "TSMC הטייוונית מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSTU3UFZxejZfeEJEanQwT2JfMmVjSnNHV005bU9FaWhrTlluZS1QSmU5YmQ2Q29pc2dPZDNSQVdLdHFyZTJPZ2E1ZjItTlgxWVpCZmFIdjJoRjlpendpeEJ1T212S19EaXd3Q2ZQSEtEWk8zWFQ1T0gyUmhDaXB0SkVfdzBaeFgzeGpuQg?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

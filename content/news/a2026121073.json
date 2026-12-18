@@ -19,5 +19,7 @@
  "title": "מניית מיקרון זינקה בכ-11% לאחר הודעה על רכישה חוזרת של מניות",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTVJiOFBUUGRDQTJvQlpBS0NtazNLczlQYlRGLXYwVFpzQWswbWUtVlJ0TnJsYzJsX2ptOXVyRkpXQWlCOTBkN2dybU1sSEhGcmtya1YzWDV1YkJiOWM1WHYtSC1fbW85ZGZFV1BJWmpSRDdabEVwbE0yb3FLZEl0cDZybkNqOFk2WERzZXRIc19ZcVVWRC1LTQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

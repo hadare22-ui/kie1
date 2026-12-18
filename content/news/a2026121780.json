@@ -17,5 +17,7 @@
  "title": "מניית CoreWeave זינקה היום בעקבות התאוששות מניות ה-AI",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeXNGZWtxNldmYWJzNm1uM292ejVUWUVVQUFQQk5ETktLOU5ZRFdCSE5qblRHUEhZTC15cEp2OWtvTU1oVDZMU0RnR1Y4ZHB6VURVVENVRWRhcUh5YVpIdUJDT2JUdlRKamN5dEFuME1LRGVnME55cTZJaVlHX09MUjJFUnFvbV9BWU54NzJQN0c4dU1wbExCMUJFT3EyeVU?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

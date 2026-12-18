@@ -17,5 +17,7 @@
  "title": "טראמפ: מיקרוסופט ואמזון יצטרפו להסכם הבינה המלאכותית של הבית הלבן",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JY3pLdEIzbUZyVzdLZlVUVFFPUVFLQndialpuVGNWUlFfa0ZURVktaWFtZTV4TmdNMHVFSkV6T3d4MWZ3ck0wcVZLME9zQk03bnhmcUozMDc4T3ZzZGFlUnduT3NMSlloU1lZeTFYLS0?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

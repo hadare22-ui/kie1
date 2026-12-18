@@ -15,5 +15,7 @@
  "title": "דיווח: אמזון במגעים לרכישת דקארט הישראלית בכ-7 מיליארד דולר",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LeE14ZTFaMUFqbG51aWNBek1OdnliN3ZhVUhBRGZubndPWE4xdERIa0NPaHlmYkRlMnhaMXVUbUhqRjZHMmlrX2Z0dGFiSzlOM2JmMGpFZ09tTUNSdnQ4dDdkR1hyWm9uNWQ0?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

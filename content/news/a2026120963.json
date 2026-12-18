@@ -19,5 +19,7 @@
  "title": "ארה״ב מאשימה מנכ״ל סיני שסייע למגהספיד להסיט שבבי אנבידיה לסין",
  "tone": "neg",
  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90RDY5VVBmaGNZTzF3ZWVQYmpIOE53OUNVdTZpU2FZSlMzYlFPdGt6MU5IVVhiTjRQWEJqc2c0c3l4RlVTcEdHUDBheExMb2c2bjRISzZVZkFnMDJKcWdDaHRuTERvS0RUWDlJUWI4alc?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

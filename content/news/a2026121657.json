@@ -19,5 +19,7 @@
  "title": "CoreWeave צפויה להיגרע ממדד נאסד״ק-100",
  "tone": "neg",
  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNekpkQ2NKbGdoc3NNTW5hZGtGc1VLY3dmTWgwXzc4T0hIUi1ESVlQQjRGM2FTdG0wSlV6c3BsTE1ZZ1A2SUp6MkI3dHlvaGdlZFNCOVBPakhWTmFpQ3NFNWpteUNWUjd1cW1SdkRjUzJwejVXcjVkbWYxLTR6eDJjTEJHM3Q0SE5WV1VJenVNSHN1Sm1GbEFpUXhQel9RdTZ1?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

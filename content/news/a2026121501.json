@@ -17,5 +17,7 @@
  "title": "המשקיע המרכזי הראשון של אנתרופיק קורא להשהיית אימון מודלי AI",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdkpUZzN2UWoyQ0FUUk0wSVlOS3QyQlZya19sbU9YbW5vUzNjVk5PZ3hDYXphQnFOYnFPWjQyVDAwZmZGRjNvalJDcWY4bUNJWmN2QmVwRXBNS2xWTDMtbWNoTmI5N1hYUjZubUx3ZDd3WGUzaDI5WUNTYVNJTEZES1RtREtzMUxHM1MzRGdsTFd6amdtb0tRQUxCd1pHM09ZeVNfb2tHY2pKOUpBeFE?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }
