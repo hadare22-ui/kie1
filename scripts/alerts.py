@@ -36,6 +36,9 @@ def d(s):
     return dt.datetime.strptime(s, "%d.%m.%Y").date()
 
 
+ISSUES = False  # פתיחת issue (= מייל וטלפון) כבויה
+
+
 def main():
     now = dt.datetime.now(IL)
     today = now.date()
@@ -114,7 +117,8 @@ def main():
     for a in found:
         print(" -", a["text"])
 
-    if first or not found or not os.environ.get("GH_TOKEN"):
+    # בלי התראות במייל (המשתמש, 18.12): ההתראות נשמרות ב-data/alerts.json ומוצגות באתר בלבד; לא נפתח issue
+    if first or not found or not os.environ.get("GH_TOKEN") or not ISSUES:
         return 0
     body = "\n".join(f"- {a['text']}" + (f" — [לדיווח]({a['link']})" if a["link"] else "") for a in found)
     body += "\n\nהאתר: https://kie1.pages.dev" + (f"\n\n{MENTION}" if MENTION else "")
