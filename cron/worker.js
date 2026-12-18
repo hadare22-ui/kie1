@@ -55,13 +55,11 @@ export default {
     await dispatch(env, `${slot.hhmm} ${slot.why}`);
   },
   // בדיקת חיים: GET מחזיר את השעה בישראל, המועדים ותוצאת ההפעלה האחרונה.
-  // /test — מפעיל עכשיו את איסוף החדשות (פעולה לא מזיקה) ומחזיר את קוד התשובה של GitHub, כדי לראות שגיאות.
+  // /test — רק בדיקה שהטוקן מוגדר; לא מפעיל ריצה (16.12: כתובת פתוחה הפעילה ריצת חדשות בתשלום לכל מי שמצא אותה).
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/test') {
-      let res;
-      try { res = await dispatch(env, 'manual test', 'news.yml'); } catch (e) { res = { error: String(e) }; }
-      res.token_present = Boolean(env.GH_TOKEN);
+      const res = { token_present: Boolean(env.GH_TOKEN) };
       return new Response(JSON.stringify(res, null, 1), { headers: { 'content-type': 'application/json; charset=utf-8' } });
     }
     const now = israelNow(new Date());
