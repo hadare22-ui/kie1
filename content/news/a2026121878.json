@@ -1,0 +1,25 @@
+{
+ "cat": "תוכנה",
+ "d": "18.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "MSFT": "±",
+  "AMZN": "±",
+  "ANT": "-"
+ },
+ "impact": "אלפבית בתיק מושפעת מהמהלך, והתחרות על מחיר עשויה להשפיע גם על מיקרוסופט, אמזון ו-Anthropic.",
+ "k": 2026121878,
+ "macro": "מלחמת המחירים בין מודלי ה-AI עשויה לשנות את כלכלת התחום ואת מודלי ההכנסה של הספקים.",
+ "src": "Yahoo Finance",
+ "sum": "גוגל הציגה מודל Gemini חדש שמציג מהירות ומחיר נמוכים יותר. במקביל, הכותרות מצביעות על מעבר של מירוץ ה-AI לתחרות מחירים.",
+ "t": [
+  "GOOG",
+  "MSFT",
+  "AMZN",
+  "ANT"
+ ],
+ "title": "גוגל משיקה מודל Gemini מהיר וזול יותר, בזמן שמירוץ ה-AI עובר למחיר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWHdJQWUxN0E1ekc5VU05cFg0Ums0TjIzVWItVXNIQWVUa2FENnd1bXRRZ0JmQngxMFJuc3h3N3VvZHBuRmpIQkZ5S1JVSmhTaGhBajlKNXc1MVd0ZFg5dmM5OFdNVGNCRkRZR3p5dnVvT3NZamt0SGxBdmp4enJncDlKNFd2VldRRFp5UzhyYldGT0h5cDZZSkMtbTN0Zk9MQmY4YU9lVlRTZW5TeTVOSmlkQS1CeXYtZlVBenVQODFXcVhYbFZ1ekFGZ2laVXFLak9N?oc=5",
+ "auto": true
+}
