@@ -17,5 +17,7 @@
  "title": "CoreWeave גייסה 4.3 מיליארד דולר בהלוואה בדירוג השקעה",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOF82OWpWUFVzWmFnUllkVjVnWlFUNHhkajBNeXQxb0ZtVHdnU05fWWJOMzd2d3pPazJ4ZmVkOW5CS0wtYjVsQ1B5Y1BfdWU2bkFybGZRYThNbFZYOGxzUG1fR3Axb1AtSTlydFRlOUJ5Vmlsa0VUYkZ3RHdLc0ZhSTRZSkNPdUhaT2hxSm0zN2NNMXc5U0Q4?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

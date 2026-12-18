@@ -19,5 +19,7 @@
  "title": "מדוע מניית מיקרון ירדה היום ומהן ההשלכות על מניות הזיכרון",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45YWdNcHNVQklpYmZJNFY1OW1sNnZDMlJNM3JBWTZoM3c3RXpKaXNxd25STlh5Qzc5cHNKdjFJd25oVG0zd19ZaUlRa1VUTzJnVGVGT3UxR0VkRWFoSFNUSU5MaXFwYnVGd2U2MHRBaG1YQVByd1NJ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

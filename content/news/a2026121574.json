@@ -17,5 +17,7 @@
  "title": "עליבאבא, טנסנט וביטדאנס מבקשות עסקאות זיכרון עם אס-קיי הייניקס עד 2035",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWnZicHZHbjkzT1pxQVB6VS1WZjRydm4yeTF0bDRYOXFOYlZUYnRoZDdsdjVNZzc3cU5mcWFhS0ZaZkJCMkxIV1VSRXhzM2VVNHIwNHVWX0NHV2NNVHVxODBQMUJSdjNDUm5HcEJHRmdfSDZZdm9paGFqZTd4cXNUUnUtRzI0OHJ4Wl85bFJ0bWVWLUJpLU4xTjVwSTU1eGlUVkZrYmdtYTV3VVJNTWJZbjg4elc3alZJdEstZ3M2MWM0MmVnckg4bE1YaW4wRy1mXzFHZ3NmNEhlTkFhTU5MMm9zbw?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

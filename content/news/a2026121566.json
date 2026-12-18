@@ -17,5 +17,7 @@
  "title": "ברד סמית מציע להעביר מחשוב AI מתקדם ל״מעבדה לאומית״",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdlM5RnBHYjBycmVIbkhkbVBSZDBGeDNsV3Z3c2NsczJDSkJpVzhSXzV5U0tFVFE3WllfTzJ6WTBhNnUzZFBWTWRfenpydDJoUUhyb2toNmViMjItUUZrTXl0RFZfd1d6bTZtZ1B1SXpUOFZoZ2lpc1FqN2RvWG5vMjF2MjJrQzdfSHphUzBqWQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }
