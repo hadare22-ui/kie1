@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "MRVL": "-",
+  "AVGO": "±",
+  "QCOM": "±",
+  "TSM": "±"
+ },
+ "impact": "מרוול עצמה מושפעת מעדכון היעד, ומכפילי השבבים משפיעים גם על ברודקום, קוואלקום וTSM.",
+ "k": 2026121859,
+ "macro": "עדכון מכפילי הסקטור משקף שינוי בתפיסת השוק לגבי רווחיות ומחירי מניות שבבי הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסטים הפחיתו את שווי ההוגן של מרוול בעקבות עדכון מכפילי הסקטור. המניה נסגרה ב-176.69 דולר בעלייה של 11.02% ביום הקודם.",
+ "t": [
+  "MRVL",
+  "AVGO",
+  "QCOM",
+  "TSM"
+ ],
+ "title": "מניית מרוול טכנולוג׳י (MRVL) רואה הפחתה בהערכת השווי ההוגנת, כשאנליסטים מעדכנים את מכפילי הסקטור",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRUI0UkptOXJMUGpMc003Vlo3TVVhMDRyUFI4RWZsYUg2ODc1a2ZIVTBEakxRdDlObkVCOHJ1V2psYkJPd0d0NWlDVkh0UkJxVGF6QlZjMGtzQ0FxTUtCbFNFTWtranc1YWVlR3NnbHBwak4zRTZQUTg3RGFZYm5ZNDJVSjFUXzVvZEg0RFRva1FMeVVIaUNLR29yQTdWRE54?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "18.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "SKHY": "-"
+ },
+ "impact": "מיקרון מושפעת ישירות, והירידה משפיעה גם על סאנדיסק וSK Hynix שנחשבות לחברות זיכרון דומות בתיק.",
+ "k": 2026121857,
+ "macro": "הפער בין הדוחות החזקים לתגובת השוק מעיד על ציפיות גבוהות מאוד מתחום הזיכרון והבינה המלאכותית.",
+ "src": "Investing.com",
+ "sum": "מיקרון דיווחה על רבעון שיא ותחזית חזקה, אך המניה ירדה במסחר המאוחר. המניה נסגרה ב-859.81 דולר בעלייה של 7.24% ביום הקודם.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "מניית מיקרון טכנולוג׳י צונחת 5% למרות רבעון שיא ותחזית פיננסית חזקה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6ZjAyOHNIcFltN3V6SUpQS1RJN1dNVmpuNUFuQ3NfaWdjbm12Qk40Y3dvUmJPLTVMZkZmd05tenlfSVNSQXR1RzNLWE1meXAwYzJxWlE5bW8waDJndnpqVTRBakZ0NmtVUVB3MUJqdDM?oc=5",
+ "auto": true
+}
