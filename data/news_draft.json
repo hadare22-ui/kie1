@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-18T15:11+02:00",
+  "generated": "2026-12-18T18:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2712,
+    "input_tokens": 3004,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3589,
+    "output_tokens": 3748,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 557,
+    "input_tokens": 2850,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 200,
+    "output_tokens": 4186,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23998,
+    "input_tokens": 2914,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2360,
+    "output_tokens": 4187,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3771,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 905,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 910,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24424,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2449,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,13 +101,13 @@
    }
   ],
   "errors": [
-   "main item duplicate: מיקרון עקפה את התחזיות ברבעון הראשון; המניה נופלת במסחר המאו",
-   "main item duplicate: איך משקיעים מגיבים לשותפות השבבים של אפל בהיקף 8.5 מיליארד ד",
+   "main item duplicate: מיקרון עקפה את התחזיות ברבעון הראשון, המניה צנחה במסחר המאוח",
+   "main item duplicate: הוואווי שואפת לחוות מעל 2 מיליון שבבי AI ב-2027",
    "main item duplicate: FERC מאשרת את צינור הגז לפרויקט ג'ופיטר של אורקל"
   ],
-  "rejected": 0,
-  "items_collected": 500,
-  "items": 423,
+  "rejected": 2,
+  "items_collected": 510,
+  "items": 428,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -67,7 +115,7 @@
    "DSCT": 1,
    "MZTF": 5,
    "FIBI": 3,
-   "HARL": 3,
+   "HARL": 2,
    "PHOE": 1,
    "CLIS": 2,
    "MGDL": 6,
@@ -82,7 +130,7 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -95,63 +143,69 @@
    "cat": "שבבים",
    "d": "18.12.2026",
    "eff": {
-    "NVDA": "-",
-    "TSM": "-",
-    "AVGO": "-"
+    "QCOM": "-",
+    "MU": "+"
    },
-   "impact": "אנבידיה (NVDA) נמצאת בירידה ישירה, וספקי השבבים והמוליכים הקשורים למגזר עלולים להיות מושפעים מאותה מגמה.",
-   "k": 2026121870,
-   "macro": "מגמת מכירות במניות השבבים במסחר הלילי מעידה על רגישות השוק לחדשות ולתנודות מגזריות.",
-   "src": "ביזפורטל",
-   "sum": "מניות השבבים נסחרו בירידות במסחר הלילי, כאשר אנבידיה ירדה בכ-3%. הכותרות אינן מפרטות את הגורם המדויק לירידה.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "AVGO"
-   ],
-   "title": "הירידות בשבבים מתרחבות במסחר הלילי, אנבידיה מאבדת 3%",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LYy1kbGVtSmFhOUUzcGFxVWx2dy1iTE9XbXhia3d5Y1JYUmxENWJmamlBMldTY0dGQVhuTko0Rm9BSWgyeUlDVkxsWGxoOVdUdTZPd3RfRDU0M2NfTF9HQ01EUlRfdzNJRTNGcEY5ay0?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "18.12.2026",
-   "eff": {
-    "MSFT": "+"
-   },
-   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הידיעה, וההמלצה הבולטת של הבנק משפיעה על תפיסת השוק לגבי המניה.",
-   "k": 2026121871,
-   "macro": "אנליסטים ממשיכים לבחון את מסלול ההשקעות בבינה מלאכותית ואת השפעתן על רווחיות חברות הענן הגדולות.",
+   "impact": "קוואלקום (QCOM) נחשבת למפסידה פוטנציאלית, בעוד מיקרון (MU) נהנית מהעסקה.",
+   "k": 2026121873,
+   "macro": "הענף הסלולרי נמצא בתנועה של שינוי ספקים ושל ירידה בביקוש לסמארטפונים.",
    "src": "TIKR.com",
-   "sum": "מורגן סטנלי בוחרת במיקרוסופט ל-2027 ורואה פוטנציאל עלייה של כ-48% במניה. מיקרוסופט עלתה ב-4% במסחר האחרון לפי הנתונים.",
+   "sum": "דיווחים מציינים שאפל מתקשרת בעסקת שבבים בשווי 8.5 מיליארד דולר עם מיקרון, כשאפל מפתחת מודמי 5G משלה. במקביל קוואלקום מאשרת קיצוצים בתעסוקה על רקע ירידה בביקוש לשבבים לסמארטפונים.",
    "t": [
-    "MSFT"
+    "QCOM",
+    "MU"
    ],
-   "title": "פוטנציאל עלייה של 48% למיקרוסופט? מורגן סטנלי סבורה כך",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaGYzWExRc21fTTdmbHZuNGVhTjBVS0FiRlZUSVNOS2FhMkJJdW85akk4ZkZ5QjVNMTU1V056WjhZVWVWX19IWXJxaTlUSjNYaElwdG0zb2RmbXRCWjFxVkJDYVpfVTFlZExfUjFSTjRvTTU1SUVrdDgzYlNwTWdoY19SUmJ5WVFPdFJGYVBzTTRUblc3R1RHN1VqM3FQT2JXV2Nj?oc=5",
+   "title": "עסקת השבבים של אפל בשווי 8.5 מיליארד דולר עם מיקרון מכתיבה את מסלול קוואלקום",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ21Rb2RkUXhreDhLbzYwdkxtTFVVNWs2VE9BSHQ4Q1gwSmxzOWhwOTBXMlFQbERFck5ZY0plQzhYd1J5ZVlLWnl3RVJVRzNTakRWVU5pRnNLZjBaM0VjZUVxaFBTWTRLckVmTUY3djBpQk1SNjUtZkhVUl84QXoyaWlsVlFzTUdNajFKSUJpNnJ1dFdFV2VmQTUxV3RhQVR0cHRiSEdtMVNjU0VVczNYNg?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "ענן",
    "d": "18.12.2026",
    "eff": {
     "AMZN": "+",
-    "CRWV": "-"
+    "MSFT": "±"
    },
-   "impact": "אמזון (AMZN) נהנית מהחשיפה לאנתרופיק, וקורוויב (CRWV) צפויה לצאת ממדד נאסד\"ק-100, מהלך שעלול להשפיע על ביקוש המניה.",
-   "k": 2026121872,
-   "macro": "שווי החברות הפרטיות בתחום ה-AI מתרחב מהר, ושאלת ההשקעה ביישומי הבינה המלאכותית נותרת פתוחה.",
+   "impact": "אמזון (AMZN) נהנית ישירות מהתחזית, ומיקרוסופט (MSFT) נמצאת בתחרות ישירה מולה בשוק הענן.",
+   "k": 2026121874,
+   "macro": "ביקוש לתשתיות ענן ולבינה מלאכותית ממשיך להיות המנוע המרכזי של צמיחה בתחום התוכנה והענן.",
    "src": "Yahoo Finance",
-   "sum": "שווי החברה הפרטית Anthropic מגיע לרמה שמעבירה אותה לפני רוב החברות במדד S&P 500, והיא נמצאת בשיחות לגיוס מימון ולהצטרפות למדד נאסד\"ק-100. קורוויב צפויה לצאת מהמדד.",
+   "sum": "אנדי ג'סי, מנכ״ל אמזון, אמר ש-AWS צפויה לצמוח בכ-40% שנה על שנה ב-2027 וב-2028. ג'סי הוסיף שהענן עשוי להגיע להכנסות שנתיות של מעל טריליון דולר.",
    "t": [
     "AMZN",
-    "CRWV"
+    "MSFT"
    ],
-   "title": "Anthropic כבר שווה יותר מכל החברות ב-S&P 500 למעט 7",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV2xWcmNUb1h6UW5kVXlMbmkwd2ZJY0hXVDZxOVhYckVUbEJuV3d5V200bzJvbEZpT1lEMWpSay02Y0w4SEJUSTJZSmpWZDhRNUJBRG9ZOEhXaVBVeGZmaGNCLTYxUXY5NHFyUXNGNV9tVE5QT0pDN1Z3MEw1bVFFa3ZFMTZLUG11X0xZUkE3cGlpX1o4WFNaaklXMA?oc=5",
+   "title": "מנכ״ל אמזון: AWS תצמח ב-40% שנה על שנה ב-2027 וב-2028",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWmJDZktPS2hJMGhMaXZJaldfN1hmSk9pclBIeS1KWTlVNVdHNndqOWI1N2JMSDI3TWdFS1ZZYjJHWjEzeTYxdzl2RmI0NFVxUVRWMzFrNEhBd3VST09TSG1SNTNJUFRxZm11WVhLQktIcWlNQV96QkFjYk9TMW5KUE16SFJ5TDdNdmpwNUxB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "18.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "אנבידיה (NVDA) במרכז, וההשפעה נוגעת גם לברודקום (AVGO), טי-אס-אם-סי (TSM), קורוויב (CRWV) ונביוס (NBIS) שמושפעות ממצב רוח ה-AI.",
+   "k": 2026121875,
+   "macro": "שוק ה-AI נע בין אופוריה לחשש מסוגיות של מימון, תחרות וכללי יצוא לסין.",
+   "src": "Reuters",
+   "sum": "סקירה של רויטרס מתארת את התנודתיות הגדולה של אנבידיה במהלך 2026, שכללה מעבר מאופוריה לחרדה ודחיפה לשינויים בשוק השבבים. הדיווח מציג את השינוי במצב הרוח של המשקיעים לאורך השנה.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "הטלטלות של אנבידיה ב-2026: מאופוריית ה-AI לחרדה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
    "auto": true
   }
  ]
