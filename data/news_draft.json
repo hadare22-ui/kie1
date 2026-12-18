@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-18T14:24+02:00",
+  "generated": "2026-12-18T15:11+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2971,
+    "input_tokens": 2712,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3973,
+    "output_tokens": 3589,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2974,
+    "input_tokens": 557,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3810,
+    "output_tokens": 200,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2841,
+    "input_tokens": 23998,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3649,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24555,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2258,
+    "output_tokens": 2360,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,12 +53,13 @@
    }
   ],
   "errors": [
-   "main item duplicate: Anthropic מצטרפת למדד נאסד״ק-100; קורוויב צפויה לצאת ממנו",
-   "main item duplicate: OpenAI \"חייבת כ-750 מיליארד דולר\" בחוזי מחשוב, לפי קארה סווי"
+   "main item duplicate: מיקרון עקפה את התחזיות ברבעון הראשון; המניה נופלת במסחר המאו",
+   "main item duplicate: איך משקיעים מגיבים לשותפות השבבים של אפל בהיקף 8.5 מיליארד ד",
+   "main item duplicate: FERC מאשרת את צינור הגז לפרויקט ג'ופיטר של אורקל"
   ],
   "rejected": 0,
-  "items_collected": 498,
-  "items": 422,
+  "items_collected": 500,
+  "items": 423,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -97,111 +82,76 @@
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
-   "d": "18.12.2026",
-   "eff": {
-    "MU": "±",
-    "SNDK": "±",
-    "SKHY": "±"
-   },
-   "impact": "מיקרון (MU) עצמה, וגם סאנדיסק (SNDK) ואס-קיי הייניקס (SKHY) כחלק מסקטור הזיכרון.",
-   "k": 2026121866,
-   "macro": "הביקוש לזיכרון לשבבי AI נותר חזק, אך השוק מתמחר את הסיכון לעודף היצע בהמשך.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון דיווחה על תוצאות שעקפו את התחזיות, אך ההנהלה לא ראתה מתי ההיצע ישיג את הביקוש, והמניה נפלה במסחר המאוחר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "מיקרון עקפה את התחזיות ברבעון הראשון; המניה נופלת במסחר המאוחר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTXZHc19FZ29MQWp4NmVmd08xTXJCeEM4emMxY3VYeUpIZGduYzVfcDlhQUx6eXl3U01pSUVpbTZ5dWxWcUF5X0lhYmt1WGxDOUlxVjlLTktORllvdVVvTjFzd3ctaGxOaTVFOHlhc0VTcUhmcUtBaVp0bTJLRVJRT3BHSXpWTW1IcUxNakstN1BDUWpXTkZWMA?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "18.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "-",
     "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
+    "AVGO": "-"
    },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), טי-אס-אם-סי (TSM) וספקי שבבים נוספים בתיק, שפעילותם מושפעת מבקרות היצוא לסין.",
-   "k": 2026121867,
-   "macro": "מתיחות הרגולציה סביב יצוא טכנולוגיה לסין נמשכת ומעמידה את סקטור השבבים בסיכון פוליטי.",
-   "src": "Reuters",
-   "sum": "שר המסחר האמריקאי הווארד לוטניק אמר שדרישה למעקב אחר שבבים נמצאת בהכנה, במסגרת הבקרות על יצוא שבבי AI.",
+   "impact": "אנבידיה (NVDA) נמצאת בירידה ישירה, וספקי השבבים והמוליכים הקשורים למגזר עלולים להיות מושפעים מאותה מגמה.",
+   "k": 2026121870,
+   "macro": "מגמת מכירות במניות השבבים במסחר הלילי מעידה על רגישות השוק לחדשות ולתנודות מגזריות.",
+   "src": "ביזפורטל",
+   "sum": "מניות השבבים נסחרו בירידות במסחר הלילי, כאשר אנבידיה ירדה בכ-3%. הכותרות אינן מפרטות את הגורם המדויק לירידה.",
    "t": [
     "NVDA",
-    "AVGO",
     "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
+    "AVGO"
    ],
-   "title": "לוטניק: דרישה למעקב אחר שבבים נמצאת בהכנה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDRWbzlVUUcwaU5vcUNYZUFqQUwyampnZ2VCckxpLUNxOFlMem5odVVyVjJSQ3dlWXJBSnUtbEtBTmxLeDZLcFgtZDBRLXlSNVVXakNVdEx1aF9xWGdPemxoWEZrbTZqbjR0U1I5UXRRdXpoeVNiUi1JTEhFM2tJVEhyeXFNWXE3Wi1Db0t2MA?oc=5",
+   "title": "הירידות בשבבים מתרחבות במסחר הלילי, אנבידיה מאבדת 3%",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LYy1kbGVtSmFhOUUzcGFxVWx2dy1iTE9XbXhia3d5Y1JYUmxENWJmamlBMldTY0dGQVhuTko0Rm9BSWgyeUlDVkxsWGxoOVdUdTZPd3RfRDU0M2NfTF9HQ01EUlRfdzNJRTNGcEY5ay0?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "תוכנה",
    "d": "18.12.2026",
    "eff": {
-    "SKHY": "±",
-    "NVDA": "-",
-    "MU": "±"
+    "MSFT": "+"
    },
-   "impact": "אס-קיי הייניקס (SKHY) וספקי הזיכרון בתיק, שעשויים להיות חלק מהפתרון למחסור, וגם אנבידיה שמתחרה בשוק הסיני.",
-   "k": 2026121868,
-   "macro": "התחרות הסינית בשבבי AI מתחזקת, והצרות בשרשרת הזיכרון נשארות גורם מרכזי בסקטור.",
-   "src": "Reuters",
-   "sum": "לפי מקורות שדיווחו לרויטרס, הוואווי מתכננת לחוות מעל 2 מיליון שבבי AI ב-2027, אך מחסור בזיכרון עלול לעכב את היעד.",
-   "t": [
-    "SKHY",
-    "NVDA",
-    "MU"
-   ],
-   "title": "Huawei שואפת לחוות מעל 2 מיליון שבבי AI ב-2027; מחסור בזיכרון מאיים על היעד",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTWN3cXYxRFlmMnFaQ3JQRWRqYldjbEZJdjdGUi1pOGpxai1qMmQ2Mngya3JVbG4wY25JVnl5ZFlxYkRvRjVJeWtJSW96MGktX1RFRUhSbkdoLXR6TW9TOENiMXlnWHlONUVYZXFwQUhTWl9HZXBibEZhbm1ZM1dCdF82VC1GQVdMUGdUQ3NNRkhOb3lHNlplZjRfRmlkbk1td0tNUlBwUkdjTzBfb1V3bE5BQmVSSkI3S2hGSHQ5VQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "18.12.2026",
-   "eff": {
-    "CEG": "+",
-    "BE": "+"
-   },
-   "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) בתחום האנרגיה לחוות הנתונים.",
-   "k": 2026121869,
-   "macro": "אספקת האנרגיה נותרת צוואר בקבוק מרכזי להרחבת תשתיות הבינה המלאכותית בארה״ב.",
+   "impact": "מיקרוסופט (MSFT) נמצאת במרכז הידיעה, וההמלצה הבולטת של הבנק משפיעה על תפיסת השוק לגבי המניה.",
+   "k": 2026121871,
+   "macro": "אנליסטים ממשיכים לבחון את מסלול ההשקעות בבינה מלאכותית ואת השפעתן על רווחיות חברות הענן הגדולות.",
    "src": "TIKR.com",
-   "sum": "רשות הרגולציה FERC אישרה צינור גז שיספק אנרגיה לפרויקט ג'ופיטר של אורקל, מה שמסיר עיכוב אחד מבניית תשתית ה-AI.",
+   "sum": "מורגן סטנלי בוחרת במיקרוסופט ל-2027 ורואה פוטנציאל עלייה של כ-48% במניה. מיקרוסופט עלתה ב-4% במסחר האחרון לפי הנתונים.",
    "t": [
-    "CEG",
-    "BE"
+    "MSFT"
    ],
-   "title": "FERC מאשרת את צינור הגז לפרויקט ג'ופיטר של אורקל",
+   "title": "פוטנציאל עלייה של 48% למיקרוסופט? מורגן סטנלי סבורה כך",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPa2tTRVZLazBmQXRua2hlYkVOLW4yTmpKNnpUUExWRktPMGExSEw3SHQzcEJqTWd2MjBrai1MOGc5LWdPZzlxMUR5VGx5LUlLekkxek8xZ1FwTUN1c2l4WGhjcGNMSTVMVDAyblJfSDZHQTFmNURzUHhHOFZfaC04eEVyU0pQM0c2SWFvbWRKUHA5QnhtUW5PTmh3b0pJRE5IRWJBcl9iYnRHRnVNSHliR3RrMzFnUkVGS2w4SFpkeWpsUHRSamw5WHlKZ2pISWNxdTZfT0VvalU4WFFNai1YR2VOcEJNajk1Q1NQakxJUzNBN3RySGFfTnNR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaGYzWExRc21fTTdmbHZuNGVhTjBVS0FiRlZUSVNOS2FhMkJJdW85akk4ZkZ5QjVNMTU1V056WjhZVWVWX19IWXJxaTlUSjNYaElwdG0zb2RmbXRCWjFxVkJDYVpfVTFlZExfUjFSTjRvTTU1SUVrdDgzYlNwTWdoY19SUmJ5WVFPdFJGYVBzTTRUblc3R1RHN1VqM3FQT2JXV2Nj?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "18.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "CRWV": "-"
+   },
+   "impact": "אמזון (AMZN) נהנית מהחשיפה לאנתרופיק, וקורוויב (CRWV) צפויה לצאת ממדד נאסד\"ק-100, מהלך שעלול להשפיע על ביקוש המניה.",
+   "k": 2026121872,
+   "macro": "שווי החברות הפרטיות בתחום ה-AI מתרחב מהר, ושאלת ההשקעה ביישומי הבינה המלאכותית נותרת פתוחה.",
+   "src": "Yahoo Finance",
+   "sum": "שווי החברה הפרטית Anthropic מגיע לרמה שמעבירה אותה לפני רוב החברות במדד S&P 500, והיא נמצאת בשיחות לגיוס מימון ולהצטרפות למדד נאסד\"ק-100. קורוויב צפויה לצאת מהמדד.",
+   "t": [
+    "AMZN",
+    "CRWV"
+   ],
+   "title": "Anthropic כבר שווה יותר מכל החברות ב-S&P 500 למעט 7",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV2xWcmNUb1h6UW5kVXlMbmkwd2ZJY0hXVDZxOVhYckVUbEJuV3d5V200bzJvbEZpT1lEMWpSay02Y0w4SEJUSTJZSmpWZDhRNUJBRG9ZOEhXaVBVeGZmaGNCLTYxUXY5NHFyUXNGNV9tVE5QT0pDN1Z3MEw1bVFFa3ZFMTZLUG11X0xZUkE3cGlpX1o4WFNaaklXMA?oc=5",
    "auto": true
   }
  ]
