@@ -25,6 +25,9 @@ def tag(block, name):
     return m.group(1) if m else ""
 
 
+PARSE_V = 2  # גרסת הפרסור: דוח שנשמר בגרסה ישנה מעובד מחדש (2: תבניות ROBINHOOD MARKETS / AMAZON.COM וערכים באלפים, 17.12)
+
+
 def parse_infotable(xml, patterns):
     """מחזיר {ticker: {shares, value}} — רק מניות רגילות (בלי put/call)."""
     out = {}
@@ -143,7 +146,7 @@ def main():
             if not fl:
                 raise ValueError("אין דוח 13F-HR")
             old = prev_funds.get(cik)
-            if old and old.get("acc") == fl[0]["acc"]:
+            if old and old.get("acc") == fl[0]["acc"] and old.get("pv") == PARSE_V:
                 funds.append(old)  # אין דוח חדש — בלי בקשות נוספות
                 continue
             cur = parse_infotable(infotable_xml(fl[0]["cik"], fl[0]["acc"]), pats)
@@ -162,7 +165,7 @@ def main():
                         "change_pct": ch, "status": st}
             funds.append({"he": f["he"], "who": f.get("who", ""), "cik": cik, "filer_cik": fl[0]["cik"], "acc": fl[0]["acc"],
                           "period": fl[0]["period"], "quarter": quarter_he(fl[0]["period"]), "filed": fl[0]["filed"],
-                          "holdings": h})
+                          "holdings": h, "pv": PARSE_V})
         except Exception as e:  # noqa: BLE001
             errors.append(f"{f['he']}: {e}")
             if cik in prev_funds:

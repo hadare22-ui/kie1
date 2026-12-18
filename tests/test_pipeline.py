@@ -3902,6 +3902,9 @@ class MarketSessionTest(unittest.TestCase):
         self.assertEqual(self.ms.check_text("בתשואה לשנה, מניות הבנקים עלו ב-18% עד 27%.", pre), [])
         self.assertEqual(self.ms.check_text(bad, self.U(2026, 12, 13, 7, 25), ["קורוויב"]), [])  # ראשון
         self.assertTrue(self.ms.check_text("אנבידיה ו-VIX ירדו בחדות.", pre, ["אנבידיה"]))
+        # 18.12: נעילה מפורשת, והמשפט הבא באותה פסקה יורש את ההקשר; פסקה חדשה בלי הקשר — עדיין נבדקת
+        self.assertEqual(self.ms.check_text("השוק ננעל בזינוק חד בעקבות מניות השבבים. מניות בתיק כמו אנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]), [])
+        self.assertTrue(self.ms.check_text("השוק ננעל בזינוק חד.\nאנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]))
         self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
         self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
 
