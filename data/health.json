@@ -1,25 +1,23 @@
 {
- "generated": "2026-12-17T23:42+02:00",
+ "generated": "2026-12-18T08:48+02:00",
  "ok": false,
  "critical": [
-  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מדד הפחד VIX ירד בחדות, אך נשאר גבוה ביחס לשנה.\"], \"usage\": {\"input_tokens\": 17366, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation\": {\"ephemeral_5m_input_tokens\""
+  "התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): השוק ננעל בזינוק חד בעקבות מניות השבבים והתשתיות לבינה מלאכו\", \"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מניות בתיק עם תנודתיות גבוהה, כמו אנבי"
  ],
  "minor": [
   "10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "רגולציה: 18 פריטים בלי הסבר בעברית",
-  "מאקרו ישראל: gdp_q: נשאר הערך מ-רבעון 3 2026 (ValueError: פחות משני רבעונים)",
-  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (11), regions (13)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (156 ימים>120)"
+  "עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.north-korea.market: [\"הערה על הנתונים עצמם ('שסופק') — אסור באתר; כתוב רק על השוק\"]",
+  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (12), regions (14)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (157 ימים>120)"
  ],
  "issues": [
-  "חשוב: התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מדד הפחד VIX ירד בחדות, אך נשאר גבוה ביחס לשנה.\"], \"usage\": {\"input_tokens\": 17366, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation\": {\"ephemeral_5m_input_tokens\"",
+  "חשוב: התדריך האחרון נוצר מתבנית: [{\"errors\": [\"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): השוק ננעל בזינוק חד בעקבות מניות השבבים והתשתיות לבינה מלאכו\", \"מילה על השוק: תנועת מניה אמריקאית בלי ציון \\\"במסחר המוקדם\\\" או הסשן (המסחר הרגיל טרם נפתח): מניות בתיק עם תנודתיות גבוהה, כמו אנבי",
   "משני: 10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "משני: 10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "משני: רגולציה: 18 פריטים בלי הסבר בעברית",
-  "משני: מאקרו ישראל: gdp_q: נשאר הערך מ-רבעון 3 2026 (ValueError: פחות משני רבעונים)",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (11), regions (13)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (156 ימים>120)"
+  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.north-korea.market: [\"הערה על הנתונים עצמם ('שסופק') — אסור באתר; כתוב רק על השוק\"]",
+  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (12), regions (14)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (157 ימים>120)"
  ],
  "info": {
   "age_h_stocks": 0.2,
@@ -27,8 +25,8 @@
   "age_h_fx": 0.2,
   "age_h_rates": 0.2,
   "age_h_research": 0.2,
-  "age_h_company_news": 0.0,
-  "age_h_hotnews": 1.3,
+  "age_h_company_news": 0.1,
+  "age_h_hotnews": 10.4,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
@@ -54,20 +52,20 @@
   },
   "news_pending": 1,
   "news_pending_old": 1,
-  "news_items": 418,
+  "news_items": 422,
   "news_main": 6,
   "news_rejected": 1,
   "brief_source": "template",
-  "content_bonds_days": 0,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
   "content_events_days": 0,
-  "content_houses_days": 4,
-  "content_ilmarket_days": 11,
-  "content_macro_days": 6,
-  "content_outlook_days": 7,
-  "content_regions_days": 13,
-  "content_reports_days": 0,
-  "content_scen_days": 4,
+  "content_houses_days": 5,
+  "content_ilmarket_days": 12,
+  "content_macro_days": 7,
+  "content_outlook_days": 8,
+  "content_regions_days": 14,
+  "content_reports_days": 1,
+  "content_scen_days": 5,
   "content_sectors_days": 0
  },
  "freshness": {
@@ -85,7 +83,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 156,
+    "age_days": 157,
     "max_days": 120
    }
   ],

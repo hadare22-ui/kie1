@@ -1,0 +1,21 @@
+{
+ "cat": "AI מימון",
+ "d": "18.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "ANT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואנתרופיק (ANT) מושפעות מהחשש לגבי יכולת OpenAI לעמוד בהתחייבויותיה, וחשיפה דרך אורקל משפיעה על תיק ה-AI.",
+ "k": 2026121853,
+ "macro": "חשש מימון בתשתית ה-AI מגביר את הזהירות של וול סטריט כלפי חוב ופרויקטים גדולים בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "לפי קארה סוישר, OpenAI חייבת כ-750 מיליארד דולר בחוזי מחשוב, ומחזיקי אורקל נמצאים בתור הראשון לתשלומים. הדיווח מעורר שאלות על יציבות המימון של עולם ה-AI.",
+ "t": [
+  "MSFT",
+  "ANT"
+ ],
+ "title": "קארה סוישר: OpenAI חייבת כ-750 מיליארד דולר בחוזי מחשוב; מחזיקי אורקל בעדיפות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMWRZRWMxSnh0YzFVSXowWTE1dmpyTVZaV29rTlBfRms2RjZNQkV1dEpRXzI5Y0tLcGdzdzdWTGZFMGhfY0R6c1I3MHdjTlR3NVlsQUJEQTBBUkIxc2syakhLbUlFelNHUTBoMk1WUnFFckxZeWNwczl3QzlLTG0tQzMyVzZFR0ttTk1IODk0RFhtMDZ6Sk1oZ0cwWENNZw?oc=5",
+ "auto": true
+}

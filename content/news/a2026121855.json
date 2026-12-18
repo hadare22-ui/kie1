@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "NBIS": "±",
+  "AVGO": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת במרכז הכתבה, ונביוס (NBIS) וברודקום (AVGO) מושפעות מהשינוי במודל השכירות והביקוש לשבבים.",
+ "k": 2026121855,
+ "macro": "מדיניות הייצוא לסין ומבנה העסקאות בשבבי AI נשארים גורמים מרכזיים להערכות השוק.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווחים, אנבידיה מסיימת את תוכנית השכרת השבבים שלה, ומניתה ירדה לאחר עדותו של מזכיר המסחר לוטניק ותוצאות מיקרון. עם זאת, לוטניק הסיר חשש מרכזי בנוגע לשבבים לסין.",
+ "t": [
+  "NVDA",
+  "NBIS",
+  "AVGO"
+ ],
+ "title": "אנבידיה מסיימת לפי הדיווחים את תוכנית השכרת השבבים; המניה יורדת אחרי עדות לוטניק",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUVRqaDJ5YVFpalFrTUhtT2NXcWVJS3psa2pwelFYYnhvN1d5eDkzYThib25zVE1MdUtKd0p4T0haYUlCa044OF81ZGxuU2pWdXlsMHRxWjB6cWd3S0pYeGM2cEQ4WDdscFBpTkpQUHZoM3ZSaFNzdVdVYjZ0NEV0aURyaWp5MkdfMUMxT0oyd1ZoUThHUWNtbVJDdnQ2UngyNFhCMTBuTQ?oc=5",
+ "auto": true
+}

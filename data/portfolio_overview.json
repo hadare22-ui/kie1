@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "equal": true,
  "n": 22,
  "sectors": [
@@ -82,13 +82,13 @@
   {
    "t": "TSM",
    "he": "טי-אס-אם-סי",
-   "score": 68,
+   "score": 67,
    "rating": "אטרקטיבית"
   },
   {
-   "t": "PLTR",
-   "he": "פלנטיר",
-   "score": 60,
+   "t": "AVGO",
+   "he": "ברודקום",
+   "score": 62,
    "rating": "הוגנת"
   }
  ],

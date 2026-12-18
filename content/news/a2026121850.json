@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "18.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "CRWV": "+"
+ },
+ "impact": "נביוס (NBIS) נהנית ישירות מהעלייה, וחברות ענן ה-AI בתיק כמו CoreWeave (CRWV) מושפעות באותו כיוון.",
+ "k": 2026121850,
+ "macro": "המימון של פרויקטי ה-AI הפך לנושא מרכזי בוול סטריט, והמשקיעים עוקבים אחרי כל סימן לביקוש ולמקורות מימון חדשים.",
+ "src": "Yahoo Finance",
+ "sum": "מניית נביוס זינקה ב-10% לאחר דיווחים על שיחות בין Anthropic לגיוס הלוואה של 17 מיליארד דולר לרכישת שבבים. העלייה נמשכה גם בקרב חברות ה-neocloud האחרות.",
+ "t": [
+  "NBIS",
+  "CRWV"
+ ],
+ "title": "נביוס זינקה ב-10% על רקע שיחות הלוואת שבבים של Anthropic",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSUZJOEkySVZLWXlCN2FzUnd6TzgzOElmMGlfU1hFbzItZXBKUVYzNmdkelQwRDM2cFp4aFNVbDUyNXE1YVBsb1BxbEthdWVrYjRuQkpzSkY5QTB3S2wxM0tOTHlEaGpHWG9YejhVWFF5WUo2SWYtcVdkOWltTjJ1OTFmMXVFbVA0VUQzR1JRQjM4b25aZGVGSw?oc=5",
+ "auto": true
+}

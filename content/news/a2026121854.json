@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "NVDA": "±"
+ },
+ "impact": "אלפבית (GOOG) נהנית מהרלי, ואנבידיה (NVDA) עשויה לחוש לחץ תחרותי מצד שבבי ה-TPU.",
+ "k": 2026121854,
+ "macro": "התחרות על שבבי AI מתעצמת, והשוק בוחן מי ייהנה מהביקוש הגובר לחישוב.",
+ "src": "TIKR.com",
+ "sum": "מניית אלפבית זינקה ב-5% במסגרת רלי ה-AI, לאחר טענה של Google לפיה ה-TPU שלה מספק עד פי 3.24 טוקנים לדולר בהשוואה ל-GB300 של אנבידיה.",
+ "t": [
+  "GOOG",
+  "NVDA"
+ ],
+ "title": "אלפבית זינקה 5% במסגרת עליות ה-AI; ה-TPU שלה מציג יתרון מול GB300 של אנבידיה",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOGZPeklBeTBpQjRzbkh2aEJKNnJ4a1p5eHdEdnFVbkJoajhHdTcxclgycjZXakxxcEJJa090R1BjbmoyNUJEUHV5dURCUTc1LTdMNmNWWkxmN3hmN1kzajRjYko0WG9rWVNYenZnTXhYYktIWi11ZG11SE41cHRybmp6RmhfU0pGMlNyaHFZSDZfRFFsQ1l6d1VOOXYwT2pOdUtBQU52elFhYXNSNUF1ZkhWMnBIWEdELTIwQVZJZHN3MGM?oc=5",
+ "auto": true
+}
