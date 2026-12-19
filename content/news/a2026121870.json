@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "AVGO": "-"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת בירידה ישירה, וספקי השבבים והמוליכים הקשורים למגזר עלולים להיות מושפעים מאותה מגמה.",
+ "k": 2026121870,
+ "macro": "מגמת מכירות במניות השבבים במסחר הלילי מעידה על רגישות השוק לחדשות ולתנודות מגזריות.",
+ "src": "ביזפורטל",
+ "sum": "מניות השבבים נסחרו בירידות במסחר הלילי, כאשר אנבידיה ירדה בכ-3%. הכותרות אינן מפרטות את הגורם המדויק לירידה.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO"
+ ],
+ "title": "הירידות בשבבים מתרחבות במסחר הלילי, אנבידיה מאבדת 3%",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LYy1kbGVtSmFhOUUzcGFxVWx2dy1iTE9XbXhia3d5Y1JYUmxENWJmamlBMldTY0dGQVhuTko0Rm9BSWgyeUlDVkxsWGxoOVdUdTZPd3RfRDU0M2NfTF9HQ01EUlRfdzNJRTNGcEY5ay0?oc=5",
+ "auto": true
+}

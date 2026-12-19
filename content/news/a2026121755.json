@@ -17,5 +17,7 @@
  "title": "TSMC מאשרת מפעל חדש בטקסס בהשקעה של 22.6 מיליארד דולר",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSXRySmtmYXpUcUozZjJLSkh2RVBDQ0hJX1Eza0xRUTlYSzRac3FvV0UwclUybF9ZYWowZmRiWGc4ZU1VNnZOZGhDa0otLWsyeXV2UjhEWWlIcXJjbkdvcWdCVTVkZU9OZWJxNndWeEdGWkNmUzJnU004dHNBWVJXaWxEdmJQUXQyTVNQZHJtZkxRWWtWVDBDU2tqNFJNZ1FzV1NJ0gGoAUFVX3lxTFBtWHY1eDl2andkZ0YzclQ1bHZzMGM3VV9lQnZDVi04S0tuNjJGVTc1Skk0MGlLLTNRZ2YwUFFvcFJXUVpZTVVoY0Y0MnBMSC1TLXdYTEZyOXhEWUZERkFhMHZnS2FPTU81cUtVYnAzQnd6VXE4SEZUdnRza0JlUmdHZTVFTXhjN2hSdjJwR3NlMmtqOWN0YnAybjBKelk2Q0Q5NFV1bC1zRQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

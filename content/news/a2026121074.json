@@ -19,5 +19,7 @@
  "title": "אנבידיה מורידה את שכרו של ג׳נסן הואנג ל-1 דולר בזמן שמתרבים ההליכים המשפטיים",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QNndaRXRWSXNVel9QSEFuUnM2SEE3UWRRUWt2YWRnNi1OWWt6Q2paSjJlR1pCT0pGbGVPbnNnUDUwVGRob1QtQ1ZhZkdxVXF0ZG02VG1qN0tUSXg2aHRpOHRWZHlBZjV5?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

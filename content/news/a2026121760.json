@@ -15,5 +15,7 @@
  "title": "״סינדיקט פשע מתוחכם״: שבבי אנבידיה גנובים בשווי 200 מיליון דולר אותרו בקליפורניה",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9Gc2ZuSnJNcDNQaTZycHBFUGpsZDRqaDROWXVVa3dkX1A2SXhYVzRHamtYVmJucFMtUS1hMC1rOXgweDhiSmozX2pZNHVTUUxxNS1NTWZQMXl0dUY1bzFlQTJHVXZCX3hza0hV?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

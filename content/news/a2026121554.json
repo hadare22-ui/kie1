@@ -17,5 +17,7 @@
  "title": "קורוויב מבטיחה הלוואה בדירוג השקעה בסך 4.3 מיליארד דולר להרחבת תשתית ה-AI",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPamlyTDhUS1UzLXpVX250Q2NmUGJoS0djcEYxazhSSzhaamdibFBZSV9vaDlxWEg4b2ZaakV2cjhHb0g4aHJ5VFFlSGZsQy10OS1lcmY1REYwaVhmRXJVWWhUOU1fcG5kcjlFQTVHSUhjdG9TSkgxeFhyQ25hMWN3LUR3aUlOM2FxNHUzWF8xODFDdDM5YUljLUxHd3dnUQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

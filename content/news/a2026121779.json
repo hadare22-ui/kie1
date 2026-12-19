@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "17.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "MSFT": "+",
+  "GOOG": "+"
+ },
+ "impact": "אמזון (AMZN) נהנית מתזה ארוכת טווח חיובית על AWS, אך התנועה היומית מלמדת על ציפיות מתונות לטווח הקצר.",
+ "k": 2026121779,
+ "macro": "השוק מתמחר את ההכנסות העתידיות מ-AI בענני הענק, בזמן שהשקעות ההון הכבדות ממשיכות להעלות שאלות על החזרים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי Yahoo Finance, מנכ\"ל אמזון צופה שבינה מלאכותית תדחוף את AWS להכנסות שנתיות של טריליון דולר. מניית אמזון ירדה במעט אתמול (-0.23%) ונסחרת ב-250.29 דולר.",
+ "t": [
+  "AMZN",
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "מנכ״ל אמזון סבור שה-AI יעזור ל-AWS להגיע להכנסות שנתיות של טריליון דולר",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYjVGdjZtTV81SjlOSG9Xck9vMS1KdGEzcVhsMWdEc0hwanFRZVVjeDBncnJlSk1iTE9HRUtqTTFXX2R1N0R1R2hNQTQyeVgwV3BkSlRxTmZrY0dXcm82N296UW0xYWlBRUxyMkpRZDFkODFCcEZ5YlNNVmZ5cHhQMVJpS1g1M3dBMFNFT1lUUkhzMDg?oc=5",
+ "auto": true
+}

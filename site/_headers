@@ -1,4 +1,9 @@
 # Cloudflare Pages — כותרות מטמון. הדף עצמו תמיד נבדק מחדש; נתונים: 5 דקות + רענון ברקע; תמונות האפליקציה: שבוע.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 /
   Cache-Control: public, max-age=0, must-revalidate
 /index.html
@@ -6,8 +11,8 @@
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
 /data/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=300, stale-while-revalidate=300
 /content/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=300, stale-while-revalidate=300
 /app/*
   Cache-Control: public, max-age=604800

@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "17.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואלפבית (GOOG) עשויות להיות מושפעות מהדיון על יציבות השחקנים בתחום המודלים השפתיים.",
+ "k": 2026121773,
+ "macro": "השוק בוחן את הכדאיות של השקעות ה-AI המשמעותיות ואת סיכוני הריכוז אצל כמה ספקים בלבד.",
+ "src": "Yahoo Finance",
+ "sum": "ג'ים קרמר הזהיר שהחשש מ-OpenAI עלול להתברר כטעות אסטרטגית, וכי החשיפה של מיקרוסופט ואורקל ל-OpenAI מהווה סיכון משמעותי. מניית MSFT נסחרה ב-422.29 דולר.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "ג'ים קרמר: \"אולי OpenAI היא Yahoo\". זה סיכון גדול עבור מיקרוסופט ואורקל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTklkc2M1LWhwNUIyaGtkWnZoWDY5TGNaZm5ZMmYtaTZSdE1WU01uYnNxdW5rR2w5X3MtOVpSUGpHYnJlTEFiUFN0TnV0RFVLb2N3YmliSVY2SVoxcVV0OEI2ZnRfTEVVZ3Jzd2I2MkoyR0FENzFIVnBWV2VsOFNiejBac0xqSXNMNnBiQTBLQ2FSai1sSk5URg?oc=5",
+ "auto": true
+}

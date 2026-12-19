@@ -1,0 +1,21 @@
+{
+ "cat": "אנרגיה",
+ "d": "18.12.2026",
+ "eff": {
+  "CEG": "+",
+  "BE": "+"
+ },
+ "impact": "קונסטליישן אנרג'י (CEG) ובלום אנרג'י (BE) בתחום האנרגיה לחוות הנתונים.",
+ "k": 2026121869,
+ "macro": "אספקת האנרגיה נותרת צוואר בקבוק מרכזי להרחבת תשתיות הבינה המלאכותית בארה״ב.",
+ "src": "TIKR.com",
+ "sum": "רשות הרגולציה FERC אישרה צינור גז שיספק אנרגיה לפרויקט ג'ופיטר של אורקל, מה שמסיר עיכוב אחד מבניית תשתית ה-AI.",
+ "t": [
+  "CEG",
+  "BE"
+ ],
+ "title": "FERC מאשרת את צינור הגז לפרויקט ג'ופיטר של אורקל",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPa2tTRVZLazBmQXRua2hlYkVOLW4yTmpKNnpUUExWRktPMGExSEw3SHQzcEJqTWd2MjBrai1MOGc5LWdPZzlxMUR5VGx5LUlLekkxek8xZ1FwTUN1c2l4WGhjcGNMSTVMVDAyblJfSDZHQTFmNURzUHhHOFZfaC04eEVyU0pQM0c2SWFvbWRKUHA5QnhtUW5PTmh3b0pJRE5IRWJBcl9iYnRHRnVNSHliR3RrMzFnUkVGS2w4SFpkeWpsUHRSamw5WHlKZ2pISWNxdTZfT0VvalU4WFFNai1YR2VOcEJNajk1Q1NQakxJUzNBN3RySGFfTnNR?oc=5",
+ "auto": true
+}

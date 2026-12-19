@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-17T17:28+02:00",
+  "generated": "2026-12-18T23:38+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3034,
+    "input_tokens": 2563,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3866,
+    "output_tokens": 3509,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2879,
+    "input_tokens": 2636,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4079,
+    "output_tokens": 3659,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2882,
+    "input_tokens": 2671,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3778,
+    "output_tokens": 3428,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 558,
+    "input_tokens": 3073,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 231,
+    "output_tokens": 4456,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3255,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4711,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3871,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -75,7 +107,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 499,
+    "output_tokens": 564,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,14 +116,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23710,
+    "input_tokens": 543,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2768,
+    "output_tokens": 223,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23997,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2732,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -100,18 +148,21 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item rejected: וולס פארגו הורידה את יעד המחיר של סנדיסק מ-163 ל-100 דולר ['39']",
+   "main item duplicate: אנתרופיק צפויה להצטרף למדד נאסד״ק-100, וקורוויב צפויה לצאת מ"
+  ],
   "rejected": 0,
-  "items_collected": 360,
-  "items": 301,
+  "items_collected": 500,
+  "items": 428,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 1,
    "MZTF": 5,
-   "FIBI": 4,
-   "HARL": 3,
+   "FIBI": 3,
+   "HARL": 2,
    "PHOE": 1,
    "CLIS": 2,
    "MGDL": 6,
@@ -119,161 +170,102 @@
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
-   "ICL": 0,
+   "ICL": 2,
    "AZRG": 1,
    "NWMD": 0
   },
   "links": {
-   "checked": 3,
+   "checked": 0,
    "dead": 0,
-   "replaced": 6,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 7,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "רגולציה",
-   "d": "17.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "AMZN": "±"
-   },
-   "impact": "מיקרוסופט ואמזון – הצטרפות להסכם עשויה לחזק את מעמדן מול הרגולציה, אך מדובר בהתחייבות התנדבותית בלבד.",
-   "k": 2026121763,
-   "macro": "מדיניות ה-AI של וושינגטון ממשיכה להתגבש דרך הסכמים מרצון ולא דרך חקיקה מחייבת.",
-   "src": "CNBC",
-   "sum": "לפי הדיווחים, מיקרוסופט ואמזון מצטרפות להסכם ההתנדבותי לבטיחות בינה מלאכותית שמקדם הבית הלבן. מיקרוסופט נסחרה ב-422.29 דולר ביום המסחר הקודם ללא שינוי, ואמזון ירדה ב-0.23%.",
-   "t": [
-    "MSFT",
-    "AMZN"
-   ],
-   "title": "מיקרוסופט ואמזון מצטרפות להסכם הבטיחות ההתנדבותי של טראמפ בתחום הבינה המלאכותית",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4WEl5MWhzWWFwckRDMERfSDFGelgtNWJXbzNBQ3diSDlhSGtRRkcyRmtWZXdFbWhKRi1kaS1OR0xUNzBkeW4yUUZjTmxYWjgtSzRGakxaRG9PaUxhZmRCZkxudFFZNjV3WWlESmN0OHhRWmdVN2fSAXtBVV95cUxPSjJWOGpPdXQyc2NwY2RuSVVqbnlZYkNqVTZSS2hWeGpsVE82NENmVnJRc05CTU5sb1V5X3hCZlZoMzB0LVVCckRiU2w4VExFYlNBclZVTVBRNTA3LXlnV0FrYmZnQWowZkljWGRsWG90RmswYkJ3aTZJejg?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
-   "d": "17.12.2026",
+   "d": "18.12.2026",
    "eff": {
-    "AVGO": "+"
+    "QCOM": "-"
    },
-   "impact": "ברודקום – פוטנציאל להרחבת פעילות שבבי ה-AI המותאמים אישית ללקוח נוסף בעל משקל.",
-   "k": 2026121764,
-   "macro": "חברות טכנולוגיה גדולות ממשיכות לפתח שבבי AI פנימיים כדי להפחית תלות בספקים קיימים.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח של Reuters, SpaceX פועלת עם ברודקום לפיתוח שבב בינה מלאכותית מותאם אישית. ברודקום נסחרה ב-360.68 דולר לאחר עלייה של 3.07%.",
+   "impact": "קוואלקום (QCOM) נחשפת ישירות לירידה בביקוש לשבבי סמארטפונים ולעלויות שילוב של אלפאוויב.",
+   "k": 2026121881,
+   "macro": "הקיצוצים משקפים לחץ בשוק הצרכני לצד הביקוש החזק לשבבי AI, מה שמעמיד את היצרניות השונות בפערי צמיחה.",
+   "src": "Investing.com",
+   "sum": "קוואלקום מאשרת קיצוצים בתעסוקה על רקע ירידה בביקוש לשבבים לסמארטפונים, כשכ-5% מעובדי אלפאוויב שנרכשה לפני שנה יפוטרו. המניה נסחרת כיום ב-168.85 דולר, בתנועה של +0.50%.",
    "t": [
-    "AVGO"
+    "QCOM"
    ],
-   "title": "SpaceX משתפת פעולה עם ברודקום לפיתוח שבב AI מותאם אישית, לפי דיווח של Reuters",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZ2ptcXpmTW01OGhzUTdURnpfVzA3aTVpd281d2lJbXYtbnlaQlVXTm1EOUdTUk1Ma085OEFTT3VwOW83MUt4bWlEMDBSMWpjR09EWk9seW9VWlNqQkJGSFdJQXZfRWhSYlpzU0lKODZUUHZwdUdibzJQWnBoVGtRQ0hnYVNuUHlOM0xUbFhwdEE1OUFmRTZkbkl6WTFFUHFhMFpuNmpn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "17.12.2026",
-   "eff": {
-    "NVDA": "-"
-   },
-   "impact": "אנבידיה – סיכון רגולטורי ומוניטין סביב יצוא שבבי AI לסין, בשילוב עם בדיקות נוספות על ההברחות.",
-   "k": 2026121765,
-   "macro": "הפיקוח האמריקאי על יצוא שבבים לסין מחמיר, והמתח הגיאופוליטי סביב הטכנולוגיה נמשך.",
-   "src": "Reuters",
-   "sum": "לפי דיווח בלעדי של Reuters, ועדה בסנאט האמריקאי מאיימת לחייב את דירקטוריון אנבידיה להעיד בנושא יצוא שבבים לסין. אנבידיה נסחרה ב-123.28 דולר לאחר עלייה של 3.41%.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "בלעדי: ועדת סנאט אמריקאית מאיימת לחייב את הדירקטוריון של אנבידיה להעיד על יצוא שבבים לסין",
+   "title": "קוואלקום תקצץ כ-5% מעובדי אלפאוויב בצמצום עולמי",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdzdJaUdCUWV3VDJLTjQ3NVFTZGh6MGd0S2gwX2F6ejlDbUk3RzB0bS1fQ0NsNzhLT3RyTlREeG1qZ0Z4WktIc25lcFNqemh0SU0yWUpIWXF3RG5nYW50aGVWdHZ4ZFpxS3F1TWtfUkJ6V25wb0lYVEhWWHdJMlRQbXdDWHRQdzI2Zk1kOEpBZWFXVkNsRC1kNzFYTkNIWG95UEV4SDBVMEt4YUNJUll6LWdkX0s?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "17.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "±"
-   },
-   "impact": "TSM – הרחבת קיבולת ייצור בארה״ב; לאנבידיה, ללקוחותיה הגדולים של TSMC, יש חשיפה עקיפה להשקעה.",
-   "k": 2026121766,
-   "macro": "השקעות ייצור שבבים בארה״ב ממשיכות למשוך הון, במסגרת מגמת ההעברה של שרשרת האספקה.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הדיווח, TSMC מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר. TSM נסחרה ב-333.4 דולר לאחר עלייה של 5.04%.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "TSMC הטייוונית מתכננת מפעל שבבים בטקסס בהשקעה של 22.6 מיליארד דולר",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSTU3UFZxejZfeEJEanQwT2JfMmVjSnNHV005bU9FaWhrTlluZS1QSmU5YmQ2Q29pc2dPZDNSQVdLdHFyZTJPZ2E1ZjItTlgxWVpCZmFIdjJoRjlpendpeEJ1T212S19EaXd3Q2ZQSEtEWk8zWFQ1T0gyUmhDaXB0SkVfdzBaeFgzeGpuQg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeWJqUFB2QzlNSW83OVZFbFk5WEM3WGctOThtREx0RlJIVmxqbXh5SVFOOExMOHlwUjhJNU9SOG1RaVJGX21zYUN1YjhlRjVZLU1vUUtvVVRLcWdBbHIxbzk1UUlnYU5nLVh4WGF0U3RadXY3OVFNV0pPWWdvbG1paHlHR3N1b0NVNUpoYlRIZlVwS09YcWgtUmlROWxZdHFuSmRUUVhGbHpTeVVkRWktbFZQNHg3N0FBTUxCWTFZZl9EbFNOY3JldQ?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
-   "d": "17.12.2026",
+   "d": "18.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "SKHY": "+"
+    "MU": "-",
+    "SNDK": "-",
+    "SKHY": "-",
+    "NVDA": "-"
    },
-   "impact": "מיקרון וסנדיסק – מחירי זיכרון גבוהים תומכים ברווחיות, אך מדובר בתחזית של גוף מחקר שעשויה להשתנות.",
-   "k": 2026121767,
-   "macro": "שוק הזיכרון נהנה מביקוש בינה מלאכותית חזק, אם כי תחזיות מחיר לטווח הארוך נותרות לא ודאיות.",
-   "src": "TIKR.com",
-   "sum": "לפי תחזית Omdia, מחירי DRAM צפויים לעלות ב-30% ב-2027, לאחר עלייה של 322% השנה. מיקרון נסחרה ב-801.79 דולר לאחר עלייה של 7.87%.",
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) ישירות בתחום הזיכרון נפגעות מחולשת התחזית; אס-קיי הייניקס (SKHY) נחלשת ב-3.33%; אנבידיה (NVDA) מושפעת מההשפעה הכללית על שרשרת שבבי ה-AI.",
+   "k": 2026121882,
+   "macro": "הירידה מעידה על חשש שהביקוש לזיכרון לא ייצא כמתוכנן למרות הצמיחה החדה בהכנסות והמחירים בתחום.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרון מסרה תחזית שנתפסה כמאכזבת, ומניותיה נחלשו בחדות; מניית מיקרון ירדה ב-6.22% ל-806.37 דולר. סנדיסק נסחרת ב-92.32 דולר (-4.38%) ואנבידיה במחיר 141.22 דולר, שעם זאת נסחרה ב-+2.50% ביום.",
    "t": [
     "MU",
     "SNDK",
-    "SKHY"
+    "SKHY",
+    "NVDA"
    ],
-   "title": "Omdia צופה עלייה של 30% במחירי DRAM ב-2027 לאחר עלייה של 322% השנה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSHY1ZkNYRGJaak9FYlQzUHBham9fVDFJa3lCQWlSY0dQcE1qYTJ5Wk5vZXV2ZmJraGc1bDY2cHh5eG5LUmRwVzl4R1FWYnRTTDIxdlk2NHpjUUdzbUtvVDFfZ084X1NLY3dVSDVlNExmTnlPVEFGX2VhU0gweXRhRmE3NEhiRkFXTG01ZGowaWZCQ0NhLV8tT1ZVS25xQ0w3bzcxWGU3RENkZ3RLZU53SHRBQTFscDl3dVVJ?oc=5",
+   "title": "התחזית המאכזבת של מיקרון גוררת למטה את אנבידיה, סנדיסק ומניות שבבים אחרות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR2JTYjMyd2hTQ1c5SkdfNkc0ZS14RlQxeEZZeU9mUk80dE4wOVhCUFRPQTcyMEdZalVlZHNHNzhnSjl5RjI3S1B4YjlzNDI5c1RLYlZ5bnR5b09OOWtpVE8xeWdGSmpzTFB5aVR4WGw3T01HWkZOc0NSYjg0aEZpRExnMWJWSTE0ZS1ZVC1vTlZGWXN5dWl3bGkteHBWUzk3VEN6d0U0dGdhYUFtUnFRaWpXYzY0ZzJsRlE?oc=5",
    "auto": true
   },
   {
    "cat": "רגולציה",
-   "d": "17.12.2026",
+   "d": "18.12.2026",
    "eff": {
-    "NVDA": "-"
+    "NVDA": "±"
    },
-   "impact": "אנבידיה – המשך לחץ פוליטי ורגולטורי סביב בקרות היצוא, שעשוי להשפיע על היקף המכירות לסין.",
-   "k": 2026121768,
-   "macro": "הדיון הפוליטי על בקרות יצוא השבבים מתחדד לקראת החלטות רגולטוריות נוספות.",
-   "src": "CNBC",
-   "sum": "יו״ר ועדת הבנקאות בסנאט, טים סקוט, מתכנן לשאול את שר המסחר לוטניק אם ארה״ב הייתה איטית מדי בעצירת שבבי AI מתקדמים מאנבידיה להגיע לסין. אנבידיה נסחרה ב-123.28 דולר.",
+   "impact": "אנבידיה (NVDA) מושפעת ממדיניות המכירה והבעלות על תשתיות AI בשווקים בינלאומיים, ומהשפעה על מודל העסקי שלה.",
+   "k": 2026121883,
+   "macro": "המתח הרגולטורי סביב יצוא שבבי AI מתמשך, ומשפיע על יכולת החברות להרחיב פעילות בחו״ל.",
+   "src": "ביזפורטל",
+   "sum": "אנבידיה מבקשת להישאר בעלת השרתים שהיא מוכרת מחוץ לארה״ב, לפי דיווחים. מניית אנבידיה נסחרת ב-141.22 דולר (+2.50%).",
    "t": [
     "NVDA"
    ],
-   "title": "יו״ר ועדת הבנקאות בסנאט, טים סקוט, ישאל את לוטניק אם ארה״ב הייתה איטית מדי בעצירת הגעת שבבי AI מתקדמים של אנבידיה לסין",
+   "title": "אנבידיה רוצה להישאר הבעלים של השרתים שהיא מוכרת מחוץ לארה״ב",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBDMnVrSzRUdEZEMlpVSDJRRno1WHc2aWsxbDVkbjI0QWN5cWxGc0tsRHhLTS0tR05rZS1LUzVwdDR0Vi1SdG45Y0syRWxHVWt5dWJPOFBSVXJ2NXB0UkpVNVdqTGk0OGFHd0hqR1F1bVVhMlNRaHBCdi1yQUhYd9IBgwFBVV95cUxOTG11dTJ2c3NQNVZjXzg3TUJyamJydXBaTHVOcnFsZi1MYVFmQkQ1QVdfUjRVdUdERjZnT01uN0twUE1td1hNQUxSMHQ3ZngwdkxJSnYwQ0I3WWx4UjduTXVFMHVIcDJ2ZHZUUTdkSFFReGFfc2paOTFGdGd2dHFmVEtaWQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jVmMwODlkODZFMHJIaER4aUE4QXNpb3p3UVRGVEZzSkRubVBiZldpRWRWN3FYekJiS1JXQ2MtNjVKdkdyejAtWG11c3BRekpxQU9sZlJvaDJLcUVzcG9wdzlpSWV6eEI2?oc=5",
    "auto": true
   },
   {
-   "cat": "ענן",
-   "d": "17.12.2026",
+   "cat": "זיכרון",
+   "d": "18.12.2026",
    "eff": {
-    "CRWV": "±"
+    "SNDK": "+"
    },
-   "impact": "קורוויב – תלות גבוהה במימון חוב לבניית תשתית AI, ולכן שינוי במדיניות המימון משפיע ישירות על החברה.",
-   "k": 2026121769,
-   "macro": "זהירות המממנים כלפי חוב AI מעלה שאלות על קצב הרחבת תשתיות הבינה המלאכותית.",
-   "src": "CNBC",
-   "sum": "לפי דיווח של CNBC, וול סטריט נעשית זהירה יותר בהלוואות לפרויקטי AI, אך עדיין מוכנה לממן פרויקטים מסוימים. קורוויב נסחרה ב-47.16 דולר לאחר עלייה של 14.35%.",
+   "impact": "סנדיסק (SNDK) מציגה שיפור במאזן לצד ירידה במחיר המניה בטווח הקצר.",
+   "k": 2026121884,
+   "macro": "שיפור בתזרים ובמאזן של יצרניות הזיכרון מדגיש את הרווחיות של התקופה האחרונה, אך מחירי הזיכרון מתחילים להתמתן.",
+   "src": "Yahoo Finance",
+   "sum": "סנדיסק פרעה את כל חובה תוך 18 חודשים, בזכות מחירי ה-NAND שהתרוממו. המניה נסחרת ב-92.32 דולר (-4.38%).",
    "t": [
-    "CRWV"
+    "SNDK"
    ],
-   "title": "וול סטריט נעשית חשדנית כלפי חוב בתחום ה-AI, וממשיכה לממן רק חלק מהפרויקטים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
+   "title": "סנדיסק פרעה את כל חובה תוך שמונה־עשר חודשים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNlJlT2daMC0tMzdQSmlXU0JqZ1pyWUttZWxEMkF3Zll1MU4xZ3gyV2ZzS0NPN0VBQ0RWTUlpeTVoWUJSV3djQ2RfWmtpNDUtY0pVeXYxem1veUdCNEdKU0Z0N0ZYeW1Cd2EyZ2ZGTVhqZnlXMkd6S2ItQ0VUQW05WVRCTEZDX3A0cUI4ZkkzVGxpdVFCUDB1UWhjcl85dw?oc=5",
    "auto": true
   }
  ]

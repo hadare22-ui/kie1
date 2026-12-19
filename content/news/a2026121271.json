@@ -19,5 +19,7 @@
  "title": "נביוס צונחת ב-6%: וולס פארגו מזהירה מעיכובים בפרויקטים של חברות הניאו-ענן",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbWRwYjZjNGR2M2VySDMtU3hFcnJlXzBlRDNFbDNlMkVpQ2ZjQVgyN0FGT1ZuaEY0aXBZalpWbWFHZ1VXT01TRmt1X2ZueDRtT014RFIwa3FlVHFISzd1QWxWUjR6OXMyN2xBSk1kalk5d2lGQjU1OWVLXzg3N0RaLTVkUDZtaVpYSG54RnhDMnBua205RDlhVDRvcTl3cWR6d0EtNWxheVVBSE5kb2RXbUJkdllYZDNvRnNEUkR4MjBYR05wdGtj?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

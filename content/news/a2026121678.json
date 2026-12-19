@@ -17,5 +17,7 @@
  "title": "מדוע מניית CoreWeave מזנקת היום?",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYjRveDhtYUhZZk02eHZfUW5iUEVMcGJsNk5oYWhFMHYwUS1sSFRSMDctc2YwNUhCcTlkdllHV2JYYTFSRE9jdnJtdDVZbWFNN0dhVnNOOElFV1QtNUZUN3NCa05aR0I4XzRSYUVhNWVhdGE1U2t0LXhVdU5qWXVVUld4Yld1eXdiYlhnLTRhcVBCSWJmVThBQ3gxVGMwdW55?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

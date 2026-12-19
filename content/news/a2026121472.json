@@ -19,5 +19,7 @@
  "title": "CoreWeave, IREN ו-Nebius צונחות לאחר אזהרת אנבידיה מעיכובים במימון הניאו-ענן",
  "tone": "neg",
  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbHRDSzlqSHBQQ0l5bU5hV1Q5dm1xdHJwdXlqWk9DcGl3QUVuTDNuR0FJY1Z6dXVGblV6N3RkUUhSQlRnUEpMOXNwNkdMVnplc0gtZEJjM2F0WWVRQ1JkOE5XQWpURFppNm5vNWxFQ2k3QnA3UGZDT245V2N5T0VYTjg0TERaeERfeVlMWFV0X0pGNWt6NzJSUzJPLXdVcDNS?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

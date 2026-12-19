@@ -19,5 +19,7 @@
  "title": "הפד העלה ריבית פה אחד וזיהה הכוונה להעלאות נוספות",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2aTAxazY5Q1ZWYVU3cEEyX0gzc2dDQklaZS1WTXVhMWZ0MmxHTWhzaUZSRm54eFFNeHRxajNod2FTUnlIb2hmMDltcHYxTHA1NUoxUnB5TS1LWUItM0NfWV84Yzd4bTlZVnRjbC12N3U?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

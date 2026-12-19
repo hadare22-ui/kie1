@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "18.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "SKHY": "-"
+ },
+ "impact": "מיקרון (MU) ישירות, וסאנדיסק (SNDK) ו-SK Hynix (SKHY) מושפעות מאותה מגמה בשוק הזיכרון.",
+ "k": 2026121851,
+ "macro": "מחזור הזיכרון ממשיך להיות מרכיב מכריע בסנטימנט של מניות השבבים, כשהמשקיעים מתמקדים בשאלה האם הביקוש יישאר גבוה.",
+ "src": "ביזפורטל",
+ "sum": "מיקרון מסרה שאינה רואה מתי ההיצע בשבבי הזיכרון ישיג את הביקוש, ומניתה ירדה ב-7% במסחר המאוחר למרות רבעון חזק. הנפילה חלחלה גם לסאנדיסק.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "מיקרון: \"לא רואים מתי ההיצע ישיג את הביקוש\"; המניה נופלת 7% במסחר המאוחר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92SkM2dUVBS2lkREN5bzRxY1VhUDNJbWhmQlJLMmo1NW9vOF9YMUZfOU5Ra2VZTVBhZjRiYndacmVUSVJLdHdYYjhMcGNkQmc4VUVxRUxuUEV1UFhNRUxoczdTMmpqNTlhT29GYQ?oc=5",
+ "auto": true
+}

@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           since=$(date -u -d '8 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh api "repos/${{ github.repository }}/actions/workflows/collect-data.yml/runs?status=success&created=>$since" -q '.total_count' || echo 0)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/collect-data.yml/runs?status=success&created=>$since" -q '.total_count' || echo 1)  # שגיאת API = לא לאסוף שוב (16.12: גיבוי מאוחר רץ למרות איסוף מוצלח)
           if [ "${n:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Worker already collected — skipping"; fi
   collect:
     needs: guard
@@ -191,5 +191,6 @@ jobs:
         with:
           name: run-problems
           path: .run_problems.json
+          include-hidden-files: true  # 16.12: v4 מדלג על קבצים מוסתרים — self-heal לא קיבל אף כשל
           if-no-files-found: ignore
           retention-days: 7

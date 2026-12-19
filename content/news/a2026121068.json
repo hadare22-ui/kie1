@@ -19,5 +19,7 @@
  "title": "ורטיב צונחת ב-12% בשבוע על חששות מהוצאות AI",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHIwUFlqelVHOHI0ekRUUnpNQUZJdGVWX1BQLWt5dUFwa3pjVFF3dHVZLXdhVU5CMWlMeGFHV1JWT1hkTVlPV04taERIaXN5UTU2b19UZ3FnaENWSGk4NkJRM01wWGZtbHZqUXhqZGJHcUZYUVc5Y0h3OFYybHlvczMydVVmbXdGcHNjZnl3QWk2WFV5cElEVTlnNzFSVHlScmV0ZHJjdmJsXzc3M05SdXZB?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

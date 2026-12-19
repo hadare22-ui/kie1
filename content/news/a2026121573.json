@@ -17,5 +17,7 @@
  "title": "גוגל מבקשת עסקאות זיכרון עד 2035",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOeEhVNjhYR1lNZ2tLVUZZWWYzV0w3RGRvMGt2QjZYQWxfWTQ5YkEwbzdvTFlhcnI2NVJGdVdFUi1ud2lybEZTY09tdHQ4ZllRUU5tM3BxbWNUQlNJVkJzY2FnajhrRlRoWUlJRjBWdXhnalduYThta0lZTXhNQnh2Nm9VR0VsM0I4TGpuR2VUcmM2em9yTUI2YjN2UG9WMzVrZ2lTNWhJVXJJOHFnV1F3NG92WUdZdHFkbTF6SV9uTkdyYVFUX1MtS01LX1E5TnhBRUtVTlN3VVJXaTZONVNvcTA1VzdSajlHUlFTZW9jcUxCY3ByWjhLcWx3UXoyWVhIX0l0bU1n?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

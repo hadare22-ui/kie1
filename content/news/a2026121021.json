@@ -19,5 +19,7 @@
  "title": "נשיא מיקרוסופט מזהיר: \"הבינה המלאכותית חומקת משליטתנו\"",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GVjlncWN5TXNOQUYwUXBmWTdEVFNCdmNwRER2bTN5TldkWnM1dG94T1Z2Y3lwSGQ2OHlQZ05fZmt5UXpKQ1JWOHRmRW5LOFU2ZVRHZmluYXdJOS1vUUxEb0hyTFBkNWVxSWc?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

@@ -1,0 +1,25 @@
+{
+ "cat": "זיכרון",
+ "d": "18.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "SKHY": "-",
+  "NVDA": "-"
+ },
+ "impact": "מיקרון (MU) וסנדיסק (SNDK) ישירות בתחום הזיכרון נפגעות מחולשת התחזית; אס-קיי הייניקס (SKHY) נחלשת ב-3.33%; אנבידיה (NVDA) מושפעת מההשפעה הכללית על שרשרת שבבי ה-AI.",
+ "k": 2026121882,
+ "macro": "הירידה מעידה על חשש שהביקוש לזיכרון לא ייצא כמתוכנן למרות הצמיחה החדה בהכנסות והמחירים בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון מסרה תחזית שנתפסה כמאכזבת, ומניותיה נחלשו בחדות; מניית מיקרון ירדה ב-6.22% ל-806.37 דולר. סנדיסק נסחרת ב-92.32 דולר (-4.38%) ואנבידיה במחיר 141.22 דולר, שעם זאת נסחרה ב-+2.50% ביום.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY",
+  "NVDA"
+ ],
+ "title": "התחזית המאכזבת של מיקרון גוררת למטה את אנבידיה, סנדיסק ומניות שבבים אחרות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR2JTYjMyd2hTQ1c5SkdfNkc0ZS14RlQxeEZZeU9mUk80dE4wOVhCUFRPQTcyMEdZalVlZHNHNzhnSjl5RjI3S1B4YjlzNDI5c1RLYlZ5bnR5b09OOWtpVE8xeWdGSmpzTFB5aVR4WGw3T01HWkZOc0NSYjg0aEZpRExnMWJWSTE0ZS1ZVC1vTlZGWXN5dWl3bGkteHBWUzk3VEN6d0U0dGdhYUFtUnFRaWpXYzY0ZzJsRlE?oc=5",
+ "auto": true
+}
