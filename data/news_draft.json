@@ -1,96 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-19T10:24+02:00",
+  "generated": "2026-12-19T14:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3009,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3786,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2926,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3966,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2952,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4236,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1035,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1085,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23039,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2339,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: מכירות ה-MacBook Neo מחזירות את אפל למקום הראשון בארה״ב, אך  []",
-   "main item rejected: קרמר: למיקרון ״יותר מדי ביקוש״; Omdia צופה עלייה של 30% במחי ['30', '30', '322']"
-  ],
-  "rejected": 1,
-  "items_collected": 484,
-  "items": 422,
+  "usage": [],
+  "errors": [],
+  "rejected": 0,
+  "items_collected": 480,
+  "items": 420,
   "model_turn": true,
   "il_items": {
    "LUMI": 5,
@@ -108,7 +24,7 @@
    "TEVA": 0,
    "ICL": 2,
    "AZRG": 1,
-   "NWMD": 1
+   "NWMD": 0
   },
   "links": {
    "checked": 0,
@@ -118,176 +34,9 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
-  "pruned": [
-   "a2026120901.json",
-   "a2026120913.json",
-   "a2026120906.json",
-   "a2026120872.json",
-   "a2026120855.json",
-   "a2026120886.json",
-   "a2026120920.json",
-   "a2026120879.json",
-   "a2026120889.json",
-   "a2026120915.json",
-   "a2026120898.json",
-   "a2026120853.json",
-   "a2026120922.json",
-   "a2026120921.json",
-   "a2026120919.json",
-   "a2026120907.json",
-   "a2026120911.json",
-   "a2026120850.json",
-   "a2026120925.json",
-   "a2026120876.json",
-   "a2026120897.json",
-   "a2026120861.json",
-   "a2026120893.json",
-   "a2026120884.json",
-   "a2026120894.json",
-   "a2026120914.json",
-   "a2026120891.json",
-   "a2026120916.json",
-   "a2026120912.json",
-   "a2026120892.json",
-   "a2026120903.json",
-   "a2026120902.json",
-   "a2026120874.json",
-   "a2026120869.json",
-   "a2026120875.json",
-   "a2026120859.json",
-   "a2026120910.json",
-   "a2026120899.json",
-   "a2026120871.json",
-   "a2026120917.json",
-   "a2026120881.json",
-   "a2026120885.json",
-   "a2026120908.json",
-   "a2026120924.json",
-   "a2026120864.json",
-   "a2026120863.json",
-   "a2026120887.json",
-   "a2026120904.json",
-   "a2026120905.json",
-   "a2026120909.json",
-   "a2026120882.json",
-   "a2026120858.json",
-   "a2026120888.json",
-   "a2026120923.json",
-   "a2026120867.json",
-   "a2026120852.json",
-   "a2026120890.json",
-   "a2026120851.json",
-   "a2026120878.json",
-   "a2026120866.json",
-   "a2026120860.json",
-   "a2026120900.json",
-   "a2026120880.json",
-   "a2026120896.json",
-   "a2026120865.json",
-   "a2026120870.json",
-   "a2026120857.json",
-   "a2026120856.json",
-   "a2026120862.json",
-   "a2026120895.json",
-   "a2026120854.json",
-   "a2026120918.json",
-   "a2026120883.json",
-   "a2026120873.json",
-   "a2026120877.json",
-   "a2026120868.json"
-  ]
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
+  "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "19.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "TSM": "+"
-   },
-   "impact": "TSMC עצמה נהנית מהביקוש, ומניות כמו אנבידיה, AMD ואינטל מושפעות מאותה מגמה של ביקוש לשבבי AI.",
-   "k": 2026121950,
-   "macro": "הגידול החד בהכנסות מדגיש כי שרשרת האספקה של ה-AI עדיין במגמת הרחבה חזקה.",
-   "src": "Yahoo Finance",
-   "sum": "TSMC דיווחה על זינוק של 63.5% במכירותיה, מה שמעיד על ביקוש חזק לשבבים מתקדמים לבינה מלאכותית. המניה נסחרה ב-355.06 דולר, ירידה קלה של 0.56% ביום המסחר האחרון.",
-   "t": [
-    "NVDA",
-    "TSM"
-   ],
-   "title": "מזנק של 63.5% במכירות TSMC: מה בולט בדוח",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQzhHRGc1MHo3YmswMy1DZ29TRWVkY1RqbDVaeXNBWlpqT1dxVUpaX29jRFA3UWFsYy1fTEFXT1ZaMzQwVGpjMDltRjRQYzRlal9QU0FjVjlyZHRUeS1oYzBFWUNnVU8wcUtFeWYzSmtENTU2NnRmbzM2cGRQeGl4RXZDR3I3MkJjakxGeUxn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "19.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "AVGO": "+",
-    "TSM": "+",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±"
-   },
-   "impact": "מניות השבבים הרגישות לייצוא לסין, בראשן אנבידיה, מושפעות ישירות מכל שינוי בכללי היצוא.",
-   "k": 2026121951,
-   "macro": "מדיניות הסחר בין ארה״ב לסין ממשיכה להיות גורם מרכזי בתמחור סקטור השבבים.",
-   "src": "Reuters",
-   "sum": "הנשיא טראמפ אמר כי שר האוצר בסנט והשר לוטניק ״יישרו״ את המחלוקת על יצוא שבבים לסין. אנבידיה זינקה בעקבות הדברים, ונכון לסיום המסחר עלתה ב-2.50% ל-141.22 דולר.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "טראמפ: בסנט ולוטניק ״יישרו״ את מחלוקת יצוא השבבים לסין",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT19zenVkeE9YMUZDWk1oXy1VVWphQTAwYmd4Q0tJblpFUm1JellkNE9mX3FjenNsZ1haajRCUDRFbENNWXptbVpPcHVVa0hISmxlN2dGZzdZM0NpQ3JhOTNVWGI1U3NfYkZmZDVZV09INWJiOWJlUUZpWVQ4bV9KNGx0RTFGUlo5a0VRaUEzanp5YVd4UTdaRVFWSHJlTlB4REg5UE9INk1JOHZuOHJaZWFJd0o?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "19.12.2026",
-   "eff": {
-    "BE": "-"
-   },
-   "impact": "עיכוב בתשתית האנרגיה עלול להאט את הקמת מרכזי הנתונים של ה-AI, ומשפיע על בלום אנרג׳י ועל אוראקל.",
-   "k": 2026121952,
-   "macro": "האתגרים בתשתיות החשמל והגז מהווים צוואר בקבוק בהרחבת תשתיות ה-AI בארה״ב.",
-   "src": "Yahoo Finance",
-   "sum": "צינור הגז הטבעי שנועד לספק אנרגיה למרכז הנתונים Jupiter בניו מקסיקו התעכב שוב. הפרויקט קשור לשותפות OpenAI ואוראקל.",
-   "t": [
-    "BE"
-   ],
-   "title": "צינור הגז לפרויקט Jupiter של OpenAI ואוראקל התעכב שוב",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQY0hfNXBFNXVRaDg4RTVBeVJmM3ZBWFItZlJ4TWtSdWQtdHltcmlNTEhmVTQ3bTRTUkludmxpbEhrZ2xKVFRfWWdoNGlCQnZnVjN6S3ZvVUY1OTdmeFlCZEhTbzRLMGhvdHVNcVIwT0x3a0hBRy16RmM0SmNVU1VReUhlMm44ZWNCVFF2dzlTcjN5dlVBQ1E?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "19.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "הרחבת הרשימה השחורה מגדילה את הסיכון הרגולטורי למכירות שבבים בשווקים בינלאומיים, ורלוונטית לאנבידיה ולשרשרת האספקה שלה.",
-   "k": 2026121954,
-   "macro": "המתח הגיאופוליטי בתחום השבבים ממשיך להתעצם ומשפיע על תמחור החברות בסקטור.",
-   "src": "כלכליסט",
-   "sum": "ארה״ב הוסיפה 47 גופים לרשימה השחורה שלה בחשש מהעברת שבבי AI לסין. אנבידיה נסחרה בעלייה של 2.50% באותו יום מסחר.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "ארה״ב מכניסה 47 חברות לרשימה השחורה בחשש להעברת שבבים לסין",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjdmNPSy1MeFBzVjFIR2FzTi1jbGRRdjdoN0lzMVFLWVkwa25Wa29FZUpwc3FUUW5STlNzdzB2ZFhjb0FfMUZCaVRVQ3NGSTRnZU1XbnZHNDlWVzczbVhrTHJob29nTDJBUDRyaA?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
