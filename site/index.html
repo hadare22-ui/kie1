@@ -174,6 +174,7 @@ td.num,th.num{text-align:left}
 .chart .grid line{stroke:var(--line)}
 .report-card{display:flex;flex-direction:column;gap:10px}
 .report-card header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.report-card header .pill{white-space:normal;max-width:100%}
 .rc-rows{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:.88rem;margin:0}
 .rc-rows dt{color:var(--muted);font:500 .8rem var(--f-body);padding-top:2px} .rc-rows dd{margin:0}
 .timeline{display:flex;flex-direction:column;border-inline-start:2px solid var(--line2);margin-inline-start:6px}
@@ -578,7 +579,7 @@ $('#status').innerHTML = BAR_HTML(window.CHARTS ? window.CHARTS.bar : [], (windo
 /* ---------- views ---------- */
 function vHome() { return window.HOME_HTML(bars) + outlookBlock('us'); }
 function vSectors() {
-  return '<div class="hero"><div class="eyebrow">סקטורים</div><h1>חמישה סקטורים, <span class="hl">שרשרת ערך אחת</span> סביב הבינה המלאכותית ועוד שני עוגנים שאינם בינה מלאכותית</h1><p class="lede">כל עמוד סקטור פותח בניתוח הענף ובתובנות, ואחריו סיכום של כל חברה מהתיק שנמצאת בו.</p></div>' +
+  return '<div class="hero"><div class="eyebrow">סקטורים</div><h1>שבעה סקטורים: <span class="hl">שרשרת ערך אחת</span> סביב הבינה המלאכותית, ולצידה פינטק, ביטחון, צריכה והשקעות פרטיות</h1><p class="lede">כל עמוד סקטור פותח בניתוח הענף ובתובנות, ואחריו סיכום של כל חברה מהתיק שנמצאת בו.</p></div>' +
   '<div class="grid g2">' + SECT.map(function (s) { return '<a class="panel" href="#sector-' + s.id + '"><div class="eyebrow">' + s.members.join(' · ') + '</div><h3>' + s.name + '</h3><p class="note" style="font-size:.9rem">' + s.tag + '</p><span><span class="pill ' + s.tone + '">' + s.stance + '</span></span></a>'; }).join('') + '</div>';
 }
 function vSector(id) {

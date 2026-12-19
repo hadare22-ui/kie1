@@ -8,6 +8,11 @@ const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
 const DD=require('path').join(dir,'..','data'),DJ=f=>{try{return JSON.parse(fs.readFileSync(DD+'/'+f,'utf8'));}catch(e){return null;}};
 const XD={IL_DATA:DJ('israel.json'),IDX_DATA:DJ('indices.json'),FX_DATA:DJ('fx.json'),IDX_PROF:DJ('index_profiles.json'),IDX_DRV:DJ('index_drivers.json'),IL_MACRO:DJ('israel_macro.json'),IL_HOT:DJ('hotnews_il.json'),IL_REV:DJ('israel_review.json'),CO_WEEK_IL:DJ('company_weekly_il.json'),CO_NEWS_IL:((DJ('company_news_il.json')||{}).tickers||{}),REG:DJ('regulation.json'),VAL:DJ('valuation.json'),VHIST:DJ('val_history.json'),INS:((DJ('insiders.json')||{}).tickers||{}),PFV:DJ('portfolio_overview.json'),REG_FIN:DJ('regional.json'),DEBT:DJ('debt.json'),ESUM:((DJ('earnings_summaries.json')||{}).items||{})};
+// אותה שכבת מחירים שהאתר החי מניח מעל content/stocks (overlayStock ב-index.html): המחירים מ-data/stocks.json שנאסף בבדיקה.
+// בלעדיה חברה חדשה בתיק (שעוד אין לה תמונת מחיר בתוכן) נעלמת מרשימת התיק רק בבדיקה, ולא באתר.
+{const M=DJ('stocks.json'),okN=v=>typeof v==='number'&&isFinite(v);if(M&&M.tickers)for(const x of S.stocks){const m=M.tickers[x.id];if(!m)continue;const d=x.d;
+ if(m.px&&okN(m.px.last)){const px=m.listed?{}:Object.assign({},d.px||{});for(const k of Object.keys(m.px))if(okN(m.px[k]))px[k]=m.px[k];if((m.listed?['last','d1']:['last','d1','w','m','ytd','y1']).every(k=>okN(px[k])))d.px=px;}
+ if(m.w52&&okN(m.w52[0])&&okN(m.w52[1]))d.w52=m.w52;if(m.cd&&(m.cd.length>20||m.listed))d.cd=m.cd;if(m.pxDate)d.pxDate=String(m.pxDate).slice(0,5);}}
 const html='<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync(shell,'utf8')+'</body></html>';
 fs.writeFileSync('/tmp/dbv.html',html);
 (async()=>{const b=await chromium.launch();let bad=0;
