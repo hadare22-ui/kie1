@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "NVDA": "-"
+ },
+ "impact": "אלפבית (GOOG) מחזקת את מעמדה כספקית תשתית AI עצמאית. אנבידיה (NVDA) עלולה לספוג לחץ תחרותי בתמחור.",
+ "k": 2026121778,
+ "macro": "המירוץ בין שבבי ה-ASIC הפנימיים לבין GPU של אנבידיה מתחדד, והשוק מתגמל את מי שמוכיח יעילות עלות.",
+ "src": "Yahoo Finance",
+ "sum": "לפי Yahoo Finance, מניית אלפבית זינקה 5% בגל העליות של מניות ה-AI, בעקבות טענה כי ה-TPU שלה מספק עד 3.24 פעמים יותר טוקנים לדולר מ-GB300 של אנבידיה.",
+ "t": [
+  "GOOG",
+  "NVDA"
+ ],
+ "title": "אלפבית מזנקת 5% בגל ה-AI, ה-TPU שלה מספק עד פי 3.24 טוקנים לדולר לעומת GB300",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWFN1Qk8zR1k2RU1ncTIwdC1QSFlEN2o0bFIyRVlxM0JidHVZVU1TUk1VM3YyNEJKTC15Tk1uVkJteTZwYzNnT0N6cGt3akQwaGlCMF9YOFppbmluSDRXbEtLVEotU2xRc1h3YV8xbGE2TWNIcHpfWmRMMGhTbGtoT0hvRzVEQjJudTBpTXBMd0xBazg?oc=5",
+ "auto": true
+}

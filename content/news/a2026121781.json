@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "17.12.2026",
+ "eff": {
+  "MU": "+",
+  "SKHY": "+",
+  "SNDK": "±"
+ },
+ "impact": "MU מובילה את התנועה; SKHY (SK Hynix) וSNDK (סאנדיסק) מושפעות מאותו ביקוש לזיכרון, כאשר SNDK ירדה כ-4.9% בתקופה הסמוכה לבד.",
+ "k": 2026121781,
+ "macro": "הביקוש לזיכרון מונע מהתפשטות שבבי ה-AI, אך במקביל מדווחים על צפי לירידות מחירים בשנים הבאות.",
+ "src": "Reuters",
+ "sum": "מיקרון דיווחה על תוצאות שיא ברבעון הראשון של שנת הכספים 2027 והכנסותיה יותר מכפילות את עצמן פי ארבעה, ותחזית ההכנסות לרבעון השני גבוהה מהערכות. המניה עלתה כ-7.2% ל-859.81 דולר.",
+ "t": [
+  "MU",
+  "SKHY",
+  "SNDK"
+ ],
+ "title": "מיקרון צופה הכנסות לרבעון השני מעל התחזיות בשל ביקוש יציב לשבבי זיכרון",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQjBfSTVZaGxKWTVNczluN0ZIQ09xUFNNRXlsY2JUTVFPV21PTjd3dENJaWk1X3A5UC1jMjhnTDhERENQMzVoekVrbFlwUFM2ZUhMSXJxVENLcWdUbS1rSUIyMzc2aGExTHRxOWVfSXFWUzVHbTEyNzliLS04cC1TMmRZUnoyZ05DZ0ZDcUU4Y1B1TE1KSjN6djdDd1RBaHZRdWhac0ZqTDQ2a3RSa3lzckJjdHFLcG9DbVlwdTk3VS1FdmdWdEFXbTlOQ3g5M3d2?oc=5",
+ "auto": true
+}

@@ -3902,6 +3902,9 @@ class MarketSessionTest(unittest.TestCase):
         self.assertEqual(self.ms.check_text("בתשואה לשנה, מניות הבנקים עלו ב-18% עד 27%.", pre), [])
         self.assertEqual(self.ms.check_text(bad, self.U(2026, 12, 13, 7, 25), ["קורוויב"]), [])  # ראשון
         self.assertTrue(self.ms.check_text("אנבידיה ו-VIX ירדו בחדות.", pre, ["אנבידיה"]))
+        # 18.12: נעילה מפורשת, והמשפט הבא באותה פסקה יורש את ההקשר; פסקה חדשה בלי הקשר — עדיין נבדקת
+        self.assertEqual(self.ms.check_text("השוק ננעל בזינוק חד בעקבות מניות השבבים. מניות בתיק כמו אנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]), [])
+        self.assertTrue(self.ms.check_text("השוק ננעל בזינוק חד.\nאנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]))
         self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
         self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
 
@@ -4020,3 +4023,17 @@ def test_past_future_tense_detection():
     assert cs.past_future("והשוק מתמחר העלאה נוספת ב-09.12 בסבירות של 98%", t)
     assert cs.past_future("הדוח יפורסם ב-20.01.2027", t) == [] and cs.past_future("מדד דצמבר יפורסם ב-15.01", t) == []
     assert cs.past_future("המדד פורסם ב-15.12", t) == []
+
+
+# ---------- סבב ד' (18.12): חדשות ----------
+def test_news_round_d_filters():
+    cn, na = load_module("collect_news"), load_module("news_ai")
+    assert cn.allowed("Yahoo Finance", "https://247wallst.com/a") is False and cn.allowed("Yahoo Finance", "https://finance.yahoo.com/a")
+    assert cn.allowed("Yahoo Finance", "https://www.reuters.com/a") and cn.allowed("Globes", "https://www.globes.co.il/a")
+    assert not cn.relevant("כיל - כל הכתבות והמידע הקשורים לכיל - עמוד 106")
+    t = dt.datetime(2026, 12, 16, 8, tzinfo=dt.timezone.utc)
+    it = lambda title, pay=False: {"title": title, "src": "Reuters", "link": "https://www.reuters.com/" + str(abs(hash(title))), "t": t, "desc": "", **({"pay": True} if pay else {})}  # noqa: E731
+    res = cn.top10([it("Nvidia shares fall after export news", pay=True), it("Fed raises rates again in December")])
+    assert [r["title"] for r in res] == ["Fed raises rates again in December"]   # כתבה למנויים לא נכנסת (המשתמש, 17.12)
+    assert na.same_story("סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין", "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרה של ברנשטיין")
+    assert not na.same_story("ברודקום מזנקת לאחר דוח רבעוני חזק", "אנבידיה צונחת בעקבות חקירה")

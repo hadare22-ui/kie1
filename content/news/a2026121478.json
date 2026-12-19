@@ -19,5 +19,7 @@
  "title": "Micron מזנקת 6.6% בתמיכה ברכישה חוזרת של מניות ובביקוש לזיכרון",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZWDR4SUZRSEFycEd1ZjJxVzQ5c2J2dDF0TTJWRVVCdXA4Nl9sb2JDMlVfSVRvV1FLVjlMeFNqb3BjQ2VLZFUzZWs0Nm9SYy02S2pSQXRHOHluSmE1LTNIbDdIYlhldjMwUHc2dw?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

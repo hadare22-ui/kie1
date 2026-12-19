@@ -19,5 +19,7 @@
  "title": "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBtcWY4T1lnX281cEtGdTlQVmtRaVVGM084ak9HOG5QdnVOYnc0VkJfUE1PMDU2WjVGRUszR3pLTmd4QjJrMUszOXpnTENmNG9ydjZaR19XQWg0Y3I4dHN1WkpJWlNRNl9UTW1fUHdvYXk?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

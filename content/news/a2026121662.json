@@ -19,5 +19,7 @@
  "title": "קונסטליישן אנרג׳י איבדה כ-38% בשנה, וולס פארגו עדיין רואה יעד של 352 דולר",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNm9CaF9Yc2w3YmtfZnZEME13M2FJcElBdUlIV1dqRTNUMU5HeU4wSTgzNVBJN1BjOGNSZ0Z3Q1VDd1NpeUN3aWJ4SDg5cVUwUnM2amlKUmxGU25uTXpZNzZGbEZkS1REeGtzOU5vcEp3cFAzRXE3SE9NOE05N2lZUzhaNWZKVHk1WUxhQ2Jfb3gtdGg3czV3Sy0xLXAtcVg4TlNaMnpXYTRiR3FV?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

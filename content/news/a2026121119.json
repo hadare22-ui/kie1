@@ -17,5 +17,7 @@
  "title": "Canaccord מעריכה ש״ירידת נביוס הייתה מוגזמת״ ומציבה יעד של 190 דולר",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbjJvMHh4VmJLRDhMc0JpUm11SnJDUzhMSElCbEFyWEJKcXlheUVDSHFFNWx2dm04Yk9RR2hOY0tRNUdUUC0tUUlTTXo2UU5jcUdhZ3d6QWFvNm84bk5DWkM4d0xtQlRLRkhGMlBuMU1PdHI5UVI5a2FRQVJ5SDNfSnV4SlBPV0R2SkQweUVQUDBVX1prWmw0Ykd1RUxyQQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

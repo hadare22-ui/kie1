@@ -34,7 +34,12 @@ jobs:
         run: |
           git add content/manifest.json
           git diff --cached --quiet || git commit -m "manifest"
-          git push origin publish:main
+          # 14.12: נדחה כי commit של נתונים נכנס באותו רגע — עד 3 ניסיונות עם מיזוג main העדכני
+          for i in 1 2 3; do
+            git push origin publish:main && break
+            [ "$i" = 3 ] && { echo "::error::הפרסום ל-main נכשל 3 פעמים"; exit 1; }
+            sleep $((i * 10)); git fetch origin main && git merge --no-edit origin/main
+          done
           git push origin --delete "${GITHUB_REF_NAME}"
       - uses: ./.github/actions/deploy
         with:

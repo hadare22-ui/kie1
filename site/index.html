@@ -2208,10 +2208,15 @@ async function loadFromFiles() {
     window.ALERTS = (market[3] && market[3].items) || [];
   }
   var GSTATE = {}; /* שם קבוצה → true (נטענה) או Promise (בטעינה) */
+  function dataWarn() { try { var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.style.cssText = 'position:sticky;top:0;z-index:50;background:#5a1a1a;color:#fff;padding:8px 14px;text-align:center;font-size:.95rem';
+    b.textContent = 'מחירי התיק לא נטענו כרגע — מספרים בעמוד עשויים להיות ישנים. נסו לרענן את הדף בעוד דקה.'; document.body.insertBefore(b, document.body.firstChild); } catch (e) {} }
   function loadGroup(g) {
     if (GSTATE[g] === true) return null;
     if (GSTATE[g]) return GSTATE[g];
-    return GSTATE[g] = Promise.all(GROUPS[g].map(function (i) { return opt(FILES[i] + '.json').then(function (v) { market[i] = v; }); })).then(function () { applyMarket(); GSTATE[g] = true; });
+    return GSTATE[g] = Promise.all(GROUPS[g].map(function (i) { return opt(FILES[i] + '.json').then(function (v) { market[i] = v; }); })).then(function () {
+      /* קובץ המחירים לא נטען: ניסיון נוסף, ואם עדיין לא — הודעה גלויה במקום מחירים ישנים בשקט (16.12: NVDA "‎+36%" מהתוכן הישן) */
+      if (g === 'core' && !market[0]) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return opt('stocks.json'); }).then(function (v) { market[0] = v; if (!v) dataWarn(); });
+    }).then(function () { applyMarket(); GSTATE[g] = true; });
   }
   /* אילו קבוצות צריך כל עמוד (נמדד לפי הנתונים שכל עמוד קורא בפועל). עמוד לא מוכר — הכול, כדי לא לפספס. */
   function groupsFor(h) {
@@ -2578,7 +2583,7 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
           (i.pay ? ' <span class="lv-lvl lv-pay" title="הכתבה זמינה למנויים בלבד">למנויים</span>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.dom ? ' · ' + esc(i.dom) : '') + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
           (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
       }).join('');
-      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן כל שעה · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן 4 פעמים ביום (10:00, 14:00, 18:00, 22:00) · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
         '<div class="lv-days">' + tabs + '</div>' + (D[k].digest ? '<div class="panel lv-digest"><b>תמונת היום:</b> ' + esc(D[k].digest) + '</div>' : '') + (li ? '<div class="panel"><ol class="lv-hot">' + li + '</ol></div>' : '');
       [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) { HOTDAY_IL = v; HOT_PICK_IL = 1; } else { HOTDAY = v; HOT_PICK = 1; } hot(el, cfg); }; });
     } catch (e) {}

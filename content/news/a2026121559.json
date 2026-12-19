@@ -15,5 +15,7 @@
  "title": "Macquarie Tech חתמה על חוזה בשווי 709 מיליון דולר למרכז נתונים עם Anthropic",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXV0a2lKa0VrVmFQYlYxQ2xNZ0NyVi1kb0VoU1pJZ3hMZmRvTm1rQ01VYzFzMWVLX0tPVUQ2ME5JRXlYRzBrV0pWUWdqSXBHdVpSSFB2c0pKbUhRb3Z6SjduSEZMUXpCdEx6M3p5Nm5UVnYybDF2YVhCMHNhTVRfeUZiWm5peU9iajU2QjlINkFMOE9ZLUZ3RXJ3dmdvem9pZ2NvTDdTZF9rMFVIclVhODl2RF9IYVkwSS05WEtB?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

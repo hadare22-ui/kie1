@@ -15,5 +15,7 @@
  "title": "קונסטליישן אנרג׳י איבדה 38% בשנה, וולס פרגו עדיין רואה יעד של 352 דולר",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOa3JDanBybHppVzBjLVFMSUJKUzZ6LXVKRVp6NU1mN1p1aDRNdXNmOE0zWHJtRjBHbGtCOW5HR040NXktbFM4eWROSmVHMWVGbFdwbVVuRi1ONUhhcDlNMl9tNWJRN21lV18zdHVxTHJjenpMWG41MFFJMFBhZWd1OXpONnl4ZmNmU2JWRDIzUEZPTTMyQjhNNE53VQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "AVGO": "+"
+ },
+ "impact": "ברודקום (AVGO) נהנית מהרחבת הקשר עם לקוח AI חדש, בזמן שהשוק בוחן את הביקוש לשבבים מותאמים.",
+ "k": 2026121775,
+ "macro": "תחרות גוברת על שבבי AI מותאמים בין הלקוחות הגדולים מאיצה את המעבר מ-GPU מוכנים לפתרונות פנימיים.",
+ "src": "Investing.com",
+ "sum": "לפי דיווח Investing.com, SpaceX מפתחת שבב AI מותאם אישית בשיתוף פעולה עם ברודקום. מניית ברודקום עלתה ב-3.07% אתמול (16.12).",
+ "t": [
+  "AVGO"
+ ],
+ "title": "SpaceX פועלת לפיתוח שבב AI מותאם בשיתוף ברודקום",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lNXpXY3Q1X19QTnFJWVp5YjJUY3JwSUtYYmtSWGZRYlk4d2JHUG1zVU0tWldsMGZYRm1DQlN4RWZWSk9RNXdPcENLbTFBUVdIRGZ4aXFOMVF2cWxERGs0OXlDUHJ0RUpqN2Q4aEJDRDc?oc=5",
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
+}

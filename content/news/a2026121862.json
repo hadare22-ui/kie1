@@ -1,0 +1,23 @@
+{
+ "cat": "רגולציה",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "SKHY": "±"
+ },
+ "impact": "אנבידיה (NVDA) היא המושפעת הישירה; ירידה במניה עלולה להשפיע גם על ספקים ושותפים כמו TSM ו-SKHY.",
+ "k": 2026121862,
+ "macro": "מתח רגולטורי סביב יצוא שבבים לסין ממשיך להוות גורם סיכון מרכזי לסקטור הבינה המלאכותית.",
+ "src": "The Verge",
+ "sum": "גורמים רגולטוריים מרחיבים את הבדיקה סביב אנבידיה ומנכ\"לה ג'נסן הואנג. בנוסף, ועדת סנאט מאיימת לחייב את הדירקטוריון של החברה להעיד על יצוא שבבים לסין. המניה ירדה ב-3% במסחר הלילי לפי הדיווחים.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "SKHY"
+ ],
+ "title": "החקירות נגד אנבידיה וג'נסן הואנג מעמיקות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU2llVFEzTzBjQ2VGVjBFbTFScmR1NjVfbFY1MHc3eHFEc3NMWHIySnZZVEUtb2xKc0p5UmRoYkFSbWpuVldIMHNRVFJhc2tlaHUzVDNfZ3p6MkprcDZ4MTI5V2JrTDhXSG9Ja211enlHd201SmFxemZvbHF5ZTVMNHpYTmlRVDZMQmR1dG1fWGhXWnFqU1NLcy11WENrV3haVWc?oc=5",
+ "auto": true
+}

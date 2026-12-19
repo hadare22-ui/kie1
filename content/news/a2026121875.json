@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "TSM": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) במרכז, וההשפעה נוגעת גם לברודקום (AVGO), טי-אס-אם-סי (TSM), קורוויב (CRWV) ונביוס (NBIS) שמושפעות ממצב רוח ה-AI.",
+ "k": 2026121875,
+ "macro": "שוק ה-AI נע בין אופוריה לחשש מסוגיות של מימון, תחרות וכללי יצוא לסין.",
+ "src": "Reuters",
+ "sum": "סקירה של רויטרס מתארת את התנודתיות הגדולה של אנבידיה במהלך 2026, שכללה מעבר מאופוריה לחרדה ודחיפה לשינויים בשוק השבבים. הדיווח מציג את השינוי במצב הרוח של המשקיעים לאורך השנה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "הטלטלות של אנבידיה ב-2026: מאופוריית ה-AI לחרדה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdDd2clp3bTJiVklmbFJJOFppeHBTekEyNkFOcDVJUXdudURSLUt2akJneGVfMlZHR0hkaFVuVmlYU1ZwRHMwV3Zzc2Z4WHpOTF9lUFp5ZTMwbUxYWEtaZi13WVlid1Exbk1PaDc5Z2ZyLTRUa2o2WHdqVXRtY3lFeFF5QXk4Y0Z6SEh2Sk9aQmxNSkNPZjVTVnYzTTE3dndWM3o1blhadlp3SkE?oc=5",
+ "auto": true
+}

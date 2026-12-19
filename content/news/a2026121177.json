@@ -19,5 +19,7 @@
  "title": "ג'נסן הואנג התפטר מתפקיד מנכ״ל אנבידיה; המניה צוללת",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Pai01VGVSYl9HYVdyS1VMM3dHMXdibjBXaDdYRk5oV1ZMR0JpWW5QdnEwNUZpa2cwMGNOUjA4WURkT3ZFeG9ZNk9BWDFkWWg3WVFHRHl0N093YmF5VFFPamhMaw?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

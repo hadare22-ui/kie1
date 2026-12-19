@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "±"
+ },
+ "impact": "אנבידיה (NVDA) מושפעת ממדיניות המכירה והבעלות על תשתיות AI בשווקים בינלאומיים, ומהשפעה על מודל העסקי שלה.",
+ "k": 2026121883,
+ "macro": "המתח הרגולטורי סביב יצוא שבבי AI מתמשך, ומשפיע על יכולת החברות להרחיב פעילות בחו״ל.",
+ "src": "ביזפורטל",
+ "sum": "אנבידיה מבקשת להישאר בעלת השרתים שהיא מוכרת מחוץ לארה״ב, לפי דיווחים. מניית אנבידיה נסחרת ב-141.22 דולר (+2.50%).",
+ "t": [
+  "NVDA"
+ ],
+ "title": "אנבידיה רוצה להישאר הבעלים של השרתים שהיא מוכרת מחוץ לארה״ב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jVmMwODlkODZFMHJIaER4aUE4QXNpb3p3UVRGVEZzSkRubVBiZldpRWRWN3FYekJiS1JXQ2MtNjVKdkdyejAtWG11c3BRekpxQU9sZlJvaDJLcUVzcG9wdzlpSWV6eEI2?oc=5",
+ "auto": true
+}

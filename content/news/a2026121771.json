@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "TSM": "+",
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "אנבידיה (NVDA) היא המושפעת הישירה; גם TSMC, CoreWeave ו-Nebius נהנות מהמורל החיובי בתחום ה-AI.",
+ "k": 2026121771,
+ "macro": "מדיניות הייצוא האמריקאית לסין נותרת נושא מרכזי בשוק השבבים והשפעתה על הרווחיות של היצרניות.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה זינקה בעקבות דיון שהסיר חשש מרכזי בנוגע למכירות שבבים לסין. המניה נסחרה ב-123.28 דולר, בעלייה של 3.41% אתמול.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה מוסיפה 300 מיליארד דולר לאחר דיון עם לוטניק שהסיר חשש מרכזי בנוגע לשבבים לסין",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUHMxNEp5cVlHcnNWTW9JazBZRHdjekgtQlhiSUNkTWxQM2pvV3lFdjJ1bDRIaGhyazNQZVN0VHJlY0hIWmxGTGpFUWZDRG12cWNCQTQzSTN0TUpuU2pNVkVadUN4d0Etc1NYNzBUbDlFN3hSX2ZaTkJzeWVwUVBJNDVSSEVYNDVZa3UzYlNBczY2Nm02blRUQkE4Yy0?oc=5",
+ "auto": true
+}

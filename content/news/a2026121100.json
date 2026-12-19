@@ -17,5 +17,7 @@
  "title": "מרוול מציגה תוכנית צמיחה ב-AI עד 2028 ומגינה על עסקת לומנטום",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdHc1d0hSU3dFOEJuUEpRVEFvdURieHVWNlZua0dkS3J6OUhUaFdqY1kzbnV3ZEhmeUNJWFlLdDZhMFd1WC1qdWV5ZE8tZ1lfSFA3LW5FLXJyWnVSUHZ1NklYNF9ZSnpMa2djRllXZGI3ZHkwbVR3VElzSlp5a0ZueGxZV1RNZ0hiTF9uNDRIN0RfSkRMSTYxUV9YRnFqMEk?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

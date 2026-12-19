@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) עלולה לספוג לחץ רגולטורי ותדמיתי נוסף, שעשוי להשפיע על תזמון משלוחים ועל אמון המשקיעים.",
+ "k": 2026121777,
+ "macro": "הרגולציה על ייצוא טכנולוגיה מתקדמת הופכת לנושא פוליטי דו-מפלגתי בוושינגטון.",
+ "src": "Reuters",
+ "sum": "לפי Reuters, לוטניק מתמודד עם זעם דו-מפלגתי בסנאט ומסיט את האחריות מעצמו בפרשת ההברחה של שבבי אנבידיה. ועדת סנאט מאיימת לחייב את הדירקטוריון של אנבידיה להעיד.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "סנאטורים מציקים לשר המסחר לוטניק בנוגע להברחת שבבים של אנבידיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
+ "auto": true
+}

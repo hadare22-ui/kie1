@@ -15,5 +15,7 @@
  "title": "IBM מזנקת 6% בעקבות שדרוג ההצפנה: ״השיחה הראשונה שארגונים יעשו תהיה ל-IBM״",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVUJCUTR4cGxXY2FaeVdyR053OVQ3QTVXWHRLZmFFbHRyLW0tRlNfNW5VN0ZzbUFUQlhPVmRQc0YzU2x1VndUWHJ3S2p0anhlNkxDZzVHSFE0MWZicVNLekZkbG05ZzZLd0F6RFFwX3I4MV83bDFXeDlHNkNHYUwxTV9QSnBaZi02VWdrWVBNRkp2bzFSdTZhd0tIaGFNOHF0dm1fQ0haaDlRMjZBNmtGdDBvUEZMU1NjcHRB?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

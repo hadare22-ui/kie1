@@ -15,7 +15,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30  # 16.12: ריצות הגיעו ל-16.7 דקות
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/collect_news.py data/hotnews.json
