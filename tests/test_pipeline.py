@@ -556,6 +556,57 @@ class NumberCheck(unittest.TestCase):
         self.assertEqual(self.u("יעד של 12.11$", "{}"), ["12.11"])
 
 
+class NewsVC(unittest.TestCase):
+    """חדשות הון סיכון (--market vc): אותו צינור, "התיק" = שלוש הקרנות ב-content/site/vc.json, וכל ידיעה מסווגת (cat)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cn = load_module("collect_news")
+        self.addCleanup(setattr, self.cn, "MARKET", "us")
+
+    def test_vc_portfolio_is_the_funds(self):
+        self.cn.MARKET = "vc"
+        info = self.cn.portfolio_info()
+        self.assertEqual(set(info), {"DXYZ", "VCX", "RVI"})
+        self.assertIn("אנתרופיק", info["VCX"])
+        self.assertIn("Mercor", self.cn.vc_port_words())
+
+    def _check(self, o):
+        self.cn.MARKET = "vc"
+        it = {"title": "אנתרופיק גייסה סבב חדש", "he": True, "ctx": {"alts": [], "descs": []}}
+        base = {"title_he": "", "what": "אנתרופיק השלימה סבב גיוס חדש ממשקיעים.", "why": "הסבב משפיע על שווי האחזקה של הקרנות שמחזיקות בחברה.",
+                "tickers": [{"t": "VCX", "how": "אנתרופיק היא האחזקה הגדולה בקרן"}, {"t": "NVDA", "how": "לא ברשימה"}], "level": "עיקרי", "cat": "גיוס"}
+        base.update(o)
+        return self.cn.check_explained(base, it, self.cn.portfolio_info())
+
+    def test_vc_accepts_fund_tickers_and_category(self):
+        errs, val = self._check({})
+        self.assertEqual(errs, [])
+        self.assertEqual([x["t"] for x in val["tickers"]], ["VCX"])
+        self.assertEqual(val["cat"], "גיוס")
+
+    def test_vc_category_required_and_validated(self):
+        self.assertIn("קטגוריה לא תקינה", self._check({"cat": "אחר"})[0])
+        self.assertIn("קטגוריה לא תקינה", self._check({"cat": None})[0])
+        errs, val = self._check({"level": "לא רלוונטי", "cat": None, "tickers": []})
+        self.assertEqual(errs, [])  # לא רלוונטי — מוסר בהמשך, בלי קטגוריה
+
+    def test_vc_main_without_ticker_is_ok(self):
+        errs, _ = self._check({"tickers": []})
+        self.assertEqual(errs, [])
+
+    def test_cli_flag_selects_vc_queries(self):
+        seen = {}
+        def fake_gnews(q, d, he):
+            seen.setdefault("q", set()).add(q); return []
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")):
+            self.assertEqual(self.cn.main(os.path.join(td, "hotnews_vc.json"), "--market", "vc"), 1)
+        self.assertEqual(self.cn.MARKET, "vc")
+        self.assertIn("venture capital", seen["q"])
+        self.assertIn("הון סיכון", seen["q"])
+        self.assertNotIn("Wall Street", seen["q"])
+
+
 class NewsIsrael(unittest.TestCase):
     """חדשות בורסת תל אביב (--market il): אותו צינור, "התיק" = 16 מניות עמוד ישראל."""
 
