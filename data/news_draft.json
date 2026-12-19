@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-19T18:24+02:00",
+  "generated": "2026-12-19T22:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3196,
+    "input_tokens": 3043,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4603,
+    "output_tokens": 3847,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3066,
+    "input_tokens": 3107,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4180,
+    "output_tokens": 4694,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3248,
+    "input_tokens": 3352,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4730,
+    "output_tokens": 4951,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2660,
+    "input_tokens": 964,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4116,
+    "output_tokens": 1096,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23415,
+    "input_tokens": 688,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2510,
+    "output_tokens": 458,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 23922,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2436,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,10 +100,14 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 1,
+  "errors": [
+   "main item rejected: ג׳ים קרמר: ״יש יותר מדי ביקוש למה שמיקרון מייצרת״; Omdia צופ ['30', '322']",
+   "main item duplicate: אונדס זינקה 17% בשבוע בעקבות חוזה נגד רחפנים של הצבא האמריקא",
+   "main item rejected: אנתרופיק עברה שווי של 2 טריליון דולר ומתקרבת לדחיקת ספייסX מ ['24']"
+  ],
+  "rejected": 0,
   "items_collected": 476,
-  "items": 421,
+  "items": 422,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -103,144 +123,81 @@
    "ESLT": 6,
    "NICE": 0,
    "TEVA": 0,
-   "ICL": 2,
+   "ICL": 3,
    "AZRG": 1,
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 6,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "ענן",
-   "d": "19.12.2026",
-   "eff": {
-    "MSFT": "+",
-    "PLTR": "+"
-   },
-   "impact": "מיקרוסופט ופלנטיר עשויות להפיק תועלת ישירה מחוזים ממשלתיים גדולים בתחום המחשוב והנתונים.",
-   "k": 2026121953,
-   "macro": "הביקוש הממשלתי לתשתיות AI ממשיך להתרחב ומהווה מנוע נוסף לתחום הענן מעבר לביקוש המסחרי.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח, הפנטגון שוקל הזרקת מחשוב בהיקף של כ-50 מיליארד דולר, כשספקי הענן אמזון, מיקרוסופט ואורקל נמצאים בראש רשימת המועמדים. מיקרוסופט עלתה ב-2.95% ביום המסחר האחרון ל-452.15 דולר.",
-   "t": [
-    "MSFT",
-    "PLTR"
-   ],
-   "title": "הפנטגון מבקש הזרקת מחשוב בסך 50 מיליארד דולר; אמזון, מיקרוסופט ואורקל בראש התור",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenVyR212Y28xVmYwUmJUX3BES3ZyM0lXem1fU2ZFaGlQVy1GMk5pVTl3cVA3d19ZSmRiZ25qbFV1dkQ5TnRZcGxaVUEtamNaemJDZXRLSXhBWGlMV1NEcHZvaENaeDlLMUx2cGpGVEx1d2xpQ0hlSW82MUNSZFdQdnhjNHJOczJ3S2VtSTdvTVRiX0V4QUJJQVF6ZWtsc1pubEE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "19.12.2026",
-   "eff": {
-    "SNDK": "-",
-    "MU": "±"
-   },
-   "impact": "סנדיסק וגם מיקרון, שחשופות לשוק הזיכרון, עשויות להיות רגישות לתנודתיות בתמחור ובהיקף הרווחים.",
-   "k": 2026121955,
-   "macro": "מחזור הזיכרון הנוכחי מציב שאלות על קיימות הרווחיות בענף השבבים לאחר תקופת ביקוש חריגה.",
-   "src": "TIKR.com",
-   "sum": "אנליסטים טוענים שהרווח השיא של סנדיסק ב-NAND נבע במידה רבה מגלישת מחירים מתחום ה-DRAM, ולכן עשוי להיות שאול ולא בר-קיימא. המניה ירדה 4.38% ל-92.32 דולר ביום המסחר האחרון.",
-   "t": [
-    "SNDK",
-    "MU"
-   ],
-   "title": "רווח השיא של סנדיסק אולי נשאל: NAND הרוויח יתר כגלישה מ-DRAM",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYm5iWkwwcVdPTjZDWnpGSWlHY0NWWUxVTFlQUmlkYWtSTzNxSXZwMGt4blNpNFF6bGxfNktzV1VGbFBnVDdxaGdsUmF5Q1YtamljT2w1NFJNZHJjR2p0Yy0xNVlzaWZvTG9PZ2dmbmhVM091NmpYOEpuLUt0UGtEYVA1dElOR1ZEbFg1dk9BalZLOFJ4TGJNQ1BWVmxZLXJnNTQ5ZXVRSXhjaFRQckJheTZQb2I?oc=5",
-   "auto": true
-  },
   {
    "cat": "זיכרון",
    "d": "19.12.2026",
    "eff": {
     "MU": "+",
-    "SKHY": "+"
+    "SKHY": "+",
+    "NVDA": "±"
    },
-   "impact": "מיקרון וספקי הזיכרון הקוריאניים עשויים ליהנות מביקוש מתמשך, אך הקנייה המוקדמת עלולה להעיד גם על חשש מהיצע מוגבל.",
-   "k": 2026121956,
-   "macro": "ביקוש מקדים לזיכרון מעיד על תנופת הוצאות ההון בתחום ה-AI, שמשפיעה על כלל שרשרת השבבים.",
+   "impact": "מיקרון (MU) נהנית מהביקוש הגבוה; SK Hynix (SKHY) ו-NVDA רלוונטיות לשרשרת האספקה של זיכרון ה-AI.",
+   "k": 2026121960,
+   "macro": "הביקוש לזיכרון AI מעלה את מחירי הזיכרון ומשפיע על רווחיות יצרני השבבים בכל השרשרת.",
    "src": "TIKR.com",
-   "sum": "אלעד גיל טוען שיצרניות השבבים רוכשות זיכרון HBM מראש, וצו הרכש של מיקרון בהיקף 172 מיליארד דולר משמש לדבריו כראיה. מיקרון נסחרה ב-806.37 דולר לאחר ירידה של 6.22% ביום המסחר האחרון.",
+   "sum": "מנכ״ל מיקרון אמר שה-HBM צפוי לצמוח פי שלושה משנה לשנה ב-2027, והמלאי כבר נמכר. החברה משאירה את העודף ללקוחות אחרים, ובהם SK Hynix. המניה ירדה ב-6.22% ביום האחרון ל-806.37 דולר.",
    "t": [
     "MU",
-    "SKHY"
-   ],
-   "title": "יצרניות השבבים קונות מראש זיכרון HBM; צו הרכש של מיקרון בסך 172 מיליארד דולר מציג זאת",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdXJfanJtZTFfelFWSFVPSVlOem9vakZ5Tm51WVJ5T19weEVteU1YNnVtTkthRm5nV1F4SHM3VjExZ1FOaDNXc1d4SWZSd0VnbURraVM2bXFiX05fS3R6dV9GZ1k5MUUzd0FQd0t2RmFnd2o3VnBVdmZOdjVqVE5ZNUNZRW02SWQ4aVEwVDhnc3JFR0Z2b3pfT1pNajhDTEpTcC1VejQxcm9qZUt2VENiOVRPa0J6TE14dnBhRnQySzl6MXAtemtHSWF6OA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "19.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "NVDA": "+"
-   },
-   "impact": "CoreWeave ו-Nebius חשופות ישירות לשינוי במודל התמחור מול אנבידיה, בעוד שאנבידיה עשויה לשמור על נתח רווח גבוה יותר.",
-   "k": 2026121957,
-   "macro": "מבנה הרווחים בשרשרת ה-AI נשאר נתון למשא ומתן בין ספקי השבבים לבין מפעילי הענן.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווחים, אנבידיה מבקשת לקבל 5 דולר לשעה מכל GPU הפועל אצל שותפי הענן, מהלך שעלול ללחוץ על הרווחיות של ספקי ענן ייעודיים. CoreWeave זינקה ב-7.56% ו-Nebius ב-3.74% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS",
+    "SKHY",
     "NVDA"
    ],
-   "title": "אנבידיה מבקשת לדווח לפי הדיווחים את 5 הדולר הראשונים לשעה מ-GPU של שותפי הענן",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTXUybkRZT1lvQ1NDeGpra3RNRFVKUW1MR1pub1V0V1IxTTVkb2NaM2xfcHZjYlhDVlk0dzlOajhWUjl3akhjM29pM0lobUlVaS1yaGt5MXN6dVJQMlJRUXJub3RCdmxTeU1FVUFvSFRkWmtwb005NHRyX1ZQUTdLM09DZXByT1VYQkFKYy1YZU1YTHJxUWNR?oc=5",
+   "title": "מנכ״ל מיקרון: ביקוש ה-HBM צפוי להשתלש פי שלושה ב-2027",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdEk1SDExRVlVdDJKZzcyLVp4XzNQUFc3YUJZOWJkWWpvMlYtMG1nZXdRTDk1eHpjQ0FiMDl2NERlQWx2RkFLd0Qwdzc4UTlpTUFZdHl4bjQ1Q1cwZDZ5UjNuSGdWUmtzZE0ya1hXZ0Z4Rm5BSDdrRmVRalBreEhTaWUwSUQwR2RZamc4cHlERnJGUkxLbFJQcG94QXk5ZXA4bXFWVGtqRkozNEpjOFBBU1pJVThJTnY0b0FuUE12QTQwVm84M0xZUFpn?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "19.12.2026",
    "eff": {
-    "QCOM": "±"
+    "QCOM": "-"
    },
-   "impact": "קוואלקום, שמתחרה ב-ARM בשוק השבבים הניידים והרובוטיים, עשויה להיות מושפעת מהגברת העניין בארכיטקטורה זו.",
-   "k": 2026121958,
-   "macro": "התאוששות שוק השבבים והתעניינות בבינה מלאכותית ברובוטיקה ממשיכות לתמוך במגמת העליות בסקטור.",
-   "src": "TIKR.com",
-   "sum": "מניית ARM זינקה ב-24% במהלך השבוע בעקבות שיתוף פעולה של Anthropic בתחום הרובוטיקה ותיקון בשוק השבבים. אנתרופיק עצמה עלתה ב-12.78% ביום המסחר האחרון ל-155.07 דולר בשיעור הפנימי של הסבב.",
+   "impact": "קוואלקום (QCOM) מציגה סימני לחץ בשוק הסמארטפונים ומבצעת התייעלות בפעילות הנרכשת.",
+   "k": 2026121961,
+   "macro": "האטה בשוק הסמארטפונים מלחיצה חברות שבבים שאינן חשופות לביקוש ה-AI.",
+   "src": "ביזפורטל",
+   "sum": "קוואלקום מאשרת קיצוצים של כ-5% מעובדי אלפאוויב, שנה לאחר הרכישה. הקיצוצים מגיעים על רקע ירידה בביקוש לשבבים לסמארטפונים. המניה נסחרת ב-168.85 דולר.",
    "t": [
     "QCOM"
    ],
-   "title": "מניית ARM זינקה 24% בשבוע בעקבות שיתוף הפעולה של Anthropic ברובוטיקה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc2owaGg3SUlTazVrei12Wm9VNEtBN1NINnhtZ1IwVHNDSTVKREsxYzhpZEE1QzlwMFlaZE1weGlocXh6a1NPd3BFN0gzSkRFM2J0N0hsQWl2Wk0xdTRKRUtYdHIwOTdtcE51Qk9EV0dGdVowdnlZMzYyYUd0QVgzTWZjb0NzUi0yaFJuQ01mQmpDS05LdFg0QkROMzFZLWNlZi1ubmtJSE1hQ3Z2YXQ0?oc=5",
+   "title": "קוואלקום תפטר כ-5% מעובדי אלפאוויב, שנה אחרי שרכשה אותה",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qc0ZPc05WLWVHXzh2Z2FOOTVpM3RpZkVPOHlhaFdndnFuLUZYRXZTQk1tODU4QkF4d1FNazh4YzlkZ3duMi1UMWxOa0Uyb0RSajFoamtveDRENTAzVmZxLTAyS0pwaXExZDRCdA?oc=5",
    "auto": true
   },
   {
-   "cat": "ביטחון",
+   "cat": "אנרגיה",
    "d": "19.12.2026",
    "eff": {
-    "ONDS": "+"
+    "BE": "-"
    },
-   "impact": "אונדס היא המניה בתיק החשופה ביותר לביקוש הביטחוני; השפעה על שאר המניות בתיק מוגבלת.",
-   "k": 2026121959,
-   "macro": "הוצאות הביטחון האמריקאיות על מערכות אוטונומיות וטכנולוגיות נגד רחפנים ממשיכות להתרחב.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אונדס זינקה ב-17% במהלך השבוע בעקבות חוזה לפתרונות נגד רחפנים עם הצבא האמריקאי. המניה עלתה ב-10.90% ביום המסחר האחרון ל-4.68 דולר.",
+   "impact": "בלום אנרג'י (BE) מציגה מכירות של פנים, שעשויות להעיד על זהירות אצל ההנהלה.",
+   "k": 2026121962,
+   "macro": "מכירות פנים בחברות אנרגיה לבינה מלאכותית מעוררות שאלות על תמחור הסקטור לאחר העליות.",
+   "src": "Investing.com South Africa",
+   "sum": "הממונה על החשבונאות בבלום אנרג'י מכרה מניות בשווי 1.51 מיליון דולר, ובכיר נוסף מכר מניות בשווי כ-532 אלף דולר. המניה נסחרת ב-212.87 דולר ועלתה ב-0.31% ביום האחרון.",
    "t": [
-    "ONDS"
+    "BE"
    ],
-   "title": "אונדס זינקה 17% בשבוע בעקבות חוזה נגד רחפנים של הצבא האמריקאי",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTUFUYXFYMnAtME1XcllsdElHT09XZXJjZXREa2JYNlhGdnQ4dkZEOTNOQUF3SlB2c2ZEUmdWeTFrZVJueG1nRVFPUkw3dlpxenF3VUhlaXNBSWxmaFlXbHp2UGJEVzkyQkQ1TjJFN2xqOG1EeW51NFFkRzZDTV9JZlM3QkdMZVVnSmI2aHo5aWxiUTg?oc=5",
+   "title": "בכירה בבלום אנרג'י מוכרת מניות בשווי 1.51 מיליון דולר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcnhuNHJlTUwySGkxNkYxalBBT1A5Uk1pd3pqMFlCUnU1X1k2YXhWb09HRmFCQTc4SWdRNHl3bXEwU3dzeGN5bF85aVl1ZUJrQW9peFVNNTFrSkRabWlVQzROR1R4NGh3NWhLekkySzg4RDVVVXhwZFJnUU9VcEFYcUpkcHJub2hST3JPQVlja2dfcEZMUENtak1rQ2U1NWQ4ZjVGNkVHMnh3Z21iaEQwd29BenkxT2ZY?oc=5",
    "auto": true
   }
  ]
