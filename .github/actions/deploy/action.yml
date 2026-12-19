@@ -12,6 +12,15 @@ runs:
       with:
         path: ~/.npm
         key: npm-wrangler3-v1
+    # פרסום איטי לא מחזיר את האתר לנתונים ישנים (11.12: deploy של commit ישן עקף פרסום חדש יותר):
+    # אם main התקדם מאז ה-checkout וה-checkout הוא אב שלו — בונים מ-main העדכני
+    - shell: bash
+      run: |
+        git fetch -q --depth=200 origin main || exit 0
+        H=$(git rev-parse HEAD); M=$(git rev-parse origin/main)
+        if [ "$H" != "$M" ] && git rev-list origin/main | grep -q "$H"; then
+          echo "main התקדם ($H → $M) — בונים מהגרסה העדכנית"; git checkout -q "$M" || echo "::warning::לא ניתן לעבור ל-main העדכני — בונים מה-checkout"
+        fi
     - shell: bash
       run: bash scripts/build_dist.sh
     - shell: bash

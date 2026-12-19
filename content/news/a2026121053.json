@@ -19,5 +19,7 @@
  "title": "מיקרון מזנקת בכ־10% ויכולה כעת לרכוש מניות בכ־35 מיליארד דולר",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xV0pLaGdWTkR2QmZQQjVCTkJNN2VDRmZoTWFkdlQyRTlLdnMxR1RrNVJnVDA3R0xUbjFmSU1kNllHWk45aFVDWEZpNDUzeVl5dVlWd2kzVThjZnhMRUVmN1BWbDhyNTJuVmNIR1pOdjA?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

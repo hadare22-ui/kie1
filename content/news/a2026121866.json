@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "18.12.2026",
+ "eff": {
+  "MU": "±",
+  "SNDK": "±",
+  "SKHY": "±"
+ },
+ "impact": "מיקרון (MU) עצמה, וגם סאנדיסק (SNDK) ואס-קיי הייניקס (SKHY) כחלק מסקטור הזיכרון.",
+ "k": 2026121866,
+ "macro": "הביקוש לזיכרון לשבבי AI נותר חזק, אך השוק מתמחר את הסיכון לעודף היצע בהמשך.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון דיווחה על תוצאות שעקפו את התחזיות, אך ההנהלה לא ראתה מתי ההיצע ישיג את הביקוש, והמניה נפלה במסחר המאוחר.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "מיקרון עקפה את התחזיות ברבעון הראשון; המניה נופלת במסחר המאוחר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTXZHc19FZ29MQWp4NmVmd08xTXJCeEM4emMxY3VYeUpIZGduYzVfcDlhQUx6eXl3U01pSUVpbTZ5dWxWcUF5X0lhYmt1WGxDOUlxVjlLTktORllvdVVvTjFzd3ctaGxOaTVFOHlhc0VTcUhmcUtBaVp0bTJLRVJRT3BHSXpWTW1IcUxNakstN1BDUWpXTkZWMA?oc=5",
+ "auto": true
+}

@@ -19,5 +19,7 @@
  "title": "ארה\"ב מאשימה מנכ\"ל סיני בסיוע להברחת שבבי אנבידיה לסין דרך מגאספיד",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CUFlJX2xHSEpjTGplQWlyTFdIWXVPc0xkZ3M3R19CTWx4VWpfdGdTZTZrUkNZLW5HRXVHdFhSZFpXNURCbThPeG1wRk5aUjI4M3BfeExFbldfUk5FcHRmZ1NLREFXaEhT?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

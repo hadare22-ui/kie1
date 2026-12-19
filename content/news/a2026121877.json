@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "18.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "ההשקה משפיעה באופן עקיף על מיקרוסופט, אלפבית ו-Anthropic בתיק, שמתחרות או שותפות בתחום מודלי השפה והעוזרים החכמים.",
+ "k": 2026121877,
+ "macro": "מירוץ מוצרי ה-AI בין השחקנים הגדולים ממשיך להתחזק, וההשקות מגבירות את התחרות על משתמשים ועל מחירים.",
+ "src": "TechCrunch",
+ "sum": "OpenAI הודיעה על הוספת אפשרות לצ׳אט וידאו חי ב-ChatGPT. מדובר בהרחבת המוצר למשתמשים.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT"
+ ],
+ "title": "OpenAI מוסיפה צ׳אט וידאו חי ל-ChatGPT",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wT1ZWQl9tem5DMjNSRnVjNHZ5NzEyYkZFZGZJOVo3SUZBZVRaV0lybHRCZTVTZnl3NmpCd0tqWUlQY2xpLXhadWRqendMX0NBYlNOeHJUQlZocENxVi1MbTdyc2dWRHNNQ2kxMnFNZDZIZ19DVVppVGwzRENUZw?oc=5",
+ "auto": true
+}

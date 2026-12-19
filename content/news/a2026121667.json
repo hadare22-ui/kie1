@@ -19,5 +19,7 @@
  "title": "סנדיסק יורדת ב-4.58% לאחר ירידה בביקוש לזיכרון ומחירים מתמתנים",
  "tone": "warn",
  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOWhyS1M0R1Zad3NwY0FaOFRrd0RuR05ST1NPQVdFQnI4MUx4M0JGeEhRR0tha3NXd1E2NkZBQW1lTjYyU1Z4dHRwTDQ0U255OXVYTV83UE9EWHRscmNBYUs4djVXLXVIQU5ZWTI0aWpnLUFkbVJ5Z050VDZFVmlGekN5SEpiemkwSm95aDNjWUNGclAxVHo3djNjenJ4VlF2cVFRbEVB?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

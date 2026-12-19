@@ -19,5 +19,7 @@
  "title": "טים קוק: אפל היא הלקוחה הראשונה והגדולה ביותר של TSMC באריזונה",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWVvT2JSNmFZUHlaRW9vMHZTaFhQQW5GTW81V3ljcHZsS0p5WGR1OE5Ydk82OXVZUDkyZFBGUHNNMFRQT3hBbm1VVS1WaFlyamtORG9yRTRyQkQ3RGlCNHk4ellIekNBcG1NazEwLUs4dUtwM04yNFpnTXNHWWV3cWJjZUZwNmtodnFST1FaUVJRS1gwem90R0xpZ0FTMVk1YzRKRkVCbzFDaUxMdnFodkRqSTlqVTdNYzZnRWR1VQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

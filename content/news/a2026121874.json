@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "18.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "MSFT": "±"
+ },
+ "impact": "אמזון (AMZN) נהנית ישירות מהתחזית, ומיקרוסופט (MSFT) נמצאת בתחרות ישירה מולה בשוק הענן.",
+ "k": 2026121874,
+ "macro": "ביקוש לתשתיות ענן ולבינה מלאכותית ממשיך להיות המנוע המרכזי של צמיחה בתחום התוכנה והענן.",
+ "src": "Yahoo Finance",
+ "sum": "אנדי ג'סי, מנכ״ל אמזון, אמר ש-AWS צפויה לצמוח בכ-40% שנה על שנה ב-2027 וב-2028. ג'סי הוסיף שהענן עשוי להגיע להכנסות שנתיות של מעל טריליון דולר.",
+ "t": [
+  "AMZN",
+  "MSFT"
+ ],
+ "title": "מנכ״ל אמזון: AWS תצמח ב-40% שנה על שנה ב-2027 וב-2028",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWmJDZktPS2hJMGhMaXZJaldfN1hmSk9pclBIeS1KWTlVNVdHNndqOWI1N2JMSDI3TWdFS1ZZYjJHWjEzeTYxdzl2RmI0NFVxUVRWMzFrNEhBd3VST09TSG1SNTNJUFRxZm11WVhLQktIcWlNQV96QkFjYk9TMW5KUE16SFJ5TDdNdmpwNUxB?oc=5",
+ "auto": true
+}

@@ -36,6 +36,9 @@ def d(s):
     return dt.datetime.strptime(s, "%d.%m.%Y").date()
 
 
+ISSUES = False  # פתיחת issue (= מייל וטלפון) כבויה
+
+
 def main():
     now = dt.datetime.now(IL)
     today = now.date()
@@ -114,11 +117,19 @@ def main():
     for a in found:
         print(" -", a["text"])
 
-    if first or not found or not os.environ.get("GH_TOKEN"):
+    # בלי התראות במייל (המשתמש, 18.12): ההתראות נשמרות ב-data/alerts.json ומוצגות באתר בלבד; לא נפתח issue
+    if first or not found or not os.environ.get("GH_TOKEN") or not ISSUES:
         return 0
     body = "\n".join(f"- {a['text']}" + (f" — [לדיווח]({a['link']})" if a["link"] else "") for a in found)
     body += "\n\nהאתר: https://kie1.pages.dev" + (f"\n\n{MENTION}" if MENTION else "")
     title = f"התראות תיק — {now.strftime('%d.%m %H:%M')} ({len(found)})"
+    try:  # ההתראה הקודמת נסגרת — לא נערמות התראות פתוחות (16.12: #163, #183, #187, #189 פתוחות)
+        r = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", "התראות תיק in:title", "--json", "number", "-q", ".[].number"],
+                           cwd=ROOT, capture_output=True, text=True, check=False)
+        for num in r.stdout.split():
+            subprocess.run(["gh", "issue", "close", num, "--comment", "הוחלפה בהתראה חדשה."], cwd=ROOT, check=False, capture_output=True)
+    except Exception:  # noqa: BLE001
+        pass
     try:
         subprocess.run(["gh", "issue", "create", "--title", title, "--body", body, "--label", "alert"],
                        check=True, cwd=ROOT, capture_output=True, text=True)

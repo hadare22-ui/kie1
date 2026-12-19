@@ -19,5 +19,7 @@
  "title": "דלויט צופה שזיכרון יתפוס 36% מהוצאות ההון של ספקי הענן",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQcnZMY1FYVlNzUmpvUEV1aDdZWG93eno4TC03bWd2bFZlcmdiVmVRbEJFWDBqZGE1Nl9ReXNReHRSU1c0YlpBYTBxNVBjQXhnZ0hmelR1akZuLWMtVzBncFgtUktDYzBET2IxZDRJR28ycHlxaFpSdm84b0RvQW1GMG5wcnllZlZMYm03TjNCYkFuX1RxNl9teHlybkc1azVtbVF0NDJ6R3h4TGoxOV8tTWVsMnBzSXpTZUwzbm5oVFRtOFBtMF9tXzg1elBja05EZ3RMV21WeHNPeTlRSVRjMnA0X2tYS2hxWjNfa2VZTWw2c0p4LTd5NVgzYTgxamJHTlhmLWw0S3I?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

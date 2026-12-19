@@ -17,5 +17,7 @@
  "title": "לוטניק: \"50% מהביקוש שלנו\" ייבנה בארה״ב; TSMC מדברת על 265 מיליארד דולר",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdVNsRk5qV0Vzb1pMRF8tZXUydVJrckExYlhmOHNRSTF0U2U2SVI5ZGd2SmdIWTVZQzM5ZzRuNmxNaWo1NDNJYnpMZzhldG1iR2Uxd2JlUWM1VDVXeC1GbFBiTWJYQS11MFZwS0JjR2VtVl96clkzQkxyQTN2TFd5UVNBMDNiTjFTRF9JY2RIdGdwbURNZ2JOQ3NNVjlqVUNoS2lzdTRtbVVXOFdJbTdfQWpaY0gxMFBsNWtoUG55Qkc1dw?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

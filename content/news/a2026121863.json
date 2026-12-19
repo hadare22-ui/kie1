@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "TSM": "+",
+  "NVDA": "+"
+ },
+ "impact": "TSM מרוויחה מהרחבת הקיבולת; לאנבידיה, AMD ואינטל יש עניין בייצור מקומי ובשרשרת האספקה.",
+ "k": 2026121863,
+ "macro": "ההשקעות בייצור שבבים בארה\"ב ממשיכות להתרחב במסגרת מגמת ההעברה המקומית של השרשרת.",
+ "src": "Yahoo Finance",
+ "sum": "TSMC מתכננת מפעל חדש בטקסס בהשקעה של 22.6 מיליארד דולר, שייצר שבבים בתהליך 2 ננומטר. המניה עלתה ב-7.10% ביום המסחר האחרון.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "TSMC מעבירה את שבבי ה-2 ננומטר שלה לטקסס במסגרת מפעל בהשקעה של 22.6 מיליארד דולר",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb2E0cXVVbTZ0SUFxbWF3bUJpT0NEdTRvUFhyU2lGbHJQTXJ0UGlZN0hfYi1rVzZ1MWxsSnNWdFVHTVMzQzktall5bzNKc0I3WVh0amp6Vl9Bb0lKV1BBQWdTamZfajl2ckN1UVFpZ2pvWXRUalNIS21DTG1yc1gtT3RqcExjaTJYemNYY3NZbVI?oc=5",
+ "auto": true
+}

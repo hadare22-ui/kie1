@@ -15,5 +15,7 @@
  "title": "מדוע מניית רובינהוד מזנקת היום?",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTHQ5MHZhY19iYVZmRHpra0dJS21CMjA3aEhoblYtaVA1T0Y0WlpVenE5VVp5bjYwcC1wSTRFUHQwYVpYcFluWjFOZm5aVDluSWRFbWhHWTR5M3dvcFVLTEI3UmxXdmc5Tk5tdDhBcmlScnhRUjBoeXdsaG9MdjlRZHQ4NnV3cl82ZTdYVGRTMXNRUm56NGJkRWpLNER0S0JxbU9KQmlnS2ZjSTQ?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

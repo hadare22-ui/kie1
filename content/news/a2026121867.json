@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "18.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), טי-אס-אם-סי (TSM) וספקי שבבים נוספים בתיק, שפעילותם מושפעת מבקרות היצוא לסין.",
+ "k": 2026121867,
+ "macro": "מתיחות הרגולציה סביב יצוא טכנולוגיה לסין נמשכת ומעמידה את סקטור השבבים בסיכון פוליטי.",
+ "src": "Reuters",
+ "sum": "שר המסחר האמריקאי הווארד לוטניק אמר שדרישה למעקב אחר שבבים נמצאת בהכנה, במסגרת הבקרות על יצוא שבבי AI.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "לוטניק: דרישה למעקב אחר שבבים נמצאת בהכנה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDRWbzlVUUcwaU5vcUNYZUFqQUwyampnZ2VCckxpLUNxOFlMem5odVVyVjJSQ3dlWXJBSnUtbEtBTmxLeDZLcFgtZDBRLXlSNVVXakNVdEx1aF9xWGdPemxoWEZrbTZqbjR0U1I5UXRRdXpoeVNiUi1JTEhFM2tJVEhyeXFNWXE3Wi1Db0t2MA?oc=5",
+ "auto": true
+}

@@ -17,5 +17,7 @@
  "title": "אנבידיה נתנה לאמזון עד שנה לשלם על שבבי AI",
  "tone": "acc",
  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ONC1HVERVLTkxOHNaU25YNGQwQTUwOVVmTGdVQ2ZUUFlOd0toNHZxZTFyUmhCck4zdmRRZXJEa0NkUVhpSWJnLWcyTUI3Y1o3Mmd3dWZYejViNUJVWkVvYl9LZFNKbTYzc3h1dg?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

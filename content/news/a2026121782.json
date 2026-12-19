@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "TSM": "±"
+ },
+ "impact": "AVGO מושפעת מהתלות בלקוחות מעטים ומהשאלה אם שותפות חדשה תתממש; TSM מושפעת כספקית שבבים רחבה בשרשרת.",
+ "k": 2026121782,
+ "macro": "ריכוזיות הלקוחות בשוק שבבי ה-AI מעלה שאלות על יציבות ההכנסות בענף כולו.",
+ "src": "Yahoo Finance",
+ "sum": "ברודקום מסרה כי חמישה לקוחות מייצרים מחצית מהמכירות שלה, ומאסק חלק על דיווח לפיו SpaceX פועלת מול ברודקום לפיתוח שבב AI. המניה עלתה כ-7.9% ל-389.05 דולר.",
+ "t": [
+  "AVGO",
+  "TSM"
+ ],
+ "title": "ברודקום: חמישה לקוחות מניעים מחצית ממכירותיה; מאסק חולק על דיווח על שבב ל-SpaceX",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU2RrWDEzdHo4SlhnRzdUWFVtRzZfanhGYk5zdk04aVA5S3NHVHVVeWRyUHh1clVmcDYwTEV5RXROTUFsQ3ZjWE9TREpyWk0zek1KWWRnbXFhUC1yM3FTMUNpYU5UZGZWb09peC1kYmNYR2MwNkpMTmg3Zk4yMVhPZGdnbHJsa0twclAwcDFPdXh6VlNabkpPeVpORUZ0SHFKZFd1eU01bmZhLU1LUFRPekkyX1YzRmRZNXhqd056M01MMS1QVEV2ZWJ3akJiODVneV9mb25yUUNsQQ?oc=5",
+ "auto": true
+}

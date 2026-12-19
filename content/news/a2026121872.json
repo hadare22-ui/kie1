@@ -1,0 +1,21 @@
+{
+ "cat": "AI",
+ "d": "18.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "CRWV": "-"
+ },
+ "impact": "אמזון (AMZN) נהנית מהחשיפה לאנתרופיק, וקורוויב (CRWV) צפויה לצאת ממדד נאסד\"ק-100, מהלך שעלול להשפיע על ביקוש המניה.",
+ "k": 2026121872,
+ "macro": "שווי החברות הפרטיות בתחום ה-AI מתרחב מהר, ושאלת ההשקעה ביישומי הבינה המלאכותית נותרת פתוחה.",
+ "src": "Yahoo Finance",
+ "sum": "שווי החברה הפרטית Anthropic מגיע לרמה שמעבירה אותה לפני רוב החברות במדד S&P 500, והיא נמצאת בשיחות לגיוס מימון ולהצטרפות למדד נאסד\"ק-100. קורוויב צפויה לצאת מהמדד.",
+ "t": [
+  "AMZN",
+  "CRWV"
+ ],
+ "title": "Anthropic כבר שווה יותר מכל החברות ב-S&P 500 למעט 7",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV2xWcmNUb1h6UW5kVXlMbmkwd2ZJY0hXVDZxOVhYckVUbEJuV3d5V200bzJvbEZpT1lEMWpSay02Y0w4SEJUSTJZSmpWZDhRNUJBRG9ZOEhXaVBVeGZmaGNCLTYxUXY5NHFyUXNGNV9tVE5QT0pDN1Z3MEw1bVFFa3ZFMTZLUG11X0xZUkE3cGlpX1o4WFNaaklXMA?oc=5",
+ "auto": true
+}

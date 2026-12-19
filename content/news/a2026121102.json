@@ -19,5 +19,7 @@
  "title": "ברודקום מזנקת לאחר תחזית חזקה והפתעה בהכנסות וברווחים",
  "tone": "pos",
  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0FJTm9VMG1SRGN1TlpwSHR5c1pFTEQtZjRhRWxBZVJWTzVBSzQ4bFN4R2tuNWFGVGV5Y0NXV2FOMkVjbTRQQldtS1hlZVBzVk1jMW4tcU9hRDE0WTFxdXMyYlhzazFGeVhhaThiSUU5WlNtVTh4NDBUOU41aEVxb3NMaHFoZjVQVndHQTZvQUpSc1lCUGJnTEdrd2V1enR1aG5IaGZBdmZuSEp0aXFybWo4UDhzdw?oc=5",
- "auto": true
+ "auto": true,
+ "hide": true,
+ "hide_why": "duplicate"
 }

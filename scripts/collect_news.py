@@ -29,7 +29,7 @@ DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.a
              ("מעריב", "https://www.maariv.co.il/Rss/RssFeedsKalkala", {"only": _ILB}),
              ("כלכליסט", "https://www.calcalist.co.il/GeneralRSS/0,16335,L-8,00.xml"),
              ("ביזפורטל", "https://www.bizportal.co.il/rss")]
-MAX_PAY_FETCH = 30  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
+MAX_PAY_FETCH = 60  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
 # שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
 IL_Q_HE = ["בורסת תל אביב", 'ת"א 35', 'ת"א 125', "מדד הבנקים", "בנק ישראל ריבית", "שוק ההון", "שקל דולר"]
 IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR shekel"]
@@ -60,7 +60,14 @@ def allowed(src, link=""):
         return False
     if s in PAYWALL or any(_sub(a, s) for a in PAYWALL if len(a) > 3):  # חומת תשלום — הגולש לא יוכל לקרוא
         return False
-    return s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)
+    if not (s in ALLOWED_EXACT or any(_sub(a, s) for a in ALLOWED_SUB)):
+        return False
+    # מקור מאגד (יאהו/MSN) עם קישור ישיר לאתר אחר — בודקים גם את האתר עצמו (16.12: 247wallst ו-beincrypto עברו כ"Yahoo Finance")
+    h = paywall.host_of(link) if link and is_direct(link) else ""
+    if h and re.search(r"yahoo|msn", s) and not re.search(r"yahoo|msn", h):
+        flat = h.replace("-", "")
+        return any(len(a) > 3 and a.replace(" ", "").replace(".com", "") in flat for a in ALLOWED_SUB + list(ALLOWED_EXACT))
+    return True
 
 
 def family(src):
@@ -161,7 +168,9 @@ FIRST_PERSON = re.compile(r"\bI['’](ll|d|m|ve)\b|\bI (will|would|am|think|boug
 HE_OPINION = re.compile(r"^(פודקאסט|וידאו|צפו)\s*[:\-|]|המלצות השבוע|\bפודקאסט\b|תחזית השבוע", re.I)  # שיווק/מדיה — לא נכנס לעולם
 # טור דעה של כותב מוכר במקור מכובד (04.12.2026, לבקשת המשתמש): נכנס, מסומן "טור דעה" ומדורג אחרי החדשות הרשמיות
 OPINION_MARK = re.compile(r"^opinion\s*[:|\-–]|\|\s*opinion\b|\bopinion\s*[:|]|\bbreakingviews\b|^(?:טור|דעה)\s*[:\-|]|\|\s*(?:טור|דעה)\b", re.I)
-OPINION_URL = re.compile(r"/opinions?/|/breakingviews/", re.I)
+OPINION_URL = re.compile(r"/opinions?/|/breakingviews/|investing\.com/analysis/", re.I)  # טור ניתוח (16.12: "בנק אנבידיה פותח מחלקת קנה עכשיו")
+# עמודי תגית/רשימה/קרן — לא ידיעה (16.12: "כיל - כל הכתבות... עמוד 106", "סקירות קרנות נאמנות", "interactive stock chart")
+NOT_NEWS = re.compile(r"כל הכתבות|עמוד \d+\s*$|סקירות קרנות|תשואות ביטוח|interactive stock chart|stock price history", re.I)
 OPINION_OUTLETS = re.compile(r"wall street journal|\bwsj\b|financial times|\bft\b|bloomberg|reuters|breakingviews|barron|economist|גלובס|globes|כלכליסט|calcalist|דה ?מרקר|themarker", re.I)
 MAX_OPINION_PER_DAY = 2
 # טור דעה נכנס רק אם הוא על כלכלה/שוק/טכנולוגיה או על חברה בתיק (לא "Last of the Beach Boys")
@@ -185,7 +194,7 @@ TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)
 
 def relevant(title, link="", src=None):
     """False — שיווק/תחזית/טור שיווקי, או פריט שירות שלא על חברה בתיק. טור דעה מכובד (is_opinion) נשאר — מסומן kind=opinion."""
-    if HE_OPINION.search(title) or TA_STUB.search(title):
+    if HE_OPINION.search(title) or TA_STUB.search(title) or NOT_NEWS.search(title):
         return False
     if is_opinion(title, link, src):  # שיווק בתוך טור ("Opinion: 5 stocks to buy") עדיין נפסל; גוף ראשון מותר בטור דעה
         topical = OP_TOPIC.search(title) or any(p.lower() in title.lower() for p in PORT)
@@ -265,7 +274,8 @@ def paywall_check(items, cache, limit=None, fetch=None):
 
 def top10(items, n=10):
     clusters = []
-    items = [i for i in items if allowed(i["src"], i.get("link", "")) and relevant(i["title"], i.get("link", ""), i["src"])]
+    # כתבה למנויים לא נכנסת לחדשות החמות בכלל (המשתמש, 17.12) — גם לא עם תווית
+    items = [i for i in items if not i.get("pay") and allowed(i["src"], i.get("link", "")) and relevant(i["title"], i.get("link", ""), i["src"])]
     for it in sorted(items, key=lambda i: i["t"]):
         w = words(it["title"])
         for c in clusters:
@@ -449,7 +459,7 @@ def check_explained(o, it, port, now=None):
     from auto_brief import unknown_numbers, FORBIDDEN
     src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
     errs = []
-    title_he = it["title"] if it.get("he") else str(o.get("title_he", "")).strip()
+    title_he = it["title"] if it.get("he") else re.sub(r"([\u05d0-\u05ea])\1{2,}", r"\1\1", str(o.get("title_he", "")).strip())
     what, why = str(o.get("what", "")).strip(), str(o.get("why", "")).strip()
     if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
         errs.append("לא בעברית")
@@ -856,6 +866,12 @@ def main(out="data/hotnews.json", *flags):
             rest.append(i)
         by_day[d] = rest
     paycache = dict((old.get("paycache") or {}) if keep else {})
+    try:  # מטמון חומות התשלום של השוק השני (16.12: כתבת גלובס סומנה למנויים בישראל ולא בארה״ב)
+        other = json.loads((pathlib.Path(__file__).resolve().parent.parent / ("data/hotnews.json" if MARKET == "il" else "data/hotnews_il.json")).read_text(encoding="utf-8")).get("paycache") or {}
+        for k2, v2 in other.items():
+            paycache.setdefault(k2, v2)
+    except Exception:  # noqa: BLE001
+        pass
     paywall_check([i for d in fetch_days for i in by_day[d]], paycache)
     il = MARKET in ("il", "vc")  # שוקי משנה: מועמדות נוספות, ו"לא רלוונטי" מוסר
     N = IL_CAND if il else 10
@@ -864,8 +880,8 @@ def main(out="data/hotnews.json", *flags):
     def day_items(d):
         k = d.strftime("%d.%m.%Y")
         if d in fetch_days:
-            return [i for i in top10(by_day[d], N) if i["link"] not in skip] or keep.get(k, [])
-        return keep.get(k) or top10(by_day[d], N)
+            return [i for i in top10(by_day[d], N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay")]
+        return [i for i in (keep.get(k) or []) if not i.get("pay")] or top10(by_day[d], N)
     all_days = {d: day_items(d) for d in days}
     keep_links = {i["link"] for v in keep.values() for i in v}
     new_hidden = link_gate(all_days, keep_links, pool, ck, lambda d: d.strftime("%d.%m.%Y"))

@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "TSM": "+",
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "NVDA מובילה את התנועה; ספקיות שבבים ותשתית כמו TSM, CRWV ו-NBIS נהנות מאותה מגמה של התחדשות הביקוש.",
+ "k": 2026121783,
+ "macro": "המסחר במניות הבינה המלאכותית חזר לתנודתיות גבוהה לאחר ירידות חדות בחודשים האחרונים.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה עלתה כ-11.8% ל-137.77 דולר לאחר דיווח על מודל עסקי חדש בתחום הענן, במסגרת התאוששות רחבה של מסחר מניות ה-AI.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית אנבידיה זינקה כ-12% על רקע דיווח על מודל עסקי בענן",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5",
+ "auto": true
+}

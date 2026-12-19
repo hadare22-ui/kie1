@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "17.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "CRWV": "+",
+  "NBIS": "+",
+  "TSM": "+"
+ },
+ "impact": "אנבידיה (NVDA) נהנית מהבהירות הרגולטורית, אך נשארת חשופה לכל שינוי במדיניות היצוא. CoreWeave (CRWV) ו-Nebius (NBIS) מושפעות מאותו סנטימנט של תשתיות AI.",
+ "k": 2026121776,
+ "macro": "מתח רגולטורי סביב יצוא שבבים לסין נמשך, וסנאטורים מטילים ספק בטיפול משרד המסחר.",
+ "src": "Reuters",
+ "sum": "לפי Reuters, מזכיר המסחר לוטניק הגן על בקרות הייצוא לשבבים לסין, והשוק הגיב בעליות במניות השבבים. מניית אנבידיה עלתה ב-3.41% אתמול.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS",
+  "TSM"
+ ],
+ "title": "מניות אנבידיה מזנקות לאחר שלוטניק מגן על בקרות השבבים לסין",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONmJLemlPaE03SzVpaGVvSWNBaGZ3SDZ4MXZMa09fc2pjVW9FZ292WGl5aEZlQ3hQNHVOSTB6REdoNUl3MGIwMFNXN2diZG16eFM0WHdMV3ZMWGhMd3FydU9VWTJlR3VUTVA1SVhHSmVfOHRCYWJyRUloWHgwdE5ZSkQ1T0NhRk16RzgtZEJvNlhaZFpzYmlWM0RkcXZzOFE2N2dBb2xfSVQ?oc=5",
+ "auto": true
+}
