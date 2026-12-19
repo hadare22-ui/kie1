@@ -282,6 +282,8 @@ section.block.cs{scroll-margin-top:220px}
 .seg a{font:600 .78rem var(--f-body);padding:3px 12px;color:var(--muted)}
 .seg a.on{background:var(--cyan);color:#101A2B}
 .seg a:hover{text-decoration:none}
+.seg.tf{flex-wrap:wrap;border-radius:12px}
+.seg.tf a{padding:3px 8px}
 .cd-panel .chart text{font-size:12px}
 table.et td,table.multi td{white-space:nowrap}
 table.multi th.est,table.multi td.est{background:rgba(140,123,255,.08)}
@@ -927,8 +929,8 @@ function rangeSVG(lo, hi, cur, opt) {
   s += '<circle cx="' + x(cur) + '" cy="' + Y + '" r="8" fill="#fff" stroke="#101A2B" stroke-width="2"/><text class="val" x="' + Math.max(L + 18, Math.min(R - 18, x(cur))) + '" y="' + (Y - 22) + '" text-anchor="middle">' + f2(cur) + sym + '</text>';
   return '<div class="chart big"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + s + '</svg></div>';
 }
-/* daily candles + volume + 20d MA */
-var CD_N = 63;
+/* candles + volume + 20-candle MA; 8 timeframes, 120 last candles */
+var CD_N = 120;
 function candleSVG(arr, n) {
   var d = arr.slice(-n), W = 760, H = 300, L = 8, R = W - 56, T = 14, B = 214, VT = 230, VB = 286;
   var lo = Math.min.apply(null, d.map(function (k) { return k[3]; })), hi = Math.max.apply(null, d.map(function (k) { return k[2]; }));
@@ -952,14 +954,49 @@ function candleSVG(arr, n) {
 }
 function candleBlock(t) {
   var a = CH.cd && CH.cd[t]; if (!a || a.length < 5) return '';
-  return '<div class="panel cd-panel"><div class="cd-head"><h3>גרף נרות יומי</h3><div class="seg" data-cdt="' + t + '"><a href="#" data-cd="22"' + (CD_N === 22 ? ' class="on"' : '') + '>חודש</a><a href="#" data-cd="63"' + (CD_N === 63 ? ' class="on"' : '') + '>3 חודשים</a></div></div><div class="cd-body">' + candleSVG(a, CD_N) + '</div>' +
-    '<div class="rleg"><span><i style="background:#2FE6A0"></i>יום עולה</span><span><i style="background:#FF5D7D"></i>יום יורד</span><span><i style="background:#8C7BFF"></i>ממוצע נע 20 יום</span><span><i style="background:#A8B6CB;opacity:.4"></i>מחזור מסחר</span></div><p class="note">יאהו פייננס · נרות יומיים עד ' + (CH.cdAsof || CH.lastDate) + (CUR(t) === '₩' ? ' · בוון קוריאני' : '') + '</p></div>';
+  return tfPanel(t, t, 'יאהו פייננס · נרות יומיים עד ' + (CH.cdAsof || CH.lastDate) + (CUR(t) === '₩' ? ' · בוון קוריאני' : ''));
 }
-document.addEventListener('click', function (ev) {
-  var a = ev.target.closest ? ev.target.closest('[data-cd]') : null; if (!a) return; ev.preventDefault();
-  CD_N = +a.getAttribute('data-cd'); var p = a.closest('.cd-panel'), t = a.parentNode.getAttribute('data-cdt');
-  p.querySelector('.cd-body').innerHTML = candleSVG(CH.cd[t], CD_N);
-  [].forEach.call(a.parentNode.children, function (x) { x.classList.toggle('on', x === a); });
+/* בורר טווח זמן לכל גרף: דקה עד חודש, 120 נרות אחרונים. "יום" — הנרות שנאספו בלילה (אותם מחירים כמו בשאר העמוד); שאר הטווחים — מיאהו דרך api/chart */
+var TF = [['1m', 'דקה'], ['5m', '5 דק׳'], ['15m', '15 דק׳'], ['1h', 'שעה'], ['4h', '4 שעות'], ['1d', 'יום'], ['1w', 'שבוע'], ['1mo', 'חודש']];
+var TF_NAME = {'1m': 'דקה', '5m': '5 דקות', '15m': '15 דקות', '1h': 'שעה', '4h': '4 שעות', '1d': 'יום', '1w': 'שבוע', '1mo': 'חודש'};
+var TF_STATIC = {}, TF_MEMO = {};
+function tfPanel(key, sym, note0, stat) {
+  TF_STATIC[key] = {html: stat || function () { return candleSVG(CH.cd[key], CD_N); }, note: note0};
+  return '<div class="panel cd-panel" data-tfp="' + esc(key) + '"><div class="cd-head"><h3>גרף מחיר · <span class="tf-n">יום</span></h3><div class="seg tf" data-tfk="' + esc(key) + '" data-tfs="' + esc(sym) + '">' +
+    TF.map(function (x) { return '<a href="#" data-tf="' + x[0] + '"' + (x[0] === '1d' ? ' class="on"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div></div><div class="cd-body">' + TF_STATIC[key].html() + '</div>' +
+    '<div class="rleg"><span><i style="background:#2FE6A0"></i>נר עולה</span><span><i style="background:#FF5D7D"></i>נר יורד</span><span><i style="background:#8C7BFF"></i>ממוצע נע 20 נרות</span><span><i style="background:#A8B6CB;opacity:.4"></i>מחזור מסחר</span></div><p class="note cd-note">' + note0 + '</p></div>';
+}
+function tfLabel(ts, iv) {
+  var o = {timeZone: 'Asia/Jerusalem'}, d = new Date(ts * 1000);
+  var p = function (opt) { return d.toLocaleString('en-GB', Object.assign({}, o, opt)); };
+  if (iv === '1mo') return p({month: '2-digit'}) + '.' + p({year: '2-digit'});
+  if (iv === '1w') return p({day: '2-digit'}) + '.' + p({month: '2-digit'}) + '.' + p({year: '2-digit'});
+  if (iv === '1d') return p({day: '2-digit'}) + '.' + p({month: '2-digit'});
+  return p({day: '2-digit'}) + '.' + p({month: '2-digit'}) + ' ' + p({hour: '2-digit', minute: '2-digit', hour12: false});
+}
+async function tfFetch(sym, iv) {
+  var k = sym + '|' + iv, m = TF_MEMO[k];
+  if (m && Date.now() - m.at < 30000) return m.q;
+  var q = await (await fetch('api/chart?s=' + encodeURIComponent(sym) + '&i=' + iv, {cache: 'no-store'})).json();
+  TF_MEMO[k] = {at: Date.now(), q: q}; return q;
+}
+document.addEventListener('click', async function (ev) {
+  var a = ev.target.closest ? ev.target.closest('[data-tf]') : null; if (!a) return; ev.preventDefault();
+  var seg = a.parentNode, key = seg.getAttribute('data-tfk'), sym = seg.getAttribute('data-tfs'), iv = a.getAttribute('data-tf'), p = a.closest('.cd-panel'); if (!p) return;
+  [].forEach.call(seg.children, function (x) { x.classList.toggle('on', x === a); });
+  var body = p.querySelector('.cd-body'), note = p.querySelector('.cd-note'), st = TF_STATIC[key];
+  p.querySelector('.tf-n').textContent = TF_NAME[iv];
+  if (iv === '1d' && st) { body.innerHTML = st.html(); note.innerHTML = st.note; isoNums(p); return; }
+  body.innerHTML = '<p class="note">טוען…</p>';
+  try {
+    var q = await tfFetch(sym, iv);
+    if (!seg.querySelector('.on') || seg.querySelector('.on') !== a) return;
+    if (!q || q.error || !q.rows || q.rows.length < 5) throw 0;
+    var arr = q.rows.map(function (r) { return [tfLabel(r[0], iv), r[1], r[2], r[3], r[4], r[5]]; });
+    body.innerHTML = candleSVG(arr, CD_N);
+    note.textContent = 'יאהו פייננס · ' + Math.min(CD_N, arr.length) + ' נרות של ' + TF_NAME[iv] + ', המסחר הרגיל בלבד' + (q.cur === 'ILS' ? ' · בשקלים' : '') + ' · נכון ל-' + tfLabel(q.rows[q.rows.length - 1][0], '1m') + ' שעון ישראל';
+    isoNums(p);
+  } catch (e) { if (seg.querySelector('.on') === a) body.innerHTML = '<p class="note">הנתונים לטווח הזה לא זמינים כרגע. אפשר לבחור טווח אחר.</p>'; }
 });
 /* EPS estimate revisions */
 function revTrend(t) {
@@ -1490,7 +1527,7 @@ var RET_TH = '<th>יום</th><th>שבוע</th><th>חודש</th><th>מתחילת 
 function retTds(kind, k) { return ['d1', 'w', 'm', 'ytd', 'y1'].map(function (f) { return lqTd(kind, k, f); }).join(''); }
 function idxRows(keys) {
   return keys.filter(function (k) { return lqBase('idx', k); }).map(function (k) { var b = idxI()[k];
-    return '<tr><td><a href="#idx-' + k.toLowerCase() + '"><b>' + IDXM[k] + '</b></a></td><td>' + LQ('idx', k, 'px') + '</td>' + retTds('idx', k) + '<td>' + rngTxt('idx', b.w52) + '</td><td>' + sparkMini(b.spark) + '</td></tr>'; }).join('');
+    return '<tr><td><a href="#idx-' + k.toLowerCase() + '"><b>' + IDXM[k] + '</b></a></td><td>' + LQ('idx', k, 'px') + '</td>' + retTds('idx', k) + '<td>' + rngTxt('idx', b.w52) + '</td><td>' + sparkMini((b.spark || []).slice(-66)) + '</td></tr>'; }).join('');
 }
 function idxTable(keys) { var r = idxRows(keys); return r ? '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מדד</th><th>אחרון</th>' + RET_TH + '<th>טווח 52 שבועות</th><th>3 חודשים</th></tr></thead><tbody>' + r + '</tbody></table></div>' : ''; }
 function fxTiles() {
@@ -1532,7 +1569,7 @@ function ilExtraBlock() {
 }
 function idxCards(keys) {
   return keys.filter(function (k) { return lqBase('idx', k); }).map(function (k) {
-    return '<a class="panel idx-card" href="#idx-' + k.toLowerCase() + '"><div class="mono" style="color:var(--cyan);font-weight:700">' + k + '</div><h3>' + IDXM[k] + '</h3><div class="idx-c-v"><b>' + LQ('idx', k, 'px') + '</b>' + LQ('idx', k, 'd1') + '</div>' + sparkMini(idxI()[k].spark) + '</a>';
+    return '<a class="panel idx-card" href="#idx-' + k.toLowerCase() + '"><div class="mono" style="color:var(--cyan);font-weight:700">' + k + '</div><h3>' + IDXM[k] + '</h3><div class="idx-c-v"><b>' + LQ('idx', k, 'px') + '</b>' + LQ('idx', k, 'd1') + '</div>' + sparkMini((idxI()[k].spark || []).slice(-66)) + '</a>';
   }).join('');
 }
 /* מאקרו ישראל — data/israel_macro.json (בנק ישראל, הלמ״ס). קובץ חסר — הבלוק לא מוצג. מספרים בלבד. */
@@ -1631,18 +1668,17 @@ function vIsrael() {
     '<section class="block cs" id="il-ix"><div class="sec-h"><span class="idx">03</span><h2>מדדים</h2></div>' +
     (cards ? '<h3>ישראל</h3><div class="grid g4">' + cards + '</div>' : '') + (cardsUS ? '<h3>ארה״ב</h3><div class="grid g4">' + cardsUS + '</div>' : '') + (cards || cardsUS ? '' : noData('מדדים')) + '</section>';
 }
-function cdBlock(key, cd, note) {
+function cdBlock(key, cd, note, sym) {
   if (!cd || cd.length < 5) return '';
   (CH.cd = CH.cd || {})[key] = cd;
-  return '<div class="panel cd-panel"><div class="cd-head"><h3>גרף נרות יומי</h3><div class="seg" data-cdt="' + key + '"><a href="#" data-cd="22"' + (CD_N === 22 ? ' class="on"' : '') + '>חודש</a><a href="#" data-cd="63"' + (CD_N === 63 ? ' class="on"' : '') + '>3 חודשים</a></div></div><div class="cd-body">' + candleSVG(cd, CD_N) + '</div>' +
-    '<div class="rleg"><span><i style="background:#2FE6A0"></i>יום עולה</span><span><i style="background:#FF5D7D"></i>יום יורד</span><span><i style="background:#8C7BFF"></i>ממוצע נע 20 יום</span><span><i style="background:#A8B6CB;opacity:.4"></i>מחזור מסחר</span></div><p class="note">' + note + '</p></div>';
+  return tfPanel(key, sym || key, note);
 }
 function vIl(t) {
   var T = ilT(), k = t.toUpperCase(), s = T[k];
   if (!s || !lqBase('il', k)) return vIsrael();
   var cd = s.cd || [], c = (window.IL_CO || {})[k];
   var pxSec = function (idx) { return '<section class="block cs" id="il-px"' + (c ? '' : ' style="border-top:0"') + '><div class="sec-h"><span class="idx">' + idx + '</span><h2>גרף ומחיר</h2><span class="note">מחירים בשקלים</span></div>' + retStrip('il', k) +
-    '<div class="px-grid">' + (cdBlock('IL-' + k, cd, 'יאהו פייננס · נרות יומיים' + (cd.length ? ' עד ' + esc(cd[cd.length - 1][0]) : '') + ' · בשקלים') || '<div></div>') + '<div class="stack">' + w52Panel('il', k) + '</div></div></section>'; };
+    '<div class="px-grid">' + (cdBlock('IL-' + k, cd, 'יאהו פייננס · נרות יומיים' + (cd.length ? ' עד ' + esc(cd[cd.length - 1][0]) : '') + ' · בשקלים', s.symbol || k + '.TA') || '<div></div>') + '<div class="stack">' + w52Panel('il', k) + '</div></div></section>'; };
   var lnk = '<div class="links"><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(s.symbol || k + '.TA') + '/" target="_blank" rel="noopener">יאהו פייננס</a><a href="https://www.tradingview.com/symbols/TASE-' + encodeURIComponent(k) + '/" target="_blank" rel="noopener">טריידינגוויו</a>' +
     (c && c.maya ? '<a href="https://maya.tase.co.il/en/companies/' + encodeURIComponent(c.maya) + '" target="_blank" rel="noopener">מאיה</a>' : '') + '<a href="/s/' + k + '" data-share="' + k + '">שיתוף</a>' + '</div>';
   if (!c) return '<div class="co-hero"><div class="ghost">' + esc(k) + '</div><div class="co-id"><div class="co-tags"><span class="mono">' + esc(k) + '</span><span>בורסת תל אביב</span><a href="#israel" >' + esc(s.sector || '') + '</a></div><h1>' + esc(s.he || k) + ' <small>' + esc(s.symbol || k) + '</small></h1>' + lnk + '</div>' + pxBox('il', k) + '</div>' +
@@ -2069,6 +2105,9 @@ document.addEventListener('click', function (ev) {
   b.innerHTML = drvBody(a.parentNode.getAttribute('data-drvk'), DRV_P); isoNums(b);
   [].forEach.call(a.parentNode.children, function (x) { x.classList.toggle('on', x === a); });
 });
+function idxNote(b, sp) { return 'יאהו פייננס · ' + sp.length + ' סגירות יומיות אחרונות, עד ' + esc(String(b.date || '').slice(0, 5)); }
+/* מדד: ב"יום" — קו הסגירות שנאסף בלילה; בשאר הטווחים — נרות מיאהו */
+function idxPanel(k, b, sp) { return tfPanel('IDX-' + k, b.symbol, idxNote(b, sp), function () { return lineSVG(sp); }); }
 function vIdx(key) {
   var k = key.toUpperCase(), b = lqBase('idx', k), il = IDX_IL.indexOf(k) > -1;
   if (!IDXM[k]) return vIsrael();
@@ -2076,7 +2115,7 @@ function vIdx(key) {
   var sp = b.spark || [];
   return '<div class="co-hero"><div class="ghost">' + k + '</div><div class="co-id"><div class="co-tags"><span class="mono">' + esc(b.symbol || k) + '</span><span>' + (il ? 'ישראל' : 'ארה״ב') + '</span><span>מדד</span></div><h1>' + IDXM[k] + '</h1></div>' + pxBox('idx', k) + '</div>' +
     '<section class="block cs" id="idx-px" style="border-top:0"><div class="sec-h"><span class="idx">01</span><h2>מחיר ותשואות</h2>' + (b.short_history ? '<span class="note">היסטוריה קצרה — חלק מהתשואות חסרות</span>' : '') + '</div>' + retStrip('idx', k) +
-    '<div class="px-grid">' + (sp.length > 1 ? '<div class="panel cd-panel"><h3>מהלך המדד</h3>' + lineSVG(sp) + '<p class="note">יאהו פייננס · ' + sp.length + ' סגירות יומיות אחרונות, עד ' + esc(String(b.date || '').slice(0, 5)) + '</p></div>' : '<div></div>') + '<div class="stack">' + w52Panel('idx', k) + '</div></div></section>' +
+    '<div class="px-grid">' + (sp.length > 1 ? (b.symbol ? idxPanel(k, b, sp) : '<div class="panel cd-panel"><h3>מהלך המדד</h3>' + lineSVG(sp) + '<p class="note">' + idxNote(b, sp) + '</p></div>') : '<div></div>') + '<div class="stack">' + w52Panel('idx', k) + '</div></div></section>' +
     profBlock(k) + drvBlock(k, profBlock(k) ? '03' : '02') + (function () { var c = idxCards((il ? IDX_IL : IDX_US).filter(function (x) { return x !== k; })); return c ? '<section class="block"><div class="sec-h"><h2>מדדים נוספים ב' + (il ? 'ישראל' : 'ארה״ב') + '</h2></div><div class="grid g4">' + c + '</div></section>' : ''; })() + '<p><a href="#israel">לכל המדדים ←</a></p>';
 }
 /* ---------- v41: bidi isolation for numbers ---------- */

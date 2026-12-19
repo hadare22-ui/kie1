@@ -458,7 +458,7 @@ def collect_simple(mapping, label):
                 rows = sorted(list(rows) + [r for r in hourly_days(sym, "2y") if r[0] not in have])
             b = price_block(rows, 0)
             out[k] = {"symbol": sym, "px": b["px"], "date": b["pxDate"],
-                      "spark": [r2(r[4]) for r in rows[-66:]]}
+                      "spark": [r2(r[4]) for r in rows[-120:]]}
             if len(rows) >= 2:  # תאריך הסגירה הקודמת — לבדיקה מול FRED, שמתעדכן ביום עסקים אחד באיחור
                 out[k]["prevDate"] = dmy(rows[-2][0])
             if len(rows) >= 200:  # בלי מפתח (ולא null) — check_clean מכשיל את כל האיסוף על null
@@ -481,7 +481,7 @@ def collect_simple(mapping, label):
                     rows += extra
                     b = price_block(rows, 0)
                     out[k] = {"symbol": mapping[k], "px": b["px"], "w52": b["w52"], "date": b["pxDate"],
-                              "spark": [r2(r[4]) for r in rows[-66:]]}
+                              "spark": [r2(r[4]) for r in rows[-120:]]}
                     print(f"[{label}] {k}: הושלם משעתי עד {b['pxDate']}", file=sys.stderr)
             except Exception as e:  # noqa: BLE001
                 missing.append(f"{k}: השלמה משעתי נכשלה ({e})")
