@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-20T10:24+02:00",
+  "generated": "2026-12-20T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2078,
+    "input_tokens": 3179,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2704,
+    "output_tokens": 3874,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 836,
+    "input_tokens": 2960,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 718,
+    "output_tokens": 3832,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 21236,
+    "input_tokens": 1687,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2683,
+    "output_tokens": 2085,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 770,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 587,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22131,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2606,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,23 +85,22 @@
    }
   ],
   "errors": [
-   "main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית",
-   "main item duplicate: ארם זינקה 24% בשבוע בעקבות שיתוף הפעולה של אנתרופיק ברובוטיק"
+   "main item duplicate: קורוויב זינקה כ-36% בעקבות התפתחות מרכזית"
   ],
   "rejected": 0,
-  "items_collected": 475,
-  "items": 417,
+  "items_collected": 474,
+  "items": 418,
   "model_turn": true,
   "il_items": {
-   "LUMI": 0,
+   "LUMI": 6,
    "POLI": 6,
-   "DSCT": 1,
+   "DSCT": 2,
    "MZTF": 6,
    "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
-   "CLIS": 1,
-   "MGDL": 5,
+   "CLIS": 2,
+   "MGDL": 0,
    "TASE": 0,
    "ESLT": 6,
    "NICE": 0,
@@ -79,57 +110,124 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
-   "replaced": 6,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 2,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "רגולציה",
+   "cat": "תשתיות",
    "d": "20.12.2026",
    "eff": {
-    "GOOG": "-"
+    "GOOG": "±",
+    "ANT": "±"
    },
-   "impact": "אלפבית מושפעת מהלחץ הרגולטורי על פעילות ה-AI שלה, ומהשאלה אם הקנס יגביר את הרגולציה גם על תחומי התוכנה והחינוך.",
-   "k": 2026122055,
-   "macro": "הפיקוח הרגולטורי על חברות הטכנולוגיה מתהדק, וזה משפיע על מודל העסקי של חברות ה-AI הגדולות.",
-   "src": "Yahoo Tech",
-   "sum": "לפי כתבה ב-Yahoo Tech, גוגל נענתה לבתי ספר בנושא AI רק לאחר קנס של מיליארד דולר מה-FTC. מניית אלפבית (GOOG) נסחרה ב-278.61 דולר לאחר עלייה של 1.21% ב-18.12.",
+   "impact": "גוגל (GOOG) ואנתרופיק (ANT) מושפעות בעקיפין כשחקניות בתחום מרכזי הנתונים והתשתיות שבהן הדיון מתנהל.",
+   "k": 2026122051,
+   "macro": "הרחבת מרכזי הנתונים מתנגשת יותר ויותר בעלויות החשמל ובחששות הקהילות המקומיות.",
+   "src": "Yahoo",
+   "sum": "OpenAI פנתה לבקשת הטבת מס עבור מרכזי נתונים שהחלה לבנות עוד לפני שניהלה שיחות עם נציבי המחוז המקומיים. הידיעה מציגה מתח בין הרחבת תשתיות ה-AI לבין הגורמים המקומיים.",
    "t": [
-    "GOOG"
+    "GOOG",
+    "ANT"
    ],
-   "title": "גוגל משלמת קנס של מיליארד דולר ל-FTC ופותחת מחדש את הדיאלוג על AI עם בתי ספר",
+   "title": "OpenAI מבקשת הטבת מס למרכזי נתונים שהחלה לבנות לפני ההידברות עם נציבי המחוז",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNd2tGSVU1MGo5Sng2YTBDVnZjX1VHTUlYUU5QN3ZnYTljVXVkMFVOand0MXE2Sl9kV1d0Uk1JUktMN3ViUnFDRHM2dkNXYnA5OVBqT19Pejk1Rkx3RXZNRkU0VUswblpOa1puUTRpT1JDQ3UzY0RvdTZNT1N4bTRKcTE2aV83LXM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOW5QY3pIZWh1UGhtRWJQa0FPYXlKTHhOdEYtaWpjLW8zd0pYaE5aaG9qY1JuZFkwVTJyc2RWMmRiUEV6OWh2aXA2U1JRdEdtQkE5Qk1KODBZWFRDOFp4NWVYa09GUDc5ZUlSdlpDaHowUk8wY1NLdUd5MUhxRGZMLUNkQkI2NDhBemlVNVVHTWY?oc=5",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "שבבים",
    "d": "20.12.2026",
    "eff": {
-    "BE": "+",
-    "CEG": "+",
-    "VRT": "±"
+    "AVGO": "±",
+    "TSM": "±",
+    "QCOM": "±",
+    "CRWV": "+",
+    "NBIS": "+"
    },
-   "impact": "בלום אנרג'י עשויה להרוויח מביקוש מוגבר לתשתיות אנרגיה מבוזרות לפרויקטי AI, ואילו CEG ו-VRT מושפעות מהתחרות ומשוק האנרגיה לענני AI.",
-   "k": 2026122056,
-   "macro": "הביקוש לחשמל של מרכזי הנתונים מתרחב, ומשפיע על כל שרשרת האנרגיה למרכזי AI.",
-   "src": "TIKR.com",
-   "sum": "אישור צינור הגז לפרויקט ג'ופיטר של אורקל על ידי FERC נחשב לחשוב יותר עבור בלום אנרג'י (BE) מאשר עבור אורקל עצמה, לפי TIKR. מניית בלום אנרג'י נסחרה ב-212.87 דולר לאחר עלייה של 0.31% ב-18.12.",
+   "impact": "ברודקום (AVGO), טי-אס-אם-סי (TSM), קוואלקום (QCOM), אנבידיה (NVDA) וסנדיסק (SNDK) חשופות להזדמנות הכוללת ולחששות שבשוק סביבה.",
+   "k": 2026122057,
+   "macro": "סקטור השבבים נע בין אופוריה לחרדה, והשוק מתמחר בזהירות גוברת את קצב הביקוש ליכולת הייצור.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטית מציינת כי אנבידיה, AMD ו-Arm מהמרות בגדול על הזדמנות של כ-200 מיליארד דולר בשבבי AI, ולדבריה וול סטריט נבהלת. מניות השבבים הרחבות נסחרו בתנודתיות, כאשר מיקרון ירדה 6.22% ל-806.37 דולר ביום 18.12.",
    "t": [
-    "BE",
-    "CEG",
-    "VRT"
+    "AVGO",
+    "TSM",
+    "QCOM",
+    "CRWV",
+    "NBIS"
    ],
-   "title": "אישור צינור ג'ופיטר של אורקל חשוב יותר לבלום אנרג'י מאשר לאורקל",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5",
+   "title": "אנבידיה, AMD ו-Arm מהמרות על הזדמנות של 200 מיליארד דולר בשבבי AI",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWjgwVFpQOGZULV9EdERJU1FNaVNUOWx1dExBTHdIWm0zcGVDcHdaU2R3dEpRWXUwSHlrSWdoOTRvTkE3SXp5SVhPb0U5NFNKRXRPWFZsaUdzdkdXWDJVb20ySTVGZUtxcGFtYzgzMnpZN3Vxa3NHRDh5b1JjZjZHMUs4dHNMaDNPQkx0SFpjMi1EaHNB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "20.12.2026",
+   "eff": {
+    "SNDK": "-",
+    "SKHY": "-",
+    "MU": "-"
+   },
+   "impact": "סנדיסק (SNDK) וסקייהייניקס (SKHY) חשופות לאותה דינמיקת זיכרון, ונרשמו בהן גם ירידות של 4.38% ו-3.33% בהתאמה.",
+   "k": 2026122058,
+   "macro": "שוק הזיכרון מראה סימני בשלות, והשוק מחפש מנועי צמיחה חדשים מעבר לזינוקי ההכנסות של הרבעונים האחרונים.",
+   "src": "TIKR.com",
+   "sum": "ניתוח מציין כי במיקרון לא הייתה פריצה גדולה של תוצאות והעלאת תחזית, וכי חוזים עם תקרת מחיר מצביעים על פחות הפתעות חיוביות בהמשך. מניית מיקרון (MU) נסחרה ב-806.37 דולר לאחר ירידה של 6.22% ביום 18.12.",
+   "t": [
+    "SNDK",
+    "SKHY",
+    "MU"
+   ],
+   "title": "מיקרון: אין פריצה גדולה של תוצאות והעלאת תחזית; חוזים עם תקרת מחיר מצמצמים הפתעות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPa3QybjFSOTQyQVFKTDJkTDRjSkF0dzVoQlRyckpOSWp4UlM2OEtCTVdmLXlqb3g3YnlOS1NVamFGU0RScVV1bHdrNTJHeWRzVzNNcHRMbDJFb3lIcWNZcmdyMDdLdUNaQ2JDa0doNG1MLXhlbnVvbzB3TWZOSEptMmhtQzNXZjV3LXFWbUFITGZHNEVETXg5QU85VGQ2REQyWEZ6Q2doLW92YUtYTlUtT0VqU0FkcFJUSVJfS3ZR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "20.12.2026",
+   "eff": {
+    "NBIS": "±"
+   },
+   "impact": "נביוס (NBIS) נמצאת במרכז ההקשר הזה, והירידה החדה של המקבילה מדגישה את התנודתיות הגבוהה של חברות התשתית המזוהות עם AI.",
+   "k": 2026122059,
+   "macro": "חברות ה-AI הקטנות והבינוניות מתמחרות סיכון גבוה, וכל תיקון מהיר נחווה בקיצוניות.",
+   "src": "TIKR.com",
+   "sum": "ניתוח מציין כי מניית איירן (הנדונה גם בהקשר של נביוס) ירדה כ-80% משיאה מיוני. המניה ממשיכה לספוג לחץ, אף שנביוס סיימה את יום 18.12 בעלייה של 3.74% ברמה של 106.17 דולר.",
+   "t": [
+    "NBIS"
+   ],
+   "title": "איירן ירדה 80% משיאה ביוני; מה יידרש כדי לחזור ל-70 דולר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNay1zem9ETnh3N00zd19Ya3FsRTE1S3dON2M5a0VGOHdiR1QtSWJOYkRmdU1HSk5IRHNBUGhMVzE1Wi1pV05GV2YzVzRLVUxScXpxREZPNDEzNUtGQzUzbkZ1d1FDVTkyZ1FmR1JTVW5zNVBBS1V2VkthRzkwM3J2Ri1TZVJzYktwN2hWTFBZOEFXWWJxYUZYWkEtRkNSanVya1ZvaFBCQ2RPWHRxZ2VBM0lwc29pT1A3VnhhZWhhSjFoM2pGakFrdWszVVNhZDV2V0Y0?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "20.12.2026",
+   "eff": {
+    "SOFI": "-"
+   },
+   "impact": "סופי (SOFI) רגישה במיוחד לסביבת הריביות, והמשך ההעלאות עשוי להשפיע על עלויות המימון והביקוש לאשראי שלה.",
+   "k": 2026122060,
+   "macro": "האינפלציה ממשיכה להכתיב מדיניות מוניטרית הדוקה, וזה משפיע על כל הסקטור הפיננסי והצמיחה.",
+   "src": "Yahoo Finance",
+   "sum": "הנשיא טראמפ בחר בקווין וורש מתוך ציפייה להורדות ריבית, אך הפדרל ריזרב העלה את הריביות פעמיים ורואה עוד שתי העלאות בדרך. הדיווח מציג פער בין הציפייה הפוליטית למדיניות בפועל.",
+   "t": [
+    "SOFI"
+   ],
+   "title": "הפד העלה ריביות פעמיים ורואה עוד שתי העלאות בדרך, בניגוד לציפיית טראמפ",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZlpIMmNFQ0hDVWpyR1k0QXVOREgzbHdkU0d3Ny1ITlBYNm01TG9uNFhVaFZQVjNQR2I5ckQtMDBjaHNJU3BCeEdid2RKekZzVzBEeDd4RnZWRUJnczczMU5zcHowUF9OMzdXV2Q1RW1wakN3SWREX19CV00tU0gzSlowUml4b3lfb25mYnNIM0N3TzVPdlY5dk10RFBJa3g3?oc=5",
    "auto": true
   }
  ]
