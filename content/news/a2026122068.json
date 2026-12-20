@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "20.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+",
+  "MSFT": "±"
+ },
+ "impact": "אמזון ואלפבית נהנות מערך ההשקעה המשמעותי ב-Anthropic, ומהקשר לצמיחה במודלי ה-AI של החברה. מיקרוסופט (MSFT) נמצאת בסקטור אך לא מוזכרת בדיווח.",
+ "k": 2026122068,
+ "macro": "ההשקעות בחברות AI הפכו לנכס מרכזי במאזני ענקיות הטכנולוגיה, וערכן נמדד לפי שווי השוק של החברות המובילות בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "על פי הדיווח, אמזון וגוגל מחזיקות יחד בכ-575 מיליארד דולר ממניות Anthropic. אמזון (AMZN) נסגרה ב-264.38 דולר בעלייה של 1.91%, ואלפבית (GOOG) ב-278.61 דולר בעלייה של 1.21%.",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "אמזון וגוגל מחזיקות כיום בכ-575 מיליארד דולר ממניות Anthropic",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbndSS1hlcGc2a3hxQzc3cy1HQzRiQzFQODhJanltNkJRVlJnYjAtT3dDVkFnT0NfdWtVQ2tZZm1yZER6aFMySnV2dWtPOVNpRXlJemJzbjYzTHpiamhfRG5vdDdHQnBoRU5rRk9jT0dfQjR6d2FCNk1pSEIwNXdKVGpIS3hIZjVzM1d5MXZYMFYwaEd3?oc=5",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-20T18:41+02:00",
+  "generated": "2026-12-20T22:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2927,
+    "input_tokens": 3061,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3850,
+    "output_tokens": 3946,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2861,
+    "input_tokens": 2851,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3851,
+    "output_tokens": 3783,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3142,
+    "input_tokens": 3113,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4066,
+    "output_tokens": 4024,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 645,
+    "input_tokens": 1370,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 424,
+    "output_tokens": 1672,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1345,
+    "input_tokens": 1035,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1489,
+    "output_tokens": 1014,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,14 +84,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22362,
+    "input_tokens": 22782,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2615,
+    "output_tokens": 2671,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -101,16 +101,17 @@
    }
   ],
   "errors": [
-   "main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית"
+   "main item duplicate: קורוויב זינקה בעקבות התפתחות מרכזית בשוק מרכזי הנתונים",
+   "main item duplicate: טי-אס-אם-סי מעבירה את שבבי ה-2 ננומטר שלה לטקסס בהשקעה של 22"
   ],
   "rejected": 1,
-  "items_collected": 491,
-  "items": 419,
+  "items_collected": 482,
+  "items": 417,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 3,
    "MZTF": 6,
    "FIBI": 3,
    "HARL": 3,
@@ -119,11 +120,11 @@
    "MGDL": 5,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 1,
+   "NICE": 2,
    "TEVA": 1,
    "ICL": 3,
    "AZRG": 2,
-   "NWMD": 0
+   "NWMD": 2
   },
   "links": {
    "checked": 0,
@@ -138,95 +139,93 @@
  },
  "main": [
   {
-   "cat": "AI · מימון",
+   "cat": "שבבים",
    "d": "20.12.2026",
    "eff": {
-    "MSFT": "±",
-    "NVDA": "±",
-    "AVGO": "±"
+    "MRVL": "±"
    },
-   "impact": "מיקרוסופט (MSFT) ואורקל מושפעות מכיוון שהן שותפות מרכזיות בחוזי המחשוב של OpenAI, ולחץ עליה עלול להשפיע על היקפי הביקוש שלהן.",
-   "k": 2026122061,
-   "macro": "סיכון האשראי סביב הוצאות ה-AI הענקיות הופך לנושא מרכזי בשוק ההון.",
-   "src": "Reuters",
-   "sum": "לפי דיווח ה-FT שהתפרסם ב-Reuters, המלווים של OpenAI מציבים לה דרישות מחמירות יותר. הדיווח מצביע על לחץ פיננסי על החברה שמעורבת בחוזי מחשוב ענקיים.",
+   "impact": "הדיווח משפיע בעיקר על משקיעים במרוול, ומשקף תנועה פנימית בהנהלה בתקופה של לחץ על מניות השבבים.",
+   "k": 2026122065,
+   "macro": "הדיווחים הפנימיים מגיעים בתקופה שבה מניות השבבים נמצאות תחת לחץ לאחר תחזיות מאכזבות בסקטור הזיכרון.",
+   "src": "Investing.com Nigeria",
+   "sum": "על פי טופס 4 שהוגש לרשות ניירות ערך, מתיו מרפי, דירקטור ויו\"ר הדירקטוריון והמנכ\"ל של מרוול (MRVL), ביצע עסקאות במניות החברה בתאריך 15 בדצמבר. המניה נסגרה ב-175.20 דולר, בירידה של 0.84%.",
    "t": [
-    "MSFT",
-    "NVDA",
-    "AVGO"
+    "MRVL"
    ],
-   "title": "OpenAI מתמודדת עם דרישות מחמירות יותר מצד המלווים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTDVfWlUtdzFEYWVJbFd2Mm5Sd0xhVFUtMkJ5ZXRLVkhET1Y4czRTTTBZcmRhZGtveHFiOUJqaVcxYlJ6RDFTZVBaNURCVy1teDFsdmhIY2JDa1pXNXprSmwtdk43aUl0OWF3amxfYzFybHFFQy1NRjhadzRib29LU2FpZ3FWYmtyZVdkV2FXZW5yVkM5ajdHTk9GMFJWVzdmS0E?oc=5",
+   "title": "מנכ\"ל מרוול טכנולוגיה מתיו מרפי מדווח על עסקאות במניית החברה",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQSGJqdTFWMVVKRmpNcHlWalRXMms5MGR0U05Bd2NFbE85RGpyeGR0Q2JuYVRsTFBHZDhVTHNmamx2RnNpckFUcU1VdXpkYW52QnpndndrSVMwdVh2V3U1dXRCU0hvZExXS0JyOGVCR0w0VC1iWGJRdTRWZVlYUXlIdDAzUnA4eHd6dXRfaUZ2WHRNMFdDV2h4TUtMQjB0eVdHRUZPdlV0RnhvRlJKVzJmUFZjeGdSNGFJNHZINHRKLU8tU0JVV3kydTRzM0ZMRXpVTllqbTl3cTlVdzRvYVZnd1NrMXhtOVBMMzQ1Y2FQN3kwT29Y?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים · תשתיות",
-   "d": "20.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "VRT": "+"
-   },
-   "impact": "אנבידיה (NVDA) עשויה להרוויח מהגדלת ההשקעות בתשתיות, וורטיב (VRT) מושפעת מהביקוש לתשתיות דאטה סנטר. אנבידיה נסחרת ב-141.22 דולר לאחר עלייה של 2.50%.",
-   "k": 2026122062,
-   "macro": "הוצאות הענק על AI נשארות מרכזיות לצמיחת השוק, בעוד שמחירי הנפט והריבית נתפסים כסיכוני שוק מרכזיים.",
-   "src": "TIKR.com",
-   "sum": "לפי טוני פסקארלו מגולדמן זאקס, האנליסטים מעריכים בחסר את היקף ההשקעות בתשתיות AI, בשיעור של כ-50% בשנה. הנתון מוצג כחדשות טובות לאנבידיה.",
-   "t": [
-    "NVDA",
-    "VRT"
-   ],
-   "title": "גולדמן זאקס: שוק ההשקעות בתשתיות AI מוערך בחסר ב-50% בשנה",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZUFWX1Znel85U3RldW9UZFU4cnc0OHZKUkU2b0JhMEF0WUNDWmM0YzU1N2tjVUJHUmZkOFd0Q1oxQTRRYVZqWHBIVnFhUVFsZmp2eW1UZ3NvaG5TNVVBd1BDQjZCb0RfSDdLMUNRb0lINjNWQk9DRExXQ3RLVmRGM0I0MFBhNlc4QXJ5WGVVX09OVTVRRmNCVlUzYVhZOTY4UXNpbnlIcW5oY0NlczFmZDNEbHZRdWQ2SG9NYkxMczJPUmVzekNnMzljMA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים · גיאופוליטיקה",
-   "d": "20.12.2026",
-   "eff": {
-    "TSM": "-",
-    "NVDA": "±"
-   },
-   "impact": "טי-אס-אם-סי (TSM) עצמה נחשפת לסיכון פוליטי, ואנבידיה (NVDA) ו-AMD מושפעות מכיוון שהן תלויות בייצור שלה.",
-   "k": 2026122063,
-   "macro": "מתיחות הסחר בין ארה״ב לסין והשאלה על בקרות הייצוא של שבבים נשארות בראש סדר היום הפוליטי.",
-   "src": "Yahoo Finance",
-   "sum": "הנשיא טראמפ התייחס לשבבים של TSMC כאל ״מיוצרים בסין״, התבטאות שמעלה שאלות על מקור השבבים ועל מדיניות הייצוא. TSMC נסחרת ב-355.06 דולר לאחר ירידה של 0.56%.",
-   "t": [
-    "TSM",
-    "NVDA"
-   ],
-   "title": "טראמפ מכנה את השבבים של TSMC מטייוואן ״מיוצרים בסין״",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcG9NNkJUeWNRQm1KNUhjZE9nRmJWX2dIa1FMUnVMQm5DM2twT1pjeU9kRzlLR0s0OWl3YndISjdPQV9BQ0dLYjRydlRXaHpETXVIWlRhUkdYMm56MEVhcG84ZGF2SXlRc3VtbEQ4UUNKS0h0d3E4R1llelhRLTVBNHh5NmhreTRXYVMzdVhEaUxxSFd1Y180OWtB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים · רגולציה",
+   "cat": "מאקרו",
    "d": "20.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "-",
-    "QCOM": "±",
-    "MU": "-",
-    "TSM": "-"
+    "TSM": "±",
+    "MU": "±",
+    "SKHY": "±"
    },
-   "impact": "אנבידיה (NVDA) חשופה ישירות להגבלות, וגם ברודקום (AVGO), קוואלקום (QCOM), מיקרון (MU) וטי-אס-אם-סי (TSM) עשויות להיפגע מהשינוי ברגולציה.",
-   "k": 2026122064,
-   "macro": "בקרות הייצוא הפכו לנושא המרכזי במירוץ ה-AI בין ארה״ב לסין, והשוק מתמחר את הסיכון הרגולטורי.",
-   "src": "Yahoo",
-   "sum": "הסנאט האמריקאי אישר הגבלות חדשות על ייצוא שבבים, בתגובה להפרשה הקשורה לאנבידיה. חבילת החקיקה נשלחה לבית הנבחרים לאישור.",
+   "impact": "אנבידיה, AMD, טי-אס-אם-סי ומיקרון (MU) חשופות להגבלות ייצוא לסין, מה שעלול לפגוע בהכנסות מהשוק הסיני.",
+   "k": 2026122066,
+   "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתעצם, וכלי הפיקוח על שבבי AI הופכים לנושא מרכזי בוושינגטון.",
+   "src": "CNBC",
+   "sum": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI בעקבות הפרשה הסובבת את אנבידיה, וההצעות הועברו לבית הנבחרים. המניה של אנבידיה נסגרה ב-141.22 דולר, בעלייה של 2.50% ביום האחרון.",
    "t": [
     "NVDA",
-    "AVGO",
-    "QCOM",
+    "TSM",
     "MU",
-    "TSM"
+    "SKHY"
    ],
-   "title": "הסנאט האמריקאי אישר הגבלות ייצוא שבבים בעקבות הפרשת אנבידיה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdWdwbWxHd0ZsT2JwSVo4UXhwT055Q2NwV0VEMktTTl9xTnV0bEVrNHJPejEyMFlRbUI5NmNPX1F5QmR3THZHR2h2VThaQ2I3LVQzYTVvNjlWcVZpS0c5d3lSd0NweFhXZVV3UXhMazJ1Ny1PMHJyTjl2eHoyQTB3X1ItMkNNTllIT2s2alRvQ20ydw?oc=5",
+   "title": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI; ההצעות הועברו לבית הנבחרים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "20.12.2026",
+   "eff": {
+    "MU": "±",
+    "SKHY": "±",
+    "NVDA": "±"
+   },
+   "impact": "מיקרון וסק הייניקס נהנות מביקוש גבוה לזיכרון HBM, אך המחסור עלול גם להגביל את קצב ההרחבה של הלקוחות שלהן ואת התפתחות האספקה.",
+   "k": 2026122067,
+   "macro": "הביקוש לזיכרון ל-AI עולה במהירות בעוד שההיצע מתקשה להדביק את הקצב, מה שמייצר מתח בין צמיחה למגבלות תפעוליות.",
+   "src": "TIKR.com",
+   "sum": "דיווח מציין שזיכרון HBM במרכזי הנתונים מוגבל עד כדי כך שמעצבי AI מחפשים דרכים לעקוף אותו. המחסור משפיע על מיקרון ועל SK Hynix (SKHY), שהמניות שלהן נסגרו בירידה. מיקרון נסגרה ב-806.37 דולר בירידה של 6.22%.",
+   "t": [
+    "MU",
+    "SKHY",
+    "NVDA"
+   ],
+   "title": "זיכרון HBM במרכזי הנתונים \"מוגבל כל כך\" שמעצבי AI עובדים סביבו",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1VLZFgwNnRKM2lvWTBLZ0xLZE1JN3MzamdTRmRWZnJIUl9KbVZ4bTFITURtNmdZN2YwdEo3LUExb0FmSU1UNHp2MUlMcm84TlpLMGFncWJrRGp0M2U2dmlQUnExV2UtRHB3T3o1TERJZTdPVGNHNF8yZTF2SFE4Ml9PbFlCaEpuS3hHZ09DdUZPX1BJNVQ2YndVLXdVZy1zYjE5emJUbUZSQU01cDBVUThiT1JxdDN5NTZhTkZ3R0t3Y2hSLUtNZkV3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "20.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "GOOG": "+",
+    "MSFT": "±"
+   },
+   "impact": "אמזון ואלפבית נהנות מערך ההשקעה המשמעותי ב-Anthropic, ומהקשר לצמיחה במודלי ה-AI של החברה. מיקרוסופט (MSFT) נמצאת בסקטור אך לא מוזכרת בדיווח.",
+   "k": 2026122068,
+   "macro": "ההשקעות בחברות AI הפכו לנכס מרכזי במאזני ענקיות הטכנולוגיה, וערכן נמדד לפי שווי השוק של החברות המובילות בתחום.",
+   "src": "Yahoo Finance",
+   "sum": "על פי הדיווח, אמזון וגוגל מחזיקות יחד בכ-575 מיליארד דולר ממניות Anthropic. אמזון (AMZN) נסגרה ב-264.38 דולר בעלייה של 1.91%, ואלפבית (GOOG) ב-278.61 דולר בעלייה של 1.21%.",
+   "t": [
+    "AMZN",
+    "GOOG",
+    "MSFT"
+   ],
+   "title": "אמזון וגוגל מחזיקות כיום בכ-575 מיליארד דולר ממניות Anthropic",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbndSS1hlcGc2a3hxQzc3cy1HQzRiQzFQODhJanltNkJRVlJnYjAtT3dDVkFnT0NfdWtVQ2tZZm1yZER6aFMySnV2dWtPOVNpRXlJemJzbjYzTHpiamhfRG5vdDdHQnBoRU5rRk9jT0dfQjR6d2FCNk1pSEIwNXdKVGpIS3hIZjVzM1d5MXZYMFYwaEd3?oc=5",
    "auto": true
   }
  ]
