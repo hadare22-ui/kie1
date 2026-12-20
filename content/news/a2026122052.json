@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "20.12.2026",
+ "eff": {
+  "GOOG": "±",
+  "MSFT": "±"
+ },
+ "impact": "הידיעה אינה נוגעת ישירות למניות התיק, ולכן ההשפעה עקיפה בלבד.",
+ "k": 2026122052,
+ "macro": "הדגש על מודעות וכסף פרסומי מחזק את הטענה שחברות ה-AI מחפשות מודלים להכנסה ישירה.",
+ "src": "Axios",
+ "sum": "לפי דיווח של Axios, שאיפות הבינה המלאכותית של מטא חוזרות אל תחום הפרסום.",
+ "t": [
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "הפטנט השני של מטא: שאיפות הבינה המלאכותית חוזרות לפרסום",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FbEtFOWVUWkxSWWJHSUpTanNyTm91VnhwRzlSVUhsZnJxdTZLV0c3bUNUWWg2dTFoUWtaemVTT3NfWi1fTmV3eDhjcHVFNTE4OWszVWE3TFFISWlLSUJwMEw5RnpwZmFMcW1qX042ejU2X0Q2?oc=5",
+ "auto": true
+}

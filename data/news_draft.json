@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-19T22:24+02:00",
+  "generated": "2026-12-20T08:45+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3043,
+    "input_tokens": 3122,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3847,
+    "output_tokens": 3998,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3107,
+    "input_tokens": 2775,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4694,
+    "output_tokens": 3629,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3352,
+    "input_tokens": 2594,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4951,
+    "output_tokens": 3280,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 964,
+    "input_tokens": 2967,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1096,
+    "output_tokens": 3934,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 688,
+    "input_tokens": 2780,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 458,
+    "output_tokens": 3629,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,14 +84,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 23922,
+    "input_tokens": 2639,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2436,
+    "output_tokens": 3538,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 664,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 446,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1063,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1154,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 21208,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2057,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -101,21 +149,20 @@
    }
   ],
   "errors": [
-   "main item rejected: ג׳ים קרמר: ״יש יותר מדי ביקוש למה שמיקרון מייצרת״; Omdia צופ ['30', '322']",
-   "main item duplicate: אונדס זינקה 17% בשבוע בעקבות חוזה נגד רחפנים של הצבא האמריקא",
-   "main item rejected: אנתרופיק עברה שווי של 2 טריליון דולר ומתקרבת לדחיקת ספייסX מ ['24']"
+   "main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית",
+   "main item duplicate: ארם זינקה 24% בשבוע בעקבות שיתוף הפעולה של אנתרופיק ברובוטיק"
   ],
-  "rejected": 0,
-  "items_collected": 476,
-  "items": 422,
+  "rejected": 1,
+  "items_collected": 486,
+  "items": 420,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 1,
-   "MZTF": 5,
+   "DSCT": 2,
+   "MZTF": 6,
    "FIBI": 3,
-   "HARL": 1,
+   "HARL": 2,
    "PHOE": 0,
    "CLIS": 1,
    "MGDL": 6,
@@ -124,80 +171,175 @@
    "NICE": 0,
    "TEVA": 0,
    "ICL": 3,
-   "AZRG": 1,
+   "AZRG": 2,
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 1,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
-  "pruned": []
+  "main_items": 4,
+  "pruned": [
+   "a2026121016.json",
+   "a2026120983.json",
+   "a2026120956.json",
+   "a2026121011.json",
+   "a2026120960.json",
+   "a2026121015.json",
+   "a2026120985.json",
+   "a2026120954.json",
+   "a2026120955.json",
+   "a2026120991.json",
+   "a2026121000.json",
+   "a2026120970.json",
+   "a2026120952.json",
+   "a2026121019.json",
+   "a2026120958.json",
+   "a2026120993.json",
+   "a2026120997.json",
+   "a2026120967.json",
+   "a2026121008.json",
+   "a2026120968.json",
+   "a2026121006.json",
+   "a2026121021.json",
+   "a2026120961.json",
+   "a2026120987.json",
+   "a2026121002.json",
+   "a2026120977.json",
+   "a2026120994.json",
+   "a2026121005.json",
+   "a2026120951.json",
+   "a2026121022.json",
+   "a2026120972.json",
+   "a2026120965.json",
+   "a2026120996.json",
+   "a2026120979.json",
+   "a2026120982.json",
+   "a2026120989.json",
+   "a2026120988.json",
+   "a2026120950.json",
+   "a2026120959.json",
+   "a2026120986.json",
+   "a2026120971.json",
+   "a2026120984.json",
+   "a2026120992.json",
+   "a2026121001.json",
+   "a2026121004.json",
+   "a2026121009.json",
+   "a2026121017.json",
+   "a2026121007.json",
+   "a2026120981.json",
+   "a2026121018.json",
+   "a2026120973.json",
+   "a2026121010.json",
+   "a2026120963.json",
+   "a2026121013.json",
+   "a2026120980.json",
+   "a2026121020.json",
+   "a2026120957.json",
+   "a2026120975.json",
+   "a2026120966.json",
+   "a2026120995.json",
+   "a2026120953.json",
+   "a2026120978.json",
+   "a2026121014.json",
+   "a2026120974.json",
+   "a2026120976.json",
+   "a2026120990.json",
+   "a2026120964.json",
+   "a2026120999.json",
+   "a2026120969.json",
+   "a2026120998.json",
+   "a2026120962.json",
+   "a2026121003.json",
+   "a2026121012.json"
+  ]
  },
  "main": [
   {
    "cat": "זיכרון",
-   "d": "19.12.2026",
+   "d": "20.12.2026",
    "eff": {
     "MU": "+",
-    "SKHY": "+",
-    "NVDA": "±"
+    "SNDK": "±",
+    "SKHY": "±"
    },
-   "impact": "מיקרון (MU) נהנית מהביקוש הגבוה; SK Hynix (SKHY) ו-NVDA רלוונטיות לשרשרת האספקה של זיכרון ה-AI.",
-   "k": 2026121960,
-   "macro": "הביקוש לזיכרון AI מעלה את מחירי הזיכרון ומשפיע על רווחיות יצרני השבבים בכל השרשרת.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל מיקרון אמר שה-HBM צפוי לצמוח פי שלושה משנה לשנה ב-2027, והמלאי כבר נמכר. החברה משאירה את העודף ללקוחות אחרים, ובהם SK Hynix. המניה ירדה ב-6.22% ביום האחרון ל-806.37 דולר.",
+   "impact": "מיקרון (MU) עצמה, וגם סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) כשחקניות בשוק הזיכרון.",
+   "k": 2026122050,
+   "macro": "ההשקעה משקפת את המירוץ לתשתיות זיכרון ה-AI בזמן שמחסור בהיצע ממשיך להגביל את הביקוש.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרון מוציאה כ-25 מיליארד דולר על מתקן לאריזת זיכרון HBM בארה״ב. המניה נסחרה ב-806.37 דולר, בירידה של 6.22% ביום המסחר האחרון.",
    "t": [
     "MU",
-    "SKHY",
-    "NVDA"
+    "SNDK",
+    "SKHY"
    ],
-   "title": "מנכ״ל מיקרון: ביקוש ה-HBM צפוי להשתלש פי שלושה ב-2027",
+   "title": "מיקרון משקיעה 25 מיליארד דולר באריזת HBM בארה״ב",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdEk1SDExRVlVdDJKZzcyLVp4XzNQUFc3YUJZOWJkWWpvMlYtMG1nZXdRTDk1eHpjQ0FiMDl2NERlQWx2RkFLd0Qwdzc4UTlpTUFZdHl4bjQ1Q1cwZDZ5UjNuSGdWUmtzZE0ya1hXZ0Z4Rm5BSDdrRmVRalBreEhTaWUwSUQwR2RZamc4cHlERnJGUkxLbFJQcG94QXk5ZXA4bXFWVGtqRkozNEpjOFBBU1pJVThJTnY0b0FuUE12QTQwVm84M0xZUFpn?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNM2hPdGRSMU9Sclpnbk9PY1RnZDdvRk5SYXNTMU1HNHBINlhERS1UTUJFUl9GSUh6cklTbDJxcUpuMjFoUDZkTWQ3d0hleVRkTktyWGwtSTFfelBuejVKd2lRUXdndGkxakpMLTNGSVBfeU5DZ1A3TnZLdVJTN0NIR3RIMTBuY1dadHMwbmRodDh6OUtNVFpXX0dn?oc=5",
    "auto": true
   },
   {
-   "cat": "שבבים",
-   "d": "19.12.2026",
+   "cat": "תוכנה",
+   "d": "20.12.2026",
    "eff": {
-    "QCOM": "-"
+    "GOOG": "±",
+    "MSFT": "±"
    },
-   "impact": "קוואלקום (QCOM) מציגה סימני לחץ בשוק הסמארטפונים ומבצעת התייעלות בפעילות הנרכשת.",
-   "k": 2026121961,
-   "macro": "האטה בשוק הסמארטפונים מלחיצה חברות שבבים שאינן חשופות לביקוש ה-AI.",
-   "src": "ביזפורטל",
-   "sum": "קוואלקום מאשרת קיצוצים של כ-5% מעובדי אלפאוויב, שנה לאחר הרכישה. הקיצוצים מגיעים על רקע ירידה בביקוש לשבבים לסמארטפונים. המניה נסחרת ב-168.85 דולר.",
+   "impact": "הידיעה אינה נוגעת ישירות למניות התיק, ולכן ההשפעה עקיפה בלבד.",
+   "k": 2026122052,
+   "macro": "הדגש על מודעות וכסף פרסומי מחזק את הטענה שחברות ה-AI מחפשות מודלים להכנסה ישירה.",
+   "src": "Axios",
+   "sum": "לפי דיווח של Axios, שאיפות הבינה המלאכותית של מטא חוזרות אל תחום הפרסום.",
    "t": [
-    "QCOM"
+    "GOOG",
+    "MSFT"
    ],
-   "title": "קוואלקום תפטר כ-5% מעובדי אלפאוויב, שנה אחרי שרכשה אותה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qc0ZPc05WLWVHXzh2Z2FOOTVpM3RpZkVPOHlhaFdndnFuLUZYRXZTQk1tODU4QkF4d1FNazh4YzlkZ3duMi1UMWxOa0Uyb0RSajFoamtveDRENTAzVmZxLTAyS0pwaXExZDRCdA?oc=5",
+   "title": "הפטנט השני של מטא: שאיפות הבינה המלאכותית חוזרות לפרסום",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FbEtFOWVUWkxSWWJHSUpTanNyTm91VnhwRzlSVUhsZnJxdTZLV0c3bUNUWWg2dTFoUWtaemVTT3NfWi1fTmV3eDhjcHVFNTE4OWszVWE3TFFISWlLSUJwMEw5RnpwZmFMcW1qX042ejU2X0Q2?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "לוגיסטיקה",
+   "d": "20.12.2026",
+   "eff": {
+    "AMZN": "+"
+   },
+   "impact": "אמזון (AMZN) מרחיבה את פעילות הלוגיסטיקה שלה, עם פוטנציאל לשיפור יעילות המשלוחים.",
+   "k": 2026122053,
+   "macro": "הרחבת הטכנולוגיות האוטונומיות בלוגיסטיקה ממשיכה להתפתח לצד הטמעת ה-AI בתשתיות הענן.",
+   "src": "Axios",
+   "sum": "לפי דיווח בלעדי של Axios, אמזון בחרה בזיפליין כשותפה הראשונה שלה למשלוחים באמצעות רחפנים.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "אמזון בוחרת בזיפליין כשותפה הראשונה למשלוחי רחפנים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTmxKQXpjMEQ2bU1iWEF5YWd6eXN1YVZLVnQtUC1SMEdtdVVlLWtmWFpVNTlGV3RUSkoyWWJQU0FWRktsa2pKaFc3bldGUUN2Wk9OYUFxSlNKN013aG9HcnFsZWlxc2RnS0JPWDFqYmY0cTcyRmNrVVd3eTRKNDFNVDJiOXlkT1l1eTY2RUFneHd2Sno2?oc=5",
    "auto": true
   },
   {
    "cat": "אנרגיה",
-   "d": "19.12.2026",
+   "d": "20.12.2026",
    "eff": {
-    "BE": "-"
+    "BE": "±"
    },
-   "impact": "בלום אנרג'י (BE) מציגה מכירות של פנים, שעשויות להעיד על זהירות אצל ההנהלה.",
-   "k": 2026121962,
-   "macro": "מכירות פנים בחברות אנרגיה לבינה מלאכותית מעוררות שאלות על תמחור הסקטור לאחר העליות.",
-   "src": "Investing.com South Africa",
-   "sum": "הממונה על החשבונאות בבלום אנרג'י מכרה מניות בשווי 1.51 מיליון דולר, ובכיר נוסף מכר מניות בשווי כ-532 אלף דולר. המניה נסחרת ב-212.87 דולר ועלתה ב-0.31% ביום האחרון.",
+   "impact": "בלום אנרג'י (BE) מושפעת מהתמלילים, שמספקים הקשר לתחזיות ולמגמות העסקיות.",
+   "k": 2026122054,
+   "macro": "חברות אנרגיית ה-AI ממשיכות להציג נוכחות עסקית בתשתיות שמזינות את מרכזי הנתונים.",
+   "src": "Yahoo Finance",
+   "sum": "בלום אנרג'י (BE) פרסמה את תמליל שיחת הרבעון הראשון של שנת הכספים 2026. המניה נסחרה ב-212.87 דולר, בעלייה של 0.31% ביום המסחר האחרון.",
    "t": [
     "BE"
    ],
-   "title": "בכירה בבלום אנרג'י מוכרת מניות בשווי 1.51 מיליון דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcnhuNHJlTUwySGkxNkYxalBBT1A5Uk1pd3pqMFlCUnU1X1k2YXhWb09HRmFCQTc4SWdRNHl3bXEwU3dzeGN5bF85aVl1ZUJrQW9peFVNNTFrSkRabWlVQzROR1R4NGh3NWhLekkySzg4RDVVVXhwZFJnUU9VcEFYcUpkcHJub2hST3JPQVlja2dfcEZMUENtak1rQ2U1NWQ4ZjVGNkVHMnh3Z21iaEQwd29BenkxT2ZY?oc=5",
+   "title": "בלום אנרג'י מפרסמת תמליל שיחת הרבעון הראשון של שנת הכספים 2026",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUHptNEtaWW9xWVBwUWEtRlZZWl9sVVp5OS1NS3JsT1RwM19aQ3hsc1VlT05BZUtPM1lwNzZCUDF5aHhCREhqWjNid21IcXJnd2t1ZUgzbmxFSTlmYXB6MFR5SmlwbzBxSTR1WURjUEdfTDdtTUl3cTItUms4QmJQSktJYW9JY09VdnAyajR4cnFreU5VeTZfczVB?oc=5",
    "auto": true
   }
  ]

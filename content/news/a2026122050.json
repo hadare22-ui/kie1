@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "20.12.2026",
+ "eff": {
+  "MU": "+",
+  "SNDK": "±",
+  "SKHY": "±"
+ },
+ "impact": "מיקרון (MU) עצמה, וגם סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) כשחקניות בשוק הזיכרון.",
+ "k": 2026122050,
+ "macro": "ההשקעה משקפת את המירוץ לתשתיות זיכרון ה-AI בזמן שמחסור בהיצע ממשיך להגביל את הביקוש.",
+ "src": "Yahoo Finance",
+ "sum": "מיקרון מוציאה כ-25 מיליארד דולר על מתקן לאריזת זיכרון HBM בארה״ב. המניה נסחרה ב-806.37 דולר, בירידה של 6.22% ביום המסחר האחרון.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "מיקרון משקיעה 25 מיליארד דולר באריזת HBM בארה״ב",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNM2hPdGRSMU9Sclpnbk9PY1RnZDdvRk5SYXNTMU1HNHBINlhERS1UTUJFUl9GSUh6cklTbDJxcUpuMjFoUDZkTWQ3d0hleVRkTktyWGwtSTFfelBuejVKd2lRUXdndGkxakpMLTNGSVBfeU5DZ1A3TnZLdVJTN0NIR3RIMTBuY1dadHMwbmRodDh6OUtNVFpXX0dn?oc=5",
+ "auto": true
+}
