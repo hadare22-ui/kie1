@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "20.12.2026",
+ "eff": {
+  "GOOG": "-"
+ },
+ "impact": "אלפבית מושפעת מהלחץ הרגולטורי על פעילות ה-AI שלה, ומהשאלה אם הקנס יגביר את הרגולציה גם על תחומי התוכנה והחינוך.",
+ "k": 2026122055,
+ "macro": "הפיקוח הרגולטורי על חברות הטכנולוגיה מתהדק, וזה משפיע על מודל העסקי של חברות ה-AI הגדולות.",
+ "src": "Yahoo Tech",
+ "sum": "לפי כתבה ב-Yahoo Tech, גוגל נענתה לבתי ספר בנושא AI רק לאחר קנס של מיליארד דולר מה-FTC. מניית אלפבית (GOOG) נסחרה ב-278.61 דולר לאחר עלייה של 1.21% ב-18.12.",
+ "t": [
+  "GOOG"
+ ],
+ "title": "גוגל משלמת קנס של מיליארד דולר ל-FTC ופותחת מחדש את הדיאלוג על AI עם בתי ספר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNd2tGSVU1MGo5Sng2YTBDVnZjX1VHTUlYUU5QN3ZnYTljVXVkMFVOand0MXE2Sl9kV1d0Uk1JUktMN3ViUnFDRHM2dkNXYnA5OVBqT19Pejk1Rkx3RXZNRkU0VUswblpOa1puUTRpT1JDQ3UzY0RvdTZNT1N4bTRKcTE2aV83LXM?oc=5",
+ "auto": true
+}

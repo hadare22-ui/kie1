@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-20T08:45+02:00",
+  "generated": "2026-12-20T10:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3122,
+    "input_tokens": 2078,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3998,
+    "output_tokens": 2704,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2775,
+    "input_tokens": 836,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3629,
+    "output_tokens": 718,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,110 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2594,
+    "input_tokens": 21236,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3280,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2967,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3934,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2780,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3629,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2639,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3538,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 664,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 446,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1063,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1154,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 21208,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2057,
+    "output_tokens": 2683,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -152,20 +56,20 @@
    "main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית",
    "main item duplicate: ארם זינקה 24% בשבוע בעקבות שיתוף הפעולה של אנתרופיק ברובוטיק"
   ],
-  "rejected": 1,
-  "items_collected": 486,
-  "items": 420,
+  "rejected": 0,
+  "items_collected": 475,
+  "items": 417,
   "model_turn": true,
   "il_items": {
-   "LUMI": 6,
+   "LUMI": 0,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 1,
    "MZTF": 6,
    "FIBI": 3,
    "HARL": 2,
    "PHOE": 0,
    "CLIS": 1,
-   "MGDL": 6,
+   "MGDL": 5,
    "TASE": 0,
    "ESLT": 6,
    "NICE": 0,
@@ -177,169 +81,55 @@
   "links": {
    "checked": 1,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 6,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
-  "pruned": [
-   "a2026121016.json",
-   "a2026120983.json",
-   "a2026120956.json",
-   "a2026121011.json",
-   "a2026120960.json",
-   "a2026121015.json",
-   "a2026120985.json",
-   "a2026120954.json",
-   "a2026120955.json",
-   "a2026120991.json",
-   "a2026121000.json",
-   "a2026120970.json",
-   "a2026120952.json",
-   "a2026121019.json",
-   "a2026120958.json",
-   "a2026120993.json",
-   "a2026120997.json",
-   "a2026120967.json",
-   "a2026121008.json",
-   "a2026120968.json",
-   "a2026121006.json",
-   "a2026121021.json",
-   "a2026120961.json",
-   "a2026120987.json",
-   "a2026121002.json",
-   "a2026120977.json",
-   "a2026120994.json",
-   "a2026121005.json",
-   "a2026120951.json",
-   "a2026121022.json",
-   "a2026120972.json",
-   "a2026120965.json",
-   "a2026120996.json",
-   "a2026120979.json",
-   "a2026120982.json",
-   "a2026120989.json",
-   "a2026120988.json",
-   "a2026120950.json",
-   "a2026120959.json",
-   "a2026120986.json",
-   "a2026120971.json",
-   "a2026120984.json",
-   "a2026120992.json",
-   "a2026121001.json",
-   "a2026121004.json",
-   "a2026121009.json",
-   "a2026121017.json",
-   "a2026121007.json",
-   "a2026120981.json",
-   "a2026121018.json",
-   "a2026120973.json",
-   "a2026121010.json",
-   "a2026120963.json",
-   "a2026121013.json",
-   "a2026120980.json",
-   "a2026121020.json",
-   "a2026120957.json",
-   "a2026120975.json",
-   "a2026120966.json",
-   "a2026120995.json",
-   "a2026120953.json",
-   "a2026120978.json",
-   "a2026121014.json",
-   "a2026120974.json",
-   "a2026120976.json",
-   "a2026120990.json",
-   "a2026120964.json",
-   "a2026120999.json",
-   "a2026120969.json",
-   "a2026120998.json",
-   "a2026120962.json",
-   "a2026121003.json",
-   "a2026121012.json"
-  ]
+  "main_items": 2,
+  "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
+   "cat": "רגולציה",
    "d": "20.12.2026",
    "eff": {
-    "MU": "+",
-    "SNDK": "±",
-    "SKHY": "±"
+    "GOOG": "-"
    },
-   "impact": "מיקרון (MU) עצמה, וגם סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) כשחקניות בשוק הזיכרון.",
-   "k": 2026122050,
-   "macro": "ההשקעה משקפת את המירוץ לתשתיות זיכרון ה-AI בזמן שמחסור בהיצע ממשיך להגביל את הביקוש.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון מוציאה כ-25 מיליארד דולר על מתקן לאריזת זיכרון HBM בארה״ב. המניה נסחרה ב-806.37 דולר, בירידה של 6.22% ביום המסחר האחרון.",
+   "impact": "אלפבית מושפעת מהלחץ הרגולטורי על פעילות ה-AI שלה, ומהשאלה אם הקנס יגביר את הרגולציה גם על תחומי התוכנה והחינוך.",
+   "k": 2026122055,
+   "macro": "הפיקוח הרגולטורי על חברות הטכנולוגיה מתהדק, וזה משפיע על מודל העסקי של חברות ה-AI הגדולות.",
+   "src": "Yahoo Tech",
+   "sum": "לפי כתבה ב-Yahoo Tech, גוגל נענתה לבתי ספר בנושא AI רק לאחר קנס של מיליארד דולר מה-FTC. מניית אלפבית (GOOG) נסחרה ב-278.61 דולר לאחר עלייה של 1.21% ב-18.12.",
    "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
+    "GOOG"
    ],
-   "title": "מיקרון משקיעה 25 מיליארד דולר באריזת HBM בארה״ב",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNM2hPdGRSMU9Sclpnbk9PY1RnZDdvRk5SYXNTMU1HNHBINlhERS1UTUJFUl9GSUh6cklTbDJxcUpuMjFoUDZkTWQ3d0hleVRkTktyWGwtSTFfelBuejVKd2lRUXdndGkxakpMLTNGSVBfeU5DZ1A3TnZLdVJTN0NIR3RIMTBuY1dadHMwbmRodDh6OUtNVFpXX0dn?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "20.12.2026",
-   "eff": {
-    "GOOG": "±",
-    "MSFT": "±"
-   },
-   "impact": "הידיעה אינה נוגעת ישירות למניות התיק, ולכן ההשפעה עקיפה בלבד.",
-   "k": 2026122052,
-   "macro": "הדגש על מודעות וכסף פרסומי מחזק את הטענה שחברות ה-AI מחפשות מודלים להכנסה ישירה.",
-   "src": "Axios",
-   "sum": "לפי דיווח של Axios, שאיפות הבינה המלאכותית של מטא חוזרות אל תחום הפרסום.",
-   "t": [
-    "GOOG",
-    "MSFT"
-   ],
-   "title": "הפטנט השני של מטא: שאיפות הבינה המלאכותית חוזרות לפרסום",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FbEtFOWVUWkxSWWJHSUpTanNyTm91VnhwRzlSVUhsZnJxdTZLV0c3bUNUWWg2dTFoUWtaemVTT3NfWi1fTmV3eDhjcHVFNTE4OWszVWE3TFFISWlLSUJwMEw5RnpwZmFMcW1qX042ejU2X0Q2?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "לוגיסטיקה",
-   "d": "20.12.2026",
-   "eff": {
-    "AMZN": "+"
-   },
-   "impact": "אמזון (AMZN) מרחיבה את פעילות הלוגיסטיקה שלה, עם פוטנציאל לשיפור יעילות המשלוחים.",
-   "k": 2026122053,
-   "macro": "הרחבת הטכנולוגיות האוטונומיות בלוגיסטיקה ממשיכה להתפתח לצד הטמעת ה-AI בתשתיות הענן.",
-   "src": "Axios",
-   "sum": "לפי דיווח בלעדי של Axios, אמזון בחרה בזיפליין כשותפה הראשונה שלה למשלוחים באמצעות רחפנים.",
-   "t": [
-    "AMZN"
-   ],
-   "title": "אמזון בוחרת בזיפליין כשותפה הראשונה למשלוחי רחפנים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTmxKQXpjMEQ2bU1iWEF5YWd6eXN1YVZLVnQtUC1SMEdtdVVlLWtmWFpVNTlGV3RUSkoyWWJQU0FWRktsa2pKaFc3bldGUUN2Wk9OYUFxSlNKN013aG9HcnFsZWlxc2RnS0JPWDFqYmY0cTcyRmNrVVd3eTRKNDFNVDJiOXlkT1l1eTY2RUFneHd2Sno2?oc=5",
+   "title": "גוגל משלמת קנס של מיליארד דולר ל-FTC ופותחת מחדש את הדיאלוג על AI עם בתי ספר",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNd2tGSVU1MGo5Sng2YTBDVnZjX1VHTUlYUU5QN3ZnYTljVXVkMFVOand0MXE2Sl9kV1d0Uk1JUktMN3ViUnFDRHM2dkNXYnA5OVBqT19Pejk1Rkx3RXZNRkU0VUswblpOa1puUTRpT1JDQ3UzY0RvdTZNT1N4bTRKcTE2aV83LXM?oc=5",
    "auto": true
   },
   {
    "cat": "אנרגיה",
    "d": "20.12.2026",
    "eff": {
-    "BE": "±"
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "±"
    },
-   "impact": "בלום אנרג'י (BE) מושפעת מהתמלילים, שמספקים הקשר לתחזיות ולמגמות העסקיות.",
-   "k": 2026122054,
-   "macro": "חברות אנרגיית ה-AI ממשיכות להציג נוכחות עסקית בתשתיות שמזינות את מרכזי הנתונים.",
-   "src": "Yahoo Finance",
-   "sum": "בלום אנרג'י (BE) פרסמה את תמליל שיחת הרבעון הראשון של שנת הכספים 2026. המניה נסחרה ב-212.87 דולר, בעלייה של 0.31% ביום המסחר האחרון.",
+   "impact": "בלום אנרג'י עשויה להרוויח מביקוש מוגבר לתשתיות אנרגיה מבוזרות לפרויקטי AI, ואילו CEG ו-VRT מושפעות מהתחרות ומשוק האנרגיה לענני AI.",
+   "k": 2026122056,
+   "macro": "הביקוש לחשמל של מרכזי הנתונים מתרחב, ומשפיע על כל שרשרת האנרגיה למרכזי AI.",
+   "src": "TIKR.com",
+   "sum": "אישור צינור הגז לפרויקט ג'ופיטר של אורקל על ידי FERC נחשב לחשוב יותר עבור בלום אנרג'י (BE) מאשר עבור אורקל עצמה, לפי TIKR. מניית בלום אנרג'י נסחרה ב-212.87 דולר לאחר עלייה של 0.31% ב-18.12.",
    "t": [
-    "BE"
+    "BE",
+    "CEG",
+    "VRT"
    ],
-   "title": "בלום אנרג'י מפרסמת תמליל שיחת הרבעון הראשון של שנת הכספים 2026",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUHptNEtaWW9xWVBwUWEtRlZZWl9sVVp5OS1NS3JsT1RwM19aQ3hsc1VlT05BZUtPM1lwNzZCUDF5aHhCREhqWjNid21IcXJnd2t1ZUgzbmxFSTlmYXB6MFR5SmlwbzBxSTR1WURjUEdfTDdtTUl3cTItUms4QmJQSktJYW9JY09VdnAyajR4cnFreU5VeTZfczVB?oc=5",
+   "title": "אישור צינור ג'ופיטר של אורקל חשוב יותר לבלום אנרג'י מאשר לאורקל",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5",
    "auto": true
   }
  ]
