@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±",
+  "MU": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "אנבידיה ומיקרון חשופות במיוחד למגבלות יצוא לסין; ברודקום וקוואלקום מושפעות בעקיפין.",
+ "k": 2026122160,
+ "macro": "הקונגרס מחמיר בקרות ייצוא טכנולוגיה — מגמה שמשנה את חישוב ההכנסות הבינלאומיות של יצרני השבבים.",
+ "src": "CNBC",
+ "sum": "הסנאט העביר הצעה להידוק בקרות ייצוא השבבים, וההצעה הועברה לבית הנבחרים. המסחר בסקטור ה-AI נותר במוקד.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "הסנאט אישר הצעה להידוק בקרות ייצוא שבבים, והמסחר ב-AI במוקד",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1rd2xLSk5qeE9rc0V1bV9Pdl9aMkJGd3dVNGtNM1RseWFYTkpPd2VVU0RuQ09uNXlJTVZrcTk0MW8xZWxTTGdsSmJJM2Z5Zkc1S3FnWHpMT1E4azNNeVJIVkZMbWJ3WHh0SmFKM1p0UDdWNFh6T3VxSHZR0gF_QVVfeXFMTkI5RVJSMkpuTXI0cTU5M095QzJhSmJtYUF3MHRqdzczMDlhZmJsR0hYeTllX1JOTEtSbDdyNDRjTWlFbTZyVi15eGk2WUVuUmJVSzQ1UHRoN01HTWU5R08wdGYzVE4wMjBfeXhZZksyME5xQ1hFNF9hRl9rQl9Saw?oc=5",
+ "auto": true
+}

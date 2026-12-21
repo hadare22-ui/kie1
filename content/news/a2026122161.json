@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "21.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מטא עצמה אינה בתיק, אך הסיפור משקף סיכון מימוני לענקיות ה-AI — רלוונטי לאמזון, גוגל ומיקרוסופט שמשקיעות בהיקפים דומים.",
+ "k": 2026122161,
+ "macro": "גל הוצאות ההון ב-AI מתחיל להעלות שאלות על יכולת המימון בחוב, והשוק מתמחר את הסיכון.",
+ "src": "TIKR.com",
+ "sum": "לפי מנכ״ל Marathon, אגרות החוב של מטא נסחרות כאילו דירוגן נמוך בשתיים או שלוש דרגות, בשל הוצאות ההון הגבוהות שלה ב-AI.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "אגרות החוב של מטא נסחרות כאילו הן נמוכות בשתיים או שלוש דרגות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNMlMxTl93S2lVYVFSaXdLUjJiTExhQ2NaTFdtUXdjVUxqMFRPMmU3RTREQU56SFc5Q2pmQnlSamJqTzkyUERjOXRidGs5RFctcVVsbTRyOHgxRjBOMjhjNVJjaDkxcDhUU1pwcU1qeUw2TThraVlCNll4SkpYNUdpWW91QWY3bVFxbWdma3dzV05vVjF3dXQwUFRsNDVyR0FSejdhZHNUTG5uT1FvNVl6UDkxMXQ1cFhlOFZjeUpYeEpzRlVFUU13TEhPYXZzUmFULThaWlQ1bHpOQS1TSjVnNm9MaERkd1h2dWlBOVdIM3pPcDdwR0E?oc=5",
+ "auto": true
+}

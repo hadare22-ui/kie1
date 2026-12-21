@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-21T10:24+02:00",
+  "generated": "2026-12-21T14:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2990,
+    "input_tokens": 3143,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4267,
+    "output_tokens": 4087,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1051,
+    "input_tokens": 2998,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1234,
+    "output_tokens": 4004,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1298,
+    "input_tokens": 2702,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1365,
+    "output_tokens": 3807,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 20702,
+    "input_tokens": 3491,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2560,
+    "output_tokens": 4511,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3022,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4418,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1007,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1000,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22064,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2951,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,32 +116,28 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: TSMC משקיעה 22.6 מיליארד דולר בטקסס",
-   "main item duplicate: אנתרופיק תחסום שימוש ב-Claude לאימון מוקדם של מודלים",
-   "main item duplicate: כמעט טריליון דולר של חוב AI בדרך"
-  ],
+  "errors": [],
   "rejected": 0,
   "items_collected": 479,
-  "items": 417,
+  "items": 415,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 3,
-   "MZTF": 5,
+   "MZTF": 4,
    "FIBI": 2,
    "HARL": 6,
    "PHOE": 0,
-   "CLIS": 1,
-   "MGDL": 5,
+   "CLIS": 2,
+   "MGDL": 4,
    "TASE": 0,
    "ESLT": 6,
    "NICE": 2,
-   "TEVA": 1,
+   "TEVA": 0,
    "ICL": 3,
-   "AZRG": 2,
-   "NWMD": 3
+   "AZRG": 1,
+   "NWMD": 2
   },
   "links": {
    "checked": 0,
@@ -103,7 +147,7 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 7,
   "pruned": []
  },
  "main": [
@@ -112,99 +156,174 @@
    "d": "21.12.2026",
    "eff": {
     "NVDA": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "AVGO": "-"
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "QCOM": "±",
+    "MRVL": "±"
    },
-   "impact": "אנבידיה, TSMC, מיקרון, SK Hynix, AMD ו-Broadcom עלולות להיפגע מהגבלות על מכירות לשוק הסיני.",
-   "k": 2026122152,
-   "macro": "המתיחות בין ארה״ב לסין על טכנולוגיה נמשכת והופכת לגורם מרכזי בתמחור מניות השבבים.",
-   "src": "Reuters",
-   "sum": "הסנאט האמריקאי אישר הצעות חוק להחמרת בקרות הייצוא על שבבי בינה מלאכותית, בעקבות החששות סביב אנבידיה. ההצעות הועברו כעת לבית הנבחרים.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "MU",
-    "SKHY",
-    "AVGO"
-   ],
-   "title": "הסנאט האמריקאי אישר חקיקה להגבלת ייצוא שבבי AI",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "21.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
-   },
-   "impact": "אנבידיה ושחקניות שבבים נוספות בתיק עשויות להתמודד עם מגבלות נוספות על מכירות וייצור.",
-   "k": 2026122153,
-   "macro": "רגולציית ה-AI בארה״ב מתהדקת, והשפעתה על שרשרת השבבים הגלובלית גוברת.",
-   "src": "AP News",
-   "sum": "הקונגרס האמריקאי מקדם החמרה בבקרות הייצוא של בינה מלאכותית בעקבות חקירות שנוגעות לאנבידיה. ההליך מתקדם במקביל לאישור הסנאט.",
+   "impact": "אנבידיה, אבגו, TSMC ומיקרון עשויות להיות מושפעות ממגבלות היצוא לסין, בעוד סקטור ה-AI בכללותו נסחר בתנודתיות.",
+   "k": 2026122159,
+   "macro": "מדיניות היצוא של ארה״ב לשבבים מתחדדת, וסין מאיימת בתגובה — הסיכון הגיאופוליטי נשאר במרכז תמחור סקטור השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "הסנאט האמריקאי אישר הצעות לפיקוח על יצוא שבבי AI, בעוד OpenAI עצרה מודל ניסיוני. חוזי העתיד בוול סטריט עולים בעקבות ההתפתחויות.",
    "t": [
     "NVDA",
     "AVGO",
     "TSM",
     "MU",
-    "SKHY",
     "QCOM",
     "MRVL"
    ],
-   "title": "הקונגרס ממהר להחמיר בקרות ייצור AI בעקבות חקירות אנבידיה",
+   "title": "חוזי העתיד בארה״ב עולים לאחר שהסנאט אישר בקרות ייצוא לשבבי AI",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNW5VN3ZqeTdXMGRSVzBwMV94VG55ZVVpWEZJZ3MxajZ1c2NmcjlVOVFzWktCb241Vm5UbXJZREk1aXhidWEwM29GRFAydUlZSVZvQzk3aUhMeklldjNabkZWRWZod1lhTlE2aHdWbF9oQzRxdTBZQVdLQktwdjUzR2dDUWItSlhhQ3FLM3RzUEZGRjVua1NWbnRVc3BYX1o0Y2loS1otVHc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWjBFVFV0ajdfVFNhRjUzYlEzRWoxdEFuTkYzQkZsTjd5WEN0MEJxOEU3b2NCLTU5Z2Rma29iazZWMlhSUEtoNzZpNU96UXpxamtIQ0kxS0xRdW1wWDR4elZ5Uk1QYmUxaUtUQWNIVVJJTEVqaUpOMUNJMjZfdDk0dWJ3bWhuckk5XzRiZVZPYW1NMnUwTEFr?oc=5",
    "auto": true
   },
   {
-   "cat": "תשתיות AI",
+   "cat": "שבבים",
    "d": "21.12.2026",
    "eff": {
-    "AMZN": "-",
-    "VRT": "±"
+    "NVDA": "-",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "QCOM": "±",
+    "MRVL": "±"
    },
-   "impact": "אמזון, שמחזיקה בהשקעה באנתרופיק ומספקת תשתיות ענן, ו-Vertiv כספקית תשתיות מרכזי נתונים עשויות להיות מושפעות מעיכוב בפרויקטי התשתית.",
-   "k": 2026122157,
-   "macro": "הדרישה לתשתיות AI עצומה, אך ביצוע הפרויקטים נתקל בקשיים תפעוליים.",
-   "src": "Reuters",
-   "sum": "לפי הפייננשל טיימס, מרכז נתונים של Nscale שנבנה עבור אנתרופיק קרס חלקית ימים לפני הפסקת העבודה באתר.",
+   "impact": "אנבידיה ומיקרון חשופות במיוחד למגבלות יצוא לסין; ברודקום וקוואלקום מושפעות בעקיפין.",
+   "k": 2026122160,
+   "macro": "הקונגרס מחמיר בקרות ייצוא טכנולוגיה — מגמה שמשנה את חישוב ההכנסות הבינלאומיות של יצרני השבבים.",
+   "src": "CNBC",
+   "sum": "הסנאט העביר הצעה להידוק בקרות ייצוא השבבים, וההצעה הועברה לבית הנבחרים. המסחר בסקטור ה-AI נותר במוקד.",
    "t": [
-    "AMZN",
-    "VRT"
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "QCOM",
+    "MRVL"
    ],
-   "title": "מרכז הנתונים של Nscale לאנתרופיק קרס חלקית",
+   "title": "הסנאט אישר הצעה להידוק בקרות ייצוא שבבים, והמסחר ב-AI במוקד",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQczhSY3hya1A5c1o5V2ZNR3RKWDhIbmF1UTZHWkMwVEVpMG9SQVcydXQ1aWxEeWs1bkVGUFlkd1VBdWVPcHh5MWVsSWZaSEpqVkFKNGVrS01GVkVsVHE0VVlTTXE4RUphVTVNVEFXbEE5SXdZb0g2bk9DdE01aGZYWnFDcmo3aUhobHg4VlJUV1FnT09GYzhLY3FKa09OUWJvUnkxbW9CNklIMHFRNnF0RlR0dHdORW9Ya0FBS3p2OFJLdVg2RVE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1rd2xLSk5qeE9rc0V1bV9Pdl9aMkJGd3dVNGtNM1RseWFYTkpPd2VVU0RuQ09uNXlJTVZrcTk0MW8xZWxTTGdsSmJJM2Z5Zkc1S3FnWHpMT1E4azNNeVJIVkZMbWJ3WHh0SmFKM1p0UDdWNFh6T3VxSHZR0gF_QVVfeXFMTkI5RVJSMkpuTXI0cTU5M095QzJhSmJtYUF3MHRqdzczMDlhZmJsR0hYeTllX1JOTEtSbDdyNDRjTWlFbTZyVi15eGk2WUVuUmJVSzQ1UHRoN01HTWU5R08wdGYzVE4wMjBfeXhZZksyME5xQ1hFNF9hRl9rQl9Saw?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
+   "cat": "ענן",
    "d": "21.12.2026",
    "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "AMZN": "±"
+   },
+   "impact": "מטא עצמה אינה בתיק, אך הסיפור משקף סיכון מימוני לענקיות ה-AI — רלוונטי לאמזון, גוגל ומיקרוסופט שמשקיעות בהיקפים דומים.",
+   "k": 2026122161,
+   "macro": "גל הוצאות ההון ב-AI מתחיל להעלות שאלות על יכולת המימון בחוב, והשוק מתמחר את הסיכון.",
+   "src": "TIKR.com",
+   "sum": "לפי מנכ״ל Marathon, אגרות החוב של מטא נסחרות כאילו דירוגן נמוך בשתיים או שלוש דרגות, בשל הוצאות ההון הגבוהות שלה ב-AI.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "AMZN"
+   ],
+   "title": "אגרות החוב של מטא נסחרות כאילו הן נמוכות בשתיים או שלוש דרגות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNMlMxTl93S2lVYVFSaXdLUjJiTExhQ2NaTFdtUXdjVUxqMFRPMmU3RTREQU56SFc5Q2pmQnlSamJqTzkyUERjOXRidGs5RFctcVVsbTRyOHgxRjBOMjhjNVJjaDkxcDhUU1pwcU1qeUw2TThraVlCNll4SkpYNUdpWW91QWY3bVFxbWdma3dzV05vVjF3dXQwUFRsNDVyR0FSejdhZHNUTG5uT1FvNVl6UDkxMXQ1cFhlOFZjeUpYeEpzRlVFUU13TEhPYXZzUmFULThaWlQ1bHpOQS1TSjVnNm9MaERkd1h2dWlBOVdIM3pPcDdwR0E?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "21.12.2026",
+   "eff": {
+    "NVDA": "+",
+    "VRT": "+",
+    "MSFT": "±",
     "AMZN": "±",
     "GOOG": "±"
    },
-   "impact": "ההגבלה משפיעה על מודל העסקי של אנתרופיק, ומשמעותה לאמזון וגוגל כשותפות עקיפות היא עדיין לא ברורה.",
-   "k": 2026122158,
-   "macro": "מדיניות השימוש במודלי AI הופכת לנושא מרכזי בתחרות בין חברות הבינה המלאכותית.",
-   "src": "ביזפורטל",
-   "sum": "לפי דיווח, Claude יסרב לסייע בפיתוח מודלי שפה מחוץ לאנתרופיק, ואילו בתוך החברה השימוש ימשיך להיות מותר.",
+   "impact": "אנבידיה, ורטיב ומטא מקבלות את ההשפעה הישירה של היקף ההוצאות; קיצוץ בהוצאות ההון של היפרסקיילרים יפגע ברווחי הסקטור.",
+   "k": 2026122162,
+   "macro": "ההשפעה של הוצאות ה-AI על רווחי השוק הרחב הופכת למדד מרכזי לבריאות הכלכלה ולרגישות המדדים.",
+   "src": "TIKR.com",
+   "sum": "לפי גולדמן זאקס, כל 50 מיליארד דולר של הוצאות הון ל-AI מוסיפים כנקודה בערך לרווחי S&P 500, וקיצוץ של ספק ענן פוגע במדד.",
    "t": [
+    "NVDA",
+    "VRT",
+    "MSFT",
     "AMZN",
     "GOOG"
    ],
-   "title": "Claude יסרב לעזור בפיתוח מודלי שפה מחוץ לאנתרופיק",
+   "title": "כל ״50 מיליארד דולר של הוצאות הון ל-AI״ מוסיפים כנקודה לרווחי S&P",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hR185YXlpZnF1ZTlTcmdVWVRSYy1ZUGY1RDBsNmM3cFJ1d3RjUDlMbUR3NWNpT0Q5WV9JcDV0ejJ5bTBuaF9iRi1BcXdrRkxjYTA2eEh1bmJqZ0Z2enJwNjFuVW1DbkJa?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTEVhRXR4ZjAxYzhwNUduMGg5aGVpemt1Rm41NFJHX2E4X0VubW1rRm9yUXJ3SkVxM2Jfa1RXZ2FNb2F1VjhsTGZvWHhzQVByRm95ajlPZlVuWkRERl8tZkhDVjdPcTNpMkdnVURPVHNqRGxiS2JFdmc5a1pkSUxjM2NMeDFqQUNZWDFrLXNkdy1mVjBuMXA3OGoyWnNsdkhBdHFfT2ZLZ0hlRUYwVEwyUkswYmhWaWpQaE1iRmMwRmFGbGRaUTJkeGs5MVhnaVE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "21.12.2026",
+   "eff": {
+    "NBIS": "±",
+    "CRWV": "±"
+   },
+   "impact": "CoreWeave ונביוס נחשבות למחזיקות נכס נדיר — אך הן גם חשופות ללחץ מימוני, כפי שמדווחים מקורות שונים בתיק.",
+   "k": 2026122163,
+   "macro": "הביקוש לתשתיות מחשוב ל-AI נשאר גבוה, אך מחיר ההון והחוב מכריע מי יצליח לממן את ההתפשטות.",
+   "src": "TIKR.com",
+   "sum": "בדעה שפורסמה, סקוט גלוויי טוען שהחזקת מרכזי נתונים היא הנכס הנדיר ביותר בשוק המחשוב, ומציין את CoreWeave ונביוס כמחזיקות בו.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "סקוט גלוויי: החזקת מרכזי נתונים היא תשעה עשירים מהמחשוב",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTkFmWnNNbS1Dd3M4YkxCVFdjbk5ETlQ1a2FxdUtxT210WEFjR1JNeHJTTUhpN1RoTkE5dDdQcmdPY0g5V0VjbjZaSFVpZlFwS2FIcmZOczIzOFNyZFIxa2RxMEY5OTdOMktuOWt3WXJZalJZdGdmU2xYMlh4QTdGck15T09IaGxEdUt6UklWcGM4Y09QcWs4UnZwV1NHdzBsNXFtVmhFLXp3Mzh6cmliSFZGLWk5WnZ3LXp1RjZ2bmptTWJmTGd0ZlVPNzVmdXZWTWNaTjNXNXotTUpxYXAtcXZzRzBBRkNiV3Z5d3Jmd0w1a2pPN3RFdk9pWjdxM1IycFFQMTd4bWQ5QUdOWE1zWkRWWXdYYzE4bG9LNUlR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "21.12.2026",
+   "eff": {
+    "MU": "+",
+    "SKHY": "+",
+    "SNDK": "-"
+   },
+   "impact": "מיקרון ו-SK Hynix נהנות מביקוש HBM גבוה ומהיצע מוגבל; סנדיסק חשופה יותר לשוק ה-NAND שנחלש.",
+   "k": 2026122164,
+   "macro": "מגבלות ההיצע בזיכרון HBM הן מרכיב מרכזי בסיפור ה-AI, ומשפיעות על מחירי הרכיבים לכל הסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "מנכ״ל מיקרון מסביר שכל דור של זיכרון HBM מהווה רוח נגד גוברת לצמיחת ההיצע, בעוד גל העודפים של DRAM נסוג. מניית מיקרון ירדה 6.22% ביום המסחר הקודם לדיווח.",
+   "t": [
+    "MU",
+    "SKHY",
+    "SNDK"
+   ],
+   "title": "כל דור של HBM הוא ״רוח נגד גוברת לצמיחת ההיצע״, אומר מנכ״ל מיקרון",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUUwybXR4d3NqR05Pd2dLRFdlUDFhWXBCMWVhSXZtSFJfbXlFa2xSYXI1LVVzd3p5dEV3RWJwWXVzNWJqcmJuLWNZOER6elNaQm1KbTNZSnhHMDBycHlMaTFFVFFsb2dmZ1g4SUdTQmo2MnNuTzRtSmpHUUNnMmY5Q0NCa2tCNW9BaUtYcWlGSU5FRG5BX3ZhdjBPeEJyZHhuR0I3bFBQRXpuQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "21.12.2026",
+   "eff": {
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "±"
+   },
+   "impact": "בלום אנרג'י נהנית מביקוש לתחנות כוח מקומיות; העיכוב בצינור הגז מעיד על הקושי בפרויקטי התשתית לדאטה סנטרים.",
+   "k": 2026122165,
+   "macro": "האנרגיה נעשית צוואר בקבוק מרכזי להתפשטות מרכזי הנתונים, והתשתיות מתמודדות עם עיכובים מתמשכים.",
+   "src": "Yahoo Finance",
+   "sum": "צינור הגז לפרויקט ג'ופיטר של OpenAI ואורקל התעכב בשלושה חודשים. לבלום אנרג'י יש עד 2.45 GW של הזמנות ממתינות.",
+   "t": [
+    "BE",
+    "CEG",
+    "VRT"
+   ],
+   "title": "צינור ג'ופיטר של אורקל מאחר בשלושה חודשים; לבלום אנרג'י יש עד 2.45 GW ממתינים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcmZXSENuX25TWjZ1UmdaaWVZdGFpY05vZFlHMlFKZUI5SmVUNTk0LW5Fb0N4VEVvWWZqcEVLOEt5MDdfbEViYVRSMHlKVlBySmZoSVZfOHFkT0dmOWpnaUpRT05oYXhmd0Z1OXdOclgzRGoxdVNJb1IzTkVFNjh6WmxqSGxjNWh0T3h5ZXYtT0lURWcxcW5uUQ?oc=5",
    "auto": true
   }
  ]
