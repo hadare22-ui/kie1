@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "21.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) — מסר ההזהרה מחזק את הביקוש הפוטנציאלי למוצרי אבטחה וענן, אך גם מדגיש את הסיכון שבפלטפורמות הבינה המלאכותית.",
+ "k": 2026122178,
+ "macro": "הרחבת השימוש בבינה מלאכותית מעלה את רף הסיכון הסייברי בכלל המשק, ומעוררת דיון על עלויות ההגנה.",
+ "src": "Reuters",
+ "sum": "מנכ״ל מיקרוסופט סטיה נדלה הזהיר כי בינה מלאכותית מקלה על ביצוע מתקפות סייבר, וקרא לפתח הגנות זולות יותר. מניית מיקרוסופט עלתה ב-1.46% ביום המסחר האחרון.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "נדלה ממיקרוסופט מזהיר: בינה מלאכותית מקלה על מתקפות סייבר, וקורא להגנות זולות יותר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5",
+ "auto": true
+}

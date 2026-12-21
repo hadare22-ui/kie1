@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "21.12.2026",
+ "eff": {
+  "MSFT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) — הסיכון התדמיתי והתפעולי של החולשה עשוי להשפיע על אמון לקוחות בשירותי הענן והאבטחה שלה.",
+ "k": 2026122177,
+ "macro": "האיומים הדיגיטליים מתגברים, ומתקפות סייבר הופכות לנושא מרכזי בשיח הציבורי והעסקי.",
+ "src": "גלובס",
+ "sum": "דיווח גלובס מציין כי חולשה קריטית במוצרי מיקרוסופט הובילה לגל עולמי של אירועי סייבר. מניית מיקרוסופט עלתה ב-1.46% ביום המסחר האחרון.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "חולשה קריטית במיקרוסופט הובילה לגל עולמי של אירועי סייבר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBuS2RhTV93Y1ZJdmtwTTJPOHNWckpBN3NTOHdwa3lVNktSX0VINGVrNENLdGU0U0R5NTJTQ2VNWG0tZHZOb2JwaFZJVG5STUJWazJ3UmZ5ckNvOTBXdHMyYklxZV9WT3dn?oc=5",
+ "auto": true
+}
