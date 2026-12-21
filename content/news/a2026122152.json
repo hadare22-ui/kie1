@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "AVGO": "-"
+ },
+ "impact": "אנבידיה, TSMC, מיקרון, SK Hynix, AMD ו-Broadcom עלולות להיפגע מהגבלות על מכירות לשוק הסיני.",
+ "k": 2026122152,
+ "macro": "המתיחות בין ארה״ב לסין על טכנולוגיה נמשכת והופכת לגורם מרכזי בתמחור מניות השבבים.",
+ "src": "Reuters",
+ "sum": "הסנאט האמריקאי אישר הצעות חוק להחמרת בקרות הייצוא על שבבי בינה מלאכותית, בעקבות החששות סביב אנבידיה. ההצעות הועברו כעת לבית הנבחרים.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "MU",
+  "SKHY",
+  "AVGO"
+ ],
+ "title": "הסנאט האמריקאי אישר חקיקה להגבלת ייצוא שבבי AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
+ "auto": true
+}
