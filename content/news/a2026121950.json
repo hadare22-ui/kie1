@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "19.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "TSM": "+"
+ },
+ "impact": "TSMC עצמה נהנית מהביקוש, ומניות כמו אנבידיה, AMD ואינטל מושפעות מאותה מגמה של ביקוש לשבבי AI.",
+ "k": 2026121950,
+ "macro": "הגידול החד בהכנסות מדגיש כי שרשרת האספקה של ה-AI עדיין במגמת הרחבה חזקה.",
+ "src": "Yahoo Finance",
+ "sum": "TSMC דיווחה על זינוק של 63.5% במכירותיה, מה שמעיד על ביקוש חזק לשבבים מתקדמים לבינה מלאכותית. המניה נסחרה ב-355.06 דולר, ירידה קלה של 0.56% ביום המסחר האחרון.",
+ "t": [
+  "NVDA",
+  "TSM"
+ ],
+ "title": "מזנק של 63.5% במכירות TSMC: מה בולט בדוח",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQzhHRGc1MHo3YmswMy1DZ29TRWVkY1RqbDVaeXNBWlpqT1dxVUpaX29jRFA3UWFsYy1fTEFXT1ZaMzQwVGpjMDltRjRQYzRlal9QU0FjVjlyZHRUeS1oYzBFWUNnVU8wcUtFeWYzSmtENTU2NnRmbzM2cGRQeGl4RXZDR3I3MkJjakxGeUxn?oc=5",
+ "auto": true
+}

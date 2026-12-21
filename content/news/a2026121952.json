@@ -1,0 +1,19 @@
+{
+ "cat": "אנרגיה",
+ "d": "19.12.2026",
+ "eff": {
+  "BE": "-"
+ },
+ "impact": "עיכוב בתשתית האנרגיה עלול להאט את הקמת מרכזי הנתונים של ה-AI, ומשפיע על בלום אנרג׳י ועל אוראקל.",
+ "k": 2026121952,
+ "macro": "האתגרים בתשתיות החשמל והגז מהווים צוואר בקבוק בהרחבת תשתיות ה-AI בארה״ב.",
+ "src": "Yahoo Finance",
+ "sum": "צינור הגז הטבעי שנועד לספק אנרגיה למרכז הנתונים Jupiter בניו מקסיקו התעכב שוב. הפרויקט קשור לשותפות OpenAI ואוראקל.",
+ "t": [
+  "BE"
+ ],
+ "title": "צינור הגז לפרויקט Jupiter של OpenAI ואוראקל התעכב שוב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQY0hfNXBFNXVRaDg4RTVBeVJmM3ZBWFItZlJ4TWtSdWQtdHltcmlNTEhmVTQ3bTRTUkludmxpbEhrZ2xKVFRfWWdoNGlCQnZnVjN6S3ZvVUY1OTdmeFlCZEhTbzRLMGhvdHVNcVIwT0x3a0hBRy16RmM0SmNVU1VReUhlMm44ZWNCVFF2dzlTcjN5dlVBQ1E?oc=5",
+ "auto": true
+}

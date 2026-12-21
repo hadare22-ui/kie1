@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "19.12.2026",
+ "eff": {
+  "MSFT": "+",
+  "PLTR": "+"
+ },
+ "impact": "מיקרוסופט ופלנטיר עשויות להפיק תועלת ישירה מחוזים ממשלתיים גדולים בתחום המחשוב והנתונים.",
+ "k": 2026121953,
+ "macro": "הביקוש הממשלתי לתשתיות AI ממשיך להתרחב ומהווה מנוע נוסף לתחום הענן מעבר לביקוש המסחרי.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווח, הפנטגון שוקל הזרקת מחשוב בהיקף של כ-50 מיליארד דולר, כשספקי הענן אמזון, מיקרוסופט ואורקל נמצאים בראש רשימת המועמדים. מיקרוסופט עלתה ב-2.95% ביום המסחר האחרון ל-452.15 דולר.",
+ "t": [
+  "MSFT",
+  "PLTR"
+ ],
+ "title": "הפנטגון מבקש הזרקת מחשוב בסך 50 מיליארד דולר; אמזון, מיקרוסופט ואורקל בראש התור",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenVyR212Y28xVmYwUmJUX3BES3ZyM0lXem1fU2ZFaGlQVy1GMk5pVTl3cVA3d19ZSmRiZ25qbFV1dkQ5TnRZcGxaVUEtamNaemJDZXRLSXhBWGlMV1NEcHZvaENaeDlLMUx2cGpGVEx1d2xpQ0hlSW82MUNSZFdQdnhjNHJOczJ3S2VtSTdvTVRiX0V4QUJJQVF6ZWtsc1pubEE?oc=5",
+ "auto": true
+}

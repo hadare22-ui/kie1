@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "21.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "-",
+  "SKHY": "-"
+ },
+ "impact": "סנדיסק עצמה נפגעת ישירות מהתחזית. מיקרון (MU) ו-SK Hynix (SKHY) חשופות להשפעה עקיפה דרך מגזר הזיכרון.",
+ "k": 2026122151,
+ "macro": "הלחץ על מגזר הזיכרון מעלה שאלות לגבי מחזורי הביקוש והיצע בשוק השבבים כולו.",
+ "src": "Yahoo Finance",
+ "sum": "מניית סנדיסק (SNDK) ירדה ב-4.38% ל-92.32 דולר ביום המסחר האחרון (18.12) לאחר תחזית חלשה לשוק זיכרון ה-NAND, שהשפיעה גם על מגזר השבבים.",
+ "t": [
+  "SNDK",
+  "MU",
+  "SKHY"
+ ],
+ "title": "מניית סנדיסק צונחת לאחר תחזית חלשה לשוק ה-NAND",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOU1NNT2ZaVng1U0FBVF93VkVCeEtNYm95YkVtNU5lVzJnODZMZ3hneTBVX0xDWVdvZmhWS3V0T3lvM1N3WHNMYjZ5UGpiQ1R6ck5JSXFJaVhyTy1CcjlSZ3QxS3JKeGs3NGNBMnE1ZXFrRy03Wk5kNlI3OVZEZzEzb1REQ1lDMFdNNUFocVE3NmJoVEJlM010dlpR?oc=5",
+ "auto": true
+}

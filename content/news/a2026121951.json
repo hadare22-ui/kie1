@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "19.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "AVGO": "+",
+  "TSM": "+",
+  "MU": "±",
+  "SKHY": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "מניות השבבים הרגישות לייצוא לסין, בראשן אנבידיה, מושפעות ישירות מכל שינוי בכללי היצוא.",
+ "k": 2026121951,
+ "macro": "מדיניות הסחר בין ארה״ב לסין ממשיכה להיות גורם מרכזי בתמחור סקטור השבבים.",
+ "src": "Reuters",
+ "sum": "הנשיא טראמפ אמר כי שר האוצר בסנט והשר לוטניק ״יישרו״ את המחלוקת על יצוא שבבים לסין. אנבידיה זינקה בעקבות הדברים, ונכון לסיום המסחר עלתה ב-2.50% ל-141.22 דולר.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "טראמפ: בסנט ולוטניק ״יישרו״ את מחלוקת יצוא השבבים לסין",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT19zenVkeE9YMUZDWk1oXy1VVWphQTAwYmd4Q0tJblpFUm1JellkNE9mX3FjenNsZ1haajRCUDRFbENNWXptbVpPcHVVa0hISmxlN2dGZzdZM0NpQ3JhOTNVWGI1U3NfYkZmZDVZV09INWJiOWJlUUZpWVQ4bV9KNGx0RTFGUlo5a0VRaUEzanp5YVd4UTdaRVFWSHJlTlB4REg5UE9INk1JOHZuOHJaZWFJd0o?oc=5",
+ "auto": true
+}

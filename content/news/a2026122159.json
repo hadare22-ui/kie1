@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±",
+  "MU": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "אנבידיה, אבגו, TSMC ומיקרון עשויות להיות מושפעות ממגבלות היצוא לסין, בעוד סקטור ה-AI בכללותו נסחר בתנודתיות.",
+ "k": 2026122159,
+ "macro": "מדיניות היצוא של ארה״ב לשבבים מתחדדת, וסין מאיימת בתגובה — הסיכון הגיאופוליטי נשאר במרכז תמחור סקטור השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "הסנאט האמריקאי אישר הצעות לפיקוח על יצוא שבבי AI, בעוד OpenAI עצרה מודל ניסיוני. חוזי העתיד בוול סטריט עולים בעקבות ההתפתחויות.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "חוזי העתיד בארה״ב עולים לאחר שהסנאט אישר בקרות ייצוא לשבבי AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWjBFVFV0ajdfVFNhRjUzYlEzRWoxdEFuTkYzQkZsTjd5WEN0MEJxOEU3b2NCLTU5Z2Rma29iazZWMlhSUEtoNzZpNU96UXpxamtIQ0kxS0xRdW1wWDR4elZ5Uk1QYmUxaUtUQWNIVVJJTEVqaUpOMUNJMjZfdDk0dWJ3bWhuckk5XzRiZVZPYW1NMnUwTEFr?oc=5",
+ "auto": true
+}

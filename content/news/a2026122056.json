@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "20.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "±"
+ },
+ "impact": "בלום אנרג'י עשויה להרוויח מביקוש מוגבר לתשתיות אנרגיה מבוזרות לפרויקטי AI, ואילו CEG ו-VRT מושפעות מהתחרות ומשוק האנרגיה לענני AI.",
+ "k": 2026122056,
+ "macro": "הביקוש לחשמל של מרכזי הנתונים מתרחב, ומשפיע על כל שרשרת האנרגיה למרכזי AI.",
+ "src": "TIKR.com",
+ "sum": "אישור צינור הגז לפרויקט ג'ופיטר של אורקל על ידי FERC נחשב לחשוב יותר עבור בלום אנרג'י (BE) מאשר עבור אורקל עצמה, לפי TIKR. מניית בלום אנרג'י נסחרה ב-212.87 דולר לאחר עלייה של 0.31% ב-18.12.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "אישור צינור ג'ופיטר של אורקל חשוב יותר לבלום אנרג'י מאשר לאורקל",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5",
+ "auto": true
+}

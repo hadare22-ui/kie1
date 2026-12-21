@@ -1,272 +1,42 @@
 {
  "log": {
-  "generated": "2026-12-18T23:38+02:00",
+  "generated": "2026-12-21T18:30+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2563,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3509,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2636,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3659,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2671,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3428,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3073,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4456,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3255,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4711,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2766,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3871,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 714,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 564,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 543,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 223,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23997,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2732,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item rejected: וולס פארגו הורידה את יעד המחיר של סנדיסק מ-163 ל-100 דולר ['39']",
-   "main item duplicate: אנתרופיק צפויה להצטרף למדד נאסד״ק-100, וקורוויב צפויה לצאת מ"
-  ],
-  "rejected": 0,
-  "items_collected": 500,
-  "items": 428,
+  "usage": [],
+  "errors": [],
+  "rejected": 2,
+  "items_collected": 479,
+  "items": 418,
   "model_turn": true,
   "il_items": {
-   "LUMI": 6,
+   "LUMI": 0,
    "POLI": 6,
-   "DSCT": 1,
-   "MZTF": 5,
-   "FIBI": 3,
-   "HARL": 2,
-   "PHOE": 1,
+   "DSCT": 3,
+   "MZTF": 4,
+   "FIBI": 2,
+   "HARL": 6,
+   "PHOE": 0,
    "CLIS": 2,
-   "MGDL": 6,
+   "MGDL": 4,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 0,
+   "NICE": 2,
    "TEVA": 0,
-   "ICL": 2,
+   "ICL": 3,
    "AZRG": 1,
-   "NWMD": 0
+   "NWMD": 1
   },
   "links": {
    "checked": 0,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "18.12.2026",
-   "eff": {
-    "QCOM": "-"
-   },
-   "impact": "קוואלקום (QCOM) נחשפת ישירות לירידה בביקוש לשבבי סמארטפונים ולעלויות שילוב של אלפאוויב.",
-   "k": 2026121881,
-   "macro": "הקיצוצים משקפים לחץ בשוק הצרכני לצד הביקוש החזק לשבבי AI, מה שמעמיד את היצרניות השונות בפערי צמיחה.",
-   "src": "Investing.com",
-   "sum": "קוואלקום מאשרת קיצוצים בתעסוקה על רקע ירידה בביקוש לשבבים לסמארטפונים, כשכ-5% מעובדי אלפאוויב שנרכשה לפני שנה יפוטרו. המניה נסחרת כיום ב-168.85 דולר, בתנועה של +0.50%.",
-   "t": [
-    "QCOM"
-   ],
-   "title": "קוואלקום תקצץ כ-5% מעובדי אלפאוויב בצמצום עולמי",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeWJqUFB2QzlNSW83OVZFbFk5WEM3WGctOThtREx0RlJIVmxqbXh5SVFOOExMOHlwUjhJNU9SOG1RaVJGX21zYUN1YjhlRjVZLU1vUUtvVVRLcWdBbHIxbzk1UUlnYU5nLVh4WGF0U3RadXY3OVFNV0pPWWdvbG1paHlHR3N1b0NVNUpoYlRIZlVwS09YcWgtUmlROWxZdHFuSmRUUVhGbHpTeVVkRWktbFZQNHg3N0FBTUxCWTFZZl9EbFNOY3JldQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "18.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "SKHY": "-",
-    "NVDA": "-"
-   },
-   "impact": "מיקרון (MU) וסנדיסק (SNDK) ישירות בתחום הזיכרון נפגעות מחולשת התחזית; אס-קיי הייניקס (SKHY) נחלשת ב-3.33%; אנבידיה (NVDA) מושפעת מההשפעה הכללית על שרשרת שבבי ה-AI.",
-   "k": 2026121882,
-   "macro": "הירידה מעידה על חשש שהביקוש לזיכרון לא ייצא כמתוכנן למרות הצמיחה החדה בהכנסות והמחירים בתחום.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון מסרה תחזית שנתפסה כמאכזבת, ומניותיה נחלשו בחדות; מניית מיקרון ירדה ב-6.22% ל-806.37 דולר. סנדיסק נסחרת ב-92.32 דולר (-4.38%) ואנבידיה במחיר 141.22 דולר, שעם זאת נסחרה ב-+2.50% ביום.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY",
-    "NVDA"
-   ],
-   "title": "התחזית המאכזבת של מיקרון גוררת למטה את אנבידיה, סנדיסק ומניות שבבים אחרות",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR2JTYjMyd2hTQ1c5SkdfNkc0ZS14RlQxeEZZeU9mUk80dE4wOVhCUFRPQTcyMEdZalVlZHNHNzhnSjl5RjI3S1B4YjlzNDI5c1RLYlZ5bnR5b09OOWtpVE8xeWdGSmpzTFB5aVR4WGw3T01HWkZOc0NSYjg0aEZpRExnMWJWSTE0ZS1ZVC1vTlZGWXN5dWl3bGkteHBWUzk3VEN6d0U0dGdhYUFtUnFRaWpXYzY0ZzJsRlE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "18.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה (NVDA) מושפעת ממדיניות המכירה והבעלות על תשתיות AI בשווקים בינלאומיים, ומהשפעה על מודל העסקי שלה.",
-   "k": 2026121883,
-   "macro": "המתח הרגולטורי סביב יצוא שבבי AI מתמשך, ומשפיע על יכולת החברות להרחיב פעילות בחו״ל.",
-   "src": "ביזפורטל",
-   "sum": "אנבידיה מבקשת להישאר בעלת השרתים שהיא מוכרת מחוץ לארה״ב, לפי דיווחים. מניית אנבידיה נסחרת ב-141.22 דולר (+2.50%).",
-   "t": [
-    "NVDA"
-   ],
-   "title": "אנבידיה רוצה להישאר הבעלים של השרתים שהיא מוכרת מחוץ לארה״ב",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jVmMwODlkODZFMHJIaER4aUE4QXNpb3p3UVRGVEZzSkRubVBiZldpRWRWN3FYekJiS1JXQ2MtNjVKdkdyejAtWG11c3BRekpxQU9sZlJvaDJLcUVzcG9wdzlpSWV6eEI2?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "18.12.2026",
-   "eff": {
-    "SNDK": "+"
-   },
-   "impact": "סנדיסק (SNDK) מציגה שיפור במאזן לצד ירידה במחיר המניה בטווח הקצר.",
-   "k": 2026121884,
-   "macro": "שיפור בתזרים ובמאזן של יצרניות הזיכרון מדגיש את הרווחיות של התקופה האחרונה, אך מחירי הזיכרון מתחילים להתמתן.",
-   "src": "Yahoo Finance",
-   "sum": "סנדיסק פרעה את כל חובה תוך 18 חודשים, בזכות מחירי ה-NAND שהתרוממו. המניה נסחרת ב-92.32 דולר (-4.38%).",
-   "t": [
-    "SNDK"
-   ],
-   "title": "סנדיסק פרעה את כל חובה תוך שמונה־עשר חודשים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNlJlT2daMC0tMzdQSmlXU0JqZ1pyWUttZWxEMkF3Zll1MU4xZ3gyV2ZzS0NPN0VBQ0RWTUlpeTVoWUJSV3djQ2RfWmtpNDUtY0pVeXYxem1veUdCNEdKU0Z0N0ZYeW1Cd2EyZ2ZGTVhqZnlXMkd6S2ItQ0VUQW05WVRCTEZDX3A0cUI4ZkkzVGxpdVFCUDB1UWhjcl85dw?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }

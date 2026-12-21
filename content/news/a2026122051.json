@@ -1,0 +1,21 @@
+{
+ "cat": "תשתיות",
+ "d": "20.12.2026",
+ "eff": {
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "גוגל (GOOG) ואנתרופיק (ANT) מושפעות בעקיפין כשחקניות בתחום מרכזי הנתונים והתשתיות שבהן הדיון מתנהל.",
+ "k": 2026122051,
+ "macro": "הרחבת מרכזי הנתונים מתנגשת יותר ויותר בעלויות החשמל ובחששות הקהילות המקומיות.",
+ "src": "Yahoo",
+ "sum": "OpenAI פנתה לבקשת הטבת מס עבור מרכזי נתונים שהחלה לבנות עוד לפני שניהלה שיחות עם נציבי המחוז המקומיים. הידיעה מציגה מתח בין הרחבת תשתיות ה-AI לבין הגורמים המקומיים.",
+ "t": [
+  "GOOG",
+  "ANT"
+ ],
+ "title": "OpenAI מבקשת הטבת מס למרכזי נתונים שהחלה לבנות לפני ההידברות עם נציבי המחוז",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOW5QY3pIZWh1UGhtRWJQa0FPYXlKTHhOdEYtaWpjLW8zd0pYaE5aaG9qY1JuZFkwVTJyc2RWMmRiUEV6OWh2aXA2U1JRdEdtQkE5Qk1KODBZWFRDOFp4NWVYa09GUDc5ZUlSdlpDaHowUk8wY1NLdUd5MUhxRGZMLUNkQkI2NDhBemlVNVVHTWY?oc=5",
+ "auto": true
+}

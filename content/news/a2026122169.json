@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "±",
+  "QCOM": "±"
+ },
+ "impact": "אנבידיה (NVDA) חשופה למגבלות יצוא לסין, וברודקום (AVGO), TSMC (TSM), מיקרון (MU) ו-Qualcomm (QCOM) עשויות להיפגע מהגבלות דומות על מחזור השבבים.",
+ "k": 2026122169,
+ "macro": "מדיניות הייצוא האמריקאית מעצבת מחדש את שרשרת האספקה הגלובלית של שבבים, והמתיחות עם סין מתגברת.",
+ "src": "CNBC",
+ "sum": "הסנאט האמריקאי אישר הצעה להידוק בקרות ייצוא השבבים לבינה מלאכותית, והמסחר במניות ה-AI נמצא במוקד. אנבידיה נסחרה ב-141.22 דולר לאחר עלייה של 2.50% ב-18.12.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "QCOM"
+ ],
+ "title": "מסחר ה-AI בפוקוס לאחר שהסנאט אישר הצעה להחמיר בקרות ייצוא שבבים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5COUVSUjJKbk1yNHE1OTNPeUMyYUpibWFBdzB0anc3MzA5YWZibEdIWHk5ZV9STkxLUmw3cjQ0Y01pRW02clYteXhpNllFblJiVUs0NVB0aDdNR01lOUdPMHRmM1ROMDIwX3l4WWZLMjBOcUNYRTRfYUZfa0JfUmvSAX9BVV95cUxOQjlFUlIySm5NcjRxNTkzT3lDMmFKYm1hQXcwdGp3NzMwOWFmYmxHSFh5OWVfUk5MS1JsN3I0NGNNaUVtNnJWLXl4aTZZRW5SYlVLNDVQdGg3TUdNZTlHTzB0ZjNUTjAyMF95eFlmSzIwTnFDWEU0X2FGX2tCX1Jr?oc=5",
+ "auto": true
+}

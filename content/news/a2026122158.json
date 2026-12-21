@@ -1,0 +1,21 @@
+{
+ "cat": "AI",
+ "d": "21.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "ההגבלה משפיעה על מודל העסקי של אנתרופיק, ומשמעותה לאמזון וגוגל כשותפות עקיפות היא עדיין לא ברורה.",
+ "k": 2026122158,
+ "macro": "מדיניות השימוש במודלי AI הופכת לנושא מרכזי בתחרות בין חברות הבינה המלאכותית.",
+ "src": "ביזפורטל",
+ "sum": "לפי דיווח, Claude יסרב לסייע בפיתוח מודלי שפה מחוץ לאנתרופיק, ואילו בתוך החברה השימוש ימשיך להיות מותר.",
+ "t": [
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "Claude יסרב לעזור בפיתוח מודלי שפה מחוץ לאנתרופיק",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hR185YXlpZnF1ZTlTcmdVWVRSYy1ZUGY1RDBsNmM3cFJ1d3RjUDlMbUR3NWNpT0Q5WV9JcDV0ejJ5bTBuaF9iRi1BcXdrRkxjYTA2eEh1bmJqZ0Z2enJwNjFuVW1DbkJa?oc=5",
+ "auto": true
+}
