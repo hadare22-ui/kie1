@@ -1,30 +1,31 @@
 {
- "generated": "2026-12-20T08:49+02:00",
- "ok": true,
- "critical": [],
+ "generated": "2026-12-21T08:48+02:00",
+ "ok": false,
+ "critical": [
+  "טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (51 ימים>50)",
+  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (51 ימים>50)"
+ ],
  "minor": [
-  "חדשות 19.12.2026: רק 9 מתוך 10",
   "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
-  "10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "חדשות ישראל 19.12.2026: רק 9 מתוך 10",
-  "חדשות ישראל 17.12.2026: רק 9 מתוך 10",
-  "חדשות ישראל: 3 ידיעות בלי הסבר בעברית — מודל: no JSON in model output",
-  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית; main item duplicate: ארם זינקה 24% בשבוע בעקבות שיתוף הפעולה של אנתרופיק ברובוטיק",
-  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (14), outlook (10), regions (16)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (159 ימים>120)"
+  "10 החדשות החמות: 3 ידיעות בלי הסבר בעברית",
+  "10 החדשות החמות: 3 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "חדשות ישראל 19.12.2026: רק 8 מתוך 10",
+  "רגולציה — מקורות שנכשלו: rss Fed: HTTP Error 404: Not Found; news רשות התחרות: HTTP Error 429: Too Many Requests",
+  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item rejected: הסנאט האמריקאי מאשר חקיקה לבקרת ייצוא שבבים בעקבות חששות סבי ['47']; main item rejected: דליפת דלק עוצרת את ספירת השיגור של Starship של SpaceX []",
+  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (15), outlook (11)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (160 ימים>120)"
  ],
  "issues": [
-  "משני: חדשות 19.12.2026: רק 9 מתוך 10",
+  "חשוב: טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (51 ימים>50)",
+  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (51 ימים>50)",
   "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "משני: 10 החדשות החמות: 2 ידיעות בלי הסבר בעברית",
-  "משני: 10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
-  "משני: חדשות ישראל 19.12.2026: רק 9 מתוך 10",
-  "משני: חדשות ישראל 17.12.2026: רק 9 מתוך 10",
-  "משני: חדשות ישראל: 3 ידיעות בלי הסבר בעברית — מודל: no JSON in model output",
-  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item duplicate: קורוויב זינקה 36% בעקבות התפתחות מרכזית; main item duplicate: ארם זינקה 24% בשבוע בעקבות שיתוף הפעולה של אנתרופיק ברובוטיק",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (14), outlook (10), regions (16)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (159 ימים>120)"
+  "משני: 10 החדשות החמות: 3 ידיעות בלי הסבר בעברית",
+  "משני: 10 החדשות החמות: 3 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "משני: חדשות ישראל 19.12.2026: רק 8 מתוך 10",
+  "משני: רגולציה — מקורות שנכשלו: rss Fed: HTTP Error 404: Not Found; news רשות התחרות: HTTP Error 429: Too Many Requests",
+  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item rejected: הסנאט האמריקאי מאשר חקיקה לבקרת ייצוא שבבים בעקבות חששות סבי ['47']; main item rejected: דליפת דלק עוצרת את ספירת השיגור של Starship של SpaceX []",
+  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (15), outlook (11)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (160 ימים>120)"
  ],
  "info": {
   "age_h_stocks": 0.2,
@@ -37,51 +38,72 @@
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
-   "checked": 3,
+   "checked": 4,
    "dead": 0,
-   "replaced": 26,
+   "replaced": 23,
    "dropped": 0,
    "hidden": 0
   },
   "links_hot_il": {
-   "checked": 4,
+   "checked": 1,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0
   },
   "links_news": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0
   },
-  "news_pending": 2,
-  "news_pending_old": 2,
-  "news_items": 420,
-  "news_main": 4,
+  "news_pending": 3,
+  "news_pending_old": 3,
+  "news_items": 418,
+  "news_main": 5,
   "news_rejected": 1,
   "brief_source": "model",
-  "content_bonds_days": 2,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
-  "content_houses_days": 7,
-  "content_ilmarket_days": 14,
-  "content_macro_days": 2,
-  "content_outlook_days": 10,
-  "content_regions_days": 16,
-  "content_reports_days": 3,
-  "content_scen_days": 7,
+  "content_events_days": 0,
+  "content_houses_days": 1,
+  "content_ilmarket_days": 15,
+  "content_macro_days": 3,
+  "content_outlook_days": 11,
+  "content_regions_days": 3,
+  "content_reports_days": 4,
+  "content_scen_days": 1,
   "content_sectors_days": 0
  },
  "freshness": {
   "checked": 493,
   "counts": {
    "auto": 0,
-   "source": 0,
+   "source": 2,
    "manual": 1
   },
   "stale": [
+   {
+    "file": "data/israel_macro.json",
+    "path": "items.unemp.asof",
+    "date": "2026-10-31",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "age_days": 51,
+    "max_days": 50
+   },
+   {
+    "file": "data/macro_world.json",
+    "path": "countries.china.y10.period",
+    "date": "2026-10-31",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "age_days": 51,
+    "max_days": 50
+   },
    {
     "file": "content/val/analysts.json",
     "path": "TASE",
@@ -89,7 +111,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 159,
+    "age_days": 160,
     "max_days": 120
    }
   ],

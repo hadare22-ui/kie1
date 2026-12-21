@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-20T22:24+02:00",
+  "generated": "2026-12-21T08:44+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3061,
+    "input_tokens": 2824,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3946,
+    "output_tokens": 4176,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2851,
+    "input_tokens": 2895,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3783,
+    "output_tokens": 4442,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,7 +36,55 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 3113,
+    "input_tokens": 2992,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4347,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2792,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3584,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2692,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3574,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2790,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
@@ -52,14 +100,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1370,
+    "input_tokens": 2617,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1672,
+    "output_tokens": 3301,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +116,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1035,
+    "input_tokens": 596,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1014,
+    "output_tokens": 396,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,14 +132,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22782,
+    "input_tokens": 1487,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2671,
+    "output_tokens": 1604,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 20641,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2814,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -101,12 +165,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: קורוויב זינקה בעקבות התפתחות מרכזית בשוק מרכזי הנתונים",
-   "main item duplicate: טי-אס-אם-סי מעבירה את שבבי ה-2 ננומטר שלה לטקסס בהשקעה של 22"
+   "main item rejected: הסנאט האמריקאי מאשר חקיקה לבקרת ייצוא שבבים בעקבות חששות סבי ['47']",
+   "main item rejected: דליפת דלק עוצרת את ספירת השיגור של Starship של SpaceX []"
   ],
   "rejected": 1,
-  "items_collected": 482,
-  "items": 417,
+  "items_collected": 478,
+  "items": 418,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -116,15 +180,15 @@
    "FIBI": 3,
    "HARL": 3,
    "PHOE": 0,
-   "CLIS": 3,
+   "CLIS": 1,
    "MGDL": 5,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 2,
+   "NICE": 3,
    "TEVA": 1,
    "ICL": 3,
    "AZRG": 2,
-   "NWMD": 2
+   "NWMD": 3
   },
   "links": {
    "checked": 0,
@@ -134,98 +198,201 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
-  "pruned": []
+  "main_items": 5,
+  "pruned": [
+   "a2026121123.json",
+   "a2026121106.json",
+   "a2026121092.json",
+   "a2026121067.json",
+   "a2026121121.json",
+   "a2026121068.json",
+   "a2026121066.json",
+   "a2026121132.json",
+   "a2026121055.json",
+   "a2026121127.json",
+   "a2026121099.json",
+   "a2026121134.json",
+   "a2026121080.json",
+   "a2026121062.json",
+   "a2026121116.json",
+   "a2026121114.json",
+   "a2026121082.json",
+   "a2026121065.json",
+   "a2026121091.json",
+   "a2026121052.json",
+   "a2026121124.json",
+   "a2026121061.json",
+   "a2026121085.json",
+   "a2026121105.json",
+   "a2026121118.json",
+   "a2026121093.json",
+   "a2026121098.json",
+   "a2026121074.json",
+   "a2026121084.json",
+   "a2026121076.json",
+   "a2026121125.json",
+   "a2026121069.json",
+   "a2026121112.json",
+   "a2026121110.json",
+   "a2026121090.json",
+   "a2026121115.json",
+   "a2026121131.json",
+   "a2026121075.json",
+   "a2026121111.json",
+   "a2026121063.json",
+   "a2026121109.json",
+   "a2026121088.json",
+   "a2026121053.json",
+   "a2026121060.json",
+   "a2026121079.json",
+   "a2026121077.json",
+   "a2026121108.json",
+   "a2026121051.json",
+   "a2026121054.json",
+   "a2026121087.json",
+   "a2026121050.json",
+   "a2026121102.json",
+   "a2026121064.json",
+   "a2026121136.json",
+   "a2026121059.json",
+   "a2026121130.json",
+   "a2026121129.json",
+   "a2026121081.json",
+   "a2026121056.json",
+   "a2026121057.json",
+   "a2026121096.json",
+   "a2026121089.json",
+   "a2026121100.json",
+   "a2026121119.json",
+   "a2026121072.json",
+   "a2026121103.json",
+   "a2026121122.json",
+   "a2026121128.json",
+   "a2026121104.json",
+   "a2026121117.json",
+   "a2026121133.json",
+   "a2026121120.json",
+   "a2026121086.json",
+   "a2026121083.json",
+   "a2026121058.json",
+   "a2026121094.json",
+   "a2026121101.json",
+   "a2026121097.json",
+   "a2026121073.json",
+   "a2026121070.json",
+   "a2026121078.json",
+   "a2026121135.json",
+   "a2026121113.json",
+   "a2026121126.json",
+   "a2026121071.json",
+   "a2026121095.json",
+   "a2026121107.json"
+  ]
  },
  "main": [
   {
    "cat": "שבבים",
-   "d": "20.12.2026",
+   "d": "21.12.2026",
    "eff": {
-    "MRVL": "±"
+    "NVDA": "±",
+    "NBIS": "±"
    },
-   "impact": "הדיווח משפיע בעיקר על משקיעים במרוול, ומשקף תנועה פנימית בהנהלה בתקופה של לחץ על מניות השבבים.",
-   "k": 2026122065,
-   "macro": "הדיווחים הפנימיים מגיעים בתקופה שבה מניות השבבים נמצאות תחת לחץ לאחר תחזיות מאכזבות בסקטור הזיכרון.",
-   "src": "Investing.com Nigeria",
-   "sum": "על פי טופס 4 שהוגש לרשות ניירות ערך, מתיו מרפי, דירקטור ויו\"ר הדירקטוריון והמנכ\"ל של מרוול (MRVL), ביצע עסקאות במניות החברה בתאריך 15 בדצמבר. המניה נסגרה ב-175.20 דולר, בירידה של 0.84%.",
-   "t": [
-    "MRVL"
-   ],
-   "title": "מנכ\"ל מרוול טכנולוגיה מתיו מרפי מדווח על עסקאות במניית החברה",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQSGJqdTFWMVVKRmpNcHlWalRXMms5MGR0U05Bd2NFbE85RGpyeGR0Q2JuYVRsTFBHZDhVTHNmamx2RnNpckFUcU1VdXpkYW52QnpndndrSVMwdVh2V3U1dXRCU0hvZExXS0JyOGVCR0w0VC1iWGJRdTRWZVlYUXlIdDAzUnA4eHd6dXRfaUZ2WHRNMFdDV2h4TUtMQjB0eVdHRUZPdlV0RnhvRlJKVzJmUFZjeGdSNGFJNHZINHRKLU8tU0JVV3kydTRzM0ZMRXpVTllqbTl3cTlVdzRvYVZnd1NrMXhtOVBMMzQ1Y2FQN3kwT29Y?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "20.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "TSM": "±",
-    "MU": "±",
-    "SKHY": "±"
-   },
-   "impact": "אנבידיה, AMD, טי-אס-אם-סי ומיקרון (MU) חשופות להגבלות ייצוא לסין, מה שעלול לפגוע בהכנסות מהשוק הסיני.",
-   "k": 2026122066,
-   "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתעצם, וכלי הפיקוח על שבבי AI הופכים לנושא מרכזי בוושינגטון.",
-   "src": "CNBC",
-   "sum": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI בעקבות הפרשה הסובבת את אנבידיה, וההצעות הועברו לבית הנבחרים. המניה של אנבידיה נסגרה ב-141.22 דולר, בעלייה של 2.50% ביום האחרון.",
+   "impact": "אנבידיה ורשת הענן נביוס (NBIS) עשויות להיות מושפעות ממגמות הביקוש לשבבי AI בתקופת החגים, אם יתגלו ביקושים חזקים מהצפוי.",
+   "k": 2026122150,
+   "macro": "השוק ממשיך לעקוב אחר נרטיב ביקוש ה-AI בזמן שהמשקיעים ממתינים לנתוני מאקרו ולמדיניות הריבית.",
+   "src": "Reuters",
+   "sum": "דיווח של רויטרס על שאיפת אנבידיה להפוך למוצר הפתעה לעונת החגים, בזמן שהמניה נסחרת ב-141.22 דולר ועלתה ב-2.50% ביום המסחר האחרון (18.12).",
    "t": [
     "NVDA",
-    "TSM",
-    "MU",
-    "SKHY"
+    "NBIS"
    ],
-   "title": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI; ההצעות הועברו לבית הנבחרים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
+   "title": "אנבידיה מבקשת ללהיט הפתעה לקראת החגים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA2WnM1YS1uZzFGR04zZFNEdzlCWnVWMVcxZVlFNjlWSW0xOVFWcEJodmhPem1OUVUtOEtjYnM1bVNRWTIwem5HUlJQYU0tT25QOXEyY21uYlZ1MkE3Z1hOY1dwTHp5bkl6REdfeWFidU9NWkxMUXY0NzBzM25tM3M?oc=5",
    "auto": true
   },
   {
    "cat": "זיכרון",
-   "d": "20.12.2026",
+   "d": "21.12.2026",
    "eff": {
-    "MU": "±",
-    "SKHY": "±",
-    "NVDA": "±"
+    "SNDK": "-",
+    "MU": "-",
+    "SKHY": "-"
    },
-   "impact": "מיקרון וסק הייניקס נהנות מביקוש גבוה לזיכרון HBM, אך המחסור עלול גם להגביל את קצב ההרחבה של הלקוחות שלהן ואת התפתחות האספקה.",
-   "k": 2026122067,
-   "macro": "הביקוש לזיכרון ל-AI עולה במהירות בעוד שההיצע מתקשה להדביק את הקצב, מה שמייצר מתח בין צמיחה למגבלות תפעוליות.",
-   "src": "TIKR.com",
-   "sum": "דיווח מציין שזיכרון HBM במרכזי הנתונים מוגבל עד כדי כך שמעצבי AI מחפשים דרכים לעקוף אותו. המחסור משפיע על מיקרון ועל SK Hynix (SKHY), שהמניות שלהן נסגרו בירידה. מיקרון נסגרה ב-806.37 דולר בירידה של 6.22%.",
+   "impact": "סנדיסק עצמה נפגעת ישירות מהתחזית. מיקרון (MU) ו-SK Hynix (SKHY) חשופות להשפעה עקיפה דרך מגזר הזיכרון.",
+   "k": 2026122151,
+   "macro": "הלחץ על מגזר הזיכרון מעלה שאלות לגבי מחזורי הביקוש והיצע בשוק השבבים כולו.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סנדיסק (SNDK) ירדה ב-4.38% ל-92.32 דולר ביום המסחר האחרון (18.12) לאחר תחזית חלשה לשוק זיכרון ה-NAND, שהשפיעה גם על מגזר השבבים.",
    "t": [
+    "SNDK",
     "MU",
-    "SKHY",
-    "NVDA"
+    "SKHY"
    ],
-   "title": "זיכרון HBM במרכזי הנתונים \"מוגבל כל כך\" שמעצבי AI עובדים סביבו",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1VLZFgwNnRKM2lvWTBLZ0xLZE1JN3MzamdTRmRWZnJIUl9KbVZ4bTFITURtNmdZN2YwdEo3LUExb0FmSU1UNHp2MUlMcm84TlpLMGFncWJrRGp0M2U2dmlQUnExV2UtRHB3T3o1TERJZTdPVGNHNF8yZTF2SFE4Ml9PbFlCaEpuS3hHZ09DdUZPX1BJNVQ2YndVLXdVZy1zYjE5emJUbUZSQU01cDBVUThiT1JxdDN5NTZhTkZ3R0t3Y2hSLUtNZkV3?oc=5",
+   "title": "מניית סנדיסק צונחת לאחר תחזית חלשה לשוק ה-NAND",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOU1NNT2ZaVng1U0FBVF93VkVCeEtNYm95YkVtNU5lVzJnODZMZ3hneTBVX0xDWVdvZmhWS3V0T3lvM1N3WHNMYjZ5UGpiQ1R6ck5JSXFJaVhyTy1CcjlSZ3QxS3JKeGs3NGNBMnE1ZXFrRy03Wk5kNlI3OVZEZzEzb1REQ1lDMFdNNUFocVE3NmJoVEJlM010dlpR?oc=5",
    "auto": true
   },
   {
-   "cat": "AI",
-   "d": "20.12.2026",
+   "cat": "בינה מלאכותית",
+   "d": "21.12.2026",
    "eff": {
-    "AMZN": "+",
-    "GOOG": "+",
-    "MSFT": "±"
+    "AMZN": "±"
    },
-   "impact": "אמזון ואלפבית נהנות מערך ההשקעה המשמעותי ב-Anthropic, ומהקשר לצמיחה במודלי ה-AI של החברה. מיקרוסופט (MSFT) נמצאת בסקטור אך לא מוזכרת בדיווח.",
-   "k": 2026122068,
-   "macro": "ההשקעות בחברות AI הפכו לנכס מרכזי במאזני ענקיות הטכנולוגיה, וערכן נמדד לפי שווי השוק של החברות המובילות בתחום.",
-   "src": "Yahoo Finance",
-   "sum": "על פי הדיווח, אמזון וגוגל מחזיקות יחד בכ-575 מיליארד דולר ממניות Anthropic. אמזון (AMZN) נסגרה ב-264.38 דולר בעלייה של 1.91%, ואלפבית (GOOG) ב-278.61 דולר בעלייה של 1.21%.",
+   "impact": "אמזון (AMZN), שמחזיקה בהשקעה באנתרופיק, עשויה להיות מושפעת מהשינוי במדיניות הפיתוח של החברה.",
+   "k": 2026122154,
+   "macro": "מגמת הסגירות והשליטה בפיתוח מודלים מעלה שאלות לגבי תחרות וחדשנות בשוק הבינה המלאכותית.",
+   "src": "TIKR.com",
+   "sum": "אנתרופיק הודיעה שתחסום את השימוש ב-Claude לאימון מוקדם של מודלי בינה מלאכותית חדשים. מניית ANT עלתה ב-12.78% ל-155.07 דולר ביום המסחר האחרון (18.12).",
    "t": [
-    "AMZN",
-    "GOOG",
-    "MSFT"
+    "AMZN"
    ],
-   "title": "אמזון וגוגל מחזיקות כיום בכ-575 מיליארד דולר ממניות Anthropic",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbndSS1hlcGc2a3hxQzc3cy1HQzRiQzFQODhJanltNkJRVlJnYjAtT3dDVkFnT0NfdWtVQ2tZZm1yZER6aFMySnV2dWtPOVNpRXlJemJzbjYzTHpiamhfRG5vdDdHQnBoRU5rRk9jT0dfQjR6d2FCNk1pSEIwNXdKVGpIS3hIZjVzM1d5MXZYMFYwaEd3?oc=5",
+   "title": "אנתרופיק תחסום שימוש ב-Claude לאימון מוקדם של מודלים חדשים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSUtiS00tU25mS1dDa1ZqRXFwNFRIcE5yN3BSX3NJMVNEMzRKWjJ6V2R6VXVnUTRfMllaU1RuZFl2RUVjaWRpR1hISXVCOFF3ZXY1dDFEMEVjcXM2TmZxTmQ5VzFaOWY2R000YUNUOEgxZGt1eWUtZFhBNnZ3OWRWNDNPNEh2cElqSXlmNGpVOE5NaXlWMUZXSHpYQlZzM3VfV2Q0b3dHU05ZUmdqVDNSTTVLeG1kREFDNXBxRzQxdkg3Zw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "21.12.2026",
+   "eff": {
+    "NBIS": "-"
+   },
+   "impact": "קורוויב (CRWV) חשופה ישירות לסיכון החוב, ונביוס (NBIS) עשויה להיות מושפעת ממגמה כללית של ביקורת על חברות ענן ה-AI.",
+   "k": 2026122155,
+   "macro": "חוב גבוה בתשתיות AI מעלה חששות לגבי יכולת ההחזר של חברות ענן שמתרחבות בקצב מהיר.",
+   "src": "Yahoo Finance",
+   "sum": "סטיב אייזמן, המשקיע המפורסם מאחורי \"The Big Short\", טוען ש-CoreWeave עשויה להיקלע לפשיטת רגל, וכי וול סטריט יכולה להמר נגד החוב שלה. מניית CRWV עלתה ב-7.56% ל-55.51 דולר ביום המסחר האחרון (18.12).",
+   "t": [
+    "NBIS"
+   ],
+   "title": "סטיב אייזמן: CoreWeave עשויה להתפשט לפשיטת רגל",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQc0JSWGdBa0NlX2lmLUlXX3RJUVQwbmV2Qzd3czlZcWk0dS1KMjVCVGtBNDI0OUhSQzROVnV3c216U0FiUVZZZ2R5MjlFNmVNMFAwMXRnTjNCeDI2WDBfMklpQmtWTnI2X1dLRGQ0SThxU0laVEtuY1NEcFlwVmNDUUZNT3BKeWxLUFYxc2J2d3lueFctNW1J?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "מימון",
+   "d": "21.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NVDA": "±",
+    "SNDK": "±"
+   },
+   "impact": "קורוויב (CRWV) ומניות שבבים כמו אנבידיה (NVDA) ו-SNDK עשויות להיות מושפעות מעלויות המימון הגבוהות של בניית תשתיות AI.",
+   "k": 2026122156,
+   "macro": "היקף החוב הצפוי מדגיש את הרגישות של מגזר ה-AI לתנאי מימון ולמדיניות הריבית של הפד.",
+   "src": "TIKR.com",
+   "sum": "דיווח מעריך כי כמעט טריליון דולר של חוב בינה מלאכותית צפוי להגיע לשוק, כאשר אורקל וקורוויב מוכנות לשלם ריביות גבוהות כדי לגייס הון. מניית CRWV עלתה ב-7.56% ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NVDA",
+    "SNDK"
+   ],
+   "title": "כמעט טריליון דולר של חוב AI בדרך; אורקל וקורוויב ישלמו הרבה כדי לגייס",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFkwbXVVNk4wYUdqNnphUHlCNDlqYXozbHdWTTB2UC10c0hKaERQZDEwVEF6djFjc0hZZUJEZjZTYUJKSm1RSnExV2dXaE1SRi16NkJVRDlORjhQeUs0d0FjNmxxOUZZTzJxZUYyckdKVjlnWXhPX2NHT2hOMGlLNmZHTWtKbnZPTGw4akQ3NUZRdXUwRVVCUmZMczRkX2RpMjlweUNOa0pZbFMwcXNmTl83REc0NzdUSWJJLTdB?oc=5",
    "auto": true
   }
  ]

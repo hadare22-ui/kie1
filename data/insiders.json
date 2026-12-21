@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T06:38:29+00:00",
+ "generated": "2026-12-21T06:38:09+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -16746,26 +16746,26 @@
   "QCOM": {
    "days": 90,
    "buy": 0,
-   "sell": 9863986,
-   "net": -9863986,
+   "sell": 7913986,
+   "net": -7913986,
    "nb": 0,
    "ns": 7,
-   "n": 30,
+   "n": 29,
    "plan": 0.999,
    "people": [
-    {
-     "who": "Cristiano R Amon",
-     "role": "מנכ״ל",
-     "buy": 0,
-     "sell": 3950000,
-     "n": 2
-    },
     {
      "who": "Alexander H Rogers",
      "role": "סמנכ״ל",
      "buy": 0,
      "sell": 2572505,
      "n": 3
+    },
+    {
+     "who": "Cristiano R Amon",
+     "role": "מנכ״ל",
+     "buy": 0,
+     "sell": 2000000,
+     "n": 1
     },
     {
      "who": "Ann C Chaplin",
@@ -16945,18 +16945,6 @@
      "v": 2000000,
      "px": 200.0,
      "after": 177568,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Cristiano R Amon",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 10000,
-     "v": 1950000,
-     "px": 195.0,
-     "after": 187568,
      "plan": true,
      "n": 1
     }
@@ -17185,26 +17173,19 @@
   "SOFI": {
    "days": 90,
    "buy": 0,
-   "sell": 784356,
-   "net": -784356,
+   "sell": 285126,
+   "net": -285126,
    "nb": 0,
-   "ns": 2,
-   "n": 4,
+   "ns": 1,
+   "n": 2,
    "plan": 1.0,
    "people": [
     {
      "who": "Kelli Keough",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 458436,
-     "n": 3
-    },
-    {
-     "who": "Jeremy Rishel",
-     "role": "סמנכ״ל טכנולוגיות",
-     "buy": 0,
-     "sell": 325920,
-     "n": 1
+     "sell": 285126,
+     "n": 2
     }
    ],
    "rows": [
@@ -17231,49 +17212,25 @@
      "after": 397870,
      "plan": true,
      "n": 1
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Jeremy Rishel",
-     "role": "סמנכ״ל טכנולוגיות",
-     "k": "sell",
-     "sh": 18624,
-     "v": 325920,
-     "px": 17.5,
-     "after": 912650,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Kelli Keough",
-     "role": "סמנכ״ל",
-     "k": "sell",
-     "sh": 10203,
-     "v": 173310,
-     "px": 16.99,
-     "after": 408073,
-     "plan": true,
-     "n": 1
     }
    ]
   },
   "HOOD": {
    "days": 90,
    "buy": 29938747,
-   "sell": 122937397,
-   "net": -92998650,
+   "sell": 90391805,
+   "net": -60453058,
    "nb": 1,
    "ns": 5,
-   "n": 35,
-   "plan": 0.804,
+   "n": 33,
+   "plan": 0.751,
    "people": [
     {
      "who": "Vladimir Tenev",
      "role": "מנכ״ל",
      "buy": 0,
-     "sell": 105373469,
-     "n": 7
+     "sell": 72827877,
+     "n": 5
     },
     {
      "who": "Meyer Malka",
@@ -17440,18 +17397,6 @@
      "sh": 240834,
      "v": 30184350,
      "px": 125.33,
-     "after": 0,
-     "plan": true,
-     "n": 2
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Vladimir Tenev",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 259166,
-     "v": 32545592,
-     "px": 125.58,
      "after": 0,
      "plan": true,
      "n": 2
@@ -17698,19 +17643,19 @@
   "NVDA": {
    "days": 90,
    "buy": 0,
-   "sell": 16282541,
-   "net": -16282541,
+   "sell": 9496008,
+   "net": -9496008,
    "nb": 0,
    "ns": 3,
-   "n": 22,
+   "n": 19,
    "plan": 1.0,
    "people": [
     {
      "who": "Timothy S. Teter",
      "role": "יועץ משפטי ראשי",
      "buy": 0,
-     "sell": 15244689,
-     "n": 18
+     "sell": 8458156,
+     "n": 15
     },
     {
      "who": "Colette Kress",
@@ -17775,18 +17720,6 @@
      "after": 2657660,
      "plan": true,
      "n": 12
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Timothy S. Teter",
-     "role": "יועץ משפטי ראשי",
-     "k": "sell",
-     "sh": 30460,
-     "v": 6786533,
-     "px": 222.8,
-     "after": 2687660,
-     "plan": true,
-     "n": 3
     }
    ]
   },
@@ -19223,20 +19156,13 @@
   "META": {
    "days": 90,
    "buy": 0,
-   "sell": 88527207,
-   "net": -88527207,
+   "sell": 59001304,
+   "net": -59001304,
    "nb": 0,
-   "ns": 8,
-   "n": 83,
-   "plan": 0.84,
+   "ns": 7,
+   "n": 77,
+   "plan": 0.76,
    "people": [
-    {
-     "who": "Christopher K Cox",
-     "role": "נושא משרה",
-     "buy": 0,
-     "sell": 28510260,
-     "n": 2
-    },
     {
      "who": "Mark Zuckerberg",
      "role": "מנכ״ל",
@@ -19255,8 +19181,8 @@
      "who": "Javier Olivan",
      "role": "סמנכ״ל תפעול",
      "buy": 0,
-     "sell": 12669224,
-     "n": 52
+     "sell": 11653581,
+     "n": 48
     },
     {
      "who": "Susan J LI",
@@ -19515,30 +19441,6 @@
      "after": 1220703,
      "plan": true,
      "n": 10
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Christopher K Cox",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 40000,
-     "v": 28510260,
-     "px": 712.76,
-     "after": 184516,
-     "plan": true,
-     "n": 2
-    },
-    {
-     "d": "2026-09-21",
-     "who": "Javier Olivan",
-     "role": "סמנכ״ל תפעול",
-     "k": "sell",
-     "sh": 1493,
-     "v": 1015643,
-     "px": 680.27,
-     "after": 77437,
-     "plan": true,
-     "n": 4
     }
    ]
   },
