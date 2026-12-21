@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "20.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "TSM": "±",
+  "QCOM": "±",
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "ברודקום (AVGO), טי-אס-אם-סי (TSM), קוואלקום (QCOM), אנבידיה (NVDA) וסנדיסק (SNDK) חשופות להזדמנות הכוללת ולחששות שבשוק סביבה.",
+ "k": 2026122057,
+ "macro": "סקטור השבבים נע בין אופוריה לחרדה, והשוק מתמחר בזהירות גוברת את קצב הביקוש ליכולת הייצור.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסטית מציינת כי אנבידיה, AMD ו-Arm מהמרות בגדול על הזדמנות של כ-200 מיליארד דולר בשבבי AI, ולדבריה וול סטריט נבהלת. מניות השבבים הרחבות נסחרו בתנודתיות, כאשר מיקרון ירדה 6.22% ל-806.37 דולר ביום 18.12.",
+ "t": [
+  "AVGO",
+  "TSM",
+  "QCOM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה, AMD ו-Arm מהמרות על הזדמנות של 200 מיליארד דולר בשבבי AI",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWjgwVFpQOGZULV9EdERJU1FNaVNUOWx1dExBTHdIWm0zcGVDcHdaU2R3dEpRWXUwSHlrSWdoOTRvTkE3SXp5SVhPb0U5NFNKRXRPWFZsaUdzdkdXWDJVb20ySTVGZUtxcGFtYzgzMnpZN3Vxa3NHRDh5b1JjZjZHMUs4dHNMaDNPQkx0SFpjMi1EaHNB?oc=5",
+ "auto": true
+}

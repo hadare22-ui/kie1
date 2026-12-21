@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "19.12.2026",
+ "eff": {
+  "NVDA": "±"
+ },
+ "impact": "הרחבת הרשימה השחורה מגדילה את הסיכון הרגולטורי למכירות שבבים בשווקים בינלאומיים, ורלוונטית לאנבידיה ולשרשרת האספקה שלה.",
+ "k": 2026121954,
+ "macro": "המתח הגיאופוליטי בתחום השבבים ממשיך להתעצם ומשפיע על תמחור החברות בסקטור.",
+ "src": "כלכליסט",
+ "sum": "ארה״ב הוסיפה 47 גופים לרשימה השחורה שלה בחשש מהעברת שבבי AI לסין. אנבידיה נסחרה בעלייה של 2.50% באותו יום מסחר.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "ארה״ב מכניסה 47 חברות לרשימה השחורה בחשש להעברת שבבים לסין",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjdmNPSy1MeFBzVjFIR2FzTi1jbGRRdjdoN0lzMVFLWVkwa25Wa29FZUpwc3FUUW5STlNzdzB2ZFhjb0FfMUZCaVRVQ3NGSTRnZU1XbnZHNDlWVzczbVhrTHJob29nTDJBUDRyaA?oc=5",
+ "auto": true
+}

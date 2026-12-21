@@ -1,0 +1,27 @@
+{
+ "cat": "מאקרו",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "VRT": "+",
+  "MSFT": "±",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "אנבידיה, ורטיב ומטא מקבלות את ההשפעה הישירה של היקף ההוצאות; קיצוץ בהוצאות ההון של היפרסקיילרים יפגע ברווחי הסקטור.",
+ "k": 2026122162,
+ "macro": "ההשפעה של הוצאות ה-AI על רווחי השוק הרחב הופכת למדד מרכזי לבריאות הכלכלה ולרגישות המדדים.",
+ "src": "TIKR.com",
+ "sum": "לפי גולדמן זאקס, כל 50 מיליארד דולר של הוצאות הון ל-AI מוסיפים כנקודה בערך לרווחי S&P 500, וקיצוץ של ספק ענן פוגע במדד.",
+ "t": [
+  "NVDA",
+  "VRT",
+  "MSFT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "כל ״50 מיליארד דולר של הוצאות הון ל-AI״ מוסיפים כנקודה לרווחי S&P",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTEVhRXR4ZjAxYzhwNUduMGg5aGVpemt1Rm41NFJHX2E4X0VubW1rRm9yUXJ3SkVxM2Jfa1RXZ2FNb2F1VjhsTGZvWHhzQVByRm95ajlPZlVuWkRERl8tZkhDVjdPcTNpMkdnVURPVHNqRGxiS2JFdmc5a1pkSUxjM2NMeDFqQUNZWDFrLXNkdy1mVjBuMXA3OGoyWnNsdkhBdHFfT2ZLZ0hlRUYwVEwyUkswYmhWaWpQaE1iRmMwRmFGbGRaUTJkeGs5MVhnaVE?oc=5",
+ "auto": true
+}

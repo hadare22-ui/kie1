@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "20.12.2026",
+ "eff": {
+  "SOFI": "-"
+ },
+ "impact": "סופי (SOFI) רגישה במיוחד לסביבת הריביות, והמשך ההעלאות עשוי להשפיע על עלויות המימון והביקוש לאשראי שלה.",
+ "k": 2026122060,
+ "macro": "האינפלציה ממשיכה להכתיב מדיניות מוניטרית הדוקה, וזה משפיע על כל הסקטור הפיננסי והצמיחה.",
+ "src": "Yahoo Finance",
+ "sum": "הנשיא טראמפ בחר בקווין וורש מתוך ציפייה להורדות ריבית, אך הפדרל ריזרב העלה את הריביות פעמיים ורואה עוד שתי העלאות בדרך. הדיווח מציג פער בין הציפייה הפוליטית למדיניות בפועל.",
+ "t": [
+  "SOFI"
+ ],
+ "title": "הפד העלה ריביות פעמיים ורואה עוד שתי העלאות בדרך, בניגוד לציפיית טראמפ",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZlpIMmNFQ0hDVWpyR1k0QXVOREgzbHdkU0d3Ny1ITlBYNm01TG9uNFhVaFZQVjNQR2I5ckQtMDBjaHNJU3BCeEdid2RKekZzVzBEeDd4RnZWRUJnczczMU5zcHowUF9OMzdXV2Q1RW1wakN3SWREX19CV00tU0gzSlowUml4b3lfb25mYnNIM0N3TzVPdlY5dk10RFBJa3g3?oc=5",
+ "auto": true
+}

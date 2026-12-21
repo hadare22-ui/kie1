@@ -1,0 +1,25 @@
+{
+ "cat": "מאקרו",
+ "d": "20.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "MU": "±",
+  "SKHY": "±"
+ },
+ "impact": "אנבידיה, AMD, טי-אס-אם-סי ומיקרון (MU) חשופות להגבלות ייצוא לסין, מה שעלול לפגוע בהכנסות מהשוק הסיני.",
+ "k": 2026122066,
+ "macro": "המתח הטכנולוגי בין ארה\"ב לסין ממשיך להתעצם, וכלי הפיקוח על שבבי AI הופכים לנושא מרכזי בוושינגטון.",
+ "src": "CNBC",
+ "sum": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI בעקבות הפרשה הסובבת את אנבידיה, וההצעות הועברו לבית הנבחרים. המניה של אנבידיה נסגרה ב-141.22 דולר, בעלייה של 2.50% ביום האחרון.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "MU",
+  "SKHY"
+ ],
+ "title": "הסנאט האמריקאי אישר הצעות חוק לפיקוח על יצוא שבבי AI; ההצעות הועברו לבית הנבחרים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
+ "auto": true
+}

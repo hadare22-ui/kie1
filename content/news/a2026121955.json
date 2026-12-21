@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "19.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "±"
+ },
+ "impact": "סנדיסק וגם מיקרון, שחשופות לשוק הזיכרון, עשויות להיות רגישות לתנודתיות בתמחור ובהיקף הרווחים.",
+ "k": 2026121955,
+ "macro": "מחזור הזיכרון הנוכחי מציב שאלות על קיימות הרווחיות בענף השבבים לאחר תקופת ביקוש חריגה.",
+ "src": "TIKR.com",
+ "sum": "אנליסטים טוענים שהרווח השיא של סנדיסק ב-NAND נבע במידה רבה מגלישת מחירים מתחום ה-DRAM, ולכן עשוי להיות שאול ולא בר-קיימא. המניה ירדה 4.38% ל-92.32 דולר ביום המסחר האחרון.",
+ "t": [
+  "SNDK",
+  "MU"
+ ],
+ "title": "רווח השיא של סנדיסק אולי נשאל: NAND הרוויח יתר כגלישה מ-DRAM",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYm5iWkwwcVdPTjZDWnpGSWlHY0NWWUxVTFlQUmlkYWtSTzNxSXZwMGt4blNpNFF6bGxfNktzV1VGbFBnVDdxaGdsUmF5Q1YtamljT2w1NFJNZHJjR2p0Yy0xNVlzaWZvTG9PZ2dmbmhVM091NmpYOEpuLUt0UGtEYVA1dElOR1ZEbFg1dk9BalZLOFJ4TGJNQ1BWVmxZLXJnNTQ5ZXVRSXhjaFRQckJheTZQb2I?oc=5",
+ "auto": true
+}

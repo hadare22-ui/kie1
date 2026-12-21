@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "20.12.2026",
+ "eff": {
+  "MU": "±",
+  "SKHY": "±",
+  "NVDA": "±"
+ },
+ "impact": "מיקרון וסק הייניקס נהנות מביקוש גבוה לזיכרון HBM, אך המחסור עלול גם להגביל את קצב ההרחבה של הלקוחות שלהן ואת התפתחות האספקה.",
+ "k": 2026122067,
+ "macro": "הביקוש לזיכרון ל-AI עולה במהירות בעוד שההיצע מתקשה להדביק את הקצב, מה שמייצר מתח בין צמיחה למגבלות תפעוליות.",
+ "src": "TIKR.com",
+ "sum": "דיווח מציין שזיכרון HBM במרכזי הנתונים מוגבל עד כדי כך שמעצבי AI מחפשים דרכים לעקוף אותו. המחסור משפיע על מיקרון ועל SK Hynix (SKHY), שהמניות שלהן נסגרו בירידה. מיקרון נסגרה ב-806.37 דולר בירידה של 6.22%.",
+ "t": [
+  "MU",
+  "SKHY",
+  "NVDA"
+ ],
+ "title": "זיכרון HBM במרכזי הנתונים \"מוגבל כל כך\" שמעצבי AI עובדים סביבו",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1VLZFgwNnRKM2lvWTBLZ0xLZE1JN3MzamdTRmRWZnJIUl9KbVZ4bTFITURtNmdZN2YwdEo3LUExb0FmSU1UNHp2MUlMcm84TlpLMGFncWJrRGp0M2U2dmlQUnExV2UtRHB3T3o1TERJZTdPVGNHNF8yZTF2SFE4Ml9PbFlCaEpuS3hHZ09DdUZPX1BJNVQ2YndVLXdVZy1zYjE5emJUbUZSQU01cDBVUThiT1JxdDN5NTZhTkZ3R0t3Y2hSLUtNZkV3?oc=5",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "21.12.2026",
+ "eff": {
+  "MU": "+",
+  "SKHY": "+",
+  "SNDK": "-"
+ },
+ "impact": "מיקרון ו-SK Hynix נהנות מביקוש HBM גבוה ומהיצע מוגבל; סנדיסק חשופה יותר לשוק ה-NAND שנחלש.",
+ "k": 2026122164,
+ "macro": "מגבלות ההיצע בזיכרון HBM הן מרכיב מרכזי בסיפור ה-AI, ומשפיעות על מחירי הרכיבים לכל הסקטור.",
+ "src": "Yahoo Finance",
+ "sum": "מנכ״ל מיקרון מסביר שכל דור של זיכרון HBM מהווה רוח נגד גוברת לצמיחת ההיצע, בעוד גל העודפים של DRAM נסוג. מניית מיקרון ירדה 6.22% ביום המסחר הקודם לדיווח.",
+ "t": [
+  "MU",
+  "SKHY",
+  "SNDK"
+ ],
+ "title": "כל דור של HBM הוא ״רוח נגד גוברת לצמיחת ההיצע״, אומר מנכ״ל מיקרון",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUUwybXR4d3NqR05Pd2dLRFdlUDFhWXBCMWVhSXZtSFJfbXlFa2xSYXI1LVVzd3p5dEV3RWJwWXVzNWJqcmJuLWNZOER6elNaQm1KbTNZSnhHMDBycHlMaTFFVFFsb2dmZ1g4SUdTQmo2MnNuTzRtSmpHUUNnMmY5Q0NCa2tCNW9BaUtYcWlGSU5FRG5BX3ZhdjBPeEJyZHhuR0I3bFBQRXpuQQ?oc=5",
+ "auto": true
+}

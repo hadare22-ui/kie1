@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "21.12.2026",
+ "eff": {
+  "NBIS": "-"
+ },
+ "impact": "קורוויב (CRWV) חשופה ישירות לסיכון החוב, ונביוס (NBIS) עשויה להיות מושפעת ממגמה כללית של ביקורת על חברות ענן ה-AI.",
+ "k": 2026122155,
+ "macro": "חוב גבוה בתשתיות AI מעלה חששות לגבי יכולת ההחזר של חברות ענן שמתרחבות בקצב מהיר.",
+ "src": "Yahoo Finance",
+ "sum": "סטיב אייזמן, המשקיע המפורסם מאחורי \"The Big Short\", טוען ש-CoreWeave עשויה להיקלע לפשיטת רגל, וכי וול סטריט יכולה להמר נגד החוב שלה. מניית CRWV עלתה ב-7.56% ל-55.51 דולר ביום המסחר האחרון (18.12).",
+ "t": [
+  "NBIS"
+ ],
+ "title": "סטיב אייזמן: CoreWeave עשויה להתפשט לפשיטת רגל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQc0JSWGdBa0NlX2lmLUlXX3RJUVQwbmV2Qzd3czlZcWk0dS1KMjVCVGtBNDI0OUhSQzROVnV3c216U0FiUVZZZ2R5MjlFNmVNMFAwMXRnTjNCeDI2WDBfMklpQmtWTnI2X1dLRGQ0SThxU0laVEtuY1NEcFlwVmNDUUZNT3BKeWxLUFYxc2J2d3lueFctNW1J?oc=5",
+ "auto": true
+}
