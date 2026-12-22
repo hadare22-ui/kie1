@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "אנבידיה (NVDA) היא המושפעת העיקרית, וירידתה משפיעה גם על ברודקום (AVGO), TSMC (TSM), CoreWeave (CRWV) ונביוס (NBIS).",
+ "k": 2026122287,
+ "macro": "שילוב של לחצי רגולציה ודירוג אשראי מחמיר מעלה את רמת הסיכון בסקטור השבבים והתשתיות.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה המשיכה להיחלש לאחר שחברת S&P הורידה את דירוג האשראי של החברה, בזמן שהצעת חוק הייצוא הועברה לחתימת טראמפ. אנבידיה נסחרה ב-141.44 דולר עם שינוי יומי של 0.16%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "מניית אנבידיה צונחת ומובילה את מגזר השבבים כלפי מטה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOTgtWWhBWnRXRFJscFJpTUFfNzF6NW5NcGppaUt6LWxPaEVBcS1ZWUFjUlNvczE1Sm5VZFhSblcxWmNTd3kwTU5mUWhsLWxMMG1OVFE1ejdFcnpNMHZpVHNXV3E2ZjRjZzk5N3hDNVpWMmZzUFJOSVVORGZkaVZqdEpXcjlFc0xianFuY2sxMEtmcWxaWU80SE9MSzNBYWl6b05HSlpFSUI2YXVsRVZEMGJGaU5RWk8xaFJRWmpB?oc=5",
+ "auto": true
+}

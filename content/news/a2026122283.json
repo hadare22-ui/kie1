@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "22.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב (CRWV) עצמה היא הנושא המרכזי; נביוס (NBIS) נחשפת לאותם סיכוני מימון ותשתיות ענן AI.",
+ "k": 2026122283,
+ "macro": "חששות מרמת החוב והמימון של תשתיות ה-AI מעלים שאלות על בריאות שוק מרכזי הנתונים.",
+ "src": "Yahoo Finance",
+ "sum": "מניית CoreWeave ירדה כ-60% משיאה ממאי, ונסחרת כעת ב-54.86 דולר. Cantor Fitzgerald שומרת על יעד של 104 דולר. סטיב אייזמן הזהיר לאחרונה מסיכון לפשיטת רגל של החברה.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "קורוויב ירדה 60% משיא מאי; Cantor Fitzgerald עדיין רואה יעד של 104 דולר",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYnhwSGpDcm03d3VrOGY5WVVzZVdsZ3dmZ28zb05zWlhzbFZrSWtPOVl1S3JZanJfeHRHVTRHU2k0NmZHeFdNOHUzZTdqLTBzd3NCREhaZjhNMTkzYW9seHIyUWJoMzUyMmtFRkpBNEJ2djFFTDBFN0Fwc2ZsY2cxeXdsYnBpSVp6NlVOaUpYREU3RVY1SWc?oc=5",
+ "auto": true
+}

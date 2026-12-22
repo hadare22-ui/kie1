@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "22.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בחלק מהותי מ-Anthropic ולכן מושפעות מהתחרות במודלי השפה.",
+ "k": 2026122282,
+ "macro": "מירוץ ההשקות בין המעבדות המובילות בבינה מלאכותית מאיץ את תחרות התוכנה ואת דרישת המחשוב.",
+ "src": "Yahoo Finance",
+ "sum": "Anthropic השיקה את מודלי Claude Opus 5.6 ו-Sonnet 5.6 באותו יום שבו OpenAI הציגה מודל חדש. מניית ANT ירדה ב-4.24% באותו יום מסחר.",
+ "t": [
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "Anthropic משיקה את Claude Opus 5.6 ו-Sonnet 5.6 באותו יום ש-OpenAI מציגה מודל חדש",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOZHlxLUFnT3hNYTNsbXZ4STMzaHVvZzBEcjB5YVNlMUJKV2p1ckpPcjFLZUF0VlpOM09yamF6YkdUVWZNd0REOEdLcGhtNWlqb3h6TkZULWgwb3UtTkxCOHRhNW1WU0pIUVBiVjZvYnRFMGU2MC1UT25vZktqaS1CY1Q0OHFFSDJwQWtxQXFCMFpHaUFfb3hGblZTaHNsaGE5WGgyUUtibWFLMmZkSEpsWE15NkxaQmlCMkdHMk0zOUhxMzd1SzByNUkzZHZFdzNBakZfMHQybFB6YmJ6RjE1UA?oc=5",
+ "auto": true
+}

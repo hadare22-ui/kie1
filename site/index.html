@@ -15,6 +15,20 @@
 <meta name="apple-mobile-web-app-title" content="F4U">
 </head><body>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
+<script>/* 22.12.2026: לשונית או אפליקציה שנשארו פתוחות ימים הציגו חדשות ונתונים ישנים (הדף לא נטען מחדש). חזרה לדף אחרי 15 דק׳ — טעינה מחדש;
+   דף שפתוח ברקע בלי שימוש — רענון כל שעה. המיקום בדף (#) נשמר. */
+(function () {
+  var t0 = Date.now(), last = Date.now(), hid = 0, AWAY = 15 * 60e3, IDLE = 60 * 60e3;
+  function fresh() {
+    if (document.visibilityState === 'hidden') { hid = hid || Date.now(); return; }
+    if (hid && Date.now() - hid > 5 * 60e3 && Date.now() - t0 > AWAY) location.reload(); /* חזרה אחרי 5 דק׳ לפחות ברקע */
+    hid = 0;
+  }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, function () { last = Date.now(); }, { passive: true }); });
+  document.addEventListener('visibilitychange', fresh);
+  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  setInterval(function () { if (Date.now() - t0 > IDLE && Date.now() - last > 10 * 60e3) location.reload(); }, 5 * 60e3);
+})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +79,21 @@ b{color:#fff;font-weight:600}
 .logo{width:34px;height:34px;border-radius:9px;display:block;flex:none;object-fit:cover}
 .brand b{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
 .brand small{display:block;font:500 .72rem var(--f-body);color:var(--muted)}
+.srch-btn{margin-inline-start:auto;background:none;border:1px solid var(--line2);border-radius:999px;color:var(--muted);font:600 .8rem var(--f-body);padding:4px 12px;cursor:pointer;white-space:nowrap}
+.srch-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+.srch{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.72);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{display:flex;gap:8px;width:min(640px,100%)}
+.srch-box input{flex:1;font:500 1rem var(--f-body);padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel,#111a2b);color:inherit}
+.srch-box button{background:none;border:0;color:var(--muted);font-size:1.6rem;cursor:pointer}
+.srch-out{position:absolute;top:calc(8vh + 58px);width:min(640px,calc(100% - 32px));max-height:70vh;overflow:auto;background:var(--panel,#111a2b);border:1px solid var(--line2);border-radius:12px}
+.srch-out:empty{display:none}
+.srch-out a{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line2);color:inherit;text-decoration:none}
+.srch-out a:last-child{border-bottom:0}
+.srch-out a:hover,.srch-out a.on{background:rgba(80,200,255,.08)}
+.srch-out .k{font:600 .7rem var(--f-mono);color:var(--muted);min-width:54px}
+.srch-out .s{color:var(--muted);font-size:.85rem;margin-inline-start:auto}
+@media (max-width:520px){.srch-btn span{display:none}}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 .7rem var(--f-mono);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 8px var(--pos)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
@@ -412,6 +441,7 @@ table.drv td{white-space:nowrap}table.drv .dc{text-align:left}.dbar b{white-spac
     <div class="mast-top">
       <button type="button" class="back-btn" id="backBtn" aria-label="חזרה" hidden>→ חזרה</button>
       <div class="brand"><img class="logo" src="app/f4u-icon-192.png" alt="F4U" width="34" height="34"><div><b dir="ltr">F4U · Finance for You</b><small>מסוף מחקר · עידן הבינה המלאכותית</small></div></div>
+      <button type="button" class="srch-btn" id="srchBtn" aria-label="חיפוש באתר" title="חיפוש (/)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> <span>חיפוש</span></button>
       <span class="live"><i></i>עודכן <span class="num" id="upd"></span></span>
     </div>
     <nav class="tabs" id="tabs" aria-label="ניווט ראשי"></nav>
@@ -421,6 +451,7 @@ table.drv td{white-space:nowrap}table.drv .dc{text-align:left}.dbar b{white-spac
 
 <!-- v35 -->
 <main class="wrap" id="view" tabindex="-1"></main>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="חיפוש באתר" hidden><div class="srch-box"><input id="srchIn" type="search" placeholder="מניה, חברה, מדד, סקטור, מונח או ידיעה…" autocomplete="off" enterkeyhint="go"><button type="button" id="srchX" aria-label="סגירה">×</button></div><div id="srchOut" class="srch-out" role="listbox"></div></div>
 <div class="pop" id="pop" role="dialog" aria-live="polite" hidden><button type="button" id="popx" aria-label="סגירה">×</button><h4 id="popt"></h4><p id="popd"></p></div>
 <footer class="wrap foot">
   <div class="foot-brand" dir="ltr">F4U · Finance for You</div>
@@ -2179,6 +2210,52 @@ function route() {
   window.scrollTo(0, 0);
   var bb = $('#backBtn'); if (bb) bb.hidden = (h === 'home' || h === '');
 }
+/* חיפוש באתר (22.12.2026): מניות התיק, מניות ישראל, מדדים, סקטורים, עמודים, מונחים וידיעות — מהנתונים שכבר נטענו */
+(function () {
+  var box = $('#srch'), inp = $('#srchIn'), out = $('#srchOut'), btn = $('#srchBtn'), cur = 0, list = [];
+  if (!box || !inp || !btn) return;
+  function nz(x) { return String(x || '').toLowerCase().replace(/[\u0591-\u05c7״׳"'.\-]/g, '').replace(/\s+/g, ' ').trim(); }
+  function index() {
+    var R = [];
+    ((typeof CO !== 'undefined' && CO.length ? CO : window.COMPANIES) || []).forEach(function (c) { R.push({k: 'מניה', t: c.t + ' · ' + (c.he || c.name), s: c.name || '', h: '#co-' + c.t.toLowerCase(), q: [c.t, c.he, c.name]}); });
+    var IT = (window.IL_DATA && IL_DATA.tickers) || {};
+    Object.keys(IT).forEach(function (t) { R.push({k: 'ישראל', t: t + ' · ' + (IT[t].he || t), s: IT[t].sector || '', h: '#il-' + t.toLowerCase(), q: [t, IT[t].he, IT[t].sector]}); });
+    Object.keys(typeof IDXM !== 'undefined' ? IDXM : {}).forEach(function (k) { R.push({k: 'מדד', t: IDXM[k], s: k, h: '#idx-' + k.toLowerCase(), q: [k, IDXM[k]]}); });
+    (window.SECTORS || []).forEach(function (x) { R.push({k: 'סקטור', t: x.short || x.name, s: '', h: '#sector-' + x.id, q: [x.name, x.short]}); });
+    (typeof TABS !== 'undefined' ? TABS : []).forEach(function (x) { R.push({k: 'עמוד', t: x[1], s: '', h: '#' + x[0], q: [x[1]]}); });
+    (typeof GLOSSARY !== 'undefined' ? GLOSSARY : []).forEach(function (g) { R.push({k: 'מונח', t: g[0], s: '', h: '#glossary', q: [g[0], g[1]]}); });
+    ((window.NEWS && NEWS.items) || []).slice(0, 300).forEach(function (n) { if (!hasHe(n.title)) return; R.push({k: 'ידיעה', t: n.title, s: (n.src || '') + ' · ' + (n.d || ''), h: '#news', url: n.url, q: [n.title, (n.t || []).join(' ')]}); });
+    R.forEach(function (r) { r.n = r.q.map(nz).join(' | '); });
+    return R;
+  }
+  function score(r, q) {
+    var i = r.n.indexOf(q); if (i < 0) return -1;
+    var base = ['מניה', 'ישראל', 'מדד', 'סקטור', 'עמוד', 'מונח', 'ידיעה'].indexOf(r.k); if (base < 0) base = 7;
+    return base * 10 + (i === 0 || r.n.charAt(i - 1) === ' ' || r.n.charAt(i - 2) === '|' ? 0 : 5);
+  }
+  function show() {
+    var q = nz(inp.value); cur = 0;
+    if (!q) { out.innerHTML = ''; list = []; return; }
+    var all = index();
+    list = all.map(function (r) { return [score(r, q), r]; }).filter(function (x) { return x[0] >= 0; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 30).map(function (x) { return x[1]; });
+    out.innerHTML = list.length ? list.map(function (r, i) { return '<a href="' + (r.url || r.h) + '"' + (r.url ? ' target="_blank" rel="noopener"' : '') + ' role="option" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '><span class="k">' + r.k + '</span><span>' + esc(r.t) + '</span><span class="s">' + esc(r.s) + '</span></a>'; }).join('') : '<p class="note" style="padding:12px 14px">לא נמצאו תוצאות.</p>';
+  }
+  function open() { box.hidden = false; inp.value = ''; out.innerHTML = ''; setTimeout(function () { inp.focus(); }, 0); }
+  function close() { box.hidden = true; }
+  function mark() { [].forEach.call(out.querySelectorAll('a'), function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.scrollIntoView({block: 'nearest'}); }); }
+  btn.addEventListener('click', open);
+  $('#srchX').addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  out.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+  inp.addEventListener('input', show);
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown' && list.length) { cur = Math.min(cur + 1, list.length - 1); mark(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && list.length) { cur = Math.max(cur - 1, 0); mark(); e.preventDefault(); }
+    else if (e.key === 'Enter' && list.length) { var a = out.querySelectorAll('a')[cur]; close(); if (a) a.click(); if (a && !list[cur].url) location.hash = list[cur].h; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === '/' && box.hidden && !/input|textarea/i.test((e.target || {}).tagName || '')) { e.preventDefault(); open(); } });
+})();
 $('#backBtn').addEventListener('click', function () { var i = 0; try { i = (history.state && history.state.i) || 0; } catch (x) {} if (i > 0) history.back(); else { NAV_H = '#home'; try { history.pushState({i: 0}, '', '#home'); } catch (x) {} route(); } });
 window.addEventListener('hashchange', function () { NAV_H = null; route(); });
 route();
@@ -2582,7 +2659,7 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
           (i.pay ? ' <span class="lv-lvl lv-pay" title="הכתבה זמינה למנויים בלבד">למנויים</span>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.dom ? ' · ' + esc(i.dom) : '') + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
           (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
       }).join('');
-      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן 4 פעמים ביום (10:00, 14:00, 18:00, 22:00) · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
+      el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן 3 פעמים ביום (09:00, 16:00, 21:00) · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
         '<div class="lv-days">' + tabs + '</div>' + (D[k].digest ? '<div class="panel lv-digest"><b>תמונת היום:</b> ' + esc(D[k].digest) + '</div>' : '') + (li ? '<div class="panel"><ol class="lv-hot">' + li + '</ol></div>' : '');
       [].forEach.call(el.querySelectorAll('[data-hd]'), function (bt) { bt.onclick = function () { var v = +bt.getAttribute('data-hd'); if (IL) { HOTDAY_IL = v; HOT_PICK_IL = 1; } else { HOTDAY = v; HOT_PICK = 1; } hot(el, cfg); }; });
     } catch (e) {}
@@ -2744,11 +2821,48 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
       }
     } else if (h === 'news' && !document.getElementById('lv-news')) {
       var nw2 = document.createElement('section'); nw2.id = 'lv-news'; nw2.className = 'lv-wrap'; V.prepend(nw2); clear(); hot(nw2);
+      var dn = document.createElement('section'); dn.id = 'deep-news'; dn.className = 'block'; nw2.after(dn); deepNews(dn, null);
     } else if (h.indexOf('co-') === 0 && !document.getElementById('lv-chart')) {
       var t = h.slice(3).toUpperCase(), el2 = document.createElement('section'); el2.id = 'lv-chart'; el2.className = 'lv-chart';
       var first = V.firstElementChild; if (first && first.nextSibling) V.insertBefore(el2, first.nextSibling); else V.appendChild(el2);
       clear(); stockChart(el2, t); timers.push(setInterval(function () { if (document.body.contains(el2)) stockChart(el2, t); }, 30000));
+      if (!document.getElementById('deep-news')) { var dc = document.createElement('section'); dc.id = 'deep-news'; dc.className = 'block'; V.appendChild(dc); deepNews(dc, t); }
     }
+  }
+  /* ניתוח מעמיק של החדשות (data/news_deep.json, scripts/news_deep.py) — תוספת ל-10 החדשות החמות, לא מחליף אותן */
+  var DEEP = null;
+  function deepNews(el, onlyT) {
+    var go = function (D) {
+      if (!D || !D.items || !document.body.contains(el)) return;
+      var arrow = function (d) { return d === '+' ? '<b class="up">▲</b>' : d === '-' ? '<b class="dn">▼</b>' : '<b>◆</b>'; };
+      var dots = function (n) { return '<span class="note" title="עוצמה">' + '●●●'.slice(0, n) + '○○○'.slice(0, 3 - n) + '</span>'; };
+      var link = function (t) { return '<a class="mono" href="#co-' + esc(t.toLowerCase()) + '">' + esc(t) + '</a>'; };
+      var all = Object.keys(D.items).map(function (k) { return D.items[k]; }).filter(function (x) { return !onlyT || (x.impacts || []).some(function (i) { return i.t === onlyT; }); });
+      if (!all.length) { el.remove(); return; }
+      var byDay = {}; all.forEach(function (x) { (byDay[x.day] = byDay[x.day] || []).push(x); });
+      var dk = Object.keys(byDay).sort(function (a, b) { return vxD(b) - vxD(a); }).slice(0, onlyT ? 10 : 3);
+      var card = function (x) {
+        var imp = (x.impacts || []).filter(function (i) { return !onlyT || i.t === onlyT; });
+        var u = /^https?:\/\//.test(x.link || '') ? esc(x.link) : '#news';
+        return '<div class="panel"><h3><a href="' + u + '" target="_blank" rel="noopener">' + esc(x.title_he || x.title) + '</a></h3>' +
+          '<p class="note">' + esc(x.src || '') + (x.dom ? ' · ' + esc(x.dom) : '') + (x.time ? ' · ' + N(esc(x.time)) : '') + (x.kind === 'opinion' ? ' · טור דעה' : '') + (x.basis !== 'article' ? ' · מבוסס על הכותרת והתקציר' : '') + '</p>' +
+          '<p class="prose"><b>מה דווח.</b> ' + esc(x.summary) + '</p>' + (x.behind ? '<p class="prose"><b>מה עומד מאחורי זה.</b> ' + esc(x.behind) + '</p>' : '') +
+          '<ul class="prose">' + imp.map(function (i) { return '<li>' + link(i.t) + ' ' + arrow(i.dir) + ' ' + dots(i.str) + ' — ' + esc(i.why) + '</li>'; }).join('') + '</ul>' +
+          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') + '</div>';
+      };
+      var h = '<div class="sec-h"><span class="idx">◎</span><h2>' + (onlyT ? 'ניתוח מעמיק של החדשות על ' + esc(onlyT) : 'ניתוח מעמיק: מה עומד מאחורי החדשות') + '</h2></div>' +
+        '<p class="note">ניתוח של הכתבות המלאות מתוך החדשות החמות: מה דווח, מה עומד מאחורי זה, וההשפעה על כל מניה בתיק (▲ חיובית, ▼ שלילית, ◆ לא ברורה; ●●● עוצמה). הערכה אנליטית — אינה המלצה.</p>';
+      dk.forEach(function (d) {
+        var S = (D.days || {})[d] || {}, net = S.net || {};
+        h += '<h3 class="dayh" style="margin:18px 0 8px">' + N(esc(d)) + '</h3>';
+        if (!onlyT && (S.summary || Object.keys(net).length)) h += '<div class="panel"><h3>ההשפעה על התיק היום</h3>' + (S.summary ? '<p class="prose">' + esc(S.summary) + '</p>' : '') +
+          '<div class="links">' + Object.keys(net).map(function (t) { var v = net[t].net; return '<span>' + link(t) + ' <b class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : '') + N(String(v)) + '</b></span>'; }).join(' ') + '</div></div>';
+        h += '<div class="stack">' + byDay[d].sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }).map(card).join('') + '</div>';
+      });
+      el.innerHTML = h;
+    };
+    if (DEEP) return go(DEEP);
+    fetch(new URL('data/news_deep.json', document.baseURI).href, { cache: 'default' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (D) { DEEP = D; go(D); }).catch(function () { el.remove(); });
   }
   if (V) new MutationObserver(function () { setTimeout(mount, 0); }).observe(V, {childList: true});
   /* חומת תשלום: צ'יפ "למנויים" ליד כל קישור לאתר מהרשימה (config/sources.json → paywall); נשמר זהה לרשימה בבדיקות */

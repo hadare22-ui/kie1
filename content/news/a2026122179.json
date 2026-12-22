@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "QCOM": "-",
+  "MU": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), קוואלקום (QCOM), מיקרון (MU), טי-אס-אם-סי (TSM) — הגבלות ייצוא מקטינות את הגישה לשוק הסיני, שהיה חשוב לחברות השבבים.",
+ "k": 2026122179,
+ "macro": "מתיחות הסחר בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה הגלובלית של השבבים.",
+ "src": "Axios",
+ "sum": "בית הנבחרים העביר לנשיא טראמפ חקיקה שמחמירה את הדיכוי במכירות שבבים לסין. אנבידיה נכללת בכותרות הקשורות לנושא בקרות הייצוא.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "QCOM",
+  "MU",
+  "TSM"
+ ],
+ "title": "הבית מעביר לנשיא טראמפ את חוק הדיכוי במכירות שבבים לסין",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOajhMR3dJMlNhMmVlMVZSWEpzd2NWaUNzZjYtdy04eUdITXNSR1I0OVV5OEVGUk1BRm1IaER5T3NVR09DNmRWUXFuek1yb3RIQUVacnF1VFc5ZFBHaGF3YXZBOHNkWENDTVktWmVaUjR4dV9TUTBBYVcwVjJyYlZUZnR3?oc=5",
+ "auto": true
+}

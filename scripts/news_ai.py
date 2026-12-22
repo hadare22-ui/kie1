@@ -342,6 +342,11 @@ def process(items, names, key, model, log):
                 continue
             he, why = str(o.get("he", "")).strip(), _cn().strip_source_notes(o.get("why", ""))
             good = bool(HEB.search(he)) and nums_ok(he + " " + why, x["title"])[0] and clean_bad(he + why)
+            if not good and HEB.search(he) and nums_ok(he, x["title"])[0] and clean_bad(he):  # 22.12: רק ההסבר פגום — מוחקים את המשפט הפגום
+                import salvage
+                why2, _ = salvage.drop_bad_sentences(why, x["title"], None, None, lambda t: [] if clean_bad(t) else ["אסור"])
+                if why2 and nums_ok(why2, x["title"])[0] and clean_bad(why2):
+                    why, good = why2, True
             cache[x["id"]] = {"he": he if good else "", "why": why if good else "",
                               "tone": o.get("tone") if o.get("tone") in ("pos", "neg", "neu") else "neu",
                               "impact": int(o.get("impact") or 0) if str(o.get("impact", "0")).isdigit() else 1,

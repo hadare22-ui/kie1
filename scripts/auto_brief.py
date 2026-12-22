@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import api_credit  # noqa: E402
+import ai_budget  # noqa: E402
 import garble  # noqa: E402
 import market_session  # noqa: E402
 IL = ZoneInfo("Asia/Jerusalem")
@@ -285,11 +286,14 @@ def ask(payload, key):
     """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
     if _CREDIT["out"]:
         raise CreditExhausted("API 400: " + _CREDIT["msg"])
+    if ai_budget.over():  # תקרה חודשית (config/ai_budget.json) — הטקסטים הקיימים נשארים
+        _CREDIT.update(out=True, msg="monthly budget reached")
+        raise CreditExhausted("monthly budget reached")
     payload = dict(payload, thinking={"type": "disabled"})
     for _ in range(3):
         try:
             res = _post(payload, key)
-            _note_success()
+            _note_success(res, payload.get("model", ""))
             return res
         except CreditExhausted:
             raise  # בלי ניסיון חוזר (לא בלי thinking ולא המתנה)
@@ -305,11 +309,16 @@ def ask(payload, key):
                 payload.pop(k)
             print(f"retry without {dropped} after: {msg[:200]}", file=sys.stderr)
     res = _post(payload, key)
-    _note_success()
+    _note_success(res, payload.get("model", ""))
     return res
 
 
-def _note_success():
+def _note_success(res=None, model=""):
+    if res is not None:
+        try:
+            ai_budget.record(res.get("model") or model, res.get("usage") or {})
+        except Exception as e:  # noqa: BLE001  מד העלות לא מפיל ריצה
+            print(f"ai_budget: {e}", file=sys.stderr)
     if not _CREDIT["checked"]:
         _CREDIT["checked"] = True
         api_credit.mark_ok()
@@ -525,6 +534,24 @@ def fix_signs_obj(o):
     return o
 
 
+EN_UP = re.compile(r"\b(rose|rises|rising|up|gain(?:s|ed)?|jump(?:s|ed)?|climb(?:s|ed)?|surge(?:s|d)?|soar(?:s|ed)?|rall(?:y|ied)|higher|increase[sd]?|grew|grow(?:s|th)?)\b", re.I)
+EN_DOWN = re.compile(r"\b(fell|falls?|falling|down|drop(?:s|ped)?|declin(?:e|es|ed)|slid(?:es)?|slump(?:s|ed)?|plunge[sd]?|tumble[sd]?|sank|sinks?|lower|decrease[sd]?|cut)\b", re.I)
+
+
+def _text_dirs(facts_json, num):
+    """כיוונים שבהם המספר מופיע בטקסט חופשי של המקורות (כותרות/התראות: "Micron fell 6.0%", "ירדה 6.0%").
+    22.12.2026: "ירד 6.0%" שצוטט מכותרת נפסל כי מניה אחרת עלתה 6.0% באותו יום."""
+    out = set()
+    for m in re.finditer(r"(?<![\d.])" + re.escape(num) + r"\s?%", facts_json):
+        ctx = facts_json[max(0, m.start() - 40):m.start()]
+        ctx = re.split(r'[".\]\[{}]', ctx)[-1]  # רק בתוך אותה מחרוזת/משפט
+        hu = [ctx.rfind(w) for w in UP.findall(ctx)] + [x.start() for x in EN_UP.finditer(ctx)]
+        hd = [ctx.rfind(w) for w in DOWN.findall(ctx)] + [x.start() for x in EN_DOWN.finditer(ctx)]
+        if hu or hd:
+            out.add("+" if max(hu, default=-1) > max(hd, default=-1) else "-")
+    return out
+
+
 def direction_errors(text, facts_json):
     """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
     "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
@@ -554,7 +581,7 @@ def direction_errors(text, facts_json):
         last_up = max((ctx.rfind(w) for w in up), default=-1)
         last_dn = max((ctx.rfind(w) for w in down), default=-1)
         said = "+" if last_up > last_dn else "-"
-        if said not in sg:
+        if said not in sg and said not in _text_dirs(facts_json, m.group(1)):
             errs.append(f"כיוון שגוי: '{ctx.strip()[-15:]} {m.group(0)}' — בנתונים {'עלייה' if '+' in sg else 'ירידה'}")
     return errs
 
@@ -594,6 +621,42 @@ def validate(out, F, now=None):
     if not (60 <= len(out.get("market_note", "")) <= 1200):
         errs.append("אורך 'מילה על השוק' לא סביר")
     return errs
+
+
+def salvage_brief(cand, F, now=None):
+    """תדריך שנפסל: מוחקים רק את המשפטים/הנקודות הפגומים (לא נופלים לתבנית בגלל משפט אחד)."""
+    import salvage
+    if not isinstance(cand, dict) or not cand.get("headline") or not isinstance(cand.get("points"), list):
+        return None
+    ok = allowed_numbers(F)
+    fj = json.dumps(F, ensure_ascii=False)
+
+    def extra(t):
+        e = [f"מספר {n}" for n in NUM.findall(t) if norm(n) not in ok]
+        e += ["ביטוי אסור" for f in FORBIDDEN if f in t.lower()]
+        if re.search(r"[A-Za-z]{25,}", t):
+            e.append("אנגלית")
+        if not F.get("us_market_open_now") and re.search(r"תוך[- ]יומי|המסחר נמשך|עדיין פתוח|במסחר בוול סטריט|במהלך המסחר היום", t):
+            e.append("מסחר פתוח")
+        return e
+
+    def fix(t):
+        return salvage.drop_bad_sentences(t, None, fj, now, extra)[0]
+
+    out = dict(cand)
+    out["headline"] = fix(cand["headline"])
+    out["market_note"] = fix(cand.get("market_note", ""))
+    pts = []
+    for p in cand["points"]:
+        if not (isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p)):
+            continue
+        if salvage.sentence_errors(p[0], None, fj, now, extra):
+            continue
+        body = fix(p[1])
+        if body and "(" in body:
+            pts.append([p[0], body])
+    out["points"] = pts[:8]
+    return out if out["headline"] else None
 
 
 # ---------------------------------------------------------------- תבנית (בלי מודל)
@@ -697,6 +760,26 @@ def main():
                     break
     else:
         log["attempts"].append({"errors": ["אין ANTHROPIC_API_KEY — תבנית"]})
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): מחיקת המשפטים הפגומים, ואז ניסיון אחד במודל חזק יותר — לפני תבנית
+    if not out and key and not a.fake_output and not _CREDIT["out"] and log["attempts"]:
+        import salvage
+        last = locals().get("cand")
+        fixed = salvage_brief(last, F, now) if last else None
+        if fixed and not validate(fixed, F, now):
+            out, log["salvaged"] = fixed, "נמחקו משפטים פגומים"
+        else:
+            try:
+                cand2, usage = call_model(prompt, key, salvage.FALLBACK_MODEL)
+                errs = validate(cand2, F, now)
+                if errs:
+                    fixed = salvage_brief(cand2, F, now)
+                    if fixed and not validate(fixed, F, now):
+                        cand2, errs = fixed, []
+                log["attempts"].append({"model": salvage.FALLBACK_MODEL, "errors": errs, "usage": usage})
+                if not errs:
+                    out, log["salvaged"] = cand2, f"מודל חזק ({salvage.FALLBACK_MODEL})"
+            except Exception as e:  # noqa: BLE001
+                log["attempts"].append({"model": salvage.FALLBACK_MODEL, "errors": [f"{type(e).__name__}: {e}"]})
     log["source"] = "model" if out else "template"
     if not out:
         out = template(F)

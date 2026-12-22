@@ -1,4 +1,4 @@
-// kie1-cron — מפעיל את איסוף הנתונים (collect-data) בשעה מדויקת לפי שעון ישראל, ואת איסוף החדשות (news) 4 פעמים ביום (NEWS_HOURS).
+// kie1-cron — מפעיל את איסוף הנתונים (collect-data) בשעה מדויקת לפי שעון ישראל, ואת איסוף החדשות (news) 3 פעמים ביום (NEWS_HOURS).
 // הסיבה: ריצות מתוזמנות של GitHub מתעכבות בשעות (נמדד 24–26.11.2026). ל-Cloudflare יש תזמון מדויק.
 // ה-cron של Cloudflare הוא ב-UTC, לכן כל מועד מתוזמן פעמיים (שעון חורף וקיץ) והקוד בודק את השעה בישראל.
 
@@ -33,14 +33,16 @@ async function dispatch(env, reason, wf = 'collect-data.yml') {
   console.log(wf, 'dispatched:', reason);
   return LAST;
 }
-const NEWS_HOURS = [10, 14, 18, 22]; // שעון ישראל
+// 22.12.2026 (המשתמש): החדשות החמות מוכנות באתר ב-09:00, 16:00 ו-21:00 — הריצה מתחילה ב-:20 בשעה שלפני (ריצה + פריסה ≈ 10–15 דק׳),
+// ובבוקר לפני איסוף 08:35 (שתי הזרימות באותו תור — אחרת החדשות היו ממתינות לו ומאחרות).
+const NEWS_HOURS = [8, 15, 20]; // שעון ישראל — שעת ההפעלה
 let LAST = null; // תוצאת ההפעלה האחרונה (בזיכרון של המופע; לאבחון בלבד)
 
 export default {
   async scheduled(event, env) {
-    // כל שעה (דקה 23): 10 החדשות החמות
-    if (event.cron === '23 * * * *') {
-      // 14.12.2026: כל 4 שעות — 10:23, 14:23, 18:23, 22:23 שעון ישראל (חיסכון בדקות GitHub Actions). איסוף הבוקר והערב מעדכנים גם את חדשות החברות.
+    // כל שעה (דקה 20): 10 החדשות החמות
+    if (event.cron === '20 * * * *') {
+      // 08:20, 15:20, 20:20 שעון ישראל → מוכן ב-09:00, 16:00, 21:00. איסוף הבוקר והערב מעדכנים גם את חדשות החברות.
       const h = Number(israelNow(new Date(event.scheduledTime)).hhmm.slice(0, 2));
       if (!NEWS_HOURS.includes(h)) { console.log('skip news hour', h); return; }
       await dispatch(env, 'hourly news', 'news.yml');

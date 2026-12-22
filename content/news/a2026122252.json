@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) עשויה לשאת בעלויות אבטחה גבוהות יותר בשירותי ה-AI שלה; גוגל ואנתרופיק (ANT) מוזכרות גם הן כחלק מאותו דיון.",
+ "k": 2026122252,
+ "macro": "ככל שמודלי AI מתקדמים, נדרשות השקעות גדולות יותר באבטחת מידע בכלל המגזר הטכנולוגי.",
+ "src": "CNBC",
+ "sum": "מנכ״ל מיקרוסופט, סאטיה נאדלה, מזהיר מעלייה בעלויות האבטחה הנדרשות לשימוש ב-AI, בעוד OpenAI מרחיבה את הגישה למודלים שטרם שוחררו לציבור. מניית מיקרוסופט עלתה ב-1.46% ל-458.76 דולר ביום 21.12.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT"
+ ],
+ "title": "נאדלה ממיקרוסופט מזהיר מעלייה בעלויות אבטחת AI כש-OpenAI מרחיבה גישה למודלים שטרם שוחררו",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVk5EYzc3SzZ5RFZjamVQYV9rT1lQSmtnLWFONkxURlRNQXBlWk5xWV9rUXRtT19oZXdSTVFwakszLVFuZldOdW1CZ0lhS3VBOG41MEloSWZ1THRHVzJlejg5aVFablAxNlRaN2doTGVWOE1ycl9UdXdxMlNFeXI5Q3pCLUVqdk5RaW52ajBFYlltektELUFXa1AwdDV0T3ROV2x0cTFVZGlTdW10MUx3QWNtNmRFSjV5Y2NUVDU0VFM1R0RkUHh2RzNmZkdkNWhsUmxTVU5mdlE?oc=5",
+ "auto": true
+}

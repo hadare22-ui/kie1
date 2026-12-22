@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "22.12.2026",
+ "eff": {
+  "CEG": "+",
+  "BE": "+",
+  "VRT": "+"
+ },
+ "impact": "Constellation Energy נהנית מהביקוש הגובר לחשמל ממרכזי הנתונים של בינה מלאכותית, וזה רלוונטי גם לבלום אנרג'י ולוורטיב.",
+ "k": 2026122270,
+ "macro": "הביקוש לאנרגיה ממרכזי נתונים הופך לגורם מרכזי בתמחור חברות האנרגיה והתשתיות.",
+ "src": "TIKR.com",
+ "sum": "בנק אוף אמריקה מציג פוטנציאל עלייה של כ-36% למניית Constellation Energy. מניית החברה עלתה ב-2.58% ביום המסחר האחרון, ל-280.73 דולר.",
+ "t": [
+  "CEG",
+  "BE",
+  "VRT"
+ ],
+ "title": "בנק אוף אמריקה מעריך פוטנציאל עלייה של 36% למניית Constellation Energy",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNakg0aFRRNXk4VC05S1ZIemJJaHgya3Z2WFQ3QXB6emFKZGI4MXRmS2NUeGxUM08tc092X1pzcTdJTzczUjBEbzNMdkZISktPdUN6Qkx1dDU2SEExNXdtdHhVaVNpNU9TeVhkZkxRVElzeW5jeVJQU00temluN09HRG96YzIzdVEtYXh1VzBBV1JVRnM?oc=5",
+ "auto": true
+}

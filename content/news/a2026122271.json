@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "22.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "NVDA": "+"
+ },
+ "impact": "נביוס (NBIS) מושפעת ישירות מהעסקה, שנכנסת לזיקה עם מחשוב ה-GPU של אנבידיה (NVDA) שעליו נשענת נביוס. מניית נביוס ירדה 6.40% ביום המסחר הקודם, כך שהחדשה מציגה חדשות חיוביות לאחר תנועה חלשה.",
+ "k": 2026122271,
+ "macro": "הביקוש הממשלתי לתשתיות מחשוב AI הופך לשחקן נוסף בשוק הענן הנפרד מענקיות הענן הגדולות.",
+ "src": "The Times of Israel",
+ "sum": "מדינת ישראל חתמה על עסקה עם נביוס, לפיה תרכוש ממנה כוח מחשוב לבינה מלאכותית בהיקף של 2.6 מיליארד שקל. הכותרות מדווחות על כך כ״אבן דרך קריטית״ לתשתיות ה-AI בישראל.",
+ "t": [
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "ישראל חותמת על עסקה של 2.6 מיליארד שקל עם נביוס לרכישת כוח מחשוב AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdDlxN0x3UkVXZC1XNXI4UjNUWHFUM0ZuaDBScTRYM0RDVGpnaDNiVVd2QjQ4cVlBTGxpeWxhSnhwWVhPekt5OU1aRXBEWndoVmJiQktTdUItOUhheE9NeUhyMEUxdXRTZUs4UVdXc3hSTWU2M0FIQW9FLTduempqOHF5M1AtVlJfdmlvbF9zdDFxU2JRZk95cmI1WHlKOTNYbWN0bkNwUFZ0TnFhOHpzcUoxcjhQUQ?oc=5",
+ "auto": true
+}

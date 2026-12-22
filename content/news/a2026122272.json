@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) מושפעת לרעה מאובדן נתח בשוק הסיני. אינטל (INTC) אינה בתיק אך מהווה מתחרה ישירה, ומשפיעה על תמונת התחרות בשבבי AI.",
+ "k": 2026122272,
+ "macro": "מגבלות הייצוא האמריקאיות ממשיכות לעצב מחדש את חלוקת השוק העולמי של שבבי AI.",
+ "src": "Reuters",
+ "sum": "על פי ידיעת רויטרס, אינטל זכתה בהתחייבויות גדולות מסין לשבבי AI, בעוד אנבידיה מדווחת על קשיים בשוק הסיני. כותרות נוספות מציינות הזדמנות של כ-20–22 מיליארד דולר לאינטל.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "אינטל זוכה בהתחייבויות סיניות לשבבי AI כשאנבידיה נתקלת בקשיים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+ "auto": true
+}

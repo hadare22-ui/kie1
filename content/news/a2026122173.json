@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "AVGO": "±",
+  "MSFT": "±"
+ },
+ "impact": "ברודקום (AVGO) חשופה לביקוש ארוך טווח לשבבי AI מותאמים, אך גם לסיכון אשראי הקשור לשחקנית AI שמימונה מתהדק.",
+ "k": 2026122173,
+ "macro": "מימון תשתיות ה-AI נבחן יותר ויותר, והמלווים דורשים משמעת גבוהה יותר מהשחקנים הגדולים בתחום.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מצביע על קשרים פיננסיים עמוקים יותר בין ברודקום ל-OpenAI, בזמן שהמלווים מחמירים את תנאי המימון של החברה. מניית ברודקום התנודדה בעקבות הדיווח.",
+ "t": [
+  "AVGO",
+  "MSFT"
+ ],
+ "title": "ברודקום נכנסת לתמונה כשהמלווים מהדקים את השליטה על OpenAI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUFBSSkQwanEzY09fOFdqS3VubUROdjJ1Tmg1ZHNFRFJOVEpfS3c5QVRzUWtHdE9nVHh2MFBrQnpxeXdTaGV5ckRHSzl2cldFaEI4RGxwLVVEY3pqYTF3b3hYaFJmbXcyYzdrSXhseTZjYXQ0cm9MQ2kwTzh1ZEdOUkxYVDlndTBhWGcwSUhkYzBiaFQ5TUlEQkpxYnM4ZEtneXplcw?oc=5",
+ "auto": true
+}
