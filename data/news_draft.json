@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-22T21:08+02:00",
+  "generated": "2026-12-22T23:42+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2797,
+    "input_tokens": 2589,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4339,
+    "output_tokens": 3712,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 650,
+    "input_tokens": 2612,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 421,
+    "output_tokens": 3643,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,94 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24415,
+    "input_tokens": 2727,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2536,
+    "output_tokens": 3995,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2846,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4347,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2858,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4380,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1217,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1450,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 531,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2766,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,11 +133,10 @@
    }
   ],
   "errors": [
-   "main item duplicate: המדינה חתמה על עסקה של 2.6 מיליארד שקל עם נביוס לרכישת כוח מ",
-   "main item duplicate: מדוע מניית SK Hynix יורדת היום?"
+   "main item duplicate: מניית אנתרופיק נופלת לאחר הנפקתה במדד נאסד״ק 100 ומפרסום מוד"
   ],
   "rejected": 0,
-  "items_collected": 481,
+  "items_collected": 484,
   "items": 423,
   "model_turn": true,
   "il_items": {
@@ -76,7 +155,7 @@
    "TEVA": 0,
    "ICL": 3,
    "AZRG": 1,
-   "NWMD": 3
+   "NWMD": 4
   },
   "links": {
    "checked": 0,
@@ -86,69 +165,31 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "22.12.2026",
    "eff": {
-    "CRWV": "±"
+    "MU": "-",
+    "SNDK": "-",
+    "QCOM": "±"
    },
-   "impact": "מניית CoreWeave (CRWV) עצמה, שנסחרה ב-54.86 דולר ביום המסחר האחרון, מושפעת מהצורך לשמור על אמון הלקוחות בתשתית ה-AI שלה.",
-   "k": 2026122289,
-   "macro": "אבטחת תשתיות AI הופכת לנושא מרכזי בענף ככל שמודלים וכמויות הנתונים שמאחוריהם גדלים.",
-   "src": "Yahoo! Finance Canada",
-   "sum": "CoreWeave הודיעה על הרחבת מערך האבטחה במרכזי הנתונים שלה באמצעות מערכות לזיהוי חדירות אלחוטיות, במקביל להסכם עם Bastille להגנה על נתוני לקוחות ומשקלות מודלי AI.",
-   "t": [
-    "CRWV"
-   ],
-   "title": "CoreWeave מרחיבה את אבטחת מרכזי הנתונים באמצעות זיהוי חדירות אלחוטיות",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGdkM0dBU245ZjJ3M3hITUZRWV9PS0NFT1RoWFBNczMzaUlLZFdNbWNXZWRWajZiR3gzUkVmV202SVk2cTNmR3JhWXZ1WHNQVjBvTTBMNGYxczJDLTBwWS04U1F5RmxJLUpwc3ZuZ0RIeURIb2lMN2Y4TDRsZVZnM25fNEdIRUNHTXpQT0t3LWI?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "22.12.2026",
-   "eff": {
-    "MSFT": "+"
-   },
-   "impact": "מיקרוסופט (MSFT) נהנית מביקוש חזק לשירותי ענן ו-AI, והתוצאות מחזקות את הטענה שההשקעות בתחום מניבות.",
-   "k": 2026122290,
-   "macro": "ביג טק ממשיכה להגדיל הוצאות על AI, ושוק המניות בוחן אם ההשקעות הללו יתורגמו לרווחיות.",
-   "src": "Yahoo Finance Singapore",
-   "sum": "מיקרוסופט דיווחה על תוצאות טובות מהצפוי בזכות האצה בעסקי הענן Azure. המניה נסחרה ב-458.76 דולר וזינקה 1.46% ביום המסחר האחרון.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "מיקרוסופט הניבה תוצאות טובות מהצפוי בזכות עסקי ענן Azure המואצים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbEpsRU13ejhQZm5mMU9ma1RWdTBuQ1YyTnE3WnRvcWFhUW9pM2lncVREYk9tRHFWWUtrSTMzVFNlaFp6bFh4RDlFYlNMeEVMeGtESW5jWGowbUgyYkxVQXBpOUhRVjlraU1ESWVUWEdVazR0b0lxYWotejdoRUh1emEtbVJXV0ZPSlVfZjZQQUcxN1BOM2dNNjZGOUFYb2lFYUE?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "22.12.2026",
-   "eff": {
-    "MU": "+",
-    "SKHY": "±",
-    "SNDK": "-"
-   },
-   "impact": "מייקרון (MU) נהנית מביקוש חזק לזיכרון HBM, ואילו SK Hynix (SKHY) מתחרה ישירה באותו שוק.",
-   "k": 2026122291,
-   "macro": "מחסור בזיכרון HBM מעצב את כלכלת שבבי ה-AI, אך גם מעלה חששות מביקוש צרכני מוחלש למחירי זיכרון גבוהים.",
+   "impact": "SK Hynix ומיקרון (MU) חשופות לפגיעה בביקוש לזיכרון HBM מסין, בעוד סנדיסק (SNDK) וקוואלקום (QCOM) מושפעות מהאווירה הכללית במגזר הזיכרון והשבבים.",
+   "k": 2026122294,
+   "macro": "מדובר בהחמרה נוספת במדיניות הייצוא האמריקאית כלפי סין, שמעלה את החשש ממלחמת שבבים מחודשת ומשפיעה על שרשרת האספקה הגלובלית.",
    "src": "Investing.com",
-   "sum": "מנכ״ל מייקרון הצהיר כי החברה נמכרה לחלוטין עבור HBM לשנה הקלנדרית 2027, וכי בקשות נוספות מגיעות במחירים גבוהים יותר. המניה נסחרה ב-800 דולר וירדה 0.79% ביום המסחר האחרון.",
+   "sum": "מניית SK Hynix צנחה ב-6% לאחר שהצעת חוק להגבלת ייצוא שבבי AI לסין עברה ברוב של 331 מול 0 בבית הנבחרים. המניה נסחרת כעת במחיר של כ-125.34 דולר.",
    "t": [
     "MU",
-    "SKHY",
-    "SNDK"
+    "SNDK",
+    "QCOM"
    ],
-   "title": "מניית מייקרון נופלת, והחברה מזהירה מהצפת בקשות HBM",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemo3cjl0OTMxU1lhYlF1OEVYaW9fMU5POHRKYXZFcVNua2gwYklOUzE5MDBwbG03SEROTnRrcFJJTWliVFJjQ3JUTF9rZXctVVNUelFtdVk0eXJLbDM5ZFlXcXVEVi12X0ZYalBpbUtDY3VjdjlZWENOb2Z5Z0loUGVZMDVYcldkRWdEZTk5SmFLS0I2aWFpZEJiQ3FyQzBZVW9WTE1tSmx6QQ?oc=5",
+   "title": "מניית SK Hynix יורדת בחדות לאחר הצבעת הקונגרס על הגבלות ייצוא שבבי AI לסין",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc3lid21jdGYwRmwxdy1jYmtOTmRFWVpaVW54MS1BT2tOZUVHUGlFQXlnWU15a3oycXpTSjRzSjB4NGlFNWNRSnRFRmY5eVVFVXhtSVFicWFSekJpUFd4aHFiMnNvalFWMjRlR3B6a0tBSjl1OGFudG9jQ0xhdzZfWEtfTGZXTEs4UHZLbzdzSEtnMTlKanU4elVuYkR6Tnc?oc=5",
    "auto": true
   },
   {
@@ -156,97 +197,91 @@
    "d": "22.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "-",
-    "MRVL": "-"
+    "TSM": "±",
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU), SK Hynix (SKHY), קוואלקום (QCOM) ומרוול (MRVL) חשופות להגבלות הייצוא ולתגובה הסינית האפשרית.",
-   "k": 2026122289,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין מחריפה, וסין מאיימת בצעדי נגד שעלולים להשפיע על שרשראות האספקה של השבבים.",
-   "src": "CNBC",
-   "sum": "הסנאט האמריקאי אישר הגבלות על ייצוא שבבי AI לסין, וההצעה הועברה לבית הנבחרים. בבית הנבחרים הצבעה שנייה אישרה את החוק ברוב של 331-0, ומניית AMD ירדה ב-8%.",
+   "impact": "אנבידיה (NVDA) היא המוקד הישיר של הידיעה, ומניות הספקים והלקוחות שלה בתיק - טי-אס-אם-סי (TSM), קורוויב (CRWV) ונביוס (NBIS) - מושפעות מההשפעה על שרשרת הביקוש לשבבי AI.",
+   "k": 2026122295,
+   "macro": "ההורדה משקפת שינוי במדד הסיכון לשוק ה-AI, בתקופה שבה הרגולציה על הייצוא לסין מתהדקת.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנבידיה צנחה בכ-4.6% לאחר שסוכנות S&P הורידה את דירוג האשראי שלה בשלב אחד, בעקבות חששות ממבנה הממשל וביקורת על היצוא. המניה נסחרת כעת במחיר של כ-134.93 דולר.",
    "t": [
     "NVDA",
-    "AVGO",
     "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "בקרות ייצוא שבבי AI: הבית הנבחרים צפוי להצביע על חוק רחב היקף",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcFAxbG1kQWVQLW94M05Gd01VZVRsVl9DbzhxNE91N0JxNlNGWlpFcVFlc244ekZtMzRMUkVaSDZzUHFoNmpTUkxSRzJjUzFfR0FvSlZQY1R1QUc2U0Q1d3NYTXd2U2x4SzhhUENqcjZBd05WTXVxM3hLSElxb0E0bmRac1poZmFOS01RTkt5V29zcUtFNlBDV3p2c0w5ZS1HUERyR0Q2UjQzNDQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "22.12.2026",
-   "eff": {
-    "MU": "+",
-    "SKHY": "±"
-   },
-   "impact": "מיקרון (MU) נהנית מביקוש חזק ל-HBM בזכות בינה מלאכותית, בעוד SK Hynix (SKHY) מתחרה בשוק זה.",
-   "k": 2026122290,
-   "macro": "הביקוש לזיכרון מתקדם נשאר חזק, אך הרגולציה והמחירים הגבוהים מעוררים שאלות לגבי קצב הצמיחה.",
-   "src": "TIKR.com",
-   "sum": "מנכ״ל מיקרון מסר שהחברה נמכרה במלואה עבור זיכרון HBM לשנת 2027. מניית מיקרון נסחרת ב-800 דולר ומציגה ירידה קלה של 0.79% ביום האחרון.",
-   "t": [
-    "MU",
-    "SKHY"
-   ],
-   "title": "מיקרון: נמכר לחלוטין עבור HBM לשנה הקלנדרית 2027",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaXlmaUlCR3FVbDhDMk03Y041Zm5Uek4tT2d1T1UtbmdHSGpLQVczQXF4V1gtSEd0RkVDbHBuTEs0YXdqcDZFb0tGYkJXVk5oV3BPelZVNDZVYnNoNWg3dVhIZUItTFZYUVdLMGdEQi1JRmJBT0U1bk1pLS1lazF0ZkRraVJuTGpWZE9YSEZLZmpCN0lTZXhLZXhRTEJYMUV6R3Bady1TOXBDb1ZLbFpwYTdnWFZxNDdMSlhyYVR5c0VMUQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "22.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-",
-    "NVDA": "-"
-   },
-   "impact": "CoreWeave (CRWV) ונביוס (NBIS) חשופות לסיכוני מימון ולתנודתיות בשוק ה-AI, ואנבידיה (NVDA) מושפעת כספקית השבבים המרכזית.",
-   "k": 2026122291,
-   "macro": "הסקטור כולו נלחץ מחששות רגולטוריים והתרחבות חובות ההשקעה בתשתיות AI.",
-   "src": "TIKR.com",
-   "sum": "מניית CoreWeave ירדה ב-7% כשההצבעה 331-0 בבית הנבחרים על הצעת חוק לייצוא שבבים משכה את מניות הבינה המלאכותית כלפי מטה. כמו כן, אנליסט מזהיר מסיכון לפשיטת רגל של החברה.",
-   "t": [
     "CRWV",
-    "NBIS",
-    "NVDA"
+    "NBIS"
    ],
-   "title": "CoreWeave צונחת ב-7% בעקבות הצבעת בית הנבחרים על חוק הייצוא לשבבים",
+   "title": "S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד ומזהירה מהורדה נוספת",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQX0JscTl6R0hBMVU1aGNRcmJwZTJsM3Z0MnRKVUtDTHRqRXpocVRQYWZVdlI5aDk5WUNZMjNtQW8xV3lTSGtHU1pZeVMyRXJ6SGMxdDRmZGE5LVowNndTenRTWEk3dU5GMkV5YUJQal9GV1QxMk5hTnEwYjNlMjJyVzM4dVdVRkVvZ0VjQy1yRUY4QTQyYzZIR1V1cXI1WHlfazM2LUhFNHJLWTRlcWNHdHF3SEo2UTlrcllzUVd3VXhCUm1HRV9JVWI2bWlYSGZYTXVfZ0JkemotQmY5Sm4w?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXVidVdkY1ZVVE9GWFhOVjRJSEhuSVg5WkdNTG80bnZlX2k5ekdNWmpOanhOQUh0WXo5dFdvcUg0SEt0UzNUMzM3ZHJmR3RDdXNqcTdEeWtZczRxQ3hQNjZPR0drTWxMbXlfcUtibWF6MHh1V2c5WXhTT1Q3RzgwN2t1c3Jla2syRkREdlh5WEpTUTE0NnRyLVp6WkJNdkw5a00zUGZNZUV3TUZJNXJmRm9GT2NRQzhLRzl0X1Nn?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "AI",
    "d": "22.12.2026",
    "eff": {
     "MSFT": "±",
     "GOOG": "±",
-    "AMZN": "±"
+    "ANT": "±"
    },
-   "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ואמזון (AMZN) מושפעות ככל שהן משקיעות ב-Anthropic ו-OpenAI ומשלבות את המודלים בשירותיהן.",
-   "k": 2026122292,
-   "macro": "התחרות בין מעבדות ה-AI מתחממת, וגם השאלות הרגולטוריות והבטיחותיות הופכות לדגש מרכזי בשוק.",
-   "src": "CNBC",
-   "sum": "Anthropic ו-OpenAI הציגו מודלים חדשים באותו יום, על רקע הוויכוח הציבורי בנושא בטיחות AI. מניית Anthropic נסחרת בירידה של 4.24% ביום האחרון, אחרי הכניסה למדד Nasdaq-100.",
+   "impact": "הידיעה נוגעת לחברות בתיק שמעורבות בשרשרת ההשקעות ובמודלי ה-AI, ובראשן מיקרוסופט (MSFT), אלפבית (GOOG) ואנתרופיק (ANT), אם כי אין כאן שינוי מוגדר במחירי המניות.",
+   "k": 2026122296,
+   "macro": "הנושא ממחיש את התחרות הגוברת סביב מודלי AI ואת המעבר של חברות פרטיות לשוק הציבורי.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מעלים את האפשרות ש-OpenAI תפנה לבורסה כבר ב-2027. בכתבה נסקרות דרכים שונות לחשיפה לחברה לפני כניסתה לבורסה.",
    "t": [
     "MSFT",
     "GOOG",
-    "AMZN"
+    "ANT"
    ],
-   "title": "Anthropic ו-OpenAI חושפות מודלי בינה מלאכותית חדשים",
+   "title": "OpenAI עשויה לצאת לבורסה ב-2027 - ומה אפשר לעשות כבר היום כדי להיחשף",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVnE2WF96ODJwU19sVldpR1h3VFRTZWJRWWVFUWdSV1JhWlBQU1A2dWxieHA5ZmdjNGhNN21pN2VyZ1BuNW9aVmp6TGV5YXYyakdtZy1QQWl3T0x3V1NuOEE4ZDZlQ1VNOG1wbUM2Wk1WUWlWbTMtbmhuR1hXOV9DQlF0VnpmX2hGZTVpblF0bW1FNHJpTDA2LVRvYlJTeXNKa3JlZExpdUxzU1Bh?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTDdYRjVpemVlY24xMnA4OXRIRVU5dWpNYlo5cFRHVzNFZTRMeHNWOE92NndGcmxhRXNYQS16ZFo5NUVRcHVHQ01pRkVsV2hIcl9kRU1FeHhGSnZEbVFZUUFNQzRLYVdCTFNBRE1GT1FFSVV6VkRjWE1QTEpEWUEwMEZoT3dkTjB2VnpCMGEwS3d3UUl4?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תשתיות",
+   "d": "22.12.2026",
+   "eff": {
+    "VRT": "-",
+    "BE": "-"
+   },
+   "impact": "וורטיב ובלום אנרג'י, שתיהן חברות תשתית לחוות נתונים ו-AI, נפגעו מירידת המסחר במגזר. ההשפעה על קונסטליישן אנרג'י (CEG) לא הופיעה בידיעה ולכן נשארת לא ברורה.",
+   "k": 2026122297,
+   "macro": "הקשר רחב של החמרה ברגולציית הייצוא משפיע על כלל שרשרת האספקה של מרכזי הנתונים, לא רק על יצרני השבבים.",
+   "src": "TIKR.com",
+   "sum": "מניית וורטיב (VRT) צנחה ב-6.85% ומניית בלום אנרג'י (BE) ירדה ב-1.76%, בעקבות הגבלות היצוא על שבבים שפוגעות במניות תשתיות ה-AI. וורטיב נסחרת כעת במחיר של כ-181.71 דולר.",
+   "t": [
+    "VRT",
+    "BE"
+   ],
+   "title": "בלום אנרג'י וורטיב צונחות עם הגבלות ייצוא השבבים החדשות",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNR09RNFRkZEtwU2EwbGpra20zcjZmYmZmNk5HckF0eF9BTnF4WTljQ2tIUURFcjgtdGM0cGZpZkNpMFdUOWNVMVVuMkpqR0c5Q1hDNWhMOTl6U0JsMXduUUdyY01Dckl1dnlxWkpUUEw1ekZsWnZlOE1iOWZFa0IxQlJKcU1pcVNiLUZ3dnh4LXZ5Z2NlaVRBTG5KTk8zYVQ5WFFWcVhwYmZheFNGOUlqTQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "22.12.2026",
+   "eff": {
+    "MRVL": "-",
+    "NVDA": "-",
+    "AVGO": "±"
+   },
+   "impact": "מרוול עצמה מושפעת ישירות, ואנבידיה (NVDA) וברודקום (AVGO) נמצאות באותה קטגוריה של שבבי AI שחשופה להגבלות הייצוא.",
+   "k": 2026122298,
+   "macro": "הצעת החוק ממחישה את התהדקות הפיקוח האמריקאי על שבבי AI, שמעלה את אי הוודאות לגבי נפחי המכירות לסין.",
+   "src": "Yahoo Finance",
+   "sum": "מניית מרוול (MRVL) נסחרת כעת במחיר של כ-161.53 דולר לאחר ירידה של 7.6%, והיא צוללה ביותר מ-9% במסחר הבוקר. הירידה נובעת מאישור הצעת החוק לפיקוח על יצוא שבבים.",
+   "t": [
+    "MRVL",
+    "NVDA",
+    "AVGO"
+   ],
+   "title": "מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על יצוא שבבים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMlg3S0NpTWM4V0NrWWVUTl9HaVg1MVdDckctTi0zdWdPeG5vU3ZKOTRxT0l2N2h4Rnh2Y3RrVGZYVlI1QTR5WVY2Tk5XM1ExcTF6VnB0NEZNbmJDZnI3NzcyamR2NUxseHpLaEtPQ3RFOGZ3SGE5aG8wS2w0eXBCUG0wdUNUUjJIZGpMdFFGSWRxcnNtdGdybA?oc=5",
    "auto": true
   }
  ]

@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "QCOM": "±"
+ },
+ "impact": "SK Hynix ומיקרון (MU) חשופות לפגיעה בביקוש לזיכרון HBM מסין, בעוד סנדיסק (SNDK) וקוואלקום (QCOM) מושפעות מהאווירה הכללית במגזר הזיכרון והשבבים.",
+ "k": 2026122294,
+ "macro": "מדובר בהחמרה נוספת במדיניות הייצוא האמריקאית כלפי סין, שמעלה את החשש ממלחמת שבבים מחודשת ומשפיעה על שרשרת האספקה הגלובלית.",
+ "src": "Investing.com",
+ "sum": "מניית SK Hynix צנחה ב-6% לאחר שהצעת חוק להגבלת ייצוא שבבי AI לסין עברה ברוב של 331 מול 0 בבית הנבחרים. המניה נסחרת כעת במחיר של כ-125.34 דולר.",
+ "t": [
+  "MU",
+  "SNDK",
+  "QCOM"
+ ],
+ "title": "מניית SK Hynix יורדת בחדות לאחר הצבעת הקונגרס על הגבלות ייצוא שבבי AI לסין",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc3lid21jdGYwRmwxdy1jYmtOTmRFWVpaVW54MS1BT2tOZUVHUGlFQXlnWU15a3oycXpTSjRzSjB4NGlFNWNRSnRFRmY5eVVFVXhtSVFicWFSekJpUFd4aHFiMnNvalFWMjRlR3B6a0tBSjl1OGFudG9jQ0xhdzZfWEtfTGZXTEs4UHZLbzdzSEtnMTlKanU4elVuYkR6Tnc?oc=5",
+ "auto": true
+}
