@@ -1,0 +1,24 @@
+{
+ "months": {
+  "2026-12": {
+   "usd": 0.023075,
+   "calls": 22,
+   "by": {
+    "collect_news": {
+     "usd": 0.009783,
+     "calls": 16
+    },
+    "news_deep": {
+     "usd": 0.002241,
+     "calls": 2
+    },
+    "news_ai": {
+     "usd": 0.011051,
+     "calls": 4
+    }
+   }
+  }
+ },
+ "limit_usd": 10.0,
+ "updated": "2026-12-22T16:50+02:00"
+}

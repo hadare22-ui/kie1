@@ -1,63 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-22T15:57+02:00",
+  "generated": "2026-12-22T16:50+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3058,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4284,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2669,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3517,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 23576,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2524,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: המדינה חתמה על עסקה של 2.6 מיליארד שקל עם נביוס לרכישת כוח מ"
-  ],
-  "rejected": 2,
-  "items_collected": 480,
-  "items": 421,
+  "usage": [],
+  "errors": [],
+  "rejected": 0,
+  "items_collected": 483,
+  "items": 422,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -85,124 +34,9 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
-   },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), טי-אס-אם-סי (TSM), מיקרון (MU), סק הייניקס (SKHY), קוואלקום (QCOM) ומרוול (MRVL) חשופות לשוק הסיני ולמגבלות הייצוא.",
-   "k": 2026122280,
-   "macro": "מתח הסחר הטכנולוגי בין ארה״ב לסין ממשיך להשפיע על שרשרת האספקה של שבבי ה-AI ועל מכירות החברות הגדולות.",
-   "src": "Yahoo Finance UK",
-   "sum": "מניות השבבים ירדו לאחר שוושינגטון הודיעה על כוונה להחמיר את בקרות הייצוא על שבבי AI. הסנאט כבר אישר הגבלות ייצוא, וההצעה הועברה לבית הנבחרים.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "מניות השבבים צונחות כשוושינגטון מתכוונת להחמיר את בקרות הייצוא של בינה מלאכותית",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR0tHWUl3cnRrWlBZQ192UmlGTng5U21zeXdJaHA0cTVpaGVYRFlOUGFSQlBZaTltcnMtTmNEN2U3QV94aXhVQTlKYVZNS0JlZVF4Zi1sbHMxLThyenBzeng2ZXpxUE8wZ0J5cVFwc0JfeDd3ZkFEUFh1OTUteUlNSDZnUE1tMjZ1Q0l6RQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "22.12.2026",
-   "eff": {
-    "GOOG": "+",
-    "AMZN": "±"
-   },
-   "impact": "אלפבית (GOOG) נהנית מהתנועה החיובית, ואמזון (AMZN) מושפעת מהחזקתה במניות Anthropic.",
-   "k": 2026122281,
-   "macro": "מניות הטכנולוגיה והבינה המלאכותית נעות בחדות בהתאם לחדשות על המודלים ולהערכות שווי של חברות ה-AI.",
-   "src": "Investing.com",
-   "sum": "מניית אלפבית עלתה לפני פתיחת המסחר, בעוד מניית Anthropic ירדה. מניית GOOG נסחרה ב-285.87 דולר בעלייה של 2.61% ביום האחרון, ואנתרופיק (ANT) ירדה 4.24% ל-148.50 דולר.",
-   "t": [
-    "GOOG",
-    "AMZN"
-   ],
-   "title": "אלפבית עולה לפני פתיחת המסחר; Anthropic נופלת",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOU0x5dHpTRkZSTzVMSTg4SmkxNlBzU29heUNISkt1MjRTdmVhaGJYVDE4R2FFa01yajZZb2ozR0Nxa0pPcGZKYkIwZHF2TnZaV0lvYTZIVFJWdnMzZ0FPRjl2SGhLeE9VRVViWXBtdE5abzlmeExjZS1xWU5yMHdIRlFmZmVMWTVLTlpGdnNYN2pCX1BzYlhTMF9KbjkwQjJvZ0RhTjdEbUtzWFk?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "22.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "GOOG": "±"
-   },
-   "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בחלק מהותי מ-Anthropic ולכן מושפעות מהתחרות במודלי השפה.",
-   "k": 2026122282,
-   "macro": "מירוץ ההשקות בין המעבדות המובילות בבינה מלאכותית מאיץ את תחרות התוכנה ואת דרישת המחשוב.",
-   "src": "Yahoo Finance",
-   "sum": "Anthropic השיקה את מודלי Claude Opus 5.6 ו-Sonnet 5.6 באותו יום שבו OpenAI הציגה מודל חדש. מניית ANT ירדה ב-4.24% באותו יום מסחר.",
-   "t": [
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "Anthropic משיקה את Claude Opus 5.6 ו-Sonnet 5.6 באותו יום ש-OpenAI מציגה מודל חדש",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOZHlxLUFnT3hNYTNsbXZ4STMzaHVvZzBEcjB5YVNlMUJKV2p1ckpPcjFLZUF0VlpOM09yamF6YkdUVWZNd0REOEdLcGhtNWlqb3h6TkZULWgwb3UtTkxCOHRhNW1WU0pIUVBiVjZvYnRFMGU2MC1UT25vZktqaS1CY1Q0OHFFSDJwQWtxQXFCMFpHaUFfb3hGblZTaHNsaGE5WGgyUUtibWFLMmZkSEpsWE15NkxaQmlCMkdHMk0zOUhxMzd1SzByNUkzZHZFdzNBakZfMHQybFB6YmJ6RjE1UA?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "22.12.2026",
-   "eff": {
-    "CRWV": "±",
-    "NBIS": "-"
-   },
-   "impact": "קורוויב (CRWV) עצמה היא הנושא המרכזי; נביוס (NBIS) נחשפת לאותם סיכוני מימון ותשתיות ענן AI.",
-   "k": 2026122283,
-   "macro": "חששות מרמת החוב והמימון של תשתיות ה-AI מעלים שאלות על בריאות שוק מרכזי הנתונים.",
-   "src": "Yahoo Finance",
-   "sum": "מניית CoreWeave ירדה כ-60% משיאה ממאי, ונסחרת כעת ב-54.86 דולר. Cantor Fitzgerald שומרת על יעד של 104 דולר. סטיב אייזמן הזהיר לאחרונה מסיכון לפשיטת רגל של החברה.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב ירדה 60% משיא מאי; Cantor Fitzgerald עדיין רואה יעד של 104 דולר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYnhwSGpDcm03d3VrOGY5WVVzZVdsZ3dmZ28zb05zWlhzbFZrSWtPOVl1S3JZanJfeHRHVTRHU2k0NmZHeFdNOHUzZTdqLTBzd3NCREhaZjhNMTkzYW9seHIyUWJoMzUyMmtFRkpBNEJ2djFFTDBFN0Fwc2ZsY2cxeXdsYnBpSVp6NlVOaUpYREU3RVY1SWc?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "NBIS": "+"
-   },
-   "impact": "אנבידיה (NVDA) מרוויחה מהביקוש הממשלתי לשבבי AI; נביוס (NBIS) מושפעת מאותה עסקה לאספקת כוח מחשוב.",
-   "k": 2026122284,
-   "macro": "השקעות ממשלתיות בתשתיות AI הופכות לחלק מתחרות לאומית על יכולות הבינה המלאכותית.",
-   "src": "מעריב",
-   "sum": "ישראל משקיעה 2.59 מיליארד שקל בתשתיות הקשורות לאנבידיה, כשהמהלך מתואר כאבן דרך קריטית. מניית אנבידיה נסחרה ב-141.44 דולר בעלייה קלה של 0.16%.",
-   "t": [
-    "NVDA",
-    "NBIS"
-   ],
-   "title": "ישראל משקיעה 2.59 מיליארד שקל באנבידיה: ״אבן דרך קריטית״",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5nTFpTdVNwZi1ndTBiUktLNHBZYnVVaXZsRHFRU3ZpLUlXWXR5STYxSlN3MnJxeVhHSklkazNWeXltWDVOa0dQTERWNW41bzJONFlSR3ItdDZiNEgtWTNHaFV4Zw?oc=5",
-   "auto": true
-  }
- ]
+ "main": []
 }
