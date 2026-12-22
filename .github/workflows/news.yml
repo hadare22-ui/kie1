@@ -23,6 +23,11 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
           AI_NEWS_EVERY_H: ${{ vars.AI_NEWS_EVERY_H }}
+      - name: ניתוח מעמיק של החדשות (תוספת, לא חוסם)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: python3 scripts/run_step.py "ניתוח מעמיק של החדשות" -- python3 scripts/news_deep.py
       - name: חדשות ישראל (בורסת תל אביב) — לא חוסם
         run: python3 scripts/run_step.py "חדשות ישראל" -- python3 scripts/collect_news.py data/hotnews_il.json --market il
         env:
@@ -70,6 +75,8 @@ jobs:
           git add data/api_credit.json 2>/dev/null || true
           git add data/hotnews_il.json 2>/dev/null || true
           git add data/hotnews_vc.json 2>/dev/null || true
+          git add data/news_deep.json 2>/dev/null || true
+          git add data/ai_spend.json 2>/dev/null || true
           git add -A data/linkcache.json data/company_news.json data/company_news_il.json data/news_ai_cache.json data/news_draft.json data/news_main_sig.json content/site/newsmeta.json content/news content/manifest.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ)"

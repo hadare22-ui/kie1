@@ -552,6 +552,20 @@ def explain(markets, prev, today, log, key):
                 log["dropped"] += 1
                 continue
             errs, ex = check_explained(o, it, roles)
+            if errs and not any(e in ("לא בעברית", "אורך לא תקין") for e in errs):  # 22.12: מוחקים רק את המשפטים הפגומים ובודקים שוב
+                import salvage
+                src = src_blob(it)
+                extra = lambda t: ["אסור"] if any(f in t.lower() for f in FORBIDDEN) or META_REG.search(t) or cn.META_RX.search(t) else []  # noqa: E731
+                o2, n = salvage.salvage_obj(o, ["what"], src, None, None, extra)
+                if isinstance(o2.get("impact"), dict):
+                    for k, v in list(o2["impact"].items()):
+                        v2, n2 = salvage.drop_bad_sentences(str(v or ""), src, None, None, extra)
+                        o2["impact"][k], n = v2, n + n2
+                if n:
+                    e2, ex2 = check_explained(o2, it, roles)
+                    if not e2:
+                        errs, ex = e2, ex2
+                        log.setdefault("salvaged", []).append(it["url"])
             if errs and not second and all(e in ("לא בעברית", "אורך לא תקין") for e in errs):
                 retry.append(it)  # טעות צורה (לא עברית / אורך) — ניסיון נוסף אחד
             elif errs:

@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU) ו-SK Hynix (SKHY) נחשפות להגבלות ייצוא שעלולות לצמצם את שוק סין.",
+ "k": 2026122253,
+ "macro": "מלחמת השבבים בין ארה״ב לסין מחריפה, ומשפיעה על שרשרות האספקה הגלובליות של מוליכים למחצה.",
+ "src": "Reuters",
+ "sum": "חוק רחב היקף לבקרת ייצוא שבבים מועבר לבית הנבחרים האמריקאי, לאחר שהסנאט אישר את ההצעה. המחלוקת סביב הביקוש לשבבי AI בסין ממשיכה להתעצם.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY"
+ ],
+ "title": "בית הנבחרים האמריקאי יצביע על חוק רחב היקף לבקרת ייצוא שבבים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5",
+ "auto": true
+}

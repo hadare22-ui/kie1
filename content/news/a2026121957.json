@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "19.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "NVDA": "+"
+ },
+ "impact": "CoreWeave ו-Nebius חשופות ישירות לשינוי במודל התמחור מול אנבידיה, בעוד שאנבידיה עשויה לשמור על נתח רווח גבוה יותר.",
+ "k": 2026121957,
+ "macro": "מבנה הרווחים בשרשרת ה-AI נשאר נתון למשא ומתן בין ספקי השבבים לבין מפעילי הענן.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווחים, אנבידיה מבקשת לקבל 5 דולר לשעה מכל GPU הפועל אצל שותפי הענן, מהלך שעלול ללחוץ על הרווחיות של ספקי ענן ייעודיים. CoreWeave זינקה ב-7.56% ו-Nebius ב-3.74% ביום המסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "אנבידיה מבקשת לדווח לפי הדיווחים את 5 הדולר הראשונים לשעה מ-GPU של שותפי הענן",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTXUybkRZT1lvQ1NDeGpra3RNRFVKUW1MR1pub1V0V1IxTTVkb2NaM2xfcHZjYlhDVlk0dzlOajhWUjl3akhjM29pM0lobUlVaS1yaGt5MXN6dVJQMlJRUXJub3RCdmxTeU1FVUFvSFRkWmtwb005NHRyX1ZQUTdLM09DZXByT1VYQkFKYy1YZU1YTHJxUWNR?oc=5",
+ "auto": true
+}

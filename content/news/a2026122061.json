@@ -1,0 +1,23 @@
+{
+ "cat": "AI · מימון",
+ "d": "20.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "NVDA": "±",
+  "AVGO": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואורקל מושפעות מכיוון שהן שותפות מרכזיות בחוזי המחשוב של OpenAI, ולחץ עליה עלול להשפיע על היקפי הביקוש שלהן.",
+ "k": 2026122061,
+ "macro": "סיכון האשראי סביב הוצאות ה-AI הענקיות הופך לנושא מרכזי בשוק ההון.",
+ "src": "Reuters",
+ "sum": "לפי דיווח ה-FT שהתפרסם ב-Reuters, המלווים של OpenAI מציבים לה דרישות מחמירות יותר. הדיווח מצביע על לחץ פיננסי על החברה שמעורבת בחוזי מחשוב ענקיים.",
+ "t": [
+  "MSFT",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "OpenAI מתמודדת עם דרישות מחמירות יותר מצד המלווים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTDVfWlUtdzFEYWVJbFd2Mm5Sd0xhVFUtMkJ5ZXRLVkhET1Y4czRTTTBZcmRhZGtveHFiOUJqaVcxYlJ6RDFTZVBaNURCVy1teDFsdmhIY2JDa1pXNXprSmwtdk43aUl0OWF3amxfYzFybHFFQy1NRjhadzRib29LU2FpZ3FWYmtyZVdkV2FXZW5yVkM5ajdHTk9GMFJWVzdmS0E?oc=5",
+ "auto": true
+}

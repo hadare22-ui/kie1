@@ -1,0 +1,23 @@
+{
+ "cat": "מימון",
+ "d": "21.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NVDA": "±",
+  "SNDK": "±"
+ },
+ "impact": "קורוויב (CRWV) ומניות שבבים כמו אנבידיה (NVDA) ו-SNDK עשויות להיות מושפעות מעלויות המימון הגבוהות של בניית תשתיות AI.",
+ "k": 2026122156,
+ "macro": "היקף החוב הצפוי מדגיש את הרגישות של מגזר ה-AI לתנאי מימון ולמדיניות הריבית של הפד.",
+ "src": "TIKR.com",
+ "sum": "דיווח מעריך כי כמעט טריליון דולר של חוב בינה מלאכותית צפוי להגיע לשוק, כאשר אורקל וקורוויב מוכנות לשלם ריביות גבוהות כדי לגייס הון. מניית CRWV עלתה ב-7.56% ביום המסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NVDA",
+  "SNDK"
+ ],
+ "title": "כמעט טריליון דולר של חוב AI בדרך; אורקל וקורוויב ישלמו הרבה כדי לגייס",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFkwbXVVNk4wYUdqNnphUHlCNDlqYXozbHdWTTB2UC10c0hKaERQZDEwVEF6djFjc0hZZUJEZjZTYUJKSm1RSnExV2dXaE1SRi16NkJVRDlORjhQeUs0d0FjNmxxOUZZTzJxZUYyckdKVjlnWXhPX2NHT2hOMGlLNmZHTWtKbnZPTGw4akQ3NUZRdXUwRVVCUmZMczRkX2RpMjlweUNOa0pZbFMwcXNmTl83REc0NzdUSWJJLTdB?oc=5",
+ "auto": true
+}

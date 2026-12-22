@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "22.12.2026",
+ "eff": {
+  "GOOG": "+",
+  "AMZN": "±"
+ },
+ "impact": "אלפבית (GOOG) נהנית מהתנועה החיובית, ואמזון (AMZN) מושפעת מהחזקתה במניות Anthropic.",
+ "k": 2026122281,
+ "macro": "מניות הטכנולוגיה והבינה המלאכותית נעות בחדות בהתאם לחדשות על המודלים ולהערכות שווי של חברות ה-AI.",
+ "src": "Investing.com",
+ "sum": "מניית אלפבית עלתה לפני פתיחת המסחר, בעוד מניית Anthropic ירדה. מניית GOOG נסחרה ב-285.87 דולר בעלייה של 2.61% ביום האחרון, ואנתרופיק (ANT) ירדה 4.24% ל-148.50 דולר.",
+ "t": [
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "אלפבית עולה לפני פתיחת המסחר; Anthropic נופלת",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOU0x5dHpTRkZSTzVMSTg4SmkxNlBzU29heUNISkt1MjRTdmVhaGJYVDE4R2FFa01yajZZb2ozR0Nxa0pPcGZKYkIwZHF2TnZaV0lvYTZIVFJWdnMzZ0FPRjl2SGhLeE9VRVViWXBtdE5abzlmeExjZS1xWU5yMHdIRlFmZmVMWTVLTlpGdnNYN2pCX1BzYlhTMF9KbjkwQjJvZ0RhTjdEbUtzWFk?oc=5",
+ "auto": true
+}

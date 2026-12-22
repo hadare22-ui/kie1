@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "MRVL": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "SNDK": "-"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), מרוול (MRVL), מיקרון (MU), SK Hynix (SKHY), SanDisk (SNDK) ו-AMD מושפעות מתחזית ההאטה בהוצאות הון על AI.",
+ "k": 2026122275,
+ "macro": "ההוצאות על AI הן מנוע צמיחה מרכזי של השוק, והאטה צפויה עשויה להשפיע על מחזור השבבים כולו.",
+ "src": "TIKR.com",
+ "sum": "על פי ניתוח של גולדמן סאקס, צמיחת ההוצאות על תשתיות AI (Capex) צפויה להגיע לשיא ב-2027 ואז להאט. הכותרת מציינת שזו בעיה גדולה יותר לאנבידיה מאשר לכלכלה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "MRVL",
+  "MU",
+  "SKHY",
+  "SNDK"
+ ],
+ "title": "גולדמן סאקס צופה שיא בהוצאות AI ב-2027 ואז האטה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOcHEtd20xejRRcnNTNl9WcWM1ODlSb2RNeEVoU2xUeWVJU0FodUhVQkJDVDRJaU5CaDBwakh1SDNwdTZqTllsTEhzTnd3My02S2t5RC1qeENsTjFOMDBkTVVOT3ZDRndSTHBjMVBJQUo5SHZZRkc3Z1RrTjd5bjBYUXVIRnpSRm9CVGNNNGdRUG1hd1F4QW9USGhMT1ZhM19fdXlUOGFLTzM1VW5Dc3d3SVpKSlpFcU1DMUMzRW05cmRyQzMySWF5QXFYMFlkR0RDQXlsRVZzc2g1bEdXNXVtX1pKVkczMk14dW1lNHlYRi00M0dPQkppZExzdi1PU3ZwVE5MSzh6UC1MdjgzUnZ1aA?oc=5",
+ "auto": true
+}

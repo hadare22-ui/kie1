@@ -402,6 +402,19 @@ def il_ticker_ok(t, src):
     return bool(words) and any(w in src.replace("ביטוח לאומי", "") for w in words)
 
 
+def yahoo_port_feeds(chunk=12):
+    """22.12.2026: פיד הכותרות של יאהו לכל מניות התיק (לא רק 4) — יותר קישורים ישירים במקום הפניות Google News,
+    כך שגם 'הניתוח המעמיק' יכול לקרוא את הכתבה עצמה. נבדק עם curl: 12 סימולים בבקשה — 18 ידיעות עם קישורים ישירים."""
+    try:
+        root = pathlib.Path(__file__).resolve().parent.parent
+        port = [t for t in json.loads((root / "content/site/meta.json").read_text(encoding="utf-8")).get("portfolio", [])
+                if t not in ("NVDA", "MSFT", "AMZN", "GOOGL", "GOOG") and re.fullmatch(r"[A-Z.]{1,6}", t)]
+    except Exception:  # noqa: BLE001
+        return []
+    return [("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=" + ",".join(port[i:i + chunk]) + "&region=US&lang=en-US")
+            for i in range(0, len(port), chunk)]
+
+
 def portfolio_info():
     if MARKET == "il":
         return il_info()
@@ -452,6 +465,19 @@ def title_numbers(title):
 
 # טור דעה מוצג כדעת הכותב ולא כעובדה (04.12.2026)
 OP_ATTR = re.compile(r"לדעת|לטענת|לשיטת|לפי (?:הכותב|הכותבת|הטור)|הכותב|הכותבת|טוען|טוענת|סבור|סבורה|מעריך|מעריכה|קורא|קוראת|מציע|מציעה|מבקר|מבקרת|מזהיר|מזהירה|מצדד|מצדדת|בעמדתו|בעמדתה|לדידו|לדידה")
+
+
+def salvage_explained(o, it, now=None):
+    """הסבר שנפסל: מחיקת המשפטים הפגומים ב'מה קרה'/'למה זה חשוב' (מספר שאינו במקור, ביטוי אסור, סשן, משובש)."""
+    import salvage
+    from auto_brief import FORBIDDEN
+    src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
+
+    def extra(t):
+        return (["אסור"] if any(f in t.lower() for f in FORBIDDEN) else []) + (["מטא"] if META_RX.search(t) else [])
+    o2, n = salvage.salvage_obj(o, ["what", "why"], src, None, now, extra)
+    o2["tickers"] = [x for x in o2.get("tickers") or [] if isinstance(x, dict)]
+    return o2 if n else None
 
 
 def check_explained(o, it, port, now=None):
@@ -544,6 +570,32 @@ def model_turn():
     return news_model_allowed()
 
 
+def _tnorm(t):
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\u0590-\u05ff%. ]", " ", str(t or "").lower())).strip()
+
+
+def reuse_explained(it, prevs, thr=0.9):
+    """הסבר של ידיעה זהה שכבר הוסברה (כותרת כמעט זהה) — עובר שוב את כל הבדיקות מול המקורות של הידיעה הזו לפני שימוש."""
+    import difflib
+    t = _tnorm(it.get("title"))
+    if len(t) < 20:
+        return None
+    port = None
+    for p in prevs:
+        if not p.get("level") or not p.get("what"):
+            continue
+        if difflib.SequenceMatcher(None, t, _tnorm(p.get("title"))).ratio() < thr:
+            continue
+        try:
+            port = port if port is not None else portfolio_info()
+            errs, val = check_explained({k: p.get(k) for k in ("title_he", "what", "why", "tickers", "level")}, it, port, utcnow())
+        except Exception:  # noqa: BLE001
+            continue
+        if not errs:
+            return dict(p, **{f: val[f] for f in EXPLAIN_FIELDS if f in val})
+    return None
+
+
 def explain_news(items, keep):
     """לכל ידיעה: כותרת בעברית, מה דווח, מה ההשלכות, אילו מניות בתיק מושפעות, ורמת חשיבות (עיקרי / משני / כללי).
     רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
@@ -557,6 +609,11 @@ def explain_news(items, keep):
         for f in EXPLAIN_FIELDS:  # הסבר מגרסה ישנה — לא מוצג עד שיוסבר מחדש
             if not prev.get(it["link"]):
                 it.pop(f, None)
+        if it["link"] not in prev:  # 22.12: אותה ידיעה בקישור אחר (Google News → קישור ישיר, או מקור נוסף) — לא מסבירים שוב
+            twin = reuse_explained(it, prev.values())
+            if twin:
+                prev[it["link"]] = twin
+                log["reused"] = log.get("reused", 0) + 1
         if it["link"] in prev:
             for f in EXPLAIN_FIELDS + ("xt",):
                 if prev[it["link"]].get(f) is not None:
@@ -637,6 +694,13 @@ def explain_news(items, keep):
                 if it.get("level"):
                     continue
                 errs, val = check_explained(o, it, port, now_)
+                if errs and attempt:  # לא נשארים טקסטים שלא חודשו (22.12): מוחקים רק את המשפטים הפגומים ובודקים שוב
+                    o2 = salvage_explained(o, it, now_)
+                    if o2:
+                        e2, v2 = check_explained(o2, it, port, now_)
+                        if not e2:
+                            errs, val = [], v2
+                            log.setdefault("salvaged", []).append(it["title"][:60])
                 if errs:
                     batch_errs.append({"i": o.get("i"), "e": ", ".join(errs)})
                     if attempt:
@@ -847,7 +911,7 @@ def main(out="data/hotnews.json", *flags):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
-    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT_VC if MARKET == "vc" else DIRECT):
+    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT_VC if MARKET == "vc" else DIRECT + yahoo_port_feeds()):
         o = o[0] if o else {}
         try:
             for i in parse(get(url), src, o.get("tz"), o.get("only")):

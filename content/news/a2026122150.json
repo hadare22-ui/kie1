@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה ורשת הענן נביוס (NBIS) עשויות להיות מושפעות ממגמות הביקוש לשבבי AI בתקופת החגים, אם יתגלו ביקושים חזקים מהצפוי.",
+ "k": 2026122150,
+ "macro": "השוק ממשיך לעקוב אחר נרטיב ביקוש ה-AI בזמן שהמשקיעים ממתינים לנתוני מאקרו ולמדיניות הריבית.",
+ "src": "Reuters",
+ "sum": "דיווח של רויטרס על שאיפת אנבידיה להפוך למוצר הפתעה לעונת החגים, בזמן שהמניה נסחרת ב-141.22 דולר ועלתה ב-2.50% ביום המסחר האחרון (18.12).",
+ "t": [
+  "NVDA",
+  "NBIS"
+ ],
+ "title": "אנבידיה מבקשת ללהיט הפתעה לקראת החגים",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA2WnM1YS1uZzFGR04zZFNEdzlCWnVWMVcxZVlFNjlWSW0xOVFWcEJodmhPem1OUVUtOEtjYnM1bVNRWTIwem5HUlJQYU0tT25QOXEyY21uYlZ1MkE3Z1hOY1dwTHp5bkl6REdfeWFidU9NWkxMUXY0NzBzM25tM3M?oc=5",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "AVGO": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) ואמזון (AMZN) עשויות להיות מושפעות מתלות בשחקניות ה-AI ומשוק הענן. ברודקום (AVGO) נכנסת לתמונה כשהמלווים מהדקים את שליטתם ב-OpenAI.",
+ "k": 2026122274,
+ "macro": "סיכוני המימון של חברות ה-AI מעלים שאלות על היקף ההשקעות בתשתיות בכל שרשרת הערך.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מציין כי בעיות שונות של OpenAI עלולות לפגוע בצמיחה המרשימה של אורקל, לקוחה מרכזית של מרכזי הנתונים שלה. כותרות נוספות מציינות דרישות מחמירות יותר של מלווים ל-OpenAI, והמלווים מהדקים שליטה.",
+ "t": [
+  "MSFT",
+  "AVGO"
+ ],
+ "title": "הבעיות של OpenAI עלולות לסכן את הצמיחה של אורקל",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQXo4YTJFRmVmYzRiWUFPUXlNY3NUZnVOUUo2dWptRHFUOV9CeUcydlBHRElyYV9kYV93Z1dKRHFQNVlON0J3dXl6dGVlWWRFYjFWYU42RE5JckduVG5ONE9oa0NqTW9pdUh5UElLa1ptU0ZTbFhtSndOZHlWUTdjMDNXZXJMMk5UeUMzNzExSjhmZnhqU2ZEUlEzSVlZakE?oc=5",
+ "auto": true
+}

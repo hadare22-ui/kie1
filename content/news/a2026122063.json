@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים · גיאופוליטיקה",
+ "d": "20.12.2026",
+ "eff": {
+  "TSM": "-",
+  "NVDA": "±"
+ },
+ "impact": "טי-אס-אם-סי (TSM) עצמה נחשפת לסיכון פוליטי, ואנבידיה (NVDA) ו-AMD מושפעות מכיוון שהן תלויות בייצור שלה.",
+ "k": 2026122063,
+ "macro": "מתיחות הסחר בין ארה״ב לסין והשאלה על בקרות הייצוא של שבבים נשארות בראש סדר היום הפוליטי.",
+ "src": "Yahoo Finance",
+ "sum": "הנשיא טראמפ התייחס לשבבים של TSMC כאל ״מיוצרים בסין״, התבטאות שמעלה שאלות על מקור השבבים ועל מדיניות הייצוא. TSMC נסחרת ב-355.06 דולר לאחר ירידה של 0.56%.",
+ "t": [
+  "TSM",
+  "NVDA"
+ ],
+ "title": "טראמפ מכנה את השבבים של TSMC מטייוואן ״מיוצרים בסין״",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcG9NNkJUeWNRQm1KNUhjZE9nRmJWX2dIa1FMUnVMQm5DM2twT1pjeU9kRzlLR0s0OWl3YndISjdPQV9BQ0dLYjRydlRXaHpETXVIWlRhUkdYMm56MEVhcG84ZGF2SXlRc3VtbEQ4UUNKS0h0d3E4R1llelhRLTVBNHh5NmhreTRXYVMzdVhEaUxxSFd1Y180OWtB?oc=5",
+ "auto": true
+}

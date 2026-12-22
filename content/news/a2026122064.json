@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים · רגולציה",
+ "d": "20.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "QCOM": "±",
+  "MU": "-",
+  "TSM": "-"
+ },
+ "impact": "אנבידיה (NVDA) חשופה ישירות להגבלות, וגם ברודקום (AVGO), קוואלקום (QCOM), מיקרון (MU) וטי-אס-אם-סי (TSM) עשויות להיפגע מהשינוי ברגולציה.",
+ "k": 2026122064,
+ "macro": "בקרות הייצוא הפכו לנושא המרכזי במירוץ ה-AI בין ארה״ב לסין, והשוק מתמחר את הסיכון הרגולטורי.",
+ "src": "Yahoo",
+ "sum": "הסנאט האמריקאי אישר הגבלות חדשות על ייצוא שבבים, בתגובה להפרשה הקשורה לאנבידיה. חבילת החקיקה נשלחה לבית הנבחרים לאישור.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "QCOM",
+  "MU",
+  "TSM"
+ ],
+ "title": "הסנאט האמריקאי אישר הגבלות ייצוא שבבים בעקבות הפרשת אנבידיה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdWdwbWxHd0ZsT2JwSVo4UXhwT055Q2NwV0VEMktTTl9xTnV0bEVrNHJPejEyMFlRbUI5NmNPX1F5QmR3THZHR2h2VThaQ2I3LVQzYTVvNjlWcVZpS0c5d3lSd0NweFhXZVV3UXhMazJ1Ny1PMHJyTjl2eHoyQTB3X1ItMkNNTllIT2s2alRvQ20ydw?oc=5",
+ "auto": true
+}

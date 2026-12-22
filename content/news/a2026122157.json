@@ -1,0 +1,21 @@
+{
+ "cat": "תשתיות AI",
+ "d": "21.12.2026",
+ "eff": {
+  "AMZN": "-",
+  "VRT": "±"
+ },
+ "impact": "אמזון, שמחזיקה בהשקעה באנתרופיק ומספקת תשתיות ענן, ו-Vertiv כספקית תשתיות מרכזי נתונים עשויות להיות מושפעות מעיכוב בפרויקטי התשתית.",
+ "k": 2026122157,
+ "macro": "הדרישה לתשתיות AI עצומה, אך ביצוע הפרויקטים נתקל בקשיים תפעוליים.",
+ "src": "Reuters",
+ "sum": "לפי הפייננשל טיימס, מרכז נתונים של Nscale שנבנה עבור אנתרופיק קרס חלקית ימים לפני הפסקת העבודה באתר.",
+ "t": [
+  "AMZN",
+  "VRT"
+ ],
+ "title": "מרכז הנתונים של Nscale לאנתרופיק קרס חלקית",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQczhSY3hya1A5c1o5V2ZNR3RKWDhIbmF1UTZHWkMwVEVpMG9SQVcydXQ1aWxEeWs1bkVGUFlkd1VBdWVPcHh5MWVsSWZaSEpqVkFKNGVrS01GVkVsVHE0VVlTTXE4RUphVTVNVEFXbEE5SXdZb0g2bk9DdE01aGZYWnFDcmo3aUhobHg4VlJUV1FnT09GYzhLY3FKa09OUWJvUnkxbW9CNklIMHFRNnF0RlR0dHdORW9Ya0FBS3p2OFJLdVg2RVE?oc=5",
+ "auto": true
+}

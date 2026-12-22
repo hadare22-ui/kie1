@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "21.12.2026",
+ "eff": {
+  "BE": "+",
+  "CEG": "+",
+  "VRT": "±"
+ },
+ "impact": "בלום אנרג'י נהנית מביקוש לתחנות כוח מקומיות; העיכוב בצינור הגז מעיד על הקושי בפרויקטי התשתית לדאטה סנטרים.",
+ "k": 2026122165,
+ "macro": "האנרגיה נעשית צוואר בקבוק מרכזי להתפשטות מרכזי הנתונים, והתשתיות מתמודדות עם עיכובים מתמשכים.",
+ "src": "Yahoo Finance",
+ "sum": "צינור הגז לפרויקט ג'ופיטר של OpenAI ואורקל התעכב בשלושה חודשים. לבלום אנרג'י יש עד 2.45 GW של הזמנות ממתינות.",
+ "t": [
+  "BE",
+  "CEG",
+  "VRT"
+ ],
+ "title": "צינור ג'ופיטר של אורקל מאחר בשלושה חודשים; לבלום אנרג'י יש עד 2.45 GW ממתינים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcmZXSENuX25TWjZ1UmdaaWVZdGFpY05vZFlHMlFKZUI5SmVUNTk0LW5Fb0N4VEVvWWZqcEVLOEt5MDdfbEViYVRSMHlKVlBySmZoSVZfOHFkT0dmOWpnaUpRT05oYXhmd0Z1OXdOclgzRGoxdVNJb1IzTkVFNjh6WmxqSGxjNWh0T3h5ZXYtT0lURWcxcW5uUQ?oc=5",
+ "auto": true
+}

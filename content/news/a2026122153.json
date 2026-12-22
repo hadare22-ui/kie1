@@ -1,0 +1,31 @@
+{
+ "cat": "רגולציה",
+ "d": "21.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה ושחקניות שבבים נוספות בתיק עשויות להתמודד עם מגבלות נוספות על מכירות וייצור.",
+ "k": 2026122153,
+ "macro": "רגולציית ה-AI בארה״ב מתהדקת, והשפעתה על שרשרת השבבים הגלובלית גוברת.",
+ "src": "AP News",
+ "sum": "הקונגרס האמריקאי מקדם החמרה בבקרות הייצוא של בינה מלאכותית בעקבות חקירות שנוגעות לאנבידיה. ההליך מתקדם במקביל לאישור הסנאט.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "הקונגרס ממהר להחמיר בקרות ייצור AI בעקבות חקירות אנבידיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNW5VN3ZqeTdXMGRSVzBwMV94VG55ZVVpWEZJZ3MxajZ1c2NmcjlVOVFzWktCb241Vm5UbXJZREk1aXhidWEwM29GRFAydUlZSVZvQzk3aUhMeklldjNabkZWRWZod1lhTlE2aHdWbF9oQzRxdTBZQVdLQktwdjUzR2dDUWItSlhhQ3FLM3RzUEZGRjVua1NWbnRVc3BYX1o0Y2loS1otVHc?oc=5",
+ "auto": true
+}

@@ -43,7 +43,7 @@ def age_h(iso):
 
 
 # טריות data/ (בסופ"ש אין איסוף ערב, לכן סף 40 שעות; חדשות כל שעה)
-for f, lim in [("stocks", 40), ("indices", 40), ("fx", 40), ("rates", 40), ("research", 40), ("company_news", 40), ("hotnews", 14)]:  # 14.12: חדשות 4 פעמים ביום (10,14,18,22) — הפער הארוך 22:23→10:23
+for f, lim in [("stocks", 40), ("indices", 40), ("fx", 40), ("rates", 40), ("research", 40), ("company_news", 40), ("hotnews", 14)]:  # 22.12: חדשות 3 פעמים ביום (9,16,21) — הפער הארוך 20:20→08:20
     d = load(f"data/{f}.json")
     a = age_h(d.get("generated", ""))
     info[f"age_h_{f}"] = a

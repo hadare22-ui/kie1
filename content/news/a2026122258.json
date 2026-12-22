@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה, ברודקום, TSMC, מיקרון ו-Qualcomm עלולות להיפגע ממגבלות ייצוא לסין.",
+ "k": 2026122258,
+ "macro": "מלחמת השבבים בין ארה״ב לסין מחריפה ומשפיעה על שרשרת האספקה הגלובלית של AI.",
+ "src": "The Verge",
+ "sum": "הקונגרס האמריקאי מקדם החמרה בבקרות ייצוא שבבים בעקבות שערורייה הקשורה לאנבידיה. הסנאט אישר הצעות חוק, ובית הנבחרים העביר אותן לנשיא טראמפ לפי הדיווחים.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "שערורייה סביב אנבידיה מניעה את הקונגרס להידוק הפיקוח על ייצוא שבבים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYmxFbXd6OWMzc2JhXzRIbUpsbVI2ZDBZRHpBYnlQUUtoNklhMzNBTUYxMGxtaVo3cjFfaWJveV9nVG5ReXNrYm5jbUtuLUtKQlAwYjdlUEF3M21TeEJnM25jX3ZtWlMyVEtiMHRfVHE4TW1Say1WR0JKbVl4VmhzdnpR?oc=5",
+ "auto": true
+}

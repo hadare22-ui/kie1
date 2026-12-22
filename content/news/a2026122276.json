@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "TSM": "±"
+ },
+ "impact": "אנבידיה (NVDA) נפגעת מהקשיים בסין; ברודקום (AVGO) ו-TSM נמצאות בהקשר של מגבלות הייצוא שעשויות להשפיע על ההכנסות מסין.",
+ "k": 2026122276,
+ "macro": "מגבלות ייצוא אמריקאיות על שבבי AI לסין מעצבות מחדש את שוק השבבים הגלובלי.",
+ "src": "ביזפורטל",
+ "sum": "לפי הדיווח, סין התחייבה לרכוש מאינטל יותר מ-2 מיליון שבבי AI, בעוד אנבידיה נתקלת בקשיים בסין. הדיווח נוגע בהשפעת מגבלות הייצוא על שוק השבבים.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM"
+ ],
+ "title": "אינטל מנצלת את הצרות של אנבידיה: הסינים התחייבו לרכוש ממנה יותר מ-2 מיליון שבבי AI",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40T2FmYlowTXVfZFpRd0JMQWI4OERVbEg2MjVCWnBkSEQzclgzNUppQ09JSElza1Z2UzRQOUpHZU1ZcTRKaU90V0QydDNjRU5LN2tPd1NvTkhwUTluQXFTV3BuQmg1NkFNb291NklfbUI?oc=5",
+ "auto": true
+}
