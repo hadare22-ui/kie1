@@ -93,7 +93,7 @@ b{color:#fff;font-weight:600}
 .srch-out a:hover,.srch-out a.on{background:rgba(80,200,255,.08)}
 .srch-out .k{font:600 .7rem var(--f-mono);color:var(--muted);min-width:54px}
 .srch-out .s{color:var(--muted);font-size:.85rem;margin-inline-start:auto}
-@media (max-width:520px){.srch-btn span{display:none}}
+@media (max-width:520px){.srch-btn span{display:none}.srch-btn{padding:4px 9px}.brand b{white-space:nowrap;font-size:.92rem}.mast-top{gap:8px}}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 .7rem var(--f-mono);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 8px var(--pos)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
@@ -589,10 +589,10 @@ function kpiLive(k, t, il) {
 function kpiTiles(list, t, pxFn) { return list.map(function (k) { var live = t && k[0] === 'מחיר מניה' ? (pxFn || kpiPx)(t) : null; if (live) k = [k[0], live[0], live[1]]; else if (t) { var kl = kpiLive(k, t, pxFn === ilKpiPx); if (kl) k = kl; } return '<div class="kpi' + (live && !pxFn ? ' kpi-px" data-t="' + t : '') + '"><span class="k">' + k[0] + '</span><span class="v">' + nbU(k[1]) + '</span><span class="n">' + (k[2] || '') + '</span></div>'; }).join(''); }
 
 /* ---------- chrome: status, tabs, tape ---------- */
-var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['regulation','רגולציה'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['portfolio','מבט על התיק'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
+var TABS = [['home','סקירה עולמית'],['news','חדשות'],['calendar','יומן'],['regulation','רגולציה'],['brief','תדריך יומי'],['sectors','סקטורים'],['companies','חברות'],['portfolio','מבט על התיק'],['ideas','רעיונות'],['reports','דוחות'],['asia','שווקי אסיה'],['europe','שווקי אירופה'],['israel','ישראל'],['bonds','אג״ח'],['scenarios','תרחישים'],['present','מצב הצגה'],['glossary','מילון מונחים']];
 function chrome(route) {
   var top = route.indexOf('sector-') === 0 ? 'sectors' : route.indexOf('co-') === 0 ? 'companies' : route.indexOf('il-') === 0 || (route.indexOf('idx-') === 0 && IDX_IL.indexOf(route.slice(4).toUpperCase()) > -1) ? 'israel' : route.indexOf('idx-') === 0 ? 'home' : route;
-  $('#tabs').innerHTML = TABS.filter(function (x) { return x[0] !== 'portfolio' || (window.PFV && window.PFV.n); }).map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === top ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  $('#tabs').innerHTML = TABS.filter(function (x) { return (x[0] !== 'portfolio' || (window.PFV && window.PFV.n)) && (x[0] !== 'ideas' || window.IDEAS); }).map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === top ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
   var one = CO.map(function (c) {
     var P = (window.CHARTS && CHARTS.px || {})[c.t], sym = CUR(c.t), d = P ? P.d1 : null;
     return '<a class="tk" href="#co-' + c.t.toLowerCase() + '"' + (route === 'co-' + c.t.toLowerCase() ? ' aria-current="page"' : '') + '><i class="dot ' + toneOf(c.verdict) + '"></i><b>' + c.t + '</b>' + (P ? '<span>' + (sym === '$' ? '$' : '') + f2(P.last) + (sym === '₩' ? '₩' : '') + '</span><span class="g' + (d < 0 ? ' dn' : '') + '">' + fmtP(d, 2) + '</span>' : '') + '</a>';
@@ -2156,6 +2156,57 @@ function pfBars(rows) {
   return '<div class="pf-bars">' + rows.map(function (x) { return '<div class="pf-r"><span>' + esc(x.k) + '</span><i><b style="width:' + Math.round(x.w / mx * 100) + '%"></b></i><span>' + Math.round(x.w * 100) + '%</span></div>'; }).join('') + '</div>';
 }
 function pfRank(rows) { return '<div class="stack">' + rows.map(function (r) { return '<div class="pf-r" style="grid-template-columns:1fr auto"><a href="#co-' + r.t.toLowerCase() + '">' + esc(r.he) + ' <span class="mono">' + esc(r.t) + '</span></a><span class="pill ' + scTone(r.rating) + '">' + r.score + ' · ' + esc(r.rating) + '</span></div>'; }).join('') + '</div>'; }
+/* סוכן הרעיונות (data/ideas.json, scripts/ideas.py) — רעיונות לבדיקה ותיק נייר מול S&P 500. בלי מודל. */
+window.IDEAS = null; var IDEAS_F = 'הכול';
+function loadIdeas(cb) {
+  if (window.IDEAS) { if (cb) cb(window.IDEAS); return; }
+  fetch(new URL('data/ideas.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (D) { if (D && D.ideas && D.ideas.length) window.IDEAS = D; if (cb) cb(window.IDEAS); }).catch(function () { if (cb) cb(null); });
+}
+setTimeout(function () { loadIdeas(function (D) { if (D && typeof chrome === 'function') chrome(curHash() || 'home'); }); }, 1200);
+function isoD(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : esc(s || ''); }
+var IDEA_K = {momentum: 'מומנטום', '13f': 'משקיעי-על', insider: 'קניית מנהלים', upgrade: 'העלאת דירוג'};
+var IDEA_CHK = [['above_150_200', 'מעל ממוצע 150 ו-200 יום'], ['150_above_200', 'ממוצע 150 מעל 200'], ['200_rising', 'ממוצע 200 עולה (חודש)'], ['50_above_150_200', 'ממוצע 50 מעל 150 ו-200'], ['above_50', 'מעל ממוצע 50 יום'], ['30pct_above_low', '30% לפחות מעל השפל השנתי'], ['near_high', 'עד 25% מתחת לשיא השנתי']];
+function sgnP(v) { return v == null ? '—' : '<b class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + f2(Math.abs(v)) + '%</b>'; }
+function ideaCard(i) {
+  var ks = {}; i.triggers.forEach(function (x) { ks[x.k] = 1; });
+  var tags = Object.keys(ks).map(function (k) { return '<span class="pill">' + (IDEA_K[k] || k) + '</span>'; }).join('') + (i.in_port ? '<span class="pill pos">בתיק</span>' : '');
+  var chk = i.chk ? '<ul class="prose" style="columns:2;font-size:.85rem">' + IDEA_CHK.map(function (c) { return '<li>' + (i.chk[c[0]] ? '✓ ' : '✗ ') + c[1] + '</li>'; }).join('') + '<li>' + ((i.rs || 0) >= 70 ? '✓ ' : '✗ ') + 'עוצמה יחסית ' + N(i.rs != null ? i.rs : '—') + ' (סף 70)</li></ul>' : '';
+  var S = i.sec || {}, sec = [];
+  if (S.rev_yoy != null) sec.push('הכנסות ברבעון האחרון מול אשתקד: ' + sgnP(S.rev_yoy));
+  if (S.dil_yoy != null) sec.push('שינוי במספר המניות בשנה: ' + sgnP(S.dil_yoy));
+  if (S.ni_ttm_pos != null) sec.push('רווח נקי ב-4 רבעונים: ' + (S.ni_ttm_pos ? 'חיובי' : 'הפסד'));
+  var L = i.last, perf = L ? '<p class="prose"><b>בתיק הנייר.</b> נכנס ב-' + N(isoD(i.entry.d)) + ' במחיר ' + N(f2(i.entry.px)) + '$ · מאז: ' + sgnP(L.ret) + ' מול S&P 500 ' + sgnP(L.spx_ret) + '</p>' : '<p class="note">נכנס לתיק הנייר בסגירה הקרובה.</p>';
+  var name = i.in_port ? '<a href="#co-' + esc(i.t.toLowerCase()) + '">' + esc(i.t) + '</a>' : '<a href="https://finance.yahoo.com/quote/' + encodeURIComponent(i.t) + '/" target="_blank" rel="noopener">' + esc(i.t) + '</a>';
+  return '<article class="panel"><header class="nh">' + tags + '<span class="note">' + N(isoD(i.date)) + '</span></header>' +
+    '<h3><span class="mono">' + name + '</span> · ' + esc(i.name || '') + '</h3>' +
+    '<p class="prose"><b>מי העלה את הרעיון.</b></p><ul class="prose">' + i.triggers.map(function (x) { return '<li>' + esc(x.txt) + ' <span class="note">(' + esc(x.src) + (x.d ? ' · ' + isoD(x.d) : '') + ')</span></li>'; }).join('') + '</ul>' +
+    (chk ? '<p class="prose"><b>מה הגרף מראה — תבנית המגמה.</b></p>' + chk : '') +
+    (sec.length ? '<p class="prose"><b>מה העסק מראה (דוחות ל-SEC).</b> ' + sec.join(' · ') + '</p>' : '') +
+    (i.breaks && i.breaks.length ? '<p class="prose"><b>מה ישבור את הרעיון.</b></p><ul class="prose">' + i.breaks.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') + perf + '</article>';
+}
+function renderIdeas(D) {
+  var el = document.getElementById('ideas-root'); if (!el) return;
+  if (!D) { location.hash = '#home'; return; }
+  var B = D.book, list = D.ideas.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(a.t).localeCompare(String(b.t)); });
+  var kinds = ['הכול'].concat(Object.keys(IDEA_K).filter(function (k) { return list.some(function (i) { return i.triggers.some(function (x) { return x.k === k; }); }); }).map(function (k) { return IDEA_K[k]; }));
+  if (list.some(function (i) { return i.in_port; })) kinds.push('בתיק');
+  var sel = list.filter(function (i) { return IDEAS_F === 'הכול' || (IDEAS_F === 'בתיק' ? i.in_port : i.triggers.some(function (x) { return IDEA_K[x.k] === IDEAS_F; })); });
+  el.innerHTML = (B ? '<div class="grid g3" style="margin:12px 0"><div class="panel"><h3>הרעיונות</h3><p style="font-size:1.6rem">' + sgnP(B.ret) + '</p><p class="note">' + N(B.n) + ' רעיונות · ' + N(f2(B.value, 0)) + '$ מתוך ' + N(f2(B.invested, 0)) + '$</p></div>' +
+      '<div class="panel"><h3>S&amp;P 500 באותם ימים</h3><p style="font-size:1.6rem">' + sgnP(B.spx_ret) + '</p><p class="note">' + N(f2(B.spx_value, 0)) + '$</p></div>' +
+      '<div class="panel"><h3>מנצחים את המדד</h3><p style="font-size:1.6rem">' + N(B.beat + ' / ' + B.n) + '</p><p class="note">מאז ' + N(isoD(B.since)) + ' · נכון ל-' + N(isoD(B.asof)) + '</p></div></div>' : '') +
+    '<div class="links" style="margin:12px 0">' + kinds.map(function (k) { return '<a href="#ideas" data-if="' + k + '"' + (k === IDEAS_F ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + k + '</a>'; }).join('') + '</div>' +
+    '<div class="stack">' + sel.map(ideaCard).join('') + '</div>';
+  [].forEach.call(el.querySelectorAll('[data-if]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); IDEAS_F = a.getAttribute('data-if'); renderIdeas(D); }); });
+}
+function vIdeas() {
+  setTimeout(function () { loadIdeas(renderIdeas); }, 0);
+  var D = window.IDEAS;
+  return '<div class="hero"><div class="eyebrow">סוכן הרעיונות' + (D ? ' · עודכן ' + N(isoD(D.generated)) : '') + '</div><h1>רעיונות השקעה <span class="hl">לבדיקה</span></h1>' +
+    '<p class="lede">מניות שעברו לראשונה את תבנית המגמה של מארק מינרביני, פוזיציות חדשות של משקיעי-על, קניות של מנהלים בשוק הפתוח והעלאות דירוג — כל רעיון נבדק מול הגרף ומול הדוחות ל-SEC, עם מה שישבור אותו.</p>' +
+    '<p class="note">רעיונות לבדיקה בלבד, לא המלצה. תיק היפותטי: 100$ לכל רעיון בסגירה הראשונה אחרי שהופיע, בלי מכירה, מול אותם 100$ ב-S&amp;P 500 באותו יום; בלי עמלות, מסים ודיבידנדים. מקורות: SEC EDGAR, יאהו פייננס.</p></div>' +
+    '<div id="ideas-root"></div>';
+}
 function vPortfolio() {
   var P = window.PFV, out = '';
   if (!P || !P.n) return '<div class="hero"><h1 style="font-size:1.4rem">מבט על התיק</h1></div>';
@@ -2188,6 +2239,7 @@ function route() {
   else if (h === 'companies') html = vCompanies();
   else if (h.indexOf('co-') === 0) html = vCompany(h.slice(3));
   else if (h === 'portfolio') html = vPortfolio();
+  else if (h === 'ideas') html = vIdeas();
   else if (h === 'reports') html = window.REPORTS_HTML(CO, byT, N, toneOf);
   else if (h === 'glossary') html = vGlossary();
   else if (h === 'val-method') html = vValMethod();
