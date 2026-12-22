@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-"
+ },
+ "impact": "אנבידיה, ברודקום, TSMC, מייקרון ו-SK Hynix חשופות להחמרת הרגולציה על יצוא שבבי AI.",
+ "k": 2026122262,
+ "macro": "הקונגרס מזרז צעדי פיקוח על שוק ה-AI, והסיכון הרגולטורי הופך לגורם מרכזי בתמחור מניות השבבים.",
+ "src": "CNBC",
+ "sum": "בית הנבחרים האמריקאי אישר הצעת חוק שמחמירה את בקרות הייצוא של שבבי בינה מלאכותית, ומניית ASML ירדה כ-3%. ההצעות הועברו בעקבות שערוריית אנבידיה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY"
+ ],
+ "title": "מניות ASML צונחות כ-3% לאחר שהבית הנבחרים אישר הצעת חוק להחמרת בקרות הייצוא של AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX3Y2bTB3NE5BZ1FYOXpXRTZZZldSVkZfa1c3QWI1VGQ0bUhENnJNbW8xaTdmTENkSnAwQkRWOEhTS3hIMkxJNnhDeVFXeDd3bzBHQmlibUhjWG1jSWVhTXdHRnB0MkxFbl83VjA4NmdpUl9QZjBYOXBSdlZ2Q2VtN3JkeDM?oc=5",
+ "auto": true
+}

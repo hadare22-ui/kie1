@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה, ברודקום, TSMC, מייקרון, SK Hynix, קוואלקום ומרוול עשויות להיפגע מהגבלות על מכירות לסין.",
+ "k": 2026122261,
+ "macro": "המתיחות הטכנולוגית בין ארה״ב לסין מחריפה, ומשקיעים מתמחרים סיכון רגולטורי גובר בשרשרת אספקת ה-AI.",
+ "src": "Yahoo! Finance Canada",
+ "sum": "ארה״ב אישרה בקרות יצוא חדשות על שבבים לסין, ומניות באסיה נחלשו ברובן. המגבלות מכוונות לחברות השבבים והזיכרון המובילות בתיק.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "מניות באסיה נופלות לאחר אישור בקרות יצוא שבבים לסין בארה״ב",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUm4xSDJ0NXVTajNqbi1zUWRqczV2cGRwbHF4QnptUXI3aWpyTDdVcUhHSFQzc2ZsN3B6Q0pKa1l0ZTBHSUNxXzllVlRJN0twbWY5UXpmVVRIU2tIdTVCUUNsakFLeTRacXJjR2VtSHAtS3lmT0pkVzNuYXdhVzMyOHdR?oc=5",
+ "auto": true
+}
