@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "AVGO": "±"
+ },
+ "impact": "אנבידיה (NVDA) ו-TSMC (TSM) עלולות לאבד נתח משוק סין; אינטל (INTC) וגם AMD מציגות כחוזות מהתפתחות זו.",
+ "k": 2026122254,
+ "macro": "הפיצול הטכנולוגי בין ארה״ב לסין מוביל לבניית שרשראות אספקה מקבילות ולהתחרות מוגברת.",
+ "src": "Reuters",
+ "sum": "לפי הפייננשל טיימס, סין זימנה יצרניות שבבים מקומיות בעקבות האיום שמציבות מגבלות הייצוא האמריקאיות החדשות. במקביל, בלעדי ל-Reuters: אינטל זוכה בהתחייבויות לשבבי AI מסין בזמן שאנבידיה נכשלת.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AVGO"
+ ],
+ "title": "סין מזמנת יצרניות שבבים בעקבות איום מצד מגבלות ייצוא אמריקאיות חדשות",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3U5ajc3YVhURFBoazU2dEpwblFWYjNnMWJpbFNRNzlhY0t4dGdUOVhRc244dVNYa1ZiUjR5NlBTaUtlOERtaFRwTjBWUnctUG51dFhCNHY1dERQWXlEMmRucnVVVlVwX3hPaFBydW1VUmd2VTRQa3JqT0tKUHN4UC1aNTBHckdlbm13aHdLUG5wY3I5YU54V1NGTThlYjlNNWZuUDdIcEpVZDZjdVdHRndTeVRHNWlYemc?oc=5",
+ "auto": true
+}

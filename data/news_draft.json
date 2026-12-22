@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-21T23:39+02:00",
+  "generated": "2026-12-22T08:44+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2680,
+    "input_tokens": 2718,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4114,
+    "output_tokens": 3535,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -27,7 +27,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3624,
+    "output_tokens": 4284,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2765,
+    "input_tokens": 2761,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4339,
+    "output_tokens": 4436,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 691,
+    "input_tokens": 2610,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 483,
+    "output_tokens": 4275,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,78 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22298,
+    "input_tokens": 2549,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2385,
+    "output_tokens": 3422,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2970,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3836,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1742,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2095,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 523,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 21989,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2624,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,19 +148,16 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: Advanced Micro Devices (AMD) מקימה ברית לבינה מלאכותית ארגונ []",
-   "main item duplicate: לפי גולדמן זקס, כל \"50 מיליארד דולר של הוצאות הון ל-AI\" מוסי"
-  ],
-  "rejected": 13,
-  "items_collected": 478,
-  "items": 418,
+  "errors": [],
+  "rejected": 5,
+  "items_collected": 474,
+  "items": 417,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 4,
+   "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
    "PHOE": 0,
@@ -118,73 +179,173 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
-  "pruned": []
+  "main_items": 6,
+  "pruned": [
+   "a2026121152.json",
+   "a2026121168.json",
+   "a2026121171.json",
+   "a2026121153.json",
+   "a2026121156.json",
+   "a2026121175.json",
+   "a2026121164.json",
+   "a2026121176.json",
+   "a2026121174.json",
+   "a2026121155.json",
+   "a2026121157.json",
+   "a2026121177.json",
+   "a2026121172.json",
+   "a2026121158.json",
+   "a2026121159.json",
+   "a2026121178.json",
+   "a2026121170.json",
+   "a2026121163.json",
+   "a2026121162.json",
+   "a2026121161.json",
+   "a2026121173.json",
+   "a2026121160.json",
+   "a2026121151.json",
+   "a2026121179.json",
+   "a2026121166.json",
+   "a2026121167.json",
+   "a2026121154.json",
+   "a2026121169.json",
+   "a2026121165.json",
+   "a2026121150.json"
+  ]
  },
  "main": [
   {
-   "cat": "ביטחון",
-   "d": "21.12.2026",
+   "cat": "שבבים",
+   "d": "22.12.2026",
    "eff": {
-    "MSFT": "±"
+    "AVGO": "+"
    },
-   "impact": "מיקרוסופט (MSFT) — הסיכון התדמיתי והתפעולי של החולשה עשוי להשפיע על אמון לקוחות בשירותי הענן והאבטחה שלה.",
-   "k": 2026122177,
-   "macro": "האיומים הדיגיטליים מתגברים, ומתקפות סייבר הופכות לנושא מרכזי בשיח הציבורי והעסקי.",
-   "src": "גלובס",
-   "sum": "דיווח גלובס מציין כי חולשה קריטית במוצרי מיקרוסופט הובילה לגל עולמי של אירועי סייבר. מניית מיקרוסופט עלתה ב-1.46% ביום המסחר האחרון.",
+   "impact": "ברודקום (AVGO) נשענת ישירות על היקף ההזמנות של שבבי AI מותאמים אישית; גם מניות מוליכים למחצה אחרות בתיק מושפעות ממגמת הביקוש.",
+   "k": 2026122250,
+   "macro": "הביקוש להשקעות בתשתיות AI ממשיך להניע את סקטור המוליכים למחצה בוול סטריט.",
+   "src": "ביזפורטל",
+   "sum": "מורגן סטנלי שומרת על יעד מחיר של 470 דולר למניית ברודקום, בהתבסס על פיתוח שבב ה-AI עבור OpenAI. המניה נסחרה ב-399.79 דולר לאחר עלייה של 2.24% ביום 21.12.",
    "t": [
-    "MSFT"
+    "AVGO"
    ],
-   "title": "חולשה קריטית במיקרוסופט הובילה לגל עולמי של אירועי סייבר",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBuS2RhTV93Y1ZJdmtwTTJPOHNWckpBN3NTOHdwa3lVNktSX0VINGVrNENLdGU0U0R5NTJTQ2VNWG0tZHZOb2JwaFZJVG5STUJWazJ3UmZ5ckNvOTBXdHMyYklxZV9WT3dn?oc=5",
+   "title": "מורגן סטנלי שומרת על יעד של 470 דולר לברודקום בזכות שבב ה-AI של OpenAI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9WUno1Qy1CeDhYOUtLZm1BU3FOQVJNajFUcHNocXR1T0F6a1lQbEh5Ui1mUUE0RmtyS19PbXFpV0t6X3dvbTdWSGVaM1l2NURodko1R3hCazNrNHpCbkRfZVp1ckRZaXo4Q1NZeQ?oc=5",
    "auto": true
   },
   {
-   "cat": "ביטחון",
-   "d": "21.12.2026",
+   "cat": "רגולציה",
+   "d": "22.12.2026",
    "eff": {
-    "MSFT": "±"
+    "NVDA": "-"
    },
-   "impact": "מיקרוסופט (MSFT) — מסר ההזהרה מחזק את הביקוש הפוטנציאלי למוצרי אבטחה וענן, אך גם מדגיש את הסיכון שבפלטפורמות הבינה המלאכותית.",
-   "k": 2026122178,
-   "macro": "הרחבת השימוש בבינה מלאכותית מעלה את רף הסיכון הסייברי בכלל המשק, ומעוררת דיון על עלויות ההגנה.",
-   "src": "Reuters",
-   "sum": "מנכ״ל מיקרוסופט סטיה נדלה הזהיר כי בינה מלאכותית מקלה על ביצוע מתקפות סייבר, וקרא לפתח הגנות זולות יותר. מניית מיקרוסופט עלתה ב-1.46% ביום המסחר האחרון.",
+   "impact": "אנבידיה (NVDA) עלולה להתמודד עם עיכוב או חסימה של עסקה אסטרטגית בתחום קוד פתוח ומודלי AI, מה שעשוי להשפיע על מיצובה בשוק התוכנה.",
+   "k": 2026122251,
+   "macro": "הרגולציה בארה״ב מתהדקת סביב תעשיית ה-AI, בליווי דיוני ייצוא שבבים בקונגרס.",
+   "src": "ביזפורטל",
+   "sum": "ארבעה סנאטורים אמריקאים פנו בדרישה לבלום את רכישת פלטפורמת Hugging Face בידי אנבידיה. אנבידיה נסחרה ב-141.44 דולר ביום 21.12, בשינוי של 0.16%.",
    "t": [
-    "MSFT"
+    "NVDA"
    ],
-   "title": "נדלה ממיקרוסופט מזהיר: בינה מלאכותית מקלה על מתקפות סייבר, וקורא להגנות זולות יותר",
+   "title": "ארבעה סנאטורים דורשים לבלום את רכישת Hugging Face בידי אנבידיה",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1UVDF4QThCSDkzUEJpZmpYY1hnQktxQnlXdVFnNFhKUzlfdTRHMTRIeTlVYmRhdFlhRzc4ZkRQdFFkVTd6MXRtdW5xLXpsRllZQzdnU0N1ZVV4T1l0ZHZUZWZ3?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "22.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "GOOG": "±",
+    "ANT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) עשויה לשאת בעלויות אבטחה גבוהות יותר בשירותי ה-AI שלה; גוגל ואנתרופיק (ANT) מוזכרות גם הן כחלק מאותו דיון.",
+   "k": 2026122252,
+   "macro": "ככל שמודלי AI מתקדמים, נדרשות השקעות גדולות יותר באבטחת מידע בכלל המגזר הטכנולוגי.",
+   "src": "CNBC",
+   "sum": "מנכ״ל מיקרוסופט, סאטיה נאדלה, מזהיר מעלייה בעלויות האבטחה הנדרשות לשימוש ב-AI, בעוד OpenAI מרחיבה את הגישה למודלים שטרם שוחררו לציבור. מניית מיקרוסופט עלתה ב-1.46% ל-458.76 דולר ביום 21.12.",
+   "t": [
+    "MSFT",
+    "GOOG",
+    "ANT"
+   ],
+   "title": "נאדלה ממיקרוסופט מזהיר מעלייה בעלויות אבטחת AI כש-OpenAI מרחיבה גישה למודלים שטרם שוחררו",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVk5EYzc3SzZ5RFZjamVQYV9rT1lQSmtnLWFONkxURlRNQXBlWk5xWV9rUXRtT19oZXdSTVFwakszLVFuZldOdW1CZ0lhS3VBOG41MEloSWZ1THRHVzJlejg5aVFablAxNlRaN2doTGVWOE1ycl9UdXdxMlNFeXI5Q3pCLUVqdk5RaW52ajBFYlltektELUFXa1AwdDV0T3ROV2x0cTFVZGlTdW10MUx3QWNtNmRFSjV5Y2NUVDU0VFM1R0RkUHh2RzNmZkdkNWhsUmxTVU5mdlE?oc=5",
    "auto": true
   },
   {
    "cat": "שבבים",
-   "d": "21.12.2026",
+   "d": "22.12.2026",
    "eff": {
     "NVDA": "-",
     "AVGO": "-",
-    "QCOM": "-",
+    "TSM": "-",
     "MU": "-",
-    "TSM": "-"
+    "SKHY": "-"
    },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), קוואלקום (QCOM), מיקרון (MU), טי-אס-אם-סי (TSM) — הגבלות ייצוא מקטינות את הגישה לשוק הסיני, שהיה חשוב לחברות השבבים.",
-   "k": 2026122179,
-   "macro": "מתיחות הסחר בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה הגלובלית של השבבים.",
-   "src": "Axios",
-   "sum": "בית הנבחרים העביר לנשיא טראמפ חקיקה שמחמירה את הדיכוי במכירות שבבים לסין. אנבידיה נכללת בכותרות הקשורות לנושא בקרות הייצוא.",
+   "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU) ו-SK Hynix (SKHY) נחשפות להגבלות ייצוא שעלולות לצמצם את שוק סין.",
+   "k": 2026122253,
+   "macro": "מלחמת השבבים בין ארה״ב לסין מחריפה, ומשפיעה על שרשרות האספקה הגלובליות של מוליכים למחצה.",
+   "src": "Reuters",
+   "sum": "חוק רחב היקף לבקרת ייצוא שבבים מועבר לבית הנבחרים האמריקאי, לאחר שהסנאט אישר את ההצעה. המחלוקת סביב הביקוש לשבבי AI בסין ממשיכה להתעצם.",
    "t": [
     "NVDA",
     "AVGO",
-    "QCOM",
+    "TSM",
     "MU",
-    "TSM"
+    "SKHY"
    ],
-   "title": "הבית מעביר לנשיא טראמפ את חוק הדיכוי במכירות שבבים לסין",
+   "title": "בית הנבחרים האמריקאי יצביע על חוק רחב היקף לבקרת ייצוא שבבים",
    "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOajhMR3dJMlNhMmVlMVZSWEpzd2NWaUNzZjYtdy04eUdITXNSR1I0OVV5OEVGUk1BRm1IaER5T3NVR09DNmRWUXFuek1yb3RIQUVacnF1VFc5ZFBHaGF3YXZBOHNkWENDTVktWmVaUjR4dV9TUTBBYVcwVjJyYlZUZnR3?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "22.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "±",
+    "AVGO": "±"
+   },
+   "impact": "אנבידיה (NVDA) ו-TSMC (TSM) עלולות לאבד נתח משוק סין; אינטל (INTC) וגם AMD מציגות כחוזות מהתפתחות זו.",
+   "k": 2026122254,
+   "macro": "הפיצול הטכנולוגי בין ארה״ב לסין מוביל לבניית שרשראות אספקה מקבילות ולהתחרות מוגברת.",
+   "src": "Reuters",
+   "sum": "לפי הפייננשל טיימס, סין זימנה יצרניות שבבים מקומיות בעקבות האיום שמציבות מגבלות הייצוא האמריקאיות החדשות. במקביל, בלעדי ל-Reuters: אינטל זוכה בהתחייבויות לשבבי AI מסין בזמן שאנבידיה נכשלת.",
+   "t": [
+    "NVDA",
+    "TSM",
+    "AVGO"
+   ],
+   "title": "סין מזמנת יצרניות שבבים בעקבות איום מצד מגבלות ייצוא אמריקאיות חדשות",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3U5ajc3YVhURFBoazU2dEpwblFWYjNnMWJpbFNRNzlhY0t4dGdUOVhRc244dVNYa1ZiUjR5NlBTaUtlOERtaFRwTjBWUnctUG51dFhCNHY1dERQWXlEMmRucnVVVlVwX3hPaFBydW1VUmd2VTRQa3JqT0tKUHN4UC1aNTBHckdlbm13aHdLUG5wY3I5YU54V1NGTThlYjlNNWZuUDdIcEpVZDZjdVdHRndTeVRHNWlYemc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "22.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "GOOG": "±",
+    "CRWV": "±"
+   },
+   "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בנתח משמעותי מאנתרופיק, ולכן ההשפעה על מניותיהן עשויה להיות עקיפה אך משמעותית.",
+   "k": 2026122255,
+   "macro": "כניסת חברות AI לנאסד״ק 100 מעלה שאלות על תמחור המדד וריכוזיות ההשקעות בשוק.",
+   "src": "Reuters",
+   "sum": "מניית אנתרופיק צפויה ליפול ביום הראשון שלה במדד נאסד״ק 100, כשהתמיכה הצפויה ממדד יוצרת לחץ לבדיקה. במקביל, מניית CoreWeave זינקה לאחר ידיעה על חוזים חדשים, ונותרה ב-54.86 דולר ביום 21.12.",
+   "t": [
+    "AMZN",
+    "GOOG",
+    "CRWV"
+   ],
+   "title": "אנתרופיק צפויה לנפול ביום הראשון במדד נאסד״ק 100 כשהתמיכה המונעת מהמדד תיבחן",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM3RVMEU3NmRmbzdBYmVKQmRHSXp2a0w5dlNvQWc4MG9CNGVEMGZ0Y1JIcWR4dHlEUlp6SGtJZXU3Y1dORU0xQ2hvSDBfYTlMalZDNXNfYzJrM3JRR3JYaG0zczhGMUpWUG1KMVFKUHM3bDgtTGV1T1BoVVZrajd1bFhCNThvOGlKVjhzU2Q0Zm5kSEpOUFlUdk8wSDl0TzdRc3hTc1Z2NHNTbnkwV05fRkthWjRUSW9m?oc=5",
    "auto": true
   }
  ]

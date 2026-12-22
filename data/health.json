@@ -1,42 +1,40 @@
 {
- "generated": "2026-12-21T23:40+02:00",
+ "generated": "2026-12-22T08:47+02:00",
  "ok": false,
  "critical": [
-  "טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (51 ימים>50)",
-  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (51 ימים>50)"
+  "טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (52 ימים>50)",
+  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (52 ימים>50)"
  ],
  "minor": [
   "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
   "10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
   "חדשות ישראל 19.12.2026: רק 8 מתוך 10",
-  "רגולציה: 29 פריטים בלי הסבר בעברית — rss DOJ Antitrust: HTTP Error 403: Forbidden",
-  "רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden",
-  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item rejected: Advanced Micro Devices (AMD) מקימה ברית לבינה מלאכותית ארגונ []; main item duplicate: לפי גולדמן זקס, כל \"50 מיליארד דולר של הוצאות הון ל-AI\" מוסי",
-  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (15), outlook (11)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (160 ימים>120)"
+  "רגולציה — מקורות שנכשלו: news EU Chips Act semiconductor: HTTP Error 429: Too Many Requests; news רשות שוק ההון ביטוח: HTTP Error 429: Too Many Requests; news China rare earth export controls: HTTP Error 429: Too Many Requests",
+  "עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.north-korea.market: [\"הערה על הנתונים עצמם ('לא נמצאו נתוני') — אסור באתר; כתוב רק על השוק\"]",
+  "עמודים שלא עודכנו מעל 8 ימים: ilmarket (16), outlook (12)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (161 ימים>120)"
  ],
  "issues": [
-  "חשוב: טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (51 ימים>50)",
-  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (51 ימים>50)",
+  "חשוב: טריות data/israel_macro.json [המקור לא פרסם]: items.unemp.asof 2026-10-31 (52 ימים>50)",
+  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (52 ימים>50)",
   "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
   "משני: 10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
   "משני: 10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
   "משני: חדשות ישראל 19.12.2026: רק 8 מתוך 10",
-  "משני: רגולציה: 29 פריטים בלי הסבר בעברית — rss DOJ Antitrust: HTTP Error 403: Forbidden",
-  "משני: רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden",
-  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item rejected: Advanced Micro Devices (AMD) מקימה ברית לבינה מלאכותית ארגונ []; main item duplicate: לפי גולדמן זקס, כל \"50 מיליארד דולר של הוצאות הון ל-AI\" מוסי",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (15), outlook (11)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (160 ימים>120)"
+  "משני: רגולציה — מקורות שנכשלו: news EU Chips Act semiconductor: HTTP Error 429: Too Many Requests; news רשות שוק ההון ביטוח: HTTP Error 429: Too Many Requests; news China rare earth export controls: HTTP Error 429: Too Many Requests",
+  "משני: עמודי רקע — טקסט שנפסל, נשאר הקודם: regions.asia.north-korea.market: [\"הערה על הנתונים עצמם ('לא נמצאו נתוני') — אסור באתר; כתוב רק על השוק\"]",
+  "משני: עמודים שלא עודכנו מעל 8 ימים: ilmarket (16), outlook (12)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (161 ימים>120)"
  ],
  "info": {
   "age_h_stocks": 0.2,
   "age_h_indices": 0.2,
   "age_h_fx": 0.2,
   "age_h_rates": 0.2,
-  "age_h_research": 0.1,
-  "age_h_company_news": 0.0,
-  "age_h_hotnews": 1.3,
+  "age_h_research": 0.2,
+  "age_h_company_news": 0.1,
+  "age_h_hotnews": 10.4,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
@@ -62,20 +60,19 @@
   },
   "news_pending": 2,
   "news_pending_old": 1,
-  "news_items": 418,
-  "news_main": 3,
-  "news_rejected": 13,
+  "news_items": 417,
+  "news_main": 6,
+  "news_rejected": 5,
   "brief_source": "model",
-  "content_bonds_days": 0,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
-  "content_events_days": 0,
-  "content_houses_days": 1,
-  "content_ilmarket_days": 15,
-  "content_macro_days": 3,
-  "content_outlook_days": 11,
-  "content_regions_days": 3,
-  "content_reports_days": 4,
-  "content_scen_days": 1,
+  "content_houses_days": 2,
+  "content_ilmarket_days": 16,
+  "content_macro_days": 4,
+  "content_outlook_days": 12,
+  "content_regions_days": 4,
+  "content_reports_days": 5,
+  "content_scen_days": 2,
   "content_sectors_days": 0
  },
  "freshness": {
@@ -93,7 +90,7 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 51,
+    "age_days": 52,
     "max_days": 50
    },
    {
@@ -103,7 +100,7 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 51,
+    "age_days": 52,
     "max_days": 50
    },
    {
@@ -113,7 +110,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 160,
+    "age_days": 161,
     "max_days": 120
    }
   ],
