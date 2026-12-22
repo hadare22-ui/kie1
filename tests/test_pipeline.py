@@ -4050,3 +4050,21 @@ class VerifyCatalystsGate(unittest.TestCase):
         gen = dt.datetime(2026, 12, 22, 6, 40, tzinfo=dt.timezone.utc)
         note = dt.datetime(2026, 11, 22, tzinfo=dt.timezone.utc)
         self.assertLess(note, gen - dt.timedelta(days=30))
+
+
+# ---------- ניתוח מעמיק של החדשות (22.12) ----------
+def test_news_deep_pipeline_with_fake_model(tmp_path, monkeypatch):
+    nd = load_module("news_deep")
+    page = "<html><script type='application/ld+json'>" + json.dumps({"@type": "NewsArticle", "articleBody": "Nvidia said data center revenue rose 66% to $51.2 billion. " * 20}) + "</script></html>"
+    assert "66%" in nd.article_text(page) and len(nd.article_text(page)) >= nd.MIN_BODY
+    port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA"}, "MSFT": {"he": "מיקרוסופט", "name": "Microsoft"}}
+    good = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "summary": "אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 2,
+            "behind": "הביקוש לשבבי בינה מלאכותית ממשיך.", "impacts": [{"t": "NVDA", "dir": "+", "str": 3, "why": "צמיחה מהירה בתחום המרכזי."}], "portfolio": "חשיפה גבוהה לבינה מלאכותית."}
+    src = "Nvidia said data center revenue rose 66% to $51.2 billion."
+    assert nd.check(good, port, src) == []
+    bad = dict(good, summary=good["summary"] + " המניה תעלה ב-40%.")
+    assert any("מספרים" in e for e in nd.check(bad, port, src))
+    assert any("המלצה" in e for e in nd.check(dict(good, portfolio="כדאי לקנות את המניה."), port, src))
+    assert any("בתיק" in e for e in nd.check(dict(good, impacts=[{"t": "AAPL", "dir": "+", "str": 1, "why": "x"}]), port, src))
+    net = nd.net_by_ticker([good, {"impacts": [{"t": "NVDA", "dir": "-", "str": 1, "why": "y"}, {"t": "MSFT", "dir": "+", "str": 2, "why": "z"}]}])
+    assert net["NVDA"] == {"net": 2, "n": 2} and net["MSFT"]["net"] == 2
