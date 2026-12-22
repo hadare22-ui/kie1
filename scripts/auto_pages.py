@@ -276,6 +276,14 @@ def clean(o):
 META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", re.I)
 
 
+def clean_html(text):
+    """22.12.2026: פסקה שכולה כותרת ("<p><b>התמונה האזורית.</b></p>") כפלה את כותרת הסעיף באתר; "ווול סטריט" — אות משולשת."""
+    text = re.sub(r"^\s*<p>\s*<b>[^<]{2,40}</b>\s*</p>\s*", "", text)
+    text = re.sub(r"^(\s*<p>)\s*<b>(?!השקלול כעת)[^<]{2,40}[.:]</b>\s*", r"\1", text)  # תווית בפתיחה ("התמונה האזורית.") — כבר כותרת הסעיף
+    text = re.sub(r"([\u05d0-\u05ea])\1{2,}", r"\1\1", text)
+    return text
+
+
 def sentence_extra(plain):
     """בדיקות שחלות על כל משפט בנפרד (משמשות גם להצלת טקסט שנפסל)."""
     errs = []
@@ -314,7 +322,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
               "האתר מוצג לציבור: אסור להזכיר את 'הנתונים', 'העובדות', מה חסר או מה לא נמסר — אם אין נתון, פשוט אל תכתוב עליו. "
-              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). שמות מדדים ומדינות בלי ה' הידיעה ('טאייקס', 'סין' — לא 'הטאיוואן', 'הסין'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
               "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
               "שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אם us_market_open_now הוא true, המסחר בוול סטריט עדיין פתוח — כתוב 'במסחר', לא 'נסגר'. "
               f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n" + market_session.SESSION_PROMPT +
@@ -332,6 +340,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
         text = garble.scrub_text(text, f"pages.{name}")
         text = fix_signs_obj(text)
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
+        text = clean_html(text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
         # פסקאות על שווקים באסיה ובאירופה אינן על המסחר בארה״ב — בודק הסשן האמריקאי לא חל עליהן
@@ -349,7 +358,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
                 res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
                 text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
                 text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text).strip()
-                text = fix_signs_obj(garble.scrub_text(text, f"pages.{name}"))
+                text = clean_html(fix_signs_obj(garble.scrub_text(text, f"pages.{name}")))
                 if text and not text.startswith("<p>"):
                     text = "<p>" + text + "</p>"
             except Exception as e:  # noqa: BLE001

@@ -525,6 +525,24 @@ def fix_signs_obj(o):
     return o
 
 
+EN_UP = re.compile(r"\b(rose|rises|rising|up|gain(?:s|ed)?|jump(?:s|ed)?|climb(?:s|ed)?|surge(?:s|d)?|soar(?:s|ed)?|rall(?:y|ied)|higher|increase[sd]?|grew|grow(?:s|th)?)\b", re.I)
+EN_DOWN = re.compile(r"\b(fell|falls?|falling|down|drop(?:s|ped)?|declin(?:e|es|ed)|slid(?:es)?|slump(?:s|ed)?|plunge[sd]?|tumble[sd]?|sank|sinks?|lower|decrease[sd]?|cut)\b", re.I)
+
+
+def _text_dirs(facts_json, num):
+    """כיוונים שבהם המספר מופיע בטקסט חופשי של המקורות (כותרות/התראות: "Micron fell 6.0%", "ירדה 6.0%").
+    22.12.2026: "ירד 6.0%" שצוטט מכותרת נפסל כי מניה אחרת עלתה 6.0% באותו יום."""
+    out = set()
+    for m in re.finditer(r"(?<![\d.])" + re.escape(num) + r"\s?%", facts_json):
+        ctx = facts_json[max(0, m.start() - 40):m.start()]
+        ctx = re.split(r'[".\]\[{}]', ctx)[-1]  # רק בתוך אותה מחרוזת/משפט
+        hu = [ctx.rfind(w) for w in UP.findall(ctx)] + [x.start() for x in EN_UP.finditer(ctx)]
+        hd = [ctx.rfind(w) for w in DOWN.findall(ctx)] + [x.start() for x in EN_DOWN.finditer(ctx)]
+        if hu or hd:
+            out.add("+" if max(hu, default=-1) > max(hd, default=-1) else "-")
+    return out
+
+
 def direction_errors(text, facts_json):
     """מספר שינוי (%) שבנתונים רק חיובי (או רק שלילי), ובטקסט ליד פועל בכיוון ההפוך — שגיאה.
     "ירד ל-3.1%" (רמה) לא נבדק; רק "ירד 0.81%" / "ירד ב-0.81%"."""
@@ -554,7 +572,7 @@ def direction_errors(text, facts_json):
         last_up = max((ctx.rfind(w) for w in up), default=-1)
         last_dn = max((ctx.rfind(w) for w in down), default=-1)
         said = "+" if last_up > last_dn else "-"
-        if said not in sg:
+        if said not in sg and said not in _text_dirs(facts_json, m.group(1)):
             errs.append(f"כיוון שגוי: '{ctx.strip()[-15:]} {m.group(0)}' — בנתונים {'עלייה' if '+' in sg else 'ירידה'}")
     return errs
 
