@@ -1,19 +1,21 @@
 {
- "cat": "ענן",
+ "cat": "זיכרון",
  "d": "22.12.2026",
  "eff": {
-  "MSFT": "+"
+  "MU": "+",
+  "SKHY": "±"
  },
- "impact": "מיקרוסופט (MSFT) נהנית מביקוש חזק לשירותי ענן ו-AI, והתוצאות מחזקות את הטענה שההשקעות בתחום מניבות.",
+ "impact": "מיקרון (MU) נהנית מביקוש חזק ל-HBM בזכות בינה מלאכותית, בעוד SK Hynix (SKHY) מתחרה בשוק זה.",
  "k": 2026122290,
- "macro": "ביג טק ממשיכה להגדיל הוצאות על AI, ושוק המניות בוחן אם ההשקעות הללו יתורגמו לרווחיות.",
- "src": "Yahoo Finance Singapore",
- "sum": "מיקרוסופט דיווחה על תוצאות טובות מהצפוי בזכות האצה בעסקי הענן Azure. המניה נסחרה ב-458.76 דולר וזינקה 1.46% ביום המסחר האחרון.",
+ "macro": "הביקוש לזיכרון מתקדם נשאר חזק, אך הרגולציה והמחירים הגבוהים מעוררים שאלות לגבי קצב הצמיחה.",
+ "src": "TIKR.com",
+ "sum": "מנכ״ל מיקרון מסר שהחברה נמכרה במלואה עבור זיכרון HBM לשנת 2027. מניית מיקרון נסחרת ב-800 דולר ומציגה ירידה קלה של 0.79% ביום האחרון.",
  "t": [
-  "MSFT"
+  "MU",
+  "SKHY"
  ],
- "title": "מיקרוסופט הניבה תוצאות טובות מהצפוי בזכות עסקי ענן Azure המואצים",
+ "title": "מיקרון: נמכר לחלוטין עבור HBM לשנה הקלנדרית 2027",
  "tone": "pos",
- "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbEpsRU13ejhQZm5mMU9ma1RWdTBuQ1YyTnE3WnRvcWFhUW9pM2lncVREYk9tRHFWWUtrSTMzVFNlaFp6bFh4RDlFYlNMeEVMeGtESW5jWGowbUgyYkxVQXBpOUhRVjlraU1ESWVUWEdVazR0b0lxYWotejdoRUh1emEtbVJXV0ZPSlVfZjZQQUcxN1BOM2dNNjZGOUFYb2lFYUE?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaXlmaUlCR3FVbDhDMk03Y041Zm5Uek4tT2d1T1UtbmdHSGpLQVczQXF4V1gtSEd0RkVDbHBuTEs0YXdqcDZFb0tGYkJXVk5oV3BPelZVNDZVYnNoNWg3dVhIZUItTFZYUVdLMGdEQi1JRmJBT0U1bk1pLS1lazF0ZkRraVJuTGpWZE9YSEZLZmpCN0lTZXhLZXhRTEJYMUV6R3Bady1TOXBDb1ZLbFpwYTdnWFZxNDdMSlhyYVR5c0VMUQ?oc=5",
  "auto": true
 }
