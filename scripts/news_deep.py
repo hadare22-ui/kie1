@@ -30,7 +30,9 @@ MIN_BODY = 600           # תווים — פחות מזה: הכתבה לא נק�
 MAX_BODY = 12000
 TZ = dt.timezone(dt.timedelta(hours=2))
 ADVICE = re.compile(r"\b(?:כדאי|מומלץ|מומלצת)\s+(?:לקנות|למכור|להחזיק)|\bקנו\b|\bמכרו\b|יעד המחיר שלנו|אנו ממליצים", re.I)
-META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|בנתונים שבידי|אין בידי|לפי הנתונים ש|העובדות שקיבלתי|\bnull\b|\bfacts\b|הכתבה לא|אין בכתבה מידע", re.I)
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|בנתונים שבידי|אין בידי|לפי הנתונים ש|העובדות שקיבלתי|\bnull\b|\bfacts\b|הכתבה לא|אין בכתבה מידע|"
+                  r"כותרת משנה|מבוסס(?:ת)? על (?:ה)?כותרת|כותרת בלבד|אין בה פירוט|אין בה מידע|לא מפורט בכתבה|המסומנ|מסומנ(?:ת|ים|ות)? כ|"
+                  r"מחיר(?:ה|ו)? הסגור|נתוני המחירים|בקלט|ברשימת התיק|נתוני התיק", re.I)  # 22.12: הערות על החומר שהמודל קיבל — אסור באתר
 
 
 def load(p, default=None):
@@ -134,6 +136,7 @@ PROMPT = """אתה אנליסט מניות שכותב בעברית לאתר מח
   dir: "+" חיובי, "-" שלילי, "±" לא ברור; str: 1 שולי, 2 בינוני, 3 מהותי; why: משפט אחד שמסביר את המנגנון.
 - "portfolio": משפט אחד או שניים — מה הידיעה אומרת לתיק כולו (ריכוזיות, חשיפה משותפת).
 - בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב).
+- האתר ציבורי: אל תכתוב על החומר שקיבלת — לא "הכתבה מבוססת על כותרת", לא מה חסר בה, לא "מסומנת", לא "נתוני המחירים" או "מחירה הסגור". כתוב רק על העניין עצמו.
 החזר JSON בלבד: {{"title_he": "...", "summary": "4–6 משפטים: מה דווח", "behind": "2–4 משפטים", "impacts": [{{"t": "NVDA", "dir": "+", "str": 2, "why": "..."}}], "portfolio": "..."}}
 
 <portfolio>
@@ -228,6 +231,9 @@ def analyze(c, body, basis, port, prices, key, model, log):
             errs = check(o, port, sources_text)
         if not errs:
             return o
+        if errs == ["אין השפעה על אף מניה"] and attempt:  # 22.12: ידיעה שלא נוגעת לתיק (Askul היפנית) — מדלגים, לא פסילה
+            log["skipped"].append(f"not portfolio: {it.get('title', '')[:70]}")
+            return None
         prompt += "\n\nהניתוח הקודם נפסל: " + "; ".join(errs[:5]) + ". כתוב מחדש לפי הכללים."
     # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): תיקון הטיוטה האחרונה, ואז ניסיון אחד במודל חזק יותר
     fixed = repair(o, port, sources_text)
@@ -284,6 +290,18 @@ def day_summary(day_items, key, model, log):
     return s, net
 
 
+def scrub_meta(v):
+    """מחיקת משפטים שמעירים על החומר שהמודל קיבל (22.12) בניתוח שמור."""
+    import salvage
+    v = dict(v)
+    for f in ("summary", "behind", "portfolio"):
+        if v.get(f):
+            v[f] = salvage.drop_bad_sentences(v[f], None, None, None, _extra)[0]
+    v["impacts"] = [dict(x, why=salvage.drop_bad_sentences(x.get("why", ""), None, None, None, _extra)[0] or x.get("why", ""))
+                    for x in v.get("impacts", [])]
+    return v
+
+
 def main(fetch=None):
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
@@ -296,7 +314,8 @@ def main(fetch=None):
     items, days = dict(old.get("items") or {}), dict(old.get("days") or {})
     lim = (now - dt.timedelta(days=KEEP_DAYS)).date()
     keep_day = lambda d: dt.datetime.strptime(d, "%d.%m.%Y").date() >= lim  # noqa: E731
-    items = {k: v for k, v in items.items() if keep_day(v.get("day", today))}
+    items = {k: v for k, v in items.items() if keep_day(v.get("day", today)) and v.get("basis", "article") == "article"}
+    items = {k: scrub_meta(v) for k, v in items.items()}  # כללים חדשים חלים גם על ניתוחים שכבר פורסמו
     days = {d: v for d, v in days.items() if keep_day(d)}
     port = portfolio()
     stocks = load("data/stocks.json").get("tickers", {})
@@ -316,6 +335,9 @@ def main(fetch=None):
             body, basis = fetch_body(c["item"]["link"], fetch)
             if basis == "paywall":
                 log["skipped"].append(f"paywall: {c['item']['link']}")
+                continue
+            if basis != "article":  # 22.12: בלי גוף הכתבה הניתוח היה ניחוש על כותרת — לא מנתחים (ולא נחשב כפסילה)
+                log["skipped"].append(f"no body: {c['item']['link']}")
                 continue
             o = analyze(c, body, basis, port, prices, key, model, log)
             if not o:
