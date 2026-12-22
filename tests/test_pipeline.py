@@ -4157,3 +4157,17 @@ def test_ask_blocked_when_budget_over(monkeypatch):
         assert False
     except B.CreditExhausted:
         pass
+
+
+def test_news_explanation_reused_for_same_story(monkeypatch):
+    """22.12: אותה ידיעה בקישור חדש (Google News → ישיר) לא מוסברת שוב — ההסבר הקיים עובר בדיקה ומשמש."""
+    cn = load_module("collect_news")
+    monkeypatch.setattr(cn, "portfolio_info", lambda: {"NVDA": "אנבידיה"})
+    prev = {"title": "Nvidia shares rise 3% after new AI chip deal", "link": "https://news.google.com/x", "level": "עיקרי",
+            "title_he": "מניית אנבידיה עולה 3% אחרי עסקת שבבים", "what": "אנבידיה עלתה 3% אחרי שהודיעה על עסקת שבבי בינה מלאכותית חדשה.",
+            "why": "העסקה מחזקת את הביקוש לשבבים של החברה ואת מעמדה בשוק.", "tickers": [{"t": "NVDA", "how": "החברה עצמה."}], "xv": cn.XV}
+    it = {"title": "Nvidia shares rise 3% after new AI chip deal", "link": "https://finance.yahoo.com/a", "ctx": {"alts": [], "descs": []}}
+    got = cn.reuse_explained(it, [prev])
+    assert got and got["what"] == prev["what"]
+    other = {"title": "Micron falls 6% on weak PC demand outlook", "link": "https://x.com/b", "ctx": {"alts": [], "descs": []}}
+    assert cn.reuse_explained(other, [prev]) is None

@@ -532,6 +532,32 @@ def model_turn():
     return news_model_allowed()
 
 
+def _tnorm(t):
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\u0590-\u05ff%. ]", " ", str(t or "").lower())).strip()
+
+
+def reuse_explained(it, prevs, thr=0.9):
+    """הסבר של ידיעה זהה שכבר הוסברה (כותרת כמעט זהה) — עובר שוב את כל הבדיקות מול המקורות של הידיעה הזו לפני שימוש."""
+    import difflib
+    t = _tnorm(it.get("title"))
+    if len(t) < 20:
+        return None
+    port = None
+    for p in prevs:
+        if not p.get("level") or not p.get("what"):
+            continue
+        if difflib.SequenceMatcher(None, t, _tnorm(p.get("title"))).ratio() < thr:
+            continue
+        try:
+            port = port if port is not None else portfolio_info()
+            errs, val = check_explained({k: p.get(k) for k in ("title_he", "what", "why", "tickers", "level")}, it, port, utcnow())
+        except Exception:  # noqa: BLE001
+            continue
+        if not errs:
+            return dict(p, **{f: val[f] for f in EXPLAIN_FIELDS if f in val})
+    return None
+
+
 def explain_news(items, keep):
     """לכל ידיעה: כותרת בעברית, מה דווח, מה ההשלכות, אילו מניות בתיק מושפעות, ורמת חשיבות (עיקרי / משני / כללי).
     רק מהכותרות והתקצירים של כל האתרים שדיווחו — בלי פרטים שלא בהם. כל ידיעה מוסברת פעם אחת (נשמר מהקובץ הקיים).
@@ -545,6 +571,11 @@ def explain_news(items, keep):
         for f in EXPLAIN_FIELDS:  # הסבר מגרסה ישנה — לא מוצג עד שיוסבר מחדש
             if not prev.get(it["link"]):
                 it.pop(f, None)
+        if it["link"] not in prev:  # 22.12: אותה ידיעה בקישור אחר (Google News → קישור ישיר, או מקור נוסף) — לא מסבירים שוב
+            twin = reuse_explained(it, prev.values())
+            if twin:
+                prev[it["link"]] = twin
+                log["reused"] = log.get("reused", 0) + 1
         if it["link"] in prev:
             for f in EXPLAIN_FIELDS + ("xt",):
                 if prev[it["link"]].get(f) is not None:
