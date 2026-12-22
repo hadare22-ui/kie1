@@ -921,7 +921,20 @@ def main(out="data/hotnews.json", *flags):
     dkeys = {d.strftime("%d.%m.%Y") for d in days}
     hidden = [h for h in ((old.get("hidden") or []) if keep else []) if h.get("date") in dkeys and h["item"]["link"] not in {x["item"]["link"] for x in new_hidden}] + new_hidden
     live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]} | {h["item"]["link"] for h in hidden}
-    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog,
+    # 22.12: מאגר קישורים ישירים (לא Google News) מהימים האחרונים — ל"ניתוח המעמיק", שצריך לקרוא את הכתבה עצמה.
+    # רוב 10 החמות הן הפניות Google News שאי אפשר לפתוח; הניתוח לוקח קודם מהחמות ואז מכאן (רק כתבות שמזכירות מניה מהתיק).
+    dpool = []
+    if MARKET != "il":
+        seen_l = set()
+        for d in fetch_days:
+            for i in by_day[d]:
+                l = i.get("link", "")
+                if not is_direct(l) or l in seen_l or i.get("pay") or not allowed(i.get("src", ""), l):
+                    continue
+                seen_l.add(l)
+                dpool.append({"title": i["title"], "link": l, "src": i["src"], "date": i["t"].strftime("%d.%m.%Y"), "time": i["t"].strftime("%H:%M")})
+        dpool = sorted(dpool, key=lambda x: (x["date"][6:] + x["date"][3:5] + x["date"][:2], x["time"]), reverse=True)[:80]
+    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog, **({"direct_pool": dpool} if dpool else {}),
               "paycache": {k: v for k, v in paycache.items() if k in live},  # לפי כתובת — כל כתובת נבדקת פעם אחת
               "linkcache": {k: v for k, v in ck.cache.items() if k in live}, "hidden": hidden,  # hidden: ידיעות שהוסתרו (קישור מת/הפניה שלא נפתרה) — הרשומה נשמרת
               "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d], **({"digest": dg[d][0], "dsig": dg[d][1]} if d in dg else {}),

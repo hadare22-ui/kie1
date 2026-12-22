@@ -121,7 +121,19 @@ def candidates(hot, port, done, today):
             m = mentions(it, port)  # ידיעה בלי מניה מוזכרת (מאקרו, ריבית, תעשייה) — נכנסת אחרי אלה שמזכירות מניה מהתיק
             out.append({"day": day["date"], "rank": i, "item": it, "tickers": m})
     out.sort(key=lambda c: (c["day"] != today, not c["tickers"], c["rank"]))
-    return out
+    # אחרי החמות: כתבות ישירות מהפידים (יאהו לכל מניות התיק, CNBC, אינווסטינג) שמזכירות מניה מהתיק — מהיום ומאתמול
+    days = [d.get("date") for d in (hot.get("days") or [])[:2]]
+    seen = {c["item"]["link"] for c in out}
+    extra = []
+    for i, it in enumerate(hot.get("direct_pool") or []):
+        link = it.get("link", "")
+        if it.get("date") not in days or link in seen or hid(link) in done or not cn.allowed(it.get("src", ""), link):
+            continue
+        m = mentions(it, port)
+        if m:
+            extra.append({"day": it["date"], "rank": 100 + i, "item": it, "tickers": m})
+    extra.sort(key=lambda c: (c["day"] != today, c["rank"]))
+    return out + extra
 
 
 # ---------------------------------------------------------------- מודל

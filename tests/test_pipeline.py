@@ -4171,3 +4171,14 @@ def test_news_explanation_reused_for_same_story(monkeypatch):
     assert got and got["what"] == prev["what"]
     other = {"title": "Micron falls 6% on weak PC demand outlook", "link": "https://x.com/b", "ctx": {"alts": [], "descs": []}}
     assert cn.reuse_explained(other, [prev]) is None
+
+
+def test_news_deep_candidates_include_direct_pool():
+    """22.12: רוב 10 החמות הן הפניות Google News — הניתוח המעמיק לוקח גם כתבות ישירות מהפידים שמזכירות מניה מהתיק."""
+    nd = load_module("news_deep")
+    port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA Corp"}}
+    hot = {"days": [{"date": "22.12.2026", "items": [{"title": "Nvidia falls", "link": "https://news.google.com/rss/articles/x", "src": "Reuters"}]}],
+           "direct_pool": [{"title": "Why Nvidia stock dropped today", "link": "https://www.fool.com/investing/2026/12/22/why-nvidia/", "src": "The Motley Fool", "date": "22.12.2026", "time": "18:00"},
+                           {"title": "Costco earnings preview", "link": "https://www.fool.com/investing/2026/12/22/costco/", "src": "The Motley Fool", "date": "22.12.2026", "time": "17:00"}]}
+    c = nd.candidates(hot, port, set(), "22.12.2026")
+    assert [x["item"]["link"] for x in c] == ["https://www.fool.com/investing/2026/12/22/why-nvidia/"] and c[0]["tickers"] == ["NVDA"]
