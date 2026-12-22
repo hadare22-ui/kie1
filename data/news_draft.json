@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-22T19:58+02:00",
+  "generated": "2026-12-22T20:22+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3098,
+    "input_tokens": 2913,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4199,
+    "output_tokens": 4073,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2894,
+    "input_tokens": 1976,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4296,
+    "output_tokens": 2704,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,78 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2862,
+    "input_tokens": 24325,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4131,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3227,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4772,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1025,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1128,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 540,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 152,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 24693,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2546,
+    "output_tokens": 2591,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -117,11 +53,13 @@
    }
   ],
   "errors": [
-   "main item duplicate: מדוע מניית CoreWeave יורדת היום? אזהרה מפשיטת רגל"
+   "main item duplicate: המדינה חתמה על עסקת ענק עם נביוס: תרכוש ממנה כוח מחשוב ל־AI ",
+   "main item duplicate: מדוע מניית CoreWeave יורדת היום? לפי Investing.com",
+   "main item duplicate: מיקרון: הביקוש הקרוב לזיכרון NAND נפגע יותר מ-DRAM; מניית סנ"
   ],
   "rejected": 0,
-  "items_collected": 482,
-  "items": 423,
+  "items_collected": 481,
+  "items": 421,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -142,94 +80,34 @@
    "NWMD": 3
   },
   "links": {
-   "checked": 0,
+   "checked": 1,
    "dead": 0,
-   "replaced": 0,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "22.12.2026",
    "eff": {
-    "NBIS": "+",
-    "NVDA": "+"
+    "NVDA": "±"
    },
-   "impact": "נביוס (NBIS) מושפעת ישירות מהעסקה, אך המניה נסחרה בירידה ביום שקדם לפרסום.",
-   "k": 2026122285,
-   "macro": "ממשלות מתחילות לרכוש תשתיות מחשוב AI, מגמה שמחזקת את הביקוש לשירותי ענן ייעודיים.",
-   "src": "Investing.com",
-   "sum": "המדינה חתמה עם נביוס על עסקה בהיקף של 2.6 מיליארד שקל, לפיה תרכוש ממנה כוח מחשוב לבינה מלאכותית. מניית נביוס ירדה ב-6.40% ביום המסחר האחרון.",
+   "impact": "אנבידיה נמצאת במרכז הסערה הרגולטורית סביב בקרות הייצוא לסין, וההתנצלות מתייחסת לתגובה החברה למצב.",
+   "k": 2026122288,
+   "macro": "הוויכוח על בקרות ייצוא שבבי AI ממשיך להשפיע על מגזר השבבים כולו ועל הציפיות לביקוש בשנה הבאה.",
+   "src": "Yahoo Finance",
+   "sum": "ג׳נסן הואנג פרסם מסר לסיום השנה לעובדי אנבידיה, בו התנצל שוב ואמר שהוא ״all in״ על החברה. המניה נסגרה ב-141.44 דולר, בשינוי יומי של +0.16%.",
    "t": [
-    "NBIS",
     "NVDA"
    ],
-   "title": "המדינה חתמה על עסקת ענק עם נביוס לרכישת כוח מחשוב AI",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pQnpIMmltV1pfNFlXLU02eklXTEVTVjJab2Y0WlFrbThPclVrc0EwZEI2OGRqSFdOLXAxaTFrZk5SbktPVnVuTFVXVkJVOXhGMnFhX2RKNjVfaEMzdlFVRHRRVGtDMjlUakdaYWJB?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
-   },
-   "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU), SK Hynix (SKHY), קוואלקום (QCOM) ומרוול (MRVL) חשופות להחמרת הבקרות ולתגובה סינית.",
-   "k": 2026122286,
-   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה להשפיע על מגזר השבבים ועל ציפיות השוק לביקוש ל-AI.",
-   "src": "CNBC",
-   "sum": "הסנאט האמריקאי אישר הגבלות ייצוא לשבבי AI לסין וההצעה הועברה לבית הנבחרים. פרשנות בדעה מציינת כי סעיף מסוים עלול לעורר תגמול סיני.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
-   ],
-   "title": "הצעת חוק בקרות הייצוא על שבבי AI צפויה להביא לתגובה סינית",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zaHZrYk04MkttY0Q5LVZlcWJrSHhDcTliZUFVVmhndjRjVkpvTGFIcHBKZ2ZnQXdJRU5rSmIyb2Z3UlpxTkpSSEx2TmZlQVZaWFEtVjlnQVZxUHRqbVNSbkpfVGt2YWd2OGhPZjRsaHPSAXZBVV95cUxPa0dVcFljR1RXc3B0UTAzeUxZTGNta2h5N19JQzMySlV1MGx2UkdHaTRYUlJTN1dZYzNUNW9vSzZMX2NjaFc0Slk1VUY2UFlGb1poVU5ydzZGdnZYREJfaTJSdmE4R1lWRng3clRTcE1paDhKeEhR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "אנבידיה (NVDA) היא המושפעת העיקרית, וירידתה משפיעה גם על ברודקום (AVGO), TSMC (TSM), CoreWeave (CRWV) ונביוס (NBIS).",
-   "k": 2026122287,
-   "macro": "שילוב של לחצי רגולציה ודירוג אשראי מחמיר מעלה את רמת הסיכון בסקטור השבבים והתשתיות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה המשיכה להיחלש לאחר שחברת S&P הורידה את דירוג האשראי של החברה, בזמן שהצעת חוק הייצוא הועברה לחתימת טראמפ. אנבידיה נסחרה ב-141.44 דולר עם שינוי יומי של 0.16%.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "מניית אנבידיה צונחת ומובילה את מגזר השבבים כלפי מטה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOTgtWWhBWnRXRFJscFJpTUFfNzF6NW5NcGppaUt6LWxPaEVBcS1ZWUFjUlNvczE1Sm5VZFhSblcxWmNTd3kwTU5mUWhsLWxMMG1OVFE1ejdFcnpNMHZpVHNXV3E2ZjRjZzk5N3hDNVpWMmZzUFJOSVVORGZkaVZqdEpXcjlFc0xianFuY2sxMEtmcWxaWU80SE9MSzNBYWl6b05HSlpFSUI2YXVsRVZEMGJGaU5RWk8xaFJRWmpB?oc=5",
+   "title": "מנכ״ל אנבידיה ג׳נסן הואנג מתנצל שוב, ואומר שהוא ״all in״ במסר לסיום השנה לעובדים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRlA5XzZscDM4eGIxa1lRZXBJbWplcTdLVWh6QTQwS3AtdEJSNV9iZE1CTnpxajM1clNuTGJJRnUxMFJ6NmNrdlBfSTFrRjZlYWJNTzVzVTdtdmxqeEdxWVNPSGd1OWw1QUtYdzNkejJhM2JNX2NmZUVxN2RLeFRIWGhDUFBtZnNtQVJpVTNQVXl5MWhXcVUyYTUtNUNUbUxScFZRcl8zTmtHRV83ZTh0Tm43VndSdXA0bXhTTlZ3LU15Vkg3ZWVneVJMa0lrU2E1NkFNT2o1OFZubXBBQmI2NDloOFlSQQ?oc=5",
    "auto": true
   }
  ]
