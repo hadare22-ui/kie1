@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "NBIS": "+"
+ },
+ "impact": "אנבידיה (NVDA) מרוויחה מהביקוש הממשלתי לשבבי AI; נביוס (NBIS) מושפעת מאותה עסקה לאספקת כוח מחשוב.",
+ "k": 2026122284,
+ "macro": "השקעות ממשלתיות בתשתיות AI הופכות לחלק מתחרות לאומית על יכולות הבינה המלאכותית.",
+ "src": "מעריב",
+ "sum": "ישראל משקיעה 2.59 מיליארד שקל בתשתיות הקשורות לאנבידיה, כשהמהלך מתואר כאבן דרך קריטית. מניית אנבידיה נסחרה ב-141.44 דולר בעלייה קלה של 0.16%.",
+ "t": [
+  "NVDA",
+  "NBIS"
+ ],
+ "title": "ישראל משקיעה 2.59 מיליארד שקל באנבידיה: ״אבן דרך קריטית״",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5nTFpTdVNwZi1ndTBiUktLNHBZYnVVaXZsRHFRU3ZpLUlXWXR5STYxSlN3MnJxeVhHSklkazNWeXltWDVOa0dQTERWNW41bzJONFlSR3ItdDZiNEgtWTNHaFV4Zw?oc=5",
+ "auto": true
+}
