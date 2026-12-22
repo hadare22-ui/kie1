@@ -2744,11 +2744,48 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
       }
     } else if (h === 'news' && !document.getElementById('lv-news')) {
       var nw2 = document.createElement('section'); nw2.id = 'lv-news'; nw2.className = 'lv-wrap'; V.prepend(nw2); clear(); hot(nw2);
+      var dn = document.createElement('section'); dn.id = 'deep-news'; dn.className = 'block'; nw2.after(dn); deepNews(dn, null);
     } else if (h.indexOf('co-') === 0 && !document.getElementById('lv-chart')) {
       var t = h.slice(3).toUpperCase(), el2 = document.createElement('section'); el2.id = 'lv-chart'; el2.className = 'lv-chart';
       var first = V.firstElementChild; if (first && first.nextSibling) V.insertBefore(el2, first.nextSibling); else V.appendChild(el2);
       clear(); stockChart(el2, t); timers.push(setInterval(function () { if (document.body.contains(el2)) stockChart(el2, t); }, 30000));
+      if (!document.getElementById('deep-news')) { var dc = document.createElement('section'); dc.id = 'deep-news'; dc.className = 'block'; V.appendChild(dc); deepNews(dc, t); }
     }
+  }
+  /* ניתוח מעמיק של החדשות (data/news_deep.json, scripts/news_deep.py) — תוספת ל-10 החדשות החמות, לא מחליף אותן */
+  var DEEP = null;
+  function deepNews(el, onlyT) {
+    var go = function (D) {
+      if (!D || !D.items || !document.body.contains(el)) return;
+      var arrow = function (d) { return d === '+' ? '<b class="up">▲</b>' : d === '-' ? '<b class="dn">▼</b>' : '<b>◆</b>'; };
+      var dots = function (n) { return '<span class="note" title="עוצמה">' + '●●●'.slice(0, n) + '○○○'.slice(0, 3 - n) + '</span>'; };
+      var link = function (t) { return '<a class="mono" href="#co-' + esc(t.toLowerCase()) + '">' + esc(t) + '</a>'; };
+      var all = Object.keys(D.items).map(function (k) { return D.items[k]; }).filter(function (x) { return !onlyT || (x.impacts || []).some(function (i) { return i.t === onlyT; }); });
+      if (!all.length) { el.remove(); return; }
+      var byDay = {}; all.forEach(function (x) { (byDay[x.day] = byDay[x.day] || []).push(x); });
+      var dk = Object.keys(byDay).sort(function (a, b) { return vxD(b) - vxD(a); }).slice(0, onlyT ? 10 : 3);
+      var card = function (x) {
+        var imp = (x.impacts || []).filter(function (i) { return !onlyT || i.t === onlyT; });
+        var u = /^https?:\/\//.test(x.link || '') ? esc(x.link) : '#news';
+        return '<div class="panel"><h3><a href="' + u + '" target="_blank" rel="noopener">' + esc(x.title_he || x.title) + '</a></h3>' +
+          '<p class="note">' + esc(x.src || '') + (x.dom ? ' · ' + esc(x.dom) : '') + (x.time ? ' · ' + N(esc(x.time)) : '') + (x.kind === 'opinion' ? ' · טור דעה' : '') + (x.basis !== 'article' ? ' · מבוסס על הכותרת והתקציר' : '') + '</p>' +
+          '<p class="prose"><b>מה דווח.</b> ' + esc(x.summary) + '</p>' + (x.behind ? '<p class="prose"><b>מה עומד מאחורי זה.</b> ' + esc(x.behind) + '</p>' : '') +
+          '<ul class="prose">' + imp.map(function (i) { return '<li>' + link(i.t) + ' ' + arrow(i.dir) + ' ' + dots(i.str) + ' — ' + esc(i.why) + '</li>'; }).join('') + '</ul>' +
+          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') + '</div>';
+      };
+      var h = '<div class="sec-h"><span class="idx">◎</span><h2>' + (onlyT ? 'ניתוח מעמיק של החדשות על ' + esc(onlyT) : 'ניתוח מעמיק: מה עומד מאחורי החדשות') + '</h2></div>' +
+        '<p class="note">ניתוח של הכתבות המלאות מתוך החדשות החמות: מה דווח, מה עומד מאחורי זה, וההשפעה על כל מניה בתיק (▲ חיובית, ▼ שלילית, ◆ לא ברורה; ●●● עוצמה). הערכה אנליטית — אינה המלצה.</p>';
+      dk.forEach(function (d) {
+        var S = (D.days || {})[d] || {}, net = S.net || {};
+        h += '<h3 class="dayh" style="margin:18px 0 8px">' + N(esc(d)) + '</h3>';
+        if (!onlyT && (S.summary || Object.keys(net).length)) h += '<div class="panel"><h3>ההשפעה על התיק היום</h3>' + (S.summary ? '<p class="prose">' + esc(S.summary) + '</p>' : '') +
+          '<div class="links">' + Object.keys(net).map(function (t) { var v = net[t].net; return '<span>' + link(t) + ' <b class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : '') + N(String(v)) + '</b></span>'; }).join(' ') + '</div></div>';
+        h += '<div class="stack">' + byDay[d].sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }).map(card).join('') + '</div>';
+      });
+      el.innerHTML = h;
+    };
+    if (DEEP) return go(DEEP);
+    fetch(new URL('data/news_deep.json', document.baseURI).href, { cache: 'default' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (D) { DEEP = D; go(D); }).catch(function () { el.remove(); });
   }
   if (V) new MutationObserver(function () { setTimeout(mount, 0); }).observe(V, {childList: true});
   /* חומת תשלום: צ'יפ "למנויים" ליד כל קישור לאתר מהרשימה (config/sources.json → paywall); נשמר זהה לרשימה בבדיקות */
