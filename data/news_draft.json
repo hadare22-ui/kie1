@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-22T20:22+02:00",
+  "generated": "2026-12-22T21:03+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2913,
+    "input_tokens": 2627,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4073,
+    "output_tokens": 3443,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1976,
+    "input_tokens": 2625,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2704,
+    "output_tokens": 4052,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24325,
+    "input_tokens": 2968,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2591,
+    "output_tokens": 4055,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1752,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2014,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24683,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2800,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,13 +85,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: המדינה חתמה על עסקת ענק עם נביוס: תרכוש ממנה כוח מחשוב ל־AI ",
-   "main item duplicate: מדוע מניית CoreWeave יורדת היום? לפי Investing.com",
-   "main item duplicate: מיקרון: הביקוש הקרוב לזיכרון NAND נפגע יותר מ-DRAM; מניית סנ"
+   "main item duplicate: סטיב אייזמן מזהיר כי CoreWeave עלולה לפשוט את הרגל",
+   "main item duplicate: ישראל חותמת על עסקה בסך 2.6 מיליארד שקלים עם Nebius לקבלת כו"
   ],
   "rejected": 0,
-  "items_collected": 481,
-  "items": 421,
+  "items_collected": 488,
+  "items": 429,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -68,7 +99,7 @@
    "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
-   "PHOE": 1,
+   "PHOE": 0,
    "CLIS": 2,
    "MGDL": 4,
    "TASE": 0,
@@ -80,34 +111,122 @@
    "NWMD": 3
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
    "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 1,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
+   "cat": "ענן",
+   "d": "22.12.2026",
+   "eff": {
+    "CRWV": "±"
+   },
+   "impact": "מניית CoreWeave (CRWV) עצמה, שנסחרה ב-54.86 דולר ביום המסחר האחרון, מושפעת מהצורך לשמור על אמון הלקוחות בתשתית ה-AI שלה.",
+   "k": 2026122289,
+   "macro": "אבטחת תשתיות AI הופכת לנושא מרכזי בענף ככל שמודלים וכמויות הנתונים שמאחוריהם גדלים.",
+   "src": "Yahoo! Finance Canada",
+   "sum": "CoreWeave הודיעה על הרחבת מערך האבטחה במרכזי הנתונים שלה באמצעות מערכות לזיהוי חדירות אלחוטיות, במקביל להסכם עם Bastille להגנה על נתוני לקוחות ומשקלות מודלי AI.",
+   "t": [
+    "CRWV"
+   ],
+   "title": "CoreWeave מרחיבה את אבטחת מרכזי הנתונים באמצעות זיהוי חדירות אלחוטיות",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRGdkM0dBU245ZjJ3M3hITUZRWV9PS0NFT1RoWFBNczMzaUlLZFdNbWNXZWRWajZiR3gzUkVmV202SVk2cTNmR3JhWXZ1WHNQVjBvTTBMNGYxczJDLTBwWS04U1F5RmxJLUpwc3ZuZ0RIeURIb2lMN2Y4TDRsZVZnM25fNEdIRUNHTXpQT0t3LWI?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "22.12.2026",
+   "eff": {
+    "MSFT": "+"
+   },
+   "impact": "מיקרוסופט (MSFT) נהנית מביקוש חזק לשירותי ענן ו-AI, והתוצאות מחזקות את הטענה שההשקעות בתחום מניבות.",
+   "k": 2026122290,
+   "macro": "ביג טק ממשיכה להגדיל הוצאות על AI, ושוק המניות בוחן אם ההשקעות הללו יתורגמו לרווחיות.",
+   "src": "Yahoo Finance Singapore",
+   "sum": "מיקרוסופט דיווחה על תוצאות טובות מהצפוי בזכות האצה בעסקי הענן Azure. המניה נסחרה ב-458.76 דולר וזינקה 1.46% ביום המסחר האחרון.",
+   "t": [
+    "MSFT"
+   ],
+   "title": "מיקרוסופט הניבה תוצאות טובות מהצפוי בזכות עסקי ענן Azure המואצים",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbEpsRU13ejhQZm5mMU9ma1RWdTBuQ1YyTnE3WnRvcWFhUW9pM2lncVREYk9tRHFWWUtrSTMzVFNlaFp6bFh4RDlFYlNMeEVMeGtESW5jWGowbUgyYkxVQXBpOUhRVjlraU1ESWVUWEdVazR0b0lxYWotejdoRUh1emEtbVJXV0ZPSlVfZjZQQUcxN1BOM2dNNjZGOUFYb2lFYUE?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "22.12.2026",
+   "eff": {
+    "MU": "+",
+    "SKHY": "±",
+    "SNDK": "-"
+   },
+   "impact": "מייקרון (MU) נהנית מביקוש חזק לזיכרון HBM, ואילו SK Hynix (SKHY) מתחרה ישירה באותו שוק.",
+   "k": 2026122291,
+   "macro": "מחסור בזיכרון HBM מעצב את כלכלת שבבי ה-AI, אך גם מעלה חששות מביקוש צרכני מוחלש למחירי זיכרון גבוהים.",
+   "src": "Investing.com",
+   "sum": "מנכ״ל מייקרון הצהיר כי החברה נמכרה לחלוטין עבור HBM לשנה הקלנדרית 2027, וכי בקשות נוספות מגיעות במחירים גבוהים יותר. המניה נסחרה ב-800 דולר וירדה 0.79% ביום המסחר האחרון.",
+   "t": [
+    "MU",
+    "SKHY",
+    "SNDK"
+   ],
+   "title": "מניית מייקרון נופלת, והחברה מזהירה מהצפת בקשות HBM",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemo3cjl0OTMxU1lhYlF1OEVYaW9fMU5POHRKYXZFcVNua2gwYklOUzE5MDBwbG03SEROTnRrcFJJTWliVFJjQ3JUTF9rZXctVVNUelFtdVk0eXJLbDM5ZFlXcXVEVi12X0ZYalBpbUtDY3VjdjlZWENOb2Z5Z0loUGVZMDVYcldkRWdEZTk5SmFLS0I2aWFpZEJiQ3FyQzBZVW9WTE1tSmx6QQ?oc=5",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
    "d": "22.12.2026",
    "eff": {
-    "NVDA": "±"
+    "SNDK": "-",
+    "NVDA": "-",
+    "AVGO": "-",
+    "MU": "-"
    },
-   "impact": "אנבידיה נמצאת במרכז הסערה הרגולטורית סביב בקרות הייצוא לסין, וההתנצלות מתייחסת לתגובה החברה למצב.",
-   "k": 2026122288,
-   "macro": "הוויכוח על בקרות ייצוא שבבי AI ממשיך להשפיע על מגזר השבבים כולו ועל הציפיות לביקוש בשנה הבאה.",
+   "impact": "סאנדיסק (SNDK) נפגעת מהחשש להגבלות ייצוא, וגם אנבידיה (NVDA), AMD ו-Broadcom (AVGO) נמצאות בלחץ מכירות.",
+   "k": 2026122292,
+   "macro": "וושינגטון מחמירה את הפיקוח על ייצוא טכנולוגיות AI לסין, מה שעלול להביא לתגובה סינית ולשיבוש שרשראות האספקה.",
    "src": "Yahoo Finance",
-   "sum": "ג׳נסן הואנג פרסם מסר לסיום השנה לעובדי אנבידיה, בו התנצל שוב ואמר שהוא ״all in״ על החברה. המניה נסגרה ב-141.44 דולר, בשינוי יומי של +0.16%.",
+   "sum": "מניית סאנדיסק צנחה בכ-7% בעקבות הצעת חוק רחבה לבקרת ייצוא שבבים שעברה בבית הנבחרים 331 מול 0. המניה נסחרה ב-91.85 דולר ביום המסחר האחרון.",
    "t": [
-    "NVDA"
+    "SNDK",
+    "NVDA",
+    "AVGO",
+    "MU"
    ],
-   "title": "מנכ״ל אנבידיה ג׳נסן הואנג מתנצל שוב, ואומר שהוא ״all in״ במסר לסיום השנה לעובדים",
+   "title": "סאנדיסק צונחת 7% על הצעת חוק ליצוא שבבים",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWVc1ZlpDeExmODBrR0Z3MFhWQ3N3UUpCZWhNOXhzdGJwT0dENDRFekE4QjctV29COU5rNjVoQWJMaFpOTUhMRzJPd21Ob2tpdnVWMDlrdGlzMG1KLUFib2Z4WS1kUFVqbkJpcjVpMjRTdXVXZFIxdkh4VndmUV9ENWNjbkhaaGZ2dzBzcFNHR1VCZjZidUhR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "22.12.2026",
+   "eff": {
+    "AMZN": "±",
+    "GOOG": "±"
+   },
+   "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בחלק ממניות אנתרופיק, ולכן מושפעות מתנודות השווי שלה.",
+   "k": 2026122293,
+   "macro": "המרוץ בין מעבדות ה-AI מואץ, וההשקעות הענקיות בהן ממשיכות להשפיע על שווי חברות הענק.",
+   "src": "Yahoo Finance",
+   "sum": "אנתרופיק השיקה שורת הכרזות מוצר, אך המניה המשיכה לרדת לאחר הופעתה במדד נאסד״ק 100 וירדה 4.24% ביום המסחר האחרון, ל-148.50 דולר.",
+   "t": [
+    "AMZN",
+    "GOOG"
+   ],
+   "title": "Anthropic מציגה מודלים חדשים, ומניית אנתרופיק נופלת לאחר ההופעה במדד",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRlA5XzZscDM4eGIxa1lRZXBJbWplcTdLVWh6QTQwS3AtdEJSNV9iZE1CTnpxajM1clNuTGJJRnUxMFJ6NmNrdlBfSTFrRjZlYWJNTzVzVTdtdmxqeEdxWVNPSGd1OWw1QUtYdzNkejJhM2JNX2NmZUVxN2RLeFRIWGhDUFBtZnNtQVJpVTNQVXl5MWhXcVUyYTUtNUNUbUxScFZRcl8zTmtHRV83ZTh0Tm43VndSdXA0bXhTTlZ3LU15Vkg3ZWVneVJMa0lrU2E1NkFNT2o1OFZubXBBQmI2NDloOFlSQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTFZLN3U3OEpWU2ZmR1dxMldhbFRUMmltR0tDSjBQc1phMnZ4M2dpTjNRS3RxMENWVzlCZVV2VkN6OFZ5YVRoZzVreXpsMTYwbk5HbTMxaFhXMktoUFdrR2ZJZkVoVlg0OG43cFQ1VzdkY0NNczdWaWhJNVJjM3pSd2lYR0FtQmRyOHlvd3V4RENVM1VYcXRncWNrTFpmQXJBc2h1R2lDeVV4QkE?oc=5",
    "auto": true
   }
  ]

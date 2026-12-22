@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "22.12.2026",
+ "eff": {
+  "MU": "+",
+  "SKHY": "±",
+  "SNDK": "-"
+ },
+ "impact": "מייקרון (MU) נהנית מביקוש חזק לזיכרון HBM, ואילו SK Hynix (SKHY) מתחרה ישירה באותו שוק.",
+ "k": 2026122291,
+ "macro": "מחסור בזיכרון HBM מעצב את כלכלת שבבי ה-AI, אך גם מעלה חששות מביקוש צרכני מוחלש למחירי זיכרון גבוהים.",
+ "src": "Investing.com",
+ "sum": "מנכ״ל מייקרון הצהיר כי החברה נמכרה לחלוטין עבור HBM לשנה הקלנדרית 2027, וכי בקשות נוספות מגיעות במחירים גבוהים יותר. המניה נסחרה ב-800 דולר וירדה 0.79% ביום המסחר האחרון.",
+ "t": [
+  "MU",
+  "SKHY",
+  "SNDK"
+ ],
+ "title": "מניית מייקרון נופלת, והחברה מזהירה מהצפת בקשות HBM",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemo3cjl0OTMxU1lhYlF1OEVYaW9fMU5POHRKYXZFcVNua2gwYklOUzE5MDBwbG03SEROTnRrcFJJTWliVFJjQ3JUTF9rZXctVVNUelFtdVk0eXJLbDM5ZFlXcXVEVi12X0ZYalBpbUtDY3VjdjlZWENOb2Z5Z0loUGVZMDVYcldkRWdEZTk5SmFLS0I2aWFpZEJiQ3FyQzBZVW9WTE1tSmx6QQ?oc=5",
+ "auto": true
+}

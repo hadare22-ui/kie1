@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "NVDA": "-",
+  "AVGO": "-",
+  "MU": "-"
+ },
+ "impact": "סאנדיסק (SNDK) נפגעת מהחשש להגבלות ייצוא, וגם אנבידיה (NVDA), AMD ו-Broadcom (AVGO) נמצאות בלחץ מכירות.",
+ "k": 2026122292,
+ "macro": "וושינגטון מחמירה את הפיקוח על ייצוא טכנולוגיות AI לסין, מה שעלול להביא לתגובה סינית ולשיבוש שרשראות האספקה.",
+ "src": "Yahoo Finance",
+ "sum": "מניית סאנדיסק צנחה בכ-7% בעקבות הצעת חוק רחבה לבקרת ייצוא שבבים שעברה בבית הנבחרים 331 מול 0. המניה נסחרה ב-91.85 דולר ביום המסחר האחרון.",
+ "t": [
+  "SNDK",
+  "NVDA",
+  "AVGO",
+  "MU"
+ ],
+ "title": "סאנדיסק צונחת 7% על הצעת חוק ליצוא שבבים",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWVc1ZlpDeExmODBrR0Z3MFhWQ3N3UUpCZWhNOXhzdGJwT0dENDRFekE4QjctV29COU5rNjVoQWJMaFpOTUhMRzJPd21Ob2tpdnVWMDlrdGlzMG1KLUFib2Z4WS1kUFVqbkJpcjVpMjRTdXVXZFIxdkh4VndmUV9ENWNjbkhaaGZ2dzBzcFNHR1VCZjZidUhR?oc=5",
+ "auto": true
+}
