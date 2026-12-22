@@ -380,6 +380,32 @@ def run(model, key, F, now, fake=None, fake_verify=None):
                 out = dr
         else:
             break
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): מחיקת משפטים פגומים בכל הפרקים, ואז ניסיון אחד במודל חזק יותר
+    if not out and cand is not None and key and not fake:
+        import salvage
+        tries = [("salvage", None)] + [("escalate", salvage.FALLBACK_MODEL)] * (model != salvage.FALLBACK_MODEL)
+        for kind, m2 in tries:
+            try:
+                if kind == "salvage":
+                    c2, n = salvage.salvage_obj(dr0 if isinstance(dr0, dict) else cand, ["headline", "sections[].html"], facts_json, facts_json, None)
+                    if not n:
+                        continue
+                    usage = {}
+                else:
+                    c2, usage = B.call_model(prompt, key, m2)
+                    if validate(c2, F, facts_json):
+                        c2, _ = salvage.salvage_obj(c2, ["headline", "sections[].html"], facts_json, facts_json, None)
+                c2 = dict(c2, sections=[x for x in c2.get("sections") or [] if re.sub(r"<[^>]+>", "", x.get("html") or "").strip()])
+                errs = validate(c2, F, facts_json, min_secs=4)
+                if not errs:
+                    v = verify_review(c2, facts_json, key, m2 or model, None)
+                    errs = ["בדיקה שנייה לא הושלמה"] if v is None else v
+                log["attempts"].append({"errors": errs, "usage": usage, "salvage": kind, "model": m2 or model})
+                if not errs:
+                    out = c2
+                    break
+            except Exception as e:  # noqa: BLE001
+                log["attempts"].append({"errors": [f"{type(e).__name__}: {e}"], "salvage": kind})
     if out:
         titles = dict(SECTIONS)
         dates = [v.get("date") for v in F["indices"].values() if v.get("date")]
@@ -434,7 +460,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="יצירה במודל גם אם כבר נוצרה סקירה היום")
     ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
-    ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or "claude-sonnet-5-5")  # 10.12.2026: מודל חזק — Haiku טעה במספרים ובכיוונים והסקירה נפסלה
+    ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")  # 22.12.2026 (המשתמש): מודל זול. טקסט שנפסל — נשארת הסקירה הקודמת (עד 36 שעות)
     a = ap.parse_args(argv)
     now = dt.datetime.now(IL)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()

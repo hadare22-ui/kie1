@@ -1,21 +1,136 @@
 {
  "log": {
-  "generated": "2026-12-21T18:30+02:00",
+  "generated": "2026-12-22T19:58+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
-  "errors": [],
-  "rejected": 2,
-  "items_collected": 479,
-  "items": 418,
+  "usage": [
+   {
+    "input_tokens": 3098,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4199,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2894,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4296,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2862,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4131,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 3227,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4772,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1025,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1128,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 540,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 152,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24693,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2546,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
+  "errors": [
+   "main item duplicate: מדוע מניית CoreWeave יורדת היום? אזהרה מפשיטת רגל"
+  ],
+  "rejected": 0,
+  "items_collected": 482,
+  "items": 423,
   "model_turn": true,
   "il_items": {
-   "LUMI": 0,
+   "LUMI": 6,
    "POLI": 6,
-   "DSCT": 3,
-   "MZTF": 4,
+   "DSCT": 2,
+   "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
-   "PHOE": 0,
+   "PHOE": 1,
    "CLIS": 2,
    "MGDL": 4,
    "TASE": 0,
@@ -24,7 +139,7 @@
    "TEVA": 0,
    "ICL": 3,
    "AZRG": 1,
-   "NWMD": 1
+   "NWMD": 3
   },
   "links": {
    "checked": 0,
@@ -34,9 +149,88 @@
    "hidden": 0,
    "blocked": []
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 3,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "ענן",
+   "d": "22.12.2026",
+   "eff": {
+    "NBIS": "+",
+    "NVDA": "+"
+   },
+   "impact": "נביוס (NBIS) מושפעת ישירות מהעסקה, אך המניה נסחרה בירידה ביום שקדם לפרסום.",
+   "k": 2026122285,
+   "macro": "ממשלות מתחילות לרכוש תשתיות מחשוב AI, מגמה שמחזקת את הביקוש לשירותי ענן ייעודיים.",
+   "src": "Investing.com",
+   "sum": "המדינה חתמה עם נביוס על עסקה בהיקף של 2.6 מיליארד שקל, לפיה תרכוש ממנה כוח מחשוב לבינה מלאכותית. מניית נביוס ירדה ב-6.40% ביום המסחר האחרון.",
+   "t": [
+    "NBIS",
+    "NVDA"
+   ],
+   "title": "המדינה חתמה על עסקת ענק עם נביוס לרכישת כוח מחשוב AI",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pQnpIMmltV1pfNFlXLU02eklXTEVTVjJab2Y0WlFrbThPclVrc0EwZEI2OGRqSFdOLXAxaTFrZk5SbktPVnVuTFVXVkJVOXhGMnFhX2RKNjVfaEMzdlFVRHRRVGtDMjlUakdaYWJB?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "22.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-"
+   },
+   "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU), SK Hynix (SKHY), קוואלקום (QCOM) ומרוול (MRVL) חשופות להחמרת הבקרות ולתגובה סינית.",
+   "k": 2026122286,
+   "macro": "מתיחות הייצוא בין ארה״ב לסין ממשיכה להשפיע על מגזר השבבים ועל ציפיות השוק לביקוש ל-AI.",
+   "src": "CNBC",
+   "sum": "הסנאט האמריקאי אישר הגבלות ייצוא לשבבי AI לסין וההצעה הועברה לבית הנבחרים. פרשנות בדעה מציינת כי סעיף מסוים עלול לעורר תגמול סיני.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL"
+   ],
+   "title": "הצעת חוק בקרות הייצוא על שבבי AI צפויה להביא לתגובה סינית",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zaHZrYk04MkttY0Q5LVZlcWJrSHhDcTliZUFVVmhndjRjVkpvTGFIcHBKZ2ZnQXdJRU5rSmIyb2Z3UlpxTkpSSEx2TmZlQVZaWFEtVjlnQVZxUHRqbVNSbkpfVGt2YWd2OGhPZjRsaHPSAXZBVV95cUxPa0dVcFljR1RXc3B0UTAzeUxZTGNta2h5N19JQzMySlV1MGx2UkdHaTRYUlJTN1dZYzNUNW9vSzZMX2NjaFc0Slk1VUY2UFlGb1poVU5ydzZGdnZYREJfaTJSdmE4R1lWRng3clRTcE1paDhKeEhR?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "22.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-",
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "אנבידיה (NVDA) היא המושפעת העיקרית, וירידתה משפיעה גם על ברודקום (AVGO), TSMC (TSM), CoreWeave (CRWV) ונביוס (NBIS).",
+   "k": 2026122287,
+   "macro": "שילוב של לחצי רגולציה ודירוג אשראי מחמיר מעלה את רמת הסיכון בסקטור השבבים והתשתיות.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנבידיה המשיכה להיחלש לאחר שחברת S&P הורידה את דירוג האשראי של החברה, בזמן שהצעת חוק הייצוא הועברה לחתימת טראמפ. אנבידיה נסחרה ב-141.44 דולר עם שינוי יומי של 0.16%.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "מניית אנבידיה צונחת ומובילה את מגזר השבבים כלפי מטה",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOTgtWWhBWnRXRFJscFJpTUFfNzF6NW5NcGppaUt6LWxPaEVBcS1ZWUFjUlNvczE1Sm5VZFhSblcxWmNTd3kwTU5mUWhsLWxMMG1OVFE1ejdFcnpNMHZpVHNXV3E2ZjRjZzk5N3hDNVpWMmZzUFJOSVVORGZkaVZqdEpXcjlFc0xianFuY2sxMEtmcWxaWU80SE9MSzNBYWl6b05HSlpFSUI2YXVsRVZEMGJGaU5RWk8xaFJRWmpB?oc=5",
+   "auto": true
+  }
+ ]
 }

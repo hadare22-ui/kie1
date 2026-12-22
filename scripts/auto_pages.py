@@ -28,7 +28,8 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import market_session  # noqa: E402
+import market_session
+import salvage  # noqa: E402
 from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us, fix_signs_obj  # noqa: E402
 import garble  # noqa: E402
 import collect_research as cr  # noqa: E402
@@ -272,18 +273,36 @@ def clean(o):
     return o
 
 
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", re.I)
+
+
+def clean_html(text):
+    """22.12.2026: פסקה שכולה כותרת ("<p><b>התמונה האזורית.</b></p>") כפלה את כותרת הסעיף באתר; "ווול סטריט" — אות משולשת."""
+    text = re.sub(r"^\s*<p>\s*<b>[^<]{2,40}</b>\s*</p>\s*", "", text)
+    text = re.sub(r"^(\s*<p>)\s*<b>(?!השקלול כעת)[^<]{2,40}[.:]</b>\s*", r"\1", text)  # תווית בפתיחה ("התמונה האזורית.") — כבר כותרת הסעיף
+    text = re.sub(r"([\u05d0-\u05ea])\1{2,}", r"\1\1", text)
+    return text
+
+
+def sentence_extra(plain):
+    """בדיקות שחלות על כל משפט בנפרד (משמשות גם להצלת טקסט שנפסל)."""
+    errs = []
+    if any(f in plain.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    meta = META.search(plain)
+    if meta:
+        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
+    return errs
+
+
 def check(text, facts, old="", now=None, session=True):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in unknown_numbers(plain, fj)]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
+    errs += sentence_extra(plain)
     if re.search(r"<(?!/?(p|b|br)\b)[a-z]", text, re.I):
         errs.append("תגית HTML אסורה")
-    if any(f in plain.lower() for f in FORBIDDEN):
-        errs.append("ביטוי אסור")
-    meta = re.search(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
-    if meta:
-        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
     if now and session:
@@ -303,7 +322,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
               "כללים: רק מתוך העובדות (ומהטקסט הקיים, אם ניתן). כל מספר חייב להופיע במקורות כפי שהוא, ובכיוון הנכון (חיובי = עלייה). "
               "ציין מקור בסוגריים לכל עובדה מהחדשות (שם האתר) ו-(יאהו פייננס) למחירים. בלי המלצות ובלי תחזיות מחיר. "
               "האתר מוצג לציבור: אסור להזכיר את 'הנתונים', 'העובדות', מה חסר או מה לא נמסר — אם אין נתון, פשוט אל תכתוב עליו. "
-              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
+              "בלי כותרת או תווית בפתיחה (כמו 'מצב השוק:'). שמות מדדים ומדינות בלי ה' הידיעה ('טאייקס', 'סין' — לא 'הטאיוואן', 'הסין'). מצב נוכחי — לא יומן. כתוב תאריכים בפורמט DD.MM. בקיצורים עבריים — ״. "
               "כשכמה עובדות באותה פסקה מאותו מקור — ציין אותו פעם אחת בסוף המשפט האחרון שלהן, לא אחרי כל משפט. "
               "שינויים מופיעים עם סימן מפורש (+ עלייה, − ירידה) — שמור על הכיוון. אם us_market_open_now הוא true, המסחר בוול סטריט עדיין פתוח — כתוב 'במסחר', לא 'נסגר'. "
               f"מותר רק <p> ו-<b>. אורך: עד {maxlen} תווים.\n" + market_session.SESSION_PROMPT +
@@ -321,6 +340,7 @@ def write(name, instructions, facts, old="", maxlen=1400):
         text = garble.scrub_text(text, f"pages.{name}")
         text = fix_signs_obj(text)
         text = re.sub(r"^(<p>)?\s*(<b>)?\s*מצב השוק\s*[:.]\s*(</b>)?\s*", r"\1", text)
+        text = clean_html(text)
         if text and not text.startswith("<p>"):
             text = "<p>" + text + "</p>"
         # פסקאות על שווקים באסיה ובאירופה אינן על המסחר בארה״ב — בודק הסשן האמריקאי לא חל עליהן
@@ -329,6 +349,29 @@ def write(name, instructions, facts, old="", maxlen=1400):
             LOG["written"].append(name)
             return text
         prompt += "\n\nהטקסט הקודם נפסל: " + "; ".join(errs[:6]) + ". כתוב מחדש."
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): 1) מוחקים רק את המשפטים הפגומים; 2) ניסיון אחד במודל חזק יותר
+    session = not re.match(r"regions\.(asia|europe)\.", name)
+    src = json.dumps(facts, ensure_ascii=False) + " " + old
+    for attempt in ("salvage", "escalate"):
+        if attempt == "escalate":
+            try:
+                res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
+                text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
+                text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text).strip()
+                text = clean_html(fix_signs_obj(garble.scrub_text(text, f"pages.{name}")))
+                if text and not text.startswith("<p>"):
+                    text = "<p>" + text + "</p>"
+            except Exception as e:  # noqa: BLE001
+                LOG["errors"].append(f"{name}: escalate {e}")
+                break
+            errs = check(text, facts, old, NOW, session=session)
+            if not errs:
+                LOG["written"].append(f"{name} (מודל חזק)")
+                return text
+        fixed, n = salvage.drop_bad_sentences(text, src, json.dumps(facts, ensure_ascii=False), NOW if session else None, sentence_extra)
+        if n and not check(fixed, facts, old, NOW, session=session):
+            LOG["written"].append(f"{name} (נמחקו {n} משפטים)")
+            return fixed
     LOG["rejected"].append(f"{name}: {errs[:3]}")
     return None
 

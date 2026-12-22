@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "22.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "GOOG": "±",
+  "CRWV": "±"
+ },
+ "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בנתח משמעותי מאנתרופיק, ולכן ההשפעה על מניותיהן עשויה להיות עקיפה אך משמעותית.",
+ "k": 2026122255,
+ "macro": "כניסת חברות AI לנאסד״ק 100 מעלה שאלות על תמחור המדד וריכוזיות ההשקעות בשוק.",
+ "src": "Reuters",
+ "sum": "מניית אנתרופיק צפויה ליפול ביום הראשון שלה במדד נאסד״ק 100, כשהתמיכה הצפויה ממדד יוצרת לחץ לבדיקה. במקביל, מניית CoreWeave זינקה לאחר ידיעה על חוזים חדשים, ונותרה ב-54.86 דולר ביום 21.12.",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "CRWV"
+ ],
+ "title": "אנתרופיק צפויה לנפול ביום הראשון במדד נאסד״ק 100 כשהתמיכה המונעת מהמדד תיבחן",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM3RVMEU3NmRmbzdBYmVKQmRHSXp2a0w5dlNvQWc4MG9CNGVEMGZ0Y1JIcWR4dHlEUlp6SGtJZXU3Y1dORU0xQ2hvSDBfYTlMalZDNXNfYzJrM3JRR3JYaG0zczhGMUpWUG1KMVFKUHM3bDgtTGV1T1BoVVZrajd1bFhCNThvOGlKVjhzU2Q0Zm5kSEpOUFlUdk8wSDl0TzdRc3hTc1Z2NHNTbnkwV05fRkthWjRUSW9m?oc=5",
+ "auto": true
+}

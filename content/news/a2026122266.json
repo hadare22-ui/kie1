@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "-"
+ },
+ "impact": "מיקרוסופט עשויה לחוות לחץ רגולטורי על מודל המנויים והשילוב של שירותי AI בפלטפורמות שלה.",
+ "k": 2026122266,
+ "macro": "הרגולציה האירופית על ענקיות הטכנולוגיה ממשיכה להתהדק, במיוחד בתחום ה-AI.",
+ "src": "ביזפורטל",
+ "sum": "הרגולטור האיטלקי פתח בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט, במסגרת בדיקה של פרקטיקות עסקיות וחוויית המשתמש.",
+ "t": [
+  "MSFT"
+ ],
+ "title": "איטליה פתחה בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5rOURKdVRwZGlMVHljMFFILXVoRXV6TWI3M0ttS3BKQWNsMHYxOXZYdlE3SGtFSkg0LUc5SWJnNUFxMi1ZRGNJQWhvUmpITzRHMUZzS1MtZlllc3ZVWVdmTUJnSFFuNlg4NFFTcg?oc=5",
+ "auto": true
+}

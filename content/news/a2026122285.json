@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "22.12.2026",
+ "eff": {
+  "NBIS": "+",
+  "NVDA": "+"
+ },
+ "impact": "נביוס (NBIS) מושפעת ישירות מהעסקה, אך המניה נסחרה בירידה ביום שקדם לפרסום.",
+ "k": 2026122285,
+ "macro": "ממשלות מתחילות לרכוש תשתיות מחשוב AI, מגמה שמחזקת את הביקוש לשירותי ענן ייעודיים.",
+ "src": "Investing.com",
+ "sum": "המדינה חתמה עם נביוס על עסקה בהיקף של 2.6 מיליארד שקל, לפיה תרכוש ממנה כוח מחשוב לבינה מלאכותית. מניית נביוס ירדה ב-6.40% ביום המסחר האחרון.",
+ "t": [
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "המדינה חתמה על עסקת ענק עם נביוס לרכישת כוח מחשוב AI",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pQnpIMmltV1pfNFlXLU02eklXTEVTVjJab2Y0WlFrbThPclVrc0EwZEI2OGRqSFdOLXAxaTFrZk5SbktPVnVuTFVXVkJVOXhGMnFhX2RKNjVfaEMzdlFVRHRRVGtDMjlUakdaYWJB?oc=5",
+ "auto": true
+}

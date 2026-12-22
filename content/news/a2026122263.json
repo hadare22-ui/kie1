@@ -1,0 +1,31 @@
+{
+ "cat": "מאקרו",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה, ברודקום, מייקרון, קוואלקום ומרוול חשופות לסיכון של תגובה סינית שתפגע בהכנסות או בשרשרת האספקה.",
+ "k": 2026122263,
+ "macro": "הסכסוך הטכנולוגי בין ארה״ב לסין מתעצם, ומוסיף לחץ על חברות השבבים הגלובליות.",
+ "src": "Yahoo News Singapore",
+ "sum": "סין הגיבה למגבלות השבבים האמריקאיות החדשות ואיימה ב״צעדי נגד״. הדבר מוסיף אי-ודאות לגבי הכנסות החברות הפועלות בשוק הסיני.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "סין מאיימת ב״צעדי נגד״ בעקבות מגבלות חדשות של ארה״ב על שבבים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9VUFZWT3QyNURvUEdSellzTDVMc0FjbmtEajNOSEV3Uk02Ump4TXdqTDBBVk1PVVNQelhrTEFTM0N2dnNIS0lJS0VaN0tMaWlqNGhoOHl0cXZGRFZXaGI1T2xtNk1VNXpBY1diMVZYUG1JYnBGZlFSSWx3?oc=5",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "22.12.2026",
+ "eff": {
+  "SOFI": "-"
+ },
+ "impact": "מניות צמיחה ותשתיות AI רגישות במיוחד לעליית ריביות; SoFi (SOFI) חשופה לעלות המימון והביקוש לאשראי.",
+ "k": 2026122278,
+ "macro": "האינפלציה העיקשת והמדיניות המוניטרית המהדקת מלחיצות את שוק המניות, בעיקר סקטור ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "בתי השקעות בוול סטריט צופים כי הפד יעלה את הריבית ב-2027 בשל התמדת האינפלציה. הפד העלה ריביות פעמיים ורואה עוד שתי העלאות בדרך.",
+ "t": [
+  "SOFI"
+ ],
+ "title": "תחזית העלאת הריבית של הפד לשנת 2027 הגיעה, ומהווה בעיה למניות ה-AI",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdm9uQ1d4QXJJVzY1THQyVTNFeThrTTY1UVJOMmNhWHVKU19zNjJjSWkwOS1aUW9QLU5CTENTQjFyV3B2SENlWElnd2ZVdlRfWG80NEpCYzVGMGhvOTVLVkNBSTZjaTd3WGNmTC1tckZKdWxrZVZOM2tZMXpqbEcxNTZIVzdTWlY4a1ZLZw?oc=5",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "21.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "±"
+ },
+ "impact": "סנדיסק (SNDK) חשופה לתנודתיות גבוהה בשוק ה-NAND, ומיקרון (MU) עשויה לספוג השפעה נגזרת מהמסר הכללי על הזיכרון.",
+ "k": 2026122175,
+ "macro": "לאחר עלייה חדה במניות הזיכרון, השוק הופך רגיש יותר לחששות מתזמון ההשקעות והתמחור.",
+ "src": "Yahoo Finance",
+ "sum": "האנליסט דן איבס תיאר את מניות הזיכרון כ״אשמות עד שיוכחו חפות״, וסנדיסק ירדה ב-4.38% ביום המסחר האחרון (18.12) למחיר 92.32 דולר. המניה נסחרת עדיין בעלייה משמעותית מתחילת השנה.",
+ "t": [
+  "SNDK",
+  "MU"
+ ],
+ "title": "דן איבס על מניות הזיכרון: \"אשם עד שיוכח חפות\"; סנדיסק צונחת",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPblo2X29UeWFiaTBoaDZUZkJWUlFLWkY3QlRBOEcxNDc3RFFBX0JGNk11TUdlcjhzejFqT3hyckx6cE9EOTZSN1RnVWtZRmNxeTdHOFo3Vk94TEZ4S1BOdGVyVVBCYS0wOUFqcWxSOGIzWWRaZXBFSGFuaUJUYmJoV21iVEtIam5xQkREbTRuNEo2cjlyc29pMUxJaGs3bG8?oc=5",
+ "auto": true
+}

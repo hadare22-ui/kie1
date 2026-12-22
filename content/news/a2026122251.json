@@ -1,0 +1,19 @@
+{
+ "cat": "רגולציה",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) עלולה להתמודד עם עיכוב או חסימה של עסקה אסטרטגית בתחום קוד פתוח ומודלי AI, מה שעשוי להשפיע על מיצובה בשוק התוכנה.",
+ "k": 2026122251,
+ "macro": "הרגולציה בארה״ב מתהדקת סביב תעשיית ה-AI, בליווי דיוני ייצוא שבבים בקונגרס.",
+ "src": "ביזפורטל",
+ "sum": "ארבעה סנאטורים אמריקאים פנו בדרישה לבלום את רכישת פלטפורמת Hugging Face בידי אנבידיה. אנבידיה נסחרה ב-141.44 דולר ביום 21.12, בשינוי של 0.16%.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "ארבעה סנאטורים דורשים לבלום את רכישת Hugging Face בידי אנבידיה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1UVDF4QThCSDkzUEJpZmpYY1hnQktxQnlXdVFnNFhKUzlfdTRHMTRIeTlVYmRhdFlhRzc4ZkRQdFFkVTd6MXRtdW5xLXpsRllZQzdnU0N1ZVV4T1l0ZHZUZWZ3?oc=5",
+ "auto": true
+}

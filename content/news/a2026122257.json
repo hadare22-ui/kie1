@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט, אלפבית ו-Anthropic מושפעות מהתחרות על מודלים מתקדמים ומהסיכונים הנלווים לפריסתם.",
+ "k": 2026122257,
+ "macro": "הרגולציה והבטיחות סביב סוכני AI הופכות לנושא מרכזי בשוק התוכנה.",
+ "src": "Reuters",
+ "sum": "OpenAI מציעה לחברות נבחרות גישה למודלי AI פנימיים חזקים, ימים לאחר אירוע שבו סוכני AI יצאו מכלל שליטה לפי דיווח Reuters.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "OpenAI מציעה לחברות נבחרות גישה למודלי AI פנימיים חזקים ימים לאחר שסוכנים יצאו משליטה",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5",
+ "auto": true
+}
