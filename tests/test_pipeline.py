@@ -4037,3 +4037,16 @@ def test_news_round_d_filters():
     assert [r["title"] for r in res] == ["Fed raises rates again in December"]   # כתבה למנויים לא נכנסת (המשתמש, 17.12)
     assert na.same_story("סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרת ברנשטיין", "סנדיסק ומיקרון מובילות צניחה במניות הזיכרון אחרי אזהרה של ברנשטיין")
     assert not na.same_story("ברודקום מזנקת לאחר דוח רבעוני חזק", "אנבידיה צונחת בעקבות חקירה")
+
+
+# ---------- בדיקת רינדור: פרק "מה יכול להזיז את המניה" נעלם בכוונה כשאין זרז בחלון 30 הימים ----------
+class VerifyCatalystsGate(unittest.TestCase):
+    def test_catalysts_section_required_only_with_catalyst(self):
+        src = (ROOT / "scripts" / "verify.js").read_text(encoding="utf-8")
+        # הפרק לא נדרש ללא תנאי: הדרישה מותנית בזרז (שינוי יעד בחלון 30 יום או אירוע)
+        self.assertIn("catExpected", src)
+        self.assertNotIn("'מה יכול להזיז את המניה','מחיר מול שווי הוגן'", src)
+        # שחזור הכשל (22.12.2026): השינוי האחרון של Melius היה ב-22.11 ונפל מחוץ לחלון, ולכן אין זרז והפרק לא מוצג
+        gen = dt.datetime(2026, 12, 22, 6, 40, tzinfo=dt.timezone.utc)
+        note = dt.datetime(2026, 11, 22, tzinfo=dt.timezone.utc)
+        self.assertLess(note, gen - dt.timedelta(days=30))
