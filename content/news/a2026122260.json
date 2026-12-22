@@ -1,0 +1,21 @@
+{
+ "cat": "מאקרו",
+ "d": "22.12.2026",
+ "eff": {
+  "SOFI": "±",
+  "HOOD": "±"
+ },
+ "impact": "סופי (SOFI) ומניות פינטק אחרות רגישות לשינויים בציפיות הריבית ולאופן שבו הפד מתקשר אותן.",
+ "k": 2026122260,
+ "macro": "אי-ודאות לגבי מדיניות הריבית נשארת גבוהה, ועליית נפט מזינה חשש מאינפלציה.",
+ "src": "Reuters",
+ "sum": "לפי Reuters, לא ברור האם תרשים תחזית הריבית של הפד ימשיך להתפרסם, כשהיו״ר וורש מעדכן את אופן התקשורת הציבורית של הבנק המרכזי. הפד העלה ריביות לפי הדיווחים.",
+ "t": [
+  "SOFI",
+  "HOOD"
+ ],
+ "title": "גורל תרשים תחזית הריבית של הפד לא ברור כשוורש מעדכן את התקשורת הציבורית",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMTVrTHRHa014dG13al9odFAta1ZITGE2M3Ftd2EwZzh1TUxtNE9hS1I3a1lSWV9VLTdULXVOaU9vNnExZEwzSzJhTXRsYk5SRVo2TWh1anNPSmRiUWVhRzBRQ3hURDdaRFEyT1lBaUJaTFlUS05XOHhpYklSUHZOZnh3RWNBMndoVUdGcUlkT3FlS2tNN2JMQ2FTMF9Rd21pUjZRcGluSTMzV3VHcUNseVYzLXkzLXpVbUtUZjBpbWNwWU9veVNjZnZB?oc=5",
+ "auto": true
+}
