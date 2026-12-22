@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-22T11:22+02:00",
+  "generated": "2026-12-22T12:27+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2790,
+    "input_tokens": 2984,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4115,
+    "output_tokens": 3495,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1062,
+    "input_tokens": 2854,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1226,
+    "output_tokens": 3786,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 22282,
+    "input_tokens": 1484,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2218,
+    "output_tokens": 2026,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 517,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 156,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 22493,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2320,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,12 +85,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: מניות ASML צונחות ב-3% לאחר שהבית הנבחרים אישר הצעת חוק להחמ",
-   "main item duplicate: מניות אסיה נופלות ברובן לאחר שארה״ב אישרה בקרות ייצוא שבבים ",
-   "main item duplicate: מדוע מניית SK Hynix יורדת היום?"
+   "main item duplicate: בית הנבחרים אישר הצעת חוק להחמרת בקרות ייצוא לבינה מלאכותית",
+   "main item rejected: מיקרון משקיעה 25 מיליארד דולר באריזת HBM בארה״ב ['25', '25']",
+   "main item rejected: עיכוב נוסף של שלושה חודשים בפרויקט Oracle Jupiter מעיב על בל ['2.45']"
   ],
-  "rejected": 5,
-  "items_collected": 483,
+  "rejected": 0,
+  "items_collected": 488,
   "items": 423,
   "model_turn": true,
   "il_items": {
@@ -68,7 +100,7 @@
    "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
-   "PHOE": 0,
+   "PHOE": 1,
    "CLIS": 2,
    "MGDL": 4,
    "TASE": 0,
@@ -80,55 +112,90 @@
    "NWMD": 2
   },
   "links": {
-   "checked": 1,
+   "checked": 0,
    "dead": 0,
    "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 2,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
    "d": "22.12.2026",
    "eff": {
-    "MSFT": "-"
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-"
    },
-   "impact": "מיקרוסופט עשויה לחוות לחץ רגולטורי על מודל המנויים והשילוב של שירותי AI בפלטפורמות שלה.",
-   "k": 2026122266,
-   "macro": "הרגולציה האירופית על ענקיות הטכנולוגיה ממשיכה להתהדק, במיוחד בתחום ה-AI.",
-   "src": "ביזפורטל",
-   "sum": "הרגולטור האיטלקי פתח בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט, במסגרת בדיקה של פרקטיקות עסקיות וחוויית המשתמש.",
+   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix, קוואלקום ומרוול עלולות להיפגע מהגבלות ייצוא ומהחשש לירידה בביקוש לשבבים בסין.",
+   "k": 2026122268,
+   "macro": "המתח הרגולטורי בין ארה״ב לסין ממשיך להכביד על סקטור השבבים ועל מצב הרוח הכללי במניות הטכנולוגיה.",
+   "src": "Reuters",
+   "sum": "חוזי S&P 500 ונאסד״ק נחלשו כשהצעת החוק לבקרת ייצוא שבבים חזרה לעורר דאגות סביב מניות הבינה המלאכותית. בסין ובאסיה נרשמה חולשה דומה במניות השבבים בעקבות הגבלות ארה״ב.",
    "t": [
-    "MSFT"
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL"
    ],
-   "title": "איטליה פתחה בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט",
+   "title": "חוזי העתיד בארה״ב נחלשים לאחר שהצעת חוק לבקרת ייצוא שבבי AI חידשה את החששות בשוק",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5rOURKdVRwZGlMVHljMFFILXVoRXV6TWI3M0ttS3BKQWNsMHYxOXZYdlE3SGtFSkg0LUc5SWJnNUFxMi1ZRGNJQWhvUmpITzRHMUZzS1MtZlllc3ZVWVdmTUJnSFFuNlg4NFFTcg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "רגולציה",
    "d": "22.12.2026",
    "eff": {
-    "MU": "+",
-    "NVDA": "±"
+    "MSFT": "±",
+    "GOOG": "±"
    },
-   "impact": "מיקרון נהנית מביקוש גבוה לזיכרון HBM ומחסור בהיצע, בעוד אנבידיה תלויה בזמינות הזיכרון למעבדי ה-AI שלה.",
-   "k": 2026122267,
-   "macro": "מחסור בזיכרון הוא אחד המגבלות המרכזיות על קצב פיתוח תשתיות הבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "אנליסטית הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM, והנושא עומד במרכז תשומת הלב בשוק.",
+   "impact": "מיקרוסופט וגוגל (אלפבית) עשויות להתמודד עם לחץ רגולטורי ועלויות ציות באירופה.",
+   "k": 2026122269,
+   "macro": "הרגולציה האירופית על שירותי AI וענקיות הטכנולוגיה ממשיכה להתרחב.",
+   "src": "Reuters",
+   "sum": "הרגולטור האיטלקי פתח בחקירה הנוגעת למגבלות השימוש במנויים של גוגל ומיקרוסופט, בהקשר של AI ו-Xbox.",
    "t": [
-    "MU",
-    "NVDA"
+    "MSFT",
+    "GOOG"
    ],
-   "title": "מיקרון, אנבידיה ו-AMD במרכז תשומת הלב לאחר שבת קינדיג הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM",
+   "title": "רגולטור איטלקי בודק את גוגל ומיקרוסופט בנוגע ל-AI ולגיימינג של Xbox",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPb2NxNnN4ZE1lX2ZZOE05VVlJUV9uazFqU2REaUFJcF91S0Q0WXdpbE5DMFN1QUVEYjZEcVBBcmRPSlo5ZGNHdEIzT0JIb0h3T1Z4S21UdVJYVk9zRG5DVUpQcnl0Z0NnY0FRMExBRGJOc1UwQzVsSXBsaUhpY3hRdjVJTG9nLTZYZVJ0OFZoRnhEUVZI?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUnlFTlhEeV9kd3V5aWFqT1Nub2lRMEd4Yjh2SzBUTllMazVDM2RZY1UxZ29IYkw2YzNjUUxaS0hoMzRFV1NVVmhmSXJ0dGc1a19feXcwVC1VZFlUZVNHTEZXLTc4LWpPMU9nSS1DWFI4ZEo0bGloSUxQdHRXYlFxa3dRT0J4YkwtaEFYVjJCZV9qM1A2dnhONzVHQWltV0Fucnd1RTJDSQ?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "22.12.2026",
+   "eff": {
+    "CEG": "+",
+    "BE": "+",
+    "VRT": "+"
+   },
+   "impact": "Constellation Energy נהנית מהביקוש הגובר לחשמל ממרכזי הנתונים של בינה מלאכותית, וזה רלוונטי גם לבלום אנרג'י ולוורטיב.",
+   "k": 2026122270,
+   "macro": "הביקוש לאנרגיה ממרכזי נתונים הופך לגורם מרכזי בתמחור חברות האנרגיה והתשתיות.",
+   "src": "TIKR.com",
+   "sum": "בנק אוף אמריקה מציג פוטנציאל עלייה של כ-36% למניית Constellation Energy. מניית החברה עלתה ב-2.58% ביום המסחר האחרון, ל-280.73 דולר.",
+   "t": [
+    "CEG",
+    "BE",
+    "VRT"
+   ],
+   "title": "בנק אוף אמריקה מעריך פוטנציאל עלייה של 36% למניית Constellation Energy",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNakg0aFRRNXk4VC05S1ZIemJJaHgya3Z2WFQ3QXB6emFKZGI4MXRmS2NUeGxUM08tc092X1pzcTdJTzczUjBEbzNMdkZISktPdUN6Qkx1dDU2SEExNXdtdHhVaVNpNU9TeVhkZkxRVElzeW5jeVJQU00temluN09HRG96YzIzdVEtYXh1VzBBV1JVRnM?oc=5",
    "auto": true
   }
  ]

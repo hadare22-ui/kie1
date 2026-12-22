@@ -1,0 +1,21 @@
+{
+ "cat": "רגולציה",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±"
+ },
+ "impact": "מיקרוסופט וגוגל (אלפבית) עשויות להתמודד עם לחץ רגולטורי ועלויות ציות באירופה.",
+ "k": 2026122269,
+ "macro": "הרגולציה האירופית על שירותי AI וענקיות הטכנולוגיה ממשיכה להתרחב.",
+ "src": "Reuters",
+ "sum": "הרגולטור האיטלקי פתח בחקירה הנוגעת למגבלות השימוש במנויים של גוגל ומיקרוסופט, בהקשר של AI ו-Xbox.",
+ "t": [
+  "MSFT",
+  "GOOG"
+ ],
+ "title": "רגולטור איטלקי בודק את גוגל ומיקרוסופט בנוגע ל-AI ולגיימינג של Xbox",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUnlFTlhEeV9kd3V5aWFqT1Nub2lRMEd4Yjh2SzBUTllMazVDM2RZY1UxZ29IYkw2YzNjUUxaS0hoMzRFV1NVVmhmSXJ0dGc1a19feXcwVC1VZFlUZVNHTEZXLTc4LWpPMU9nSS1DWFI4ZEo0bGloSUxQdHRXYlFxa3dRT0J4YkwtaEFYVjJCZV9qM1A2dnhONzVHQWltV0Fucnd1RTJDSQ?oc=5",
+ "auto": true
+}
