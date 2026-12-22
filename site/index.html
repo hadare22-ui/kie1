@@ -15,6 +15,20 @@
 <meta name="apple-mobile-web-app-title" content="F4U">
 </head><body>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
+<script>/* 22.12.2026: לשונית או אפליקציה שנשארו פתוחות ימים הציגו חדשות ונתונים ישנים (הדף לא נטען מחדש). חזרה לדף אחרי 15 דק׳ — טעינה מחדש;
+   דף שפתוח ברקע בלי שימוש — רענון כל שעה. המיקום בדף (#) נשמר. */
+(function () {
+  var t0 = Date.now(), last = Date.now(), hid = 0, AWAY = 15 * 60e3, IDLE = 60 * 60e3;
+  function fresh() {
+    if (document.visibilityState === 'hidden') { hid = hid || Date.now(); return; }
+    if (hid && Date.now() - hid > 5 * 60e3 && Date.now() - t0 > AWAY) location.reload(); /* חזרה אחרי 5 דק׳ לפחות ברקע */
+    hid = 0;
+  }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, function () { last = Date.now(); }, { passive: true }); });
+  document.addEventListener('visibilitychange', fresh);
+  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  setInterval(function () { if (Date.now() - t0 > IDLE && Date.now() - last > 10 * 60e3) location.reload(); }, 5 * 60e3);
+})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
