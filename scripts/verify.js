@@ -8,7 +8,7 @@ const S={};for(const c of ['site','companies','stocks','news','il','il_stocks'])
 // הדוח הבא והאחרון מגיעים מנתונים שאין במעטפת המדומה, ולכן נבדקים כאן רק שינויי יעד ואירועים — כמו בקוד האתר.
 const catExpected=(V,gen,site)=>{const ref=Date.parse(V.generated||gen||'')||Date.now(),dm=d=>{const m=/(\d+)\.(\d+)\.(\d+)/.exec(d||'');return m?Date.UTC(+m[3],+m[2]-1,+m[1]):NaN;};
  const notes=((V.ai||{}).notes||[]).filter(n=>n.target>0&&n.prev>0&&n.prev!==n.target&&dm(n.date)>=ref-30*864e5);
- const evs=(((site.find(x=>x.id==='events')||{d:{}}).d||{}).list||[]).filter(e=>(e.t||[]).some(x=>String(x).toUpperCase()===V.t)&&e.k!=='דוח');
+ const evs=(((site.find(x=>x.id==='events')||{d:{}}).d||{}).list||[]).filter(e=>(e.t||[]).some(x=>String(x).toUpperCase()===V.t)&&e.k!=='דוח'&&dm(e.d)>=ref-864e5); /* כמו באתר: רק אירוע שעוד לא עבר */
  return notes.length>0||evs.length>0;};
 const meta=(S.site.find(x=>x.id==='meta')||{d:{}}).d;
 // נתוני עמוד ישראל ועמודי המדדים (data/ ליד תיקיית התוכן; קובץ חסר — העמוד מציג "אין נתונים")
