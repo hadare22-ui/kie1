@@ -184,6 +184,27 @@ def check(o, port, sources_text):
     return errs
 
 
+def _extra(t):
+    return (["המלצה"] if ADVICE.search(t) else []) + (["הערה/ביטוי אסור"] if META.search(t) or any(f in t.lower() for f in FORBIDDEN) else [])
+
+
+def repair(o, port, sources_text):
+    """ניתוח שנפסל: השפעות לא תקינות יורדות, משפטים פגומים נמחקים — והשאר נבדק מחדש."""
+    import salvage
+    if not isinstance(o, dict):
+        return None
+    o, _ = salvage.salvage_obj(o, ["title_he", "summary", "behind", "portfolio"], sources_text, None, None, _extra)
+    imp = []
+    for x in o.get("impacts") or []:
+        if not isinstance(x, dict) or x.get("t") not in port or x.get("dir") not in ("+", "-", "±") or x.get("str") not in (1, 2, 3):
+            continue
+        why, _ = salvage.drop_bad_sentences(str(x.get("why", "")), sources_text, None, None, _extra)
+        if why.strip():
+            imp.append(dict(x, why=why))
+    o["impacts"] = imp
+    return o if not check(o, port, sources_text) else None
+
+
 def analyze(c, body, basis, port, prices, key, model, log):
     it = c["item"]
     pf = {t: {"he": v["he"], **({"mentioned": True} if t in c["tickers"] else {})} for t, v in port.items()}
@@ -208,6 +229,24 @@ def analyze(c, body, basis, port, prices, key, model, log):
         if not errs:
             return o
         prompt += "\n\nהניתוח הקודם נפסל: " + "; ".join(errs[:5]) + ". כתוב מחדש לפי הכללים."
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): תיקון הטיוטה האחרונה, ואז ניסיון אחד במודל חזק יותר
+    fixed = repair(o, port, sources_text)
+    if fixed:
+        log.setdefault("salvaged", []).append(it.get("title", "")[:70])
+        return fixed
+    import salvage
+    try:
+        res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}, key)
+        log["usage"].append(dict(res.get("usage", {}), model=salvage.FALLBACK_MODEL))
+        o = parse_json("".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text"))
+        errs = check(o, port, sources_text) if isinstance(o, dict) else ["JSON"]
+        if errs:
+            o = repair(o, port, sources_text)
+        if o:
+            log.setdefault("salvaged", []).append(f"{it.get('title', '')[:70]} (מודל חזק)")
+            return o
+    except Exception as e:  # noqa: BLE001
+        errs = errs + [f"escalate: {e}"]
     log["rejected"].append(f"{it.get('title', '')[:70]}: {errs[:3]}")
     return None
 
@@ -235,6 +274,11 @@ def day_summary(day_items, key, model, log):
     except Exception:  # noqa: BLE001
         return None, net
     if len(s) < 60 or unknown_numbers(s, src) or ADVICE.search(s) or META.search(s):
+        import salvage
+        s2, _ = salvage.drop_bad_sentences(s, src, None, None, _extra)
+        if len(s2) >= 60 and not unknown_numbers(s2, src) and not _extra(s2):
+            log.setdefault("salvaged", []).append("day summary")
+            return s2, net
         log["rejected"].append("day summary")
         return None, net
     return s, net

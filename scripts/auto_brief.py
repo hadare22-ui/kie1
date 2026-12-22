@@ -596,6 +596,42 @@ def validate(out, F, now=None):
     return errs
 
 
+def salvage_brief(cand, F, now=None):
+    """תדריך שנפסל: מוחקים רק את המשפטים/הנקודות הפגומים (לא נופלים לתבנית בגלל משפט אחד)."""
+    import salvage
+    if not isinstance(cand, dict) or not cand.get("headline") or not isinstance(cand.get("points"), list):
+        return None
+    ok = allowed_numbers(F)
+    fj = json.dumps(F, ensure_ascii=False)
+
+    def extra(t):
+        e = [f"מספר {n}" for n in NUM.findall(t) if norm(n) not in ok]
+        e += ["ביטוי אסור" for f in FORBIDDEN if f in t.lower()]
+        if re.search(r"[A-Za-z]{25,}", t):
+            e.append("אנגלית")
+        if not F.get("us_market_open_now") and re.search(r"תוך[- ]יומי|המסחר נמשך|עדיין פתוח|במסחר בוול סטריט|במהלך המסחר היום", t):
+            e.append("מסחר פתוח")
+        return e
+
+    def fix(t):
+        return salvage.drop_bad_sentences(t, None, fj, now, extra)[0]
+
+    out = dict(cand)
+    out["headline"] = fix(cand["headline"])
+    out["market_note"] = fix(cand.get("market_note", ""))
+    pts = []
+    for p in cand["points"]:
+        if not (isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p)):
+            continue
+        if salvage.sentence_errors(p[0], None, fj, now, extra):
+            continue
+        body = fix(p[1])
+        if body and "(" in body:
+            pts.append([p[0], body])
+    out["points"] = pts[:8]
+    return out if out["headline"] else None
+
+
 # ---------------------------------------------------------------- תבנית (בלי מודל)
 def template(F):
     I = {i["id"]: i for i in F["indices"]}
@@ -697,6 +733,26 @@ def main():
                     break
     else:
         log["attempts"].append({"errors": ["אין ANTHROPIC_API_KEY — תבנית"]})
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): מחיקת המשפטים הפגומים, ואז ניסיון אחד במודל חזק יותר — לפני תבנית
+    if not out and key and not a.fake_output and not _CREDIT["out"] and log["attempts"]:
+        import salvage
+        last = locals().get("cand")
+        fixed = salvage_brief(last, F, now) if last else None
+        if fixed and not validate(fixed, F, now):
+            out, log["salvaged"] = fixed, "נמחקו משפטים פגומים"
+        else:
+            try:
+                cand2, usage = call_model(prompt, key, salvage.FALLBACK_MODEL)
+                errs = validate(cand2, F, now)
+                if errs:
+                    fixed = salvage_brief(cand2, F, now)
+                    if fixed and not validate(fixed, F, now):
+                        cand2, errs = fixed, []
+                log["attempts"].append({"model": salvage.FALLBACK_MODEL, "errors": errs, "usage": usage})
+                if not errs:
+                    out, log["salvaged"] = cand2, f"מודל חזק ({salvage.FALLBACK_MODEL})"
+            except Exception as e:  # noqa: BLE001
+                log["attempts"].append({"model": salvage.FALLBACK_MODEL, "errors": [f"{type(e).__name__}: {e}"]})
     log["source"] = "model" if out else "template"
     if not out:
         out = template(F)

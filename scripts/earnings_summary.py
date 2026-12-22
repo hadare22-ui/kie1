@@ -173,6 +173,23 @@ def summarize(t, F, release, key, model, log, asker=ask):
         if not errs:
             return bullets
         prompt += "\n\nהסיכום הקודם נפסל: " + "; ".join(errs) + ". כתוב מחדש — רק מספרים שמופיעים בהודעה או בעובדות כפי שהם, ובכיוון הנכון."
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): נקודות פגומות יורדות (אם נשארות לפחות 4), אחרת ניסיון אחד במודל חזק יותר
+    import salvage
+    for m2 in (None, salvage.FALLBACK_MODEL):
+        if m2:
+            try:
+                res = asker({"model": m2, "max_tokens": 1200, "messages": [{"role": "user", "content": prompt}]}, key)
+                bullets = fix_signs_obj([garble.scrub_text(b, f"earnings_summary.{t}") for b in parse_bullets(
+                    "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))])
+                errs = check(bullets, F, release)
+                if not errs:
+                    return bullets
+            except Exception as e:  # noqa: BLE001
+                errs = list(errs) + [f"escalate: {e}"]
+                break
+        good = [b for b in bullets if not [e for e in check([b], F, release) if not e.startswith("מספר נקודות")]][:6]
+        if 4 <= len(good) and not check(good, F, release):
+            return good
     log.append(f"{t}: rejected {errs[:3]}")
     return None
 
