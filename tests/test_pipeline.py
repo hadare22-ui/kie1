@@ -3709,7 +3709,7 @@ class EarningsSummaryTest(unittest.TestCase):
         calls = []
         bad = ES_GOOD.replace("92.3", "97.7")
         self._run(bad, calls)
-        self.assertEqual(len(calls), 2)  # ניסיון + תיקון אחד
+        self.assertEqual(len(calls), 3)  # ניסיון + תיקון + ניסיון אחד במודל חזק (22.12); 3 נקודות תקינות בלבד — לא מספיק להצלה
         d = json.loads(self.tmp.read_text(encoding="utf-8"))
         self.assertEqual(d["items"], {})
         self.assertEqual(d["failed"]["0001-26-1"]["n"], 1)
@@ -4068,3 +4068,49 @@ def test_news_deep_pipeline_with_fake_model(tmp_path, monkeypatch):
     assert any("בתיק" in e for e in nd.check(dict(good, impacts=[{"t": "AAPL", "dir": "+", "str": 1, "why": "x"}]), port, src))
     net = nd.net_by_ticker([good, {"impacts": [{"t": "NVDA", "dir": "-", "str": 1, "why": "y"}, {"t": "MSFT", "dir": "+", "str": 2, "why": "z"}]}])
     assert net["NVDA"] == {"net": 2, "n": 2} and net["MSFT"]["net"] == 2
+
+
+def test_salvage_drops_only_bad_sentences():
+    """22.12: טקסט שנפסל לא נזרק — רק המשפט הפגום נמחק, והשאר עובר את הבדיקה המלאה."""
+    sv = load_module("salvage")
+    src = "S&P 500 rose 0.8% to 6,900. Nvidia gained 2.1%."
+    text = "<p>מדד S&P 500 עלה ב-0.8% ל-6,900 (יאהו פייננס). אנבידיה עלתה ב-2.1%. המדד יגיע ל-8,000 נקודות.</p>"
+    out, n = sv.drop_bad_sentences(text, src)
+    assert n == 1 and "8,000" not in out and "0.8%" in out and "2.1%" in out and out.startswith("<p>") and out.endswith("</p>")
+    # פסקה שכולה פגומה יורדת, השנייה נשארת
+    out, n = sv.drop_bad_sentences("<p>מספר 77.7% לא קיים.</p><p>אנבידיה עלתה ב-2.1%.</p>", src)
+    assert n == 1 and out == "<p>אנבידיה עלתה ב-2.1%.</p>"
+    # בדיקה נוספת לפי משפט (ביטוי אסור)
+    out, n = sv.drop_bad_sentences("אנבידיה עלתה ב-2.1%. כדאי לקנות.", src, extra=lambda t: ["אסור"] if "כדאי" in t else [])
+    assert n == 1 and out == "אנבידיה עלתה ב-2.1%."
+    obj, n = sv.salvage_obj({"headline": "עלייה של 2.1%. ירידה של 9.9%.", "points": [["א", "עלייה של 0.8%. ועוד 5.5%."]],
+                             "sections": [{"id": "a", "html": "<p>עלייה של 0.8%. ירידה של 3.3%.</p>"}]},
+                            ["headline", "points[][1]", "sections[].html"], src)
+    assert n == 3 and "9.9" not in obj["headline"] and "5.5" not in obj["points"][0][1] and "3.3" not in obj["sections"][0]["html"]
+
+
+def test_news_deep_repair_keeps_valid_parts():
+    nd = load_module("news_deep")
+    port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA"}}
+    src = "Nvidia said data center revenue rose 66% to $51.2 billion."
+    o = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "summary": "אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 2 + "המניה תעלה ב-40%.",
+         "behind": "הביקוש לשבבים נמשך.", "impacts": [{"t": "NVDA", "dir": "+", "str": 3, "why": "צמיחה מהירה."}, {"t": "AAPL", "dir": "+", "str": 1, "why": "x"}],
+         "portfolio": "חשיפה גבוהה לבינה מלאכותית."}
+    assert nd.check(o, port, src)
+    r = nd.repair(o, port, src)
+    assert r and nd.check(r, port, src) == [] and "40%" not in r["summary"] and [x["t"] for x in r["impacts"]] == ["NVDA"]
+
+
+def test_company_weekly_salvage_then_escalate(monkeypatch):
+    cw = load_module("company_weekly")
+    F = {"ticker": "NVDA", "d1": "+2.1%", "news": [{"title": "Nvidia revenue rose 66%"}]}
+    calls = []
+
+    def fake_ask(body, key):
+        calls.append(body["model"])
+        if len(calls) <= 2:
+            return {"content": [{"type": "text", "text": "אנבידיה עלתה +2.1% השבוע, אחרי דיווח על צמיחה של 66% בהכנסות (רויטרס). היעד הבא הוא 999 דולר למניה."}]}
+        return {"content": [{"type": "text", "text": "x"}]}
+    monkeypatch.setattr(cw, "ask", fake_ask)
+    t, text, err = cw.write_one("NVDA", F, "k", "claude-haiku-5-5")
+    assert err is None and "999" not in text and "66%" in text and len(calls) == 2  # הצלה בלי מודל נוסף

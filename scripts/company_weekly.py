@@ -155,6 +155,25 @@ def write_one(t, F, key, model, tmpl=None):
         if not errs:
             return t, text, None
         prompt += "\n\nהטקסט הקודם נפסל: " + "; ".join(errs) + ". כתוב מחדש — רק מספרים שמופיעים בעובדות כפי שהם, ובכיוון הנכון (חיובי = עלה, שלילי = ירד)."
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): מחיקת המשפטים הפגומים, ואז ניסיון אחד במודל חזק יותר
+    import salvage
+    fj = json.dumps(F, ensure_ascii=False)
+    extra = lambda s: ["ביטוי אסור"] if any(f in s.lower() for f in FORBIDDEN) else []  # noqa: E731
+    fixed, n = salvage.drop_bad_sentences(text, fj, fj, None, extra)
+    if n and not check(fixed, F):
+        return t, fixed, None
+    try:
+        res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
+        text = garble.scrub_text("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip(), f"company_weekly.{t}")
+        errs = check(text, F)
+        if errs:
+            fixed, n = salvage.drop_bad_sentences(text, fj, fj, None, extra)
+            if n and not check(fixed, F):
+                text, errs = fixed, []
+        if not errs:
+            return t, text, None
+    except Exception as e:  # noqa: BLE001
+        errs = list(errs) + [f"escalate: {e}"]
     return t, None, f"{t}: rejected {errs[:3]}"
 
 

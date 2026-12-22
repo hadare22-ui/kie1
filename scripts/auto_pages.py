@@ -28,7 +28,8 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import market_session  # noqa: E402
+import market_session
+import salvage  # noqa: E402
 from auto_brief import ask, NUM, norm, FORBIDDEN, direction_errors, numbers_ok_set, unknown_numbers, signed, market_open_us, fix_signs_obj  # noqa: E402
 import garble  # noqa: E402
 import collect_research as cr  # noqa: E402
@@ -272,18 +273,28 @@ def clean(o):
     return o
 
 
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", re.I)
+
+
+def sentence_extra(plain):
+    """בדיקות שחלות על כל משפט בנפרד (משמשות גם להצלת טקסט שנפסל)."""
+    errs = []
+    if any(f in plain.lower() for f in FORBIDDEN):
+        errs.append("ביטוי אסור")
+    meta = META.search(plain)
+    if meta:
+        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
+    return errs
+
+
 def check(text, facts, old="", now=None, session=True):
     fj = json.dumps(facts, ensure_ascii=False) + " " + old
     plain = TAGS.sub(" ", text)
     errs = [f"מספר שאינו במקורות: {n}" for n in unknown_numbers(plain, fj)]
     errs += direction_errors(plain, json.dumps(facts, ensure_ascii=False))
+    errs += sentence_extra(plain)
     if re.search(r"<(?!/?(p|b|br)\b)[a-z]", text, re.I):
         errs.append("תגית HTML אסורה")
-    if any(f in plain.lower() for f in FORBIDDEN):
-        errs.append("ביטוי אסור")
-    meta = re.search(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", plain, re.I)
-    if meta:
-        errs.append(f"הערה על הנתונים עצמם ('{meta.group(0)}') — אסור באתר; כתוב רק על השוק")
     if len(plain.strip()) < 80:
         errs.append("קצר מדי")
     if now and session:
@@ -329,6 +340,29 @@ def write(name, instructions, facts, old="", maxlen=1400):
             LOG["written"].append(name)
             return text
         prompt += "\n\nהטקסט הקודם נפסל: " + "; ".join(errs[:6]) + ". כתוב מחדש."
+    # לא נשארים טקסטים שלא חודשו (המשתמש, 22.12): 1) מוחקים רק את המשפטים הפגומים; 2) ניסיון אחד במודל חזק יותר
+    session = not re.match(r"regions\.(asia|europe)\.", name)
+    src = json.dumps(facts, ensure_ascii=False) + " " + old
+    for attempt in ("salvage", "escalate"):
+        if attempt == "escalate":
+            try:
+                res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 3000, "messages": [{"role": "user", "content": prompt}]}, KEY)
+                text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text").strip()
+                text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text).strip()
+                text = fix_signs_obj(garble.scrub_text(text, f"pages.{name}"))
+                if text and not text.startswith("<p>"):
+                    text = "<p>" + text + "</p>"
+            except Exception as e:  # noqa: BLE001
+                LOG["errors"].append(f"{name}: escalate {e}")
+                break
+            errs = check(text, facts, old, NOW, session=session)
+            if not errs:
+                LOG["written"].append(f"{name} (מודל חזק)")
+                return text
+        fixed, n = salvage.drop_bad_sentences(text, src, json.dumps(facts, ensure_ascii=False), NOW if session else None, sentence_extra)
+        if n and not check(fixed, facts, old, NOW, session=session):
+            LOG["written"].append(f"{name} (נמחקו {n} משפטים)")
+            return fixed
     LOG["rejected"].append(f"{name}: {errs[:3]}")
     return None
 

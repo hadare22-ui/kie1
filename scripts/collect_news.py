@@ -424,6 +424,19 @@ def title_numbers(title):
 OP_ATTR = re.compile(r"לדעת|לטענת|לשיטת|לפי (?:הכותב|הכותבת|הטור)|הכותב|הכותבת|טוען|טוענת|סבור|סבורה|מעריך|מעריכה|קורא|קוראת|מציע|מציעה|מבקר|מבקרת|מזהיר|מזהירה|מצדד|מצדדת|בעמדתו|בעמדתה|לדידו|לדידה")
 
 
+def salvage_explained(o, it, now=None):
+    """הסבר שנפסל: מחיקת המשפטים הפגומים ב'מה קרה'/'למה זה חשוב' (מספר שאינו במקור, ביטוי אסור, סשן, משובש)."""
+    import salvage
+    from auto_brief import FORBIDDEN
+    src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
+
+    def extra(t):
+        return (["אסור"] if any(f in t.lower() for f in FORBIDDEN) else []) + (["מטא"] if META_RX.search(t) else [])
+    o2, n = salvage.salvage_obj(o, ["what", "why"], src, None, now, extra)
+    o2["tickers"] = [x for x in o2.get("tickers") or [] if isinstance(x, dict)]
+    return o2 if n else None
+
+
 def check_explained(o, it, port, now=None):
     """בדיקה בקוד לכל הסבר: עברית; כל מספר מופיע במקורות (כותרות ותקצירים); מניות רק מהתיק; רמה תקינה; בלי ביטויים אסורים."""
     from auto_brief import unknown_numbers, FORBIDDEN
@@ -595,6 +608,13 @@ def explain_news(items, keep):
                 if it.get("level"):
                     continue
                 errs, val = check_explained(o, it, port, now_)
+                if errs and attempt:  # לא נשארים טקסטים שלא חודשו (22.12): מוחקים רק את המשפטים הפגומים ובודקים שוב
+                    o2 = salvage_explained(o, it, now_)
+                    if o2:
+                        e2, v2 = check_explained(o2, it, port, now_)
+                        if not e2:
+                            errs, val = [], v2
+                            log.setdefault("salvaged", []).append(it["title"][:60])
                 if errs:
                     batch_errs.append({"i": o.get("i"), "e": ", ".join(errs)})
                     if attempt:
