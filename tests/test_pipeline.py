@@ -4182,3 +4182,12 @@ def test_news_deep_candidates_include_direct_pool():
                            {"title": "Costco earnings preview", "link": "https://www.fool.com/investing/2026/12/22/costco/", "src": "The Motley Fool", "date": "22.12.2026", "time": "17:00"}]}
     c = nd.candidates(hot, port, set(), "22.12.2026")
     assert [x["item"]["link"] for x in c] == ["https://www.fool.com/investing/2026/12/22/why-nvidia/"] and c[0]["tickers"] == ["NVDA"]
+
+
+def test_us_hot_news_drops_local_israeli_items():
+    """22.12: ידיעה מקומית ישראלית (וילנר, הכשרת הישוב) לא נכנסת ל-10 החמות של ארה״ב; ידיעה בעברית על וול סטריט — כן."""
+    cn = load_module("collect_news")
+    assert cn.il_local("מתקרב לנמרודי: מוריס וילנר רכש מניות הכשרת הישוב ב-110 מיליון שקל")
+    assert not cn.il_local("וול סטריט ננעלה בירידה על רקע מניות השבבים")
+    assert not cn.il_local("אנבידיה זינקה אחרי הדוח")
+    assert not cn.il_local("Nvidia falls after export bill")

@@ -184,6 +184,16 @@ HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
 TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)")
 
 
+# 22.12.2026: ידיעה בעברית ב-10 החמות של ארה״ב — רק כשהיא על השוק האמריקאי/העולמי (וילנר והכשרת הישוב נכנסו לרשימה האמריקאית)
+US_HE = re.compile(r"וול סטריט|ארה[\"״]ב|אמריקא|נאסד|S&P|דאו ג|הפד\b|הפדרלי|טראמפ|ניו יורק|שבבים|בינה מלאכותית|\bAI\b|נפט|אג[\"״]ח ארה|"
+                   r"אירופה|סין|יפן|קוריאה|טייוואן|הבורסות בעולם|השווקים בעולם|גלובלי|מטבעות קריפטו|ביטקוין")
+
+
+def il_local(title):
+    """ידיעה בעברית שאינה על השוק האמריקאי/העולמי ולא על מניה מהתיק — מקומה בחדשות ישראל."""
+    return bool(re.search(r"[\u05d0-\u05ea]", title or "")) and not US_HE.search(title) and not any(p.lower() in title.lower() for p in PORT)
+
+
 def relevant(title, link="", src=None):
     """False — שיווק/תחזית/טור שיווקי, או פריט שירות שלא על חברה בתיק. טור דעה מכובד (is_opinion) נשאר — מסומן kind=opinion."""
     if HE_OPINION.search(title) or TA_STUB.search(title) or NOT_NEWS.search(title):
@@ -899,7 +909,8 @@ def main(out="data/hotnews.json", *flags):
     def day_items(d):
         k = d.strftime("%d.%m.%Y")
         if d in fetch_days:
-            return [i for i in top10(by_day[d], N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay")]
+            pool_d = by_day[d] if il else [i for i in by_day[d] if not il_local(i["title"])]  # 22.12: לא ידיעות מקומיות ב-10 של ארה״ב
+            return [i for i in top10(pool_d, N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay") and (il or not il_local(i["title"]))]
         return [i for i in (keep.get(k) or []) if not i.get("pay")] or top10(by_day[d], N)
     all_days = {d: day_items(d) for d in days}
     keep_links = {i["link"] for v in keep.values() for i in v}
