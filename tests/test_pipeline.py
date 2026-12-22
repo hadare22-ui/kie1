@@ -3254,6 +3254,19 @@ def test_trailing_sign_normalization():
     assert B.fix_signs_obj({"a": ["x 3.5%-"]}) == {"a": ["x ‎−3.5%"]}
 
 
+def test_weekday_next_to_a_date_is_corrected():
+    # 22.12.2026: התדריך כתב "ביום שישי (21.12)" ו"ביום שני (22.12)"
+    import auto_brief as B
+    T = dt.date(2026, 12, 22)
+    assert B.fix_weekdays("המדד עלה ביום שישי (21.12) ב-0.5%", T) == "המדד עלה ביום שני (21.12) ב-0.5%"
+    assert B.fix_weekdays("ביום שני (22.12) נפתח", T) == "ביום שלישי (22.12) נפתח"
+    assert B.fix_weekdays("22.12 (יום שני) היה", T) == "22.12 (יום שלישי) היה"
+    for ok in ("ביום שני, 21.12, עלה", "יום חמישי ה-17.12", "ב-21.12 עלה", "ביום שישי עלה", "31.2 (יום שני)"):
+        assert B.fix_weekdays(ok, T) == ok, ok
+    assert B.fix_weekdays("ביום שני (30.12)", dt.date(2027, 1, 2)) == "ביום רביעי (30.12)"  # בלי שנה — השנה הקרובה להיום
+    assert B.fix_signs_obj({"p": ["ביום שישי (21.12.2026)"]}) == {"p": ["ביום שני (21.12.2026)"]}
+
+
 def test_sign_vs_data_and_verb_contradictions():
     import auto_brief as B
     facts = json.dumps({"PLTR": {"w_change_pct": 1.07}, "ANT": {"d1": 4.68}})
