@@ -374,6 +374,19 @@ def il_ticker_ok(t, src):
     return bool(words) and any(w in src.replace("ביטוח לאומי", "") for w in words)
 
 
+def yahoo_port_feeds(chunk=12):
+    """22.12.2026: פיד הכותרות של יאהו לכל מניות התיק (לא רק 4) — יותר קישורים ישירים במקום הפניות Google News,
+    כך שגם 'הניתוח המעמיק' יכול לקרוא את הכתבה עצמה. נבדק עם curl: 12 סימולים בבקשה — 18 ידיעות עם קישורים ישירים."""
+    try:
+        root = pathlib.Path(__file__).resolve().parent.parent
+        port = [t for t in json.loads((root / "content/site/meta.json").read_text(encoding="utf-8")).get("portfolio", [])
+                if t not in ("NVDA", "MSFT", "AMZN", "GOOGL", "GOOG") and re.fullmatch(r"[A-Z.]{1,6}", t)]
+    except Exception:  # noqa: BLE001
+        return []
+    return [("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=" + ",".join(port[i:i + chunk]) + "&region=US&lang=en-US")
+            for i in range(0, len(port), chunk)]
+
+
 def portfolio_info():
     if MARKET == "il":
         return il_info()
@@ -822,7 +835,7 @@ def main(out="data/hotnews.json", *flags):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
-    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT):
+    for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT + yahoo_port_feeds()):
         o = o[0] if o else {}
         try:
             for i in parse(get(url), src, o.get("tz"), o.get("only")):
