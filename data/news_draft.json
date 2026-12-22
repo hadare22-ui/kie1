@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-22T10:24+02:00",
+  "generated": "2026-12-22T11:22+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3146,
+    "input_tokens": 2790,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4215,
+    "output_tokens": 4115,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2771,
+    "input_tokens": 1062,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3359,
+    "output_tokens": 1226,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,46 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 558,
+    "input_tokens": 22282,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 212,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 615,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 22033,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2543,
+    "output_tokens": 2218,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,16 +53,18 @@
    }
   ],
   "errors": [
-   "main item rejected: צינור ג'ופיטר של אורקל מאחר בשלושה חודשים; לבלום אנרג'י יש ע ['2.45', '2.45']"
+   "main item duplicate: מניות ASML צונחות ב-3% לאחר שהבית הנבחרים אישר הצעת חוק להחמ",
+   "main item duplicate: מניות אסיה נופלות ברובן לאחר שארה״ב אישרה בקרות ייצוא שבבים ",
+   "main item duplicate: מדוע מניית SK Hynix יורדת היום?"
   ],
-  "rejected": 0,
-  "items_collected": 484,
-  "items": 421,
+  "rejected": 5,
+  "items_collected": 483,
+  "items": 423,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 1,
    "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
@@ -105,7 +75,7 @@
    "ESLT": 6,
    "NICE": 2,
    "TEVA": 0,
-   "ICL": 1,
+   "ICL": 3,
    "AZRG": 1,
    "NWMD": 2
   },
@@ -117,139 +87,48 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main_items": 2,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "רגולציה",
    "d": "22.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
+    "MSFT": "-"
    },
-   "impact": "אנבידיה, ברודקום, TSMC, מייקרון, SK Hynix, קוואלקום ומרוול עשויות להיפגע מהגבלות על מכירות לסין.",
-   "k": 2026122261,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין מחריפה, ומשקיעים מתמחרים סיכון רגולטורי גובר בשרשרת אספקת ה-AI.",
-   "src": "Yahoo! Finance Canada",
-   "sum": "ארה״ב אישרה בקרות יצוא חדשות על שבבים לסין, ומניות באסיה נחלשו ברובן. המגבלות מכוונות לחברות השבבים והזיכרון המובילות בתיק.",
+   "impact": "מיקרוסופט עשויה לחוות לחץ רגולטורי על מודל המנויים והשילוב של שירותי AI בפלטפורמות שלה.",
+   "k": 2026122266,
+   "macro": "הרגולציה האירופית על ענקיות הטכנולוגיה ממשיכה להתהדק, במיוחד בתחום ה-AI.",
+   "src": "ביזפורטל",
+   "sum": "הרגולטור האיטלקי פתח בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט, במסגרת בדיקה של פרקטיקות עסקיות וחוויית המשתמש.",
    "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
+    "MSFT"
    ],
-   "title": "מניות באסיה נופלות לאחר אישור בקרות יצוא שבבים לסין בארה״ב",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUm4xSDJ0NXVTajNqbi1zUWRqczV2cGRwbHF4QnptUXI3aWpyTDdVcUhHSFQzc2ZsN3B6Q0pKa1l0ZTBHSUNxXzllVlRJN0twbWY5UXpmVVRIU2tIdTVCUUNsakFLeTRacXJjR2VtSHAtS3lmT0pkVzNuYXdhVzMyOHdR?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-"
-   },
-   "impact": "אנבידיה, ברודקום, TSMC, מייקרון ו-SK Hynix חשופות להחמרת הרגולציה על יצוא שבבי AI.",
-   "k": 2026122262,
-   "macro": "הקונגרס מזרז צעדי פיקוח על שוק ה-AI, והסיכון הרגולטורי הופך לגורם מרכזי בתמחור מניות השבבים.",
-   "src": "CNBC",
-   "sum": "בית הנבחרים האמריקאי אישר הצעת חוק שמחמירה את בקרות הייצוא של שבבי בינה מלאכותית, ומניית ASML ירדה כ-3%. ההצעות הועברו בעקבות שערוריית אנבידיה.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY"
-   ],
-   "title": "מניות ASML צונחות כ-3% לאחר שהבית הנבחרים אישר הצעת חוק להחמרת בקרות הייצוא של AI",
+   "title": "איטליה פתחה בחקירה על מגבלות השימוש במנויים של גוגל ומיקרוסופט",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX3Y2bTB3NE5BZ1FYOXpXRTZZZldSVkZfa1c3QWI1VGQ0bUhENnJNbW8xaTdmTENkSnAwQkRWOEhTS3hIMkxJNnhDeVFXeDd3bzBHQmlibUhjWG1jSWVhTXdHRnB0MkxFbl83VjA4NmdpUl9QZjBYOXBSdlZ2Q2VtN3JkeDM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5rOURKdVRwZGlMVHljMFFILXVoRXV6TWI3M0ttS3BKQWNsMHYxOXZYdlE3SGtFSkg0LUc5SWJnNUFxMi1ZRGNJQWhvUmpITzRHMUZzS1MtZlllc3ZVWVdmTUJnSFFuNlg4NFFTcg?oc=5",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "זיכרון",
    "d": "22.12.2026",
    "eff": {
-    "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-"
+    "MU": "+",
+    "NVDA": "±"
    },
-   "impact": "אנבידיה, ברודקום, מייקרון, קוואלקום ומרוול חשופות לסיכון של תגובה סינית שתפגע בהכנסות או בשרשרת האספקה.",
-   "k": 2026122263,
-   "macro": "הסכסוך הטכנולוגי בין ארה״ב לסין מתעצם, ומוסיף לחץ על חברות השבבים הגלובליות.",
-   "src": "Yahoo News Singapore",
-   "sum": "סין הגיבה למגבלות השבבים האמריקאיות החדשות ואיימה ב״צעדי נגד״. הדבר מוסיף אי-ודאות לגבי הכנסות החברות הפועלות בשוק הסיני.",
+   "impact": "מיקרון נהנית מביקוש גבוה לזיכרון HBM ומחסור בהיצע, בעוד אנבידיה תלויה בזמינות הזיכרון למעבדי ה-AI שלה.",
+   "k": 2026122267,
+   "macro": "מחסור בזיכרון הוא אחד המגבלות המרכזיות על קצב פיתוח תשתיות הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטית הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM, והנושא עומד במרכז תשומת הלב בשוק.",
    "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
     "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL"
+    "NVDA"
    ],
-   "title": "סין מאיימת ב״צעדי נגד״ בעקבות מגבלות חדשות של ארה״ב על שבבים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9VUFZWT3QyNURvUEdSellzTDVMc0FjbmtEajNOSEV3Uk02Ump4TXdqTDBBVk1PVVNQelhrTEFTM0N2dnNIS0lJS0VaN0tMaWlqNGhoOHl0cXZGRFZXaGI1T2xtNk1VNXpBY1diMVZYUG1JYnBGZlFSSWx3?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "22.12.2026",
-   "eff": {
-    "QCOM": "-",
-    "MU": "±"
-   },
-   "impact": "קוואלקום חשופה לחולשה בביקוש למכשירים ניידים; מייקרון מושפעת מהלחץ על מחירי הזיכרון בצד הצרכני.",
-   "k": 2026122264,
-   "macro": "ביקוש הצרכנים למכשירים ניידים נחלש בעוד מחירי הזיכרון גבוהים, מה שמעמיד את שרשרת המוצרים תחת לחץ.",
-   "src": "Investing.com",
-   "sum": "מניית קוואלקום ירדה כ-2.2% ביום המסחר האחרון, לצד דיווחים על לחץ צרכני מול מחירי הזיכרון. יחידת הטלפונים של מייקרון צמחה ב-3% בלבד וחטאה בתחזיות ב-5%.",
-   "t": [
-    "QCOM",
-    "MU"
-   ],
-   "title": "מניית קוואלקום צונחת היום; מייקרון: הצרכנים מתנגדים למחירי הזיכרון",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQS0JNNVRPYWoydUpwSVVCRUxydmFEcFRaVU5uMjlQZUxxay03MXVWM3V5ZUZnUUo5dl9lbFBlMmZKYXh0Wmh0aHlyVTY2aWdWbnhsTFdORVI2WTZQY1NwWXhtN2VyWmVpNUZsNzk2T21FZFlOVGxNaTBpamJhYTN0bUo4amhQSW1SUDVNdE5Jem9wS0lMNUc2cHJ6TXZydw?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "22.12.2026",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "-"
-   },
-   "impact": "קורוויב (CRWV) חשופה לסיכון מינוף וחוב גבוה; נביוס (NBIS), שנסחרת באותו מגזר, עשויה להיות מושפעת מהסנטימנט.",
-   "k": 2026122265,
-   "macro": "חוב ההשקעות בתשתיות AI גדל במהירות, וחברות ענן שמתבססות על מינוף מתמודדות עם שאלות על יכולת ההחזר.",
-   "src": "Investing.com",
-   "sum": "מניית CoreWeave ירדה ביום המסחר, לאחר שהמשקיע סטיב אייזמן אמר שהחברה עלולה לפשוט את הרגל. המניה נסוגה לאחר זינוק של 36% בשבוע הקודם, ורשימת מדד נאסד״ק 100 נותרה תחת לחץ.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "מדוע מניית CoreWeave יורדת היום? סטיב אייזמן מזהיר מפשיטת רגל",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUjYyZUZQbnJ2VVZUblM3TXdLRkI2eGhFTGVHd3pnVUlCUVlxdXBaTFlMWldOOEEybDlKbWpvbzVJcEZTQ0pxdG9GQnFGekpKVS1JZy1Od2FSb0lXQkwzWFdvZkRKOTYxMUdJQzJLRWVkZDBRRENyOWlTWndiZUx1cmpoREJRN3dYRmREMnhUdkhuOXhWdTZWSUJxbFczMXc?oc=5",
+   "title": "מיקרון, אנבידיה ו-AMD במרכז תשומת הלב לאחר שבת קינדיג הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPb2NxNnN4ZE1lX2ZZOE05VVlJUV9uazFqU2REaUFJcF91S0Q0WXdpbE5DMFN1QUVEYjZEcVBBcmRPSlo5ZGNHdEIzT0JIb0h3T1Z4S21UdVJYVk9zRG5DVUpQcnl0Z0NnY0FRMExBRGJOc1UwQzVsSXBsaUhpY3hRdjVJTG9nLTZYZVJ0OFZoRnhEUVZI?oc=5",
    "auto": true
   }
  ]

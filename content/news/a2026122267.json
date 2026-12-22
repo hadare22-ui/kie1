@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "22.12.2026",
+ "eff": {
+  "MU": "+",
+  "NVDA": "±"
+ },
+ "impact": "מיקרון נהנית מביקוש גבוה לזיכרון HBM ומחסור בהיצע, בעוד אנבידיה תלויה בזמינות הזיכרון למעבדי ה-AI שלה.",
+ "k": 2026122267,
+ "macro": "מחסור בזיכרון הוא אחד המגבלות המרכזיות על קצב פיתוח תשתיות הבינה המלאכותית.",
+ "src": "Yahoo Finance",
+ "sum": "אנליסטית הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM, והנושא עומד במרכז תשומת הלב בשוק.",
+ "t": [
+  "MU",
+  "NVDA"
+ ],
+ "title": "מיקרון, אנבידיה ו-AMD במרכז תשומת הלב לאחר שבת קינדיג הזהירה כי זיכרון AI מהדור הבא עלול להחמיר את מחסור ב-DRAM",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPb2NxNnN4ZE1lX2ZZOE05VVlJUV9uazFqU2REaUFJcF91S0Q0WXdpbE5DMFN1QUVEYjZEcVBBcmRPSlo5ZGNHdEIzT0JIb0h3T1Z4S21UdVJYVk9zRG5DVUpQcnl0Z0NnY0FRMExBRGJOc1UwQzVsSXBsaUhpY3hRdjVJTG9nLTZYZVJ0OFZoRnhEUVZI?oc=5",
+ "auto": true
+}
