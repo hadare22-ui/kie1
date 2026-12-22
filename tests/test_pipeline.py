@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.pop("FRED_API_KEY", None)  # הבדיקות בלי רשת מדמות את ה-CSV; בדיקת הממשק (FredApi) קובעת את המפתח בעצמה
 # תדירות המודל (config/ai_schedule.json) תלויה בשעה; הבדיקות הקיימות מניחות ריצת מודל. בדיקות התזמון מנקות את המשתנים בעצמן.
 os.environ.setdefault("AI_NEWS_ALWAYS", "1")
+os.environ["AI_SPEND_FILE"] = os.path.join(tempfile.mkdtemp(), "ai_spend.json")  # מד העלות לא נכתב למאגר בבדיקות
 os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
@@ -4129,3 +4130,30 @@ def test_pages_clean_html_drops_heading_paragraph():
     assert ap.clean_html("<p><b>התמונה האזורית.</b></p>\n<p>בוול סטריט ובוווול.</p>") == "<p>בוול סטריט ובוול.</p>"
     assert ap.clean_html("<p><b>השקלול כעת.</b> המניות עלו.</p>").startswith("<p><b>השקלול כעת.</b>")
     assert ap.clean_html("<p><b>התמונה האזורית.</b> מדדי המניות עלו.</p>") == "<p>מדדי המניות עלו.</p>"
+
+
+def test_ai_budget_records_and_caps(tmp_path, monkeypatch):
+    """22.12: מד עלות — כל קריאה נרשמת לפי המחירון; בתקרה — המודל נעצר ו-capped נרשם."""
+    monkeypatch.setenv("AI_SPEND_FILE", str(tmp_path / "spend.json"))
+    ab = load_module("ai_budget")
+    monkeypatch.setattr(ab, "cfg", lambda: {"monthly_usd": 0.001, "prices": {"claude-haiku-5-5": {"in": 0.10, "out": 0.50}}})
+    c = ab.record("claude-haiku-5-5-20261201", {"input_tokens": 1_000_000, "output_tokens": 0})
+    assert abs(c - 0.10) < 1e-9
+    assert ab.cost("claude-haiku-5-5", {"input_tokens": 0, "output_tokens": 2_000_000}) == 1.0
+    assert ab.over()
+    d = json.loads((tmp_path / "spend.json").read_text())
+    m = d["months"][ab.month()]
+    assert m["capped"] and m["calls"] == 1
+    # מודל לא מוכר — מחיר גבוה (לא להמעיט)
+    assert ab.cost("mystery", {"input_tokens": 1_000_000}) >= 2
+
+
+def test_ask_blocked_when_budget_over(monkeypatch):
+    B = load_module("auto_brief")
+    monkeypatch.setattr(B.ai_budget, "over", lambda now=None: True)
+    monkeypatch.setattr(B, "_post", lambda p, k: (_ for _ in ()).throw(AssertionError("must not call API")))
+    try:
+        B.ask({"model": "claude-haiku-5-5", "messages": []}, "k")
+        assert False
+    except B.CreditExhausted:
+        pass
