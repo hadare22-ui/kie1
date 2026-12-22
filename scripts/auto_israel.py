@@ -434,7 +434,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="יצירה במודל גם אם כבר נוצרה סקירה היום")
     ap.add_argument("--mode", type=str.lower, choices=["draft", "live"], default="draft")
-    ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or "claude-sonnet-5-5")  # 10.12.2026: מודל חזק — Haiku טעה במספרים ובכיוונים והסקירה נפסלה
+    ap.add_argument("--model", default=os.environ.get("ISRAEL_MODEL") or os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5")  # 22.12.2026 (המשתמש): מודל זול. טקסט שנפסל — נשארת הסקירה הקודמת (עד 36 שעות)
     a = ap.parse_args(argv)
     now = dt.datetime.now(IL)
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
