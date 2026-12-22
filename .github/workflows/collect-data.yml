@@ -94,6 +94,8 @@ jobs:
           fi
           python3 scripts/run_step.py "היסטוריית שווי" -- python3 scripts/val_history.py
       - name: Ideas agent (momentum template, 13F new positions, insider buys, upgrades; paper portfolio vs S&P 500) — non-blocking, no model
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "סוכן הרעיונות" -- python3 scripts/ideas.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:

@@ -4256,3 +4256,18 @@ def test_ideas_figi_fallback_us_only():
         return json.dumps([{"data": [{"ticker": "J4D", "exchCode": "GR", "marketSector": "Equity"}, {"ticker": "SYY*", "exchCode": "MM", "marketSector": "Equity"}]},
                            {"data": [{"ticker": "TE1", "exchCode": "GR", "marketSector": "Equity"}]}])
     assert ib.figi(["US8718291078", "US09073M1045"], {}, post=post, pause=0) == {"US8718291078": "SYY", "US09073M1045": None}
+
+
+def test_ideas_universe_expansion_not_new_momentum(tmp_path, monkeypatch):
+    """22.12: מניות שנכנסו עכשיו ליקום (הרחבה מ-22 ל-500) לא נחשבות "עברו לראשונה" — רק נכנסות לבסיס."""
+    ib = load_module("ideas")
+    monkeypatch.setattr(ib, "OUT", tmp_path / "ideas.json")
+    monkeypatch.setattr(ib, "UNI", tmp_path / "universe.json")
+    sub = json.dumps({"filings": {"recent": {"form": [], "accessionNumber": [], "filingDate": [], "primaryDocument": []}}})
+    get = lambda url: sub if "submissions" in url else "{}"  # noqa: E731
+    up, sp = _ideas_rows(), _ideas_rows(start=6000, step=1)
+    (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["AAA"]}}}))
+    ib.run(now=dt.datetime(2026, 12, 1, 22, tzinfo=dt.timezone.utc), get=get, prices={"AAA": up, "^GSPC": sp}, cikmap={})
+    (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["AAA", "BBB"]}}}))
+    s = ib.run(now=dt.datetime(2026, 12, 2, 22, tzinfo=dt.timezone.utc), get=get, prices={"AAA": up, "BBB": up, "^GSPC": sp}, cikmap={})
+    assert not any(i["t"] == "BBB" for i in s["ideas"]) and "BBB" in s["prev_pass"]

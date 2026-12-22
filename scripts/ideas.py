@@ -396,9 +396,12 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
     last_close = max((dt.date.fromisoformat(m["date"]) for m in metrics.values()), default=None)
 
     first = not state.get("prev_pass")  # ריצה ראשונה: עד 10 מהחזקים ביותר, לא מאות
-    new_mom = sorted(passing - set(state.get("prev_pass") or []), key=lambda t: -rs[t])[: (10 if first else MAX_NEW_MOMENTUM)]
+    # מניה שנכנסה עכשיו ליקום (לא נסרקה בריצה הקודמת) — לא "עברה לראשונה": היא רק נבדקה לראשונה. נכנסת לבסיס בלי רעיון.
+    fresh = set(metrics) - set(state.get("scanned") or []) if state.get("scanned") else set()
+    new_mom = sorted(passing - set(state.get("prev_pass") or []) - fresh, key=lambda t: -rs[t])[: (10 if first else MAX_NEW_MOMENTUM)]
     if metrics:  # בלי מחירים לא מאבדים את המצב הקודם
         state["prev_pass"] = sorted(passing)
+        state["scanned"] = sorted(set(metrics) | set(state.get("scanned") or []))
     for t in new_mom:
         m = metrics[t]
         sig.append((t, {"k": "momentum", "who": "תבנית המגמה (מינרביני)", "d": m["date"], "src": "יאהו פייננס",
@@ -435,6 +438,23 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
         state["ideas"].append(idea)
         by_t[t] = idea
         added += 1
+
+    # השלמה: רעיון שנוצר כשהשם או בדיקת ה-SEC לא היו זמינים (כשל זמני) — מושלם בריצה הבאה
+    gaps = [i for i in state["ideas"] if i.get("name") in (None, "", i["t"]) or not i.get("sec")]
+    if gaps:
+        if cik is None or not titles:
+            try:
+                rows_ = json.loads(get("https://www.sec.gov/files/company_tickers.json")).values()
+                cik = cik or {v["ticker"].upper().replace(".", "-"): int(v["cik_str"]) for v in rows_}
+                titles = {v["ticker"].upper().replace(".", "-"): v.get("title", "") for v in rows_}
+            except Exception as e:  # noqa: BLE001
+                log["errors"].append(f"SEC tickers: {e}")
+        for i in gaps[:30]:
+            if i.get("name") in (None, "", i["t"]):
+                i["name"] = names.get(i["t"]) or titles.get(i["t"]) or i["t"]
+            if not i.get("sec") and (cik or {}).get(i["t"]):
+                i["sec"] = sec_check(i["t"], cik[i["t"]], get)
+                i["breaks"] = breaks(metrics.get(i["t"]) if not i.get("lv") else dict(i["lv"]), i["sec"]) if (metrics.get(i["t"]) or i.get("lv")) else breaks(None, i["sec"])
 
     # תיק הנייר: כניסה בסגירה הראשונה אחרי היום שבו הרעיון הופיע; S&P 500 באותו יום
     for i in state["ideas"]:
