@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import api_credit  # noqa: E402
+import ai_budget  # noqa: E402
 import garble  # noqa: E402
 import market_session  # noqa: E402
 IL = ZoneInfo("Asia/Jerusalem")
@@ -285,11 +286,14 @@ def ask(payload, key):
     """קריאה למודל בלי "חשיבה" (לא נחוצה לניסוח, ואוכלת את תקציב הפלט). אם המודל לא מקבל פרמטר — ניסיון חוזר בלעדיו."""
     if _CREDIT["out"]:
         raise CreditExhausted("API 400: " + _CREDIT["msg"])
+    if ai_budget.over():  # תקרה חודשית (config/ai_budget.json) — הטקסטים הקיימים נשארים
+        _CREDIT.update(out=True, msg="monthly budget reached")
+        raise CreditExhausted("monthly budget reached")
     payload = dict(payload, thinking={"type": "disabled"})
     for _ in range(3):
         try:
             res = _post(payload, key)
-            _note_success()
+            _note_success(res, payload.get("model", ""))
             return res
         except CreditExhausted:
             raise  # בלי ניסיון חוזר (לא בלי thinking ולא המתנה)
@@ -305,11 +309,16 @@ def ask(payload, key):
                 payload.pop(k)
             print(f"retry without {dropped} after: {msg[:200]}", file=sys.stderr)
     res = _post(payload, key)
-    _note_success()
+    _note_success(res, payload.get("model", ""))
     return res
 
 
-def _note_success():
+def _note_success(res=None, model=""):
+    if res is not None:
+        try:
+            ai_budget.record(res.get("model") or model, res.get("usage") or {})
+        except Exception as e:  # noqa: BLE001  מד העלות לא מפיל ריצה
+            print(f"ai_budget: {e}", file=sys.stderr)
     if not _CREDIT["checked"]:
         _CREDIT["checked"] = True
         api_credit.mark_ok()
