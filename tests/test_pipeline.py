@@ -4114,3 +4114,17 @@ def test_company_weekly_salvage_then_escalate(monkeypatch):
     monkeypatch.setattr(cw, "ask", fake_ask)
     t, text, err = cw.write_one("NVDA", F, "k", "claude-haiku-5-5")
     assert err is None and "999" not in text and "66%" in text and len(calls) == 2  # הצלה בלי מודל נוסף
+
+
+def test_direction_quoted_from_source_not_rejected():
+    """22.12: 'צפי ... ירד 6.0%' מצוטט מכותרת — לא נפסל כי מניה אחרת עלתה 6.0%; בלי ציטוט כזה — עדיין נפסל."""
+    B = load_module("auto_brief")
+    fj = json.dumps({"members": [{"ticker": "NVDA", "change_week": "+6.0%"}], "headlines": [{"title": "Micron next-year forecast fell 6.0%"}]})
+    assert B.direction_errors("צפי מיקרון לשנה הבאה ירד 6.0%.", fj) == []
+    assert B.direction_errors("אנבידיה ירדה 6.0% בשבוע.", json.dumps({"members": [{"change_week": "+6.0%"}]}))
+
+
+def test_pages_clean_html_drops_heading_paragraph():
+    ap = load_module("auto_pages")
+    assert ap.clean_html("<p><b>התמונה האזורית.</b></p>\n<p>בוול סטריט ובוווול.</p>") == "<p>בוול סטריט ובוול.</p>"
+    assert ap.clean_html("<p><b>השקלול כעת.</b> המניות עלו.</p>").startswith("<p><b>השקלול כעת.</b>")
