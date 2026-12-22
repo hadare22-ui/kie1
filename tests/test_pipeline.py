@@ -4128,3 +4128,4 @@ def test_pages_clean_html_drops_heading_paragraph():
     ap = load_module("auto_pages")
     assert ap.clean_html("<p><b>התמונה האזורית.</b></p>\n<p>בוול סטריט ובוווול.</p>") == "<p>בוול סטריט ובוול.</p>"
     assert ap.clean_html("<p><b>השקלול כעת.</b> המניות עלו.</p>").startswith("<p><b>השקלול כעת.</b>")
+    assert ap.clean_html("<p><b>התמונה האזורית.</b> מדדי המניות עלו.</p>") == "<p>מדדי המניות עלו.</p>"
