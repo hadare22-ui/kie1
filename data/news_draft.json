@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T15:09+02:00",
+  "generated": "2026-12-23T15:22+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1667,
+    "input_tokens": 1084,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1939,
+    "output_tokens": 1127,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 17228,
+    "input_tokens": 16333,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2463,
+    "output_tokens": 2383,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,13 +37,13 @@
    }
   ],
   "errors": [
-   "main item duplicate: סמסונג צופה שצריכת זיכרון KV Cache לבדה של AI תעלה על היצע ה",
-   "main item duplicate: מניות השבבים נופלות לאחר שהבית הנבחרים אישר הצעת חוק המחמירה",
-   "main item duplicate: מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על"
+   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
+   "main item duplicate: S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד ומזהירה מהורד",
+   "main item duplicate: מניית אנתרופיק ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100"
   ],
   "rejected": 0,
-  "items_collected": 267,
-  "items": 267,
+  "items_collected": 271,
+  "items": 270,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -64,14 +64,14 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 3,
+   "checked": 5,
    "dead": 0,
    "replaced": 2,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main_items": 2,
   "pruned": []
  },
  "main": [
@@ -79,67 +79,50 @@
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "MU": "±",
-    "NVDA": "±",
-    "AVGO": "±"
+    "NVDA": "-",
+    "AMD": "-",
+    "MU": "-",
+    "AVGO": "-"
    },
-   "impact": "מיקרון (MU), אנבידיה (NVDA) וברודקום (AVGO) נמצאות במוקד ההערכה, ולכן כל אכזבה בתחזיות תשפיע עליהן במיוחד.",
-   "k": 2026122374,
-   "macro": "מגזר השבבים נושא את עיקר נטל הצמיחה בשוק ה-AI, ולכן ריכוזיות זו הופכת את המגזר לרגיש במיוחד לשינוי בציפיות.",
-   "src": "Yahoo Finance",
-   "sum": "לפי ברין טלקינגטון, מיקרון, אנבידיה וברודקום אמורות להניע כ-40% מצמיחת הרווחים בשנה הבאה, ולכן כל החלקה בהן תהיה משמעותית.",
+   "impact": "מושפעות מניות NVDA, AMD, MU ו-AVGO, שנחשפות ישירות לשוק שבבי ה-AI ולתנודות המגזר.",
+   "k": 2026122377,
+   "macro": "תנודתיות גבוהה במגזר השבבים מלווה את מאבק הרגולציה על יצוא שבבים לסין.",
+   "src": "CNBC",
+   "sum": "המניות שזזו הכי הרבה ביום רביעי כללו כורי מתכות נדירות, יצרניות שבבי AI ו-Anthropic. במחירי היום האחרון MU ירדה ב-3.26%, NVDA ב-4.60% ו-AMD ב-5.80%.",
    "t": [
-    "MU",
     "NVDA",
+    "AMD",
+    "MU",
     "AVGO"
    ],
-   "title": "שלוש חברות סמיקונדקטור צפויות להניע כ-40% מצמיחת הרווחים בשנה הבאה",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/three-semis-drive-about-40-of-earnings-growth-next-year-per-bryn-talkington-micron-nvidia-and-broadcom-cant-slip?ref=yahoofinance&tlnk=yf-261223-pg692282&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "23.12.2026",
-   "eff": {
-    "BE": "-",
-    "VRT": "±",
-    "CEG": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) מושפעת מעיכובים בפרויקטים, ומהתחרות על חשמל למרכזי נתונים שמשפיעה גם על ורטיב (VRT) ו-Constellation Energy (CEG).",
-   "k": 2026122375,
-   "macro": "הביקוש הגובר לחשמל למרכזי נתונים מייצר הזדמנויות בתחום האנרגיה, אך גם חושף סיכוני ביצוע.",
-   "src": "Yahoo Finance",
-   "sum": "מניית Bloom Energy (BE) נסחרה בירידה חדה יותר מהשוק הרחב. המניה נסחרה ב-207.01 דולר לאחר ירידה של 1.76% ב-22.12. ידיעה נוספת מציינת עיכוב של שלושה חודשים בפרויקט מרכזי של תאי דלק.",
-   "t": [
-    "BE",
-    "VRT",
-    "CEG"
-   ],
-   "title": "Bloom Energy (BE) צונחת יותר מהשוק הרחב",
+   "title": "מניות השבבים והבינה המלאכותית זזו חזק ביום רביעי: מגזר השבבים נחלש",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRUFsUlVveUIyejNFcktlMVhfeGhNZnRCODNKOVY0MkMzYzh5UlE0RWJxVGk3bzFrYlowOXloelcxMDA1alFPTnBXZFY4Mm4wV19KazV5b1l2OHRDSFNPSDVGZVB0SVVvWnhOT0duV3hvR1dZTW9WS1R6N05rSHFNRm5rNlI3RFRpSXkzVmZNX3piRkZNZGZaX0Uwbw?oc=5",
+   "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
    "auto": true
   },
   {
-   "cat": "בינה מלאכותית",
+   "cat": "מאקרו",
    "d": "23.12.2026",
    "eff": {
-    "GOOG": "±",
-    "META": "±"
+    "NVDA": "-",
+    "MRVL": "-",
+    "AVGO": "-",
+    "TSM": "-"
    },
-   "impact": "אלפבית (GOOG) ומטא (META) נמצאות בתחרות ישירה מול מודלי הקול החדשים, ואנתרופיק היא חברה פרטית שמניתה נסחרת במדד בתיק.",
-   "k": 2026122376,
-   "macro": "התחרות בין מעבדות ה-AI מתגברת, ומודלי הקול מוסיפים ממד חדש לשוק המשתמשים.",
+   "impact": "מושפעות מניות NVDA, MRVL, AVGO ו-TSM, שמכירותיהן לסין והייצור שלהן רגישים לבקרות הייצוא.",
+   "k": 2026122378,
+   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על מסחר השבבים ברחבי העולם.",
    "src": "CNBC",
-   "sum": "OpenAI, Anthropic ו-Meta מרחיבות כלי AI קוליים במטרה לזכות במשתמשים. מניית אנתרופיק (ANT) נסחרה ב-137.85 דולר לאחר ירידה של 7.17% ב-22.12.",
+   "sum": "בית הנבחרים אישר הצעת חוק שמחמירה את בקרות הייצוא על שבבי AI, ומניות השבבים ירדו בעקבותיה. MRVL ירדה ב-7.64% ו-NVDA ב-4.60% במחירי היום האחרון.",
    "t": [
-    "GOOG",
-    "META"
+    "NVDA",
+    "MRVL",
+    "AVGO",
+    "TSM"
    ],
-   "title": "עידן הקול של ה-AI מתחיל כש-OpenAI, Anthropic ו-Meta מתחרות על משתמשים",
-   "tone": "acc",
-   "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
+   "title": "הבית הנבחרים אישר הצעת חוק להחמרת בקרות יצוא שבבי AI; מניות השבבים נפלו",
+   "tone": "neg",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
    "auto": true
   }
  ]

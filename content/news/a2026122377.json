@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AMD": "-",
+  "MU": "-",
+  "AVGO": "-"
+ },
+ "impact": "מושפעות מניות NVDA, AMD, MU ו-AVGO, שנחשפות ישירות לשוק שבבי ה-AI ולתנודות המגזר.",
+ "k": 2026122377,
+ "macro": "תנודתיות גבוהה במגזר השבבים מלווה את מאבק הרגולציה על יצוא שבבים לסין.",
+ "src": "CNBC",
+ "sum": "המניות שזזו הכי הרבה ביום רביעי כללו כורי מתכות נדירות, יצרניות שבבי AI ו-Anthropic. במחירי היום האחרון MU ירדה ב-3.26%, NVDA ב-4.60% ו-AMD ב-5.80%.",
+ "t": [
+  "NVDA",
+  "AMD",
+  "MU",
+  "AVGO"
+ ],
+ "title": "מניות השבבים והבינה המלאכותית זזו חזק ביום רביעי: מגזר השבבים נחלש",
+ "tone": "warn",
+ "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
+ "auto": true
+}
