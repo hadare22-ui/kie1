@@ -1,0 +1,49 @@
+{
+ "done": {
+  "https://en.globes.co.il/en/article-1001568663#utm_source=RSS": {
+   "day": "23.12.2026",
+   "title": "איראן, עזה, סיוע צבאי: המסרים של טראמפ לאייזנקוט",
+   "targets": [
+    "il:geo"
+   ]
+  },
+  "https://en.globes.co.il/en/article-1001568678#utm_source=RSS": {
+   "day": "23.12.2026",
+   "title": "תוכנית בנק ישראל נעה מסגירת יום שישי בבתי הספר ועד כוח גרעיני",
+   "targets": [
+    "il:geo"
+   ]
+  },
+  "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jcWtNNElfTmxDbjJIemVqek5TOTRWdldSanRzbm9SUEtFazdvTmxTUDAwcXh2VXFPbW1EaGxjRE1iNmJkYXJRdF92NkFjRndjNWFLajN4TXpIc0U3N2h3NmpSTjNiMUFsSnlROWtOV2w?oc=5": {
+   "day": "23.12.2026",
+   "title": "ת\"א-35 עולה 0.34% ל-4,246.07 נקודות; או.פי.סי מזנקת, הטכנולוגיה נחלשת והדולר ב-3.3270 שקל",
+   "targets": [
+    "il:tase"
+   ]
+  },
+  "https://www.tikr.com/blog/microns-own-buyback-was-about-8-of-all-trading-during-a-29-run-the-bounce-had-one-very-big-buyer?ref=yahoofinance&tlnk=yf-261223-c629rj86&.tsrc=rss": {
+   "day": "23.12.2026",
+   "title": "רכישה עצמית של מיקרון הייתה כ-8% מכלל המסחר במהלך עלייה של 29%. לזינוק הייתה קונה גדולה מאוד אחת",
+   "targets": [
+    "usco:MU"
+   ]
+  }
+ },
+ "sections": {
+  "il:geo": "2026-12-24T00:08+02:00",
+  "il:tase": "2026-12-24T00:08+02:00",
+  "usco:MU": "2026-12-24T00:08+02:00"
+ },
+ "log": [
+  {
+   "at": "2026-12-24T00:08+02:00",
+   "updated": [
+    "ישראל/geo: נוספו תוכנית בנק ישראל לממשלה החדשה ותוצאות הסימולציה שלה, ועודכן המצב הביטחוני והסיוע האמריקני לפי פגישת טראמפ-איזנקוט.",
+    "ישראל/tase: הוחלפה ההתייחסות לסגירת ת\"א-35 ב-21.12 בעדכון היומי מ-23.12 (4,246.07 נקודות) והוסף מידע על מניות הטכנולוגיה ושער הדולר.",
+    "MU: 1 שורות בציר"
+   ],
+   "events": 4,
+   "calls_left": 5
+  }
+ ]
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T23:43+02:00",
+  "generated": "2026-12-24T00:08+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2926,
+    "input_tokens": 1160,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4188,
+    "output_tokens": 1004,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,78 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2679,
+    "input_tokens": 16195,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3635,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2914,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3953,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2772,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3568,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 665,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 330,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 17646,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2410,
+    "output_tokens": 2471,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -100,10 +36,8 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2"
-  ],
-  "rejected": 1,
+  "errors": [],
+  "rejected": 0,
   "items_collected": 178,
   "items": 177,
   "model_turn": true,
@@ -126,7 +60,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 40,
+   "checked": 8,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
@@ -135,100 +69,121 @@
     "geektime.co.il"
    ]
   },
-  "main_items": 4,
-  "pruned": []
+  "main_items": 5,
+  "pruned": [
+   "a2026121351.json",
+   "a2026121353.json",
+   "a2026121354.json",
+   "a2026121355.json",
+   "a2026121350.json",
+   "a2026121352.json",
+   "a2026121356.json"
+  ]
  },
  "main": [
   {
    "cat": "שבבים",
-   "d": "23.12.2026",
+   "d": "24.12.2026",
+   "eff": {
+    "INTC": "+",
+    "NVDA": "-"
+   },
+   "impact": "אינטל (INTC) עשויה להפיק תועלת מעסקה סינית גדולה, בעוד אנבידיה (NVDA) מאבדת נתח בשוק הסיני.",
+   "k": 2026122450,
+   "macro": "מתיחות הסחר בין ארה״ב לסין ומגבלות הייצוא על שבבי AI מעצבות מחדש את חלוקת השוק בתעשיית השבבים.",
+   "src": "וואלה",
+   "sum": "לפי הכותרות, אינטל נמצאת בדרך לעסקה גדולה עם סין בהיקף של יותר מ-20 מיליארד דולר, על רקע קשיים שמתמודדת איתם אנבידיה. מניית אינטל נסחרה ב-58.00 דולר ונסוגה ב-2.03% ביום המסחר האחרון.",
+   "t": [
+    "INTC",
+    "NVDA"
+   ],
+   "title": "אינטל מנצלת את המשבר באנבידיה: בדרך לעסקת ענק של יותר מ-20 מיליארד דולר בסין",
+   "tone": "acc",
+   "url": "https://finance.walla.co.il/item/3880418",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "24.12.2026",
+   "eff": {
+    "QCOM": "±"
+   },
+   "impact": "קוואלקום (QCOM) נמצאת במגמה שלילית, אך ניתוח האנליסטים מציג תרחיש שורי.",
+   "k": 2026122452,
+   "macro": "המניות הטכנולוגיות נתונות ללחץ מצד מגבלות הייצוא וחששות מהעלאות ריבית צפויות.",
+   "src": "Yahoo Finance",
+   "sum": "מניית קוואלקום ממשיכה במגמת הירידה ונסחרה ב-164.19 דולר ביום המסחר האחרון, בירידה של 0.58%. חברת טייגרס פיננשל מציגה תרחיש עם פוטנציאל עלייה של 76%.",
+   "t": [
+    "QCOM"
+   ],
+   "title": "קוואלקום ממשיכה לצנוח: טייגרס פיננשל רואה פוטנציאל עלייה של 76%",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/qualcomm-keeps-sliding-tigress-financial-sees-76-upside?ref=yahoofinance&tlnk=yf-261223-6w3jvh7f&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "24.12.2026",
+   "eff": {
+    "BE": "±",
+    "VRT": "±",
+    "CEG": "+"
+   },
+   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לאנרגיה למרכזי נתונים, אך העיכוב בפרויקט מהווה סיכון לביצועים בטווח הקרוב.",
+   "k": 2026122453,
+   "macro": "הביקוש לחשמל ממרכזי הנתונים של הבינה המלאכותית מעלה את הפעילות בתחום האנרגיה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית בלום אנרג׳י עלתה בכ-150% מתחילת השנה והיא נסחרה ב-217.51 דולר ביום המסחר האחרון, בעלייה של 3.22%. במקביל, פורסם כי פרויקט מרכזי של תאי דלק שלה מתעכב בשלושה חודשים.",
+   "t": [
+    "BE",
+    "VRT",
+    "CEG"
+   ],
+   "title": "בלום אנרג׳י (BE) רשמה עלייה אדירה של 150% מתחילת השנה",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-racks-massive-150-210810422.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "24.12.2026",
    "eff": {
     "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±",
-    "AMD": "±",
-    "INTC": "±"
+    "AMD": "±"
    },
-   "impact": "מניות השבבים בתיק – אנבידיה, ברודקום, TSMC, מיקרון, SK hynix, קוואלקום, מרוול, AMD ואינטל – מושפעות ממדיניות הייצוא לסין.",
-   "k": 2026122388,
-   "macro": "המתיחות הטכנולוגית והמסחרית בין וושינגטון לבייג׳ינג נותרת מרכזית לתמחור מגזר השבבים.",
-   "src": "CNBC",
-   "sum": "ארה\"ב וסין הסכימו להאריך את הפסקת הסחר בשישה חודשים, בעוד הנשיא טראמפ שוקל הצעת חוק חדשה לבקרת ייצוא שבבי בינה מלאכותית.",
+   "impact": "אנבידיה (NVDA) ו-AMD נחשפות לשינוי בתנאי הביקוש והתחרות בשוק השבבים לבינה מלאכותית.",
+   "k": 2026122454,
+   "macro": "שוק שבבי ה-AI נשען על השקעות ענק של ענקיות הטכנולוגיה, והתחרות בו מתעצמת.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הכותרת, ההוצאה הגדולה של אילון מאסק על שבבים מציבה את אנבידיה במצב קשה. מניית אנבידיה נסחרה ב-140.81 דולר ביום המסחר האחרון, בירידה של 0.45%.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
-    "AMD",
-    "INTC"
+    "AMD"
    ],
-   "title": "ארה\"ב וסין מאריכות את הפסקת הסחר בשישה חודשים, בזמן שטראמפ שוקל הצעת חוק לייצוא שבבי AI",
-   "tone": "acc",
-   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "title": "ההוצאה המסיבית של אילון מאסק על שבבים מעמידה את אנבידיה במצוקה",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/elon-musks-massive-chip-spending-211855720.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענן",
-   "d": "23.12.2026",
+   "cat": "בינה מלאכותית",
+   "d": "24.12.2026",
    "eff": {
-    "NBIS": "+"
+    "AMZN": "±",
+    "GOOG": "±"
    },
-   "impact": "נביוס (NBIS) נהנית מעסקה ממשלתית גדולה; מניית החברה נסחרה ב-95.31 דולר ביום המסחר.",
-   "k": 2026122389,
-   "macro": "ביקוש ממשלתי לתשתיות AI מתרחב, וההשקעה הציבורית בחישוב נתמכת בתקציבים לאומיים.",
-   "src": "Globes English",
-   "sum": "ישראל חתמה על עסקה לרכישת כוח מחשוב בינה מלאכותית מ-Nebius בהיקף של כ-2.6 מיליארד ש״ח. מניית NBIS ירדה ב-4.09% ביום המסחר האחרון.",
-   "t": [
-    "NBIS"
-   ],
-   "title": "ישראל קונה חישוב בינה מלאכותית מנביוס בהיקף של 2.6 מיליארד ש״ח",
-   "tone": "pos",
-   "url": "https://en.globes.co.il/en/article-1001568461#utm_source=RSS",
-   "auto": true
-  },
-  {
-   "cat": "תשתיות",
-   "d": "23.12.2026",
-   "eff": {
-    "VRT": "+"
-   },
-   "impact": "ורטיב (VRT) מרחיבה את נוכחותה בתשתיות קירור למרכזי נתונים; המניה נסחרה ב-186.97 דולר.",
-   "k": 2026122390,
-   "macro": "ההשקעות במרכזי נתונים לבינה מלאכותית מגדילות את הביקוש לתשתיות קירור וחשמל.",
+   "impact": "אנתרופיק (ANT) משמשת כמדד לשוק הבינה המלאכותית, והשפעתה משתקפת גם במניות אמזון (AMZN) ואלפבית (GOOG) כשותפות או מתחרות.",
+   "k": 2026122455,
+   "macro": "ההנפקות והפעילות של חברות AI מעצבות את ההתפתחות של שוק ההון בתחום הטכנולוגיה.",
    "src": "Yahoo Finance",
-   "sum": "ורטיב הולדינגס השלימה פריסה של מערכות קירור נוזלי לבינה מלאכותית בהספק 30MW במומבאי. מניית VRT ירדה ב-4.16% ביום המסחר.",
+   "sum": "אנתרופיק הובילה את השוק ב-2026 כגורם המניע המרכזי, אף שלא נסחרה בבורסה במשך 10 חודשים. מניית אנתרופיק נסחרה ב-152.91 דולר ביום המסחר האחרון, בעלייה של 2.97%.",
    "t": [
-    "VRT"
+    "AMZN",
+    "GOOG"
    ],
-   "title": "ורטיב השלימה פריסה של קירור נוזלי לבינה מלאכותית בהספק 30MW במומבאי",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/ai/articles/vertiv-holdings-co-vrt-completed-191005810.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "רכב אוטונומי",
-   "d": "23.12.2026",
-   "eff": {
-    "TSLA": "+"
-   },
-   "impact": "טסלה (TSLA) עושה צעד נוסף בהפיכת דגם הרובוטקסי לכזה שנמכר ללקוחות; ההשפעה הכלכלית עדיין מוקדמת.",
-   "k": 2026122391,
-   "macro": "תחום הרכב האוטונומי נמצא בשלב מסחור מוקדם, והשוק עוקב אחר ביצוע מול ההבטחות.",
-   "src": "Yahoo Finance",
-   "sum": "טסלה מסרה את דגם ה-Cybercab הראשון ללקוח פרטי. מניית טסלה עלתה ב-0.63% ונסחרה ב-394.02 דולר.",
-   "t": [
-    "TSLA"
-   ],
-   "title": "טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי",
+   "title": "אנתרופיק הייתה המניעה הגדולה ביותר של השוק ב-2026 – והייתה ללא סימול בורסאי במשך 10 חודשים",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/markets/article/anthropic-was-2026s-biggest-market-mover--and-it-didnt-have-a-ticker-for-10-months-chart-of-the-day-173041075.html?.tsrc=rss",
    "auto": true
   }
  ]
