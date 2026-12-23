@@ -79,6 +79,11 @@ b{color:#fff;font-weight:600}
 .logo{width:34px;height:34px;border-radius:9px;display:block;flex:none;object-fit:cover}
 .brand b{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
 .brand small{display:block;font:500 .72rem var(--f-body);color:var(--muted)}
+.lv-full>summary{color:var(--cyan);font-weight:600}
+.lv-full-b h4{margin:12px 0 4px;font-size:.95rem}
+.lv-full-b p{margin:0 0 8px;line-height:1.65}
+.lv-facts{border-collapse:collapse;width:100%;font-size:.88rem;margin:4px 0}
+.lv-facts td{border-bottom:1px solid var(--line2);padding:4px 6px;vertical-align:top}
 .srch-btn{margin-inline-start:auto;background:none;border:1px solid var(--line2);border-radius:999px;color:var(--muted);font:600 .8rem var(--f-body);padding:4px 12px;cursor:pointer;white-space:nowrap}
 .srch-btn:hover{color:var(--cyan);border-color:var(--cyan)}
 .srch{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.72);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
@@ -2821,8 +2826,32 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
   var HOT_IL = {file: 'data/hotnews_il.json', il: true};
   var HOT_PICK = 0, HOT_PICK_IL = 0;  /* חדשות בורסת תל אביב — אותו עיבוד, מניות עמוד ישראל */
   var HOT_VC = {file: 'data/hotnews_vc.json', vc: true}, HOTDAY_VC = 0, HOT_PICK_VC = 0, HOT_CAT_VC = '';  /* הון סיכון: אותו עיבוד, "התיק" = שלוש הקרנות, סינון לפי סוג הידיעה */
+  /* ניתוח מלא של כל ידיעה (data/news_deep.json / news_deep_il.json, 23.12): נפתח בתוך הכרטיס — הקורא לא צריך לקרוא את הכתבה בעצמו */
+  var FULL = {};
+  async function fullMap(il) {
+    var k = il ? 'il' : 'us';
+    if (FULL[k]) return FULL[k];
+    var m = {};
+    try { var r = await fetch(new URL(il ? 'data/news_deep_il.json' : 'data/news_deep.json', document.baseURI).href, {cache: 'default'}); if (r.ok) { var D = await r.json(); Object.keys(D.items || {}).forEach(function (h) { var x = D.items[h]; if (x.link) m[x.link] = x; if (x['for']) m[x['for']] = x; }); } } catch (e) {}
+    return (FULL[k] = m);
+  }
+  function fullHtml(x, il) {
+    if (!x || !(x.report || x.summary)) return '';
+    var ar = function (d) { return d === '+' ? '<b class="up">▲</b>' : d === '-' ? '<b class="dn">▼</b>' : '<b>◆</b>'; };
+    var hr = function (t) { return (il ? '#il-' : '#co-') + esc(String(t).toLowerCase()); };
+    var rep = (x.report && x.report.length ? x.report : [x.summary]).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    return '<div class="lv-x lv-full-b">' + '<p class="lv-note">' + esc(x.src || '') + (x.dom ? ' · ' + esc(x.dom) : '') + (x.kind === 'opinion' ? ' · טור דעה — הטענות הן של הכותב' : '') + '</p>' +
+      '<h4>מה דווח</h4>' + rep +
+      (x.facts && x.facts.length ? '<h4>מספרים ועובדות</h4><table class="lv-facts"><tbody>' + x.facts.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
+      (x.behind ? '<h4>מה עומד מאחורי זה</h4><p>' + esc(x.behind) + '</p>' : '') +
+      ((x.impacts || []).length ? '<h4>ההשפעה על ' + (il ? 'המניות ברשימה' : 'המניות בתיק') + '</h4><ul>' + x.impacts.map(function (i) { return '<li><a class="mono" href="' + hr(i.t) + '">' + esc(i.t) + '</a> ' + ar(i.dir) + ' — ' + esc(i.why) + '</li>'; }).join('') + '</ul>' : '') +
+      (x.portfolio ? '<p><b>' + (il ? 'לרשימה כולה:' : 'לתיק כולו:') + '</b> ' + esc(x.portfolio) + '</p>' : '') +
+      (x.watch && x.watch.length ? '<h4>מה לעקוב</h4><ul>' + x.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
+      (x.open ? '<h4>מה עוד לא ידוע</h4><p>' + esc(x.open) + '</p>' : '') + '</div>';
+  }
   async function hot(el, cfg) {
     var IL = !!(cfg && cfg.il), VCm = !!(cfg && cfg.vc), SUB = IL || VCm;
+    var FM = VCm ? {} : await fullMap(IL);
     try {
       var r0 = await fetch(SUB ? cfg.file : 'data/hotnews.json', {cache: 'no-store'});
       if (SUB && !r0.ok) { if (VCm) { el.innerHTML = '<p class="lv-note">החדשות על הון סיכון וסטארטאפים ייאספו בריצת החדשות הבאה.</p>'; return; } (el.closest('section') || el).remove(); var nl = document.querySelector('.subnav a[data-jump="il-news"]'); if (nl) nl.remove(); return; }  /* אין קובץ — הקטע מושמט */
@@ -2843,7 +2872,8 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
         return '<li class="' + (i.level === 'כללי' ? 'lv-dim' : '') + '">' + lv + ct + (i.kind === 'opinion' ? '<span class="lv-lvl lv-op" title="דעת הכותב, לא ידיעה">טור דעה</span> ' : '') + '<a href="' + esc(i.link) + '" target="_blank" rel="noopener"' + (he ? '' : ' dir="ltr" lang="en"') + (he && !i.he ? ' title="' + esc(i.title) + '"' : '') + '>' + esc(he || i.title) + '</a>' +
           (!he && i.tr ? ' <a class="lv-tr" href="' + esc(i.tr) + '" target="_blank" rel="noopener">תרגום לעברית ←</a>' : '') + (tk ? ' <span class="lv-tks">' + tk + '</span>' : '') +
           (i.pay ? ' <span class="lv-lvl lv-pay" title="הכתבה זמינה למנויים בלבד">למנויים</span>' : '') + '<small class="lv-note"> · ' + esc(i.sources.join(', ')) + (i.dom ? ' · ' + esc(i.dom) : '') + (i.n > 1 ? ' (' + i.n + ' אתרים)' : '') + ' · ' + esc(i.time) + '</small>' +
-          (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') + '</li>';
+          (body ? (i.level === 'עיקרי' ? body : '<details class="lv-more"><summary>מה דווח ומה ההשלכות</summary>' + body + '</details>') : '') +
+          (FM[i.link] ? '<details class="lv-more lv-full"><summary>הניתוח המלא של הכתבה</summary>' + fullHtml(FM[i.link], IL) + '</details>' : '') + '</li>';
       }).join('');
       var cats = VCm ? '<div class="lv-days">' + [['', 'הכול']].concat((window.VC && VC.cats) || []).map(function (c) { return '<button class="lv-day' + (c[0] === HOT_CAT_VC ? ' on' : '') + '" data-hc="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' : '';
       el.innerHTML = '<div class="lv-h"><span class="lv-dot"></span><h2>' + (IL ? 'החדשות החמות — בורסת תל אביב' : VCm ? 'חדשות הון סיכון וסטארטאפים' : 'החדשות הכלכליות החמות') + '</h2><span class="lv-note">לכל יום ב-10 הימים האחרונים · קודם מה ש' + (IL ? 'נוגע לאחת מ-16 מניות עמוד ישראל או לכל השוק הישראלי' : VCm ? 'נוגע לשלוש הקרנות או לגיוסים ולעסקאות הגדולים' : 'נוגע לתיק') + ', אחר כך לפי מספר האתרים שדיווחו · מתעדכן 3 פעמים ביום (09:00, 16:00, 21:00) · ' + esc(String(d.generated).slice(11, 16)) + '</span></div>' +
@@ -3098,7 +3128,8 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
           '<p class="note">' + esc(x.src || '') + (x.dom ? ' · ' + esc(x.dom) : '') + (x.time ? ' · ' + N(esc(x.time)) : '') + (x.kind === 'opinion' ? ' · טור דעה' : '') + (x.basis !== 'article' ? ' · מבוסס על הכותרת והתקציר' : '') + '</p>' +
           '<p class="prose"><b>מה דווח.</b> ' + esc(x.summary) + '</p>' + (x.behind ? '<p class="prose"><b>מה עומד מאחורי זה.</b> ' + esc(x.behind) + '</p>' : '') +
           '<ul class="prose">' + imp.map(function (i) { return '<li>' + link(i.t) + ' ' + arrow(i.dir) + ' ' + dots(i.str) + ' — ' + esc(i.why) + '</li>'; }).join('') + '</ul>' +
-          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') + '</div>';
+          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') +
+          (x.report && x.report.length > 1 ? '<details class="lv-more lv-full"><summary>הניתוח המלא של הכתבה</summary>' + fullHtml(x, false) + '</details>' : '') + '</div>';
       };
       var h = '<div class="sec-h"><span class="idx">◎</span><h2>' + (onlyT ? 'ניתוח מעמיק של החדשות על ' + esc(onlyT) : 'ניתוח מעמיק: מה עומד מאחורי החדשות') + '</h2></div>' +
         '<p class="note">ניתוח של הכתבות המלאות מתוך החדשות החמות: מה דווח, מה עומד מאחורי זה, וההשפעה על כל מניה בתיק (▲ חיובית, ▼ שלילית, ◆ לא ברורה; ●●● עוצמה). הערכה אנליטית — אינה המלצה.</p>';

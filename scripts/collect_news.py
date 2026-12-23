@@ -20,8 +20,16 @@ DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx
           ("Investing.com", "https://www.investing.com/rss/news.rss", {"tz": 0}),
           ("Investing.com", "https://www.investing.com/rss/stock.rss", {"tz": 0}),
           ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,NVDA,MSFT,AMZN,GOOGL&region=US&lang=en-US"),
-          ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")]
+          ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
+          # 23.12: עוד פידים פתוחים של אתרים שמופיעים הרבה בחמות — קישור ישיר במקום הפניית Google News, כדי לקרוא את הכתבה המלאה
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),  # Top News
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),  # Technology
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"),  # Investing
+          ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135"),  # Earnings
+          ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
+          ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1225")]  # גלובלי ושוקי עולם
 DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
+             ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585"),  # שוק ההון (23.12)
              ("Globes English", "https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725"),
              ("ynet", "https://www.ynet.co.il/Integration/StoryRss6.xml"),  # כלכלה
              ("וואלה", "https://rss.walla.co.il/feed/3"),  # וואלה כסף
@@ -1015,7 +1023,7 @@ def main(out="data/hotnews.json", *flags):
     # 22.12: מאגר קישורים ישירים (לא Google News) מהימים האחרונים — ל"ניתוח המעמיק", שצריך לקרוא את הכתבה עצמה.
     # רוב 10 החמות הן הפניות Google News שאי אפשר לפתוח; הניתוח לוקח קודם מהחמות ואז מכאן (רק כתבות שמזכירות מניה מהתיק).
     dpool = []
-    if MARKET != "il":
+    if True:  # 23.12: גם בישראל — לניתוח המלא של החמות
         seen_l = set()
         for d in fetch_days:
             for i in by_day[d]:

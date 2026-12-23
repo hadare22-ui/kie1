@@ -24,8 +24,10 @@ from auto_brief import CreditExhausted, FORBIDDEN, ask, parse_json, unknown_numb
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/news_deep.json"
 KEEP_DAYS = 10
-MAX_PER_RUN = 4          # כתבות חדשות לריצה (4 ריצות ביום)
-MAX_PER_DAY = 8          # כתבות מנותחות ליום
+# 23.12 (המשתמש): "שהקורא לא יצטרך ללכת ולקרוא את הכתבה בעצמו" — כל ידיעה חמה שאפשר לקרוא מנותחת במלואה (גם מאקרו), בארה״ב ובישראל
+MAX_PER_RUN = 12         # כתבות חדשות לריצה (3 ריצות ביום)
+MAX_PER_DAY = 30         # כתבות מנותחות ליום
+MARKET = "us"
 MIN_BODY = 600           # תווים — פחות מזה: הכתבה לא נקראה (כותרת ותקציר בלבד)
 MAX_BODY = 12000
 TZ = dt.timezone(dt.timedelta(hours=2))
@@ -88,6 +90,12 @@ def fetch_body(link, fetch=None):
 
 # ---------------------------------------------------------------- בחירת ידיעות
 def portfolio():
+    if MARKET == "il":  # 16 מניות עמוד ישראל
+        cfg = load("config/israel.json")
+        il = load("data/israel.json").get("tickers", {})
+        return {t: {"he": (il.get(t) or {}).get("he") or v.get("he") or t, "name": v.get("name") or v.get("en") or t}
+                for t, v in (cfg.get("stocks") or {}).items()} if isinstance(cfg.get("stocks"), dict) else \
+               {t: {"he": (il.get(t) or {}).get("he") or t, "name": t} for t in (cfg.get("stocks") or [])}
     meta = load("content/site/meta.json")
     out = {}
     for t in meta.get("portfolio", []):
@@ -111,19 +119,27 @@ def candidates(hot, port, done, today):
     """ידיעות מהיום ומאתמול: קישור ישיר, בלי חומת תשלום, נוגעות לתיק; לפי סדר הדירוג הקיים."""
     import collect_news as cn
     out = []
+    import linkcheck as lk
+    pool = [dict(p, _d=p.get("date")) for p in (hot.get("direct_pool") or [])]
     for day in (hot.get("days") or [])[:2]:
         for i, it in enumerate(day.get("items", [])):
             link = it.get("link", "")
-            if not link or not cn.is_direct(link) or it.get("pay") or hid(link) in done:
+            if not link or it.get("pay"):
                 continue
-            if not cn.allowed(it.get("src", ""), link):
+            src_link = link
+            if not cn.is_direct(link):
+                # 23.12: הפניית Google News — אותה כתבה בקישור ישיר מהפידים הפתוחים של האתר עצמו (כותרת כמעט זהה, אותו מקור)
+                src_link = lk.match_direct({"title": it.get("title", ""), "src": it.get("src", ""), "_d": day["date"]}, pool) or ""
+                if not src_link:
+                    continue
+            if hid(src_link) in done or hid(link) in done or not cn.allowed(it.get("src", ""), src_link):
                 continue
             m = mentions(it, port)  # ידיעה בלי מניה מוזכרת (מאקרו, ריבית, תעשייה) — נכנסת אחרי אלה שמזכירות מניה מהתיק
-            out.append({"day": day["date"], "rank": i, "item": it, "tickers": m})
+            out.append({"day": day["date"], "rank": i, "item": dict(it, link=src_link), "hot_link": link, "tickers": m})
     out.sort(key=lambda c: (c["day"] != today, not c["tickers"], c["rank"]))
     # אחרי החמות: כתבות ישירות מהפידים (יאהו לכל מניות התיק, CNBC, אינווסטינג) שמזכירות מניה מהתיק — מהיום ומאתמול
     days = [d.get("date") for d in (hot.get("days") or [])[:2]]
-    seen = {c["item"]["link"] for c in out}
+    seen = {c["item"]["link"] for c in out} | {c.get("hot_link") for c in out}
     extra = []
     for i, it in enumerate(hot.get("direct_pool") or []):
         link = it.get("link", "")
@@ -138,18 +154,25 @@ def candidates(hot, port, done, today):
 
 # ---------------------------------------------------------------- מודל
 PROMPT = """אתה אנליסט מניות שכותב בעברית לאתר מחקר ציבורי. לפניך כתבה אחת ונתוני התיק.
-כתוב ניתוח מבוסס עובדות, בגוף שלישי, בלי המלצות קנייה/מכירה ובלי יעדי מחיר משלך.
+המטרה: שהקורא יבין את הכתבה במלואה בלי לקרוא אותה בעצמו — כל העובדות, המספרים והטענות, ומה הם אומרים לתיק.
+כתוב במילים שלך (לא תרגום של הכתבה משפט אחר משפט; ציטוט ישיר — קצר בלבד, עד 15 מילים, עם שם הדובר), בגוף שלישי,
+בלי המלצות קנייה/מכירה ובלי יעדי מחיר משלך.
 
 כללים:
 - רק עובדות מהכתבה (או מנתוני המחירים שבקלט). כל מספר שאתה כותב חייב להופיע בכתבה או בנתונים.
 - אם זו כתבת דעה/ניתוח — הצג את הטענות כדעת הכותב ("לדעת הכותב...").
-- "behind": מה עומד מאחורי הידיעה — הסיבות, ההקשר בתעשייה והמנגנון שדרכו זה משפיע; אל תמציא אירועים שלא בכתבה.
-- "impacts": רק מניות מרשימת התיק שהידיעה באמת נוגעת בהן (ישירות, או כספקית/לקוחה/מתחרה). לכל אחת:
-  dir: "+" חיובי, "-" שלילי, "±" לא ברור; str: 1 שולי, 2 בינוני, 3 מהותי; why: משפט אחד שמסביר את המנגנון.
-- "portfolio": משפט אחד או שניים — מה הידיעה אומרת לתיק כולו (ריכוזיות, חשיפה משותפת).
+- "report": 3–5 פסקאות מלאות וטכניות — מה בדיוק דווח: מי, מה, מתי, איך; הפרטים הטכניים (סעיפי חוק, מוצרים, סכומים, מועדים),
+  מי אמר מה, ומה הנתונים המרכזיים. כל פסקה 3–5 משפטים. בלי להשמיט פרט חשוב מהכתבה.
+- "facts": עד 8 זוגות [תווית, ערך] — המספרים והעובדות החשובים, כפי שהם בכתבה.
+- "behind": 2–4 משפטים — מה עומד מאחורי הידיעה: הסיבות, ההקשר בתעשייה והמנגנון שדרכו זה משפיע; אל תמציא אירועים שלא בכתבה.
+- "impacts": מניות מרשימת התיק שהידיעה באמת נוגעת בהן (ישירות, או כספקית/לקוחה/מתחרה); ידיעת מאקרו בלי מניה ספציפית — רשימה ריקה.
+  לכל אחת: dir: "+" חיובי, "-" שלילי, "±" לא ברור; str: 1 שולי, 2 בינוני, 3 מהותי; why: משפט אחד שמסביר את המנגנון.
+- "portfolio": משפט או שניים — מה הידיעה אומרת לתיק כולו (ריכוזיות, חשיפה משותפת, ריבית/מאקרו).
+- "watch": עד 4 דברים לעקוב אחריהם שמוזכרים בכתבה (מועד, הצבעה, דוח, החלטה) — משפט קצר כל אחד; אם אין — רשימה ריקה.
+- "open": משפט או שניים — מה עוד לא ידוע או שנוי במחלוקת לפי הכתבה; אם אין — ריק.
 - בקיצורים עבריים השתמש בגרשיים ״ (מנכ״ל, ארה״ב).
 - האתר ציבורי: אל תכתוב על החומר שקיבלת — לא "הכתבה מבוססת על כותרת", לא מה חסר בה, לא "מסומנת", לא "נתוני המחירים" או "מחירה הסגור". כתוב רק על העניין עצמו.
-החזר JSON בלבד: {{"title_he": "...", "summary": "4–6 משפטים: מה דווח", "behind": "2–4 משפטים", "impacts": [{{"t": "NVDA", "dir": "+", "str": 2, "why": "..."}}], "portfolio": "..."}}
+החזר JSON בלבד: {{"title_he": "...", "report": ["פסקה", "..."], "facts": [["תווית", "ערך"]], "behind": "...", "impacts": [{{"t": "NVDA", "dir": "+", "str": 2, "why": "..."}}], "portfolio": "...", "watch": ["..."], "open": "..."}}
 
 <portfolio>
 {portfolio}
@@ -175,12 +198,35 @@ DAY_PROMPT = """אתה אנליסט שכותב בעברית לאתר מחקר צ
 </net>"""
 
 
+TEXT_FIELDS = ("title_he", "summary", "behind", "portfolio", "open")
+
+
+def normalize(o):
+    """report (רשימת פסקאות) → גם summary (הפסקה הראשונה) לתאימות עם התצוגה הקיימת."""
+    if not isinstance(o, dict):
+        return o
+    rep = [str(x).strip() for x in (o.get("report") or []) if str(x).strip()] if isinstance(o.get("report"), list) else []
+    if rep:
+        o["report"] = rep
+        o["summary"] = rep[0]
+    o["facts"] = [[str(a), str(b)] for a, b in (x for x in (o.get("facts") or []) if isinstance(x, list) and len(x) == 2)][:8]
+    o["watch"] = [str(x) for x in (o.get("watch") or []) if str(x).strip()][:4]
+    return o
+
+
+def _alltext(o):
+    return " ".join(str(o.get(k, "")) for k in TEXT_FIELDS) + " " + " ".join(o.get("report") or []) + " " + \
+        " ".join(" ".join(x) for x in (o.get("facts") or [])) + " " + " ".join(o.get("watch") or []) + " " + \
+        " ".join(str(x.get("why", "")) for x in (o.get("impacts") or []) if isinstance(x, dict))
+
+
 def check(o, port, sources_text):
     errs = []
-    txt = " ".join(str(o.get(k, "")) for k in ("title_he", "summary", "behind", "portfolio")) + " " + \
-        " ".join(str(x.get("why", "")) for x in (o.get("impacts") or []) if isinstance(x, dict))
-    if not re.search(r"[\u0590-\u05FF]", txt) or len(str(o.get("summary", ""))) < 80:
-        errs.append("סיכום חסר או קצר מדי")
+    o = normalize(o)
+    txt = _alltext(o)
+    body = " ".join(o.get("report") or []) or str(o.get("summary", ""))
+    if not re.search(r"[\u0590-\u05FF]", txt) or len(body) < 300:
+        errs.append("ניתוח חסר או קצר מדי")
     bad = unknown_numbers(txt, sources_text)
     if bad:
         errs.append(f"מספרים שאינם בכתבה: {bad[:5]}")
@@ -189,7 +235,7 @@ def check(o, port, sources_text):
     if META.search(txt) or any(f in txt.lower() for f in FORBIDDEN):
         errs.append("הערה על הנתונים עצמם או ביטוי אסור")
     imp = [x for x in (o.get("impacts") or []) if isinstance(x, dict)]
-    if not imp:
+    if not imp and not str(o.get("portfolio", "")).strip():
         errs.append("אין השפעה על אף מניה")
     for x in imp:
         if x.get("t") not in port:
@@ -208,7 +254,15 @@ def repair(o, port, sources_text):
     import salvage
     if not isinstance(o, dict):
         return None
-    o, _ = salvage.salvage_obj(o, ["title_he", "summary", "behind", "portfolio"], sources_text, None, None, _extra)
+    o = normalize(o)
+    o, _ = salvage.salvage_obj(o, ["title_he", "behind", "portfolio", "open", "report[]", "watch[]", "facts[][1]"] + ([] if o.get("report") else ["summary"]),
+                               sources_text, None, None, _extra)
+    o["report"] = [x for x in o.get("report") or [] if x.strip()]
+    o["watch"] = [x for x in o.get("watch") or [] if x.strip()]
+    o["facts"] = [f for f in o.get("facts") or [] if f[1].strip()]
+    if o["report"]:
+        o.pop("summary", None)
+    o = normalize(o)
     imp = []
     for x in o.get("impacts") or []:
         if not isinstance(x, dict) or x.get("t") not in port or x.get("dir") not in ("+", "-", "±") or x.get("str") not in (1, 2, 3):
@@ -217,6 +271,8 @@ def repair(o, port, sources_text):
         if why.strip():
             imp.append(dict(x, why=why))
     o["impacts"] = imp
+    if not imp and not str(o.get("portfolio", "")).strip():
+        o["portfolio"] = ""
     return o if not check(o, port, sources_text) else None
 
 
@@ -230,7 +286,7 @@ def analyze(c, body, basis, port, prices, key, model, log):
                            src=it.get("src", ""), date=c["day"], basis=basis, title=it.get("title", ""), body=src_body)
     sources_text = it.get("title", "") + " " + src_body + " " + json.dumps(pr) + " " + c["day"]
     for attempt in range(2):
-        res = ask({"model": model, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}, key)
+        res = ask({"model": model, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}, key)
         log["usage"].append(res.get("usage", {}))
         text = "".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text")
         try:
@@ -239,7 +295,7 @@ def analyze(c, body, basis, port, prices, key, model, log):
             errs = [f"JSON: {e}"]
             o = {}
         else:
-            o = o if isinstance(o, dict) else {}
+            o = normalize(o if isinstance(o, dict) else {})
             errs = check(o, port, sources_text)
         if not errs:
             return o
@@ -254,9 +310,9 @@ def analyze(c, body, basis, port, prices, key, model, log):
         return fixed
     import salvage
     try:
-        res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]}, key)
+        res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}, key)
         log["usage"].append(dict(res.get("usage", {}), model=salvage.FALLBACK_MODEL))
-        o = parse_json("".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text"))
+        o = normalize(parse_json("".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text")))
         errs = check(o, port, sources_text) if isinstance(o, dict) else ["JSON"]
         if errs:
             o = repair(o, port, sources_text)
@@ -306,15 +362,21 @@ def scrub_meta(v):
     """מחיקת משפטים שמעירים על החומר שהמודל קיבל (22.12) בניתוח שמור."""
     import salvage
     v = dict(v)
-    for f in ("summary", "behind", "portfolio"):
+    for f in ("summary", "behind", "portfolio", "open"):
         if v.get(f):
             v[f] = salvage.drop_bad_sentences(v[f], None, None, None, _extra)[0]
+    if v.get("report"):
+        v["report"] = [x for x in (salvage.drop_bad_sentences(r, None, None, None, _extra)[0] for r in v["report"]) if x.strip()]
     v["impacts"] = [dict(x, why=salvage.drop_bad_sentences(x.get("why", ""), None, None, None, _extra)[0] or x.get("why", ""))
                     for x in v.get("impacts", [])]
     return v
 
 
-def main(fetch=None):
+def main(fetch=None, market=None):
+    global MARKET, OUT
+    MARKET = market or ("il" if "--market" in sys.argv and sys.argv[sys.argv.index("--market") + 1:][:1] == ["il"] else "us")
+    if MARKET == "il":
+        OUT = ROOT / "data/news_deep_il.json"
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5"
     if not key:
@@ -322,7 +384,7 @@ def main(fetch=None):
         return 0
     now = dt.datetime.now(TZ)
     today = now.strftime("%d.%m.%Y")
-    old = load("data/news_deep.json", {"items": {}, "days": {}})
+    old = load(OUT.relative_to(ROOT).as_posix(), {"items": {}, "days": {}})
     items, days = dict(old.get("items") or {}), dict(old.get("days") or {})
     lim = (now - dt.timedelta(days=KEEP_DAYS)).date()
     keep_day = lambda d: dt.datetime.strptime(d, "%d.%m.%Y").date() >= lim  # noqa: E731
@@ -330,16 +392,18 @@ def main(fetch=None):
     items = {k: scrub_meta(v) for k, v in items.items()}  # כללים חדשים חלים גם על ניתוחים שכבר פורסמו
     days = {d: v for d, v in days.items() if keep_day(d)}
     port = portfolio()
-    stocks = load("data/stocks.json").get("tickers", {})
-    prices = {t: {"close": s["px"]["last"], "day_change_pct": s["px"].get("d1"), "date": s.get("pxDate", "")[:10]}
-              for t, s in stocks.items() if s.get("px", {}).get("last") is not None}
+    stocks = load("data/israel.json" if MARKET == "il" else "data/stocks.json").get("tickers", {})
+    prices = {t: {"close": s["px"]["last"], "day_change_pct": s["px"].get("d1"), "date": str(s.get("pxDate", ""))[:10]}
+              for t, s in stocks.items() if t in port and (s.get("px") or {}).get("last") is not None}
     log = {"usage": [], "rejected": [], "analyzed": [], "skipped": []}
     per_day = {}
     for v in items.values():
         per_day[v["day"]] = per_day.get(v["day"], 0) + 1
     new_days = set()
     try:
-        for c in candidates(load("data/hotnews.json"), port, set(items), today):
+        hot_doc = load("data/hotnews_il.json" if MARKET == "il" else "data/hotnews.json")
+        done = set(items) | {v.get("for") and hid(v["for"]) for v in items.values()}
+        for c in candidates(hot_doc, port, done, today):
             if len(log["analyzed"]) >= MAX_PER_RUN:
                 break
             if per_day.get(c["day"], 0) >= MAX_PER_DAY:
@@ -359,6 +423,11 @@ def main(fetch=None):
                 "day": c["day"], "time": it.get("time", ""), "title": it.get("title", ""),
                 "title_he": garble.scrub_text(str(o.get("title_he") or it.get("title_he") or it.get("title", "")), "deep.title"),
                 "summary": garble.scrub_text(str(o["summary"]), "deep.summary"),
+                "report": [garble.scrub_text(str(x), "deep.report") for x in o.get("report") or []],
+                "facts": [[garble.scrub_text(a, "deep.fact"), garble.scrub_text(b, "deep.fact")] for a, b in o.get("facts") or []],
+                "watch": [garble.scrub_text(str(x), "deep.watch") for x in o.get("watch") or []],
+                "open": garble.scrub_text(str(o.get("open", "")), "deep.open"),
+                **({"for": c["hot_link"]} if c.get("hot_link") and c["hot_link"] != it["link"] else {}),
                 "behind": garble.scrub_text(str(o.get("behind", "")), "deep.behind"),
                 "portfolio": garble.scrub_text(str(o.get("portfolio", "")), "deep.portfolio"),
                 "impacts": [{"t": x["t"], "dir": x["dir"], "str": x["str"], "why": garble.scrub_text(str(x["why"]), "deep.why")}
