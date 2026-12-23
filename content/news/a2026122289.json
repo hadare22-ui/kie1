@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "±",
+  "SKHY": "±",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "אנבידיה (NVDA), ברודקום (AVGO), TSMC (TSM), מיקרון (MU), SK Hynix (SKHY), קוואלקום (QCOM) ומרוול (MRVL) חשופות להגבלות הייצוא ולתגובה הסינית האפשרית.",
+ "k": 2026122289,
+ "macro": "המתיחות הטכנולוגית בין ארה״ב לסין מחריפה, וסין מאיימת בצעדי נגד שעלולים להשפיע על שרשראות האספקה של השבבים.",
+ "src": "CNBC",
+ "sum": "הסנאט האמריקאי אישר הגבלות על ייצוא שבבי AI לסין, וההצעה הועברה לבית הנבחרים. בבית הנבחרים הצבעה שנייה אישרה את החוק ברוב של 331-0, ומניית AMD ירדה ב-8%.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "בקרות ייצוא שבבי AI: הבית הנבחרים צפוי להצביע על חוק רחב היקף",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcFAxbG1kQWVQLW94M05Gd01VZVRsVl9DbzhxNE91N0JxNlNGWlpFcVFlc244ekZtMzRMUkVaSDZzUHFoNmpTUkxSRzJjUzFfR0FvSlZQY1R1QUc2U0Q1d3NYTXd2U2x4SzhhUENqcjZBd05WTXVxM3hLSElxb0E0bmRac1poZmFOS01RTkt5V29zcUtFNlBDV3p2c0w5ZS1HUERyR0Q2UjQzNDQ?oc=5",
+ "auto": true
+}

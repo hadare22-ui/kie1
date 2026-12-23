@@ -184,6 +184,16 @@ HE_SERVICE = re.compile(r"לוח דוחות|שעות המסחר", re.I)
 TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)")
 
 
+# 22.12.2026: ידיעה בעברית ב-10 החמות של ארה״ב — רק כשהיא על השוק האמריקאי/העולמי (וילנר והכשרת הישוב נכנסו לרשימה האמריקאית)
+US_HE = re.compile(r"וול סטריט|ארה[\"״]ב|אמריקא|נאסד|S&P|דאו ג|הפד\b|הפדרלי|טראמפ|ניו יורק|שבבים|בינה מלאכותית|\bAI\b|נפט|אג[\"״]ח ארה|"
+                   r"אירופה|סין|יפן|קוריאה|טייוואן|הבורסות בעולם|השווקים בעולם|גלובלי|מטבעות קריפטו|ביטקוין")
+
+
+def il_local(title):
+    """ידיעה בעברית שאינה על השוק האמריקאי/העולמי ולא על מניה מהתיק — מקומה בחדשות ישראל."""
+    return bool(re.search(r"[\u05d0-\u05ea]", title or "")) and not US_HE.search(title) and not any(p.lower() in title.lower() for p in PORT)
+
+
 def relevant(title, link="", src=None):
     """False — שיווק/תחזית/טור שיווקי, או פריט שירות שלא על חברה בתיק. טור דעה מכובד (is_opinion) נשאר — מסומן kind=opinion."""
     if HE_OPINION.search(title) or TA_STUB.search(title) or NOT_NEWS.search(title):
@@ -899,7 +909,8 @@ def main(out="data/hotnews.json", *flags):
     def day_items(d):
         k = d.strftime("%d.%m.%Y")
         if d in fetch_days:
-            return [i for i in top10(by_day[d], N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay")]
+            pool_d = by_day[d] if il else [i for i in by_day[d] if not il_local(i["title"])]  # 22.12: לא ידיעות מקומיות ב-10 של ארה״ב
+            return [i for i in top10(pool_d, N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay") and (il or not il_local(i["title"]))]
         return [i for i in (keep.get(k) or []) if not i.get("pay")] or top10(by_day[d], N)
     all_days = {d: day_items(d) for d in days}
     keep_links = {i["link"] for v in keep.values() for i in v}
@@ -921,7 +932,20 @@ def main(out="data/hotnews.json", *flags):
     dkeys = {d.strftime("%d.%m.%Y") for d in days}
     hidden = [h for h in ((old.get("hidden") or []) if keep else []) if h.get("date") in dkeys and h["item"]["link"] not in {x["item"]["link"] for x in new_hidden}] + new_hidden
     live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]} | {h["item"]["link"] for h in hidden}
-    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog,
+    # 22.12: מאגר קישורים ישירים (לא Google News) מהימים האחרונים — ל"ניתוח המעמיק", שצריך לקרוא את הכתבה עצמה.
+    # רוב 10 החמות הן הפניות Google News שאי אפשר לפתוח; הניתוח לוקח קודם מהחמות ואז מכאן (רק כתבות שמזכירות מניה מהתיק).
+    dpool = []
+    if MARKET != "il":
+        seen_l = set()
+        for d in fetch_days:
+            for i in by_day[d]:
+                l = i.get("link", "")
+                if not is_direct(l) or l in seen_l or i.get("pay") or not allowed(i.get("src", ""), l):
+                    continue
+                seen_l.add(l)
+                dpool.append({"title": i["title"], "link": l, "src": i["src"], "date": i["t"].strftime("%d.%m.%Y"), "time": i["t"].strftime("%H:%M")})
+        dpool = sorted(dpool, key=lambda x: (x["date"][6:] + x["date"][3:5] + x["date"][:2], x["time"]), reverse=True)[:80]
+    result = {"generated": dt.datetime.now(TZ).isoformat(timespec="minutes"), "log": xlog, **({"direct_pool": dpool} if dpool else {}),
               "paycache": {k: v for k, v in paycache.items() if k in live},  # לפי כתובת — כל כתובת נבדקת פעם אחת
               "linkcache": {k: v for k, v in ck.cache.items() if k in live}, "hidden": hidden,  # hidden: ידיעות שהוסתרו (קישור מת/הפניה שלא נפתרה) — הרשומה נשמרת
               "days": [{"date": d.strftime("%d.%m.%Y"), "items": all_days[d], **({"digest": dg[d][0], "dsig": dg[d][1]} if d in dg else {}),

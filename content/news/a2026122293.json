@@ -1,0 +1,21 @@
+{
+ "cat": "AI",
+ "d": "22.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "אמזון (AMZN) וגוגל (GOOG) מחזיקות בחלק ממניות אנתרופיק, ולכן מושפעות מתנודות השווי שלה.",
+ "k": 2026122293,
+ "macro": "המרוץ בין מעבדות ה-AI מואץ, וההשקעות הענקיות בהן ממשיכות להשפיע על שווי חברות הענק.",
+ "src": "Yahoo Finance",
+ "sum": "אנתרופיק השיקה שורת הכרזות מוצר, אך המניה המשיכה לרדת לאחר הופעתה במדד נאסד״ק 100 וירדה 4.24% ביום המסחר האחרון, ל-148.50 דולר.",
+ "t": [
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "Anthropic מציגה מודלים חדשים, ומניית אנתרופיק נופלת לאחר ההופעה במדד",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTFZLN3U3OEpWU2ZmR1dxMldhbFRUMmltR0tDSjBQc1phMnZ4M2dpTjNRS3RxMENWVzlCZVV2VkN6OFZ5YVRoZzVreXpsMTYwbk5HbTMxaFhXMktoUFdrR2ZJZkVoVlg0OG43cFQ1VzdkY0NNczdWaWhJNVJjM3pSd2lYR0FtQmRyOHlvd3V4RENVM1VYcXRncWNrTFpmQXJBc2h1R2lDeVV4QkE?oc=5",
+ "auto": true
+}

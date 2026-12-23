@@ -1,0 +1,27 @@
+{
+ "cat": "זיכרון",
+ "d": "23.12.2026",
+ "eff": {
+  "SKHY": "-",
+  "MU": "-",
+  "SNDK": "-",
+  "NVDA": "-",
+  "AVGO": "-"
+ },
+ "impact": "SK Hynix, מיקרון וסנדיסק נחשפות לשוק הסיני, ואנבידיה וברודקום עלולות להיפגע מהגבלות ייצוא נוספות.",
+ "k": 2026122355,
+ "macro": "הגבלות היצוא מחזקות את ההפרדה הטכנולוגית בין ארה״ב לסין ומשנות את מפת הביקושים לזיכרון.",
+ "src": "Yahoo Finance",
+ "sum": "מניית SK Hynix ירדה בחדות לאחר הצבעה של 331 נגד 0 בבית הנבחרים על הגבלת מכירת שבבים מתקדמים לסין. מניות זיכרון נוספות נגררו לירידה.",
+ "t": [
+  "SKHY",
+  "MU",
+  "SNDK",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "מניית SK Hynix צנחה ב-6% לאחר הצבעה של 331-0 בבית הנבחרים על הגבלות שבבים לסין",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQjhlNEJJSzd5cGlCZGhOZTRxd0FaYWhMTzEya09UM1p3MWthYXl1bDgyUWxGWEZDNm1mYVZ4Q3VOdXd4TTlwRWZRZDRVRjFkdE5neWhCVnRHRlc1eHVlV1lHT0NWYXJfNFNwUFRFTjFlaGJqV3doaXVqVVZ1d1lxaEtseVFiUHY4SWRkZDlB?oc=5",
+ "auto": true
+}

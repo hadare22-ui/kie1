@@ -1,0 +1,25 @@
+{
+ "cat": "ביטחון",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה נחשפת לביקורת רגולטורית ולסיכון מוניטין, וחברות שרתי ה-AI כמו CoreWeave ונביוס מושפעות מהחמרה אפשרית.",
+ "k": 2026122351,
+ "macro": "ההקשר הביטחוני מזרז את הדיון בקונגרס על הגבלות טכנולוגיה והפיקוח על שבבים.",
+ "src": "The Jerusalem Post",
+ "sum": "סוכנויות אמריקאיות מצאו שבבי אנבידיה ברחפנים איראניים, לפי דיווח בעיתונות. הממצא מעלה שאלות על יעילות בקרות הייצוא.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "דיווח: שבבי אנבידיה נמצאו ברחפנים איראניים מונחי AI ששימשו לתקיפת כוחות אמריקאיים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MZFUxVnNrUTlvQjhLMDk3VVZudFlzeTNQQnhnX1JnTUhWS3FpVlp2REZCb19VaWNyMjdJVEZIZ1FYU2pReTBwYmg3TXBiT0JWODhfeHNRME5RelBYTFNJ?oc=5",
+ "auto": true
+}

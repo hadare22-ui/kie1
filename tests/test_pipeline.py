@@ -4171,3 +4171,103 @@ def test_news_explanation_reused_for_same_story(monkeypatch):
     assert got and got["what"] == prev["what"]
     other = {"title": "Micron falls 6% on weak PC demand outlook", "link": "https://x.com/b", "ctx": {"alts": [], "descs": []}}
     assert cn.reuse_explained(other, [prev]) is None
+
+
+def test_news_deep_candidates_include_direct_pool():
+    """22.12: רוב 10 החמות הן הפניות Google News — הניתוח המעמיק לוקח גם כתבות ישירות מהפידים שמזכירות מניה מהתיק."""
+    nd = load_module("news_deep")
+    port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA Corp"}}
+    hot = {"days": [{"date": "22.12.2026", "items": [{"title": "Nvidia falls", "link": "https://news.google.com/rss/articles/x", "src": "Reuters"}]}],
+           "direct_pool": [{"title": "Why Nvidia stock dropped today", "link": "https://www.fool.com/investing/2026/12/22/why-nvidia/", "src": "The Motley Fool", "date": "22.12.2026", "time": "18:00"},
+                           {"title": "Costco earnings preview", "link": "https://www.fool.com/investing/2026/12/22/costco/", "src": "The Motley Fool", "date": "22.12.2026", "time": "17:00"}]}
+    c = nd.candidates(hot, port, set(), "22.12.2026")
+    assert [x["item"]["link"] for x in c] == ["https://www.fool.com/investing/2026/12/22/why-nvidia/"] and c[0]["tickers"] == ["NVDA"]
+
+
+def test_us_hot_news_drops_local_israeli_items():
+    """22.12: ידיעה מקומית ישראלית (וילנר, הכשרת הישוב) לא נכנסת ל-10 החמות של ארה״ב; ידיעה בעברית על וול סטריט — כן."""
+    cn = load_module("collect_news")
+    assert cn.il_local("מתקרב לנמרודי: מוריס וילנר רכש מניות הכשרת הישוב ב-110 מיליון שקל")
+    assert not cn.il_local("וול סטריט ננעלה בירידה על רקע מניות השבבים")
+    assert not cn.il_local("אנבידיה זינקה אחרי הדוח")
+    assert not cn.il_local("Nvidia falls after export bill")
+
+def _ideas_rows(n=300, start=50.0, step=0.4, d0=dt.date(2025, 10, 1)):
+    rows, d, px = [], d0, start
+    while len(rows) < n:
+        if d.weekday() < 5:
+            rows.append((d, px)); px += step
+        d += dt.timedelta(days=1)
+    return rows
+
+
+def test_ideas_template_and_rs():
+    """22.12: תבנית המגמה של מינרביני — מגמה עולה עוברת את 7 התנאים; יורדת — לא; עוצמה יחסית 1–99."""
+    ib = load_module("ideas")
+    up = ib.template(_ideas_rows())
+    assert up and all(up["chk"].values())
+    down = ib.template(_ideas_rows(start=200, step=-0.4))
+    assert down and not any([down["chk"]["above_50"], down["chk"]["200_rising"], down["chk"]["near_high"] and down["chk"]["30pct_above_low"]])
+    assert ib.template(_ideas_rows(n=100)) is None  # היסטוריה קצרה
+    rs = ib.rs_ranks({"A": up, "B": down, "C": dict(up, rs_raw=up["rs_raw"] * 0.9)})
+    assert rs["A"] == 99 and rs["B"] == 1 and 1 < rs["C"] < 99
+
+
+def test_ideas_parse_nport():
+    ib = load_module("ideas")
+    xml = ("<invstOrSec><name>Aflac Inc</name><cusip>001055102</cusip><pctVal>0.07</pctVal><assetCat>EC</assetCat></invstOrSec>"  # בלי ISIN — לפי CUSIP
+           "<invstOrSec><name>Cash</name><cusip>000000000</cusip><pctVal>0.1</pctVal><assetCat>STIV</assetCat></invstOrSec>")
+    assert ib.parse_nport(xml) == [("Aflac Inc", "001055102", 0.07)]
+    cache = ib.figi(["001055102", "BADCUSIP1"], {}, post=lambda body: json.dumps([{"data": [{"ticker": "AFL", "marketSector": "Equity", "exchCode": "US"}]}, {"error": "x"}]), pause=0)
+    assert cache == {"001055102": "AFL"}  # שגיאה — לא נשמרת
+    assert ib.figi(["BADCUSIP1"], {}, post=lambda b: json.dumps([{"warning": "No identifier found."}]), pause=0) == {"BADCUSIP1": None}
+    xml2 = '<invstOrSec><name>Linde PLC</name><cusip>000000000</cusip><identifiers><isin value="IE000S9YS762"/></identifiers><pctVal>0.4</pctVal><assetCat>EC</assetCat></invstOrSec>'
+    assert ib.parse_nport(xml2) == [("Linde PLC", "IE000S9YS762", 0.4)]
+    assert ib.figi(["X1"], {}, post=lambda b: json.dumps([{"data": [{"ticker": "BRK/B", "marketSector": "Equity", "exchCode": "US"}]}]), pause=0)["X1"] == "BRK-B"
+
+
+def test_ideas_run_paper_portfolio(tmp_path, monkeypatch):
+    """רעיון חדש נכנס בסגירה הראשונה אחרי יום ההופעה, מול S&P 500 באותו יום; רעיון לא נמחק ולא מקבל 100$ פעמיים."""
+    ib = load_module("ideas")
+    monkeypatch.setattr(ib, "OUT", tmp_path / "ideas.json")
+    monkeypatch.setattr(ib, "UNI", tmp_path / "universe.json")
+    (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["UPP", "DWN"]}}, "names": {"UPP": "Up Co"}}))
+    sub = json.dumps({"filings": {"recent": {"form": ["NPORT-P"], "accessionNumber": ["a"], "filingDate": ["2026-11-25"], "primaryDocument": ["x"]}}})
+    get = lambda url: sub if "submissions" in url else "{}"  # noqa: E731
+    up, dn, sp = _ideas_rows(), _ideas_rows(start=200, step=-0.4), _ideas_rows(start=6000, step=1)
+    s1 = ib.run(now=dt.datetime(2026, 12, 1, 22, tzinfo=dt.timezone.utc), get=get, prices={"UPP": up[:-1], "DWN": dn[:-1], "^GSPC": sp[:-1]}, cikmap={})
+    i = [x for x in s1["ideas"] if x["t"] == "UPP"]
+    assert len(i) == 1 and i[0]["triggers"][0]["k"] == "momentum" and i[0]["entry"] is None and not any(x["t"] == "DWN" for x in s1["ideas"])
+    s2 = ib.run(now=dt.datetime(2026, 12, 2, 22, tzinfo=dt.timezone.utc), get=get, prices={"UPP": up, "DWN": dn, "^GSPC": sp}, cikmap={})
+    i = [x for x in s2["ideas"] if x["t"] == "UPP"]
+    assert len(i) == 1 and i[0]["entry"]["d"] == up[-1][0].isoformat() and i[0]["entry"]["px"] == round(up[-1][1], 4)
+    assert i[0]["entry"]["spx"] == round(sp[-1][1], 4) and s2["book"]["n"] == 1 and s2["book"]["ret"] == 0
+
+
+def test_ideas_figi_fallback_us_only():
+    """22.12: מזהה שלא נמצא בבורסה האמריקאית — ניסיון שני: רק SYY* (רישום מקסיקני של המניה האמריקאית), לא סימול גרמני."""
+    ib = load_module("ideas")
+    calls = []
+
+    def post(body):
+        q = json.loads(body); calls.append(q)
+        if "exchCode" in q[0]:
+            return json.dumps([{"warning": "No identifier found."}] * len(q))
+        return json.dumps([{"data": [{"ticker": "J4D", "exchCode": "GR", "marketSector": "Equity"}, {"ticker": "SYY*", "exchCode": "MM", "marketSector": "Equity"}]},
+                           {"data": [{"ticker": "TE1", "exchCode": "GR", "marketSector": "Equity"}]}])
+    assert ib.figi(["US8718291078", "US09073M1045"], {}, post=post, pause=0) == {"US8718291078": "SYY", "US09073M1045": None}
+
+
+def test_ideas_universe_expansion_not_new_momentum(tmp_path, monkeypatch):
+    """22.12: מניות שנכנסו עכשיו ליקום (הרחבה מ-22 ל-500) לא נחשבות "עברו לראשונה" — רק נכנסות לבסיס."""
+    ib = load_module("ideas")
+    monkeypatch.setattr(ib, "OUT", tmp_path / "ideas.json")
+    monkeypatch.setattr(ib, "UNI", tmp_path / "universe.json")
+    sub = json.dumps({"filings": {"recent": {"form": [], "accessionNumber": [], "filingDate": [], "primaryDocument": []}}})
+    get = lambda url: sub if "submissions" in url else "{}"  # noqa: E731
+    up, sp = _ideas_rows(), _ideas_rows(start=6000, step=1)
+    (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["AAA"]}}}))
+    ib.run(now=dt.datetime(2026, 12, 1, 22, tzinfo=dt.timezone.utc), get=get, prices={"AAA": up, "^GSPC": sp}, cikmap={})
+    (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["AAA", "BBB"]}}}))
+    s = ib.run(now=dt.datetime(2026, 12, 2, 22, tzinfo=dt.timezone.utc), get=get, prices={"AAA": up, "BBB": up, "^GSPC": sp}, cikmap={})
+    assert not any(i["t"] == "BBB" for i in s["ideas"]) and "BBB" in s["prev_pass"]

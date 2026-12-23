@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "23.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+",
+  "AVGO": "±"
+ },
+ "impact": "CoreWeave ונביוס נהנות מההזמנות הגדולות של מודלי ה-AI, ואורקל עשויה להיות הפחות נהנית מהעסקה.",
+ "k": 2026122353,
+ "macro": "ענף תשתיות ה-AI ממשיך לחפש מימון ענק, וזה משפיע על החברות שנשענות על חוזים ארוכי טווח.",
+ "src": "TIKR.com",
+ "sum": "ניתוח מתפרסם טוען כי היתרון מהגיבוי של ברודקום ל-OpenAI נוטה לטובת CoreWeave ולא לאורקל. מניית CoreWeave ירדה ב-4.72% ביום האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "AVGO"
+ ],
+ "title": "CoreWeave נחשבת לזוכה העיקרי מהגיבוי של ברודקום ל-OpenAI",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFByN0NWdXYtLWlnVUYwYlktcnJfck9samNFSVBDd3AwSjF2YW54MnFzT1VIV2U5R3FqOXE3V0tsOGJJRmk1NFNMc2J6bENxUVN1SkxSczlXeGdDVzVyU0F5OVBLcjdtVTJuUDM4akVpUTdSNTJW?oc=5",
+ "auto": true
+}
