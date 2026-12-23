@@ -14,7 +14,8 @@
   "regions",
   "reports",
   "scen",
-  "sectors"
+  "sectors",
+  "vc"
  ],
  "companies": [
   "AAPL",

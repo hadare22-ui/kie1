@@ -26,6 +26,7 @@ fs.writeFileSync('/tmp/dbv.html',html);
  ((S.site.find(x=>x.id==='sectors')||{d:{list:[]}}).d.list||[]).forEach(s=>routes.push('sector-'+s.id));
  (meta.portfolio||[]).forEach(t=>routes.push('co-'+t.toLowerCase()));
  ['TATECH','TADEF','ALLBOND'].forEach(k=>{if(((XD.IDX_DATA||{}).items||{})[k])routes.push('idx-'+k.toLowerCase());}); /* מדדים חדשים — רק אחרי שנאספו */
+ routes.push('vc','vc-vcx','vc-rvi');
  routes.push('israel','il-eslt','il-lumi','il-azrg','il-tase','il-harl','il-teva','il-icl','idx-ta35','idx-tabanks','idx-tains','idx-spx','idx-ndx','idx-vix');
  for(const c of S.companies) if(!(meta.portfolio||[]).includes(c.id)) {console.log('NOTE company not in portfolio:',c.id);}
  for(const t of meta.portfolio||[]){ if(!S.companies.find(c=>c.id===t)){bad++;console.log('MISSING companies/'+t);} if(!S.stocks.find(c=>c.id===t)){bad++;console.log('MISSING stocks/'+t);} }
