@@ -720,6 +720,19 @@ def _tnorm(t):
     return re.sub(r"\s+", " ", re.sub(r"[^\w\u0590-\u05ff%. ]", " ", str(t or "").lower())).strip()
 
 
+def merge_day(fresh, kept, n):
+    """ידיעות היום מהריצה הזו + ידיעות שכבר היו ברשימה (בלי כפילות לפי קישור או כותרת כמעט זהה). קודם החדשות לפי הדירוג,
+    ואחריהן הקיימות; בארה״ב המיון לפי רמה והחיתוך ל-10 נעשים אחרי ההסבר."""
+    import difflib
+    out, seen = [], []
+    for i in fresh + kept:
+        t = _tnorm(i.get("title"))
+        if i["link"] in {o["link"] for o in out} or any(difflib.SequenceMatcher(None, t, x).ratio() >= 0.9 for x in seen):
+            continue
+        out.append(i); seen.append(t)
+    return out[:max(n, len(kept))]
+
+
 def reuse_explained(it, prevs, thr=0.9):
     """הסבר של ידיעה זהה שכבר הוסברה (כותרת כמעט זהה) — עובר שוב את כל הבדיקות מול המקורות של הידיעה הזו לפני שימוש."""
     import difflib
@@ -1113,7 +1126,10 @@ def main(out="data/hotnews.json", *flags):
         k = d.strftime("%d.%m.%Y")
         if d in fetch_days:
             pool_d = by_day[d] if il else [i for i in by_day[d] if not il_local(i["title"])]  # 22.12: לא ידיעות מקומיות ב-10 של ארה״ב
-            return [i for i in top10(pool_d, N) if i["link"] not in skip] or [i for i in keep.get(k, []) if not i.get("pay") and (il or not il_local(i["title"]))]
+            fresh = [i for i in top10(pool_d, N) if i["link"] not in skip]
+            kept = [i for i in keep.get(k, []) if not i.get("pay") and (il or not il_local(i["title"]))]
+            # 23.12: יום קודם שהפידים מכסים חלקית החליף רשימה מלאה (22.12 ירד מ-5 ל-3) — מאחדים: הקיימות נשארות, החדשות משלימות
+            return merge_day(fresh, kept, N)
         return [i for i in (keep.get(k) or []) if not i.get("pay")] or top10(by_day[d], N)
     all_days = {d: day_items(d) for d in days}
     keep_links = {i["link"] for v in keep.values() for i in v}

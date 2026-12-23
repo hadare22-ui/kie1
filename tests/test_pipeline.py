@@ -4524,3 +4524,9 @@ class SessionNarration(unittest.TestCase):
         import urllib.error
         self.assertEqual(cn.fail_reason(urllib.error.HTTPError("u", 403, "x", {}, None)), "fail: HTTP 403")
         self.assertTrue(cn.fail_reason(TimeoutError("timed out")).startswith("fail: TimeoutError"))
+
+    def test_merge_day_keeps_existing_items(self):
+        cn = load_module("collect_news")
+        kept = [{"title": "Nvidia falls after export bill", "link": "a"}, {"title": "Micron raises guidance", "link": "b"}]
+        fresh = [{"title": "Nvidia falls after export bill!", "link": "c"}, {"title": "Oracle wins contract", "link": "d"}]
+        self.assertEqual([i["link"] for i in cn.merge_day(fresh, kept, 10)], ["c", "d", "b"])
