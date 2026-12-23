@@ -843,10 +843,45 @@ class NewsExplain(unittest.TestCase):
         ab = load_module("auto_brief")
         items = [it]
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
-             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=[explain, verdict, explain, verdict]):
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=[explain, verdict, explain, verdict, verdict]):  # החמישי — חוות הדעת השנייה מאשרת את הטעות
             log = self.cn.explain_news(items, {})
         self.assertEqual((items[0].get("level"), items[0].get("title_he"), items[0].get("xt")), (None, None, 1))
         self.assertTrue(log["rejected"] and "תרגום הכותרת" in log["rejected"][0])
+
+    def _run(self, items, answers):
+        ab = load_module("auto_brief")
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), mock.patch.object(self.cn, "portfolio_info", return_value=self.port), \
+             mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=[{"content": [{"type": "text", "text": json.dumps(a, ensure_ascii=False)}]} for a in answers]):
+            return self.cn.explain_news(items, {})
+
+    def test_title_flag_is_fixed_not_rejected(self):
+        # 23.12: ארבע כותרות נפסלו בבודק השני — עכשיו כותרת מתוקנת שעוברת את הבדיקות מחליפה, והידיעה מתקבלת
+        items = [dict(self.it)]
+        log = self._run(items, [[self.good()],
+                                [{"i": 0, "problem": "חסר המספר", "title_he_fixed": "מניית אנבידיה יורדת ב-3% אחרי שהואנג העיד"}]])
+        self.assertEqual((items[0]["level"], items[0]["title_he"], log["rejected"]), ("עיקרי", "מניית אנבידיה יורדת ב-3% אחרי שהואנג העיד", []))
+
+    def test_title_flag_that_says_no_error_is_ignored(self):
+        items = [dict(self.it)]
+        log = self._run(items, [[self.good()], [{"i": 0, "problem": "המקור מדבר על ירידה של 3%, וזה מתאים. לא נמצאה טעות"}]])
+        self.assertEqual((items[0]["level"], log["rejected"]), ("עיקרי", []))
+
+    def test_title_flag_without_fix_gets_second_opinion(self):
+        items = [dict(self.it)]
+        flag = [{"i": 0, "problem": "המשמעות השתנתה"}]
+        log = self._run(items, [[self.good()], flag, [self.good()], flag, []])  # המודל החזק לא מאשר את הטעות
+        self.assertEqual((items[0]["level"], log["rejected"]), ("עיקרי", []))
+        self.assertTrue(log["title_second_ok"])
+
+    def test_dates_and_scale_words_in_titles(self):
+        # 23.12: "$1 trillion" → "טריליון דולר"; "Dec. 22" → "22.12"
+        self.assertEqual(self.cn.lost_title_numbers("Citi sees Anthropic revenue topping $1 trillion by 2031, backs $185 target",
+                                                    "סיטי: הכנסות אנתרופיק יעברו טריליון דולר עד 2031, יעד של 185 דולר"), [])
+        self.assertEqual(self.cn.lost_title_numbers("Citi sees $1 trillion", "סיטי צופה מיליארד"), ["1"])
+        self.assertEqual(self.cn.lost_title_numbers("Stock Market Midday, Dec. 22", "המסחר באמצע היום, 22.12"), [])
+        ab = load_module("auto_brief")
+        self.assertEqual(ab.unknown_numbers("במסחר האמצעי של 22.12 המדדים עלו", "Stock Market Midday, Dec. 22"), [])
+        self.assertEqual(ab.unknown_numbers("במסחר של 23.12", "Stock Market Midday, Dec. 22"), ["23.12"])
 
     def test_old_version_explanation_is_redone_not_shown(self):
         old = dict(self.it, title_he="ישן", what="ישן", why="ישן", tickers=[], level="כללי")  # בלי xv — גרסה 1
@@ -4006,6 +4041,10 @@ class MarketSessionTest(unittest.TestCase):
         # 18.12: נעילה מפורשת, והמשפט הבא באותה פסקה יורש את ההקשר; פסקה חדשה בלי הקשר — עדיין נבדקת
         self.assertEqual(self.ms.check_text("השוק ננעל בזינוק חד בעקבות מניות השבבים. מניות בתיק כמו אנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]), [])
         self.assertTrue(self.ms.check_text("השוק ננעל בזינוק חד.\nאנבידיה ומיקרון זינקו.", pre, ["אנבידיה"]))
+        # 23.12: "העלה את המלצתו" אינו תנועת מניה; "במסחר האמצעי" מציין סשן
+        self.assertEqual(self.ms.check_text("הבנק ארסטה העלה את המלצתו על מניות ברודקום, ספייסX ואינדיטקס.", pre), [])
+        self.assertEqual(self.ms.check_text("במסחר האמצעי מניות השבבים ירדו.", pre), [])
+        self.assertTrue(self.ms.check_text("ומניות השבבים ירדו בחדות.", pre))
         self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
         self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
 

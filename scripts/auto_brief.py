@@ -414,14 +414,37 @@ def strip_dates(text):
     return text
 
 
+_MON = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+_EN_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?!\d)|(?<!\d)(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", re.I)
+
+
+def source_dates(text):
+    """תאריכים במקור — "Dec. 22", "22 December", "22.12.2026" — כזוגות (יום, חודש). 23.12: "Stock Market Midday, Dec. 22"
+    תורגם "22.12" ונפסל כמספר שלא במקור."""
+    out = set()
+    for m in _EN_DATE.finditer(text or ""):
+        mon, day = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+        out.add((int(day), _MON[mon[:3].lower()]))
+    for m in re.finditer(r"(?<![\d.])(\d{1,2})[./](\d{1,2})[./](?:19|20)?\d{2}(?!\d)", text or ""):
+        out.add((int(m.group(1)), int(m.group(2))))
+    return out
+
+
+def _is_src_date(tok, dates):
+    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})", tok)
+    return bool(m and (int(m.group(1)), int(m.group(2))) in dates)
+
+
 SMALL_OK = {str(i) for i in range(13)} | {"500", "100", "35", "125", "50", "40", "20", "225", "2000", "30", "10"}  # מספור, שמות מדדים
 
 
 def unknown_numbers(text, sources_text):
     """מספרים בטקסט שלא מופיעים במקורות (כולל עיגולים: 6.52 → 6.5, 7). תאריכים, שעות ושנים — מדולגים."""
     ok = numbers_ok_set(sources_text)
-    plain, bad = strip_dates(text), []
+    plain, bad, dates = strip_dates(text), [], source_dates(sources_text)
     for m in NUM.finditer(plain):
+        if _is_src_date(m.group(0).rstrip(",."), dates):
+            continue  # תאריך שמופיע במקור (גם כשבמקור כתוב "Dec. 22")
         n = norm(m.group(0).rstrip(",."))
         money = re.match(r"\s?(%|\$|₪|₩|נ״ב|נקודות|מיליון|מיליארד|טריליון)", plain[m.end():]) or re.search(r"[$₪₩]\s?$", plain[:m.start()])
         if n in ok or (n in SMALL_OK and not money):  # מספר קטן מותר רק כספירה ("3 חברות"), לא כאחוז או סכום

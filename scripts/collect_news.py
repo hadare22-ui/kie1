@@ -522,10 +522,27 @@ HE_NUM = {"אחד": "1", "אחת": "1", "שניים": "2", "שתיים": "2", "�
           "ראשון": "1", "שלישי": "3", "חמישי": "5"}
 
 
+# 23.12: "$1 trillion" → "טריליון דולר" נפסל כ"מספר חסר" — 1 לפני מילת סדר גודל נאמר בעברית במילה לבדה
+SCALE_ONE = {"trillion": "טריליון", "billion": "מיליארד", "million": "מיליון", "thousand": "אלף", "hundred": "מאה"}
+
+
+def lost_title_numbers(title, title_he):
+    lost = title_numbers(title) - title_numbers(title_he)
+    if "1" in lost:
+        for m in re.finditer(r"(?<![\d.,])1\s*(trillion|billion|million|thousand|hundred)\b", title, re.I):
+            if SCALE_ONE[m.group(1).lower()] in title_he:
+                lost.discard("1")
+    return sorted(lost)
+
+
 def title_numbers(title):
     """המספרים בכותרת (בלי פסיקים) — כולם חייבים להופיע גם בתרגום. מספר שצמוד לאותיות (Q4, H2, 5G) — לא נספר;
     בעברית גם מספר במילים נחשב ("2 Words" → "שתי מילים"; 03.12.2026: הדרישה לספרות בלבד פסלה תרגומים נכונים)."""
     nums = {n.replace(",", "") for n in re.findall(r"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?![A-Za-z\d])", title)}
+    for n in list(nums):  # 23.12: "Dec. 22" → "22.12" — תאריך בתרגום מכיל את היום ואת החודש
+        m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})", n)
+        if m and 1 <= int(m.group(1)) <= 31 and 1 <= int(m.group(2)) <= 12:
+            nums |= {str(int(m.group(1))), str(int(m.group(2)))}
     for w in re.findall(r"[\u0590-\u05FF]+", title):
         w = re.sub(r"^[ובלהמש](?=[\u0590-\u05FF]{2})", "", w) if w not in HE_NUM else w
         if w in HE_NUM:
@@ -589,7 +606,7 @@ def check_explained(o, it, port, now=None):
             tickers.append({"t": t, "how": how})
     if level == "עיקרי" and not tickers and not FILT:  # בישראל עיקרי בלי מניה = מזיז את כל השוק
         errs.append("עיקרי בלי מניה מהתיק")
-    lost = [] if it.get("he") else sorted(title_numbers(it["title"]) - title_numbers(title_he))
+    lost = [] if it.get("he") else lost_title_numbers(it["title"], title_he)
     if lost:
         errs.append(f"מספר מהכותרת חסר בתרגום (צריך בספרות): {lost[:3]}")
     title_ok = bool(re.search(r"[\u0590-\u05FF]", title_he)) and not unknown_numbers(title_he, src) and len(title_he) <= 220 \
@@ -602,7 +619,11 @@ def check_explained(o, it, port, now=None):
     return errs, {"title_he": title_he, "what": what, "why": why, "tickers": tickers[:5], "level": level, "xv": XV, "title_ok": title_ok, "cat": cat}
 
 
-def verify_titles(pairs, model, key, ask, parse_json, log):
+# 23.12: הבודק השני החזיר גם ידיעות שמצא תקינות ("וזה מתאים. לא נמצאה...") — הן נפסלו כטעות
+NOERR_RX = re.compile(r"לא נמצא(?:ה)? (?:טעות|שגיאה|בעיה)|אין (?:כאן )?(?:טעות|שגיאה|בעיה)|ללא (?:טעות|שגיאה)|וזה מתאים|הכול תקין|הכל תקין|התרגום תקין|התרגום נאמן")
+
+
+def verify_titles(pairs, model, key, ask, parse_json, log, fixes=None):
     """בודק שני: לכל ידיעה — האם הכותרת בעברית אומרת את מה שאומרת הכותרת באנגלית, ותואמת ל-what. מחזיר {i: סיבה} לפסולות."""
     if not pairs:
         return {}
@@ -610,7 +631,9 @@ def verify_titles(pairs, model, key, ask, parse_json, log):
               "סמן רק טעות ממשית: שם אדם או חברה שגוי, מגדר שגוי, מספר שגוי או חסר, משמעות שהשתנתה (מי עשה מה למי), "
               "או סתירה בין הכותרת בעברית לתיאור. ניסוח חופשי ותרגום עיתונאי — תקינים.\n"
               "ידיעה עם kind=opinion היא טור דעה: סמן גם אם התיאור (what) מציג את טענות הכותב כעובדה ולא כדעתו (חייב \"לדעת הכותב\" / \"לטענת...\").\n"
-              "החזר JSON בלבד: רשימה של {\"i\", \"problem\"} רק לידיעות עם טעות (רשימה ריקה אם הכול תקין).\n\n"
+              "תיאור שמפרט פחות או יותר מהכותרת (פרט נוסף מהתקצירים, או רק חלק מהכותרת) — אינו סתירה. אל תחזיר ידיעה שבדקת ומצאת תקינה.\n"
+              "לכל טעות כתוב ב-problem מה בדיוק שגוי, וב-title_he_fixed כותרת עברית מתוקנת ונאמנה למקור (עם כל המספרים שבכותרת המקור).\n"
+              "החזר JSON בלבד: רשימה של {\"i\", \"problem\", \"title_he_fixed\"} רק לידיעות עם טעות (רשימה ריקה אם הכול תקין).\n\n"
               + json.dumps([{"i": k, "title": it["title"], "title_he": it.get("title_he"), "what": it.get("what"), **({"kind": "opinion"} if it.get("kind") == "opinion" else {})} for k, it in pairs], ensure_ascii=False))
     try:
         res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
@@ -628,9 +651,51 @@ def verify_titles(pairs, model, key, ask, parse_json, log):
         except (TypeError, ValueError):
             continue
         prob = str((o or {}).get("problem") or "").strip()
-        if k in ids and prob:
+        if k in ids and prob and not NOERR_RX.search(prob):
             bad[k] = prob[:120]
+            fx = str((o or {}).get("title_he_fixed") or "").strip()
+            if fixes is not None and fx:
+                fixes[k] = fx
     return bad
+
+
+def _title_fix_ok(it, fx, port, now):
+    """כותרת מתוקנת מהבודק — עוברת את כל בדיקות הקוד (מספרים מול המקור, מספרי הכותרת, עברית, אורך)."""
+    o = {k: it.get(k) for k in ("what", "why", "tickers", "level", "cat")}
+    o["title_he"] = fx
+    errs, val = check_explained(o, it, port, now)
+    return val["title_he"] if not errs and val["title_ok"] else None
+
+
+def settle_titles(batch, verdict, fixes, attempt, key, ask, parse_json, log, port, now):
+    """לכל כותרת שסומנה: כותרת מתוקנת שעוברת את הבדיקות — מחליפה ומתקבלת. בניסיון האחרון, מה שנשאר בלי תיקון
+    נבדק שוב במודל החזק; מה שהוא לא מאשר כטעות — מתקבל, ומה שהוא מאשר — מתוקן לפי הצעתו או נפסל."""
+    left = {}
+    for k, why in verdict.items():
+        fx = _title_fix_ok(batch[k], fixes.get(k), port, now) if fixes.get(k) else None
+        if fx:
+            batch[k]["title_he"] = fx
+            log.setdefault("title_fixed", []).append(f'{batch[k]["title"][:60]}: {why[:80]}')
+        else:
+            left[k] = why
+    if not left or not attempt:
+        return left
+    fixes2 = {}
+    v2 = verify_titles([(k, batch[k]) for k in left], os.environ.get("ESCALATE_MODEL") or "claude-sonnet-5-5", key, ask, parse_json, log, fixes2)
+    if v2 is None:
+        return left
+    out = {}
+    for k, why in left.items():
+        if k not in v2:
+            log.setdefault("title_second_ok", []).append(batch[k]["title"][:60])
+            continue
+        fx = _title_fix_ok(batch[k], fixes2.get(k), port, now) if fixes2.get(k) else None
+        if fx:
+            batch[k]["title_he"] = fx
+            log.setdefault("title_fixed", []).append(f'{batch[k]["title"][:60]}: {v2[k][:80]}')
+        else:
+            out[k] = v2[k]
+    return out
 
 
 def model_turn():
@@ -793,7 +858,10 @@ def explain_news(items, keep):
                 it.pop("xt", None)
                 accepted.append(int(o.get("i")))
             # בדיקה שנייה (עורך נוסף): הכותרת בעברית נאמנה לכותרת באנגלית ותואמת להסבר — שם, מגדר, מספר, משמעות
-            verdict = verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he") or batch[k].get("kind") == "opinion"], model, key, ask, parse_json, log)
+            fixes = {}
+            verdict = verify_titles([(k, batch[k]) for k in accepted if not batch[k].get("he") or batch[k].get("kind") == "opinion"], model, key, ask, parse_json, log, fixes)
+            if verdict:  # 23.12: לא פוסלים על הכותרת — מתקנים אותה, ובניסיון האחרון מבקשים חוות דעת שנייה ממודל חזק יותר
+                verdict = settle_titles(batch, verdict, fixes, attempt, key, ask, parse_json, log, port, now_)
             if verdict is None:  # בלי בדיקה שנייה — לא מפרסמים; הידיעות נשארות ממתינות (בלי לספור ניסיון)
                 for k in [k for k in accepted if not batch[k].get("he") or batch[k].get("kind") == "opinion"]:
                     for f in EXPLAIN_FIELDS:
