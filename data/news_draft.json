@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T19:05+02:00",
+  "generated": "2026-12-23T19:35+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1923,
+    "input_tokens": 2496,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2260,
+    "output_tokens": 3233,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 18024,
+    "input_tokens": 19916,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2560,
+    "output_tokens": 2627,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,13 +38,14 @@
   ],
   "errors": [
    "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
-   "main item duplicate: מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על",
    "main item duplicate: S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד על רקע חששות ",
-   "main item duplicate: ישראל חתמה על עסקה בסך 2.6 מיליארד שקל עם נביוס לקבלת כוח מח"
+   "main item rejected: הקונגרס אישר הצעת חוק לפיקוח מחמיר על יצוא שבבי AI; מרוול צנ ['331']",
+   "main item duplicate: מניית אנתרופיק ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100 למרות",
+   "main item duplicate: קורוויב נחשבת לזוכה העיקרית מהגיבוי של ברודקום ל-OpenAI"
   ],
   "rejected": 0,
-  "items_collected": 286,
-  "items": 286,
+  "items_collected": 289,
+  "items": 288,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -65,59 +66,40 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 4,
+   "checked": 8,
    "dead": 0,
    "replaced": 1,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 2,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "אנרגיה",
    "d": "23.12.2026",
    "eff": {
-    "AVGO": "-",
-    "NVDA": "-",
-    "CRWV": "±"
+    "CRWV": "±",
+    "CEG": "+",
+    "BE": "+"
    },
-   "impact": "ברודקום (AVGO) וחברות קשורות כמו אנבידיה (NVDA) ו-CoreWeave (CRWV) נחשפות לאיסורי היצוא ולחשיפה המימונית.",
-   "k": 2026122381,
-   "macro": "החלטות רגולטוריות ומימון גדול סביב תשתיות AI מגבירים את אי הוודאות במגזר.",
+   "impact": "קונסטליישן אנרג׳י (CEG), בלום אנרג׳י (BE) וקורוויב (CRWV) מושפעות מהביקוש להון ולחשמל למרכזי הנתונים.",
+   "k": 2026122383,
+   "macro": "הרחבת מרכזי הנתונים מחייבת השקעות אדירות בחשמל ובמימון, והיא עומדת במרכז נרטיב ה-AI.",
    "src": "Yahoo Finance",
-   "sum": "בית הנבחרים אישר איסורים על מכירות שבבי AI מסוימים, ודווח על חשיפה מימונית של כ-50 מיליארד דולר הקשורה לברודקום. ברודקום נסחרת ב-388.94 דולר לאחר ירידה של 2.71%.",
+   "sum": "מנכ״ל בנק אוף אמריקה שואף לגייס מימון של 250 מיליארד דולר למרכזי נתונים ולתשתיות חשמל. מניית קורוויב (CRWV) ירדה ב-4.72% ביום האחרון ונסחרה ב-52.27 דולר.",
    "t": [
-    "AVGO",
-    "NVDA",
-    "CRWV"
+    "CRWV",
+    "CEG",
+    "BE"
    ],
-   "title": "ברודקום (AVGO) לאחר איסור השבבים לבית הנבחרים ו-50 מיליארד דולר של חשיפה מימונית",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-house-ai-chip-150918764.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "23.12.2026",
-   "eff": {
-    "HOOD": "±",
-    "NVDA": "-"
-   },
-   "impact": "רובינהוד (HOOD) עשויה להיות מושפעת מתנודתיות הקריפטו והסיכונים הרגולטוריים; אנבידיה (NVDA) מושפעת מהורדת הדירוג.",
-   "k": 2026122382,
-   "macro": "סיכוני אבטחה ורגולציה בשוק הקריפטו, לצד חששות ממגזר השבבים, יוצרים לחץ כללי על השווקים.",
-   "src": "Yahoo Finance",
-   "sum": "השווקים נדרשים להתמודד עם תחזיות חלשות לשוק ואיומי אבטחה על ביטקוין, לצד הורדת דירוג האשראי של אנבידיה. מניית רובינהוד (HOOD) נסחרת ב-75.31 דולר.",
-   "t": [
-    "HOOD",
-    "NVDA"
-   ],
-   "title": "תחזית השווקים, איומי אבטחה על ביטקוין, והורדת דירוג האשראי של אנבידיה בידי S&P",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html?.tsrc=rss",
+   "title": "מנכ״ל בנק אוף אמריקה שואף ל-250 מיליארד דולר של מימון למרכזי נתונים וחשמל",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/bank-of-americas-ceo-targets-250-billion-of-data-center-and-power-financing-its-growth-now-rides-on-ai?ref=yahoofinance&tlnk=yf-261223-mv9fg6f2&.tsrc=rss",
    "auto": true
   }
  ]
