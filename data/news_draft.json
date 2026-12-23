@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T14:35+02:00",
+  "generated": "2026-12-23T14:42+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2509,
+    "input_tokens": 819,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3306,
+    "output_tokens": 681,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 654,
+    "input_tokens": 25694,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 393,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 25419,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2910,
+    "output_tokens": 2215,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,19 +37,17 @@
    }
   ],
   "errors": [
-   "main item duplicate: מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על",
-   "main item duplicate: Bloom Energy צונחת ב-3%, Vertiv יורדת ב-7% בעקבות הגבלות ייצ",
-   "main item duplicate: CoreWeave נחשבת לזוכה העיקרי מהגיבוי של ברודקום ל-OpenAI",
-   "main item duplicate: ישראל חתמה על עסקה בסך 2.6 מיליארד שקל עם נביוס לקבלת כוח מח"
+   "main item duplicate: Bloom Energy וVertiv נפלו בעקבות הגבלות ייצוא השבבים החדשות",
+   "main item duplicate: CoreWeave נחשבת לזוכה העיקרי מהגיבוי של ברודקום ל-OpenAI"
   ],
-  "rejected": 1,
-  "items_collected": 497,
-  "items": 432,
+  "rejected": 0,
+  "items_collected": 496,
+  "items": 431,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 1,
+   "DSCT": 2,
    "MZTF": 3,
    "FIBI": 2,
    "HARL": 6,
@@ -78,81 +60,102 @@
    "TEVA": 0,
    "ICL": 3,
    "AZRG": 2,
-   "NWMD": 3
+   "NWMD": 4
   },
   "links": {
    "checked": 1,
    "dead": 0,
-   "replaced": 4,
+   "replaced": 6,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 3,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ביטחון",
+   "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "NVDA": "-",
+    "TSM": "±",
     "AMD": "±",
     "INTC": "±"
    },
-   "impact": "אנבידיה (NVDA) עשויה לספוג לחץ רגולטורי ותדמיתי, בעיקר בשל הביקורת על הפיקוח על יצוא שבבים.",
-   "k": 2026122364,
-   "macro": "הדיון על בקרות ייצוא שבבי AI מחריף בארה״ב, ומשפיע על כלל מגזר השבבים והתשתיות.",
-   "src": "וואלה",
-   "sum": "דיווח מ-וואלה מציין כי שבבים של אנבידיה נמצאו בכטב״מים איראניים ששימשו לתקיפת כוחות אמריקאיים. מניית אנבידיה ירדה ב-4.60% ביום המסחר האחרון ל-134.93 דולר.",
+   "impact": "טי-אס-אם-סי (TSM) במרכז הכתבה, ואילו AMD ואינטל מוזכרות כחלק מהשוק שבו TSMC שולטת.",
+   "k": 2026122367,
+   "macro": "הדומיננטיות של יצרניות השבבים בשוק ההון ממשיכה להשפיע על משקלם של מגזר הסמיקונדקטור במדדים.",
+   "src": "Yahoo Finance",
+   "sum": "מדיווח Yahoo Finance עולה כי מעמדה של TSMC בשוק ההון מתחזק, והחברה הופכת לשחקנית שקשה להתעלם ממנה בענף השבבים. מניית TSM ירדה ב-3.06% ביום המסחר האחרון (22.12).",
    "t": [
-    "NVDA",
+    "TSM",
     "AMD",
     "INTC"
    ],
-   "title": "שבבי אנבידיה אותרו בכטב״מים איראנים שתקפו כוחות אמריקאיים",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE01MHBtck44MkNsQ2RPM1NjV1VJX0lUTXg0clg1SG04M0lRb3pxTlBQS2p6SHgwdWd6S0FtRFhBbTJyTE12QUJhM3R5UjI3aGhqRzFFUWVrSQ?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "חלל",
-   "d": "23.12.2026",
-   "eff": {
-    "DXYZ": "+"
-   },
-   "impact": "DXYZ (Destiny Tech100) חשופה לחברות פרטיות כמו ספייסX; השיבה מוצלחת עשויה לתמוך בהערכות השווי.",
-   "k": 2026122365,
-   "macro": "הדרך לשיגורים זולים יותר משנה את כלכלת תעשיית החלל והטכנולוגיה, ומשפיעה על הערכות שווי של חברות חדשניות.",
-   "src": "Yahoo Finance",
-   "sum": "ספייסX הצליחה להשיב את מערכת הסטארשיפ בשלמותה, אירוע שנחשב לצעד מרכזי בהפחתת עלויות השיגור. ה-SpaceX מופיעה בתיק דרך DXYZ, שירדה 4.56% ל-24.48 דולר.",
-   "t": [
-    "DXYZ"
-   ],
-   "title": "ספייסX השיבה את כל ה״סטארשיפ״ בשלמותו, צעד מרכזי בהפחתת עלויות השיגור",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSFhKcVBFOUVPSmZHQVR6UF9rQzEwb1hiNzdQbFJTXy1yXzBMQWJ5UURObmQtTFl3RzFDLVJwdnNZaVhsVEJCd05iWl8tVkY0MUJ5WE1WdDY2MkVvMDJqM25FYmNDVFVSZ2Zva01UXzBkUnZRU0c2TVlnWjNUWUZFcWZNMXN4LUtmUGw4cHY3Vm9DQXU3NWlF?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "23.12.2026",
-   "eff": {
-    "HOOD": "±",
-    "SOFI": "±"
-   },
-   "impact": "רובינהוד (HOOD) תלויה בנפחי המסחר בקריפטו ובביקוש של משקיעים פרטיים, ולכן רגישה לסיכונים רגולטוריים.",
-   "k": 2026122366,
-   "macro": "שוק הקריפטו נותר תנודתי, והסביבה הרגולטורית מוסיפה אי-ודאות לענף הפינטק.",
-   "src": "Yahoo Finance",
-   "sum": "כתבה ב-Yahoo Finance בוחנת האם השקעת רובינהוד בכלי מסחר מבוססי AI תקזז את החולשה בשוק הקריפטו ואת סיכוני הרגולציה. מניית HOOD עלתה 0.35% ל-75.31 דולר.",
-   "t": [
-    "HOOD",
-    "SOFI"
-   ],
-   "title": "האם דחיפת ה-AI במסחר של HOOD יכולה לקזז את חולשת הקריפטו וסיכוני הרגולציה?",
+   "title": "הדומיננטיות של TSMC בשוק ההון הולכת ונעשית קשה להתעלמות",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOb21NdTVRVl9acEhPRkhYRjVyWEI3bldZNkxnYkRoMXYwMElxS1l6MzlfQ2I2UE1uZTltbGFEYUJ1QXhWekhIcEt3dXFGY1dDRmJ2bUQwUEx2WmM0alY2Y3lFLVp3WWdrR3dMTlVSN2ZvRDFTaHUxUkVSMUNHcGFrU0JpQVdfd2NXbFFWWHlibGpmdHZySVZRaw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOM0tnWGN0bWpHNEdqMWRrWXpxVldOYTZ3bnp1MkFuRkhXNkFxQ2p2SnFDU1Q4NjNQa2h3NTZMb0hzelg1QmZuLVlYU3hDal9ZTUV4ZE4tSVJLR3JNV2hGTmNyUXVySEtlYnpwZUlVeWFGcGE4c3M1V1p0T2ZMbzZ4aTZrR0lteHB5ZFZ5V2FMVG1YeVJWcEVCSl85NHFBSjd1S0E?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "23.12.2026",
+   "eff": {
+    "MU": "+",
+    "SKHY": "+"
+   },
+   "impact": "מיקרון (MU) ושבב SK Hynix (SKHY) מושפעות מהערכה לביקוש גבוה לזיכרון בטווח הארוך.",
+   "k": 2026122368,
+   "macro": "מחסור פוטנציאלי בזיכרון ה-AI הוא נושא מרכזי בשרשרת השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "לפי סמסונג, הביקוש לזיכרון KV Cache בבינה מלאכותית לבדו צפוי לעלות על היצע הזיכרון הנוכחי עד 2030. מניית מיקרון (MU) ירדה ב-3.26% ביום המסחר האחרון.",
+   "t": [
+    "MU",
+    "SKHY"
+   ],
+   "title": "סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2030",
+   "tone": "pos",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTjJhWGVJNjlTSF8wM1BPSGtaZnNIY0hsNnV6YWNmNEhTZUxQZVhDVllWZHFvUENzdGdtU0ZuZGtzY3BBZUV2XzBpQWhZXzlnNk1NOTFENF9kUzJlT3FkTC1YNHFPY2FjZ0h3VUo4MWN5Y1l1RFRxSE01VEJJeE1EOEhCV25iUXFVdy14QXRlSUZOZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "23.12.2026",
+   "eff": {
+    "META": "±"
+   },
+   "impact": "מטא (META) נחשפת לסיכון רגולטורי בשוק חשוב, שעשוי להשפיע על יכולתה לנצל את הפלטפורמה שלה ל-AI.",
+   "k": 2026122369,
+   "macro": "הרגולציה על פלטפורמות דיגיטליות ועוזרי AI מתחזקת במספר שווקים במקביל.",
+   "src": "CNBC TV18",
+   "sum": "מטא עומדת בפני בדיקת אנטי-טראסט בהודו לאחר שחסמה עוזרי AI אחרים בוואטסאפ והשיקה את Muse. מניית מטא (META) עלתה ב-1.32% ביום המסחר האחרון.",
+   "t": [
+    "META"
+   ],
+   "title": "מטא מתמודדת עם בדיקת אנטי-טראסט בהודו",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNR0lQWDhYU2ZiNFRDWGQ3bTBvOXZNTlhTS3FnNVZybmpBLXFqVHE4N1NCaUdpZ2Y0STdRdkY2eGNRMGdtTWFDcWpFdDY3ODBab3Q3d19Gbk9ULXdQZzBoTXlDcXdNZWlIYTJlTnJiYlRxejB0RVVpX3BlYkVEQlBHRTlUYnVUaC1Pa2tlT2JrLWFPYkk5YW9aZmotZDJraHpuUHhPX2FnLXFWTTkxc2tkN05sanoxUkdLcHE5a2pxc2ZicEJwSGZ1a01mSUdBX0lxc3RMNUM3cThrQW_SAeABQVVfeXFMUFFwbGtFVUlBNm1sMjdvZE8tVEJ5dUpmX3Fxcnk4UWsySjVWeGI1RjRHMTJwRDNxalc5eWFDX3FvbGpweHpvWFNtVVgzZ1ZzYnBZVkEzRmxLN1dDZDg5azMtZjc3M2ZsaHFtSl9ja1F4YTg1dFhFV3plWTVfWU53UTFsaDdvc0M1WlM5LW1EOTBZRXM3bHVCT3Z6OGtqRVU5SnlVbkFyY0VXeGhZbmtNY2t1aDVieE5KanBXQ3g1TlZMWVh1VzQ4ajVBZVI5MzV6U1lVOE1FQ3RoX3JILVo1ajY?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "תשתיות",
+   "d": "23.12.2026",
+   "eff": {
+    "VRT": "±"
+   },
+   "impact": "ורטיב (VRT) ומגזר תשתיות מרכזי הנתונים עשויים להיות רלוונטיים להתרחבות המדינתית.",
+   "k": 2026122370,
+   "macro": "הרחבת תשתיות מרכזי הנתונים בארה״ב ממשיכה להיות מוקד מדיניות ותקציבי AI.",
+   "src": "Yahoo Finance",
+   "sum": "הנשיא טראמפ הציג שלוש מדינות כמרכזי נתונים, וטען שיש להן את התשתיות הנדרשות ורצון לעסקים. מניית Vertiv (VRT) ירדה ב-6.85% ביום המסחר האחרון.",
+   "t": [
+    "VRT"
+   ],
+   "title": "טראמפ מציג שלוש מדינות כמרכזי נתונים",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlg0M0NQNG52eFpIMWhJMXk5VHE4bTU5X3p1R0VXLXZidmtZUW0zbDdQdHdrTmFrby1LZmJLVzJ4MVdYOF9YZk1Wb2NTeXlZT0pUNEhaYkRQSkRxekh1NU96R1NMWXctWUwyUHpmT2tUdlA5WWhkRVFJcWR4YXhmRHpNVjcwX3RYVGxkazlhZVFuUDdsWUJZRnFNd0M?oc=5",
    "auto": true
   }
  ]
