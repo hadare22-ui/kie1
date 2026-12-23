@@ -15,6 +15,7 @@ import collect_research as cr  # noqa: E402
 
 ROOT = cr.ROOT
 DAYS = 90
+HIST_DAYS = 365  # 23.12: שנה אחורה לגרף (סימוני קנייה/מכירה); הסיכום והטבלה — 90 יום כמו קודם. נאסף בהדרגה (MAX_DOCS לריצה)
 MAX_DOCS = 80
 SLEEP = 0.15
 FORM_V = 3  # 3: מנפיק (icik) ותוכנית מניות לעובדים (ESPP) נשמרים. גרסת הפרסור במטמון; רשומה בגרסה ישנה בתוך החלון נשלפת מחדש (המספר נשאר, לא נמחק)
@@ -186,11 +187,15 @@ def run(tickers, cik_of, path, today=None, getter=cr.get, sleep=SLEEP):
         if not cik:
             continue
         try:
-            fetch_ticker(t, cik, filings, today, getter, sleep, budget=budget)
+            fetch_ticker(t, cik, filings, today, getter, sleep, budget=budget, days=HIST_DAYS)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{t}: {e}")
     sp = {t: cr.splits_of(t) for t in tickers} if getter is cr.get else {}
     out = {t: s for t in tickers if (s := summarize(filings, t, today, splits=sp.get(t)))}
+    for t in out:  # היסטוריה של שנה, שורות מקוצרות — לסימונים על הגרף
+        h = summarize(filings, t, today, days=HIST_DAYS, splits=sp.get(t))
+        if h and h.get("rows"):
+            out[t]["hist"] = [{k: r[k] for k in ("d", "who", "role", "k", "sh", "v", "plan")} for r in h["rows"]]
     doc = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "by": "scripts/collect_insiders.py",
            "src": "SEC — טופס 4", "filings": filings, "tickers": out, "errors": errors[:10]}
     pathlib.Path(path).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

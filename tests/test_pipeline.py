@@ -1737,7 +1737,7 @@ class InsidersTest(unittest.TestCase):
 
     def test_cache_is_append_only_and_fetched_once(self):
         today = dt.date(2026, 12, 13)
-        sub = {"filings": {"recent": {"form": ["4", "4", "10-Q", "4"], "filingDate": ["2026-12-05", "2026-12-04", "2026-12-01", "2026-01-01"],
+        sub = {"filings": {"recent": {"form": ["4", "4", "10-Q", "4"], "filingDate": ["2026-12-05", "2026-12-04", "2026-12-01", "2025-11-01"],
                                       "accessionNumber": ["0000-26-000002", "0000-26-000001", "0000-26-000009", "0000-25-000007"],
                                       "primaryDocument": ["xsl/a.xml", "xsl/b.xml", "q.htm", "c.xml"]}}}
         calls = []
