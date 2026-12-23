@@ -538,7 +538,9 @@ def lost_title_numbers(title, title_he):
 def title_numbers(title):
     """המספרים בכותרת (בלי פסיקים) — כולם חייבים להופיע גם בתרגום. מספר שצמוד לאותיות (Q4, H2, 5G) — לא נספר;
     בעברית גם מספר במילים נחשב ("2 Words" → "שתי מילים"; 03.12.2026: הדרישה לספרות בלבד פסלה תרגומים נכונים)."""
-    nums = {n.replace(",", "") for n in re.findall(r"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?![A-Za-z\d])", title)}
+    # 23.12: "NIS 2.6b" — "2.6" צמוד לאות לא נספר, אבל הרגקס חזר אחורה ותפס "2" לבד ופסל תרגום נכון. קיצור סדר גודל (b/bn/m/k/tn) — המספר נספר
+    title = re.sub(r"(?<=\d)(?:bn|tn|b|m|k|t)\b", " ", title, flags=re.I)
+    nums = {n.replace(",", "") for n in re.findall(r"(?<![A-Za-z\d.])\d[\d,]*(?:\.\d+)?(?![A-Za-z\d]|\.\d)", title)}
     for n in list(nums):  # 23.12: "Dec. 22" → "22.12" — תאריך בתרגום מכיל את היום ואת החודש
         m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})", n)
         if m and 1 <= int(m.group(1)) <= 31 and 1 <= int(m.group(2)) <= 12:

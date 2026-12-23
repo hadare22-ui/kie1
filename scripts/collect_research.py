@@ -187,6 +187,83 @@ def complete_val(t, i, val, fcur, pcur, mixed):
     return out
 
 
+def short_block(i):
+    """מניות בשורט (יאהו, לפי דיווח הבורסה פעמיים בחודש): כמות, החודש הקודם, ימים לכיסוי, אחוז מהמניות הצפות, תאריך הדיווח."""
+    sh = num(i.get("sharesShort"), 0)
+    if not sh:
+        return None
+    d = i.get("dateShortInterest")
+    out = {"sh": sh, "prior": num(i.get("sharesShortPriorMonth"), 0), "days": num(i.get("shortRatio"), 1),
+           "pf": _pct(i.get("shortPercentOfFloat")), "po": _pct(i.get("sharesPercentSharesOut")),
+           "date": dmy(dt.datetime.fromtimestamp(int(d), dt.timezone.utc)) if isinstance(d, (int, float)) and d > 0 else None}
+    return {k: v for k, v in out.items() if v is not None}
+
+
+def inst_block(df, n=10):
+    """10 המוסדיים הגדולים (יאהו, מדוחות 13F): [שם, אחוז מהמניות, מניות, שינוי באחוזים מהדוח הקודם, תאריך הדיווח]."""
+    if df is None or df.empty:
+        return None
+    rows = []
+    for _, r in df.head(n).iterrows():
+        d = r.get("Date Reported")
+        pct, chg = r.get("pctHeld"), r.get("pctChange")
+        rows.append([str(r.get("Holder", "")), round(float(pct) * 100, 2) if pct == pct and pct is not None else None,
+                     int(r.get("Shares") or 0), round(float(chg) * 100, 1) if chg == chg and chg is not None else None,
+                     dmy(d) if d is not None and hasattr(d, "year") else None])
+    return [r for r in rows if r[0]] or None
+
+
+def reactions(ed, hist, n=12):
+    """תגובת המניה לדוחות: דוח לפני הפתיחה — מהסגירה שלפני לסגירה של יום הדוח; אחרי הסגירה — מסגירת יום הדוח לסגירה שאחריו.
+    [תאריך, תנועה %, 'bmo'/'amc', הפתעה ברווח %]. בלי שעה ידועה — לא מחושב (לא מנחשים)."""
+    if ed is None or ed.empty or hist is None or hist.empty:
+        return None
+    closes = [(ix.date(), float(c)) for ix, c in hist["Close"].dropna().items()]
+    days = [d for d, _ in closes]
+    import bisect
+    out = []
+    for ix, r in ed.sort_index(ascending=False).iterrows():
+        rep = r.get("Reported EPS")
+        if rep is None or rep != rep:
+            continue  # דוח עתידי
+        d, hr = ix.date(), ix.hour
+        if hr == 0:
+            continue  # בלי שעת פרסום — לא יודעים איזה יום מסחר הגיב
+        k = bisect.bisect_left(days, d)
+        if k >= len(days) or days[k] != d or k == 0:
+            continue
+        a, b = (k - 1, k) if hr < 12 else (k, k + 1)
+        if b >= len(closes):
+            continue
+        sp = r.get("Surprise(%)")
+        out.append([dmy(dt.datetime(d.year, d.month, d.day)), round((closes[b][1] / closes[a][1] - 1) * 100, 2), "bmo" if hr < 12 else "amc",
+                    round(float(sp), 1) if sp is not None and sp == sp else None])
+        if len(out) >= n:
+            break
+    return out or None
+
+
+def est_history(res, path, today=None):
+    """היסטוריית צפי הרווח למניה (קונצנזוס) — נקודה ליום לכל מניה, מצטברת (לא נמחקת): {t: [[yyyy-mm-dd, צפי השנה, צפי השנה הבאה]]}."""
+    today = today or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    try:
+        h = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        h = {}
+    for t, r in res.items():
+        e = r.get("est") or {}
+        y0, y1 = (e.get("eps_y0") or {}).get("cur"), (e.get("eps_y1") or {}).get("cur")
+        if y0 is None and y1 is None:
+            continue
+        rows = [x for x in h.get(t, []) if x[0] != today]
+        rows.append([today, y0, y1])
+        h[t] = sorted(rows)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(h, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(path)
+    return h
+
+
 def fund_block(symbol, ud_days=60, ins_days=90):
     import yfinance as yf
     t = yf.Ticker(symbol)
@@ -213,12 +290,19 @@ def fund_block(symbol, ud_days=60, ins_days=90):
         prof = {k: v for k, v in prof.items() if v is not None}
         if prof:
             out["prof"] = prof
+        sb = short_block(i)
+        if sb:
+            out["short"] = sb
+        own = {"ins": _pct(i.get("heldPercentInsiders")), "inst": _pct(i.get("heldPercentInstitutions"))}
+        own = {k: v for k, v in own.items() if v is not None}
+        if own:
+            out["own"] = own
     except Exception as e:  # noqa: BLE001
         errs.append(f"info: {e}")
     try:
         est = {}
         tr, rv = t.eps_trend, t.eps_revisions
-        for per in ("0y", "+1y"):
+        for per in ("0q", "+1q", "0y", "+1y"):
             e = {}
             if tr is not None and not tr.empty and per in tr.index:
                 r = tr.loc[per]
@@ -228,7 +312,7 @@ def fund_block(symbol, ud_days=60, ins_days=90):
                 e.update({"up30": int(r.get("upLast30days") or 0), "dn30": int(r.get("downLast30days") or 0)})
             e = {k: v for k, v in e.items() if v is not None}
             if e:
-                est["eps_" + ("y0" if per == "0y" else "y1")] = e
+                est["eps_" + {"0q": "q0", "+1q": "q1", "0y": "y0", "+1y": "y1"}[per]] = e
         re_ = t.revenue_estimate
         if re_ is not None and not re_.empty:
             for per in ("0y", "+1y"):
@@ -277,6 +361,18 @@ def fund_block(symbol, ud_days=60, ins_days=90):
             out["ins"] = {"days": ins_days, "buy": buy, "sell": sell, "nb": nb, "ns": ns, "rows": rows[:8]}
     except Exception as e:  # noqa: BLE001
         errs.append(f"insiders: {e}")
+    try:
+        ih = inst_block(t.institutional_holders)
+        if ih:
+            out["inst"] = ih
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"institutions: {e}")
+    try:
+        rx = reactions(t.get_earnings_dates(limit=16), t.history(period="5y", auto_adjust=False))
+        if rx:
+            out["react"] = rx
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"reactions: {e}")
     try:
         q = t.quarterly_income_stmt
         if q is not None and not q.empty and "Total Revenue" in q.index:
@@ -590,13 +686,17 @@ def main():
         quant_scores(res, load("data/stocks.json").get("tickers", {}))
     except Exception as e:  # noqa: BLE001
         errors.append(f"quant: {e}")
+    try:
+        est_history(res, ROOT / "data/est_hist.json")
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"est_hist: {e}")
     if len(res) < len(tickers) / 2:
         print("FAIL: too little collected", len(res), errors[:10], file=sys.stderr)
         return 1
     out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "by": "GitHub Actions — scripts/collect_research.py",
            "src": {"targets": "Yahoo Finance (yfinance)", "ratings": "Yahoo Finance (yfinance)", "earnings": "Yahoo Finance (yfinance)",
-                   "sec": "SEC EDGAR", "val/est/ud/ins/fin": "Yahoo Finance (yfinance)",
+                   "sec": "SEC EDGAR", "val/est/ud/ins/fin/short/own/inst/react": "Yahoo Finance (yfinance)",
                    "quant": "חישוב בקוד — אחוזון בתוך התיק", "news": "Google News — רק אתרים מ-config/sources.json"},
            "tickers": res, "errors": errors[:60]}
     p = ROOT / a.out
