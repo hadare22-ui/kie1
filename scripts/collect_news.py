@@ -149,6 +149,10 @@ def parse(xml, fallback_src, tz=None, only=None):
     return out
 
 def gnews(q, day, he):
+    import feedpool  # 23.12 (המשתמש): מהאתרים עצמם — Google News אוסר על תוכנות (robots.txt)
+    if not feedpool.use_google():
+        nxt_ = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(), TZ)
+        return [x for x in feedpool.search(q, days=(dt.datetime.now(TZ) - nxt_).days + 2, he=he) if x["t"].date() == day]
     nxt = day + dt.timedelta(days=1)
     loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
     url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+after:{day.isoformat()}+before:{nxt.isoformat()}&{loc}"
@@ -978,7 +982,13 @@ def main(out="data/hotnews.json", *flags):
     full = not keep or dirty or dt.datetime.now(TZ).hour == 7 or os.environ.get("NEWS_FULL")
     fetch_days = days if full else days[:2]
     qhe, qen = (IL_Q_HE + il_queries(), IL_Q_EN) if MARKET == "il" else (VC_Q_HE, VC_Q_EN) if MARKET == "vc" else (Q_HE, Q_EN)
-    jobs = [(q, d, True) for d in fetch_days for q in qhe] + [(q, d, False) for d in fetch_days for q in qen]
+    import feedpool
+    # 23.12 (המשתמש): הידיעות מהפידים של האתרים עצמם (למטה); חיפוש Google News — רק בחירום (USE_GOOGLE_NEWS=1)
+    jobs = ([(q, d, True) for d in fetch_days for q in qhe] + [(q, d, False) for d in fetch_days for q in qen]) if feedpool.use_google() else []
+    try:
+        feedpool.refresh()  # מאגר משותף (data/feedpool.json) לחדשות לכל חברה, לרגולציה ולעמודי הרקע
+    except Exception as e:  # noqa: BLE001
+        print(f"feedpool: {e}", file=sys.stderr)
     by_day = {d: [] for d in days}; fails = 0
     with ThreadPoolExecutor(8) as ex:
         for (q, d, he), res in zip(jobs, ex.map(lambda j: (lambda: gnews(*j)), jobs)):

@@ -463,6 +463,10 @@ def tag(block, t):
 
 
 def gnews(q, days, he):
+    import feedpool  # 23.12 (המשתמש): מהאתרים עצמם — Google News אוסר על תוכנות (robots.txt)
+    if not feedpool.use_google():
+        return [{"title": x["title"], "link": x["link"], "src": x["src"], "t": x["t"].astimezone(TZ), "he": he}
+                for x in feedpool.search(q, days, he=he)]
     loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
     xml = get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:{days}d&{loc}", WEB_UA)
     out = []

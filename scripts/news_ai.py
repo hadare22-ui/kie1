@@ -222,6 +222,9 @@ def collect_il(now, fetch=None):
     cfg = load("config/israel.json").get("stocks", {})
     if fetch is None:
         def fetch(q):
+            import feedpool  # 23.12 (המשתמש): מהאתרים עצמם — Google News אוסר על תוכנות (robots.txt)
+            if not feedpool.use_google():
+                return feedpool.search(q, IL_DAYS, he=True)
             url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:{IL_DAYS}d&hl=he&gl=IL&ceid=IL:he"
             return cn.parse(cn.get(url), "")
     cutoff = now - dt.timedelta(days=IL_DAYS)

@@ -82,6 +82,7 @@ jobs:
           git add data/hotnews_vc.json 2>/dev/null || true
           git add data/news_deep.json 2>/dev/null || true
           git add data/news_deep_il.json 2>/dev/null || true
+          git add data/feedpool.json 2>/dev/null || true
           git add data/ai_spend.json 2>/dev/null || true
           git add -A data/linkcache.json data/company_news.json data/company_news_il.json data/news_ai_cache.json data/news_draft.json data/news_main_sig.json content/site/newsmeta.json content/news content/manifest.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
