@@ -873,6 +873,10 @@ class NewsExplain(unittest.TestCase):
         self.assertEqual((items[0]["level"], log["rejected"]), ("עיקרי", []))
         self.assertTrue(log["title_second_ok"])
 
+    def test_general_level_with_portfolio_ticker_becomes_secondary(self):
+        errs, v = self.cn.check_explained(self.good(level="כללי"), self.it, self.port)
+        self.assertEqual((errs, v["level"]), ([], "משני"))
+
     def test_dates_and_scale_words_in_titles(self):
         # 23.12: "$1 trillion" → "טריליון דולר"; "Dec. 22" → "22.12"
         self.assertEqual(self.cn.lost_title_numbers("Citi sees Anthropic revenue topping $1 trillion by 2031, backs $185 target",
@@ -4048,6 +4052,9 @@ class MarketSessionTest(unittest.TestCase):
         self.assertEqual(self.ms.check_text("הבנק ארסטה העלה את המלצתו על מניות ברודקום, ספייסX ואינדיטקס.", pre), [])
         self.assertEqual(self.ms.check_text("במסחר האמצעי מניות השבבים ירדו.", pre), [])
         self.assertTrue(self.ms.check_text("ומניות השבבים ירדו בחדות.", pre))
+        # 23.12: משפט על שוק זר אינו תנועת מניה אמריקאית
+        self.assertEqual(self.ms.check_text("מניות מדד FTSE 100 בלונדון זינקו בעקבות עליות בכורי המתכות.", pre), [])
+        self.assertEqual(self.ms.check_text("מניות סעודיה ירדו בסיום המסחר בתדאול.", pre), [])
         self.assertEqual(self.ms.text_facts(pre)["us_session"], "premarket")
         self.assertEqual(self.ms.text_facts(pre)["us_last_close_date"], "11.12")
 
@@ -4494,3 +4501,11 @@ class CompanyData2(unittest.TestCase):
         h = self.cr.est_history({"NVDA": {"est": {"eps_y0": {"cur": 9.7}, "eps_y1": {"cur": 16.7}}}}, p, "2026-12-23")
         self.assertEqual(h["NVDA"], [["2026-12-20", 9.6, 16.5], ["2026-12-23", 9.7, 16.7]])
         self.assertIn("OLD", h)  # לא נמחק
+
+
+class NewsAiPrivate(unittest.TestCase):
+    def test_private_company_claim_is_bad(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        na = load_module("news_ai")
+        self.assertFalse(na.clean_bad("אנתרופיק היא חברה פרטית שמניותיה אינן נסחרות."))
+        self.assertTrue(na.clean_bad("מניית אנתרופיק עלתה במסחר המוקדם."))

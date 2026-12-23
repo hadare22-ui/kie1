@@ -195,6 +195,7 @@ OPINION_URL = re.compile(r"/opinions?/|/breakingviews/|investing\.com/analysis/"
 NOT_NEWS = re.compile(r"כל הכתבות|עמוד \d+\s*$|סקירות קרנות|תשואות ביטוח|interactive stock chart|stock price history", re.I)
 OPINION_OUTLETS = re.compile(r"wall street journal|\bwsj\b|financial times|\bft\b|bloomberg|reuters|breakingviews|barron|economist|גלובס|globes|כלכליסט|calcalist|דה ?מרקר|themarker", re.I)
 MAX_OPINION_PER_DAY = 2
+US_CAND = 14
 # טור דעה נכנס רק אם הוא על כלכלה/שוק/טכנולוגיה או על חברה בתיק (לא "Last of the Beach Boys")
 OP_TOPIC = re.compile(r"\b(fed|stocks?|markets?|rates?|inflation|econom\w*|tariffs?|trade|bank\w*|oil|ai|chip\w*|tech\w*|invest\w*|bonds?|debt|dollar|credit|growth|earnings|ipo|crypto|energy|budget|tax\w*|jobs|bubble|export\w*|semiconductor\w*)\b|"
                       r"בורסה|ריבית|מניות|מניה|שוק|כלכל|אינפלציה|בנק|דולר|שקל|תקציב|מס\b|נדל״ן|אג״ח|טכנולוגי|שבבים|ת״א", re.I)
@@ -606,6 +607,8 @@ def check_explained(o, it, port, now=None):
             if MARKET == "vc" and level == NOT_REL:
                 continue
             tickers.append({"t": t, "how": how})
+    if level == "כללי" and tickers and MARKET == "us":  # 23.12: "כללי · לא נוגע לתיק" ליד מניה מהתיק — סתירה
+        level = "משני"
     if level == "עיקרי" and not tickers and not FILT:  # בישראל עיקרי בלי מניה = מזיז את כל השוק
         errs.append("עיקרי בלי מניה מהתיק")
     lost = [] if it.get("he") else lost_title_numbers(it["title"], title_he)
@@ -1097,7 +1100,7 @@ def main(out="data/hotnews.json", *flags):
         pass
     paywall_check([i for d in fetch_days for i in by_day[d]], paycache)
     il = MARKET in ("il", "vc")  # שוקי משנה: מועמדות נוספות, ו"לא רלוונטי" מוסר
-    N = IL_CAND if il else 10
+    N = IL_CAND if il else US_CAND  # 23.12: בארה״ב 14 מועמדות — אחרי ההסבר עיקרי ומשני קודמים ונשארות 10
     # שוק ישראל: ידיעות שכבר נקבע שאינן רלוונטיות (באותה גרסה) לא מוסברות שוב כל שעה
     skip = {x["link"] for r in (old.get("days", []) if keep else []) for x in r.get("irrelevant", []) if x.get("xv") == XV} if il else set()
     def day_items(d):
@@ -1121,6 +1124,11 @@ def main(out="data/hotnews.json", *flags):
         for d in days:  # הסרות של ימים שלא נאספו מחדש נשמרות
             if d not in fetch_days:
                 dropped[d] = [x for r in old.get("days", []) if r["date"] == d.strftime("%d.%m.%Y") for x in r.get("irrelevant", [])] if keep else []
+    if not il:  # ידיעה שנוגעת לתיק לפני ידיעה כללית (שוק זר, מדד) ולפני ידיעה שעוד לא הוסברה; נשארות 10
+        RKU = {"עיקרי": 0, "משני": 1, "כללי": 2}
+        for d in days:
+            if d in fetch_days:
+                all_days[d] = sorted(all_days[d], key=lambda i: RKU.get(i.get("level"), 3))[:10]
     dg = {} if MARKET == "vc" else digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
     xlog["digests"] = len(dg)
     xlog["feeds"] = feed_stats  # כמה ידיעות הגיעו מכל פיד פתוח (fail = חסום/לא זמין)
