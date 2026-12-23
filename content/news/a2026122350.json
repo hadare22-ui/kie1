@@ -1,0 +1,33 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "MU": "-",
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "SNDK": "-",
+  "SKHY": "-",
+  "MRVL": "-",
+  "QCOM": "±"
+ },
+ "impact": "מיקרון וסנדיסק נחשפות לחוזי הזיכרון בסין, אנבידיה וברודקום לייצוא שבבי AI, ו-TSM ו-SK Hynix לשרשרת האספקה.",
+ "k": 2026122350,
+ "macro": "המתח בין וושינגטון לבייג'ינג על טכנולוגיה מתגבר ומשפיע על כל שרשרת מוליכי־העל.",
+ "src": "Yahoo Finance",
+ "sum": "בית הנבחרים העביר הצעת חוק לבקרת ייצוא על שבבי AI, ודיווחים מציינים ירידות במניות השבבים והזיכרון. מטריצת ההשפעה עוברת דרך מיקרון, אנבידיה וברודקום.",
+ "t": [
+  "MU",
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "SNDK",
+  "SKHY",
+  "MRVL",
+  "QCOM"
+ ],
+ "title": "בית הנבחרים אישר בקרות ייצוא חדשות על שבבי AI, והמניות הרגישות לסין נסחרות בירידה",
+ "tone": "neg",
+ "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNDJiQ212eVBxei1nOUY4cWhpR0Y1V1liNjFOWF9Ha3VEVUZpNlRVa0E1MTdXVFdwR3pybXNIYmllRXJKWnZQTXVRWDRtcGotcjYyc09ReGhEUTlFOENJTmVGbm93Z1lzSWNiQ244MGxvbU5peEdBN0k5TzJGbXJiZXR3eGJzZ25EaXk4ZjFrODBxLW1uSm1ULUJYV2pSUQ?oc=5",
+ "auto": true
+}
