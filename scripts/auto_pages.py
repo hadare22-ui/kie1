@@ -284,9 +284,15 @@ def clean_html(text):
     return text
 
 
+# 23.12: עובדות מצב המסחר מההנחיה דלפו לטקסט ("השוק בטייוואן סגור כעת, ובוול סטריט המסחר במצב של סגירה...") ונשארו באתר שבוע
+SESSION_NARR = re.compile(r"(?:פתוח|פתוחה|סגור|סגורה)\s+כעת|במצב של סגירה|היום האחרון שנסגר|לא דווחו תנועות|אין כאן תנועה|שיש לציין")
+
+
 def sentence_extra(plain):
     """בדיקות שחלות על כל משפט בנפרד (משמשות גם להצלת טקסט שנפסל)."""
     errs = []
+    if SESSION_NARR.search(plain):
+        errs.append("תיאור של מצב המסחר עצמו (פתוח/סגור כעת) — לא שייך לטקסט; כתוב על השוק")
     if any(f in plain.lower() for f in FORBIDDEN):
         errs.append("ביטוי אסור")
     meta = META.search(plain)

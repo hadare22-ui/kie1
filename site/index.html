@@ -1193,9 +1193,9 @@ function estSvg(t, H) {
   var out = ser.map(function (s) {
     var lo = Math.min.apply(null, s.p.map(function (p) { return p[1]; })), hi = Math.max.apply(null, s.p.map(function (p) { return p[1]; })); if (hi === lo) { hi += 1; lo -= 1; }
     var Y = function (v) { return Hh - pad - (v - lo) / (hi - lo) * (Hh - 2 * pad); };
-    var ch = pct(s.p[s.p.length - 1][1], s.p[0][1]);
+    var a0 = s.p[0][1], a1 = s.p[s.p.length - 1][1], ch = a0 > 0 && a1 > 0 ? pct(a1, a0) : null; /* 23.12: צפי של 0 או מעבר מהפסד לרווח — בלי אחוז (הוצג ‎+Infinity%) */
     return {svg: '<polyline fill="none" stroke="' + s.c + '" stroke-width="2" points="' + s.p.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>' + s.p.map(function (p) { return '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="2.5" fill="' + s.c + '"/>'; }).join(''),
-      leg: '<span><i style="background:' + s.c + '"></i>' + s.n + ': ' + f2(s.p[0][1]) + ' ← ' + f2(s.p[s.p.length - 1][1]) + ' <b class="' + cls(ch) + '">' + fmtP(ch) + '</b></span>'};
+      leg: '<span><i style="background:' + s.c + '"></i>' + s.n + ': ' + f2(s.p[0][1]) + ' ← ' + f2(s.p[s.p.length - 1][1]) + (ch != null ? ' <b class="' + cls(ch) + '">' + fmtP(ch) + '</b>' : '') + '</span>'};
   });
   var dd = function (v) { var d = new Date(v); return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2); };
   return '<h4 style="margin:12px 0 4px">צפי הרווח למניה לאורך זמן</h4><div class="esth-leg">' + out.map(function (o) { return o.leg; }).join('') + '</div><svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" style="width:100%;height:150px;direction:ltr">' + out.map(function (o) { return o.svg; }).join('') + '</svg>' +

@@ -1,37 +1,48 @@
 {
- "updated": "10.12.2026",
+ "updated": "23.12.2026",
  "us": [
   {
-   "house": "Goldman Sachs",
+   "house": "Jefferies",
    "index": "S&P 500",
-   "target": 8700,
-   "eps": null,
+   "target": 8200,
+   "eps": 415,
    "pe": null,
-   "why": "יעד סוף 2027 של 8,700 (תרחיש שורי כ-9,400, דובי כ-5,600), המבוסס על צמיחת רווחים של כ-18% ולא על הרחבת מכפיל. הסיכון המרכזי: האטה בצמיחת הרווחים ותשואות גבוהות יותר שיגבילו את העליות.",
-   "date": "17.11.2026",
-   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
-   "via": "press"
-  },
-  {
-   "house": "Morgan Stanley",
-   "index": "S&P 500",
-   "target": 8700,
-   "eps": null,
-   "pe": null,
-   "why": "מייק וילסון הגדיל את היעד מ-8,000 ל-8,700 ורואה בתיקון נקודת זינוק. מניות התעשייה הן הבחירה המובילה; הסיכון הוא הידוק מוניטרי נוסף.",
-   "date": "16.11.2026",
-   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
+   "why": "הוריד את היעד מ-9,000 ל-8,200 (רווח למניה של 415$). היסודות עדיין חיוביים, אבל הבית צופה פתיחת שנה מאתגרת יותר. הסיכון: האטה בהשקעות הבינה המלאכותית ב-2028–2029 כשהמכפילים גבוהים, ושתי העלאות ריבית של הפד.",
+   "date": "15.12.2026",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-15/jpmorgan-jefferies-lower-sp-500-targets-market-rally-loses-steam",
    "via": "press"
   },
   {
    "house": "JPMorgan",
    "index": "S&P 500",
-   "target": 8200,
-   "eps": 430,
-   "pe": 19,
-   "why": "צוות לקוס-בוג'אס מעריך שמחזור העל של הבינה המלאכותית נשמר, עם רווח למניה של כ-430$ ומכפיל 19. הסיכון: העלאות ריבית אפשריות ב-2027.",
-   "date": "24.11.2026",
-   "url": "https://www.indmoney.com/blog/us-stocks/sp-500-forecast-2027",
+   "target": 7700,
+   "eps": 415,
+   "pe": null,
+   "why": "הוריד את היעד מ-8,200 ל-7,700, היעד הנמוך בוול סטריט, ברווח למניה של כ-415$ (צמיחה של 13%). הנימוק: החששות ממדיניות הפד ומההשקעות בבינה מלאכותית, והשוק נמצא בשלב של \"גילוי רווחים\". הסיכון: מיתון רווחים מתון ב-2028 והידוק בתנאים הפיננסיים.",
+   "date": "15.12.2026",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-15/jpmorgan-jefferies-lower-sp-500-targets-market-rally-loses-steam",
+   "via": "press"
+  },
+  {
+   "house": "Oppenheimer",
+   "index": "S&P 500",
+   "target": 8550,
+   "eps": 427,
+   "pe": 20,
+   "why": "יעד של 8,550 ברווח למניה של 427$ ומכפיל 20: נתוני עסקים וצרכנים עמידים, תמחור אטרקטיבי יותר וענפים מובילים שירדו יותר מדי. הסיכונים: הנפט אם העימות עם איראן יימשך, מימון השקעות הבינה המלאכותית, הידוק יתר של הפד ואובדן משרות בגלל בינה מלאכותית.",
+   "date": "14.12.2026",
+   "url": "https://www.oppenheimer.com/news-media/2026/market-strategy/12-14-2026",
+   "via": "house"
+  },
+  {
+   "house": "Citi",
+   "index": "S&P 500",
+   "target": 8300,
+   "eps": 415,
+   "pe": 20,
+   "why": "סקוט כרונרט מעריך רווח למניה של 415$ ומכפיל 20 עם חזרה לריבית מקלה במחצית השנייה של 2027. הסיכון: תשואת אג\"ח ל-10 שנים מעל 5% תחזיר את התרחיש הדובי של 6,900.",
+   "date": "03.12.2026",
+   "url": "https://www.thestreet.com/investing/stocks/citigroup-2027-sp-500-target-fed-pivot",
    "via": "press"
   },
   {
@@ -46,25 +57,14 @@
    "via": "press"
   },
   {
-   "house": "Citi",
+   "house": "Deutsche Bank",
    "index": "S&P 500",
-   "target": 8300,
-   "eps": 415,
-   "pe": 20,
-   "why": "סקוט כרונרט מעריך רווח למניה של 415$ ומכפיל 20 עם חזרה לריבית מקלה במחצית השנייה של 2027. הסיכון: תשואת אג\"ח ל-10 שנים מעל 5% תחזיר את התרחיש הדובי של 6,900.",
-   "date": "03.12.2026",
-   "url": "https://www.thestreet.com/investing/stocks/citigroup-2027-sp-500-target-fed-pivot",
-   "via": "press"
-  },
-  {
-   "house": "UBS Research",
-   "index": "S&P 500",
-   "target": 8900,
-   "eps": 430,
-   "pe": 20.7,
-   "why": "קית' פרקר מעריך רווח למניה של 430$ (עלייה של 18%). לטענתו, לאחר ירידת המכפיל, המחירים כבר משקפים את רוב הסיכון להמשך ירידות.",
-   "date": "10.11.2026",
-   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
+   "target": 9000,
+   "eps": null,
+   "pe": null,
+   "why": "היעד הגבוה בין הבתים הגדולים, בהסתמך על רווחים חזקים ועל שיפור פריון הנובע מבינה מלאכותית. ההנחה: התיקון הנוכחי הוא הפרעה זמנית ולא הרעה מתמשכת.",
+   "date": "23.11.2026",
+   "url": "https://www.indmoney.com/blog/us-stocks/sp-500-forecast-2027",
    "via": "press"
   },
   {
@@ -75,6 +75,17 @@
    "pe": null,
    "why": "יעד של 8,200 על בסיס צמיחת רווחים של כ-15%. הסיכונים: ריכוזיות המדד, מימון וביצוע בתחום הבינה המלאכותית, ותנודתיות לאורך הדרך.",
    "date": "18.11.2026",
+   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
+   "via": "press"
+  },
+  {
+   "house": "Goldman Sachs",
+   "index": "S&P 500",
+   "target": 8700,
+   "eps": null,
+   "pe": null,
+   "why": "יעד סוף 2027 של 8,700 (תרחיש שורי כ-9,400, דובי כ-5,600), המבוסס על צמיחת רווחים של כ-18% ולא על הרחבת מכפיל. הסיכון המרכזי: האטה בצמיחת הרווחים ותשואות גבוהות יותר שיגבילו את העליות.",
+   "date": "17.11.2026",
    "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
    "via": "press"
   },
@@ -90,40 +101,29 @@
    "via": "press"
   },
   {
-   "house": "Deutsche Bank",
+   "house": "Morgan Stanley",
    "index": "S&P 500",
-   "target": 9000,
+   "target": 8700,
    "eps": null,
    "pe": null,
-   "why": "היעד הגבוה בין הבתים הגדולים, בהסתמך על רווחים חזקים ועל שיפור פריון הנובע מבינה מלאכותית. ההנחה: התיקון הנוכחי הוא הפרעה זמנית ולא הרעה מתמשכת.",
-   "date": "23.11.2026",
-   "url": "https://www.indmoney.com/blog/us-stocks/sp-500-forecast-2027",
+   "why": "מייק וילסון הגדיל את היעד מ-8,000 ל-8,700 ורואה בתיקון נקודת זינוק. מניות התעשייה הן הבחירה המובילה; הסיכון הוא הידוק מוניטרי נוסף.",
+   "date": "16.11.2026",
+   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
+   "via": "press"
+  },
+  {
+   "house": "UBS Research",
+   "index": "S&P 500",
+   "target": 8900,
+   "eps": 430,
+   "pe": 20.7,
+   "why": "קית' פרקר מעריך רווח למניה של 430$ (עלייה של 18%). לטענתו, לאחר ירידת המכפיל, המחירים כבר משקפים את רוב הסיכון להמשך ירידות.",
+   "date": "10.11.2026",
+   "url": "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs",
    "via": "press"
   }
  ],
  "eu": [
-  {
-   "house": "Citi",
-   "index": "STOXX 600",
-   "target": 730,
-   "eps": null,
-   "pe": null,
-   "why": "צמיחה עמידה, ירידת מחירי הנפט לכ-65$ לחבית והשפעה חיובית של הבינה המלאכותית על הרווחים, עם צמיחת רווח למניה של כ-10% ב-2027. הבנק שדרג את הטכנולוגיה האירופית למשקל יתר.",
-   "date": "03.12.2026",
-   "url": "https://wisevoter.com/world/2026/12/04/citigroup-stoxx-600-730-target-2027",
-   "via": "press"
-  },
-  {
-   "house": "UBS",
-   "index": "STOXX 600",
-   "target": 750,
-   "eps": null,
-   "pe": null,
-   "why": "מחזור תעשייתי מתרחב, הוצאות ביטחון ותשתיות, וצמיחת רווחים של 13% לעומת קונצנזוס של כ-10%. הסיכונים: סיום מוקדם של מחזור ההשקעות בבינה מלאכותית ועימות במזרח התיכון.",
-   "date": "10.11.2026",
-   "url": "https://www.briefs.co/news/ubs-sees-13-upside-for-european-stocks-by-2027-on-an-industr/",
-   "via": "press"
-  },
   {
    "house": "HSBC",
    "index": "STOXX 600",
@@ -136,6 +136,17 @@
    "via": "press"
   },
   {
+   "house": "Citi",
+   "index": "STOXX 600",
+   "target": 730,
+   "eps": null,
+   "pe": null,
+   "why": "צמיחה עמידה, ירידת מחירי הנפט לכ-65$ לחבית והשפעה חיובית של הבינה המלאכותית על הרווחים, עם צמיחת רווח למניה של כ-10% ב-2027. הבנק שדרג את הטכנולוגיה האירופית למשקל יתר.",
+   "date": "03.12.2026",
+   "url": "https://wisevoter.com/world/2026/12/04/citigroup-stoxx-600-730-target-2027",
+   "via": "press"
+  },
+  {
    "house": "Goldman Sachs",
    "index": "STOXX 600",
    "target": null,
@@ -145,9 +156,111 @@
    "date": "02.12.2026",
    "url": "https://www.devere-group.com/are-european-stocks-a-good-investment-in-2027/",
    "via": "press"
+  },
+  {
+   "house": "UBS",
+   "index": "STOXX 600",
+   "target": 750,
+   "eps": null,
+   "pe": null,
+   "why": "מחזור תעשייתי מתרחב, הוצאות ביטחון ותשתיות, וצמיחת רווחים של 13% לעומת קונצנזוס של כ-10%. הסיכונים: סיום מוקדם של מחזור ההשקעות בבינה מלאכותית ועימות במזרח התיכון.",
+   "date": "10.11.2026",
+   "url": "https://www.briefs.co/news/ubs-sees-13-upside-for-european-stocks-by-2027-on-an-industr/",
+   "via": "press"
   }
  ],
  "asia": [
+  {
+   "house": "SMBC Nikko",
+   "index": "Nikkei 225 / TOPIX",
+   "market": "יפן",
+   "target": 67000,
+   "eps": null,
+   "pe": 13.3,
+   "stance": "טופיקס 4,600 בסוף 2027",
+   "why": "עלייה שמונעת מהרווחים ולא מהרחבת מכפיל: צמיחה של כ-14% ברווח הנקי בשנת הכספים 2027, רכישות עצמיות, שיא אינפלציה ברבעון הראשון וסוף מחזור העלאות הריבית של הבנק המרכזי. הסיכון: רגולציה ופיקוח יצוא בארה״ב על מרכזי נתונים.",
+   "date": "18.12.2026",
+   "url": "https://www.smbcnikko.co.jp/news/release/2026/pdf/261218_01.pdf",
+   "via": "house"
+  },
+  {
+   "house": "Citi",
+   "index": "KOSPI",
+   "market": "דרום קוריאה",
+   "target": 7500,
+   "eps": null,
+   "pe": null,
+   "stance": "הורדה מ-10,000",
+   "why": "הורדת יעד בדצמבר. הסיכונים לשוק לפי הדיווח: סמסונג ו-SK הייניקס הן כמעט מחצית משווי המדד, מכירות שיא של משקיעים זרים ומחזור הבינה המלאכותית.",
+   "date": "17.12.2026",
+   "url": "https://mbiz.heraldcorp.com/article/10973112",
+   "via": "press"
+  },
+  {
+   "house": "Goldman Sachs",
+   "index": "KOSPI",
+   "market": "דרום קוריאה",
+   "target": 7500,
+   "eps": null,
+   "pe": null,
+   "stance": "הורדה מ-12,000",
+   "why": "הורדת יעד בדצמבר. הסיכונים לשוק לפי הדיווח: סמסונג ו-SK הייניקס הן כמעט מחצית משווי המדד, מכירות שיא של משקיעים זרים ומחזור הבינה המלאכותית.",
+   "date": "17.12.2026",
+   "url": "https://mbiz.heraldcorp.com/article/10973112",
+   "via": "press"
+  },
+  {
+   "house": "JPMorgan",
+   "index": "KOSPI",
+   "market": "דרום קוריאה",
+   "target": 7200,
+   "eps": null,
+   "pe": null,
+   "stance": "הורדה מ-12,500",
+   "why": "הורדת יעד בדצמבר. הסיכונים לשוק לפי הדיווח: סמסונג ו-SK הייניקס הן כמעט מחצית משווי המדד, מכירות שיא של משקיעים זרים ומחזור הבינה המלאכותית.",
+   "date": "17.12.2026",
+   "url": "https://mbiz.heraldcorp.com/article/10973112",
+   "via": "press"
+  },
+  {
+   "house": "Standard Chartered Wealth",
+   "index": "Hang Seng",
+   "market": "הונג קונג",
+   "target": 24600,
+   "eps": null,
+   "pe": null,
+   "stance": "יעד ל-12 חודשים",
+   "why": "נחיתה רכה עולמית כתמה המרכזית. הסיכונים בסין: שולי הרווח, אי-הוודאות סביב הבינה המלאכותית והמיקוד המדיני לפני הוועידה ה-21 של המפלגה.",
+   "date": "16.12.2026",
+   "url": "https://www.thestandard.com.hk/finance/article/351613/Stanchart-sets-HSI-at-24600-flags-global-soft-landing-theme-for-2027",
+   "via": "press"
+  },
+  {
+   "house": "Jefferies",
+   "index": "Nifty 50",
+   "market": "הודו",
+   "target": 29500,
+   "eps": null,
+   "pe": null,
+   "stance": "עלייה של כ-12% עד דצמבר 2027",
+   "why": "צמיחה מקומית ושולי רווח בשפל של ארבע שנים, עם צמיחה של 15% ברווח למניה ב-2028 וכניסה צפויה של כ-20 מיליארד $ ממשקיעים זרים. הסיכונים: היצע גדול של הנפקות, והרופי זקוק לנפט מתחת ל-90$.",
+   "date": "16.12.2026",
+   "url": "https://www.devdiscourse.com/article/business/4021906-jefferies-sees-nifty-at-29500-by-december-2027-projects-12-upside",
+   "via": "press"
+  },
+  {
+   "house": "BEA",
+   "index": "Hang Seng",
+   "market": "הונג קונג",
+   "target": 25800,
+   "eps": null,
+   "pe": null,
+   "stance": "יעד ל-12 חודשים",
+   "why": "ממליץ לצבור מתחת ל-22,000. הסיכונים: האטה בהשקעות הבינה המלאכותית, שוק הנדל״ן בסין, ריבית גבוהה והעלאת ריבית של הפד ברבעון הראשון של 2027.",
+   "date": "15.12.2026",
+   "url": "https://www.thestandard.com.hk/finance/article/351429/BEA-sees-HK-economy-growing-3pc-in-2027-sets-HSI-target-at-25800",
+   "via": "press"
+  },
   {
    "house": "Goldman Sachs",
    "index": "Nifty 50",
@@ -159,58 +272,6 @@
    "why": "צמיחת רווחים של 15% ב-2027 וב-2028, ומשקיעים המחפשים גיוון הרחק משווקים עתירי בינה מלאכותית. הסיכון: אינפלציה של 5.7% שעלולה להוביל להעלאות ריבית, ומחירי הנפט.",
    "date": "05.12.2026",
    "url": "https://www.businesstoday.in/markets/story/goldman-sachs-sees-nifty-hitting-28500-in-2027-as-global-investors-seek-non-ai-diversification-571410-2026-12-05",
-   "via": "press"
-  },
-  {
-   "house": "Goldman Sachs",
-   "index": "TOPIX",
-   "market": "יפן",
-   "target": 4500,
-   "eps": null,
-   "pe": null,
-   "stance": "משקל יתר",
-   "why": "פוטנציאל עלייה של כ-20% ב-12 חודשים, עם צמיחת רווח למניה של 9% בשנת הכספים 2027. חמש תמות: בינה מלאכותית, ארגון מחדש תאגידי, בינה פיזית, ביטחון אנרגטי וסייבר.",
-   "date": "25.11.2026",
-   "url": "https://investinglive.com/stocks/goldman-sees-topix-up-20-to-4-500-and-names-five-themes-for-japanese-stocks-in-2027/",
-   "via": "press"
-  },
-  {
-   "house": "Morgan Stanley",
-   "index": "KOSPI",
-   "market": "דרום קוריאה",
-   "target": 7000,
-   "eps": null,
-   "pe": null,
-   "stance": "משקל יתר",
-   "why": "הבנק הוריד את היעד מ-9,000 ל-7,000 עקב צניחה בתחזית צמיחת הרווחים מ-78% ל-45%. צופה טווח מסחר של 4,000 עד 6,500 בחצי השנה הקרובה, וסבור שהמחירים כבר משקפים חדשות רעות.",
-   "date": "01.12.2026",
-   "url": "https://finance.technews.tw/2026/12/01/morgan-stanley-slashes-kospi-target-to-7000-retains-overweight/",
-   "via": "press"
-  },
-  {
-   "house": "Goldman Sachs",
-   "index": "TAIEX",
-   "market": "טאיוואן",
-   "target": 50000,
-   "eps": null,
-   "pe": null,
-   "stance": "משקל נייטרלי",
-   "why": "הבנק הוריד את הדירוג ממשקל יתר לנייטרלי והיעד נחתך מ-57,500 ל-50,000, עדיין פוטנציאל של כ-20% עד סוף 2027. ההנחה: צמיחת רווח למניה של 32% ב-2027; החשש הוא חשיפה של כ-85% לבינה מלאכותית.",
-   "date": "17.11.2026",
-   "url": "https://www.placera.se/telegram/goldman-sachs-sanker-taiwanborsen-till-neutral-oro-for-hog-ai-exponering-20261117",
-   "via": "press"
-  },
-  {
-   "house": "Goldman Sachs",
-   "index": "CSI 300",
-   "market": "סין",
-   "target": 4500,
-   "eps": null,
-   "pe": null,
-   "stance": "משקל יתר (מניות H); משקל שוק (מניות A)",
-   "why": "הבנק שדרג את מניות H בהונג קונג למשקל יתר ולמניות A הוריד לנייטרלי. צופה עלייה של כ-10% ב-CSI 300 ליעד 4,500 על רקע האצת רווחים ומכפילים ברמות שפל מחזוריות.",
-   "date": "26.11.2026",
-   "url": "https://finance.eastmoney.com/a/202611263939978756.html",
    "via": "press"
   },
   {
@@ -251,9 +312,71 @@
    "date": "03.12.2026",
    "url": "https://finance.eastmoney.com/a/202612033946099869.html",
    "via": "press"
+  },
+  {
+   "house": "Morgan Stanley",
+   "index": "KOSPI",
+   "market": "דרום קוריאה",
+   "target": 7000,
+   "eps": null,
+   "pe": null,
+   "stance": "משקל יתר",
+   "why": "הבנק הוריד את היעד מ-9,000 ל-7,000 עקב צניחה בתחזית צמיחת הרווחים מ-78% ל-45%. צופה טווח מסחר של 4,000 עד 6,500 בחצי השנה הקרובה, וסבור שהמחירים כבר משקפים חדשות רעות.",
+   "date": "01.12.2026",
+   "url": "https://finance.technews.tw/2026/12/01/morgan-stanley-slashes-kospi-target-to-7000-retains-overweight/",
+   "via": "press"
+  },
+  {
+   "house": "Goldman Sachs",
+   "index": "CSI 300",
+   "market": "סין",
+   "target": 4500,
+   "eps": null,
+   "pe": null,
+   "stance": "משקל יתר (מניות H); משקל שוק (מניות A)",
+   "why": "הבנק שדרג את מניות H בהונג קונג למשקל יתר ולמניות A הוריד לנייטרלי. צופה עלייה של כ-10% ב-CSI 300 ליעד 4,500 על רקע האצת רווחים ומכפילים ברמות שפל מחזוריות.",
+   "date": "26.11.2026",
+   "url": "https://finance.eastmoney.com/a/202611263939978756.html",
+   "via": "press"
+  },
+  {
+   "house": "Goldman Sachs",
+   "index": "TOPIX",
+   "market": "יפן",
+   "target": 4500,
+   "eps": null,
+   "pe": null,
+   "stance": "משקל יתר",
+   "why": "פוטנציאל עלייה של כ-20% ב-12 חודשים, עם צמיחת רווח למניה של 9% בשנת הכספים 2027. חמש תמות: בינה מלאכותית, ארגון מחדש תאגידי, בינה פיזית, ביטחון אנרגטי וסייבר.",
+   "date": "25.11.2026",
+   "url": "https://investinglive.com/stocks/goldman-sees-topix-up-20-to-4-500-and-names-five-themes-for-japanese-stocks-in-2027/",
+   "via": "press"
+  },
+  {
+   "house": "Goldman Sachs",
+   "index": "TAIEX",
+   "market": "טאיוואן",
+   "target": 50000,
+   "eps": null,
+   "pe": null,
+   "stance": "משקל נייטרלי",
+   "why": "הבנק הוריד את הדירוג ממשקל יתר לנייטרלי והיעד נחתך מ-57,500 ל-50,000, עדיין פוטנציאל של כ-20% עד סוף 2027. ההנחה: צמיחת רווח למניה של 32% ב-2027; החשש הוא חשיפה של כ-85% לבינה מלאכותית.",
+   "date": "17.11.2026",
+   "url": "https://www.placera.se/telegram/goldman-sachs-sanker-taiwanborsen-till-neutral-oro-for-hog-ai-exponering-20261117",
+   "via": "press"
   }
  ],
  "il": [
+  {
+   "house": "מיטב - אלכס זבז׳ינסקי",
+   "index": "ריבית בנק ישראל / אינפלציה",
+   "target": 3.0,
+   "stance": "ריבית של 3.0% בעוד 12 חודשים; אינפלציה של 2.1% ב-12 החודשים הקרובים",
+   "why": "ציפיות האינפלציה סביב 2%, ותשואות האג״ח עוד לא מגלמות את הירידה באי-הוודאות הפוליטית. הסיכונים: גירעון גדול יותר ב-2027 (ביטחון של 185 מיליארד ₪ לפחות), היחלשות השקל ומיתון בארה״ב.",
+   "date": "13.12.2026",
+   "url": "https://www.meitav.co.il/economic_reviews/macro_analysis_2026/weekly_review_13_12_26/",
+   "via": "house"
+  },
   {
    "house": "בנק מזרחי טפחות - רונן מנחם",
    "index": "ריבית בנק ישראל",
@@ -262,6 +385,16 @@
    "why": "האינפלציה הנמוכה בישראל תומכת בהפחתת ריבית, בעוד הריבית בארה\"ב נעה בכיוון ההפוך, והשוק מתמחר שתי העלאות נוספות של הפד במהלך 2027. הפער הזה מקשה על בנק ישראל.",
    "date": "09.12.2026",
    "url": "https://www.ice.co.il/finance/news/article/1140826",
+   "via": "press"
+  },
+  {
+   "house": "הראל - מחלקת המחקר",
+   "index": "שקל / ריבית בנק ישראל",
+   "target": 3.1,
+   "stance": "דולר בכ-3.10 ₪ בעוד כחצי שנה; ריבית 3.0% וירידה אפשרית ברבעון השני של 2027",
+   "why": "הקמת הממשלה מפחיתה את אי-הוודאות, ותקציב 2027 הוא המבחן הבא. אינפלציה של 2.3% ב-12 החודשים הקרובים. הסיכון: הירידה בתעסוקה בהייטק.",
+   "date": "08.12.2026",
+   "url": "https://www.ice.co.il/finance/news/article/1140624",
    "via": "press"
   },
   {
