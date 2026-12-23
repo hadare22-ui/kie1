@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "23.12.2026",
+ "eff": {
+  "ANT": "-",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "אנתרופיק (ANT) מושפעת מתנודתיות גבוהה לאחר ההנפקה; אלפבית (GOOG) ואמזון (AMZN) מושפעות מתחרותן ומהמשקל שלהן בתחום ה-AI.",
+ "k": 2026122357,
+ "macro": "מירוץ ה-AI מתחזק, והשוק בוחן את ההשקעות הענקיות בתחום ואת יכולת החברות להפיק מהן רווח.",
+ "src": "Yahoo Finance Australia",
+ "sum": "דריו אמודיי, מנכ״ל אנתרופיק, נבחר לאדם השנה של טיים. במקביל, מניית אנתרופיק ירדה ב-7.17% ביום המסחר האחרון לאחר הכללתה במדד נאסד״ק-100.",
+ "t": [
+  "ANT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "אנתרופיק נבחרה לאדם השנה של טיים; מניית אנתרופיק נופלת בהופעתה הראשונה במדד",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc2lId051bWNrT3pmZlBrTFNMei1NQjdRcDVWR01ua3hldGtHMkVUWVJ6Zk5oMkFmUl8tZXZCazBCU0VZeGhaRUc0alRjaWNlRTVFaFFBZHFScjlIQWJ4VHE4ZEdFMDczb0VXY2ZucE1QWkw1MVIxTnBBVnBjcWpoM3VRZnItdUZq?oc=5",
+ "auto": true
+}

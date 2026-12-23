@@ -80,7 +80,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 36,
+"rs": 35,
 "pass": false
 }
 },
@@ -131,7 +131,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 7,
+"rs": 6,
 "pass": false
 }
 },
@@ -180,7 +180,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 68,
+"rs": 67,
 "pass": false
 }
 },
@@ -230,7 +230,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 56,
+"rs": 52,
 "pass": false
 }
 },
@@ -280,7 +280,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 3,
+"rs": 4,
 "pass": false
 }
 },
@@ -336,7 +336,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 92,
+"rs": 91,
 "pass": true
 }
 },
@@ -386,7 +386,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 37,
+"rs": 56,
 "pass": false
 }
 },
@@ -437,7 +437,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 23,
+"rs": 26,
 "pass": false
 }
 },
@@ -534,7 +534,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 79,
+"rs": 78,
 "pass": true
 }
 },
@@ -583,7 +583,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 72,
+"rs": 70,
 "pass": true
 }
 },
@@ -731,7 +731,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 98,
+"rs": 97,
 "pass": true
 }
 },
@@ -833,6 +833,253 @@
 "rs": 98,
 "pass": true
 }
+},
+{
+"t": "CBOE",
+"name": "Cboe Global Markets Inc",
+"date": "2026-12-22",
+"added": "2026-12-23T06:43+00:00",
+"in_port": false,
+"triggers": [
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-21",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 96"
+}
+],
+"rs": 96,
+"chk": {
+"above_150_200": true,
+"150_above_200": true,
+"200_rising": true,
+"50_above_150_200": true,
+"above_50": true,
+"30pct_above_low": true,
+"near_high": true
+},
+"lv": {
+"px": 368.13,
+"s50": 350.3,
+"s150": 307.52,
+"s200": 307.28,
+"hi": 388.74,
+"lo": 231.51
+},
+"sec": {
+"rev_q": "2017-09-30",
+"rev_yoy": 262.4,
+"dil_yoy": -0.3
+},
+"breaks": [
+"סגירה מתחת לממוצע 50 יום (350.3$) — סימן ראשון לשבירת המגמה",
+"סגירה מתחת לממוצע 200 יום (307.28$) — המגמה הארוכה נשברת"
+],
+"entry": null,
+"last": null,
+"now": {
+"rs": 96,
+"pass": true
+}
+},
+{
+"t": "RCL",
+"name": "Royal Caribbean Cruises Ltd",
+"date": "2026-12-22",
+"added": "2026-12-23T06:43+00:00",
+"in_port": false,
+"triggers": [
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-21",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 84"
+}
+],
+"rs": 84,
+"chk": {
+"above_150_200": true,
+"150_above_200": true,
+"200_rising": true,
+"50_above_150_200": true,
+"above_50": true,
+"30pct_above_low": true,
+"near_high": true
+},
+"lv": {
+"px": 318.11,
+"s50": 311.17,
+"s150": 294.13,
+"s200": 288.45,
+"hi": 348.03,
+"lo": 230.3
+},
+"sec": {
+"rev_q": "2026-09-30",
+"rev_yoy": 8.8,
+"dil_yoy": -1.9
+},
+"breaks": [
+"סגירה מתחת לממוצע 50 יום (311.17$) — סימן ראשון לשבירת המגמה",
+"סגירה מתחת לממוצע 200 יום (288.45$) — המגמה הארוכה נשברת"
+],
+"entry": null,
+"last": null,
+"now": {
+"rs": 84,
+"pass": true
+}
+},
+{
+"t": "CHD",
+"name": "Church & Dwight Co Inc",
+"date": "2026-12-22",
+"added": "2026-12-23T06:43+00:00",
+"in_port": false,
+"triggers": [
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-21",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 80"
+}
+],
+"rs": 80,
+"chk": {
+"above_150_200": true,
+"150_above_200": true,
+"200_rising": true,
+"50_above_150_200": true,
+"above_50": true,
+"30pct_above_low": true,
+"near_high": true
+},
+"lv": {
+"px": 110.34,
+"s50": 109.47,
+"s150": 101.58,
+"s200": 99.99,
+"hi": 114.74,
+"lo": 82.64
+},
+"sec": {
+"rev_q": "2026-09-30",
+"rev_yoy": 1.0,
+"dil_yoy": -1.7
+},
+"breaks": [
+"סגירה מתחת לממוצע 50 יום (109.47$) — סימן ראשון לשבירת המגמה",
+"סגירה מתחת לממוצע 200 יום (99.99$) — המגמה הארוכה נשברת"
+],
+"entry": null,
+"last": null,
+"now": {
+"rs": 80,
+"pass": true
+}
+},
+{
+"t": "EMR",
+"name": "Emerson Electric Co",
+"date": "2026-12-22",
+"added": "2026-12-23T06:43+00:00",
+"in_port": false,
+"triggers": [
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-21",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 75"
+}
+],
+"rs": 75,
+"chk": {
+"above_150_200": true,
+"150_above_200": true,
+"200_rising": true,
+"50_above_150_200": true,
+"above_50": true,
+"30pct_above_low": true,
+"near_high": true
+},
+"lv": {
+"px": 162.6,
+"s50": 162.31,
+"s150": 153.22,
+"s200": 149.16,
+"hi": 170.74,
+"lo": 123.3
+},
+"sec": {
+"rev_q": "2026-09-30",
+"rev_yoy": 7.1,
+"ni_ttm_pos": true,
+"dil_yoy": -2.3
+},
+"breaks": [
+"סגירה מתחת לממוצע 50 יום (162.31$) — סימן ראשון לשבירת המגמה",
+"סגירה מתחת לממוצע 200 יום (149.16$) — המגמה הארוכה נשברת"
+],
+"entry": null,
+"last": null,
+"now": {
+"rs": 75,
+"pass": true
+}
+},
+{
+"t": "SOLV",
+"name": "Solventum Corp",
+"date": "2026-12-22",
+"added": "2026-12-23T06:43+00:00",
+"in_port": false,
+"triggers": [
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-21",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 70"
+}
+],
+"rs": 70,
+"chk": {
+"above_150_200": true,
+"150_above_200": true,
+"200_rising": true,
+"50_above_150_200": true,
+"above_50": true,
+"30pct_above_low": true,
+"near_high": true
+},
+"lv": {
+"px": 87.78,
+"s50": 86.44,
+"s150": 84.34,
+"s200": 80.27,
+"hi": 92.44,
+"lo": 62.49
+},
+"sec": {
+"rev_q": "2026-09-30",
+"rev_yoy": -7.0,
+"dil_yoy": -2.1
+},
+"breaks": [
+"סגירה מתחת לממוצע 50 יום (86.44$) — סימן ראשון לשבירת המגמה",
+"סגירה מתחת לממוצע 200 יום (80.27$) — המגמה הארוכה נשברת",
+"ההכנסות ירדו 7.0% ברבעון האחרון מול אשתקד — המחיר רץ לפני העסק"
+],
+"entry": null,
+"last": null,
+"now": {
+"rs": 70,
+"pass": true
+}
 }
 ],
 "seen": {
@@ -860,7 +1107,6 @@
 "ABNB",
 "ADP",
 "AJG",
-"ALL",
 "AMGN",
 "AMZN",
 "ANET",
@@ -868,9 +1114,10 @@
 "BDX",
 "BIIB",
 "BR",
-"BRO",
 "CAH",
+"CBOE",
 "CDW",
+"CHD",
 "CPAY",
 "CRL",
 "CRWD",
@@ -880,6 +1127,7 @@
 "DIS",
 "DLTR",
 "DRI",
+"EMR",
 "EW",
 "EXPD",
 "FOX",
@@ -897,7 +1145,6 @@
 "MA",
 "MCK",
 "MMM",
-"MO",
 "MRNA",
 "MRSH",
 "MSI",
@@ -910,9 +1157,11 @@
 "PANW",
 "PLTR",
 "PTC",
+"RCL",
 "REGN",
 "RVTY",
 "SHOP",
+"SOLV",
 "TMO",
 "TRGP",
 "TXN",
@@ -920,15 +1169,13 @@
 "URI",
 "V",
 "VLTO",
-"VRSK",
 "VRSN",
 "VTRS",
 "WAT",
 "WELL",
-"WTW",
-"ZBH"
+"WTW"
 ],
-"generated": "2026-12-22T21:39+00:00",
+"generated": "2026-12-23T06:43+00:00",
 "src": "SEC EDGAR (N-PORT, 13F, Form 4, XBRL), OpenFIGI, יאהו פייננס",
 "log": {
 "universe": 522,

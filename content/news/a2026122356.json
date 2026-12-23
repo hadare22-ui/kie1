@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "23.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "±"
+ },
+ "impact": "אמזון (AMZN) נהנית מהמלצת הבנק, ומטא ואלפבית מושפעות ממגמות הביקוש ל-AI בשוק הפרסום והענן.",
+ "k": 2026122356,
+ "macro": "בנקים מוסדיים מעריכים כי הוצאות ה-AI של ענקיות הטכנולוגיה ימשיכו לצמוח בשנה הבאה.",
+ "src": "ביזפורטל",
+ "sum": "בנק סיטי פרסם את רשימת בחירותיו למניות לשנת 2027, ובראשה מטא ואמזון עם מחירי יעד של 905 ו-350 דולר בהתאמה. מניית אמזון עלתה ב-1.19% ביום המסחר האחרון.",
+ "t": [
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "סיטי בוחר למניות 2027: מטא ואמזון בראש הרשימה",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DLU1PQmFSVG00MU1Nd2wxOWZsamRjTVN5b3BQdjBjY285ODRhWjltcXQ0Z3laZExOaVVVRk5XWDVHeGtVcFAtd3ZMUVlwdVZ1ZmVxRjhxQXp0VnJ2SXdnNVVJa2hiX0pnWXBET0t0d3c?oc=5",
+ "auto": true
+}

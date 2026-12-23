@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "-"
+ },
+ "impact": "אנבידיה (NVDA) עלולה להיחשף לביקורת רגולטורית וסיכוני מוניטין נוספים, במקביל לחקירות הייצוא הקיימות.",
+ "k": 2026122352,
+ "macro": "שימוש צבאי בשבבי AI מחזק את הלחץ הרגולטורי על ייצוא טכנולוגיה, ומאיץ את הפיקוח בוושינגטון.",
+ "src": "גלובס",
+ "sum": "דיווחים מצביעים על כך ששבבי אנבידיה מתקדמים נמצאו במל״טים מתאבדים איראניים ששימשו לתקיפת כוחות אמריקאיים. מניית אנבידיה ירדה ב-4.60% ביום המסחר האחרון.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "שבבי אנבידיה מתקדמים נמצאו במל״טים מתאבדים איראניים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5JQUEwQkpaUTBjRmFoSE9ZTUhzbWVnYTRPUVZFZzdDcVhucVAwOV8zSjhvenRrTTdLNXNVTGZpRzlGYXFqR2daWEJHb2xQaFI3WndGbU15SmtWT2Z1UUdHOEgtQ0R3cE15?oc=5",
+ "auto": true
+}
