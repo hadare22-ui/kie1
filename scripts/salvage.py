@@ -90,6 +90,8 @@ def salvage_obj(obj, fields, sources_text, facts_json=None, now=None, extra=None
             for s in obj[f[:-7]]:
                 if isinstance(s, dict):
                     s["html"] = fix(s.get("html"))
+        elif f.endswith("[]") and not f.endswith("][]") and isinstance(obj.get(f[:-2]), list):  # רשימת מחרוזות (פסקאות)
+            obj[f[:-2]] = [fix(x) if isinstance(x, str) else x for x in obj[f[:-2]]]
         elif f.endswith("[][1]") and isinstance(obj.get(f[:-5]), list):
             for p in obj[f[:-5]]:
                 if isinstance(p, list) and len(p) == 2:

@@ -4158,11 +4158,11 @@ def test_news_deep_pipeline_with_fake_model(tmp_path, monkeypatch):
     page = "<html><script type='application/ld+json'>" + json.dumps({"@type": "NewsArticle", "articleBody": "Nvidia said data center revenue rose 66% to $51.2 billion. " * 20}) + "</script></html>"
     assert "66%" in nd.article_text(page) and len(nd.article_text(page)) >= nd.MIN_BODY
     port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA"}, "MSFT": {"he": "מיקרוסופט", "name": "Microsoft"}}
-    good = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "summary": "אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 2,
+    good = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "report": ["אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 3] * 2,
             "behind": "הביקוש לשבבי בינה מלאכותית ממשיך.", "impacts": [{"t": "NVDA", "dir": "+", "str": 3, "why": "צמיחה מהירה בתחום המרכזי."}], "portfolio": "חשיפה גבוהה לבינה מלאכותית."}
     src = "Nvidia said data center revenue rose 66% to $51.2 billion."
     assert nd.check(good, port, src) == []
-    bad = dict(good, summary=good["summary"] + " המניה תעלה ב-40%.")
+    bad = dict(good, report=good["report"] + ["המניה תעלה ב-40%."])
     assert any("מספרים" in e for e in nd.check(bad, port, src))
     assert any("המלצה" in e for e in nd.check(dict(good, portfolio="כדאי לקנות את המניה."), port, src))
     assert any("בתיק" in e for e in nd.check(dict(good, impacts=[{"t": "AAPL", "dir": "+", "str": 1, "why": "x"}]), port, src))
@@ -4193,7 +4193,7 @@ def test_news_deep_repair_keeps_valid_parts():
     nd = load_module("news_deep")
     port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA"}}
     src = "Nvidia said data center revenue rose 66% to $51.2 billion."
-    o = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "summary": "אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 2 + "המניה תעלה ב-40%.",
+    o = {"title_he": "אנבידיה: הכנסות מרכזי הנתונים עלו", "report": ["אנבידיה דיווחה שהכנסות מרכזי הנתונים עלו ב-66% ל-51.2 מיליארד דולר. " * 3, "הביקוש לשבבים נמשך לפי הכתבה, והחברה הרחיבה את הייצור. " * 3 + "המניה תעלה ב-40%."],
          "behind": "הביקוש לשבבים נמשך.", "impacts": [{"t": "NVDA", "dir": "+", "str": 3, "why": "צמיחה מהירה."}, {"t": "AAPL", "dir": "+", "str": 1, "why": "x"}],
          "portfolio": "חשיפה גבוהה לבינה מלאכותית."}
     assert nd.check(o, port, src)
@@ -4370,3 +4370,17 @@ def test_ideas_universe_expansion_not_new_momentum(tmp_path, monkeypatch):
     (tmp_path / "universe.json").write_text(json.dumps({"funds": {"SPY": {"acc": "a", "tickers": ["AAA", "BBB"]}}}))
     s = ib.run(now=dt.datetime(2026, 12, 2, 22, tzinfo=dt.timezone.utc), get=get, prices={"AAA": up, "BBB": up, "^GSPC": sp}, cikmap={})
     assert not any(i["t"] == "BBB" for i in s["ideas"]) and "BBB" in s["prev_pass"]
+
+
+def test_news_deep_resolves_google_news_to_direct():
+    """23.12: ידיעה חמה שהיא הפניית Google News — נקראת מהקישור הישיר של אותה כתבה בפיד הפתוח של האתר; הכרטיס מקושר לפי הקישור החם."""
+    nd = load_module("news_deep")
+    port = {"NVDA": {"he": "אנבידיה", "name": "NVIDIA Corp"}}
+    gn = "https://news.google.com/rss/articles/abc"
+    hot = {"days": [{"date": "23.12.2026", "items": [{"title": "Why Nvidia Stock Dropped on Tuesday", "link": gn, "src": "The Motley Fool"}]}],
+           "direct_pool": [{"title": "Why Nvidia Stock Dropped on Tuesday", "link": "https://www.fool.com/investing/2026/12/23/why-nvidia/", "src": "Yahoo Finance", "date": "23.12.2026", "time": "18:00"}]}
+    c = nd.candidates(hot, port, set(), "23.12.2026")
+    assert len(c) == 1 and c[0]["item"]["link"].startswith("https://www.fool.com/") and c[0]["hot_link"] == gn
+    # מאקרו בלי מניה ספציפית — תקין כשיש משפט על התיק
+    rep = ["הפד הותיר את הריבית ללא שינוי ברמה של 4.5% והודיע שימשיך לעקוב אחרי האינפלציה. " * 3] * 2
+    assert nd.check({"title_he": "הפד", "report": rep, "impacts": [], "portfolio": "ריבית גבוהה לאורך זמן מכבידה על מניות הצמיחה בתיק."}, port, "Fed holds rates at 4.5%") == []
