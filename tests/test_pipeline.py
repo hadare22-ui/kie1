@@ -4530,3 +4530,14 @@ class SessionNarration(unittest.TestCase):
         kept = [{"title": "Nvidia falls after export bill", "link": "a"}, {"title": "Micron raises guidance", "link": "b"}]
         fresh = [{"title": "Nvidia falls after export bill!", "link": "c"}, {"title": "Oracle wins contract", "link": "d"}]
         self.assertEqual([i["link"] for i in cn.merge_day(fresh, kept, 10)], ["c", "d", "b"])
+
+
+class FeedpoolQuery(unittest.TestCase):
+    def test_or_binds_adjacent_words_only(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        fp = load_module("feedpool")
+        q = "EU Digital Markets Act Google OR Microsoft OR Amazon"
+        self.assertFalse(fp.match("Judge blocks New York City delivery driver law in win for Amazon", q))
+        self.assertTrue(fp.match("EU Digital Markets Act probe into Amazon marketplace", q))
+        self.assertFalse(fp.match("Reuters: markets rally", "EU"))
+        self.assertTrue(fp.match('בנק לאומי מעלה ריבית', 'בנק לאומי'))
