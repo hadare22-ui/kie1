@@ -4384,3 +4384,12 @@ def test_news_deep_resolves_google_news_to_direct():
     # מאקרו בלי מניה ספציפית — תקין כשיש משפט על התיק
     rep = ["הפד הותיר את הריבית ללא שינוי ברמה של 4.5% והודיע שימשיך לעקוב אחרי האינפלציה. " * 3] * 2
     assert nd.check({"title_he": "הפד", "report": rep, "impacts": [], "portfolio": "ריבית גבוהה לאורך זמן מכבידה על מניות הצמיחה בתיק."}, port, "Fed holds rates at 4.5%") == []
+
+
+def test_news_deep_respects_robots():
+    """23.12: כתבה באתר שה-robots.txt שלו אוסר — לא נקראת."""
+    nd = load_module("news_deep")
+    rules = {"https://a.example": "User-agent: *\nDisallow: /private/\n", "https://b.example": "User-agent: *\nDisallow: /\n"}
+    get = lambda u: rules[u.rsplit("/robots.txt", 1)[0]]  # noqa: E731
+    assert nd.robots_ok("https://a.example/news/x", get) and not nd.robots_ok("https://a.example/private/x", get)
+    assert not nd.robots_ok("https://b.example/news/x", get)

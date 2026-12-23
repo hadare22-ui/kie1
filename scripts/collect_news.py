@@ -27,7 +27,16 @@ DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"),  # Investing
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135"),  # Earnings
           ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
-          ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1225")]  # גלובלי ושוקי עולם
+          ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1225"),  # גלובלי ושוקי עולם
+          # 23.12 (המשתמש: "תכין פידים פתוחים לכולם"): כל אתר מאושר שיש לו פיד פתוח (נבדק עם curl). port — רק ידיעות שמזכירות מניה מהתיק
+          ("Investing.com", "https://www.investing.com/rss/news_25.rss", {"tz": 0}),  # שוק המניות
+          ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+          ("SEC", "https://www.sec.gov/news/pressreleases.rss", {"port": True}),
+          ("TechCrunch", "https://techcrunch.com/feed/", {"port": True}),
+          ("The Verge", "https://www.theverge.com/rss/index.xml", {"port": True}),
+          ("Electrek", "https://electrek.co/feed/", {"port": True}),
+          ("Crunchbase", "https://news.crunchbase.com/feed/", {"port": True})]
+# נבדקו ואין פיד פתוח (23.12): רויטרס, AP, Axios, Trading Economics, Times of Israel, מוטלי פול (רק דרך פיד יאהו לכל מניה) — נשארים דרך החיפוש
 DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
              ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585"),  # שוק ההון (23.12)
              ("Globes English", "https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725"),
@@ -36,7 +45,8 @@ DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.a
              ("ice", "https://www.ice.co.il/rss", {"tz": 2, "only": _ILB}),
              ("מעריב", "https://www.maariv.co.il/Rss/RssFeedsKalkala", {"only": _ILB}),
              ("כלכליסט", "https://www.calcalist.co.il/GeneralRSS/0,16335,L-8,00.xml"),
-             ("ביזפורטל", "https://www.bizportal.co.il/rss")]
+             ("ביזפורטל", "https://www.bizportal.co.il/rss"),
+             ("גיקטיים", "https://www.geektime.co.il/feed/", {"port": True})]
 MAX_PAY_FETCH = 60  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
 # שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
 IL_Q_HE = ["בורסת תל אביב", 'ת"א 35', 'ת"א 125', "מדד הבנקים", "בנק ישראל ריבית", "שוק ההון", "שקל דולר"]
@@ -203,6 +213,17 @@ TA_STUB = re.compile(r"/[A-Za-z0-9.]+,\s*\S+,\s*(יומי|שבועי|חודשי)
 # 22.12.2026: ידיעה בעברית ב-10 החמות של ארה״ב — רק כשהיא על השוק האמריקאי/העולמי (וילנר והכשרת הישוב נכנסו לרשימה האמריקאית)
 US_HE = re.compile(r"וול סטריט|ארה[\"״]ב|אמריקא|נאסד|S&P|דאו ג|הפד\b|הפדרלי|טראמפ|ניו יורק|שבבים|בינה מלאכותית|\bAI\b|נפט|אג[\"״]ח ארה|"
                    r"אירופה|סין|יפן|קוריאה|טייוואן|הבורסות בעולם|השווקים בעולם|גלובלי|מטבעות קריפטו|ביטקוין")
+
+
+def port_hit(text):
+    """ידיעה שמזכירה חברה מהתיק (שם או סימול) — לפידים כלליים (טכנולוגיה, SEC)."""
+    low = (text or "").lower()
+    if MARKET == "il":
+        try:
+            return any(a.lower() in low for v in il_cfg()["stocks"].values() for a in [v.get("he", "")] + v.get("aliases", []) if a and len(a) > 2)
+        except Exception:  # noqa: BLE001
+            return False
+    return any(p.lower() in low for p in PORT)
 
 
 def il_local(title):
@@ -964,12 +985,17 @@ def main(out="data/hotnews.json", *flags):
             try: items = res()
             except Exception: fails += 1; continue
             by_day[d] += [i for i in items if i["t"].date() == d]
+    feed_stats = {}
     for src, url, *o in (DIRECT_IL if MARKET == "il" else DIRECT_VC if MARKET == "vc" else DIRECT + yahoo_port_feeds()):
         o = o[0] if o else {}
         try:
+            n_feed = 0
             for i in parse(get(url), src, o.get("tz"), o.get("only")):
-                if i["t"].date() in by_day: by_day[i["t"].date()].append(dict(i, direct=True))
-        except Exception: fails += 1  # פיד חסום/לא זמין — מדלגים
+                if o.get("port") and not port_hit(i["title"] + " " + (i.get("desc") or "")):
+                    continue
+                if i["t"].date() in by_day: by_day[i["t"].date()].append(dict(i, direct=True)); n_feed += 1
+            feed_stats[url[:90]] = n_feed
+        except Exception: fails += 1; feed_stats[url[:90]] = "fail"  # פיד חסום/לא זמין — מדלגים (נרשם ביומן)
     ck = lk.Checker(dict((old.get("linkcache") or {}) if keep else {}))
     pool = [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": i["t"]} for d in by_day for i in by_day[d] if i.get("direct") and lk.host_ok(i["link"])] + \
            [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": r["date"]} for r in (old.get("days", []) if keep else []) for i in r["items"] if lk.host_ok(i["link"])]
@@ -1017,6 +1043,7 @@ def main(out="data/hotnews.json", *flags):
                 dropped[d] = [x for r in old.get("days", []) if r["date"] == d.strftime("%d.%m.%Y") for x in r.get("irrelevant", [])] if keep else []
     dg = {} if MARKET == "vc" else digest_days(all_days, {r["date"]: r for r in old.get("days", [])} if keep else {}, xlog)
     xlog["digests"] = len(dg)
+    xlog["feeds"] = feed_stats  # כמה ידיעות הגיעו מכל פיד פתוח (fail = חסום/לא זמין)
     dkeys = {d.strftime("%d.%m.%Y") for d in days}
     hidden = [h for h in ((old.get("hidden") or []) if keep else []) if h.get("date") in dkeys and h["item"]["link"] not in {x["item"]["link"] for x in new_hidden}] + new_hidden
     live = {i["link"] for d in days for i in by_day[d]} | {i["link"] for d in days for i in all_days[d]} | {h["item"]["link"] for h in hidden}

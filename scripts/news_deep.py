@@ -74,9 +74,40 @@ def article_text(page):
     return " ".join(paras)[:MAX_BODY]
 
 
+_ROBOTS = {}
+ROBOT_UA = "kie1-research-bot"
+
+
+def robots_ok(link, get=None):
+    """robots.txt של האתר מתיר לקרוא את הכתבה (23.12: מכבדים את מה שהאתר מתיר; לא עוקפים). robots לא קיים (404) — מותר;
+    401/403 על robots — אסור (כמו במוסכמה); כשל רשת — מותר (הקריאה עצמה תיכשל אם האתר חוסם)."""
+    import urllib.parse
+    import urllib.robotparser
+    import urllib.request
+    import urllib.error
+    u = urllib.parse.urlparse(link)
+    base = f"{u.scheme}://{u.netloc}"
+    rp = _ROBOTS.get(base)
+    if rp is None:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            txt = get(base + "/robots.txt") if get else urllib.request.urlopen(
+                urllib.request.Request(base + "/robots.txt", headers={"User-Agent": ROBOT_UA}), timeout=10).read().decode("utf-8", "replace")
+            rp.parse(txt.splitlines())
+        except urllib.error.HTTPError as e:
+            rp.disallow_all = e.code in (401, 403)
+            rp.allow_all = not rp.disallow_all
+        except Exception:  # noqa: BLE001
+            rp.allow_all = True
+        _ROBOTS[base] = rp
+    return rp.can_fetch(ROBOT_UA, link)
+
+
 def fetch_body(link, fetch=None):
-    """(טקסט, basis). חומת תשלום/חסימה/דף ריק — ("", "headline"); לא עוקפים."""
+    """(טקסט, basis). חומת תשלום/חסימה/דף ריק — ("", "headline"); robots.txt שאוסר — ("", "robots"); לא עוקפים."""
     import collect_news as cn
+    if fetch is None and not robots_ok(link):
+        return "", "robots"
     fetch = fetch or cn.fetch_page
     try:
         page = fetch(link)
@@ -413,7 +444,7 @@ def main(fetch=None, market=None):
                 log["skipped"].append(f"paywall: {c['item']['link']}")
                 continue
             if basis != "article":  # 22.12: בלי גוף הכתבה הניתוח היה ניחוש על כותרת — לא מנתחים (ולא נחשב כפסילה)
-                log["skipped"].append(f"no body: {c['item']['link']}")
+                log["skipped"].append(f"{'robots' if basis == 'robots' else 'no body'}: {c['item']['link']}")
                 continue
             o = analyze(c, body, basis, port, prices, key, model, log)
             if not o:
