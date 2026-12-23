@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T18:46+02:00",
+  "generated": "2026-12-23T19:05+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3376,
+    "input_tokens": 1923,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4157,
+    "output_tokens": 2260,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2996,
+    "input_tokens": 18024,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3824,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1935,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2217,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 632,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 402,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 18367,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2607,
+    "output_tokens": 2560,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,12 +37,14 @@
    }
   ],
   "errors": [
-   "main item duplicate: סמסונג צופה שביקוש זיכרון ה-KV Cache של AI יעלה על ההיצע עד ",
-   "main item duplicate: מניית Anthropic ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100"
+   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
+   "main item duplicate: מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על",
+   "main item duplicate: S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד על רקע חששות ",
+   "main item duplicate: ישראל חתמה על עסקה בסך 2.6 מיליארד שקל עם נביוס לקבלת כוח מח"
   ],
   "rejected": 0,
-  "items_collected": 283,
-  "items": 283,
+  "items_collected": 286,
+  "items": 286,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -111,7 +65,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 23,
+   "checked": 4,
    "dead": 0,
    "replaced": 1,
    "dropped": 0,
@@ -123,47 +77,47 @@
  },
  "main": [
   {
-   "cat": "אנרגיה",
-   "d": "23.12.2026",
-   "eff": {
-    "BE": "-",
-    "VRT": "-"
-   },
-   "impact": "מניות Bloom Energy ו-Vertiv (BE, VRT) נפגעו מהירידה במניות תשתיות ה-AI ומהחשש מהאטה בפריסת מרכזי הנתונים.",
-   "k": 2026122379,
-   "macro": "הגבלות הייצוא האמריקאיות לסין ממשיכות להעמיק את החיכוך בין ארה״ב לסין בשרשרת הערך של הבינה המלאכותית.",
-   "src": "TIKR.com",
-   "sum": "מניית Bloom Energy ירדה ב-3% ומניית Vertiv ירדה ב-7% בעקבות התקדמות הגבלות הייצוא על שבבי AI. מניית Bloom Energy נסחרה ב-207.01 דולר ומניית Vertiv ב-181.71 דולר ביום המסחר האחרון.",
-   "t": [
-    "BE",
-    "VRT"
-   ],
-   "title": "הגבלות ייצוא השבבים לסין מכבידות על מניות תשתיות ה-AI",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSlNDQ2pnYjBYUE1nQmozaGFOLXVLei1MMFpXXzNZaVhXSmd3MEJwRTlxRjJvLWZmWGtnZk5JeVROdDJmdFJPUUpfVm9GYURCdWNjY3Y0b3UyZmJVRWFyTkVtbloweU1VMFNvSUNDUzRYdWZDOHIybmJ5RnFWODU0T1RIblRsSlVMQ01DdWQ5QXdQSkItdGVtM3JpZ3FCSnFXNU9ocnZLbmhrcnM3Qnp3?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
+    "AVGO": "-",
     "NVDA": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "CRWV": "±"
    },
-   "impact": "אנבידיה (NVDA) נפגעת מהחשש לסיכון אשראי ולשאלות ממשל, בזמן שהחברה מתכננת להחזיק ולהשכיר GPU. ההשפעה נוגעת גם לחברות ענן ה-GPU כמו CoreWeave (CRWV) ונביוס (NBIS).",
-   "k": 2026122380,
-   "macro": "שוק ה-AI נשען על מימון חיצוני ועל יציבות חברות המובילות את שרשרת האספקה, ולכן דירוגי אשראי נבחנים בקפידה.",
+   "impact": "ברודקום (AVGO) וחברות קשורות כמו אנבידיה (NVDA) ו-CoreWeave (CRWV) נחשפות לאיסורי היצוא ולחשיפה המימונית.",
+   "k": 2026122381,
+   "macro": "החלטות רגולטוריות ומימון גדול סביב תשתיות AI מגבירים את אי הוודאות במגזר.",
    "src": "Yahoo Finance",
-   "sum": "S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד, בין היתר בשל חששות ממבנה הממשל, ומזהירה מהורדה נוספת. מניית אנבידיה נסחרה ב-134.93 דולר לאחר ירידה של 4.6% ביום המסחר האחרון.",
+   "sum": "בית הנבחרים אישר איסורים על מכירות שבבי AI מסוימים, ודווח על חשיפה מימונית של כ-50 מיליארד דולר הקשורה לברודקום. ברודקום נסחרת ב-388.94 דולר לאחר ירידה של 2.71%.",
    "t": [
+    "AVGO",
     "NVDA",
-    "CRWV",
-    "NBIS"
+    "CRWV"
    ],
-   "title": "S&P הורידה את דירוג האשראי של אנבידיה בשל חששות מההנהגה",
+   "title": "ברודקום (AVGO) לאחר איסור השבבים לבית הנבחרים ו-50 מיליארד דולר של חשיפה מימונית",
    "tone": "warn",
-   "url": "https://www.tikr.com/blog/sp-cuts-nvidias-credit-rating-over-its-leadership-thats-bad-timing-for-nvidias-plan-to-own-and-rent-its-gpus?ref=yahoofinance&tlnk=yf-261223-xr29xv4p&.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-house-ai-chip-150918764.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "23.12.2026",
+   "eff": {
+    "HOOD": "±",
+    "NVDA": "-"
+   },
+   "impact": "רובינהוד (HOOD) עשויה להיות מושפעת מתנודתיות הקריפטו והסיכונים הרגולטוריים; אנבידיה (NVDA) מושפעת מהורדת הדירוג.",
+   "k": 2026122382,
+   "macro": "סיכוני אבטחה ורגולציה בשוק הקריפטו, לצד חששות ממגזר השבבים, יוצרים לחץ כללי על השווקים.",
+   "src": "Yahoo Finance",
+   "sum": "השווקים נדרשים להתמודד עם תחזיות חלשות לשוק ואיומי אבטחה על ביטקוין, לצד הורדת דירוג האשראי של אנבידיה. מניית רובינהוד (HOOD) נסחרת ב-75.31 דולר.",
+   "t": [
+    "HOOD",
+    "NVDA"
+   ],
+   "title": "תחזית השווקים, איומי אבטחה על ביטקוין, והורדת דירוג האשראי של אנבידיה בידי S&P",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html?.tsrc=rss",
    "auto": true
   }
  ]
