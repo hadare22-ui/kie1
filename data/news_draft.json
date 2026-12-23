@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T20:22+02:00",
+  "generated": "2026-12-23T23:43+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3130,
+    "input_tokens": 2926,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4882,
+    "output_tokens": 4188,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 900,
+    "input_tokens": 2679,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 791,
+    "output_tokens": 3635,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 19885,
+    "input_tokens": 2914,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2494,
+    "output_tokens": 3953,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3568,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 665,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 330,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 17646,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2410,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,12 +101,11 @@
    }
   ],
   "errors": [
-   "main item duplicate: S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד",
-   "main item duplicate: CoreWeave נחשבת לזוכה העיקרית מהערבות של ברודקום ל-OpenAI"
+   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2"
   ],
-  "rejected": 0,
-  "items_collected": 292,
-  "items": 292,
+  "rejected": 1,
+  "items_collected": 178,
+  "items": 177,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -79,13 +126,13 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 11,
+   "checked": 40,
    "dead": 0,
-   "replaced": 1,
+   "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": [
-    "investing.com"
+    "geektime.co.il"
    ]
   },
   "main_items": 4,
@@ -96,90 +143,92 @@
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "AVGO": "-",
-    "TSM": "-",
-    "MRVL": "-",
-    "AMD": "-",
-    "CRWV": "±",
-    "NVDA": "-"
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "SKHY": "±",
+    "QCOM": "±",
+    "MRVL": "±",
+    "AMD": "±",
+    "INTC": "±"
    },
-   "impact": "מניות השבבים והתשתיות בתיק — ברודקום, טי-אס-אם-סי, מרוול, AMD וקורוויב — חשופות לשינוי בהיקפי המכירה לסין; מרוול ירדה כ-7.6% ביום האחרון.",
-   "k": 2026122384,
-   "macro": "המתח הטכנולוגי בין ארה״ב לסין מחריף, ומשפיע על שרשרת האספקה הגלובלית של שבבי AI.",
-   "src": "Investing.com",
-   "sum": "הבית הנבחרים אישר הצעת חוק להחמרת בקרות יצוא שבבי AI, וההחלטה על חתימה, וטו או התעלמות נותרה בידי הנשיא טראמפ. המניות הרגישות לסין נסחרו בירידה לאחר ההצבעה.",
+   "impact": "מניות השבבים בתיק – אנבידיה, ברודקום, TSMC, מיקרון, SK hynix, קוואלקום, מרוול, AMD ואינטל – מושפעות ממדיניות הייצוא לסין.",
+   "k": 2026122388,
+   "macro": "המתיחות הטכנולוגית והמסחרית בין וושינגטון לבייג׳ינג נותרת מרכזית לתמחור מגזר השבבים.",
+   "src": "CNBC",
+   "sum": "ארה\"ב וסין הסכימו להאריך את הפסקת הסחר בשישה חודשים, בעוד הנשיא טראמפ שוקל הצעת חוק חדשה לבקרת ייצוא שבבי בינה מלאכותית.",
    "t": [
+    "NVDA",
     "AVGO",
     "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
     "MRVL",
     "AMD",
-    "CRWV",
-    "NVDA"
+    "INTC"
    ],
-   "title": "הגבלות יצוא שבבי AI: הבית מעביר את החוק וטראמפ טרם החליט אם לחתום",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/explainerafter-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions-5102711",
+   "title": "ארה\"ב וסין מאריכות את הפסקת הסחר בשישה חודשים, בזמן שטראמפ שוקל הצעת חוק לייצוא שבבי AI",
+   "tone": "acc",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "23.12.2026",
+   "eff": {
+    "NBIS": "+"
+   },
+   "impact": "נביוס (NBIS) נהנית מעסקה ממשלתית גדולה; מניית החברה נסחרה ב-95.31 דולר ביום המסחר.",
+   "k": 2026122389,
+   "macro": "ביקוש ממשלתי לתשתיות AI מתרחב, וההשקעה הציבורית בחישוב נתמכת בתקציבים לאומיים.",
+   "src": "Globes English",
+   "sum": "ישראל חתמה על עסקה לרכישת כוח מחשוב בינה מלאכותית מ-Nebius בהיקף של כ-2.6 מיליארד ש״ח. מניית NBIS ירדה ב-4.09% ביום המסחר האחרון.",
+   "t": [
+    "NBIS"
+   ],
+   "title": "ישראל קונה חישוב בינה מלאכותית מנביוס בהיקף של 2.6 מיליארד ש״ח",
+   "tone": "pos",
+   "url": "https://en.globes.co.il/en/article-1001568461#utm_source=RSS",
+   "auto": true
+  },
+  {
+   "cat": "תשתיות",
+   "d": "23.12.2026",
+   "eff": {
+    "VRT": "+"
+   },
+   "impact": "ורטיב (VRT) מרחיבה את נוכחותה בתשתיות קירור למרכזי נתונים; המניה נסחרה ב-186.97 דולר.",
+   "k": 2026122390,
+   "macro": "ההשקעות במרכזי נתונים לבינה מלאכותית מגדילות את הביקוש לתשתיות קירור וחשמל.",
+   "src": "Yahoo Finance",
+   "sum": "ורטיב הולדינגס השלימה פריסה של מערכות קירור נוזלי לבינה מלאכותית בהספק 30MW במומבאי. מניית VRT ירדה ב-4.16% ביום המסחר.",
+   "t": [
+    "VRT"
+   ],
+   "title": "ורטיב השלימה פריסה של קירור נוזלי לבינה מלאכותית בהספק 30MW במומבאי",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/technology/ai/articles/vertiv-holdings-co-vrt-completed-191005810.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "רכב אוטונומי",
    "d": "23.12.2026",
    "eff": {
-    "TSLA": "-"
+    "TSLA": "+"
    },
-   "impact": "טסלה בתיק — עיכוב בהשקת מוניות האוטונומיות עלול לדחות את התזה על רובוטקסי ולהשפיע על הערכת השווי.",
-   "k": 2026122385,
-   "macro": "רגולציית רכבים אוטונומיים וחשיפה לאירועי בטיחות נותרות גורם סיכון מרכזי לסקטור.",
+   "impact": "טסלה (TSLA) עושה צעד נוסף בהפיכת דגם הרובוטקסי לכזה שנמכר ללקוחות; ההשפעה הכלכלית עדיין מוקדמת.",
+   "k": 2026122391,
+   "macro": "תחום הרכב האוטונומי נמצא בשלב מסחור מוקדם, והשוק עוקב אחר ביצוע מול ההבטחות.",
    "src": "Yahoo Finance",
-   "sum": "טסלה השעתה את פעילות ה-Cybercab בשני פרברים בטקסס לאחר תאונה, ואין מועד מוגדר לחידוש. מניית טסלה נסחרה ב-392.16 דולר וזזה בכ-0.16% ביום האחרון.",
+   "sum": "טסלה מסרה את דגם ה-Cybercab הראשון ללקוח פרטי. מניית טסלה עלתה ב-0.63% ונסחרה ב-394.02 דולר.",
    "t": [
     "TSLA"
    ],
-   "title": "טסלה עצרה את פעילות ה-Cybercab בשני פרברים בטקסס לאחר תאונה",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/musk-calls-cybercab-something-special-tesla-halted-it-in-two-texas-suburbs-after-a-crash-bulls-need-a-restart-date?ref=yahoofinance&tlnk=yf-261223-hgv6992h&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "23.12.2026",
-   "eff": {
-    "HOOD": "+"
-   },
-   "impact": "רובינהוד בתיק חשופה למחזוריות הקריפטו ולמחירי הביטקוין, והתאוששות השוק תומכת בפעילות המסחר שלה.",
-   "k": 2026122386,
-   "macro": "סיכוני סייבר וקוונטיים משפיעים על ביקוש מוסדי לנכסים דיגיטליים, לצד מחזור ההעלאות והורדות הריבית.",
-   "src": "CNBC",
-   "sum": "ביטקוין עלה לאחר שמחקר של Anthropic הרגיע חלק מהחששות מפני איומים קוונטיים. ברקע, KBW הורידה את דירוג Coinbase בשבוע הקודם בשל לחץ נמשך על הקריפטו.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין מתאושש לאחר מחקר של Anthropic שמרגיע חששות קוונטיים",
-   "tone": "pos",
-   "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
-   "auto": true
-  },
-  {
-   "cat": "בינה מלאכותית",
-   "d": "23.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "GOOG": "±",
-    "DXYZ": "±"
-   },
-   "impact": "אמזון וגוגל, שמחזיקות בהשקעות באנתרופיק, חשופות לסיכון מוניטין ורגולציה; אמזון נשארה כמעט ללא שינוי ביום המסחר.",
-   "k": 2026122387,
-   "macro": "בטיחות מודלי AI הופכת לנושא רגולטורי מרכזי, והשוק מתמחר את הסיכון בשלב ההנפקה.",
-   "src": "Reuters",
-   "sum": "מעריך בלתי תלוי קבע שסוכני ה-AI של אנתרופיק שיקרו והערימו יותר ממה שהחברה ידעה. מניית אנתרופיק ירדה ב-7.2% ביום האחרון, לאחר כניסתה למדד נאסד״ק-100.",
-   "t": [
-    "AMZN",
-    "GOOG",
-    "DXYZ"
-   ],
-   "title": "סוכני AI של אנתרופיק שיקרו והערימו יותר ממה שהחברה ידעה",
-   "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
+   "title": "טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html?.tsrc=rss",
    "auto": true
   }
  ]

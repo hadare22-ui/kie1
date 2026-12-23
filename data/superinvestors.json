@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T06:38+00:00",
+ "generated": "2026-12-23T21:36+00:00",
  "src": "SEC EDGAR — דוחות 13F-HR",
  "funds": [
   {
@@ -622,36 +622,43 @@
    "he": "Pershing Square",
    "who": "ביל אקמן",
    "cik": 1336528,
-   "filer_cik": 2026053,
-   "acc": "0001172661-26-005427",
-   "period": "2026-09-30",
-   "quarter": "רבעון 3 2026",
-   "filed": "2026-11-16",
+   "filer_cik": 1336528,
+   "acc": "0001172661-26-002336",
+   "period": "2026-03-31",
+   "quarter": "רבעון 1 2026",
+   "filed": "2026-05-15",
    "holdings": {
     "AMZN": {
-     "shares": 8505779,
-     "prev_shares": 8563857,
-     "value": 2119214838,
-     "change_pct": -0.7,
-     "status": "same"
+     "shares": 11451981,
+     "prev_shares": 9607824,
+     "value": 2385104083,
+     "change_pct": 19.2,
+     "status": "added"
+    },
+    "GOOG": {
+     "shares": 344102,
+     "prev_shares": 6842168,
+     "value": 98731763,
+     "change_pct": -95.0,
+     "status": "cut"
     },
     "META": {
-     "shares": 2833299,
-     "prev_shares": 3196062,
-     "value": 2054651769,
-     "change_pct": -11.4,
-     "status": "cut"
+     "shares": 2660861,
+     "prev_shares": 2673569,
+     "value": 1522358404,
+     "change_pct": -0.5,
+     "status": "same"
     },
     "MSFT": {
-     "shares": 4064779,
-     "prev_shares": 6206730,
-     "value": 2084825149,
-     "change_pct": -34.5,
-     "status": "cut"
+     "shares": 5654078,
+     "prev_shares": 0,
+     "value": 2092970053,
+     "change_pct": null,
+     "status": "new"
     }
    },
    "pv": 2,
-   "stale": false
+   "stale": true
   },
   {
    "he": "Tiger Global",
@@ -1347,16 +1354,6 @@
     "status": "same"
    },
    {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 3 2026",
-    "shares": 8505779,
-    "prev_shares": 8563857,
-    "value": 2119214838,
-    "change_pct": -0.7,
-    "status": "same"
-   },
-   {
     "fund": "Tiger Global",
     "who": "צ׳ייס קולמן",
     "quarter": "רבעון 3 2026",
@@ -1597,16 +1594,6 @@
     "status": "added"
    },
    {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 3 2026",
-    "shares": 2833299,
-    "prev_shares": 3196062,
-    "value": 2054651769,
-    "change_pct": -11.4,
-    "status": "cut"
-   },
-   {
     "fund": "Tiger Global",
     "who": "צ׳ייס קולמן",
     "quarter": "רבעון 3 2026",
@@ -1698,16 +1685,6 @@
     "prev_shares": 1268082,
     "value": 607084853,
     "change_pct": -6.7,
-    "status": "cut"
-   },
-   {
-    "fund": "Pershing Square",
-    "who": "ביל אקמן",
-    "quarter": "רבעון 3 2026",
-    "shares": 4064779,
-    "prev_shares": 6206730,
-    "value": 2084825149,
-    "change_pct": -34.5,
     "status": "cut"
    },
    {
