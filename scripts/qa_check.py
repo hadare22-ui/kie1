@@ -132,6 +132,14 @@ if xl.get("pending"):
 if xl.get("rejected"):
     low(f"10 החדשות החמות: {len(xl['rejected'])} הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)")
 
+# עדכון אוטומטי של אירועים קריטיים (data/events.json, scripts/events.py, 23.12): שגיאה או אירוע שמצדיק בדיקת ציון — משני
+if (ROOT / "data/events.json").exists():
+    _ev = (load("data/events.json").get("log") or [{}])[0]
+    for _e in (_ev.get("errors") or [])[:3]:
+        low(f"עדכון אירועים: {_e}")
+    for _r in (_ev.get("review") or [])[:5]:
+        low(f"אירוע שמצדיק בדיקה של ציון הכדאיות: {_r}")
+
 # חדשות בורסת תל אביב (data/hotnews_il.json) — אותן אזהרות, כולן משניות; קובץ חסר = עדיין לא נאסף
 if (ROOT / "data/hotnews_il.json").exists():
     il = load("data/hotnews_il.json")
