@@ -79,6 +79,11 @@ b{color:#fff;font-weight:600}
 .logo{width:34px;height:34px;border-radius:9px;display:block;flex:none;object-fit:cover}
 .brand b{font-size:1.12rem;font-weight:700;letter-spacing:.01em}
 .brand small{display:block;font:500 .72rem var(--f-body);color:var(--muted)}
+.lwc{position:relative;width:100%;height:330px}
+.lwc-leg{position:absolute;top:4px;right:62px;left:8px;z-index:3;direction:rtl;text-align:right;font:500 .72rem var(--f-body);color:#A8B6CB;pointer-events:none;background:rgba(10,16,28,.6);padding:3px 7px;border-radius:6px;line-height:1.5}
+.lwc-leg .lwc-p{margin-left:6px;opacity:.9}
+.seg.ma{margin:6px 0;flex-wrap:wrap}.seg.ma a{display:inline-flex;align-items:center;gap:5px}.seg.ma a i{width:10px;height:3px;border-radius:2px;display:inline-block}.seg.ma a:not(.on){opacity:.5}
+.seg.tf{flex-wrap:wrap}
 .lv-full>summary{color:var(--cyan);font-weight:600}
 .lv-full-b h4{margin:12px 0 4px;font-size:.95rem}
 .lv-full-b p{margin:0 0 8px;line-height:1.65}
@@ -1002,13 +1007,61 @@ function candleBlock(t) {
   return tfPanel(t, t, 'יאהו פייננס · נרות יומיים עד ' + (CH.cdAsof || CH.lastDate) + (CUR(t) === '₩' ? ' · בוון קוריאני' : ''));
 }
 /* בורר טווח זמן לכל גרף: דקה עד חודש, 120 נרות אחרונים. "יום" — הנרות שנאספו בלילה (אותם מחירים כמו בשאר העמוד); שאר הטווחים — מיאהו דרך api/chart */
-var TF = [['1m', 'דקה'], ['5m', '5 דק׳'], ['15m', '15 דק׳'], ['1h', 'שעה'], ['4h', '4 שעות'], ['1d', 'יום'], ['1w', 'שבוע'], ['1mo', 'חודש']];
-var TF_NAME = {'1m': 'דקה', '5m': '5 דקות', '15m': '15 דקות', '1h': 'שעה', '4h': '4 שעות', '1d': 'יום', '1w': 'שבוע', '1mo': 'חודש'};
+var TF = [['1m', 'דקה'], ['5m', '5 דק׳'], ['15m', '15 דק׳'], ['1h', 'שעה'], ['4h', '4 שעות'], ['1d', 'יום'], ['1w', 'שבוע'], ['1mo', 'חודש'], ['6mo', 'חצי שנה'], ['ytd', 'מתחילת השנה'], ['1y', 'שנה'], ['3y', '3 שנים']];
+var TF_NAME = {'1m': 'דקה', '5m': '5 דקות', '15m': '15 דקות', '1h': 'שעה', '4h': '4 שעות', '1d': 'יום', '1w': 'שבוע', '1mo': 'חודש', '6mo': 'חצי שנה', 'ytd': 'מתחילת השנה', '1y': 'שנה', '3y': '3 שנים'};
+/* 23.12 (המשתמש): טווחים ארוכים, ממוצעים נעים לבחירה וגרף שאפשר לשחק איתו (הגדלה, גרירה, קו עוקב עם פתיחה/גבוה/נמוך/סגירה).
+   ספריית הגרפים הפתוחה של TradingView (Lightweight Charts, Apache-2.0), מאוחסנת באתר: app/lwc-4.2.3.js. נטענת רק כשיש גרף בעמוד. */
+var TF_SHOW = {'6mo': 126, '1y': 252, '3y': 156};
+var MA_ALL = [[20, '#8C7BFF'], [50, '#F5B84B'], [150, '#4BB8F5'], [200, '#FF8BD0']];
+var MA_ON = (function () { try { var v = JSON.parse(localStorage.getItem('f4u_ma') || 'null'); if (Array.isArray(v)) return v; } catch (e) {} return [50, 200]; })();
+var LWC_P = null;
+function loadLWC() {
+  if (window.LightweightCharts) return Promise.resolve(window.LightweightCharts);
+  if (LWC_P) return LWC_P;
+  LWC_P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'app/lwc-4.2.3.js'; sc.onload = function () { ok(window.LightweightCharts); }; sc.onerror = no; document.head.appendChild(sc); });
+  return LWC_P;
+}
+function smaSeries(rows, n) { var out = [], sum = 0; for (var i = 0; i < rows.length; i++) { sum += rows[i][4]; if (i >= n) sum -= rows[i - n][4]; if (i >= n - 1) out.push({time: rows[i][0], value: +(sum / n).toFixed(4)}); } return out; }
+function lwDraw(body, q, iv) {
+  var L = window.LightweightCharts; if (!L || !q || !q.rows || q.rows.length < 5) return false;
+  var rows = q.rows, intra = /m$|h$/.test(iv) && iv !== '1mo' && iv !== '6mo';
+  body.innerHTML = '<div class="lwc" dir="ltr"><div class="lwc-leg"></div></div>';
+  var box = body.firstChild, leg = box.firstChild;
+  var ch = L.createChart(box, {height: 330, layout: {background: {type: 'solid', color: 'transparent'}, textColor: '#A8B6CB', fontSize: 11},
+    grid: {vertLines: {color: 'rgba(44,61,94,.35)'}, horzLines: {color: 'rgba(44,61,94,.35)'}}, rightPriceScale: {borderColor: '#2C3D5E'},
+    timeScale: {borderColor: '#2C3D5E', timeVisible: intra, secondsVisible: false}, crosshair: {mode: 0},
+    localization: {timeFormatter: function (t) { return tfLabel(t, intra ? '1m' : (iv === '3y' || iv === '1w' ? '1w' : iv === '1mo' ? '1mo' : '1d')); }},
+    handleScroll: {vertTouchDrag: false}});
+  var cs = ch.addCandlestickSeries({upColor: '#2FE6A0', downColor: '#FF5D7D', borderVisible: false, wickUpColor: '#2FE6A0', wickDownColor: '#FF5D7D'});
+  cs.setData(rows.map(function (r) { return {time: r[0], open: r[1], high: r[2], low: r[3], close: r[4]}; }));
+  var vs = ch.addHistogramSeries({priceFormat: {type: 'volume'}, priceScaleId: 'v', lastValueVisible: false, priceLineVisible: false});
+  ch.priceScale('v').applyOptions({scaleMargins: {top: 0.82, bottom: 0}});
+  vs.setData(rows.map(function (r) { return {time: r[0], value: r[5] || 0, color: r[4] >= r[1] ? 'rgba(47,230,160,.35)' : 'rgba(255,93,125,.35)'}; }));
+  var mas = {};
+  MA_ALL.forEach(function (m) { if (MA_ON.indexOf(m[0]) < 0 || rows.length < m[0] + 2) return; var sr = ch.addLineSeries({color: m[1], lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}); sr.setData(smaSeries(rows, m[0])); mas[m[0]] = sr; });
+  var show = iv === 'ytd' ? rows.filter(function (r) { return new Date(r[0] * 1000).getFullYear() === new Date(rows[rows.length - 1][0] * 1000).getFullYear(); }).length : (TF_SHOW[iv] || Math.min(rows.length, CD_N));
+  ch.timeScale().setVisibleLogicalRange({from: Math.max(0, rows.length - show) - 0.5, to: rows.length - 0.5});
+  var first = rows[Math.max(0, rows.length - show)], last = rows[rows.length - 1];
+  var period = '<span class="lwc-p">בטווח ' + TF_NAME[iv] + ': <b class="' + (last[4] >= first[4] ? 'up' : 'dn') + '"><bdi>' + (last[4] >= first[4] ? '+' : '') + f2((last[4] / first[4] - 1) * 100) + '%</bdi></b></span>';
+  body.setAttribute('data-show', show);
+  var put = function (r, prev) {
+    if (!r) return; var chg = prev ? (r[4] / prev[4] - 1) * 100 : null;
+    var B = function (x) { return '<bdi>' + x + '</bdi>'; };
+    leg.innerHTML = '<div><b>' + B(tfLabel(r[0], intra ? '1m' : '1d')) + '</b> · פתיחה ' + B(f2(r[1])) + ' · גבוה ' + B(f2(r[2])) + ' · נמוך ' + B(f2(r[3])) + ' · סגירה <b>' + B(f2(r[4])) + '</b>' + (chg != null ? ' <b class="' + (chg >= 0 ? 'up' : 'dn') + '">' + B((chg >= 0 ? '+' : '') + f2(chg) + '%') + '</b>' : '') + '</div><div>' +
+      Object.keys(mas).map(function (n) { var c = MA_ALL.filter(function (m) { return m[0] == n; })[0][1]; var v = smaSeries(rows.slice(0, rows.indexOf(r) + 1), +n); v = v.length ? v[v.length - 1].value : null; return v ? '<span style="color:' + c + '">ממוצע ' + n + ' ' + B(f2(v)) + '</span> · ' : ''; }).join('') + period + '</div>';
+  };
+  put(last, rows[rows.length - 2]);
+  var idx = {}; rows.forEach(function (r, i) { idx[r[0]] = i; });
+  ch.subscribeCrosshairMove(function (p) { if (!p || p.time == null || idx[p.time] == null) { put(last, rows[rows.length - 2]); return; } var i = idx[p.time]; put(rows[i], rows[i - 1]); });
+  new ResizeObserver(function () { if (box.isConnected) ch.applyOptions({width: box.clientWidth}); }).observe(box);
+  return true;
+}
+function maChips() { return '<div class="seg ma">' + MA_ALL.map(function (m) { return '<a href="#" data-ma="' + m[0] + '"' + (MA_ON.indexOf(m[0]) > -1 ? ' class="on"' : '') + '><i style="background:' + m[1] + '"></i>ממוצע ' + m[0] + '</a>'; }).join('') + '</div>'; }
 var TF_STATIC = {}, TF_MEMO = {};
 function tfPanel(key, sym, note0, stat) {
   TF_STATIC[key] = {html: stat || function () { return candleSVG(CH.cd[key], CD_N); }, note: note0};
   return '<div class="panel cd-panel" data-tfp="' + esc(key) + '"><div class="cd-head"><h3>גרף מחיר · <span class="tf-n">יום</span></h3><div class="seg tf" data-tfk="' + esc(key) + '" data-tfs="' + esc(sym) + '">' +
-    TF.map(function (x) { return '<a href="#" data-tf="' + x[0] + '"' + (x[0] === '1d' ? ' class="on"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div></div><div class="cd-body">' + TF_STATIC[key].html() + '</div>' +
+    TF.map(function (x) { return '<a href="#" data-tf="' + x[0] + '"' + (x[0] === '1d' ? ' class="on"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div></div>' + maChips() + '<div class="cd-body">' + TF_STATIC[key].html() + '</div>' +
     '<div class="rleg"><span><i style="background:#2FE6A0"></i>נר עולה</span><span><i style="background:#FF5D7D"></i>נר יורד</span><span><i style="background:#8C7BFF"></i>ממוצע נע 20 נרות</span><span><i style="background:#A8B6CB;opacity:.4"></i>מחזור מסחר</span></div><p class="note cd-note">' + note0 + '</p></div>';
 }
 function tfLabel(ts, iv) {
@@ -1037,12 +1090,23 @@ document.addEventListener('click', async function (ev) {
     var q = await tfFetch(sym, iv);
     if (!seg.querySelector('.on') || seg.querySelector('.on') !== a) return;
     if (!q || q.error || !q.rows || q.rows.length < 5) throw 0;
+    var drawn = false; try { await loadLWC(); drawn = lwDraw(body, q, iv); } catch (e) {}
     var arr = q.rows.map(function (r) { return [tfLabel(r[0], iv), r[1], r[2], r[3], r[4], r[5]]; });
-    body.innerHTML = candleSVG(arr, CD_N);
-    note.textContent = 'יאהו פייננס · ' + Math.min(CD_N, arr.length) + ' נרות של ' + TF_NAME[iv] + ', המסחר הרגיל בלבד' + (q.cur === 'ILS' ? ' · בשקלים' : '') + ' · נכון ל-' + tfLabel(q.rows[q.rows.length - 1][0], '1m') + ' שעון ישראל';
+    if (!drawn) body.innerHTML = candleSVG(arr, TF_SHOW[iv] || CD_N);
+    p.setAttribute('data-iv', iv); p.querySelector('.rleg') && (p.querySelector('.rleg').hidden = drawn);
+    note.textContent = 'יאהו פייננס · ' + (TF_SHOW[iv] || iv === 'ytd' ? 'נרות ' + (iv === '3y' ? 'שבועיים' : 'יומיים') + ' — ' + TF_NAME[iv] + ' (אפשר לגרור אחורה ולהגדיל); הממוצעים הנעים מחושבים על כל ההיסטוריה' : Math.min(CD_N, arr.length) + ' נרות של ' + TF_NAME[iv]) + ', המסחר הרגיל בלבד' + (q.cur === 'ILS' ? ' · בשקלים' : '') + ' · נכון ל-' + tfLabel(q.rows[q.rows.length - 1][0], '1m') + ' שעון ישראל';
     isoNums(p);
   } catch (e) { if (seg.querySelector('.on') === a) body.innerHTML = '<p class="note">הנתונים לטווח הזה לא זמינים כרגע. אפשר לבחור טווח אחר.</p>'; }
 });
+document.addEventListener('click', function (ev) {
+  var a = ev.target.closest ? ev.target.closest('[data-ma]') : null; if (!a) return; ev.preventDefault();
+  var n = +a.getAttribute('data-ma'), i = MA_ON.indexOf(n); if (i > -1) MA_ON.splice(i, 1); else MA_ON.push(n);
+  try { localStorage.setItem('f4u_ma', JSON.stringify(MA_ON)); } catch (e) {}
+  [].forEach.call(document.querySelectorAll('[data-ma="' + n + '"]'), function (x) { x.classList.toggle('on', MA_ON.indexOf(n) > -1); });
+  [].forEach.call(document.querySelectorAll('.cd-panel'), function (pn) { var on = pn.querySelector('.seg.tf .on'); if (on && on.getAttribute('data-tf') !== '1d') on.click(); });
+});
+/* גרף שנה עם ממוצעים כברירת מחדל: כל פאנל גרף בעמוד נטען בטווח "שנה" (הנרות היומיים מהלילה מוצגים עד שהוא מגיע) */
+function upgradeCharts() { [].forEach.call(document.querySelectorAll('.cd-panel .seg.tf'), function (seg) { var y = seg.querySelector('[data-tf="1y"]'); if (y && !seg.getAttribute('data-up')) { seg.setAttribute('data-up', '1'); y.click(); } }); }
 /* EPS estimate revisions */
 function revTrend(t) {
   var e = CH.et && CH.et[t]; if (!e || !e.rows) return '';
@@ -2393,6 +2457,7 @@ function route() {
   var v = $('#view'); v.innerHTML = html; $('#pop').hidden = true;
   if (h !== 'glossary') linkTerms(v);
   isoNums(v);
+  setTimeout(upgradeCharts, 50);
   window.scrollTo(0, 0);
   var bb = $('#backBtn'); if (bb) bb.hidden = (h === 'home' || h === '');
 }
@@ -3154,7 +3219,7 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
     for (var i = 0; i < as.length; i++) {
       var a = as[i], h = ''; a.setAttribute('data-pay', '1');
       try { h = new URL(a.href).hostname.toLowerCase(); } catch (e) { continue; }
-      if (!isPayHost(h) || a.classList.contains('lv-tk')) continue;
+      if (!isPayHost(h) || a.classList.contains('lv-tk') || a.closest('.lwc')) continue; /* הלוגו של ספריית הגרפים — לא קישור לכתבה */
       var p = a.parentNode; if (p && p.tagName === 'LI' && p.querySelector('.lv-pay')) continue; /* כבר מסומן ברשימת החדשות החמות */
       var c = document.createElement('span'); c.className = 'lv-lvl lv-pay'; c.title = 'הכתבה זמינה למנויים בלבד'; c.textContent = 'למנויים';
       a.parentNode.insertBefore(c, a.nextSibling); a.parentNode.insertBefore(document.createTextNode(' '), c);
