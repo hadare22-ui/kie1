@@ -1042,6 +1042,25 @@ class AutoIsrael(unittest.TestCase):
         self.assertEqual(ai.rate_errors("בנק ישראל הוריד את הריבית ל-3.25% ב-03.09", F), [])
         self.assertEqual(ai.rate_errors("השוק יעקוב אחרי הציפיות להורדת ריבית ואחרי השאלה אם בנק ישראל יוריד את הריבית", F), [])  # מבט קדימה — מותר
 
+    def test_dollar_change_checked_against_official_rate(self):
+        ai = load_module("auto_israel")
+        # 18.12.2026: יאהו — 3.32 אחרי סגירה קודמת של 3.39 (‎-2.03%); השער היציג של 17.12 היה 3.363
+        F = {"fx": {"USDILS": {"date": "18.12.2026", "last": 3.32, "d1_pct": -2.03}},
+             "macro": {"usdils_boi": {"v": 3.363, "date": "17.12.2026", "prev": 3.379, "prev_date": "16.12.2026"}}}
+        ai.official_fx(F)
+        self.assertEqual(F["fx"]["USDILS"]["d1_pct"], -1.28)
+        self.assertIn("17.12.2026", F["fx"]["USDILS"]["d1_basis"])
+        # השער היציג של אותו יום כבר פורסם — הבסיס הוא השער היציג הקודם
+        F = {"fx": {"USDILS": {"date": "18.12.2026", "last": 3.32, "d1_pct": -2.05}},
+             "macro": {"usdils_boi": {"v": 3.321, "date": "18.12.2026", "prev": 3.363, "prev_date": "17.12.2026"}}}
+        ai.official_fx(F)
+        self.assertEqual(F["fx"]["USDILS"]["d1_pct"], -1.28)
+        # שינוי שתואם את השער היציג — נשאר כמו שהוא
+        F = {"fx": {"USDILS": {"date": "18.12.2026", "last": 3.32, "d1_pct": -1.2}}, "macro": {"usdils_boi": {"v": 3.363, "date": "17.12.2026"}}}
+        ai.official_fx(F)
+        self.assertEqual(F["fx"]["USDILS"], {"date": "18.12.2026", "last": 3.32, "d1_pct": -1.2})
+        ai.official_fx({"fx": {}, "macro": {}})  # אין נתונים — לא נופל
+
     def test_shekel_direction_and_week_wording(self):
         ai = load_module("auto_israel")
         self.assertEqual(ai.shekel_errors("השקל מתחזק", {"fx": {"USDILS": {"d1_pct": 0.37, "week_pct": -0.5}}}), [])  # מגמה שבועית — מותר

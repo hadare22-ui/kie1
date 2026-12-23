@@ -86,6 +86,7 @@ def build_facts(now=None):
     F["fx"] = {k: {"date": o.get("date"), "last": r(o["px"].get("last")), "d1_pct": r(o["px"].get("d1")),
                    "week_pct": r(pct(o["px"].get("last"), o["px"].get("w"))), "month_pct": r(pct(o["px"].get("last"), o["px"].get("m"))), "w52": o.get("w52")}
                for k, o in fx.items() if k in ("USDILS", "EURUSD") and o.get("px")}
+    official_fx(F)
     il = (load("data/israel.json") or {}).get("tickers") or {}
     stocks = []
     for t, o in il.items():
@@ -130,6 +131,29 @@ PROMPT = """אתה כותב "סקירת השוק הישראלי" לאתר מחק
 עובדות:
 {facts}
 """
+
+
+def official_fx(F, tol=0.5):
+    """שינוי יומי של הדולר-שקל מיאהו מול השער היציג של בנק ישראל.
+    18.12.2026: יאהו נתנה שער סגירה קודם של 3.39 (השער היציג של 17.12 היה 3.363), והסקירה כתבה "הדולר ירד ב-2.03%"
+    כשהירידה מול השער היציג הייתה כ-1.3%. כשהשער הקודם של יאהו רחוק מהשער היציג האחרון ביותר מ-tol אחוזים,
+    השינוי היומי מחושב מול השער היציג, עם תאריכו, ושינוי יאהו לא נמסר למודל."""
+    u = (F.get("fx") or {}).get("USDILS")
+    b = ((F.get("macro") or {}).get("usdils_boi")) or {}
+    last, d1, bv = (u or {}).get("last"), (u or {}).get("d1_pct"), b.get("v")
+    if not all(isinstance(x, (int, float)) for x in (last, d1, bv)) or not bv or d1 <= -100:
+        return
+    if _dkey(b.get("date")) >= _dkey(u.get("date")):  # השער היציג של אותו יום — הבסיס הוא השער היציג הקודם
+        bv, bd = b.get("prev"), b.get("prev_date")
+        if not isinstance(bv, (int, float)) or not bv:
+            return
+    else:
+        bd = b.get("date")
+    prev = last / (1 + d1 / 100)
+    if abs(prev / bv - 1) * 100 <= tol:
+        return
+    u["d1_pct"] = r(pct(last, bv))
+    u["d1_basis"] = f"מול השער היציג של בנק ישראל מ-{bd} ({bv}); שער הסגירה הקודם של יאהו ({r(prev, 3)}) לא תאם אותו"
 
 
 def plain(html):
