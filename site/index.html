@@ -2797,10 +2797,46 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
     if (window.LIVE_DATA && Date.now() - LIVE_AT < 25000) return window.LIVE_DATA;
     var list = (window.META && META.portfolio) || [];
     var d = await (await fetch('api/live?t=' + list.join(','), {cache: 'no-store'})).json();
+    fixLivePrev(d);
     window.LIVE_DATA = d; LIVE_AT = Date.now();
     applyAll(d); /* כל שאיבה מעדכנת את כל העמוד — אחרת טבלת "שוק חי" הקדימה את שאר העמוד בעד 30 שניות (02.12.2026) */
     return d;
   }
+  /* הסגירה הקודמת של יאהו בבקשה המרוכזת (chartPreviousClose) מפגרת לפעמים ביום מסחר: ב-18.12 וב-22.12 ת״א 35 ות״א 125 חושבו
+     מול הסגירה של יומיים קודם. הסגירות שנאספו (מדדים: spark עם date/prevDate; מניות ישראל: cd) מראות זאת: הסגירה הקודמת של יאהו
+     שווה לסגירה ישנה יותר שלנו, ולא לסגירת יום המסחר האחרון לפני תאריך הציטוט. רק אז — השינוי היומי מחושב מול הסגירה הנכונה.
+     (נתונים שנאספו לפני יותר מיום מסחר לא משנים דבר: הסגירה של יאהו לא תתאים לסגירה ישנה שלנו.) */
+  function dkey(s) { var p = String(s || '').split('.'); return p.length === 3 ? +p[2] * 10000 + +p[1] * 100 + +p[0] : 0; }
+  function fixPrev(q, closes) { /* closes: [[yyyymmdd, סגירה], ...] מהישנה לחדשה */
+    if (!q || !(q.t > 0) || !(q.last > 0) || !(q.prev > 0) || !closes || closes.length < 2) return q;
+    var dt = new Date(q.t * 1000), qd = dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate(), bi = -1;
+    closes.forEach(function (c, i) { if (c[0] && c[0] < qd && c[1] > 0) bi = i; });
+    if (bi < 1) return q;
+    var p = closes[bi][1];
+    if (Math.abs(q.prev / p - 1) <= 0.002) return q;
+    var stale = closes.slice(Math.max(0, bi - 3), bi).some(function (c) { return c[1] > 0 && Math.abs(q.prev / c[1] - 1) <= 0.0005; });
+    return stale ? Object.assign({}, q, {prev: p, chg: +((q.last / p - 1) * 100).toFixed(2)}) : q;
+  }
+  function fixLivePrev(d) {
+    try {
+      var IX = (window.IDX_DATA || {}).items || {}, IT = (window.IL_DATA || {}).tickers || {}, bySym = {};
+      Object.keys(IX).forEach(function (k) {
+        var x = IX[k], sp = x.spark || [], n = sp.length;
+        if (!x.symbol || n < 3 || !dkey(x.date) || !dkey(x.prevDate)) return;
+        /* תאריכים רק לשתי הסגירות האחרונות; הישנות מהן מסומנות בתאריך מוקדם יותר כדי שישמשו רק להשוואה */
+        bySym[x.symbol] = sp.slice(Math.max(0, n - 6), n - 2).map(function (v, i, a) { return [dkey(x.prevDate) - (a.length - i), v]; })
+          .concat([[dkey(x.prevDate), sp[n - 2]], [dkey(x.date), sp[n - 1]]]);
+      });
+      (d.indices || []).forEach(function (q, i) { if (bySym[q.s]) d.indices[i] = fixPrev(q, bySym[q.s]); });
+      Object.keys(d.extra || {}).forEach(function (k) { if (bySym[k]) d.extra[k] = fixPrev(d.extra[k], bySym[k]); });
+      Object.keys(d.il || {}).forEach(function (t) {
+        var x = IT[t], cd = (x && x.cd) || [], y = +String((x && x.pxDate) || '').split('.')[2] || new Date().getFullYear(), lm = cd.length ? +String(cd[cd.length - 1][0]).split('.')[1] : 0;
+        var cl = cd.slice(-6).map(function (r) { var dm = String(r[0]).split('.'); return [(+dm[1] > lm ? y - 1 : y) * 10000 + +dm[1] * 100 + +dm[0], r[4]]; });
+        d.il[t] = fixPrev(d.il[t], cl);
+      });
+    } catch (e) {}
+  }
+  window.LIVE_FIX = fixPrev;
   function applyAll(d) {
     try { var ch = applyStocks(d); paintBar(d); if (ch) { paintTape(); paintView(); } } catch (e) {}
     try { applyIL(d); } catch (e) {}

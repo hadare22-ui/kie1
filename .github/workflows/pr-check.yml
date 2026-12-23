@@ -112,6 +112,7 @@ jobs:
           python3 tests/js_syntax.py
           node tests/yahoo_test.mjs
           node tests/share_test.mjs
+          node tests/live_prev_test.js
       - name: 7. בדיקת רינדור — כל העמודים, מחשב ונייד, עם הנתונים הטריים
         run: |
           python3 scripts/make_manifest.py

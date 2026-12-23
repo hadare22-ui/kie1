@@ -523,10 +523,41 @@ def fix_trailing_signs(text):
     return _TRAIL.sub(rep, text)
 
 
+_WD = "ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת"
+_WD_BEFORE = re.compile(r"((?:[בוש]|מ)?יום\s+)(" + _WD + r")(\s*[,(]?\s*(?:ה-|ב-)?)(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?(?![\d.])")
+_WD_AFTER = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?(\s*\(\s*(?:יום\s+)?)(" + _WD + r")(?=\s*\))")
+
+
+def _weekday_of(d, m, y, today=None):
+    today = today or dt.date.today()
+    try:
+        if y:
+            return DAYS[dt.date(int(y), int(m), int(d)).weekday()]
+        # בלי שנה: השנה שבה התאריך הכי קרוב להיום (ב-1.1 התאריך 30.12 הוא של השנה הקודמת)
+        cands = [dt.date(today.year + k, int(m), int(d)) for k in (-1, 0, 1)]
+        return DAYS[min(cands, key=lambda x: abs((x - today).days)).weekday()]
+    except ValueError:
+        return None
+
+
+def fix_weekdays(text, today=None):
+    """יום בשבוע שלא מתאים לתאריך שלידו מתוקן לפי התאריך (התאריך בא מהעובדות, היום בשבוע — מהמודל).
+    22.12.2026: התדריך כתב "ביום שישי (21.12)" ו"ביום שני (22.12)" — 21.12 הוא יום שני ו-22.12 יום שלישי."""
+    def before(m):
+        wd = _weekday_of(m.group(4), m.group(5), m.group(6), today)
+        return m.group(0) if not wd or wd == m.group(2) else m.group(1) + wd + m.group(0)[len(m.group(1)) + len(m.group(2)):]
+
+    def after(m):
+        wd = _weekday_of(m.group(1), m.group(2), m.group(3), today)
+        return m.group(0) if not wd or wd == m.group(5) else m.group(0)[:m.start(5) - m.start(0)] + wd
+
+    return _WD_AFTER.sub(after, _WD_BEFORE.sub(before, text))
+
+
 def fix_signs_obj(o):
-    """מנרמל רקורסיבית כל מחרוזת באובייקט JSON לפני פרסום."""
+    """מנרמל רקורסיבית כל מחרוזת באובייקט JSON לפני פרסום (סימני שינוי, ויום בשבוע שלא מתאים לתאריך שלידו)."""
     if isinstance(o, str):
-        return fix_trailing_signs(o)
+        return fix_weekdays(fix_trailing_signs(o))
     if isinstance(o, list):
         return [fix_signs_obj(x) for x in o]
     if isinstance(o, dict):
