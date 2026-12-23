@@ -18,7 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.pop("FRED_API_KEY", None)  # הבדיקות בלי רשת מדמות את ה-CSV; בדיקת הממשק (FredApi) קובעת את המפתח בעצמה
 # תדירות המודל (config/ai_schedule.json) תלויה בשעה; הבדיקות הקיימות מניחות ריצת מודל. בדיקות התזמון מנקות את המשתנים בעצמן.
 os.environ.setdefault("AI_NEWS_ALWAYS", "1")
-os.environ["AI_SPEND_FILE"] = os.path.join(tempfile.mkdtemp(), "ai_spend.json")  # מד העלות לא נכתב למאגר בבדיקות
+os.environ["AI_SPEND_FILE"] = os.path.join(tempfile.mkdtemp(), "ai_spend.json")
+os.environ["FEEDPOOL_FILE"] = os.path.join(tempfile.mkdtemp(), "feedpool.json")  # מאגר הפידים לא נכתב למאגר בבדיקות  # מד העלות לא נכתב למאגר בבדיקות
 os.environ.setdefault("AI_RUN_SLOT", "morning")
 
 
@@ -600,7 +601,7 @@ class NewsVC(unittest.TestCase):
         seen = {}
         def fake_gnews(q, d, he):
             seen.setdefault("q", set()).add(q); return []
-        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")), mock.patch.dict(os.environ, {"USE_GOOGLE_NEWS": "1"}):  # שאילתות החירום
             self.assertEqual(self.cn.main(os.path.join(td, "hotnews_vc.json"), "--market", "vc"), 1)
         self.assertEqual(self.cn.MARKET, "vc")
         self.assertIn("venture capital", seen["q"])
@@ -652,7 +653,7 @@ class NewsIsrael(unittest.TestCase):
         seen = {}
         def fake_gnews(q, d, he):
             seen.setdefault("q", set()).add(q); return []
-        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(self.cn, "gnews", fake_gnews), mock.patch.object(self.cn, "get", side_effect=OSError("offline")), mock.patch.dict(os.environ, {"USE_GOOGLE_NEWS": "1"}):  # שאילתות החירום
             out = os.path.join(td, "hotnews_il.json")
             self.assertEqual(self.cn.main(out, "--market", "il"), 1)  # בלי חדשות — כשל, אבל השאילתות הן של ישראל
         self.assertEqual(self.cn.MARKET, "il")
@@ -4393,3 +4394,22 @@ def test_news_deep_respects_robots():
     get = lambda u: rules[u.rsplit("/robots.txt", 1)[0]]  # noqa: E731
     assert nd.robots_ok("https://a.example/news/x", get) and not nd.robots_ok("https://a.example/private/x", get)
     assert not nd.robots_ok("https://b.example/news/x", get)
+
+
+def test_feedpool_search_and_refresh(tmp_path, monkeypatch):
+    """23.12: החדשות מהאתרים עצמם — מאגר מצטבר מהפידים, וחיפוש במקום Google News (אותו מבנה תוצאה)."""
+    monkeypatch.setenv("FEEDPOOL_FILE", str(tmp_path / "pool.json"))
+    monkeypatch.delenv("USE_GOOGLE_NEWS", raising=False)
+    fp = load_module("feedpool")
+    rss = lambda items: "<rss><channel>" + "".join(f"<item><title>{t}</title><link>{l}</link><pubDate>{d}</pubDate><description>{x}</description></item>" for t, l, d, x in items) + "</channel></rss>"  # noqa: E731
+    now = dt.datetime(2026, 12, 23, 12, tzinfo=dt.timezone(dt.timedelta(hours=2)))
+    feed = rss([("Nvidia shares fall after export bill", "https://www.cnbc.com/2026/12/23/nvda.html", "Wed, 23 Dec 2026 08:00:00 GMT", "chips"),
+                ("בנק לאומי מדווח על רווח שיא", "https://www.globes.co.il/news/article.aspx?did=1", "Wed, 23 Dec 2026 07:00:00 GMT", "")])
+    monkeypatch.setattr(fp, "feeds", lambda: [("us", "CNBC", "https://x/feed", {})])
+    fp._MEM["items"] = None
+    fp.refresh(fetch=lambda u: feed, now=now)
+    assert [x["link"] for x in fp.search('"Nvidia" OR "Microsoft"', 3, now=now)] == ["https://www.cnbc.com/2026/12/23/nvda.html"]
+    assert [x["title"] for x in fp.search("בנק לאומי", 3, he=True, now=now)] == ["בנק לאומי מדווח על רווח שיא"]
+    assert fp.search("Tesla", 3, now=now) == []
+    # המאגר נשמר ומצטבר
+    assert json.loads((tmp_path / "pool.json").read_text())["items"]

@@ -143,10 +143,15 @@ def boi_items(market, name, agency, fetch_fn):
 
 
 def news_items(q, market, he, fetch_fn):
-    loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
-    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
+    import feedpool  # 23.12 (המשתמש): מהאתרים עצמם — Google News אוסר על תוכנות (robots.txt)
+    if feedpool.use_google() or fetch_fn is not fetch:  # בדיקות מעבירות fetch_fn מדומה — נשאר המסלול הקיים
+        loc = "hl=he&gl=IL&ceid=IL:he" if he else "hl=en-US&gl=US&ceid=US:en"
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:14d") + "&" + loc
+        got = cn.parse(fetch_fn(url), "")
+    else:
+        got = feedpool.search(q, 14, he=he)
     out = []
-    for it in cn.parse(fetch_fn(url), ""):
+    for it in got:
         if not cn.allowed(it["src"], it.get("link", "")):
             continue
         op = is_opinion(it["title"], it["link"], it["src"])
