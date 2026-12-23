@@ -4413,3 +4413,42 @@ def test_feedpool_search_and_refresh(tmp_path, monkeypatch):
     assert fp.search("Tesla", 3, now=now) == []
     # המאגר נשמר ומצטבר
     assert json.loads((tmp_path / "pool.json").read_text())["items"]
+
+
+class CompanyData2(unittest.TestCase):
+    """עמוד החברה (23.12): שורט, מוסדיים, תגובה לדוחות והיסטוריית צפי הרווח — מיאהו פייננס, בלי מודל."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.cr = load_module("collect_research")
+
+    def test_short_block(self):
+        b = self.cr.short_block({"sharesShort": 30_000_000, "sharesShortPriorMonth": 25_000_000, "shortRatio": 2.84, "shortPercentOfFloat": 0.0131, "dateShortInterest": 1765756800})
+        self.assertEqual((b["sh"], b["prior"], b["days"], b["pf"], b["date"]), (30000000, 25000000, 2.8, 1.3, "15.12.2025"))
+        self.assertIsNone(self.cr.short_block({}))
+
+    def test_reactions_use_report_timing(self):
+        import pandas as pd
+        tz = "America/New_York"
+        hist = pd.DataFrame({"Close": [100.0, 110.0, 99.0, 100.0, 90.0]},
+                            index=pd.to_datetime(["2026-11-16", "2026-11-17", "2026-11-18", "2026-08-25", "2026-08-26"]).tz_localize(tz)).sort_index()
+        ed = pd.DataFrame({"Reported EPS": [float("nan"), 2.68, 2.22, 1.0], "Surprise(%)": [float("nan"), 8.28, 6.16, 1.0]},
+                          index=pd.to_datetime(["2027-02-24 16:00", "2026-11-17 16:00", "2026-08-26 07:00", "2026-05-01 00:00"]).tz_localize(tz))
+        rx = self.cr.reactions(ed, hist)
+        # אחרי הסגירה 17.11: 110 → 99 ; לפני הפתיחה 26.08: 100 → 90 ; בלי שעה — לא מחושב
+        self.assertEqual(rx, [["17.11.2026", -10.0, "amc", 8.3], ["26.08.2026", -10.0, "bmo", 6.2]])
+
+    def test_inst_block(self):
+        import pandas as pd
+        df = pd.DataFrame([{"Date Reported": pd.Timestamp("2026-09-30"), "Holder": "Vanguard Group Inc", "pctHeld": 0.0912, "Shares": 2_200_000_000, "Value": 1, "pctChange": 0.0123}])
+        self.assertEqual(self.cr.inst_block(df), [["Vanguard Group Inc", 9.12, 2200000000, 1.2, "30.09.2026"]])
+
+    def test_est_history_appends_one_point_per_day(self):
+        import tempfile
+        p = pathlib.Path(tempfile.mkdtemp()) / "est_hist.json"
+        p.write_text(json.dumps({"NVDA": [["2026-12-20", 9.6, 16.5]], "OLD": [["2026-01-01", 1, 2]]}))
+        res = {"NVDA": {"est": {"eps_y0": {"cur": 9.65}, "eps_y1": {"cur": 16.62}}}}
+        self.cr.est_history(res, p, "2026-12-23")
+        h = self.cr.est_history({"NVDA": {"est": {"eps_y0": {"cur": 9.7}, "eps_y1": {"cur": 16.7}}}}, p, "2026-12-23")
+        self.assertEqual(h["NVDA"], [["2026-12-20", 9.6, 16.5], ["2026-12-23", 9.7, 16.7]])
+        self.assertIn("OLD", h)  # לא נמחק
