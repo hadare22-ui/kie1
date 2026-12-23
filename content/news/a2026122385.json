@@ -1,0 +1,19 @@
+{
+ "cat": "רכב אוטונומי",
+ "d": "23.12.2026",
+ "eff": {
+  "TSLA": "-"
+ },
+ "impact": "טסלה בתיק — עיכוב בהשקת מוניות האוטונומיות עלול לדחות את התזה על רובוטקסי ולהשפיע על הערכת השווי.",
+ "k": 2026122385,
+ "macro": "רגולציית רכבים אוטונומיים וחשיפה לאירועי בטיחות נותרות גורם סיכון מרכזי לסקטור.",
+ "src": "Yahoo Finance",
+ "sum": "טסלה השעתה את פעילות ה-Cybercab בשני פרברים בטקסס לאחר תאונה, ואין מועד מוגדר לחידוש. מניית טסלה נסחרה ב-392.16 דולר וזזה בכ-0.16% ביום האחרון.",
+ "t": [
+  "TSLA"
+ ],
+ "title": "טסלה עצרה את פעילות ה-Cybercab בשני פרברים בטקסס לאחר תאונה",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/musk-calls-cybercab-something-special-tesla-halted-it-in-two-texas-suburbs-after-a-crash-bulls-need-a-restart-date?ref=yahoofinance&tlnk=yf-261223-hgv6992h&.tsrc=rss",
+ "auto": true
+}
