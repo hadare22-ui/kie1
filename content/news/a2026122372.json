@@ -1,0 +1,19 @@
+{
+ "cat": "צרכנות",
+ "d": "23.12.2026",
+ "eff": {
+  "AAPL": "+"
+ },
+ "impact": "אפל בתיק נהנית מביצועי מכירות חזקים, בעוד מניות אחרות בתיק אינן מושפעות ישירות.",
+ "k": 2026122372,
+ "macro": "ביקוש צרכני חזק למוצרי פרימיום תומך במגזר הצרכני הטכנולוגי בתקופת החגים.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח על מכירות אפל מציין שהאייפון, ההלבשה הטכנולוגית ומחשבי ה-Mac עלו על הציפיות לקראת מחזור השקות גדול. מניית אפל נסחרה ב-341.54 דולר.",
+ "t": [
+  "AAPL"
+ ],
+ "title": "מכירות האייפון, ההלבשה הטכנולוגית וה-Mac של אפל עלו על הציפיות",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOS1J2REE2NTczbE5oclNFVzZaMnJSVGJzY2ZaWk00TDE1aDdBUGhTQ3gwMUExRnh0a3V0NWMzZzVEakwtMkdQQVRZa21odjZray01MTY3T1N3RXNoaThTR21mQUxfQk5DcE9TeW9EZzBFcFpnSUlLaVk4SEY1VTQwQ1lCWlVBbzlNQnNsX1phLXFSRDZjUTFKT091QXU?oc=5",
+ "auto": true
+}
