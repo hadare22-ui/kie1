@@ -4530,3 +4530,72 @@ class SessionNarration(unittest.TestCase):
         kept = [{"title": "Nvidia falls after export bill", "link": "a"}, {"title": "Micron raises guidance", "link": "b"}]
         fresh = [{"title": "Nvidia falls after export bill!", "link": "c"}, {"title": "Oracle wins contract", "link": "d"}]
         self.assertEqual([i["link"] for i in cn.merge_day(fresh, kept, 10)], ["c", "d", "b"])
+
+
+class EventsAuto(unittest.TestCase):
+    """עדכון אוטומטי של אירועים קריטיים (23.12): פרק בעמוד ישראל, ציר אירועים של חברה, תחזיות — רק אחרי בדיקה."""
+
+    def setUp(self):
+        import tempfile, shutil
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        for p in ("content/site/ilmarket.json", "content/il/TEVA.json", "content/il-stocks/TEVA.json", "content/site/outlook.json",
+                  "config/israel.json", "content/site/meta.json", "content/stocks/NVDA.json", "content/companies/NVDA.json"):
+            (self.tmp / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / p, self.tmp / p)
+        (self.tmp / "data").mkdir()
+        self.day = "23.12.2026"
+        il = {"days": [{"date": self.day, "items": [
+            {"title": "Eisenkot sworn in as prime minister", "title_he": "איזנקוט הושבע לראש הממשלה", "what": "גדי איזנקוט הושבע ב-10.12 לראש הממשלה ה-15.",
+             "why": "שינוי שלטוני.", "level": "עיקרי", "tickers": [], "link": "https://www.timesofisrael.com/x", "src": "Times of Israel"},
+            {"title": "Teva workers halt production", "title_he": "עובדי טבע עצרו את הייצור", "what": "עובדי טבע בכפר סבא עצרו את ייצור האקמול בגלל סגירת מעבדות ופיטורי 150 עובדים.",
+             "why": "סיכון תפעולי.", "level": "עיקרי", "tickers": [{"t": "TEVA", "how": "ישירות"}], "link": "https://www.walla.co.il/t", "src": "וואלה"}]}]}
+        (self.tmp / "data/hotnews_il.json").write_text(json.dumps(il, ensure_ascii=False))
+        (self.tmp / "data/hotnews.json").write_text(json.dumps({"days": []}))
+        (self.tmp / "data/israel.json").write_text(json.dumps({"tickers": {"TEVA": {"cd": [["22.12", 1, 1, 1, 100.0, 1], ["23.12", 1, 1, 1, 101.0, 1]]}}}))
+        self.ev = load_module("events")
+        self.ev.ROOT = self.tmp
+        import datetime as _dt
+        self.now = _dt.datetime(2026, 12, 23, 20, 0, tzinfo=self.ev.TZ)
+
+    def _ask(self, answers):
+        ab = load_module("auto_brief")
+        it = iter(answers)
+        def fake(payload, key):
+            a = next(it)
+            return {"content": [{"type": "text", "text": json.dumps(a, ensure_ascii=False)}]}
+        return mock.patch.dict(sys.modules, {"auto_brief": ab}), mock.patch.object(ab, "ask", side_effect=fake)
+
+    def test_detect_and_update(self):
+        geo = json.loads((self.tmp / "content/site/ilmarket.json").read_text())
+        old = next(c for c in geo["chapters"] if c["id"] == "geo")["html"]
+        new_geo = old.replace("<p>", "<p>גדי איזנקוט הושבע ב-10.12 לראש הממשלה ה-15 (Times of Israel, 23.12.2026). ", 1)
+        teva = {"tl": [{"date": self.day, "text": "עובדי טבע בכפר סבא עצרו את ייצור האקמול בגלל סגירת מעבדות ופיטורי 150 עובדים", "cat": "strategy"}],
+                "para": "<p>עובדי טבע בכפר סבא עצרו את ייצור האקמול בגלל סגירת מעבדות ופיטורי 150 עובדים (וואלה, 23.12.2026).</p>", "review": False}
+        p1, p2 = self._ask([{"changed": True, "html": new_geo, "why": "ממשלה חדשה"}, teva])
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), p1, p2:
+            log = self.ev.run(self.now)
+        geo2 = json.loads((self.tmp / "content/site/ilmarket.json").read_text())
+        self.assertIn("איזנקוט הושבע", next(c for c in geo2["chapters"] if c["id"] == "geo")["html"])
+        tl = json.loads((self.tmp / "content/il-stocks/TEVA.json").read_text())["tl"][0]
+        self.assertEqual((tl[0], tl[2], tl[3]), ("23.12.26", 1.0, "strategy"))
+        self.assertTrue(json.loads((self.tmp / "content/il/TEVA.json").read_text())["s_market"].startswith('<p data-auto="events">'))
+        st = json.loads((self.tmp / "data/events.json").read_text())
+        self.assertEqual(len(st["done"]), 2)
+        # ריצה שנייה — אותן ידיעות לא מטופלות שוב (בלי קריאות מודל)
+        p1, p2 = self._ask([])
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), p1, p2:
+            self.assertEqual(self.ev.run(self.now)["events"], 0)
+
+    def test_invented_number_never_written_and_retried_later(self):
+        bad = {"changed": True, "html": "<p>הריבית ירדה ל-2.75% (בנק ישראל).</p>"}
+        p1, p2 = self._ask([bad, bad, bad, {"tl": []}])
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), p1, p2:
+            self.ev.run(self.now)
+        geo = json.loads((self.tmp / "content/site/ilmarket.json").read_text())
+        self.assertNotIn("2.75%", json.dumps(geo, ensure_ascii=False))
+
+    def test_no_key_leaves_events_pending(self):
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
+            self.ev.run(self.now)
+        self.assertEqual(json.loads((self.tmp / "data/events.json").read_text())["done"], {})
