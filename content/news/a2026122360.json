@@ -1,23 +1,21 @@
 {
- "cat": "תשתיות",
+ "cat": "אנרגיה",
  "d": "23.12.2026",
  "eff": {
-  "VRT": "+",
-  "CEG": "+",
-  "BE": "+"
+  "BE": "-",
+  "VRT": "-"
  },
- "impact": "ורטיב, שמספקת תשתיות לחוות נתונים, עשויה להרוויח מהביקוש להקמת מרכזי נתונים חדשים; זינוק בצורכי חשמל משפיע גם על בלום אנרג׳י וקונסטלציה אנרג׳י.",
+ "impact": "בלום אנרג׳י וורטיב נפגעו ישירות מהירידה במניות תשתיות ה-AI; הן תלויות בביקוש למרכזי נתונים שמורכבים משבבים ומחשוב מתקדם.",
  "k": 2026122360,
- "macro": "הביקוש לתשתיות חשמל ומחשוב ל-AI נמשך, וקובע מחדש את סדר העדיפויות בכלכלה האמריקאית.",
- "src": "Yahoo Finance",
- "sum": "לפי דיווח Yahoo Finance, הנשיא טראמפ הציג שלוש מדינות כמרכזי נתונים לבינה מלאכותית וקרא לחברות ליצור קשר. הידיעה מתמקדת בהקמת תשתיות מחשוב בהיקף גדול.",
+ "macro": "הקשר הדוק בין בקרות ייצוא שבבים לבין ביקוש לתשתיות חשמל וקירור למרכזי נתונים מעלה את הרגישות של מגזר התשתיות לרגולציה.",
+ "src": "TIKR.com",
+ "sum": "מניית Bloom Energy ירדה ב-3% ומניית Vertiv ב-7% (נתוני 22.12), לאחר שההגבלות החדשות על ייצוא שבבים הובילו לירידה במניות תשתיות ה-AI.",
  "t": [
-  "VRT",
-  "CEG",
-  "BE"
+  "BE",
+  "VRT"
  ],
- "title": "טראמפ מציג שלוש מדינות כמרכזי נתונים, מדבר על תנועת עסקים",
- "tone": "pos",
- "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlg0M0NQNG52eFpIMWhJMXk5VHE4bTU5X3p1R0VXLXZidmtZUW0zbDdQdHdrTmFrby1LZmJLVzJ4MVdYOF9YZk1Wb2NTeXlZT0pUNEhaYkRQSkRxekh1NU96R1NMWXctWUwyUHpmT2tUdlA5WWhkRVFJcWR4YXhmRHpNVjcwX3RYVGxkazlhZVFuUDdsWUJZRnFNd0M?oc=5",
+ "title": "Bloom Energy צונחת ב-3% ו-Vertiv יורדת ב-7% בעקבות הגבלות ייצוא השבבים",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/bloom-energy-falls-3-vertiv-down-7-as-chip-export-curbs-hit-ai-infrastructure-stocks?ref=yahoofinance&tlnk=yf-261222-wg9529g4&.tsrc=rss",
  "auto": true
 }

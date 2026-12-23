@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T14:08+02:00",
+  "generated": "2026-12-23T14:15+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3109,
+    "input_tokens": 3180,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4000,
+    "output_tokens": 4125,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2940,
+    "input_tokens": 2977,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3857,
+    "output_tokens": 4177,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2817,
+    "input_tokens": 2835,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3875,
+    "output_tokens": 4033,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1575,
+    "input_tokens": 2114,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2087,
+    "output_tokens": 2930,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,14 +68,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 647,
+    "input_tokens": 522,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 393,
+    "output_tokens": 213,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,14 +84,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24599,
+    "input_tokens": 25271,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2612,
+    "output_tokens": 2716,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -102,36 +102,36 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 489,
-  "items": 430,
+  "items_collected": 495,
+  "items": 433,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 3,
-   "MZTF": 3,
-   "FIBI": 2,
+   "DSCT": 2,
+   "MZTF": 0,
+   "FIBI": 0,
    "HARL": 6,
-   "PHOE": 1,
+   "PHOE": 0,
    "CLIS": 2,
    "MGDL": 4,
    "TASE": 0,
    "ESLT": 6,
-   "NICE": 2,
+   "NICE": 0,
    "TEVA": 0,
    "ICL": 3,
    "AZRG": 1,
    "NWMD": 3
   },
   "links": {
-   "checked": 2,
+   "checked": 3,
    "dead": 0,
-   "replaced": 3,
+   "replaced": 4,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -145,13 +145,15 @@
     "MU": "-",
     "SKHY": "-",
     "QCOM": "-",
-    "MRVL": "-"
+    "MRVL": "-",
+    "AMD": "-",
+    "INTC": "±"
    },
-   "impact": "מניות השבבים בתיק, בהן אנבידיה, ברודקום, TSM, מיקרון, SK Hynix, קוואלקום ומרוול, עלולות להיפגע מאי-ודאות בשרשרת האספקה ומסיכון לתגובות נגדיות מסין.",
+   "impact": "מניות השבבים בתיק, ובראשן אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix, קוואלקום, מרוול, AMD ואינטל, חשופות להסלמה בסחר הטכנולוגי ולשרשרת האספקה של יסודות נדירים.",
    "k": 2026122358,
-   "macro": "המתיחות בין ארה״ב לסין על טכנולוגיה ומשאבים קריטיים מתעצמת, ומעלה את סיכוני הגיאופוליטיקה במגזר הסמיקונדקטורים.",
+   "macro": "המתיחות בין ארה״ב לסין על שבבי AI ממשיכה להתפשט משליטה בשבבים עצמם אל חומרי הגלם והספקים שמאחוריהם.",
    "src": "Reuters",
-   "sum": "לפי מקורות שפורסמו ב-Reuters, סין שוקלת להרחיב את הגבלות הייצוא על מתכות נדירות כתגובה לחוק השבבים האמריקאי החדש. הידיעה מציינת מאבק הדדי שמשפיע על שרשרת האספקה של שבבים.",
+   "sum": "לפי מקורות שמסרו לרויטרס, סין שוקלת להרחיב את הגבלות הייצוא שלה על יסודות הארץ הנדירה, כתגובה לחוק השבבים האמריקאי. בהמשך לכך נרשמה ירידה במניות השבבים בתיק.",
    "t": [
     "NVDA",
     "AVGO",
@@ -159,9 +161,11 @@
     "MU",
     "SKHY",
     "QCOM",
-    "MRVL"
+    "MRVL",
+    "AMD",
+    "INTC"
    ],
-   "title": "סין שוקלת הגבלות ייצוא נרחבות יותר על מתכות נדירות במאבק מול חוק השבבים האמריקאי",
+   "title": "סין שוקלת הגבלות ייצוא רחבות יותר על יסודות הארץ הנדירה במאבק על חוק השבבים האמריקאי",
    "tone": "warn",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
    "auto": true
@@ -170,13 +174,82 @@
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "AMD": "±",
+    "INTC": "±"
+   },
+   "impact": "אנבידיה, ברודקום, TSMC ומיקרון עשויות להיות מושפעות מכל שינוי בחוקי הייצוא לסין; אינטל ו-AMD עשויות להיות רגישות לאותם תרחישים.",
+   "k": 2026122359,
+   "macro": "הוויכוח הפוליטי על בקרות ייצוא השבבים מוסיף אי-ודאות רגולטורית למגזר השבבים, בזמן שהשוק מתמחר את הסיכון.",
+   "src": "Axios",
+   "sum": "הנשיא טראמפ הזהיר שהגבלות על שבבים לסין עלולות להוביל למלחמה כלכלית, ורמז שהוא עשוי להטיל וטו על הצעת החוק. ההודעה מגיעה על רקע ירידות במניות השבבים בתיק.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "AMD",
+    "INTC"
+   ],
+   "title": "טראמפ מזהיר שהגבלות שבבים לסין עלולות להוביל למלחמה כלכלית ורומז על וטו",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9PSVJuV29fdDBmRUNuZ2syU2xYb1c5ODV3ZS1wT1JfOTdhYVh6dHpQV3RuZXM0ZWNhUGxTX0dtMEUzZTU4akRoYlpTbkM2NTRLM2laN09sY0ZvT2pub1Ayc204cm5LZw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "23.12.2026",
+   "eff": {
+    "BE": "-",
+    "VRT": "-"
+   },
+   "impact": "בלום אנרג׳י וורטיב נפגעו ישירות מהירידה במניות תשתיות ה-AI; הן תלויות בביקוש למרכזי נתונים שמורכבים משבבים ומחשוב מתקדם.",
+   "k": 2026122360,
+   "macro": "הקשר הדוק בין בקרות ייצוא שבבים לבין ביקוש לתשתיות חשמל וקירור למרכזי נתונים מעלה את הרגישות של מגזר התשתיות לרגולציה.",
+   "src": "TIKR.com",
+   "sum": "מניית Bloom Energy ירדה ב-3% ומניית Vertiv ב-7% (נתוני 22.12), לאחר שההגבלות החדשות על ייצוא שבבים הובילו לירידה במניות תשתיות ה-AI.",
+   "t": [
+    "BE",
+    "VRT"
+   ],
+   "title": "Bloom Energy צונחת ב-3% ו-Vertiv יורדת ב-7% בעקבות הגבלות ייצוא השבבים",
+   "tone": "neg",
+   "url": "https://www.tikr.com/blog/bloom-energy-falls-3-vertiv-down-7-as-chip-export-curbs-hit-ai-infrastructure-stocks?ref=yahoofinance&tlnk=yf-261222-wg9529g4&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "23.12.2026",
+   "eff": {
+    "AVGO": "±"
+   },
+   "impact": "ברודקום היא אחת מהמניות הגדולות בתיק; השווי והמנוע שלה קשורים לביקוש לשבבי AI ולתשתיות רשתות.",
+   "k": 2026122361,
+   "macro": "ריכוז השווי בחברות הטכנולוגיה הגדולות ממשיך להיות מוקד לדיון בשוק ההון.",
+   "src": "Yahoo Finance",
+   "sum": "ברודקום מופיעה ברשימת 10 החברות בעלות השווי הגבוה בעולם, בדיון על מקור השווי שלה. מניית החברה ירדה ב-2.71% ביום המסחר האחרון (22.12).",
+   "t": [
+    "AVGO"
+   ],
+   "title": "מדוע ברודקום (AVGO) נמנית בין 10 החברות בעלות השווי הגבוה ביותר בעולם?",
+   "tone": "acc",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDlVQnpsd2NMbmFfUTVESnlheW14b09ERTBXVTdlYVdVVHJrQzBQNjU0SGNhRDU5MEhqNklaV2tGdFJMeWRVZy1JSks1dV9VQlJxT0pHZllPZVNtVGM0Z1dPS0xDMTB2M1hET3pPUUR5SmlUM1gxSGhtc24zUDI3WWctbHp3QXB5U0EwZW5KcmZKVm9XaHZz?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "23.12.2026",
+   "eff": {
     "NVDA": "±"
    },
-   "impact": "אנבידיה נמצאת במרכז הסיפור; השקעות מעגליות של ספק בלקוחות עשויות להשפיע על איכות ההכנסות שלה ועל תפיסת הביקוש.",
-   "k": 2026122359,
-   "macro": "שאלת ההחזר על השקעות הבינה המלאכותית במגזר הטכנולוגי ממשיכה להעסיק את השוק.",
+   "impact": "אנבידיה עצמה נמצאת במרכז הכתבה; מהלכים מסוג זה משפיעים על תפיסת איכות הביקוש לשבבי AI גם בקרב ספקים ולקוחות אחרים בתיק.",
+   "k": 2026122362,
+   "macro": "השאלה אם ההשקעות בתשתיות AI מבוססות על ביקוש אמיתי הופכת למוקד דיון בשוק.",
    "src": "ביזפורטל",
-   "sum": "ביזפורטל בוחן את ההשקעות של אנבידיה בחברות שרוכשות ממנה שבבים בהיקף של כ-70 מיליארד דולר. הכותרת מעלה שאלה לגבי מבנה העסקאות והמימון מחדש של הלקוחות.",
+   "sum": "אנבידיה הזרימה כ-70 מיליארד דולר לחברות שרוכשות ממנה שבבים, מהלך שמעורר שאלות לגבי מקור הביקוש. מניית אנבידיה ירדה ב-4.60% ביום המסחר האחרון (22.12).",
    "t": [
     "NVDA"
    ],
@@ -186,64 +259,24 @@
    "auto": true
   },
   {
-   "cat": "תשתיות",
-   "d": "23.12.2026",
-   "eff": {
-    "VRT": "+",
-    "CEG": "+",
-    "BE": "+"
-   },
-   "impact": "ורטיב, שמספקת תשתיות לחוות נתונים, עשויה להרוויח מהביקוש להקמת מרכזי נתונים חדשים; זינוק בצורכי חשמל משפיע גם על בלום אנרג׳י וקונסטלציה אנרג׳י.",
-   "k": 2026122360,
-   "macro": "הביקוש לתשתיות חשמל ומחשוב ל-AI נמשך, וקובע מחדש את סדר העדיפויות בכלכלה האמריקאית.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח Yahoo Finance, הנשיא טראמפ הציג שלוש מדינות כמרכזי נתונים לבינה מלאכותית וקרא לחברות ליצור קשר. הידיעה מתמקדת בהקמת תשתיות מחשוב בהיקף גדול.",
-   "t": [
-    "VRT",
-    "CEG",
-    "BE"
-   ],
-   "title": "טראמפ מציג שלוש מדינות כמרכזי נתונים, מדבר על תנועת עסקים",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlg0M0NQNG52eFpIMWhJMXk5VHE4bTU5X3p1R0VXLXZidmtZUW0zbDdQdHdrTmFrby1LZmJLVzJ4MVdYOF9YZk1Wb2NTeXlZT0pUNEhaYkRQSkRxekh1NU96R1NMWXctWUwyUHpmT2tUdlA5WWhkRVFJcWR4YXhmRHpNVjcwX3RYVGxkazlhZVFuUDdsWUJZRnFNd0M?oc=5",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "AVGO": "+"
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-",
+    "AMD": "-",
+    "INTC": "±"
    },
-   "impact": "ברודקום נשענת על ביקוש לשבבי AI מותאמים אישית; הירידה היומית מעידה על רגישות לשינויים במגזר השבבים כולו.",
-   "k": 2026122361,
-   "macro": "מניות הענק של עולם הטכנולוגיה נשארות במרכז תשומת הלב, כשהשוק מתמודד עם תנודתיות בגלל הגבלות ייצוא.",
-   "src": "Yahoo Finance",
-   "sum": "Yahoo Finance בוחן את מעמדה של ברודקום כאחת מ-10 החברות בעלות השווי הגבוה בעולם. ברודקום נסחרה ב-388.94 דולר לאחר ירידה של 2.71% ביום 22.12.",
-   "t": [
-    "AVGO"
-   ],
-   "title": "מדוע ברודקום נמנית בין 10 החברות בעלות השווי הגבוה ביותר בעולם?",
-   "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDlVQnpsd2NMbmFfUTVESnlheW14b09ERTBXVTdlYVdVVHJrQzBQNjU0SGNhRDU5MEhqNklaV2tGdFJMeWRVZy1JSks1dV9VQlJxT0pHZllPZVNtVGM0Z1dPS0xDMTB2M1hET3pPUUR5SmlUM1gxSGhtc24zUDI3WWctbHp3QXB5U0EwZW5KcmZKVm9XaHZz?oc=5",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "23.12.2026",
-   "eff": {
-    "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±"
-   },
-   "impact": "אנבידיה, ברודקום, TSM, מיקרון ומרוול עשויות להיות רגישות להחלטה, שתקבע את היקף ההגבלות על מכירות לסין.",
-   "k": 2026122362,
-   "macro": "הרגולציה על טכנולוגיה מתקדמת נשארת בליבת המתח בין וושינגטון לבייג׳ינג.",
-   "src": "Yahoo Finance",
-   "sum": "Yahoo Finance מדווח כי הנשיא טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים שאושר בקונגרס. ההחלטה הסופית על הגבלות הייצוא עדיין פתוחה.",
+   "impact": "ספקי ויצרני השבבים בתיק, ובהם TSMC, SK Hynix ו-ASML, עשויים להיפגע משינויים בכללי הייצוא הרב-לאומיים.",
+   "k": 2026122363,
+   "macro": "הרגולציה על ייצוא שבבי AI הופכת לגורם מרכזי בתמחור מגזר השבבים העולמי.",
+   "src": "Reuters",
+   "sum": "לפי רויטרס, חוק השבבים האמריקאי החדש עלול להרחיב את הנזק מהמלחמה הטכנולוגית גם לספקים ולבעלות ברית של ארה״ב. מניות השבבים בתיק ירדו ביום המסחר האחרון.",
    "t": [
     "NVDA",
     "AVGO",
@@ -251,11 +284,13 @@
     "MU",
     "SKHY",
     "QCOM",
-    "MRVL"
+    "MRVL",
+    "AMD",
+    "INTC"
    ],
-   "title": "טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים",
+   "title": "חוק שבבים אמריקאי חדש מאיים להרחיב את כאב המלחמה הטכנולוגית לספקים ולבעלות ברית",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMF9WcmZSZkQySklDY1dnUVBuUWVuVGZ2NmExSFVLWkMtVU5JeURiRU1UeW5YUElpVzh1dkRpZzJ2Y3EyYnZlUU0yYTZfODNrZUxvbTYzQnNjbWNGWkwtWXdQWFFLZXhHTEw4X1M5X005RC13TVFCOTBsdm5JQmV6YzRoUEJjOVJGNERxZ3I0dWQxVms0YlU4ZHFDbFJOQVA0ZjlHaDE2b2trTl9CRmYwMA?oc=5",
    "auto": true
   }
  ]

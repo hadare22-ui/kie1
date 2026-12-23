@@ -1,31 +1,19 @@
 {
- "cat": "רגולציה",
+ "cat": "שבבים",
  "d": "23.12.2026",
  "eff": {
-  "NVDA": "±",
-  "AVGO": "±",
-  "TSM": "±",
-  "MU": "±",
-  "SKHY": "±",
-  "QCOM": "±",
-  "MRVL": "±"
+  "NVDA": "±"
  },
- "impact": "אנבידיה, ברודקום, TSM, מיקרון ומרוול עשויות להיות רגישות להחלטה, שתקבע את היקף ההגבלות על מכירות לסין.",
+ "impact": "אנבידיה עצמה נמצאת במרכז הכתבה; מהלכים מסוג זה משפיעים על תפיסת איכות הביקוש לשבבי AI גם בקרב ספקים ולקוחות אחרים בתיק.",
  "k": 2026122362,
- "macro": "הרגולציה על טכנולוגיה מתקדמת נשארת בליבת המתח בין וושינגטון לבייג׳ינג.",
- "src": "Yahoo Finance",
- "sum": "Yahoo Finance מדווח כי הנשיא טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים שאושר בקונגרס. ההחלטה הסופית על הגבלות הייצוא עדיין פתוחה.",
+ "macro": "השאלה אם ההשקעות בתשתיות AI מבוססות על ביקוש אמיתי הופכת למוקד דיון בשוק.",
+ "src": "ביזפורטל",
+ "sum": "אנבידיה הזרימה כ-70 מיליארד דולר לחברות שרוכשות ממנה שבבים, מהלך שמעורר שאלות לגבי מקור הביקוש. מניית אנבידיה ירדה ב-4.60% ביום המסחר האחרון (22.12).",
  "t": [
-  "NVDA",
-  "AVGO",
-  "TSM",
-  "MU",
-  "SKHY",
-  "QCOM",
-  "MRVL"
+  "NVDA"
  ],
- "title": "טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים",
+ "title": "מדוע אנבידיה הזרימה 70 מיליארד דולר לחברות הקונות ממנה שבבים?",
  "tone": "warn",
- "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
+ "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0yaVE0VmJRaXItVllOUFc4czFvcU1YSE52T2o5NTZCOGZyOWEySnZaRmtoM29penNiaGY0b3RkLVJFWXprc2JRMHZSSzBOTUh6OGcyY0VndDRQd3JRc29wQzZBcXBULUJtR3J5Yg?oc=5",
  "auto": true
 }
