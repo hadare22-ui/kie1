@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T15:22+02:00",
+  "generated": "2026-12-23T18:46+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1084,
+    "input_tokens": 3376,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1127,
+    "output_tokens": 4157,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 16333,
+    "input_tokens": 2996,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2383,
+    "output_tokens": 3824,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1935,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2217,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 632,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 402,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 18367,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2607,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,13 +85,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
-   "main item duplicate: S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד ומזהירה מהורד",
-   "main item duplicate: מניית אנתרופיק ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100"
+   "main item duplicate: סמסונג צופה שביקוש זיכרון ה-KV Cache של AI יעלה על ההיצע עד ",
+   "main item duplicate: מניית Anthropic ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100"
   ],
   "rejected": 0,
-  "items_collected": 271,
-  "items": 270,
+  "items_collected": 283,
+  "items": 283,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -60,13 +107,13 @@
    "NICE": 0,
    "TEVA": 0,
    "ICL": 0,
-   "AZRG": 0,
+   "AZRG": 2,
    "NWMD": 0
   },
   "links": {
-   "checked": 5,
+   "checked": 23,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 1,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
@@ -76,53 +123,47 @@
  },
  "main": [
   {
+   "cat": "אנרגיה",
+   "d": "23.12.2026",
+   "eff": {
+    "BE": "-",
+    "VRT": "-"
+   },
+   "impact": "מניות Bloom Energy ו-Vertiv (BE, VRT) נפגעו מהירידה במניות תשתיות ה-AI ומהחשש מהאטה בפריסת מרכזי הנתונים.",
+   "k": 2026122379,
+   "macro": "הגבלות הייצוא האמריקאיות לסין ממשיכות להעמיק את החיכוך בין ארה״ב לסין בשרשרת הערך של הבינה המלאכותית.",
+   "src": "TIKR.com",
+   "sum": "מניית Bloom Energy ירדה ב-3% ומניית Vertiv ירדה ב-7% בעקבות התקדמות הגבלות הייצוא על שבבי AI. מניית Bloom Energy נסחרה ב-207.01 דולר ומניית Vertiv ב-181.71 דולר ביום המסחר האחרון.",
+   "t": [
+    "BE",
+    "VRT"
+   ],
+   "title": "הגבלות ייצוא השבבים לסין מכבידות על מניות תשתיות ה-AI",
+   "tone": "neg",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSlNDQ2pnYjBYUE1nQmozaGFOLXVLei1MMFpXXzNZaVhXSmd3MEJwRTlxRjJvLWZmWGtnZk5JeVROdDJmdFJPUUpfVm9GYURCdWNjY3Y0b3UyZmJVRWFyTkVtbloweU1VMFNvSUNDUzRYdWZDOHIybmJ5RnFWODU0T1RIblRsSlVMQ01DdWQ5QXdQSkItdGVtM3JpZ3FCSnFXNU9ocnZLbmhrcnM3Qnp3?oc=5",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
     "NVDA": "-",
-    "AMD": "-",
-    "MU": "-",
-    "AVGO": "-"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "מושפעות מניות NVDA, AMD, MU ו-AVGO, שנחשפות ישירות לשוק שבבי ה-AI ולתנודות המגזר.",
-   "k": 2026122377,
-   "macro": "תנודתיות גבוהה במגזר השבבים מלווה את מאבק הרגולציה על יצוא שבבים לסין.",
-   "src": "CNBC",
-   "sum": "המניות שזזו הכי הרבה ביום רביעי כללו כורי מתכות נדירות, יצרניות שבבי AI ו-Anthropic. במחירי היום האחרון MU ירדה ב-3.26%, NVDA ב-4.60% ו-AMD ב-5.80%.",
+   "impact": "אנבידיה (NVDA) נפגעת מהחשש לסיכון אשראי ולשאלות ממשל, בזמן שהחברה מתכננת להחזיק ולהשכיר GPU. ההשפעה נוגעת גם לחברות ענן ה-GPU כמו CoreWeave (CRWV) ונביוס (NBIS).",
+   "k": 2026122380,
+   "macro": "שוק ה-AI נשען על מימון חיצוני ועל יציבות חברות המובילות את שרשרת האספקה, ולכן דירוגי אשראי נבחנים בקפידה.",
+   "src": "Yahoo Finance",
+   "sum": "S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד, בין היתר בשל חששות ממבנה הממשל, ומזהירה מהורדה נוספת. מניית אנבידיה נסחרה ב-134.93 דולר לאחר ירידה של 4.6% ביום המסחר האחרון.",
    "t": [
     "NVDA",
-    "AMD",
-    "MU",
-    "AVGO"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מניות השבבים והבינה המלאכותית זזו חזק ביום רביעי: מגזר השבבים נחלש",
+   "title": "S&P הורידה את דירוג האשראי של אנבידיה בשל חששות מההנהגה",
    "tone": "warn",
-   "url": "https://www.cnbc.com/2026/12/23/stocks-making-the-biggest-moves-wednesday-rare-earth-miners-ai-chipmakers-anthropic-more.html",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "23.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "MRVL": "-",
-    "AVGO": "-",
-    "TSM": "-"
-   },
-   "impact": "מושפעות מניות NVDA, MRVL, AVGO ו-TSM, שמכירותיהן לסין והייצור שלהן רגישים לבקרות הייצוא.",
-   "k": 2026122378,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על מסחר השבבים ברחבי העולם.",
-   "src": "CNBC",
-   "sum": "בית הנבחרים אישר הצעת חוק שמחמירה את בקרות הייצוא על שבבי AI, ומניות השבבים ירדו בעקבותיה. MRVL ירדה ב-7.64% ו-NVDA ב-4.60% במחירי היום האחרון.",
-   "t": [
-    "NVDA",
-    "MRVL",
-    "AVGO",
-    "TSM"
-   ],
-   "title": "הבית הנבחרים אישר הצעת חוק להחמרת בקרות יצוא שבבי AI; מניות השבבים נפלו",
-   "tone": "neg",
-   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "url": "https://www.tikr.com/blog/sp-cuts-nvidias-credit-rating-over-its-leadership-thats-bad-timing-for-nvidias-plan-to-own-and-rent-its-gpus?ref=yahoofinance&tlnk=yf-261223-xr29xv4p&.tsrc=rss",
    "auto": true
   }
  ]

@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "אנבידיה (NVDA) נפגעת מהחשש לסיכון אשראי ולשאלות ממשל, בזמן שהחברה מתכננת להחזיק ולהשכיר GPU. ההשפעה נוגעת גם לחברות ענן ה-GPU כמו CoreWeave (CRWV) ונביוס (NBIS).",
+ "k": 2026122380,
+ "macro": "שוק ה-AI נשען על מימון חיצוני ועל יציבות חברות המובילות את שרשרת האספקה, ולכן דירוגי אשראי נבחנים בקפידה.",
+ "src": "Yahoo Finance",
+ "sum": "S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד, בין היתר בשל חששות ממבנה הממשל, ומזהירה מהורדה נוספת. מניית אנבידיה נסחרה ב-134.93 דולר לאחר ירידה של 4.6% ביום המסחר האחרון.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "S&P הורידה את דירוג האשראי של אנבידיה בשל חששות מההנהגה",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/sp-cuts-nvidias-credit-rating-over-its-leadership-thats-bad-timing-for-nvidias-plan-to-own-and-rent-its-gpus?ref=yahoofinance&tlnk=yf-261223-xr29xv4p&.tsrc=rss",
+ "auto": true
+}
