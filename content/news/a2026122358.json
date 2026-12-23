@@ -1,0 +1,31 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "AVGO": "-",
+  "TSM": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "QCOM": "-",
+  "MRVL": "-"
+ },
+ "impact": "מניות השבבים בתיק, בהן אנבידיה, ברודקום, TSM, מיקרון, SK Hynix, קוואלקום ומרוול, עלולות להיפגע מאי-ודאות בשרשרת האספקה ומסיכון לתגובות נגדיות מסין.",
+ "k": 2026122358,
+ "macro": "המתיחות בין ארה״ב לסין על טכנולוגיה ומשאבים קריטיים מתעצמת, ומעלה את סיכוני הגיאופוליטיקה במגזר הסמיקונדקטורים.",
+ "src": "Reuters",
+ "sum": "לפי מקורות שפורסמו ב-Reuters, סין שוקלת להרחיב את הגבלות הייצוא על מתכות נדירות כתגובה לחוק השבבים האמריקאי החדש. הידיעה מציינת מאבק הדדי שמשפיע על שרשרת האספקה של שבבים.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "סין שוקלת הגבלות ייצוא נרחבות יותר על מתכות נדירות במאבק מול חוק השבבים האמריקאי",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+ "auto": true
+}

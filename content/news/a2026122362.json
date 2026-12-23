@@ -1,0 +1,31 @@
+{
+ "cat": "רגולציה",
+ "d": "23.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "AVGO": "±",
+  "TSM": "±",
+  "MU": "±",
+  "SKHY": "±",
+  "QCOM": "±",
+  "MRVL": "±"
+ },
+ "impact": "אנבידיה, ברודקום, TSM, מיקרון ומרוול עשויות להיות רגישות להחלטה, שתקבע את היקף ההגבלות על מכירות לסין.",
+ "k": 2026122362,
+ "macro": "הרגולציה על טכנולוגיה מתקדמת נשארת בליבת המתח בין וושינגטון לבייג׳ינג.",
+ "src": "Yahoo Finance",
+ "sum": "Yahoo Finance מדווח כי הנשיא טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים שאושר בקונגרס. ההחלטה הסופית על הגבלות הייצוא עדיין פתוחה.",
+ "t": [
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "MU",
+  "SKHY",
+  "QCOM",
+  "MRVL"
+ ],
+ "title": "טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
+ "auto": true
+}

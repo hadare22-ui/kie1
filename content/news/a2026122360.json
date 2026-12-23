@@ -1,0 +1,23 @@
+{
+ "cat": "תשתיות",
+ "d": "23.12.2026",
+ "eff": {
+  "VRT": "+",
+  "CEG": "+",
+  "BE": "+"
+ },
+ "impact": "ורטיב, שמספקת תשתיות לחוות נתונים, עשויה להרוויח מהביקוש להקמת מרכזי נתונים חדשים; זינוק בצורכי חשמל משפיע גם על בלום אנרג׳י וקונסטלציה אנרג׳י.",
+ "k": 2026122360,
+ "macro": "הביקוש לתשתיות חשמל ומחשוב ל-AI נמשך, וקובע מחדש את סדר העדיפויות בכלכלה האמריקאית.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווח Yahoo Finance, הנשיא טראמפ הציג שלוש מדינות כמרכזי נתונים לבינה מלאכותית וקרא לחברות ליצור קשר. הידיעה מתמקדת בהקמת תשתיות מחשוב בהיקף גדול.",
+ "t": [
+  "VRT",
+  "CEG",
+  "BE"
+ ],
+ "title": "טראמפ מציג שלוש מדינות כמרכזי נתונים, מדבר על תנועת עסקים",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlg0M0NQNG52eFpIMWhJMXk5VHE4bTU5X3p1R0VXLXZidmtZUW0zbDdQdHdrTmFrby1LZmJLVzJ4MVdYOF9YZk1Wb2NTeXlZT0pUNEhaYkRQSkRxekh1NU96R1NMWXctWUwyUHpmT2tUdlA5WWhkRVFJcWR4YXhmRHpNVjcwX3RYVGxkazlhZVFuUDdsWUJZRnFNd0M?oc=5",
+ "auto": true
+}

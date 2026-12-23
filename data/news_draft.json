@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T08:43+02:00",
+  "generated": "2026-12-23T14:08+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2836,
+    "input_tokens": 3109,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3744,
+    "output_tokens": 4000,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2675,
+    "input_tokens": 2940,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3581,
+    "output_tokens": 3857,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1330,
+    "input_tokens": 2817,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1594,
+    "output_tokens": 3875,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 24141,
+    "input_tokens": 1575,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2547,
+    "output_tokens": 2087,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 647,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 393,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 24599,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2612,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,22 +100,19 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: ישראל חתמה על עסקה בסך 2.6 מיליארד שקל עם נביוס לרכישת כוח מ",
-   "main item duplicate: S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד ומזהירה מהורד"
-  ],
-  "rejected": 1,
-  "items_collected": 494,
-  "items": 432,
+  "errors": [],
+  "rejected": 0,
+  "items_collected": 489,
+  "items": 430,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
-   "MZTF": 4,
+   "DSCT": 3,
+   "MZTF": 3,
    "FIBI": 2,
-   "HARL": 0,
-   "PHOE": 0,
+   "HARL": 6,
+   "PHOE": 1,
    "CLIS": 2,
    "MGDL": 4,
    "TASE": 0,
@@ -92,81 +121,141 @@
    "TEVA": 0,
    "ICL": 3,
    "AZRG": 1,
-   "NWMD": 4
+   "NWMD": 3
   },
   "links": {
-   "checked": 0,
+   "checked": 2,
    "dead": 0,
-   "replaced": 2,
+   "replaced": 3,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ביטחון",
+   "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "NVDA": "-"
+    "NVDA": "-",
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-"
    },
-   "impact": "אנבידיה (NVDA) עלולה להיחשף לביקורת רגולטורית וסיכוני מוניטין נוספים, במקביל לחקירות הייצוא הקיימות.",
-   "k": 2026122352,
-   "macro": "שימוש צבאי בשבבי AI מחזק את הלחץ הרגולטורי על ייצוא טכנולוגיה, ומאיץ את הפיקוח בוושינגטון.",
-   "src": "גלובס",
-   "sum": "דיווחים מצביעים על כך ששבבי אנבידיה מתקדמים נמצאו במל״טים מתאבדים איראניים ששימשו לתקיפת כוחות אמריקאיים. מניית אנבידיה ירדה ב-4.60% ביום המסחר האחרון.",
+   "impact": "מניות השבבים בתיק, בהן אנבידיה, ברודקום, TSM, מיקרון, SK Hynix, קוואלקום ומרוול, עלולות להיפגע מאי-ודאות בשרשרת האספקה ומסיכון לתגובות נגדיות מסין.",
+   "k": 2026122358,
+   "macro": "המתיחות בין ארה״ב לסין על טכנולוגיה ומשאבים קריטיים מתעצמת, ומעלה את סיכוני הגיאופוליטיקה במגזר הסמיקונדקטורים.",
+   "src": "Reuters",
+   "sum": "לפי מקורות שפורסמו ב-Reuters, סין שוקלת להרחיב את הגבלות הייצוא על מתכות נדירות כתגובה לחוק השבבים האמריקאי החדש. הידיעה מציינת מאבק הדדי שמשפיע על שרשרת האספקה של שבבים.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL"
+   ],
+   "title": "סין שוקלת הגבלות ייצוא נרחבות יותר על מתכות נדירות במאבק מול חוק השבבים האמריקאי",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "23.12.2026",
+   "eff": {
+    "NVDA": "±"
+   },
+   "impact": "אנבידיה נמצאת במרכז הסיפור; השקעות מעגליות של ספק בלקוחות עשויות להשפיע על איכות ההכנסות שלה ועל תפיסת הביקוש.",
+   "k": 2026122359,
+   "macro": "שאלת ההחזר על השקעות הבינה המלאכותית במגזר הטכנולוגי ממשיכה להעסיק את השוק.",
+   "src": "ביזפורטל",
+   "sum": "ביזפורטל בוחן את ההשקעות של אנבידיה בחברות שרוכשות ממנה שבבים בהיקף של כ-70 מיליארד דולר. הכותרת מעלה שאלה לגבי מבנה העסקאות והמימון מחדש של הלקוחות.",
    "t": [
     "NVDA"
    ],
-   "title": "שבבי אנבידיה מתקדמים נמצאו במל״טים מתאבדים איראניים",
+   "title": "מדוע אנבידיה הזרימה 70 מיליארד דולר לחברות הקונות ממנה שבבים?",
    "tone": "warn",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5JQUEwQkpaUTBjRmFoSE9ZTUhzbWVnYTRPUVZFZzdDcVhucVAwOV8zSjhvenRrTTdLNXNVTGZpRzlGYXFqR2daWEJHb2xQaFI3WndGbU15SmtWT2Z1UUdHOEgtQ0R3cE15?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0yaVE0VmJRaXItVllOUFc4czFvcU1YSE52T2o5NTZCOGZyOWEySnZaRmtoM29penNiaGY0b3RkLVJFWXprc2JRMHZSSzBOTUh6OGcyY0VndDRQd3JRc29wQzZBcXBULUJtR3J5Yg?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "תשתיות",
    "d": "23.12.2026",
    "eff": {
-    "AMZN": "+",
-    "GOOG": "±"
+    "VRT": "+",
+    "CEG": "+",
+    "BE": "+"
    },
-   "impact": "אמזון (AMZN) נהנית מהמלצת הבנק, ומטא ואלפבית מושפעות ממגמות הביקוש ל-AI בשוק הפרסום והענן.",
-   "k": 2026122356,
-   "macro": "בנקים מוסדיים מעריכים כי הוצאות ה-AI של ענקיות הטכנולוגיה ימשיכו לצמוח בשנה הבאה.",
-   "src": "ביזפורטל",
-   "sum": "בנק סיטי פרסם את רשימת בחירותיו למניות לשנת 2027, ובראשה מטא ואמזון עם מחירי יעד של 905 ו-350 דולר בהתאמה. מניית אמזון עלתה ב-1.19% ביום המסחר האחרון.",
+   "impact": "ורטיב, שמספקת תשתיות לחוות נתונים, עשויה להרוויח מהביקוש להקמת מרכזי נתונים חדשים; זינוק בצורכי חשמל משפיע גם על בלום אנרג׳י וקונסטלציה אנרג׳י.",
+   "k": 2026122360,
+   "macro": "הביקוש לתשתיות חשמל ומחשוב ל-AI נמשך, וקובע מחדש את סדר העדיפויות בכלכלה האמריקאית.",
+   "src": "Yahoo Finance",
+   "sum": "לפי דיווח Yahoo Finance, הנשיא טראמפ הציג שלוש מדינות כמרכזי נתונים לבינה מלאכותית וקרא לחברות ליצור קשר. הידיעה מתמקדת בהקמת תשתיות מחשוב בהיקף גדול.",
    "t": [
-    "AMZN",
-    "GOOG"
+    "VRT",
+    "CEG",
+    "BE"
    ],
-   "title": "סיטי בוחר למניות 2027: מטא ואמזון בראש הרשימה",
+   "title": "טראמפ מציג שלוש מדינות כמרכזי נתונים, מדבר על תנועת עסקים",
    "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DLU1PQmFSVG00MU1Nd2wxOWZsamRjTVN5b3BQdjBjY285ODRhWjltcXQ0Z3laZExOaVVVRk5XWDVHeGtVcFAtd3ZMUVlwdVZ1ZmVxRjhxQXp0VnJ2SXdnNVVJa2hiX0pnWXBET0t0d3c?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlg0M0NQNG52eFpIMWhJMXk5VHE4bTU5X3p1R0VXLXZidmtZUW0zbDdQdHdrTmFrby1LZmJLVzJ4MVdYOF9YZk1Wb2NTeXlZT0pUNEhaYkRQSkRxekh1NU96R1NMWXctWUwyUHpmT2tUdlA5WWhkRVFJcWR4YXhmRHpNVjcwX3RYVGxkazlhZVFuUDdsWUJZRnFNd0M?oc=5",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "ANT": "-",
-    "GOOG": "±",
-    "AMZN": "±"
+    "AVGO": "+"
    },
-   "impact": "אנתרופיק (ANT) מושפעת מתנודתיות גבוהה לאחר ההנפקה; אלפבית (GOOG) ואמזון (AMZN) מושפעות מתחרותן ומהמשקל שלהן בתחום ה-AI.",
-   "k": 2026122357,
-   "macro": "מירוץ ה-AI מתחזק, והשוק בוחן את ההשקעות הענקיות בתחום ואת יכולת החברות להפיק מהן רווח.",
-   "src": "Yahoo Finance Australia",
-   "sum": "דריו אמודיי, מנכ״ל אנתרופיק, נבחר לאדם השנה של טיים. במקביל, מניית אנתרופיק ירדה ב-7.17% ביום המסחר האחרון לאחר הכללתה במדד נאסד״ק-100.",
+   "impact": "ברודקום נשענת על ביקוש לשבבי AI מותאמים אישית; הירידה היומית מעידה על רגישות לשינויים במגזר השבבים כולו.",
+   "k": 2026122361,
+   "macro": "מניות הענק של עולם הטכנולוגיה נשארות במרכז תשומת הלב, כשהשוק מתמודד עם תנודתיות בגלל הגבלות ייצוא.",
+   "src": "Yahoo Finance",
+   "sum": "Yahoo Finance בוחן את מעמדה של ברודקום כאחת מ-10 החברות בעלות השווי הגבוה בעולם. ברודקום נסחרה ב-388.94 דולר לאחר ירידה של 2.71% ביום 22.12.",
    "t": [
-    "ANT",
-    "GOOG",
-    "AMZN"
+    "AVGO"
    ],
-   "title": "אנתרופיק נבחרה לאדם השנה של טיים; מניית אנתרופיק נופלת בהופעתה הראשונה במדד",
+   "title": "מדוע ברודקום נמנית בין 10 החברות בעלות השווי הגבוה ביותר בעולם?",
    "tone": "acc",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc2lId051bWNrT3pmZlBrTFNMei1NQjdRcDVWR01ua3hldGtHMkVUWVJ6Zk5oMkFmUl8tZXZCazBCU0VZeGhaRUc0alRjaWNlRTVFaFFBZHFScjlIQWJ4VHE4ZEdFMDczb0VXY2ZucE1QWkw1MVIxTnBBVnBjcWpoM3VRZnItdUZq?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDlVQnpsd2NMbmFfUTVESnlheW14b09ERTBXVTdlYVdVVHJrQzBQNjU0SGNhRDU5MEhqNklaV2tGdFJMeWRVZy1JSks1dV9VQlJxT0pHZllPZVNtVGM0Z1dPS0xDMTB2M1hET3pPUUR5SmlUM1gxSGhtc24zUDI3WWctbHp3QXB5U0EwZW5KcmZKVm9XaHZz?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "23.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "SKHY": "±",
+    "QCOM": "±",
+    "MRVL": "±"
+   },
+   "impact": "אנבידיה, ברודקום, TSM, מיקרון ומרוול עשויות להיות רגישות להחלטה, שתקבע את היקף ההגבלות על מכירות לסין.",
+   "k": 2026122362,
+   "macro": "הרגולציה על טכנולוגיה מתקדמת נשארת בליבת המתח בין וושינגטון לבייג׳ינג.",
+   "src": "Yahoo Finance",
+   "sum": "Yahoo Finance מדווח כי הנשיא טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים שאושר בקונגרס. ההחלטה הסופית על הגבלות הייצוא עדיין פתוחה.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL"
+   ],
+   "title": "טראמפ מאותת על היסוס בחתימה על חוק בקרת ייצוא השבבים",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
    "auto": true
   }
  ]
