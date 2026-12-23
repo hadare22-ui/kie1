@@ -45,6 +45,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
           AI_NEWS_EVERY_H: ${{ vars.AI_NEWS_EVERY_H }}
+      # אירועים קריטיים (23.12): ממשלה, ריבית, דירוג, תקציב, מלחמה, ועסקאות/דוחות/הנהלה בחברות — מעדכנים רק את הקטעים שהאירוע משנה
+      # (עמוד ישראל, ציר האירועים של החברה, תחזיות בתי ההשקעות). ב-08:xx גם שומר טריות לפרקי עמוד ישראל. לא חוסם.
+      - name: עדכון אירועים קריטיים — לא חוסם
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: python3 scripts/run_step.py "עדכון אירועים קריטיים" -- python3 scripts/events.py
       # כל החדשות באתר מתעדכנות כל שעה: חדשות לכל חברה (ארה״ב וישראל) ועמוד החדשות (vars.AUTO_NEWS). ידיעה מעובדת פעם אחת (data/news_ai_cache.json),
       # ועמוד החדשות פונה למודל רק כשיש מועמדים חדשים. מחקר החברות (data/research.json) — הגרסה האחרונה שנשמרה ב-collect-data.
       - name: חדשות לכל חברה ועמוד החדשות — לא חוסם
@@ -70,6 +77,7 @@ jobs:
             echo "::warning::render check failed — reverting the auto news"
             git checkout -- content/
             git clean -fdq content/news
+            git checkout -- data/events.json 2>/dev/null || rm -f data/events.json  # העדכונים לא עלו — האירועים ינוסו שוב בריצה הבאה
           fi
       - name: Commit
         id: commit
@@ -84,6 +92,7 @@ jobs:
           git add data/news_deep_il.json 2>/dev/null || true
           git add data/feedpool.json 2>/dev/null || true
           git add data/ai_spend.json 2>/dev/null || true
+          for f in data/events.json content/site/ilmarket.json content/site/outlook.json content/il content/il-stocks content/stocks; do git add "$f" 2>/dev/null || true; done
           git add -A data/linkcache.json data/company_news.json data/company_news_il.json data/news_ai_cache.json data/news_draft.json data/news_main_sig.json content/site/newsmeta.json content/news content/manifest.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ)"
