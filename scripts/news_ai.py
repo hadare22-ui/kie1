@@ -66,7 +66,7 @@ META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|שבי�
 def clean_bad(t):
     """ביטויים אסורים + הערות של המודל על הנתונים עצמם ('לפי הנתונים שברשותי') — אסור באתר ציבורי."""
     low = t.lower()
-    return not any(f in low for f in FORBIDDEN) and not META.search(t)
+    return not any(f in low for f in FORBIDDEN) and not META.search(t) and not _cn().SRC_NOTE_RX.search(t)
 
 
 # ---------------------------------------------------------------- 1. איסוף
@@ -304,6 +304,14 @@ def load_cache():
             v["why"] = garble.scrub_text(v.get("why", ""), "news.cache.why")
             if not v["he"] or not v["why"]:
                 v["he"] = v["why"] = ""
+    for k in list(c):  # 21.12.2026: הערות על המקור ("אך הכותרת אינה מציינת...") — מוסרות; הסבר שכולו הערה — מוסבר מחדש
+        v = c[k]
+        if isinstance(v, dict) and v.get("why"):
+            w = _cn().strip_source_notes(v["why"])
+            if w:
+                v["why"] = w
+            else:
+                c.pop(k)
     return c
 
 
@@ -332,7 +340,7 @@ def process(items, names, key, model, log):
             x = by.get(str(o.get("id")))
             if not x:
                 continue
-            he, why = str(o.get("he", "")).strip(), str(o.get("why", "")).strip()
+            he, why = str(o.get("he", "")).strip(), _cn().strip_source_notes(o.get("why", ""))
             good = bool(HEB.search(he)) and nums_ok(he + " " + why, x["title"])[0] and clean_bad(he + why)
             if not good and HEB.search(he) and nums_ok(he, x["title"])[0] and clean_bad(he):  # 22.12: רק ההסבר פגום — מוחקים את המשפט הפגום
                 import salvage
@@ -483,11 +491,14 @@ def main_news(items, cache, names, now, key, model, mode, log):
         c = cands.get(str(o.get("id")))
         if not c:
             continue
+        for f in ("sum", "impact", "macro"):  # בלי הערות על המקור ("הכותרת אינה מפרטת...")
+            if o.get(f):
+                o[f] = _cn().strip_source_notes(o[f])
         txt = " ".join(str(o.get(k, "")) for k in ("title", "sum", "impact", "macro"))
         allowed = allowed_base + " " + " ".join(x["title"] for x in cands.values()) + " " + now.strftime("%d.%m.%Y")
         good, bad = nums_ok(txt, allowed)
         ts = [t for t in (o.get("t") or []) if t in portfolio]
-        if not good or not clean_bad(txt) or not HEB.search(str(o.get("title", ""))) or not ts:
+        if not good or not clean_bad(txt) or not HEB.search(str(o.get("title", ""))) or not ts or not str(o.get("sum", "")).strip():
             log["errors"].append(f"main item rejected: {o.get('title', '')[:60]} {bad[:5]}")
             continue
         if any(same_story(o["title"], w) for w in week_titles + [r["title"] for r in res]):

@@ -333,6 +333,33 @@ XV = 6  # 6 (03.12.2026): בגרסה 5 הבדיקה השנייה נכשלה בפ
 META_RX = re.compile(r"כותר(?:ת|ות)|תקציר|אין פירוט|אין פרטים|לא פורט|אין מידע|לא צוין|לא ברור|כנראה|ככל הנראה|מקורות|דיווחים שנאספו|לפי הכותר|headline|"
                      r"כדאי לבחון|כדאי לשקול|לפני קבלת החלטות|מומלץ ל", re.I)  # הערות על המקורות, ניחושים ועצות
 
+# הערה על המקור בתוך ההסבר ("אך הסקירה אינה מפרטת...", "הכותרת אינה מציינת את תוכנו") — הגולש רואה אותה כהערה פנימית.
+# 21.12.2026: הבודק העצמאי מצא אותן ב-10 החדשות החמות, בחדשות ישראל, בחדשות החברות ובעמוד החדשות. מוסרות בקוד (גם מהסברים שכבר נשמרו).
+SRC_NOTE_RX = re.compile(r"(?:הכותר(?:ת|ות)|התקציר|הסקירה|הידיעה|הכתבה|הדיווח|המקור|הטקסט|הפרסום|הציוץ)\s+(?:עצמ[הו]\s+)?(?:אינה|אינו|אינן|אינם|לא|אין\s+ב[הו])\s+"
+                         r"(?:מפרט|מציינ|מציין|מציע|מסביר|מוסר|מתייחס|מבהיר|מספק|נותנ|נותן|כולל|מידע|פרטים|פירוט)|אין\s+ב[הו]\s+(?:מידע|פרטים|פירוט)")
+META_RX = re.compile(META_RX.pattern + "|" + SRC_NOTE_RX.pattern, re.I)  # גם בבדיקת הסיכום היומי והרגולציה
+_CLAUSE_RX = re.compile(r"\s*(?:,|;|–|—)\s*(?:אך|אבל|אולם|אם כי|ו?עם זאת|ו?לכן)?\s*$|\s+(?:אך|אבל|אולם)\s*$")
+
+
+def strip_source_notes(text):
+    """מסיר מההסבר הערות על המקור. פסוקית ("..., אך הכותרת אינה מפרטת X.") — נחתכת מהמחבר; משפט שכולו הערה — נמחק."""
+    t = str(text or "").strip()
+    if not SRC_NOTE_RX.search(t):
+        return t
+    out = []
+    for sen in re.split(r"(?<=[.!?])\s+", t):
+        m = SRC_NOTE_RX.search(sen)
+        if not m:
+            out.append(sen)
+            continue
+        head = sen[:m.start()]
+        c = None
+        for mm in re.finditer(r"(?:,|;|–|—)\s*(?:אך|אבל|אולם|אם כי|ו?עם זאת|ו?לכן)?\s*|\s(?:אך|אבל|אולם)\s", head):
+            c = mm
+        if c and head[:c.start()].strip() and _CLAUSE_RX.search(head[:c.end()]):
+            out.append(head[:c.start()].rstrip(" ,;–—") + ".")
+    return " ".join(x for x in out if x.strip()).strip()
+
 
 def il_info():
     """המניות של עמוד ישראל: סימול -> שם בעברית וסקטור (הסימול כמו בקישורי #il-<t>)."""
@@ -466,7 +493,7 @@ def check_explained(o, it, port, now=None):
     src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
     errs = []
     title_he = it["title"] if it.get("he") else re.sub(r"([\u05d0-\u05ea])\1{2,}", r"\1\1", str(o.get("title_he", "")).strip())
-    what, why = str(o.get("what", "")).strip(), str(o.get("why", "")).strip()
+    what, why = strip_source_notes(o.get("what", "")), strip_source_notes(o.get("why", ""))
     if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
         errs.append("לא בעברית")
     if not (10 <= len(what) <= 420) or not (15 <= len(why) <= 480):
@@ -586,10 +613,18 @@ def explain_news(items, keep):
             if twin:
                 prev[it["link"]] = twin
                 log["reused"] = log.get("reused", 0) + 1
+        pv = prev.get(it["link"])
+        if pv and pv.get("what") and pv.get("why") and not (strip_source_notes(pv["what"]) and strip_source_notes(pv["why"])):
+            prev.pop(it["link"])  # כל ההסבר היה הערה על המקור — מוסבר מחדש
+            for f in EXPLAIN_FIELDS:
+                it.pop(f, None)
         if it["link"] in prev:
             for f in EXPLAIN_FIELDS + ("xt",):
                 if prev[it["link"]].get(f) is not None:
                     it[f] = prev[it["link"]].get(f)
+            for f in ("what", "why"):  # הסבר שנשמר לפני 21.12 — בלי הערות על המקור
+                if it.get(f):
+                    it[f] = strip_source_notes(it[f])
             log["cached"] += 1
         elif it["link"] not in seen:
             seen.add(it["link"]); todo.append(it)

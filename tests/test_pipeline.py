@@ -686,6 +686,22 @@ class NewsExplain(unittest.TestCase):
         errs, v = self.cn.check_explained(self.good(), self.it, self.port)
         self.assertEqual(errs, []); self.assertEqual(v["tickers"][0]["t"], "NVDA")
 
+    def test_source_notes_never_reach_visitors(self):
+        # 21.12.2026: הבודק העצמאי מצא באתר "אך הסקירה אינה מפרטת..." ו"הכותרת אינה מציינת את תוכנו"
+        s = self.cn.strip_source_notes
+        self.assertEqual(s("הלחץ עלול להכביד על המניה, אך הסקירה אינה מפרטת את תוכן ההמלצות."), "הלחץ עלול להכביד על המניה.")
+        self.assertEqual(s("תמליל השיחה מכיל מידע מהותי, אך הכותרת אינה מציינת את תוכנו"), "תמליל השיחה מכיל מידע מהותי.")
+        self.assertEqual(s("שבבים נמצאו במשאיות גנובות. הכותרות אינן מפרטות את היקף הנזק."), "שבבים נמצאו במשאיות גנובות.")
+        self.assertEqual(s("הידיעה אינה מפרטת את המניות, ולכן אין בה מידע מספיק לניתוח."), "")
+        for ok in ("הידיעה אינה נוגעת ישירות למניות התיק, ולכן ההשפעה עקיפה בלבד.", "ההכנסות עלו ב-5% ברבעון."):
+            self.assertEqual(s(ok), ok)
+        # הסבר חדש: ההערה נחתכת וההסבר עובר; הסבר שכולו הערה — נפסל
+        errs, v = self.cn.check_explained(self.good(why="לחץ רגולטורי עלול להכביד על המכירות לסין, אך הכותרת אינה מפרטת את היקפו."), self.it, self.port)
+        self.assertEqual(errs, []); self.assertEqual(v["why"], "לחץ רגולטורי עלול להכביד על המכירות לסין.")
+        errs, _ = self.cn.check_explained(self.good(why="הידיעה אינה מפרטת את ההשלכות על המניות בתיק."), self.it, self.port)
+        self.assertTrue(errs)
+        self.assertTrue(self.cn.META_RX.search("הסקירה אינה מפרטת את הסיבה"))
+
     def test_invented_number_is_rejected(self):
         errs, _ = self.cn.check_explained(self.good(what="המניה ירדה ב-7% אחרי העדות בקונגרס של המנכ״ל."), self.it, self.port)
         self.assertTrue(any("מספרים" in e for e in errs))
