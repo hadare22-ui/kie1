@@ -67,16 +67,16 @@ def refresh(fetch=None, now=None, save=True):
         market, src, url, o = f
         try:
             got = cn.parse(fetch(url), src, o.get("tz"), o.get("only"))
-        except Exception:  # noqa: BLE001
-            return url, None
+        except Exception as e:  # noqa: BLE001
+            return url, cn.fail_reason(e)
         if o.get("port"):
             got = [i for i in got if cn.port_hit(i["title"] + " " + (i.get("desc") or ""))] if market == "us" else got
         return url, [dict(i, market=market, he=bool(re.search(r"[\u0590-\u05FF]", i["title"]))) for i in got]
 
     with ThreadPoolExecutor(8) as ex:
         for url, got in ex.map(one, feeds()):
-            stats[url[:90]] = "fail" if got is None else len(got)
-            for i in got or []:
+            stats[url[:90]] = got if isinstance(got, str) else len(got)
+            for i in (got if isinstance(got, list) else []):
                 if cn.allowed(i["src"], i["link"]) and i["link"] not in items:
                     items[i["link"]] = i
     lim = now - dt.timedelta(days=KEEP_DAYS)

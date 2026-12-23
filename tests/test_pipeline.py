@@ -4509,3 +4509,18 @@ class NewsAiPrivate(unittest.TestCase):
         na = load_module("news_ai")
         self.assertFalse(na.clean_bad("אנתרופיק היא חברה פרטית שמניותיה אינן נסחרות."))
         self.assertTrue(na.clean_bad("מניית אנתרופיק עלתה במסחר המוקדם."))
+
+
+class SessionNarration(unittest.TestCase):
+    def test_session_state_sentence_is_flagged(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        ap = load_module("auto_pages")
+        self.assertTrue(ap.sentence_extra("השוק בטייוואן סגור כעת, ובוול סטריט המסחר במצב של סגירה."))
+        self.assertEqual(ap.sentence_extra("הייצוא של טייוואן עלה בחדות בנובמבר."), [])
+
+    def test_feed_fail_reason(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        cn = load_module("collect_news")
+        import urllib.error
+        self.assertEqual(cn.fail_reason(urllib.error.HTTPError("u", 403, "x", {}, None)), "fail: HTTP 403")
+        self.assertTrue(cn.fail_reason(TimeoutError("timed out")).startswith("fail: TimeoutError"))

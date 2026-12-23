@@ -536,6 +536,12 @@ def lost_title_numbers(title, title_he):
     return sorted(lost)
 
 
+def fail_reason(e):
+    """23.12: היומן רשם רק "fail" — עכשיו גם הסיבה (HTTP 403, פסק זמן, XML פגום), כדי שאפשר לתקן או להסיר פיד."""
+    code = getattr(e, "code", None)
+    return f"fail: HTTP {code}" if code else f"fail: {type(e).__name__} {str(e)[:60]}".strip()
+
+
 def title_numbers(title):
     """המספרים בכותרת (בלי פסיקים) — כולם חייבים להופיע גם בתרגום. מספר שצמוד לאותיות (Q4, H2, 5G) — לא נספר;
     בעברית גם מספר במילים נחשב ("2 Words" → "שתי מילים"; 03.12.2026: הדרישה לספרות בלבד פסלה תרגומים נכונים)."""
@@ -1078,7 +1084,7 @@ def main(out="data/hotnews.json", *flags):
                     continue
                 if i["t"].date() in by_day: by_day[i["t"].date()].append(dict(i, direct=True)); n_feed += 1
             feed_stats[url[:90]] = n_feed
-        except Exception: fails += 1; feed_stats[url[:90]] = "fail"  # פיד חסום/לא זמין — מדלגים (נרשם ביומן)
+        except Exception as e: fails += 1; feed_stats[url[:90]] = fail_reason(e)  # פיד חסום/לא זמין — מדלגים (נרשם ביומן עם הסיבה)
     ck = lk.Checker(dict((old.get("linkcache") or {}) if keep else {}))
     pool = [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": i["t"]} for d in by_day for i in by_day[d] if i.get("direct") and lk.host_ok(i["link"])] + \
            [{"title": i["title"], "src": i["src"], "link": i["link"], "_d": r["date"]} for r in (old.get("days", []) if keep else []) for i in r["items"] if lk.host_ok(i["link"])]
