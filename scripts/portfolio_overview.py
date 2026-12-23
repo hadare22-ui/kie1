@@ -111,6 +111,7 @@ def build(tickers, comps, sectors, val, stocks, indices, wcfg, today=None):
             for key, name in (("SPX", "S&P 500"), ("TA35", "ת״א 35")):
                 sp = (indices.get(key) or {}).get("spark")
                 if isinstance(sp, list) and len(sp) >= MIN_DAYS and all(isinstance(x, (int, float)) and x > 0 for x in sp):
+                    sp = sp[-len(dates):]  # אותה תקופה כמו התיק
                     ir = [b / a - 1 for a, b in zip(sp, sp[1:])]
                     vol.setdefault("idx", []).append({"k": name, "v": round(stdev(ir) * math.sqrt(252) * 100, 1)})
             out["vol"] = vol
