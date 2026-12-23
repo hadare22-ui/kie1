@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "23.12.2026",
+ "eff": {
+  "MU": "+",
+  "SKHY": "+"
+ },
+ "impact": "מיקרון (MU) ושבב SK Hynix (SKHY) מושפעות מהערכה לביקוש גבוה לזיכרון בטווח הארוך.",
+ "k": 2026122368,
+ "macro": "מחסור פוטנציאלי בזיכרון ה-AI הוא נושא מרכזי בשרשרת השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי סמסונג, הביקוש לזיכרון KV Cache בבינה מלאכותית לבדו צפוי לעלות על היצע הזיכרון הנוכחי עד 2030. מניית מיקרון (MU) ירדה ב-3.26% ביום המסחר האחרון.",
+ "t": [
+  "MU",
+  "SKHY"
+ ],
+ "title": "סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2030",
+ "tone": "pos",
+ "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTjJhWGVJNjlTSF8wM1BPSGtaZnNIY0hsNnV6YWNmNEhTZUxQZVhDVllWZHFvUENzdGdtU0ZuZGtzY3BBZUV2XzBpQWhZXzlnNk1NOTFENF9kUzJlT3FkTC1YNHFPY2FjZ0h3VUo4MWN5Y1l1RFRxSE01VEJJeE1EOEhCV25iUXFVdy14QXRlSUZOZw?oc=5",
+ "auto": true
+}

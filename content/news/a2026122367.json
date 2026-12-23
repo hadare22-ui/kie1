@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "TSM": "±",
+  "AMD": "±",
+  "INTC": "±"
+ },
+ "impact": "טי-אס-אם-סי (TSM) במרכז הכתבה, ואילו AMD ואינטל מוזכרות כחלק מהשוק שבו TSMC שולטת.",
+ "k": 2026122367,
+ "macro": "הדומיננטיות של יצרניות השבבים בשוק ההון ממשיכה להשפיע על משקלם של מגזר הסמיקונדקטור במדדים.",
+ "src": "Yahoo Finance",
+ "sum": "מדיווח Yahoo Finance עולה כי מעמדה של TSMC בשוק ההון מתחזק, והחברה הופכת לשחקנית שקשה להתעלם ממנה בענף השבבים. מניית TSM ירדה ב-3.06% ביום המסחר האחרון (22.12).",
+ "t": [
+  "TSM",
+  "AMD",
+  "INTC"
+ ],
+ "title": "הדומיננטיות של TSMC בשוק ההון הולכת ונעשית קשה להתעלמות",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOM0tnWGN0bWpHNEdqMWRrWXpxVldOYTZ3bnp1MkFuRkhXNkFxQ2p2SnFDU1Q4NjNQa2h3NTZMb0hzelg1QmZuLVlYU3hDal9ZTUV4ZE4tSVJLR3JNV2hGTmNyUXVySEtlYnpwZUlVeWFGcGE4c3M1V1p0T2ZMbzZ4aTZrR0lteHB5ZFZ5V2FMVG1YeVJWcEVCSl85NHFBSjd1S0E?oc=5",
+ "auto": true
+}
