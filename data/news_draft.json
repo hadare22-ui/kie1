@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-23T14:58+02:00",
+  "generated": "2026-12-23T15:09+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3062,
+    "input_tokens": 1667,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4014,
+    "output_tokens": 1939,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,62 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2865,
+    "input_tokens": 17228,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3785,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2754,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3805,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 693,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 542,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 17710,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2428,
+    "output_tokens": 2463,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -85,12 +37,13 @@
    }
   ],
   "errors": [
-   "main item duplicate: מניות השבבים נופלות לאחר שהבית הנבחרים אישר חוק המחמיר את בק",
-   "main item duplicate: מניית אנתרופיק ממשיכה לרדת לאחר הנפקתה במדד נאסד״ק-100"
+   "main item duplicate: סמסונג צופה שצריכת זיכרון KV Cache לבדה של AI תעלה על היצע ה",
+   "main item duplicate: מניות השבבים נופלות לאחר שהבית הנבחרים אישר הצעת חוק המחמירה",
+   "main item duplicate: מרוול צוללת ביותר מ-9% לאחר שהקונגרס אישר הצעת חוק לפיקוח על"
   ],
   "rejected": 0,
-  "items_collected": 264,
-  "items": 264,
+  "items_collected": 267,
+  "items": 267,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -111,7 +64,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 22,
+   "checked": 3,
    "dead": 0,
    "replaced": 2,
    "dropped": 0,
@@ -123,76 +76,70 @@
  },
  "main": [
   {
-   "cat": "רגולציה",
+   "cat": "שבבים",
    "d": "23.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AVGO": "±",
-    "TSM": "±",
     "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±",
-    "AMD": "±",
-    "INTC": "±"
+    "NVDA": "±",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, SK Hynix, קוואלקום, מרוול, AMD ואינטל חשופות לתוצאות הרגולציה על מכירות שבבים לסין.",
-   "k": 2026122371,
-   "macro": "מתיחות טכנולוגית בין ארה״ב לסין מעצבת את תשתית הביקוש לשבבי AI ואת סביבת הייצוא של הענף.",
-   "src": "CNBC",
-   "sum": "טראמפ לא הכריע האם יחתום על הצעת החוק לבקרת ייצוא שבבי AI לסין, שעברה בשני בתי הקונגרס. ההחלטה נותרה פתוחה והשוק עוקב אחר הנושא.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
-    "AMD",
-    "INTC"
-   ],
-   "title": "טראמפ משאיר פתוח האם יחתום על חוק בקרות ייצוא שבבי ה-AI",
-   "tone": "warn",
-   "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-   "auto": true
-  },
-  {
-   "cat": "צרכנות",
-   "d": "23.12.2026",
-   "eff": {
-    "AAPL": "+"
-   },
-   "impact": "אפל בתיק נהנית מביצועי מכירות חזקים, בעוד מניות אחרות בתיק אינן מושפעות ישירות.",
-   "k": 2026122372,
-   "macro": "ביקוש צרכני חזק למוצרי פרימיום תומך במגזר הצרכני הטכנולוגי בתקופת החגים.",
+   "impact": "מיקרון (MU), אנבידיה (NVDA) וברודקום (AVGO) נמצאות במוקד ההערכה, ולכן כל אכזבה בתחזיות תשפיע עליהן במיוחד.",
+   "k": 2026122374,
+   "macro": "מגזר השבבים נושא את עיקר נטל הצמיחה בשוק ה-AI, ולכן ריכוזיות זו הופכת את המגזר לרגיש במיוחד לשינוי בציפיות.",
    "src": "Yahoo Finance",
-   "sum": "דיווח על מכירות אפל מציין שהאייפון, ההלבשה הטכנולוגית ומחשבי ה-Mac עלו על הציפיות לקראת מחזור השקות גדול. מניית אפל נסחרה ב-341.54 דולר.",
+   "sum": "לפי ברין טלקינגטון, מיקרון, אנבידיה וברודקום אמורות להניע כ-40% מצמיחת הרווחים בשנה הבאה, ולכן כל החלקה בהן תהיה משמעותית.",
    "t": [
-    "AAPL"
+    "MU",
+    "NVDA",
+    "AVGO"
    ],
-   "title": "מכירות האייפון, ההלבשה הטכנולוגית וה-Mac של אפל עלו על הציפיות",
-   "tone": "pos",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOS1J2REE2NTczbE5oclNFVzZaMnJSVGJzY2ZaWk00TDE1aDdBUGhTQ3gwMUExRnh0a3V0NWMzZzVEakwtMkdQQVRZa21odjZray01MTY3T1N3RXNoaThTR21mQUxfQk5DcE9TeW9EZzBFcFpnSUlLaVk4SEY1VTQwQ1lCWlVBbzlNQnNsX1phLXFSRDZjUTFKT091QXU?oc=5",
+   "title": "שלוש חברות סמיקונדקטור צפויות להניע כ-40% מצמיחת הרווחים בשנה הבאה",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/three-semis-drive-about-40-of-earnings-growth-next-year-per-bryn-talkington-micron-nvidia-and-broadcom-cant-slip?ref=yahoofinance&tlnk=yf-261223-pg692282&.tsrc=rss",
    "auto": true
   },
   {
    "cat": "אנרגיה",
    "d": "23.12.2026",
    "eff": {
-    "BE": "-"
+    "BE": "-",
+    "VRT": "±",
+    "CEG": "±"
    },
-   "impact": "בלום אנרג׳י, שחשופה לביקוש לחשמל למרכזי נתונים, סובלת מעיכוב בפרויקט מרכזי.",
-   "k": 2026122373,
-   "macro": "הביקוש הגובר לחשמל ממרכזי נתונים של AI מאיץ פרויקטים באנרגיה, אך עיכובים מהווים סיכון ביצוע.",
-   "src": "Investing.com",
-   "sum": "מניית בלום אנרג׳י ירדה בעקבות עיכוב בפרויקט צינור הגז, וציון ירידה נוספת של כ-1.76% ביום המסחר. המניה נסחרה ב-207.01 דולר.",
+   "impact": "בלום אנרג׳י (BE) מושפעת מעיכובים בפרויקטים, ומהתחרות על חשמל למרכזי נתונים שמשפיעה גם על ורטיב (VRT) ו-Constellation Energy (CEG).",
+   "k": 2026122375,
+   "macro": "הביקוש הגובר לחשמל למרכזי נתונים מייצר הזדמנויות בתחום האנרגיה, אך גם חושף סיכוני ביצוע.",
+   "src": "Yahoo Finance",
+   "sum": "מניית Bloom Energy (BE) נסחרה בירידה חדה יותר מהשוק הרחב. המניה נסחרה ב-207.01 דולר לאחר ירידה של 1.76% ב-22.12. ידיעה נוספת מציינת עיכוב של שלושה חודשים בפרויקט מרכזי של תאי דלק.",
    "t": [
-    "BE"
+    "BE",
+    "VRT",
+    "CEG"
    ],
-   "title": "מניית בלום אנרג׳י צונחת: עיכוב בצינור הגז מכביד על המניה",
-   "tone": "neg",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE01NHc1UmVFZ1hCOU45QTE5NFNuX1FDWkpQdUUzSmlZY1RXMkFIb01RTG1Xd1ZSWThDZ0J2dHVPSWRhZE5qQ1hWU3RvQUlwNU5xQUpDNnV2dmhHTHQzY244OFFGVThhQnh2ZmVzekZqY2F6ZkExTnA0?oc=5",
+   "title": "Bloom Energy (BE) צונחת יותר מהשוק הרחב",
+   "tone": "warn",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRUFsUlVveUIyejNFcktlMVhfeGhNZnRCODNKOVY0MkMzYzh5UlE0RWJxVGk3bzFrYlowOXloelcxMDA1alFPTnBXZFY4Mm4wV19KazV5b1l2OHRDSFNPSDVGZVB0SVVvWnhOT0duV3hvR1dZTW9WS1R6N05rSHFNRm5rNlI3RFRpSXkzVmZNX3piRkZNZGZaX0Uwbw?oc=5",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "23.12.2026",
+   "eff": {
+    "GOOG": "±",
+    "META": "±"
+   },
+   "impact": "אלפבית (GOOG) ומטא (META) נמצאות בתחרות ישירה מול מודלי הקול החדשים, ואנתרופיק היא חברה פרטית שמניתה נסחרת במדד בתיק.",
+   "k": 2026122376,
+   "macro": "התחרות בין מעבדות ה-AI מתגברת, ומודלי הקול מוסיפים ממד חדש לשוק המשתמשים.",
+   "src": "CNBC",
+   "sum": "OpenAI, Anthropic ו-Meta מרחיבות כלי AI קוליים במטרה לזכות במשתמשים. מניית אנתרופיק (ANT) נסחרה ב-137.85 דולר לאחר ירידה של 7.17% ב-22.12.",
+   "t": [
+    "GOOG",
+    "META"
+   ],
+   "title": "עידן הקול של ה-AI מתחיל כש-OpenAI, Anthropic ו-Meta מתחרות על משתמשים",
+   "tone": "acc",
+   "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
    "auto": true
   }
  ]

@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "23.12.2026",
+ "eff": {
+  "MU": "±",
+  "NVDA": "±",
+  "AVGO": "±"
+ },
+ "impact": "מיקרון (MU), אנבידיה (NVDA) וברודקום (AVGO) נמצאות במוקד ההערכה, ולכן כל אכזבה בתחזיות תשפיע עליהן במיוחד.",
+ "k": 2026122374,
+ "macro": "מגזר השבבים נושא את עיקר נטל הצמיחה בשוק ה-AI, ולכן ריכוזיות זו הופכת את המגזר לרגיש במיוחד לשינוי בציפיות.",
+ "src": "Yahoo Finance",
+ "sum": "לפי ברין טלקינגטון, מיקרון, אנבידיה וברודקום אמורות להניע כ-40% מצמיחת הרווחים בשנה הבאה, ולכן כל החלקה בהן תהיה משמעותית.",
+ "t": [
+  "MU",
+  "NVDA",
+  "AVGO"
+ ],
+ "title": "שלוש חברות סמיקונדקטור צפויות להניע כ-40% מצמיחת הרווחים בשנה הבאה",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/three-semis-drive-about-40-of-earnings-growth-next-year-per-bryn-talkington-micron-nvidia-and-broadcom-cant-slip?ref=yahoofinance&tlnk=yf-261223-pg692282&.tsrc=rss",
+ "auto": true
+}

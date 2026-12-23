@@ -1,0 +1,23 @@
+{
+ "cat": "אנרגיה",
+ "d": "23.12.2026",
+ "eff": {
+  "BE": "-",
+  "VRT": "±",
+  "CEG": "±"
+ },
+ "impact": "בלום אנרג׳י (BE) מושפעת מעיכובים בפרויקטים, ומהתחרות על חשמל למרכזי נתונים שמשפיעה גם על ורטיב (VRT) ו-Constellation Energy (CEG).",
+ "k": 2026122375,
+ "macro": "הביקוש הגובר לחשמל למרכזי נתונים מייצר הזדמנויות בתחום האנרגיה, אך גם חושף סיכוני ביצוע.",
+ "src": "Yahoo Finance",
+ "sum": "מניית Bloom Energy (BE) נסחרה בירידה חדה יותר מהשוק הרחב. המניה נסחרה ב-207.01 דולר לאחר ירידה של 1.76% ב-22.12. ידיעה נוספת מציינת עיכוב של שלושה חודשים בפרויקט מרכזי של תאי דלק.",
+ "t": [
+  "BE",
+  "VRT",
+  "CEG"
+ ],
+ "title": "Bloom Energy (BE) צונחת יותר מהשוק הרחב",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRUFsUlVveUIyejNFcktlMVhfeGhNZnRCODNKOVY0MkMzYzh5UlE0RWJxVGk3bzFrYlowOXloelcxMDA1alFPTnBXZFY4Mm4wV19KazV5b1l2OHRDSFNPSDVGZVB0SVVvWnhOT0duV3hvR1dZTW9WS1R6N05rSHFNRm5rNlI3RFRpSXkzVmZNX3piRkZNZGZaX0Uwbw?oc=5",
+ "auto": true
+}
