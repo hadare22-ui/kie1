@@ -1,0 +1,23 @@
+{
+ "cat": "תוכנה",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט (MSFT), אלפבית (GOOG) ואמזון (AMZN) מושפעות ככל שהן משקיעות ב-Anthropic ו-OpenAI ומשלבות את המודלים בשירותיהן.",
+ "k": 2026122292,
+ "macro": "התחרות בין מעבדות ה-AI מתחממת, וגם השאלות הרגולטוריות והבטיחותיות הופכות לדגש מרכזי בשוק.",
+ "src": "CNBC",
+ "sum": "Anthropic ו-OpenAI הציגו מודלים חדשים באותו יום, על רקע הוויכוח הציבורי בנושא בטיחות AI. מניית Anthropic נסחרת בירידה של 4.24% ביום האחרון, אחרי הכניסה למדד Nasdaq-100.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "Anthropic ו-OpenAI חושפות מודלי בינה מלאכותית חדשים",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVnE2WF96ODJwU19sVldpR1h3VFRTZWJRWWVFUWdSV1JhWlBQU1A2dWxieHA5ZmdjNGhNN21pN2VyZ1BuNW9aVmp6TGV5YXYyakdtZy1QQWl3T0x3V1NuOEE4ZDZlQ1VNOG1wbUM2Wk1WUWlWbTMtbmhuR1hXOV9DQlF0VnpmX2hGZTVpblF0bW1FNHJpTDA2LVRvYlJTeXNKa3JlZExpdUxzU1Bh?oc=5",
+ "auto": true
+}

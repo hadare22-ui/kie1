@@ -1,0 +1,25 @@
+{
+ "cat": "שבבים",
+ "d": "22.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) היא המוקד הישיר של הידיעה, ומניות הספקים והלקוחות שלה בתיק - טי-אס-אם-סי (TSM), קורוויב (CRWV) ונביוס (NBIS) - מושפעות מההשפעה על שרשרת הביקוש לשבבי AI.",
+ "k": 2026122295,
+ "macro": "ההורדה משקפת שינוי במדד הסיכון לשוק ה-AI, בתקופה שבה הרגולציה על הייצוא לסין מתהדקת.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנבידיה צנחה בכ-4.6% לאחר שסוכנות S&P הורידה את דירוג האשראי שלה בשלב אחד, בעקבות חששות ממבנה הממשל וביקורת על היצוא. המניה נסחרת כעת במחיר של כ-134.93 דולר.",
+ "t": [
+  "NVDA",
+  "TSM",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "S&P מורידה את דירוג האשראי של אנבידיה בשלב אחד ומזהירה מהורדה נוספת",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXVidVdkY1ZVVE9GWFhOVjRJSEhuSVg5WkdNTG80bnZlX2k5ekdNWmpOanhOQUh0WXo5dFdvcUg0SEt0UzNUMzM3ZHJmR3RDdXNqcTdEeWtZczRxQ3hQNjZPR0drTWxMbXlfcUtibWF6MHh1V2c5WXhTT1Q3RzgwN2t1c3Jla2syRkREdlh5WEpTUTE0NnRyLVp6WkJNdkw5a00zUGZNZUV3TUZJNXJmRm9GT2NRQzhLRzl0X1Nn?oc=5",
+ "auto": true
+}

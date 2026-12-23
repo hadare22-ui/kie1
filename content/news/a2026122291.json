@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "22.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-",
+  "NVDA": "-"
+ },
+ "impact": "CoreWeave (CRWV) ונביוס (NBIS) חשופות לסיכוני מימון ולתנודתיות בשוק ה-AI, ואנבידיה (NVDA) מושפעת כספקית השבבים המרכזית.",
+ "k": 2026122291,
+ "macro": "הסקטור כולו נלחץ מחששות רגולטוריים והתרחבות חובות ההשקעה בתשתיות AI.",
+ "src": "TIKR.com",
+ "sum": "מניית CoreWeave ירדה ב-7% כשההצבעה 331-0 בבית הנבחרים על הצעת חוק לייצוא שבבים משכה את מניות הבינה המלאכותית כלפי מטה. כמו כן, אנליסט מזהיר מסיכון לפשיטת רגל של החברה.",
+ "t": [
+  "CRWV",
+  "NBIS",
+  "NVDA"
+ ],
+ "title": "CoreWeave צונחת ב-7% בעקבות הצבעת בית הנבחרים על חוק הייצוא לשבבים",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQX0JscTl6R0hBMVU1aGNRcmJwZTJsM3Z0MnRKVUtDTHRqRXpocVRQYWZVdlI5aDk5WUNZMjNtQW8xV3lTSGtHU1pZeVMyRXJ6SGMxdDRmZGE5LVowNndTenRTWEk3dU5GMkV5YUJQal9GV1QxMk5hTnEwYjNlMjJyVzM4dVdVRkVvZ0VjQy1yRUY4QTQyYzZIR1V1cXI1WHlfazM2LUhFNHJLWTRlcWNHdHF3SEo2UTlrcllzUVd3VXhCUm1HRV9JVWI2bWlYSGZYTXVfZ0JkemotQmY5Sm4w?oc=5",
+ "auto": true
+}

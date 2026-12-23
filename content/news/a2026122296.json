@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "22.12.2026",
+ "eff": {
+  "MSFT": "±",
+  "GOOG": "±",
+  "ANT": "±"
+ },
+ "impact": "הידיעה נוגעת לחברות בתיק שמעורבות בשרשרת ההשקעות ובמודלי ה-AI, ובראשן מיקרוסופט (MSFT), אלפבית (GOOG) ואנתרופיק (ANT), אם כי אין כאן שינוי מוגדר במחירי המניות.",
+ "k": 2026122296,
+ "macro": "הנושא ממחיש את התחרות הגוברת סביב מודלי AI ואת המעבר של חברות פרטיות לשוק הציבורי.",
+ "src": "Yahoo Finance",
+ "sum": "דיווחים מעלים את האפשרות ש-OpenAI תפנה לבורסה כבר ב-2027. בכתבה נסקרות דרכים שונות לחשיפה לחברה לפני כניסתה לבורסה.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "ANT"
+ ],
+ "title": "OpenAI עשויה לצאת לבורסה ב-2027 - ומה אפשר לעשות כבר היום כדי להיחשף",
+ "tone": "acc",
+ "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTDdYRjVpemVlY24xMnA4OXRIRVU5dWpNYlo5cFRHVzNFZTRMeHNWOE92NndGcmxhRXNYQS16ZFo5NUVRcHVHQ01pRkVsV2hIcl9kRU1FeHhGSnZEbVFZUUFNQzRLYVdCTFNBRE1GT1FFSVV6VkRjWE1QTEpEWUEwMEZoT3dkTjB2VnpCMGEwS3d3UUl4?oc=5",
+ "auto": true
+}

@@ -1,0 +1,25 @@
+{
+ "cat": "תוכנה",
+ "d": "23.12.2026",
+ "eff": {
+  "ANT": "-",
+  "AMZN": "±",
+  "GOOG": "±",
+  "MSFT": "±"
+ },
+ "impact": "אנתרופיק משפיעה על אמזון וגוגל כמשקיעות וכשותפות ענן, ועל תחושת המשקיעים בענף המודלים.",
+ "k": 2026122354,
+ "macro": "הנפקות הענק בענף ה-AI נבחנות מחדש על ידי השוק, ומניות המודלים מתמחרות סיכון גבוה יותר.",
+ "src": "ביזפורטל",
+ "sum": "מניית אנתרופיק נפלה ב-7.17% ביום האחרון, גם לאחר שורת הכרזות על מוצרים. דיווחים מציינים גם סיכוני שליטה על סוכני ה-AI שמפתחים מודלים.",
+ "t": [
+  "ANT",
+  "AMZN",
+  "GOOG",
+  "MSFT"
+ ],
+ "title": "מניית אנתרופיק ממשיכה לרדת לאחר ההנפקה במדד נאסד״ק-100",
+ "tone": "warn",
+ "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UUTlKc0lpVkVtak9mbGtWQkVyLVhTSGN1dTlvVmxpZXo1LVlTeXBJM0JnLUlTb2lTcHI2WjJWNEhGdi1pQUwwSmp4V1RfYVVxOUp1Xzlld3RubUxxVHB1TGxOWVVBRjlHZ2k5ZjRWdG4?oc=5",
+ "auto": true
+}
