@@ -129,6 +129,11 @@ NOT_STOCK = set("VIX VXN MOVE ROE ROA EPS CEO CFO CTO ETF IPO GDP CPI PPI PCE FO
                  "COMP DJI RUT SOX TWII KOSPI NIFTY SSE HSI DAX CAC FTSE STOXX TA".split())
 
 
+# 23.12: "מניות מדד FTSE 100 בלונדון זינקו" נפסל כתנועת מניה אמריקאית — משפט על שוק זר (בלי מניה מהתיק) לא נבדק
+FOREIGN_RX = re.compile(r"לונדון|בריטני|אירופ|גרמני|צרפת|פריז|פרנקפורט|FTSE|DAX|CAC|STOXX|טוקיו|יפן|ניקיי|Nikkei|סיאול|קוריאה|קוספי|KOSPI|"
+                        r"הונג[ -]?קונג|האנג סנג|שנגחאי|סין|טייוואן|הודו|סעודי|תדאול|Tadawul|מפרץ|דובאי|אבו דאבי|קטאר|אוסטרלי|קנדה|טורונטו|ברזיל|מקסיקו|תל[ -]אביב|ת״א")
+
+
 def _names_stock(sen, names):
     if any(n and n in sen for n in names):
         return True
@@ -162,6 +167,6 @@ def check_text(text, now, names=()):
         for sen in re.split(r"(?<=[.!?])\s+", para):
             if QUAL_RX.search(sen):
                 ctx = True
-            elif MOVE_RX.search(sen) and _names_stock(sen, names) and not ctx:
+            elif MOVE_RX.search(sen) and _names_stock(sen, names) and not ctx and not (FOREIGN_RX.search(sen) and not any(n and n in sen for n in names)):
                 errs.append("תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): " + sen.strip()[:60])
     return errs[:3]

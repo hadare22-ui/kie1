@@ -748,22 +748,31 @@ function vRegion(key) {
 function hasHe() { for (var i = 0; i < arguments.length; i++) if (/[\u0590-\u05FF]/.test(arguments[i] || '')) return true; return false; }
 function newsCard(n) {
   var eff = n.eff || {}, ek = Object.keys(eff);
-  return '<article class="panel news"><header class="nh"><span class="pill ' + n.tone + '">' + n.cat + '</span><span class="note">' + n.src + ' · ' + N(n.d) + '</span>' + (n.flag ? '<span class="flag">' + n.flag + '</span>' : '') + '</header>' +
+  return '<article class="panel news"><header class="nh"><span class="pill ' + n.tone + '">' + newsCat(n.cat) + '</span><span class="note">' + n.src + ' · ' + N(n.d) + '</span>' + (n.flag ? '<span class="flag">' + n.flag + '</span>' : '') + '</header>' +
     '<h3><a href="' + n.url + '" target="_blank" rel="noopener">' + n.title + '</a></h3><p class="prose">' + n.sum + '</p>' +
     (n.macro ? '<div class="impact"><b>תובנת מאקרו:</b> ' + n.macro + '</div>' : '') +
     '<div class="impact"><b>ההשפעה על התיק:</b> ' + n.impact + '</div>' +
     (n.t.length ? '<div class="links">' + n.t.map(function (x) { var e = eff[x]; return '<a href="#co-' + x.toLowerCase() + '">' + x + (e ? ' ' + (e === '+' ? '▲' : e === '-' ? '▼' : '●') : '') + '</a>'; }).join('') + '</div>' : '') + '</article>';
 }
-var NEWS_FILTER = 'הכול', NEWS_T = 'הכול';
+var NEWS_FILTER = 'הכול', NEWS_T = 'הכול', NEWS_N = 12;
+/* 23.12: קטגוריות שהמודל כתב בכמה צורות ("AI · מימון", "AI / מימון", "AI מימון") — מאוחדות לרשימה קבועה */
+var NEWS_CATS = [['בינה מלאכותית', /^(AI|בינה מלאכותית)/], ['שבבים', /^(שבבים|זיכרון)/], ['ענן ותשתיות', /^(ענן|תשתיות)/], ['תוכנה וסייבר', /^(תוכנה|סייבר)/], ['אנרגיה', /^אנרגיה/],
+  ['רגולציה וממשל', /^(רגולציה|ממשל|גיאופוליטיקה)/], ['מאקרו ושווקים', /^(מאקרו|מדדים)/], ['פיננסים', /^(פינטק|מימון)/], ['ביטחון וחלל', /^(ביטחון|חלל)/]];
+function newsCat(c) { c = String(c || '').trim(); for (var i = 0; i < NEWS_CATS.length; i++) if (NEWS_CATS[i][1].test(c)) return NEWS_CATS[i][0]; return 'אחר'; }
 function vNews() {
   var W = window.NEWS, cats = ['הכול'], tick = ['הכול'].concat(PORTFOLIO);
-  W.items.forEach(function (n) { if (cats.indexOf(n.cat) < 0) cats.push(n.cat); });
-  var items = W.items.filter(function (n) { return hasHe(n.title, n.sum) && (NEWS_FILTER === 'הכול' || n.cat === NEWS_FILTER) && (NEWS_T === 'הכול' || n.t.indexOf(NEWS_T) > -1); });
+  W.items.forEach(function (n) { var c = newsCat(n.cat); if (cats.indexOf(c) < 0) cats.push(c); });
+  cats = ['הכול'].concat(NEWS_CATS.map(function (x) { return x[0]; }).concat(['אחר']).filter(function (c) { return cats.indexOf(c) > -1; }));
+  var items = W.items.filter(function (n) { return hasHe(n.title, n.sum) && (NEWS_FILTER === 'הכול' || newsCat(n.cat) === NEWS_FILTER) && (NEWS_T === 'הכול' || n.t.indexOf(NEWS_T) > -1); });
   var chip = function (attr, c, cur) { return '<a href="#news" ' + attr + '="' + c + '"' + (c === cur ? ' style="border-color:var(--cyan);color:var(--cyan)"' : '') + '>' + c + '</a>'; };
-  var out = '', last = '';
-  items.forEach(function (n) { if (n.d !== last) { last = n.d; out += '<h2 class="dayh" style="margin:22px 0 10px">' + N(n.d) + '</h2>'; } out += newsCard(n); });
+  /* 23.12: הפיד הציג את כל 10 הימים בבת אחת (כ-170 אלף פיקסלים בנייד) — עכשיו 12 כתבות, ועוד 12 בכל לחיצה */
+  var out = '', last = '', more = Math.max(0, items.length - NEWS_N);
+  items.slice(0, NEWS_N).forEach(function (n) { if (n.d !== last) { last = n.d; out += '<h2 class="dayh" style="margin:22px 0 10px">' + N(n.d) + '</h2>'; } out += newsCard(n); });
+  if (more) out += '<div class="links" style="justify-content:center;margin:16px 0"><a href="#news" data-nmore="1">הצג עוד ' + Math.min(12, more) + ' כתבות (נשארו ' + more + ') ↓</a></div>';
+  var today = new Date(), td = ('0' + today.getDate()).slice(-2) + '.' + ('0' + (today.getMonth() + 1)).slice(-2) + '.' + today.getFullYear();
+  var ins = (W.insights || []).length && W.insights_date === td;  /* תובנות שנכתבו ביום אחר — לא מוצגות כ"תובנות היום" */
   return '<div class="hero"><div class="eyebrow">חדשות · עודכן ' + W.updated + ' · ' + W.count + ' כתבות</div><h1>החדשות שמזיזות את <span class="hl">התיק שלך</span></h1><p class="lede">פיד יומי ממקורות מאושרים: תקציר, תובנת מאקרו והשפעה על כל מניה בתיק.</p><p class="note">' + W.note + '</p></div>' +
-    '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>תובנות היום</h2></div><div class="grid g2">' + W.insights.map(function (s) { return '<div class="panel"><h3>' + s.h + '</h3><p class="prose">' + s.p + '</p><div class="links">' + s.t.map(function (x) { return '<a href="#co-' + x.toLowerCase() + '">' + x + '</a>'; }).join('') + '</div></div>'; }).join('') + '</div></section>' +
+    (!ins ? '' : '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>תובנות היום</h2></div><div class="grid g2">' + W.insights.map(function (s) { return '<div class="panel"><h3>' + s.h + '</h3><p class="prose">' + s.p + '</p><div class="links">' + s.t.map(function (x) { return '<a href="#co-' + x.toLowerCase() + '">' + x + '</a>'; }).join('') + '</div></div>'; }).join('') + '</div></section>') +
     '<div class="links" style="margin:16px 0 8px">' + cats.map(function (c) { return chip('data-nf', c, NEWS_FILTER); }).join('') + '</div>' +
     '<div class="links" style="margin-bottom:16px">' + tick.map(function (c) { return chip('data-nt', c, NEWS_T); }).join('') + '</div>' +
     '<div class="stack">' + (out || '<p class="note">אין כתבות מתאימות לסינון.</p>') + '</div>';
@@ -850,8 +859,9 @@ document.addEventListener('click', function (e) {
   function copy() { try { navigator.clipboard.writeText(u).then(function () { toast('הקישור הועתק'); }, function () { prompt('העתיקו את הקישור', u); }); } catch (x) { prompt('העתיקו את הקישור', u); } }
   if (navigator.share) navigator.share({ title: tt, url: u }).catch(function (x) { if (!x || x.name !== 'AbortError') copy(); }); else copy();
 });
-document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nf]') : null; if (!f) return; e.preventDefault(); NEWS_FILTER = f.getAttribute('data-nf'); route(); });
-document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nt]') : null; if (!f) return; e.preventDefault(); NEWS_T = f.getAttribute('data-nt'); route(); });
+document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nf]') : null; if (!f) return; e.preventDefault(); NEWS_FILTER = f.getAttribute('data-nf'); NEWS_N = 12; route(); });
+document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nt]') : null; if (!f) return; e.preventDefault(); NEWS_T = f.getAttribute('data-nt'); NEWS_N = 12; route(); });
+document.addEventListener('click', function (e) { var f = e.target.closest ? e.target.closest('[data-nmore]') : null; if (!f) return; e.preventDefault(); var y = window.scrollY; NEWS_N += 12; route(); setTimeout(function () { window.scrollTo(0, y); }, 30); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('#pop').hidden = true; });
 
 /* ---------- charts & portfolio views (v26) ---------- */
@@ -3319,16 +3329,20 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
       var all = Object.keys(D.items).map(function (k) { return D.items[k]; }).filter(function (x) { return !onlyT || (x.impacts || []).some(function (i) { return i.t === onlyT; }); });
       if (!all.length) { el.remove(); return; }
       var byDay = {}; all.forEach(function (x) { (byDay[x.day] = byDay[x.day] || []).push(x); });
-      var dk = Object.keys(byDay).sort(function (a, b) { return vxD(b) - vxD(a); }).slice(0, onlyT ? 10 : 3);
+      var dk = Object.keys(byDay).sort(function (a, b) { return vxD(b) - vxD(a); }).slice(0, onlyT ? 10 : 1); /* 23.12: בעמוד החדשות — היום האחרון בלבד */
       var card = function (x) {
         var imp = (x.impacts || []).filter(function (i) { return !onlyT || i.t === onlyT; });
         var u = /^https?:\/\//.test(x.link || '') ? esc(x.link) : '#news';
         return '<div class="panel"><h3><a href="' + u + '" target="_blank" rel="noopener">' + esc(x.title_he || x.title) + '</a></h3>' +
           '<p class="note">' + esc(x.src || '') + (x.dom ? ' · ' + esc(x.dom) : '') + (x.time ? ' · ' + N(esc(x.time)) : '') + (x.kind === 'opinion' ? ' · טור דעה' : '') + (x.basis !== 'article' ? ' · מבוסס על הכותרת והתקציר' : '') + '</p>' +
-          '<p class="prose"><b>מה דווח.</b> ' + esc(x.summary) + '</p>' + (x.behind ? '<p class="prose"><b>מה עומד מאחורי זה.</b> ' + esc(x.behind) + '</p>' : '') +
+          '<p class="prose"><b>מה דווח.</b> ' + esc(x.summary) + '</p>' +
+          (imp.length ? '<div class="links">' + imp.map(function (i) { return '<span>' + link(i.t) + ' ' + arrow(i.dir) + '</span>'; }).join(' ') + '</div>' : '') +
+          /* 23.12: כל כרטיס היה פתוח במלואו (45 אלף פיקסלים בנייד) — הפירוט נפתח בלחיצה */
+          '<details class="lv-more lv-full"><summary>' + (x.report && x.report.length > 1 ? 'הניתוח המלא של הכתבה' : 'מה עומד מאחורי זה וההשפעה על התיק') + '</summary><div class="lv-full-b">' +
+          (x.behind ? '<p class="prose"><b>מה עומד מאחורי זה.</b> ' + esc(x.behind) + '</p>' : '') +
           '<ul class="prose">' + imp.map(function (i) { return '<li>' + link(i.t) + ' ' + arrow(i.dir) + ' ' + dots(i.str) + ' — ' + esc(i.why) + '</li>'; }).join('') + '</ul>' +
-          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') +
-          (x.report && x.report.length > 1 ? '<details class="lv-more lv-full"><summary>הניתוח המלא של הכתבה</summary>' + fullHtml(x, false) + '</details>' : '') + '</div>';
+          (!onlyT && x.portfolio ? '<p class="prose"><b>לתיק.</b> ' + esc(x.portfolio) + '</p>' : '') + '</div>' +
+          (x.report && x.report.length > 1 ? fullHtml(x, false) : '') + '</details></div>';
       };
       var h = '<div class="sec-h"><span class="idx">◎</span><h2>' + (onlyT ? 'ניתוח מעמיק של החדשות על ' + esc(onlyT) : 'ניתוח מעמיק: מה עומד מאחורי החדשות') + '</h2></div>' +
         '<p class="note">ניתוח של הכתבות המלאות מתוך החדשות החמות: מה דווח, מה עומד מאחורי זה, וההשפעה על כל מניה בתיק (▲ חיובית, ▼ שלילית, ◆ לא ברורה; ●●● עוצמה). הערכה אנליטית — אינה המלצה.</p>';
@@ -3337,7 +3351,8 @@ a[data-pay]+.lv-pay,.lv-pay{margin-inline-start:.45em}
         h += '<h3 class="dayh" style="margin:18px 0 8px">' + N(esc(d)) + '</h3>';
         if (!onlyT && (S.summary || Object.keys(net).length)) h += '<div class="panel"><h3>ההשפעה על התיק היום</h3>' + (S.summary ? '<p class="prose">' + esc(S.summary) + '</p>' : '') +
           '<div class="links">' + Object.keys(net).map(function (t) { var v = net[t].net; return '<span>' + link(t) + ' <b class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : '') + N(String(v)) + '</b></span>'; }).join(' ') + '</div></div>';
-        h += '<div class="stack">' + byDay[d].sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }).map(card).join('') + '</div>';
+        var L = byDay[d].sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }), K = onlyT ? 99 : 6;
+        h += '<div class="stack">' + L.slice(0, K).map(card).join('') + '</div>' + (L.length > K ? '<details class="lv-more"><summary>עוד ' + (L.length - K) + ' ניתוחים מהיום</summary><div class="stack" style="margin-top:12px">' + L.slice(K).map(card).join('') + '</div></details>' : '');
       });
       el.innerHTML = h;
     };
