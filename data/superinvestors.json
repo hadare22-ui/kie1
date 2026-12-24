@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T13:55+00:00",
+ "generated": "2026-12-24T14:59+00:00",
  "src": "SEC EDGAR — דוחות 13F-HR",
  "funds": [
   {
@@ -1060,16 +1060,16 @@
   {
    "he": "Greenlight",
    "who": "דייוויד איינהורן",
-   "cik": 1079114,
-   "filer_cik": 1079114,
-   "acc": "0001172661-24-001512",
-   "period": "2023-12-31",
-   "quarter": "רבעון 4 2023",
-   "filed": "2024-02-14",
+   "cik": 1489933,
+   "filer_cik": 1489933,
+   "acc": "0001172661-26-005372",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
    "holdings": {},
    "pv": 3,
-   "prev_period": "2023-09-30",
-   "stale": true
+   "prev_period": "2026-06-30",
+   "stale": false
   },
   {
    "he": "Himalaya",
