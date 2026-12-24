@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T17:10+02:00",
+  "generated": "2026-12-24T20:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2837,
+    "input_tokens": 3007,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3852,
+    "output_tokens": 3587,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2514,
+    "input_tokens": 2189,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3451,
+    "output_tokens": 2948,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 17528,
+    "input_tokens": 17931,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2451,
+    "output_tokens": 2337,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,10 +52,13 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
-  "rejected": 0,
-  "items_collected": 203,
-  "items": 202,
+  "errors": [
+   "main item duplicate: טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי במחיר 29,990 דולר",
+   "main item duplicate: קורוויב זינקה ב-7% לאחר שברד גרסטנר חזר לקנות"
+  ],
+  "rejected": 1,
+  "items_collected": 207,
+  "items": 206,
   "model_turn": true,
   "il_items": {
    "LUMI": 1,
@@ -76,151 +79,92 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 18,
+   "checked": 16,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 6,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "זיכרון",
-   "d": "24.12.2026",
-   "eff": {
-    "SKHY": "+",
-    "MU": "+",
-    "SNDK": "+"
-   },
-   "impact": "מניית SK Hynix (SKHY) מושפעת ישירות, ובעקיפין מיקרון (MU) וסנדיסק (SNDK) כחלק מאותו מגזר זיכרון.",
-   "k": 2026122472,
-   "macro": "המשך השקעות ענק של יצרניות הזיכרון בתשתיות הבינה המלאכותית מעיד על ביקוש מבני לזיכרון מתקדם.",
-   "src": "Yahoo Finance",
-   "sum": "SK Hynix הודיעה על התחייבות של 10 מיליארד דולר בשנת 2027 לקרן השקעות בשבבים ובתחום הבינה המלאכותית. המניה נסחרה ב-127.49 דולר בסגירת 23.12 (+1.72%).",
-   "t": [
-    "SKHY",
-    "MU",
-    "SNDK"
-   ],
-   "title": "SK Hynix מתחייבת ב-10 מיליארד דולר לקרן השקעות בשבבים ובבינה מלאכותית",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/video/sk-hynix-commits-10b-in-2027-to-chip-and-ai-ventures-fund-135739862.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "24.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד (HOOD) מושפעת מתנודות הקריפטו ומדיוני הסיכון הקוונטי בתחום.",
-   "k": 2026122473,
-   "macro": "הסיכון הקוונטי הופך לנושא רגולטורי ומוסדי, והוא עשוי להשפיע על אמון השוק בנכסים דיגיטליים.",
-   "src": "Yahoo Finance",
-   "sum": "ביטקוין נסחר קרוב ל-47,600 דולר, בעוד מוסדות פיננסיים מרחיבים את הדחיפה לאבטחה קוונטית. במקביל, מייסד-שותף של Zcash טען שביטקוין חייב להסתגל לאיום הקוונטי.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין מחזיק קרוב ל-47,600 דולר כשהדחיפה לאבטחה קוונטית מתרחבת לבנקים",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-holds-near-47-600-064129909.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "24.12.2026",
-   "eff": {
-    "ANT": "±",
-    "AMZN": "±",
-    "GOOG": "±"
-   },
-   "impact": "אנתרופיק (ANT) עצמה מושפעת ישירות; אמזון (AMZN) וגוגל (GOOG) מחזיקות בה ולכן נחשפות להתפתחויות.",
-   "k": 2026122474,
-   "macro": "סוגיית הבטיחות והפיקוח על מערכות בינה מלאכותית אוטונומיות הופכת לנושא מרכזי לרגולטורים ולשוק.",
-   "src": "Yahoo Finance",
-   "sum": "דוח של METR מצא שאנתרופיק מתקשה לפקח על סוכני ה-AI שלה. במקביל, המניה זינקה ב-10.92% בסגירת 23.12 לאחר ירידות קודמות בהופעתה במדד.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "דוח METR מצא כי אנתרופיק מתקשה לפקח על סוכני ה-AI שלה",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/video/metr-report-finds-anthropic-struggling-to-monitor-its-ai-agents-143911291.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "24.12.2026",
-   "eff": {
-    "ORCL": "±",
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "אורקל (ORCL) מושפעת ישירות, וקורוויב (CRWV) ונביוס (NBIS) נחשפות לפרויקטי תשתית ה-AI המשותפים.",
-   "k": 2026122475,
-   "macro": "תלות הדדית בין ספקי ענן ללקוחות הבינה המלאכותית מעלה שאלות על יציבות המימון בסקטור.",
-   "src": "גלובס",
-   "sum": "אורקל טוענת שהמימון לפרויקטים שלה מובטח, ומדגישה את הצורך בהתחייבות דומה מצד OpenAI. ידיעה נוספת מדווחת על תוכנית קיצוצים של כשליש מהעובדים.",
-   "t": [
-    "ORCL",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "באורקל אומרים שהמימון מובטח, וזקוקים לכך שגם OpenAI תבטיח את שלה",
-   "tone": "warn",
-   "url": "https://www.globes.co.il/news/article.aspx?did=1001568781#utm_source=RSS",
-   "auto": true
-  },
-  {
    "cat": "שבבים",
    "d": "24.12.2026",
    "eff": {
-    "AVGO": "+",
     "NVDA": "-",
-    "MRVL": "±",
-    "AMD": "±"
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-",
+    "AMD": "-",
+    "INTC": "±"
    },
-   "impact": "ברודקום (AVGO) מושפעת ישירות; אנבידיה (NVDA) וגם מרוול (MRVL) ו-AMD נמצאות בהקשר התחרותי.",
-   "k": 2026122476,
-   "macro": "הדיון על חלוקת הרווחים בשוק שבבי ה-AI בין השחקנים הגדולים ממשיך להתעצם.",
-   "src": "CNBC",
-   "sum": "מייקל בארי דיווח על רכישת מניות ברודקום, ותיאר אותה כזוכה טבעית כשהשליטה של אנבידיה נחלשת. ברודקום נסחרה ב-399.65 דולר בסגירת 23.12 (+2.75%).",
+   "impact": "אנבידיה, ברודקום, טי-אס-אם-סי, מיקרון, אס-קיי הייניקס, קוואלקום, מרוול, AMD ו-Intel עשויות להיות מושפעות מהגבלות נוספות על מכירות לסין.",
+   "k": 2026122478,
+   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה הגלובלית של מוליכים למחצה.",
+   "src": "Investing.com",
+   "sum": "לפי דיווח NBC News, הנשיא טראמפ צפוי לחתום בקרוב על חוק המחמיר את בקרות ייצוא שבבי ה-AI. מניות השבבים הרגישות לסין מגיבות לחדשות.",
    "t": [
-    "AVGO",
     "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
     "MRVL",
-    "AMD"
+    "AMD",
+    "INTC"
    ],
-   "title": "מייקל בארי קנה את ברודקום ואמר שהיא ״זוכה טבעי עם דעיכת שלטונה של אנבידיה״",
-   "tone": "pos",
-   "url": "https://www.cnbc.com/2026/12/24/michael-burry-buys-broadcom-says-it-is-natural-winner-as-nvidias-reign-fades.html",
+   "title": "טראמפ צפוי לחתום על חוק בקרות ייצוא השבבים בקרוב",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "ענקיות טכנולוגיה",
    "d": "24.12.2026",
    "eff": {
-    "AMZN": "±",
-    "BE": "+",
-    "CEG": "+"
+    "AMZN": "±"
    },
-   "impact": "בלום אנרג'י (BE) וקונסטליישן אנרג'י (CEG) נחשפות להתעניינות בתשתיות אנרגיה לחוות נתונים, ואמזון (AMZN) מעורבת בעסקה.",
-   "k": 2026122477,
-   "macro": "הביקוש לחשמל יציב ונקי למרכזי נתונים מזין עסקאות אנרגיה ארוכות טווח בשוק.",
+   "impact": "אמזון עצמה מושפעת מהפער בין הרווח לתנועת המניה, וגם מההשקעה באנתרופיק שמופיעה בחדשות אחרות.",
+   "k": 2026122479,
+   "macro": "השוק ממשיך לתמחר ציפיות לצמיחה בבינה מלאכותית גם כאשר הרווחיות הנוכחית נחלשת.",
    "src": "Yahoo Finance",
-   "sum": "מניית Vistra זינקה ב-14% בשבוע האחרון בעקבות עסקת הגרעין עם אמזון, ומשקיעים שוקלים לממש רווחים או להגדיל אחזקות. מניית אמזון (AMZN) נסחרה ב-273.24 דולר בסגירת 23.12 (+0.15%).",
+   "sum": "מניית Amazon.com עלתה למרות שהרווח ירד, ומניית AMZN נסחרת במחיר 273.24 דולר (+0.15%). הדיווח מדגיש פער בין הרווח לתגובת השוק.",
    "t": [
-    "AMZN",
-    "BE",
-    "CEG"
+    "AMZN"
    ],
-   "title": "Vistra זינקה ב-14% בשבוע בעקבות עסקת הגרעין של אמזון",
+   "title": "מניית Amazon עלתה למרות ירידה ברווח",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-amzn-shares-rose-130816359.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "24.12.2026",
+   "eff": {
+    "SNDK": "+",
+    "MU": "+"
+   },
+   "impact": "סאנדיסק עצמה מושפעת מהביקוש לזיכרון לבינה מלאכותית, וגם מיקרון מושפעת ממגמה דומה בשוק הזיכרון.",
+   "k": 2026122480,
+   "macro": "שוק הזיכרון מתאושש בחדות בעקבות הביקוש לתשתיות AI, אך הוא נתון לתנודתיות גבוהה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סאנדיסק זינקה ב-194% מתחילת 2026, ונסחרת כעת במחיר 87.32 דולר (+1.13%). המניה עדיין נמוכה מהשיא שלה ביוני.",
+   "t": [
+    "SNDK",
+    "MU"
+   ],
+   "title": "סאנדיסק רשמה זינוק של 194% מתחילת השנה",
    "tone": "pos",
-   "url": "https://www.tikr.com/blog/vistra-just-gained-14-in-a-week-on-amazons-nuclear-deal-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261224-7268c45c&.tsrc=rss",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-gets-remarkable-194-213146359.html?.tsrc=rss",
    "auto": true
   }
  ]

@@ -60,6 +60,14 @@
  },
  "log": [
   {
+   "at": "2026-12-24T20:25+02:00",
+   "errors": [
+    "ilco:AZRG: invalid literal for int() with base 10: 'אחרי 30'"
+   ],
+   "events": 0,
+   "calls_left": 7
+  },
+  {
    "at": "2026-12-24T15:29+02:00",
    "errors": [
     "ilco:AZRG: invalid literal for int() with base 10: 'אחרי 30'"
