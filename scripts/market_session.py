@@ -134,9 +134,14 @@ FOREIGN_RX = re.compile(r"לונדון|בריטני|אירופ|גרמני|צרפ
                         r"הונג[ -]?קונג|האנג סנג|שנגחאי|סין|טייוואן|הודו|סעודי|תדאול|Tadawul|מפרץ|דובאי|אבו דאבי|קטאר|אוסטרלי|קנדה|טורונטו|ברזיל|מקסיקו|תל[ -]אביב|ת״א")
 
 
-def _names_stock(sen, names):
+US_MKT = re.compile(r"וול[ -]סטריט|נאסד|S&P|ענקיות הטכנולוגיה|חברות הטכנולוגיה האמריקאיות|דאו ג׳ונס|הדאו")
+
+
+def _names_stock(sen, names, strict=False):
     if any(n and n in sen for n in names):
         return True
+    if strict:  # 24.12: בחדשות החמות — רק מניה מהתיק או השוק האמריקאי עצמו ("מניית ניסאן זינקה" נפסלה כאילו היא אמריקאית)
+        return bool(US_MKT.search(sen))
     for m in STOCK_RX.finditer(sen):
         tok = m.group(0)
         if not (tok.isascii() and tok.isalpha() and tok.isupper()) or tok not in NOT_STOCK:
@@ -153,7 +158,7 @@ def text_facts(now):
                                       "closed": "הסשן האחרון שנסגר"}[f["us_session"]]}
 
 
-def check_text(text, now, names=()):
+def check_text(text, now, names=(), strict=False):
     """תנועה בלשון עבר במניה אמריקאית 'היום' בלי ציון סשן, כשהמסחר הרגיל טרם נפתח — רשימת שגיאות (ריקה = תקין)."""
     s = session(now, "us")
     # לפני פתיחה רק ביום מסחר: בסוף שבוע ובחג אין "היום" שטרם נפתח, והתנועה האחרונה היא של הסשן שנסגר
@@ -167,6 +172,6 @@ def check_text(text, now, names=()):
         for sen in re.split(r"(?<=[.!?])\s+", para):
             if QUAL_RX.search(sen):
                 ctx = True
-            elif MOVE_RX.search(sen) and _names_stock(sen, names) and not ctx and not (FOREIGN_RX.search(sen) and not any(n and n in sen for n in names)):
+            elif MOVE_RX.search(sen) and _names_stock(sen, names, strict) and not ctx and not (FOREIGN_RX.search(sen) and not any(n and n in sen for n in names)):
                 errs.append("תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): " + sen.strip()[:60])
     return errs[:3]

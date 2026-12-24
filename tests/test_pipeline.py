@@ -4608,3 +4608,14 @@ class FeedpoolQuery(unittest.TestCase):
         self.assertTrue(fp.match("EU Digital Markets Act probe into Amazon marketplace", q))
         self.assertFalse(fp.match("Reuters: markets rally", "EU"))
         self.assertTrue(fp.match('בנק לאומי מעלה ריבית', 'בנק לאומי'))
+
+
+class SessionStrictNews(unittest.TestCase):
+    def test_foreign_stock_move_not_flagged_in_hot_news(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        ms = load_module("market_session")
+        import datetime as _dt
+        pre = _dt.datetime(2026, 12, 14, 11, 0, tzinfo=_dt.timezone.utc)
+        self.assertEqual(ms.check_text("מניית ניסאן זינקה ב-13% לאחר דיווחים על מיזוג.", pre, ["אנבידיה", "NVDA"], strict=True), [])
+        self.assertTrue(ms.check_text("מניית אנבידיה זינקה ב-3%.", pre, ["אנבידיה", "NVDA"], strict=True))
+        self.assertTrue(ms.check_text("מניות וול סטריט ירדו בחדות.", pre, [], strict=True))
