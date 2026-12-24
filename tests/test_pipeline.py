@@ -4587,6 +4587,21 @@ class EventsAuto(unittest.TestCase):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), p1, p2:
             self.assertEqual(self.ev.run(self.now)["events"], 0)
 
+    def test_manual_tl_date_does_not_crash(self):
+        sp = self.tmp / "content/il-stocks/TEVA.json"
+        st = json.loads(sp.read_text())
+        st["tl"] = (st.get("tl") or []) + [["אחרי 30.12", "שורה ידנית", None, "strategy"]]
+        sp.write_text(json.dumps(st, ensure_ascii=False))
+        geo = json.loads((self.tmp / "content/site/ilmarket.json").read_text())
+        old = next(c for c in geo["chapters"] if c["id"] == "geo")["html"]
+        teva = {"tl": [{"date": self.day, "text": "עובדי טבע בכפר סבא עצרו את ייצור האקמול בגלל סגירת מעבדות ופיטורי 150 עובדים", "cat": "strategy"}], "para": "", "review": False}
+        p1, p2 = self._ask([{"changed": False, "html": old}, teva])
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x"}), p1, p2:
+            self.ev.run(self.now)
+        tl = json.loads(sp.read_text())["tl"]
+        self.assertEqual(tl[0][0], "23.12.26")
+        self.assertEqual(tl[-1][0], "אחרי 30.12")
+
     def test_invented_number_never_written_and_retried_later(self):
         bad = {"changed": True, "html": "<p>הריבית ירדה ל-2.75% (בנק ישראל).</p>"}
         p1, p2 = self._ask([bad, bad, bad, {"tl": []}])

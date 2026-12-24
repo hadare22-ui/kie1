@@ -325,8 +325,11 @@ def update_company(t, market, events, now, budget, log, dry):
         return False
     if added:
         def key(r):
-            dd, mm_, yy = r[0].split(".")
-            return (int(yy), int(mm_), int(dd))
+            m = re.fullmatch(r"(\d\d?)\.(\d\d?)\.(\d\d(?:\d\d)?)", str(r[0]).strip())  # שורה ידנית כמו "אחרי 30.12" — בסוף, בלי קריסה (AZRG, 24.12)
+            if not m:
+                return (0, 0, 0)
+            yy = int(m.group(3))
+            return (yy + 2000 if yy < 100 else yy, int(m.group(2)), int(m.group(1)))
         s["tl"] = sorted(added + tl, key=key, reverse=True)
     if para and market == "il":
         para = re.sub(r"^<p>", "<p data-auto=\"events\">", para.strip())
