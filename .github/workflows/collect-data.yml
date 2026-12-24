@@ -95,9 +95,11 @@ jobs:
             python3 scripts/run_step.py "היסטוריית שווי — בנייה ראשונית" -- python3 scripts/val_history_backfill.py
           fi
           python3 scripts/run_step.py "היסטוריית שווי" -- python3 scripts/val_history.py
-      - name: Ideas agent (momentum template, 13F new positions, insider buys, upgrades; paper portfolio vs S&P 500) — non-blocking, no model
+      - name: Ideas agent (momentum template, 13F new positions, insider buys, upgrades, earnings; paper portfolio vs S&P 500; "why now" with Haiku) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: python3 scripts/run_step.py "סוכן הרעיונות" -- python3 scripts/ideas.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:

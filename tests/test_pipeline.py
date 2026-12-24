@@ -4687,3 +4687,35 @@ class Rotation(unittest.TestCase):
         self.assertTrue(next(s for s in out if s["t"] == "XLK")["ratio"] > 100)
         self.assertTrue(next(s for s in out if s["t"] == "XLE")["ratio"] < 100)
         self.assertEqual(len(next(s for s in out if s["t"] == "XLK")["trail"]), 6)
+
+
+class IdeasV2(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.i = load_module("ideas")
+        import datetime as _dt
+        self.d = [_dt.date(2026, 1, 1) + _dt.timedelta(days=k) for k in range(260)]
+
+    def test_regime(self):
+        up = [(d, 100 + k * 0.5) for k, d in enumerate(self.d)]
+        down = [(d, 300 - k * 0.5) for k, d in enumerate(self.d)]
+        m = {"A": {"px": 10, "s50": 9, "s200": 8}, "B": {"px": 10, "s50": 9, "s200": 8}}
+        self.assertEqual(self.i.regime(up, m)["state"], "up")
+        self.assertEqual(self.i.regime(down, m)["state"], "down")
+        self.assertEqual(self.i.regime(up, {"A": {"px": 8, "s50": 9, "s200": 7}})["state"], "caution")
+
+    def test_exit_rule_and_scoreboard(self):
+        rows = [(d, 100.0 + k if k < 200 else 300.0 - (k - 200) * 5) for k, d in enumerate(self.d)]
+        ex = self.i.exit_rule(rows, self.d[150])
+        self.assertTrue(ex and ex[0] > self.d[200])
+        bench = [(d, 100.0) for d in self.d]
+        ideas = [{"t": "X", "triggers": [{"k": "momentum"}], "entry": {"d": self.d[100].isoformat(), "px": 200.0, "spx": 100.0},
+                  "last": {"ret": 10.0, "spx_ret": 0.0}}]
+        sb = self.i.scoreboard(ideas, {"X": rows}, bench)
+        self.assertEqual((sb["momentum"]["now"]["n"], sb["momentum"]["now"]["beat"], sb["momentum"]["m1"]["n"]), (1, 100, 1))
+
+    def test_conviction(self):
+        strong = {"triggers": [{"k": "momentum"}, {"k": "13f"}, {"k": "insider"}], "rs": 95, "now": {"pass": True, "rs": 95}, "sec": {"rev_yoy": 20, "ni_ttm_pos": True}, "ext": 8}
+        weak = {"triggers": [{"k": "13f"}], "rs": 20, "now": {"pass": False}, "sec": {"rev_yoy": -5, "dil_yoy": 12, "ni_ttm_pos": False}, "ext": 40}
+        self.assertGreater(self.i.conviction(strong), 80)
+        self.assertLess(self.i.conviction(weak), 20)

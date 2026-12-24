@@ -424,6 +424,132 @@ def breaks(m, sec):
     return b
 
 
+# ---------------------------------------------------------------- שדרוג (24.12): מצב שוק, ציון שכנוע, תיק עם כללי יציאה, לוח תוצאות, "למה עכשיו"
+def regime(bench, metrics):
+    """מצב השוק (מינרביני: לא קונים מומנטום בשוק יורד): S&P 500 מול ממוצע 50 ו-200 יום, ורוחב השוק — כמה מהמניות מעל ממוצע 50 ו-200."""
+    c = [x for _, x in bench]
+    if len(c) < 200:
+        return None
+    px, s50, s200 = c[-1], sum(c[-50:]) / 50, sum(c[-200:]) / 200
+    ms = [m for m in metrics.values() if m.get("s50") and m.get("s200")]
+    b50 = round(sum(1 for m in ms if m["px"] > m["s50"]) / len(ms) * 100) if ms else None
+    b200 = round(sum(1 for m in ms if m["px"] > m["s200"]) / len(ms) * 100) if ms else None
+    if px < s200:
+        st, note = "down", "S&P 500 מתחת לממוצע 200 יום — רעיונות מומנטום חדשים לא נכנסים"
+    elif px < s50 or (b50 is not None and b50 < 40):
+        st, note = "caution", "השוק מעל ממוצע 200 יום אבל נחלש (מתחת לממוצע 50 או שרוב המניות מתחת לממוצע 50) — עד 2 רעיונות מומנטום ביום"
+    else:
+        st, note = "up", "S&P 500 מעל ממוצע 50 ו-200 יום ורוב המניות במגמה — מצב תומך"
+    return {"state": st, "note": note, "spx": round(px, 2), "s50": round(s50, 2), "s200": round(s200, 2), "breadth50": b50, "breadth200": b200}
+
+
+def conviction(i):
+    """ציון שכנוע 0–100: כמה סוגי אותות מצטרפים, עוצמה יחסית, האם עדיין במגמה, מה הדוחות ל-SEC מראים, והאם המניה מתוחה מעל ממוצע 50."""
+    kinds = {x["k"] for x in i.get("triggers") or []}
+    sc = min(len(kinds), 3) * 15
+    rs_ = (i.get("now") or {}).get("rs") or i.get("rs")
+    if rs_ is not None:
+        sc += rs_ / 99 * 20
+    if (i.get("now") or {}).get("pass"):
+        sc += 10
+    S = i.get("sec") or {}
+    if S.get("rev_yoy") is not None:
+        sc += 10 if S["rev_yoy"] >= 10 else 5 if S["rev_yoy"] > 0 else -5
+    if S.get("dil_yoy") is not None and S["dil_yoy"] > 5:
+        sc -= 10
+    if S.get("debt_yoy") is not None and S["debt_yoy"] > 25:
+        sc -= 5
+    if S.get("ni_ttm_pos") is False:
+        sc -= 10
+    if S.get("ni_ttm_pos"):
+        sc += 5
+    if i.get("ext") is not None and i["ext"] > 25:
+        sc -= 10
+    return max(0, min(100, round(sc + 10)))
+
+
+def exit_rule(rows, entry_d, n=50):
+    """היציאה הראשונה: סגירה מתחת לממוצע 50 יום אחרי הכניסה. מחזיר (תאריך, מחיר) או None."""
+    closes = [c for _, c in rows]
+    for k, (d, c) in enumerate(rows):
+        if d <= entry_d or k < n:
+            continue
+        if c < sum(closes[k - n + 1:k + 1]) / n:
+            return d, c
+    return None
+
+
+HORIZONS = (("m1", 21), ("m3", 63), ("m12", 252))
+
+
+def scoreboard(ideas, prices, bench):
+    """לכל סוג אות: כמה רעיונות, תשואה ממוצעת מול S&P 500 ואחוז שעקפו — עד היום, ואחרי חודש / 3 חודשים / שנה (כשהגיע הזמן)."""
+    bmap = dict(bench)
+    out = {}
+    for i in ideas:
+        e = i.get("entry")
+        if not e:
+            continue
+        rows = prices.get(i["t"]) or []
+        d0 = dt.date.fromisoformat(e["d"])
+        after = [(d, c) for d, c in rows if d > d0]
+        for k in {x["k"] for x in i.get("triggers") or []} | {"all"}:
+            o = out.setdefault(k, {h: {"n": 0, "ret": 0.0, "spx": 0.0, "beat": 0} for h, _ in HORIZONS + (("now", 0),)})
+            if i.get("last"):
+                b = o["now"]; b["n"] += 1; b["ret"] += i["last"]["ret"]; b["spx"] += i["last"]["spx_ret"]; b["beat"] += i["last"]["ret"] > i["last"]["spx_ret"]
+            for h, n in HORIZONS:
+                if len(after) >= n and bmap.get(after[n - 1][0]):
+                    r = (after[n - 1][1] / e["px"] - 1) * 100
+                    sr = (bmap[after[n - 1][0]] / e["spx"] - 1) * 100
+                    b = o[h]; b["n"] += 1; b["ret"] += r; b["spx"] += sr; b["beat"] += r > sr
+    for o in out.values():
+        for b in o.values():
+            if b["n"]:
+                b["ret"] = round(b["ret"] / b["n"], 2); b["spx"] = round(b["spx"] / b["n"], 2); b["beat"] = round(b["beat"] / b["n"] * 100)
+    return out
+
+
+def why_now(ideas, log, max_n=10):
+    """'למה עכשיו': שני משפטים בעברית לכל רעיון חדש, מהעובדות של הרעיון בלבד (Haiku). מספר שאינו בעובדות — המשפט נמחק."""
+    import os
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    todo = [i for i in ideas if not i.get("why")][:max_n]
+    if not key or not todo:
+        return 0
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        from auto_brief import ask, parse_json, unknown_numbers
+        import salvage
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"why: {e}")
+        return 0
+    facts = [{"i": k, "t": i["t"], "name": i.get("name"), "signals": [x["txt"] for x in i["triggers"]], "rs": i.get("rs"), "levels": i.get("lv"),
+              "sec": i.get("sec"), "risks": i.get("breaks")} for k, i in enumerate(todo)]
+    prompt = ("לכל רעיון השקעה כתוב 'why': שני משפטים בעברית פשוטה — למה הרעיון עלה עכשיו ומה הנקודה החשובה לבדוק. "
+              "רק מהעובדות שקיבלת: כל מספר חייב להופיע בהן. בלי המלצה ('כדאי לקנות'), בלי תחזית מחיר, בלי הערות על הנתונים.\n"
+              "החזר JSON בלבד: רשימה של {'i', 'why'} (במירכאות כפולות, JSON תקין).\n\n" + json.dumps(facts, ensure_ascii=False))
+    try:
+        res = ask({"model": os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5", "max_tokens": 2500, "messages": [{"role": "user", "content": prompt}]}, key)
+        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+    except Exception as e:  # noqa: BLE001
+        log["errors"].append(f"why: {str(e)[:150]}")
+        return 0
+    n = 0
+    for o in out if isinstance(out, list) else []:
+        try:
+            i = todo[int(o.get("i"))]
+        except (TypeError, ValueError, IndexError):
+            continue
+        w = str(o.get("why") or "").strip()[:420]
+        src = json.dumps(facts[int(o["i"])], ensure_ascii=False)
+        if w and unknown_numbers(w, src):
+            w, _ = salvage.drop_bad_sentences(w, src)
+        if w and re.search(r"[\u0590-\u05FF]", w) and not unknown_numbers(w, src):
+            i["why"] = w
+            n += 1
+    return n
+
+
 def price_after(rows, day):
     """הסגירה הראשונה אחרי היום (תאריך, מחיר)."""
     for d, c in rows:
@@ -479,7 +605,12 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
     first = not state.get("prev_pass")  # ריצה ראשונה: עד 10 מהחזקים ביותר, לא מאות
     # מניה שנכנסה עכשיו ליקום (לא נסרקה בריצה הקודמת) — לא "עברה לראשונה": היא רק נבדקה לראשונה. נכנסת לבסיס בלי רעיון.
     fresh = set(metrics) - set(state.get("scanned") or []) if state.get("scanned") else set()
-    new_mom = sorted(passing - set(state.get("prev_pass") or []) - fresh, key=lambda t: -rs[t])[: (10 if first else MAX_NEW_MOMENTUM)]
+    reg = regime(bench, metrics)
+    if reg:
+        state["regime"] = reg
+    cap = 0 if reg and reg["state"] == "down" else 2 if reg and reg["state"] == "caution" else MAX_NEW_MOMENTUM
+    new_mom = sorted(passing - set(state.get("prev_pass") or []) - fresh, key=lambda t: -rs[t])[: (min(10, cap * 2) if first else cap)]
+    log["regime"] = reg["state"] if reg else None
     if metrics:  # בלי מחירים לא מאבדים את המצב הקודם
         state["prev_pass"] = sorted(passing)
         state["scanned"] = sorted(set(metrics) | set(state.get("scanned") or []))
@@ -552,7 +683,24 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
         m = metrics.get(i["t"])
         if m:
             i["now"] = {"rs": rs.get(i["t"]), "pass": i["t"] in passing}
+        # מתיחה מעל ממוצע 50 יום (לא נכנסים בשיא), יציאה לפי כלל, ציון שכנוע
+        if m and m.get("s50"):
+            i["ext"] = round((m["px"] / m["s50"] - 1) * 100, 1)
+        if i.get("entry") and rows and not i.get("exit"):
+            ex = exit_rule(rows, dt.date.fromisoformat(i["entry"]["d"]))
+            b = dict(bench).get(ex[0]) if ex else None
+            if ex and b:
+                i["exit"] = {"d": ex[0].isoformat(), "px": round(ex[1], 4), "spx": round(b, 4), "ret": round((ex[1] / i["entry"]["px"] - 1) * 100, 2),
+                             "spx_ret": round((b / i["entry"]["spx"] - 1) * 100, 2), "why": "סגירה מתחת לממוצע 50 יום"}
+        i["score"] = conviction(i)
     live = [i for i in state["ideas"] if i.get("last")]
+    if live:  # תיק שני: אותם רעיונות, אבל יוצאים בסגירה הראשונה מתחת לממוצע 50 יום (וה-S&P "יוצא" באותו יום)
+        val = sum(100 * (1 + (i["exit"] if i.get("exit") else i["last"])["ret"] / 100) for i in live)
+        spx = sum(100 * (1 + (i["exit"] if i.get("exit") else i["last"])["spx_ret"] / 100) for i in live)
+        state["book_exit"] = {"n": len(live), "closed": sum(1 for i in live if i.get("exit")), "value": round(val, 2), "spx_value": round(spx, 2),
+                              "ret": round((val / (100 * len(live)) - 1) * 100, 2), "spx_ret": round((spx / (100 * len(live)) - 1) * 100, 2)}
+    state["scoreboard"] = scoreboard(state["ideas"], prices, bench)
+    log["why"] = why_now(state["ideas"], log)
     if live:
         inv = 100 * len(live)
         val = sum(100 * (1 + i["last"]["ret"] / 100) for i in live)

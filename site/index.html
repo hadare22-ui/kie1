@@ -95,6 +95,9 @@ b{color:#fff;font-weight:600}
 table.corr td{min-width:30px;text-align:center;font-size:.7rem;padding:4px 2px}table.corr th{font-size:.7rem;padding:4px}
 .vs-r{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 60px;gap:10px;align-items:center;margin:8px 0}.vs-r input{width:100%;accent-color:var(--cyan)}
 .links a.on{border-color:var(--cyan);color:var(--cyan)}
+.id-ext{background:rgba(245,184,75,.18);color:#F5B84B}.id-exit{background:rgba(255,93,125,.15);color:#FF5D7D}.id-why{border-inline-start:3px solid var(--cyan);padding-inline-start:8px}
+.id-sc{display:inline-block;min-width:34px;padding:2px 6px;border-radius:6px;background:linear-gradient(90deg,rgba(47,230,160,.35) calc(var(--v)*1%),rgba(255,255,255,.05) 0)}
+.id-reg{margin:10px 0}
 .inv-card{display:block;color:inherit;text-decoration:none}.inv-card:hover{border-color:var(--cyan)}.inv-mv{margin:6px 0 0;padding-inline-start:18px}.inv-mv li{margin:4px 0}
 .rx-bar{width:30%;min-width:60px}.rx-bar i{display:block;height:8px;border-radius:4px}.rx-bar i.up{background:rgba(47,230,160,.7)}.rx-bar i.dn{background:rgba(255,93,125,.7)}
 .lwc-ev .note{margin:6px 0}.lwc-evl{padding:8px 12px;margin-top:4px}.lwc-evl ul{margin:4px 0 0;padding-inline-start:18px}
@@ -2686,12 +2689,13 @@ var IDEA_K = {momentum: 'מומנטום', '13f': 'משקיעי-על', insider: '
 var IDEA_CHK = [['above_150_200', 'מעל ממוצע 150 ו-200 יום'], ['150_above_200', 'ממוצע 150 מעל 200'], ['200_rising', 'ממוצע 200 עולה (חודש)'], ['50_above_150_200', 'ממוצע 50 מעל 150 ו-200'], ['above_50', 'מעל ממוצע 50 יום'], ['30pct_above_low', '30% לפחות מעל השפל השנתי'], ['near_high', 'עד 25% מתחת לשיא השנתי']];
 function sgnP(v) { return v == null ? '—' : '<b class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + f2(Math.abs(v)) + '%</b>'; }
 /* רעיונות — תצוגה מרוכזת: לוח סיכום, טבלה של שורה לכל רעיון, ופרטים שנפתחים בלחיצה */
-var IDEAS_OPEN = {};
+var IDEAS_OPEN = {}, IDEAS_S = 'date';
 function ideaPx(i) { return i.last ? {px: i.last.px, d: i.last.d} : (i.lv ? {px: i.lv.px, d: i.date} : null); }
 function ideaGap(i) { var p = ideaPx(i); return p && i.lv && i.lv.s50 ? (p.px / i.lv.s50 - 1) * 100 : null; }
 function ideaKinds(i) { var ks = {}; i.triggers.forEach(function (x) { ks[x.k] = 1; }); return Object.keys(ks); }
 function ideaChips(i) {
-  return ideaKinds(i).map(function (k) { return '<span class="id-k id-' + esc(k) + '">' + (IDEA_K[k] || k) + '</span>'; }).join('') + (i.in_port ? '<span class="id-k id-port">בתיק</span>' : '');
+  return ideaKinds(i).map(function (k) { return '<span class="id-k id-' + esc(k) + '">' + (IDEA_K[k] || k) + '</span>'; }).join('') + (i.in_port ? '<span class="id-k id-port">בתיק</span>' : '') +
+    (i.ext != null && i.ext > 25 ? '<span class="id-k id-ext" title="' + f2(i.ext, 1) + '% מעל ממוצע 50 יום — כניסה בשיא מסוכנת">מתוחה</span>' : '') + (i.exit ? '<span class="id-k id-exit" title="' + esc(i.exit.why) + ' · ' + isoD(i.exit.d) + '">יצא</span>' : '');
 }
 function ideaTrend(i) {
   var n = i.now || {};
@@ -2714,7 +2718,8 @@ function ideaDetail(i) {
   if (S.de != null) sec.push('חוב להון עצמי ' + S.de.toFixed(2));
   var lv = i.lv ? '<div class="id-sec"><b>רמות בגרף</b> מחיר ' + N(f2(i.lv.px)) + '$ · ממוצע 50 יום ' + N(f2(i.lv.s50)) + '$ · ממוצע 200 יום ' + N(f2(i.lv.s200)) + '$ · שפל שנתי ' + N(f2(i.lv.lo)) + '$ · שיא שנתי ' + N(f2(i.lv.hi)) + '$</div>' : '';
   var link = i.in_port ? '<a href="#co-' + esc(i.t.toLowerCase()) + '">לעמוד החברה ←</a>' : '<a href="https://finance.yahoo.com/quote/' + encodeURIComponent(i.t) + '/" target="_blank" rel="noopener">לגרף ביאהו פייננס ←</a>';
-  return '<div class="id-det">' +
+  return '<div class="id-det">' + (i.why ? '<div class="id-sec id-why"><b>למה עכשיו</b> ' + esc(i.why) + '</div>' : '') +
+    (i.exit ? '<div class="id-sec"><b>כלל היציאה הופעל</b> ' + esc(i.exit.why) + ' ב-' + isoD(i.exit.d) + ': ' + sgnP(i.exit.ret) + ' מול ' + sgnP(i.exit.spx_ret) + ' ל-S&amp;P 500</div>' : '') +
     '<div class="id-sec"><b>למה עלה הרעיון</b><ul>' + i.triggers.map(function (x) { return '<li>' + esc(x.txt) + ' <span class="note">(' + esc(x.src) + (x.d ? ' · ' + isoD(x.d) : '') + ')</span></li>'; }).join('') + '</ul></div>' +
     chk + lv + (sec.length ? '<div class="id-sec"><b>מה העסק מראה (SEC)</b> ' + sec.join(' · ') + '</div>' : '') +
     (i.breaks && i.breaks.length ? '<div class="id-sec"><b>מה ישבור את הרעיון</b><ul>' + i.breaks.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
@@ -2728,16 +2733,17 @@ function ideaRow(i) {
     '<td>' + ideaChips(i) + '</td>' +
     '<td class="num">' + N(isoD(i.date).slice(0, 5)) + '</td>' +
     '<td class="num">' + (p ? N(f2(p.px)) + '$' : '—') + '</td>' +
+    '<td class="num"><b class="id-sc" style="--v:' + (i.score || 0) + '">' + (i.score != null ? N(i.score) : '—') + '</b></td>' +
     '<td class="num">' + (i.now && i.now.rs != null ? N(i.now.rs) : (i.rs != null ? N(i.rs) : '—')) + '</td>' +
     '<td class="num">' + (g == null ? '—' : sgnP(g)) + '</td>' +
     '<td>' + ideaTrend(i) + '</td>' +
     '<td class="num">' + perf + '</td></tr>' +
-    (open ? '<tr class="id-dr"><td colspan="8">' + ideaDetail(i) + '</td></tr>' : '');
+    (open ? '<tr class="id-dr"><td colspan="9">' + ideaDetail(i) + '</td></tr>' : '');
 }
 function renderIdeas(D) {
   var el = document.getElementById('ideas-root'); if (!el) return;
   if (!D) { location.hash = '#home'; return; }
-  var B = D.book, all = D.ideas.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || ((b.now && b.now.rs) || b.rs || 0) - ((a.now && a.now.rs) || a.rs || 0); });
+  var B = D.book, all = D.ideas.slice().sort(IDEAS_S === 'score' ? function (a, b) { return (b.score || 0) - (a.score || 0); } : function (a, b) { return String(b.date).localeCompare(String(a.date)) || (b.score || 0) - (a.score || 0); });
   var cnt = {}; all.forEach(function (i) { ideaKinds(i).forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; }); });
   var kinds = ['הכול'].concat(Object.keys(IDEA_K).filter(function (k) { return cnt[k]; }).map(function (k) { return IDEA_K[k]; }));
   if (all.some(function (i) { return i.in_port; })) kinds.push('בתיק');
@@ -2747,13 +2753,25 @@ function renderIdeas(D) {
       ['S&amp;P 500 באותם ימים', sgnP(B.spx_ret), N(f2(B.spx_value, 0)) + '$'],
       ['מנצחים את המדד', N(B.beat + ' / ' + B.n), 'מאז ' + N(isoD(B.since)) + ' · נכון ל-' + N(isoD(B.asof))]]
     : [['תיק הרעיונות', '<span class="note" style="font:600 1rem var(--f-body)">מתחיל בסגירה הקרובה</span>', '100$ לכל רעיון, מול S&amp;P 500']];
+  var BE = D.book_exit; if (BE) tiles.splice(2, 0, ['תיק עם כלל יציאה', sgnP(BE.ret), 'מול ' + sgnP(BE.spx_ret) + ' ל-S&amp;P · ' + N(BE.closed) + ' רעיונות יצאו (סגירה מתחת לממוצע 50)']);
   tiles.push(['רעיונות פעילים', N(all.length), Object.keys(IDEA_K).filter(function (k) { return cnt[k]; }).map(function (k) { return IDEA_K[k] + ' ' + N(cnt[k]); }).join(' · ')]);
   tiles.push(['עדיין במגמה', N(inTrend + ' / ' + all.length), 'עומדות היום בתבנית המגמה']);
-  el.innerHTML = '<div class="id-tiles">' + tiles.map(function (t) { return '<div class="panel"><div class="eyebrow">' + t[0] + '</div><div class="id-big">' + t[1] + '</div><div class="note">' + t[2] + '</div></div>'; }).join('') + '</div>' +
+  var RG = D.regime, RGC = {up: 'pos', caution: 'warn', down: 'neg'}, RGN = {up: 'שוק תומך', caution: 'זהירות', down: 'שוק יורד'};
+  var banner = RG ? '<div class="callout id-reg ' + (RGC[RG.state] || '') + '"><b><span class="pill ' + (RGC[RG.state] || '') + '">' + RGN[RG.state] + '</span></b> ' + esc(RG.note) + ' <span class="note">· S&amp;P 500 ' + N(f2(RG.spx)) + ' מול ממוצע 50 ' + N(f2(RG.s50)) + ' ו-200 ' + N(f2(RG.s200)) +
+    (RG.breadth50 != null ? ' · ' + N(RG.breadth50) + '% מהמניות מעל ממוצע 50, ' + N(RG.breadth200) + '% מעל ממוצע 200' : '') + '</span></div>' : '';
+  var SB = D.scoreboard || {}, HZ = [['now', 'עד היום'], ['m1', 'אחרי חודש'], ['m3', 'אחרי 3 חודשים'], ['m12', 'אחרי שנה']];
+  var sbRows = ['all'].concat(Object.keys(IDEA_K)).filter(function (k) { return SB[k] && SB[k].now && SB[k].now.n; }).map(function (k) {
+    return '<tr><td>' + (k === 'all' ? '<b>כל הרעיונות</b>' : IDEA_K[k]) + '</td>' + HZ.map(function (h) { var b = SB[k][h[0]]; return '<td class="num">' + (b && b.n ? sgnP(b.ret) + ' <span class="note">מול</span> ' + sgnP(b.spx) + '<br><small>' + N(b.beat) + '% עקפו · ' + N(b.n) + '</small>' : '<span class="note" dir="rtl" style="unicode-bidi:isolate">עוד לא</span>') + '</td>'; }).join('') + '</tr>'; }).join('');
+  var sb = sbRows ? '<section class="block"><div class="sec-h"><span class="idx">✓</span><h2>לוח התוצאות — איזה אות עובד</h2></div><div class="tbl-wrap"><table><thead><tr><th>סוג האות</th>' + HZ.map(function (h) { return '<th class="num">' + h[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + sbRows + '</tbody></table></div>' +
+    '<p class="note">תשואה ממוצעת של הרעיונות מאז הכניסה, מול אותו סכום ב-S&amp;P 500 באותם ימים, ואחוז הרעיונות שעקפו את המדד. העמודות של חודש, 3 חודשים ושנה מתמלאות כשהזמן עובר.</p></section>' : '';
+  el.innerHTML = banner + '<div class="id-tiles">' + tiles.map(function (t) { return '<div class="panel"><div class="eyebrow">' + t[0] + '</div><div class="id-big">' + t[1] + '</div><div class="note">' + t[2] + '</div></div>'; }).join('') + '</div>' +
+    '<div class="seg id-f">' + [['date', 'החדשים קודם'], ['score', 'הציון הגבוה קודם']].map(function (x) { return '<a href="#ideas" data-is="' + x[0] + '"' + (x[0] === IDEAS_S ? ' class="on"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div>' +
     '<div class="seg id-f">' + kinds.map(function (k) { return '<a href="#ideas" data-if="' + k + '"' + (k === IDEAS_F ? ' class="on"' : '') + '>' + k + (k === 'הכול' ? ' <small class="num">' + N(all.length) + '</small>' : '') + '</a>'; }).join('') + '</div>' +
-    '<div class="tbl-wrap"><table class="id-t"><thead><tr><th>מניה</th><th>סיבה</th><th>עלה</th><th>מחיר</th><th title="עוצמה יחסית: 0–99, מול כל המניות שנסרקו">עוצמה</th><th title="המרחק מממוצע 50 יום — מתחתיו המגמה נשברת">מעל ממוצע 50</th><th>מגמה</th><th>מאז הכניסה מול S&amp;P</th></tr></thead><tbody>' +
+    '<div class="tbl-wrap"><table class="id-t"><thead><tr><th>מניה</th><th>סיבה</th><th>עלה</th><th>מחיר</th><th title="ציון שכנוע 0–100: כמה אותות מצטרפים, עוצמה, מגמה, הדוחות ל-SEC, ומתיחה מעל ממוצע 50">ציון</th><th title="עוצמה יחסית: 0–99, מול כל המניות שנסרקו">עוצמה</th><th title="המרחק מממוצע 50 יום — מתחתיו המגמה נשברת">מעל ממוצע 50</th><th>מגמה</th><th>מאז הכניסה מול S&amp;P</th></tr></thead><tbody>' +
     sel.map(ideaRow).join('') + '</tbody></table></div>' +
     '<p class="note" style="margin-top:8px">לחיצה על שורה פותחת את הפרטים: למה עלה הרעיון, תבנית המגמה, הדוחות ל-SEC ומה ישבור אותו. נסרקו ' + N((D.log && D.log.scanned) || (D.scanned && D.scanned.length) || '—') + ' מניות מ-S&amp;P 500 ונאסד״ק 100.</p>';
+  el.insertAdjacentHTML('beforeend', sb);
+  [].forEach.call(el.querySelectorAll('[data-is]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); IDEAS_S = a.getAttribute('data-is'); renderIdeas(D); }); });
   [].forEach.call(el.querySelectorAll('[data-if]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); IDEAS_F = a.getAttribute('data-if'); renderIdeas(D); }); });
   [].forEach.call(el.querySelectorAll('.id-row'), function (r) { r.addEventListener('click', function (e) { if (e.target.closest('a')) return; var t = r.getAttribute('data-it'); IDEAS_OPEN[t] = !IDEAS_OPEN[t]; renderIdeas(D); }); });
 }
