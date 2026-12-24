@@ -939,7 +939,8 @@ def session_errs(text, now, port=None):
     if MARKET != "us" or now is None:
         return []
     import market_session
-    return market_session.check_text(text, now, [str(v).split(" (")[0] for v in (port or {}).values()])
+    names = [str(v).split(" (")[0] for v in (port or {}).values()] + [f" {k} " for k in (port or {})] + [f"({k})" for k in (port or {})]
+    return market_session.check_text(text, now, names, strict=True)
 
 
 def check_digest(text, items, now=None):
