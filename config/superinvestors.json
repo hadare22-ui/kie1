@@ -13,7 +13,7 @@
   {"he": "Coatue", "who": "פיליפ לפונט", "cik": 1135730, "expect": "COATUE"},
   {"he": "Soros Fund Management", "who": "", "cik": 1029160, "expect": "SOROS"},
   {"he": "Baupost", "who": "סת׳ קלרמן", "cik": 1061768, "search": "Baupost Group", "expect": "BAUPOST"},
-  {"he": "Greenlight", "who": "דייוויד איינהורן", "cik": 1079114, "expect": "GREENLIGHT"},
+  {"he": "Greenlight", "who": "דייוויד איינהורן", "cik": 1489933, "expect": "DME CAPITAL"},
   {"he": "Himalaya", "who": "לי לו", "cik": 1709323, "expect": "HIMALAYA"},
   {"he": "Lone Pine", "who": "סטיבן מנדל", "cik": 1061165, "expect": "LONE PINE"},
   {"he": "Dalal Street", "who": "מוניש פבראי", "cik": 1549575, "expect": "DALAL"}
