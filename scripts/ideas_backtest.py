@@ -85,6 +85,9 @@ def summarize(trades):
     years = sorted({r["d"][:4] for r in trades})
     out["by_year"] = {y: {h: agg([r for r in trades if r["d"].startswith(y)], h) for h, _ in H} for y in years}
     out["n"] = len(trades)
+    xd = [r["exit_days"] for r in trades if r.get("exit_days") is not None]
+    if xd:
+        out["exit_days"] = round(sum(xd) / len(xd))
     return out
 
 

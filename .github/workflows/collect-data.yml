@@ -107,6 +107,11 @@ jobs:
         run: python3 scripts/run_step.py "סוכן הרעיונות" -- python3 scripts/ideas.py
       - name: Ideas agent backtest (weekly, self-skips when fresh) — non-blocking
         run: python3 scripts/run_step.py "בדיקה לאחור של סוכן הרעיונות" -- python3 scripts/ideas_backtest.py
+      - name: Stock cards for investors / ideas / insider buys (prices by quarter, analysts, Hebrew description) — non-blocking
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: python3 scripts/run_step.py "כרטיסי מניות" -- python3 scripts/collect_cards.py
       - name: Alerts (moves, earnings, SEC, ratings, insiders, revisions) — non-blocking
         env:
           GH_TOKEN: ${{ github.token }}

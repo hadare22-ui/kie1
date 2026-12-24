@@ -18,6 +18,9 @@ import collect_research as cr  # noqa: E402  (get + SEC_UA עם המייל מ-SE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/superinvestors.json"
+HIST = ROOT / "data/13f_hist.json"  # 24.12: מניות לכל CUSIP בכל רבעון (עד HIST_N רבעונים לכל קרן) — דוח שנשלף נשמר לעולם
+EXTRA = ROOT / "data/cusip_extra.json"  # 24.12: CUSIP → סימול (OpenFIGI) לאחזקות מחוץ ליקום; None = לא נמצא (לא נבדק שוב)
+HIST_N, HIST_BUDGET = 8, 120
 FULL = ROOT / "data/investors.json"  # התיק המלא של כל קרן — קובץ נפרד, נטען רק בעמוד משקיעי-העל (לא באתחול האתר)
 
 
@@ -217,6 +220,72 @@ def infotable_xml(cik, acc):
     return cr.get(f"{base}/{files[0]}", cr.SEC_UA)
 
 
+def load_json(p, default):
+    try:
+        return json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def fill_history(H, cik, fl, budget, fetch=None):
+    """משלים ל-H[cik] את הרבעונים החסרים מתוך fl (עד HIST_N). fetch(cik, acc) → XML. מחזיר כמה נשלפו."""
+    fetch = fetch or infotable_xml
+    h = H.setdefault(str(cik), {})
+    n = 0
+    for x in fl[:HIST_N]:
+        if x["period"] in h or budget[0] <= 0:
+            continue
+        budget[0] -= 1
+        try:
+            full = parse_full(fetch(x["cik"], x["acc"]))
+        except Exception as e:  # noqa: BLE001
+            print(f"13F hist {cik} {x['period']}: {e}", file=sys.stderr)
+            continue
+        h[x["period"]] = {cu: int(o["shares"]) for cu, o in full.items() if o["shares"]}
+        n += 1
+    return n
+
+
+def attach_history(port, h, period):
+    """לכל שורה (הגדולות + המהלכים): h = [[רבעון, מניות]...] מהישן לחדש, since = הרבעון הראשון ברצף האחזקה הנוכחי,
+    before = מוחזקת כבר ברבעון הישן ביותר שנבדק (כלומר עוד לפני החלון)."""
+    pers = sorted(p for p in h if p <= period)[-HIST_N:]
+    if len(pers) < 2:
+        return
+    for r in (port.get("top") or []) + [x for v in (port.get("moves") or {}).values() for x in v]:
+        cu = r.get("cusip")
+        seq = [[p, h[p].get(cu, 0)] for p in pers]
+        r["h"] = seq
+        if r.get("shares"):
+            i = len(seq) - 1
+            while i > 0 and seq[i - 1][1]:
+                i -= 1
+            r["since"] = seq[i][0]
+            r["before"] = i == 0 and bool(seq[0][1])
+
+
+def map_missing(funds, extra, figi=None):
+    """סימול לאחזקות בלי סימול (מחוץ ליקום) דרך OpenFIGI; המטמון extra מתעדכן."""
+    if figi is None:
+        import ideas
+        figi = ideas.figi
+    miss = sorted({r["cusip"] for f in funds for r in rows_of(f.get("port")) if not r.get("t") and r.get("cusip") and r["cusip"] not in extra})
+    if miss:
+        try:
+            figi(miss, extra)
+        except Exception as e:  # noqa: BLE001
+            print(f"13F figi: {e}", file=sys.stderr)
+    for f in funds:
+        for r in rows_of(f.get("port")):
+            if not r.get("t") and extra.get(r.get("cusip")):
+                r["t"] = extra[r["cusip"]]
+
+
+def rows_of(port):
+    port = port or {}
+    return (port.get("top") or []) + [x for v in (port.get("moves") or {}).values() for x in v]
+
+
 def quarter_he(period):
     y, m, _ = period.split("-")
     return f"רבעון {(int(m) - 1) // 3 + 1} {y}"
@@ -236,14 +305,16 @@ def main():
         prev_full = {}
     funds, errors = [], []
     cmap = cusip_map()
+    H, extra, budget = load_json(HIST, {}), load_json(EXTRA, {}), [HIST_BUDGET]
     for f in cfg["funds"]:
         cik = f.get("cik") or f["expect"]
         try:
-            bad, fl = latest_13f(f)
+            bad, fl = latest_13f(f, n=HIST_N)
             if bad and not fl:
                 raise ValueError(f"שם לא תואם ל-{f['expect']}: {'; '.join(bad)}")
             if not fl:
                 raise ValueError("אין דוח 13F-HR")
+            fill_history(H, cik, fl, budget)
             old = prev_funds.get(cik)
             if old and old.get("acc") == fl[0]["acc"] and old.get("pv") == PARSE_V and prev_full.get(cik):
                 funds.append(dict(old, port=prev_full[cik]))  # אין דוח חדש — בלי בקשות נוספות
@@ -276,6 +347,12 @@ def main():
     if not funds:
         print("13F: nothing collected", errors, file=sys.stderr)
         return 0
+    map_missing(funds, extra)
+    for f in funds:
+        if f.get("port"):
+            attach_history(f["port"], H.get(str(f["cik"]), {}), f["period"])
+    HIST.write_text(json.dumps(H, separators=(",", ":")), encoding="utf-8")
+    EXTRA.write_text(json.dumps(extra, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     # קרן שהדוח האחרון שלה ישן ביותר מ-120 יום מהדוח העדכני ביותר (הפסיקה לדווח / דוח מאוחר) — לא מוצגת
     latest = max(f["period"] for f in funds)
     lim = (dt.date.fromisoformat(latest) - dt.timedelta(days=120)).isoformat()
