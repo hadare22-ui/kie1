@@ -100,7 +100,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 35,
+"rs": 39,
 "pass": false
 }
 },
@@ -179,6 +179,13 @@
 "d": "2026-11-16",
 "txt": "Third Point פתחה פוזיציה חדשה (רבעון 3 2026) — דוח 13F",
 "src": "SEC EDGAR"
+},
+{
+"k": "momentum",
+"who": "תבנית המגמה (מינרביני)",
+"d": "2026-12-23",
+"src": "יאהו פייננס",
+"txt": "עברה לראשונה את כל 8 תנאי תבנית המגמה; עוצמה יחסית 73"
 }
 ],
 "rs": 77,
@@ -220,8 +227,8 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 65,
-"pass": false
+"rs": 73,
+"pass": true
 }
 },
 {
@@ -288,7 +295,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 56,
+"rs": 49,
 "pass": false
 }
 },
@@ -414,7 +421,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 92,
+"rs": 93,
 "pass": true
 }
 },
@@ -474,7 +481,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 38,
+"rs": 44,
 "pass": false
 }
 },
@@ -711,7 +718,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 69,
+"rs": 68,
 "pass": false
 }
 },
@@ -889,7 +896,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 98,
+"rs": 97,
 "pass": true
 }
 },
@@ -1126,7 +1133,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 72,
+"rs": 73,
 "pass": false
 }
 },
@@ -1185,7 +1192,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 79,
+"rs": 78,
 "pass": true
 }
 },
@@ -1245,7 +1252,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 73,
+"rs": 74,
 "pass": true
 }
 },
@@ -1305,7 +1312,7 @@
 "spx_ret": 0.0
 },
 "now": {
-"rs": 68,
+"rs": 67,
 "pass": false
 }
 },
@@ -1352,7 +1359,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 19,
+"rs": 21,
 "pass": false
 }
 },
@@ -1402,7 +1409,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 85,
+"rs": 82,
 "pass": true
 }
 },
@@ -1449,8 +1456,8 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 81,
-"pass": true
+"rs": 80,
+"pass": false
 }
 },
 {
@@ -1498,7 +1505,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 80,
+"rs": 79,
 "pass": true
 }
 },
@@ -1547,7 +1554,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 79,
+"rs": 77,
 "pass": true
 }
 },
@@ -1596,7 +1603,7 @@
 "entry": null,
 "last": null,
 "now": {
-"rs": 77,
+"rs": 76,
 "pass": true
 }
 }
@@ -1637,9 +1644,7 @@
 "BDX",
 "BIIB",
 "BR",
-"BRO",
 "CAH",
-"CCEP",
 "CDW",
 "CHD",
 "CPAY",
@@ -1647,7 +1652,6 @@
 "CRWD",
 "CTAS",
 "DGX",
-"DHR",
 "DIS",
 "DLTR",
 "DRI",
@@ -1667,6 +1671,7 @@
 "LYV",
 "MA",
 "MCK",
+"META",
 "MMM",
 "MO",
 "MRNA",
@@ -1698,14 +1703,14 @@
 "WTW",
 "ZBH"
 ],
-"generated": "2026-12-23T21:42+00:00",
+"generated": "2026-12-24T06:48+00:00",
 "src": "SEC EDGAR (N-PORT, 13F, Form 4, XBRL), OpenFIGI, יאהו פייננס",
 "log": {
 "universe": 523,
 "errors": [],
 "scanned": 515,
-"passing": 73,
-"added": 6
+"passing": 71,
+"added": 0
 },
 "scanned": [
 "A",

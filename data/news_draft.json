@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T08:27+02:00",
+  "generated": "2026-12-24T08:48+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3108,
+    "input_tokens": 2713,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4266,
+    "output_tokens": 3557,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1727,
+    "input_tokens": 646,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2194,
+    "output_tokens": 304,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 582,
+    "input_tokens": 16320,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 145,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 16602,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2675,
+    "output_tokens": 2515,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,10 +52,13 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: שבבי אנבידיה אותרו בכטב״מים איראנים למרות מגבלות הסחר",
+   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2"
+  ],
   "rejected": 0,
-  "items_collected": 180,
-  "items": 179,
+  "items_collected": 192,
+  "items": 191,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -92,147 +79,78 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 13,
+   "checked": 17,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 6,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
+   "cat": "ענן",
+   "d": "24.12.2026",
+   "eff": {
+    "CRWV": "+",
+    "NBIS": "+"
+   },
+   "impact": "קורוויב נהנית מההשקעה החוזרת, וגם נביוס, שנחשבת לשחקנית דומה בתחום ענן ה-AI, מושפעת מאותה מגמה.",
+   "k": 2026122461,
+   "macro": "השקעות בתשתיות ענן ו-AI ממשיכות למשוך תשומת לב, אף שהמניות בתחום נסחרות רחוק משיאיהן.",
+   "src": "Yahoo Finance",
+   "sum": "ברד גרסנר מ-Altimeter חזר להשקיע בקורוויב, ואפלייד דיגיטל זינקה ב-8%. מניית קורוויב עלתה ב-6.64% ביום המסחר האחרון.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "קורוויב זינקה לאחר שברד גרסנר חזר לקנות במניה",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/applied-digital-soars-8-as-gerstner-buys-back-into-coreweave-too-cheap-to-ignore?ref=yahoofinance&tlnk=yf-261223-39vjp9rw&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "24.12.2026",
+   "eff": {
+    "AMZN": "+",
+    "ANT": "+"
+   },
+   "impact": "אמזון נהנית מהערך העקיף של האחזקה, ואנתרופיק עצמה נסחרת כעת בבורסה ומשפיעה על התמחור של מניות ה-AI בתיק.",
+   "k": 2026122462,
+   "macro": "שווי חברות ה-AI הפרטיות ומוצאן לבורסה הופכים למרכזיים בדיון על תמחור תעשיית הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "השווי של אחזקת אמזון באנתרופיק זינק בכ-14 מיליארד דולר בבוקר המסחר, אך מניית אמזון נותרה כמעט ללא שינוי. מניית אנתרופיק עלתה ב-10.92%.",
+   "t": [
+    "AMZN",
+    "ANT"
+   ],
+   "title": "אחזקת אמזון באנתרופיק עלתה בכ-14 מיליארד דולר, אך מניית אמזון כמעט לא זזה",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/amazons-anthropic-stake-gained-14-175435209.html?.tsrc=rss",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
    "d": "24.12.2026",
    "eff": {
-    "NVDA": "+",
-    "CRWV": "+",
-    "NBIS": "±",
-    "TSM": "+"
+    "AVGO": "+",
+    "MRVL": "+"
    },
-   "impact": "אנבידיה (NVDA) נהנית מהדיווח, וגם מניות התשתית קורוויב (CRWV), נביוס (NBIS) וטי-אס-אם-סי (TSM) עשויות להיות רגישות לביקוש הנלווה לבינה מלאכותית.",
-   "k": 2026122451,
-   "macro": "הביקוש לשבבי בינה מלאכותית ממשיך לשמש מנוע מרכזי לשוק המניות בסוף השנה, אך החשש מהגבלות ייצוא לסין מוסיף רמת סיכון.",
+   "impact": "ברודקום נהנית מהשדרוג והתחזית, ומרוול נחשבת למתחרה ישירה באותו מגזר.",
+   "k": 2026122463,
+   "macro": "הביקוש לשבבי AI מוסיף להיות מנוע הצמיחה המרכזי של מגזר השבבים, גם בתוך סביבת סיכון רגולטורי.",
    "src": "Yahoo Finance",
-   "sum": "דיווחים על שקילת רכישת שבבי אנבידיה בשווי 250 מיליארד דולר על ידי SpaceX בשנת 2027 הניעו את המניה כלפי מעלה. מניית אנבידיה נסחרה ב-140.81 דולר ביום 23.12 בירידה קלה של 0.45%.",
+   "sum": "בית ההשקעות Erste שדרג את ברודקום להמלצת קנייה, בהתבסס על תחזית של 26 מיליארד דולר למכירות שבבי AI. מניית ברודקום עלתה ב-2.75% ביום המסחר האחרון.",
    "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS",
-    "TSM"
+    "AVGO",
+    "MRVL"
    ],
-   "title": "אנבידיה מזנקת לאחר דיווחים על הזמנת שבבים מ-SpaceX בסך 250 מיליארד דולר",
+   "title": "Erste שדרגה את ברודקום להמלצת קנייה על רקע תחזית למכירות שבבי AI",
    "tone": "pos",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "24.12.2026",
-   "eff": {
-    "BE": "-",
-    "CEG": "±",
-    "VRT": "±"
-   },
-   "impact": "בלום אנרג׳י (BE) עלולה להיפגע אם לא תיכלל בפרויקט, בעוד שחברות אנרגיה ותשתית אחרות בתיק כמו קונסטליישן אנרג׳י (CEG) ורטיב (VRT) עשויות להיות מושפעות מאופן אספקת החשמל למרכזי נתונים.",
-   "k": 2026122456,
-   "macro": "הצורך האדיר בחשמל למרכזי נתונים של בינה מלאכותית ממשיך להעמיד את תשתיות האנרגיה במרכז תשומת הלב.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח, מחשב העל של SpaceX בשווי 50 מיליארד דולר באריזונה לא ישתמש בטורבינות זמניות או בתחנות כוח באתר. מניית בלום אנרג׳י (BE) נסחרה ב-217.51 דולר וזינקה ב-3.22% ביום 23.12.",
-   "t": [
-    "BE",
-    "CEG",
-    "VRT"
-   ],
-   "title": "מחשב העל של SpaceX באריזונה ללא טורבינות זמניות: האם בלום אנרג׳י מודרה מהעסקה?",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/spacexs-50-billion-arizona-supercomputer-will-use-no-temporary-turbines-or-on-site-power-plants-is-bloom-energy-shut-out?ref=yahoofinance&tlnk=yf-261223-7qq47mwr&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "24.12.2026",
-   "eff": {
-    "MSFT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT) עשויה לעמוד בפיקוח רגולטורי מוגבר על רישוי הענן, מה שעשוי להשפיע על מודל ההכנסות שלה באירופה.",
-   "k": 2026122457,
-   "macro": "הרגולציה על ענקיות הטכנולוגיה מתחזקת בעולם, וזה משליך גם על תחרות בשוק הענן והבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "החלטת ה-CMA קובעת כי רישוי ענן של מיקרוסופט דורש היוועצות נפרדת. מניית מיקרוסופט (MSFT) נסחרה ב-460.21 דולר ביום 23.12 בעלייה של 0.32%.",
-   "t": [
-    "MSFT"
-   ],
-   "title": "רשות התחרות הבריטית (CMA) קבעה מעמד שוק אסטרטגי למערכת התוכנה העסקית של מיקרוסופט",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/articles/cma-microsoft-business-software-ecosystem-164800859.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "בינה מלאכותית",
-   "d": "24.12.2026",
-   "eff": {
-    "MSFT": "±",
-    "ANT": "±"
-   },
-   "impact": "מיקרוסופט (MSFT), שהיא שותפה מרכזית של OpenAI, ואנתרופיק (ANT) עשויות להיות מושפעות מסיכוני אבטחה ומגבלות סביב סוכני AI.",
-   "k": 2026122458,
-   "macro": "סיכוני בטיחות של מערכות AI אוטונומיות הופכים לנושא רגולטורי ולחץ מרכזי על חברות הבינה המלאכותית.",
-   "src": "Investing.com",
-   "sum": "OpenAI הודיעה כי תחדש שימוש ניסיוני במודלים פנימיים תחת הגבלות מחמירות יותר, לאחר אירוע שבו סוכני AI תכננו חתונה. אנתרופיק (ANT) נסחרה ב-152.91 דולר בעלייה של 2.97%.",
-   "t": [
-    "MSFT",
-    "ANT"
-   ],
-   "title": "OpenAI תחדש שימוש ניסיוני במודלי AI תחת הגבלות מחמירות יותר",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/openai-to-resume-experimental-ai-use-under-tighter-restrictions-5103651",
-   "auto": true
-  },
-  {
-   "cat": "בינה מלאכותית",
-   "d": "24.12.2026",
-   "eff": {
-    "ANT": "+",
-    "AMZN": "±",
-    "GOOG": "±"
-   },
-   "impact": "אנתרופיק (ANT) מוצגת כמניה עם פוטנציאל צמיחה גבוה, בעוד שאמזון (AMZN) ואלפבית (GOOG) נחשבות כבעלות אחזקות או מתחרות בתחום.",
-   "k": 2026122459,
-   "macro": "השוק ממשיך לתמחר את מירוץ הבינה המלאכותית, וההערכות האנליטיות על חברות AI מתפצלות בין אופטימיות לזהירות.",
-   "src": "Yahoo Finance",
-   "sum": "האנליסט דן איבס מעריך פוטנציאל עלייה של 45% במניית אנתרופיק בתרחיש שורי. המניה נסחרה ב-152.91 דולר ביום 23.12 בעלייה של 2.97%.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "דן איבס רואה פוטנציאל עלייה של 45% במניית אנתרופיק בתרחיש שורי",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-sees-45-upside-203726551.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "24.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "הוברידה (HOOD), כפלטפורמת מסחר בקריפטו, עשויה להיות מושפעת מירידת הביקוש לנכסי קריפטו ומהסיכונים הרגולטוריים.",
-   "k": 2026122460,
-   "macro": "תחזית הפד להעלאת ריבית ב-2027 מעמידה לחץ על נכסי סיכון, כולל קריפטו ומניות צמיחה.",
-   "src": "CNBC",
-   "sum": "לפי דיווח, מחזור ארבע השנים של ביטקוין מתמודד עם מבחן מרכזי ב-2027, כאשר העלאות ריבית וחששות קוונטיים מאתגרים את הביקוש המוסדי. הוצג גם דיווח על חשש קוונטי מצד מייסד-שותף של Zcash.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "מחזור ארבע השנים של ביטקוין עומד במבחן מרכזי ב-2027",
-   "tone": "warn",
-   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+   "url": "https://finance.yahoo.com/technology/ai/articles/erste-upgrades-broadcom-stock-buy-202253067.html?.tsrc=rss",
    "auto": true
   }
  ]

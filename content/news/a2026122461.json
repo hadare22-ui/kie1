@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "24.12.2026",
+ "eff": {
+  "CRWV": "+",
+  "NBIS": "+"
+ },
+ "impact": "קורוויב נהנית מההשקעה החוזרת, וגם נביוס, שנחשבת לשחקנית דומה בתחום ענן ה-AI, מושפעת מאותה מגמה.",
+ "k": 2026122461,
+ "macro": "השקעות בתשתיות ענן ו-AI ממשיכות למשוך תשומת לב, אף שהמניות בתחום נסחרות רחוק משיאיהן.",
+ "src": "Yahoo Finance",
+ "sum": "ברד גרסנר מ-Altimeter חזר להשקיע בקורוויב, ואפלייד דיגיטל זינקה ב-8%. מניית קורוויב עלתה ב-6.64% ביום המסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "קורוויב זינקה לאחר שברד גרסנר חזר לקנות במניה",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/applied-digital-soars-8-as-gerstner-buys-back-into-coreweave-too-cheap-to-ignore?ref=yahoofinance&tlnk=yf-261223-39vjp9rw&.tsrc=rss",
+ "auto": true
+}
