@@ -4740,3 +4740,61 @@ class IdeasBacktestTest(unittest.TestCase):
             per_day[t["d"]] = per_day.get(t["d"], 0) + 1
         self.assertLessEqual(max(per_day.values()), b.CAP_UP)
         self.assertTrue(all(t.get("exit_days", 0) <= 252 for t in trades))
+
+
+class InsiderBuysTest(unittest.TestCase):
+    def setUp(self):
+        self.b = load_module("collect_insider_buys")
+
+    def _doc(self, owner, icik, txs, title="Chief Financial Officer"):
+        x = F4.replace("DOE JANE", owner).replace("Chief Financial Officer", title).replace("<ownershipDocument>", f"<ownershipDocument><issuer><issuerCik>{icik:010d}</issuerCik></issuer>", 1)
+        return "<SEC-DOCUMENT>\n<XML>\n" + x.format("".join(txs)) + "\n</XML>\n</SEC-DOCUMENT>"
+
+    def test_run_daily_index(self):
+        idx = ("Form Type   Company Name   CIK   Date Filed   File Name\n----\n"
+               "4                 ACME CORP                                                    111         20261222    edgar/data/111/0000000001-26-000001.txt\n"
+               "4                 DOE JANE                                                     999         20261222    edgar/data/111/0000000001-26-000001.txt\n"
+               "4                 ACME CORP                                                    111         20261222    edgar/data/111/0000000001-26-000002.txt\n"
+               "4                 OTHER CO                                                     222         20261222    edgar/data/222/0000000001-26-000003.txt\n"
+               "4/A               ACME CORP                                                    111         20261222    edgar/data/111/0000000001-26-000004.txt\n"
+               "10-K              ACME CORP                                                    111         20261222    edgar/data/111/0000000001-26-000005.txt\n")
+        docs = {"000001": self._doc("SMITH JOHN", 111, [f4tx("P", 1000, 50, "2026-12-19"), f4tx("S", 10, 50, "2026-12-19")]),
+                "000002": self._doc("ROE RICHARD", 111, [f4tx("P", 3000, 50, "2026-12-18")], "Chief Executive Officer")}
+        calls = []
+
+        def get(url, _h):
+            calls.append(url)
+            if "form.20261222.idx" in url:
+                return idx
+            if "daily-index" in url:
+                raise OSError("HTTP Error 404: Not Found")
+            return docs[url.rsplit("-", 1)[-1].removesuffix(".txt")]
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "b.json"
+            doc = self.b.run(dt.date(2026, 12, 24), {111: "ACME"}, getter=get, sleep=0, path=path)
+            self.assertEqual(len(doc["buys"]), 2)
+            self.assertEqual(sorted(b["v"] for b in doc["buys"]), [50000, 150000])  # רק P; המכירה לא
+            self.assertEqual(doc["clusters"][0]["t"], "ACME")
+            self.assertEqual(doc["clusters"][0]["n"], 2)
+            self.assertIn("2026-12-22", doc["days_done"])
+            n_forms = sum(1 for c in calls if "/Archives/edgar/data/" in c)
+            self.assertEqual(n_forms, 2)  # אותה הגשה פעמיים באינדקס — נשלפת פעם אחת; מנפיק מחוץ ליקום — לא
+            calls.clear()
+            doc2 = self.b.run(dt.date(2026, 12, 24), {111: "ACME"}, getter=get, sleep=0, path=path)
+            self.assertEqual(len(doc2["buys"]), 2)  # בלי כפילות, בלי שליפה חוזרת
+            self.assertFalse([c for c in calls if "/Archives/edgar/data/" in c or "20261222" in c])
+
+    def test_ideas_cluster_signal(self):
+        i = load_module("ideas")
+        ub = {"buys": [{"t": "ACME", "d": "2026-12-19", "who": "A", "role": "מנכ״ל", "v": 80000},
+                       {"t": "ACME", "d": "2026-12-18", "who": "B", "role": "דירקטור", "v": 60000},
+                       {"t": "SOLO", "d": "2026-12-18", "who": "C", "role": "דירקטור", "v": 500000},
+                       {"t": "PLAN", "d": "2026-12-18", "who": "D", "role": "דירקטור", "v": 500000, "plan": True}]}
+        ins = {"tickers": {"ACME": {"rows": [{"d": "2026-12-18", "who": "B", "role": "דירקטור", "k": "buy", "v": 60000}]}}}
+        seen = []
+        out = dict(i.signals_insiders(ins, dt.date(2026, 12, 24), seen, ub))
+        self.assertEqual(out["ACME"]["cluster"], 2)
+        self.assertIn("0.14", out["ACME"]["txt"])  # B פעם אחת, לא פעמיים
+        self.assertNotIn("cluster", out["SOLO"])
+        self.assertNotIn("PLAN", out)
+        self.assertEqual(i.signals_insiders(ins, dt.date(2026, 12, 24), seen, ub), [])

@@ -4,7 +4,7 @@
 מקורות (כולם רשמיים / כבר נאספים באתר):
   יקום המניות — החזקות SPY ו-QQQ מדוח N-PORT האחרון ב-SEC EDGAR; CUSIP → סימול דרך OpenFIGI (נשמר במטמון).
   מחירים — יאהו פייננס (yfinance), 14 חודשים של סגירות יומיות.
-  אותות — data/superinvestors.json (פוזיציה חדשה בדוח 13F), data/insiders.json (קניית מנהלים בשוק הפתוח, לא בתוכנית),
+  אותות — data/superinvestors.json (פוזיציה חדשה בדוח 13F), data/insiders.json + data/insider_buys.json (קניית מנהלים בשוק הפתוח, לא בתוכנית; בכל היקום, כולל קנייה בקבוצה),
           data/research.json (העלאת דירוג של בית השקעות) — לשתי האחרונות יש נתונים רק למניות התיק.
 
 רעיון נוצר כש:
@@ -358,12 +358,33 @@ def signals_earnings(earn, today, seen, min_surprise=5.0):
     return out
 
 
-def signals_insiders(ins, today, seen):
-    """קניות מנהלים/דירקטורים בשוק הפתוח (לא בתוכנית מראש) ב-30 הימים האחרונים, מצורפות לאדם אחד לכל מניה.
-    בעלי 10% (קרנות) — לא: הם לא "מבפנים" במובן של מי שמכיר את העסק."""
-    agg = {}
+def merge_buys(ins, ub):
+    """שורות קנייה ממניות התיק (data/insiders.json) + מכל היקום (data/insider_buys.json), בלי כפילות (מניה, אדם, יום)."""
+    rows, seen = {}, set()
     for t, x in ((ins or {}).get("tickers") or {}).items():
         for r in x.get("rows") or []:
+            if r.get("k") == "buy":
+                rows.setdefault(t, []).append(r)
+                seen.add((t, r.get("who"), r.get("d")))
+    day = {}
+    for b in (ub or {}).get("buys") or []:
+        if (b["t"], b["who"], b["d"]) in seen:
+            continue
+        a = day.setdefault((b["t"], b["who"], b["d"]), {"d": b["d"], "who": b["who"], "role": b.get("role", ""), "k": "buy", "v": 0, "pl": []})
+        a["v"] += b.get("v") or 0
+        a["pl"].append(bool(b.get("plan")))
+    for (t, _, _), a in day.items():
+        rows.setdefault(t, []).append({**{k: a[k] for k in ("d", "who", "role", "k", "v")}, "plan": all(a["pl"])})
+    return rows
+
+
+def signals_insiders(ins, today, seen, ub=None):
+    """קניות מנהלים/דירקטורים בשוק הפתוח (לא בתוכנית מראש) ב-30 הימים האחרונים, מצורפות לאדם אחד לכל מניה.
+    בעלי 10% (קרנות) — לא: הם לא "מבפנים" במובן של מי שמכיר את העסק.
+    24.12: גם מכל היקום (ub = data/insider_buys.json); 2+ אנשים באותה מניה — אות אחד של "קנייה בקבוצה"."""
+    agg = {}
+    for t, rows in merge_buys(ins, ub).items():
+        for r in rows:
             if r.get("k") != "buy" or r.get("plan") or "10%" in str(r.get("role", "")):
                 continue
             try:
@@ -375,7 +396,24 @@ def signals_insiders(ins, today, seen):
             a = agg.setdefault((t, r.get("who", "")), {"v": 0, "d": r["d"], "role": r.get("role", "")})
             a["v"] += r.get("v") or 0
             a["d"] = max(a["d"], r["d"])
-    out = []
+    out, grp = [], {}
+    for (t, who), a in agg.items():
+        grp.setdefault(t, []).append((who, a))
+    for t, ppl in grp.items():
+        if len(ppl) < 2:
+            continue
+        v = sum(a["v"] for _, a in ppl)
+        d = max(a["d"] for _, a in ppl)
+        key = f"{t}|cluster|{d[:7]}"
+        for who, _ in ppl:
+            agg.pop((t, who))
+        if v < INSIDER_MIN or key in seen:
+            continue
+        seen.append(key)
+        ppl.sort(key=lambda z: -z[1]["v"])
+        names = ", ".join(f"{w} ({a['role']})" for w, a in ppl[:3]) + (f" ועוד {len(ppl) - 3}" if len(ppl) > 3 else "")
+        out.append((t, {"k": "insider", "who": ppl[0][0], "d": d, "src": "SEC Form 4", "cluster": len(ppl),
+                        "txt": f"קנייה בקבוצה: {len(ppl)} מנהלים ודירקטורים קנו מניות בשוק הפתוח ב-{round(v / 1e6, 2)} מיליון $ ב-30 הימים האחרונים — {names}"}))
     for (t, who), a in agg.items():
         key = f"{t}|{who}|{a['d'][:7]}"
         if a["v"] < INSIDER_MIN or key in seen:
@@ -463,6 +501,8 @@ def conviction(i):
         sc -= 10
     if S.get("ni_ttm_pos"):
         sc += 5
+    if any(x.get("cluster") for x in i.get("triggers") or []):
+        sc += 5  # כמה אנשים מבפנים קנו יחד — אות חזק יותר מקנייה בודדת
     if i.get("ext") is not None and i["ext"] > 25:
         sc -= 10
     return max(0, min(100, round(sc + 10)))
@@ -579,7 +619,7 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
     sig = signals_13f(load(ROOT / "data/superinvestors.json"), state["seen"]["13f"])
     sig += signals_13f_full(load(ROOT / "data/investors.json"), state["seen"]["13f_full"], today=today)
     sig += signals_earnings(load(ROOT / "data/earnings.json"), today, state["seen"]["earnings"])
-    sig += signals_insiders(load(ROOT / "data/insiders.json"), today, state["seen"]["insider"])
+    sig += signals_insiders(load(ROOT / "data/insiders.json"), today, state["seen"]["insider"], load(ROOT / "data/insider_buys.json"))
     sig += signals_upgrades(load(ROOT / "data/research.json"), today, state["seen"]["upgrade"])
     uniq, sig0 = set(), sig
     sig = []
