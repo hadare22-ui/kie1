@@ -4798,3 +4798,55 @@ class InsiderBuysTest(unittest.TestCase):
         self.assertNotIn("cluster", out["SOLO"])
         self.assertNotIn("PLAN", out)
         self.assertEqual(i.signals_insiders(ins, dt.date(2026, 12, 24), seen, ub), [])
+
+
+class InvestorDetailTest(unittest.TestCase):
+    def test_history_and_since(self):
+        m = load_module("collect_13f")
+        H = {}
+        fl = [{"cik": 1, "acc": f"a{i}", "period": p} for i, p in enumerate(["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31"])]
+        xml = {"a0": [("C1", 300), ("C2", 50)], "a1": [("C1", 200)], "a2": [("C2", 10)], "a3": [("C1", 100), ("C2", 10)]}
+        mk = lambda rows: "".join(f"<infoTable><nameOfIssuer>X</nameOfIssuer><cusip>{c}</cusip><value>{s * 10}</value><shrsOrPrnAmt><sshPrnamt>{s}</sshPrnamt></shrsOrPrnAmt></infoTable>" for c, s in rows)  # noqa: E731
+        n = m.fill_history(H, 1, fl, [10], fetch=lambda cik, acc: mk(xml[acc]))
+        self.assertEqual(n, 4)
+        self.assertEqual(m.fill_history(H, 1, fl, [10], fetch=lambda *a: 1 / 0), 0)  # כבר במטמון — בלי שליפה
+        port = {"top": [{"cusip": "C1", "shares": 300}, {"cusip": "C2", "shares": 50}], "moves": {"new": [{"cusip": "C2", "shares": 50}]}}
+        m.attach_history(port, H["1"], "2026-09-30")
+        c1, c2 = port["top"]
+        self.assertEqual(c1["since"], "2026-06-30")
+        self.assertFalse(c1["before"])
+        self.assertEqual(c2["since"], "2026-09-30")
+        self.assertEqual([x[1] for x in c1["h"]], [100, 0, 200, 300])
+
+    def test_map_missing(self):
+        m = load_module("collect_13f")
+        funds = [{"port": {"top": [{"t": None, "cusip": "X1"}, {"t": "AAPL", "cusip": "A"}], "moves": {}}}]
+        extra = {}
+        m.map_missing(funds, extra, figi=lambda cus, cache: cache.update({c: "XYZ" for c in cus}))
+        self.assertEqual(funds[0]["port"]["top"][0]["t"], "XYZ")
+        self.assertEqual(extra, {"X1": "XYZ"})
+
+    def test_cards(self):
+        import pandas as pd
+        c = load_module("collect_cards")
+        idx = pd.bdate_range("2025-01-01", "2026-12-23")
+        s = pd.Series(range(1, len(idx) + 1), index=idx, dtype=float)
+        calls = []
+
+        def ask(payload, key):
+            calls.append(1)
+            return {"content": [{"type": "text", "text": '[{"t": "AAA", "he": "חברת תוכנה שמוכרת מנויים לעסקים."}, {"t": "BBB", "he": "נוסדה ב-1990."}]'}]}
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "c.json"
+            r = c.run(dt.date(2026, 12, 24), {"AAA": "Aaa Inc", "BBB": ""}, {"AAA": s, "BBB": s},
+                      lambda t: {"sector": "Technology", "recommendationKey": "buy", "targetMeanPrice": 10, "longBusinessSummary": "about", "revenueGrowth": 0.12},
+                      key="k", ask=ask, path=path)
+            d = json.loads(path.read_text(encoding="utf-8"))["cards"]
+        self.assertEqual(r["desc"], 1)
+        self.assertEqual(d["AAA"]["sector"], "טכנולוגיה")
+        self.assertEqual(d["AAA"]["rev_g"], 12.0)
+        self.assertIn("about", d["AAA"])
+        self.assertNotIn("_sum", d["AAA"])
+        self.assertNotIn("about", d["BBB"])  # מספר בתיאור — נדחה, ננסה שוב
+        q = d["AAA"]["q"]["2026-09-30"]
+        self.assertTrue(q[0] <= q[2] <= q[1])
