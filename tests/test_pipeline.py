@@ -4670,3 +4670,20 @@ class IdeasSpec(unittest.TestCase):
         res = {"tickers": {"NVDA": {"ud": [["22.12.2026", "Citi", "Hold", "Buy", "up", 0, 200]]}}}
         (_, x), = self.i.signals_upgrades(res, self.today, [])
         self.assertIn("מ-Hold ל-Buy", x["txt"])
+
+
+class Rotation(unittest.TestCase):
+    def test_rrg_quadrants(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        r = load_module("collect_rotation")
+        import datetime as _dt
+        days = [_dt.date(2026, 1, 1) + _dt.timedelta(days=i) for i in range(200)]
+        spy = [(d, 100.0) for d in days]
+        strong = [(d, 100.0 * (1.002 ** i)) for i, d in enumerate(days)]  # עולה מול השוק בקצב קבוע
+        weak = [(d, 100.0 * (0.998 ** i)) for i, d in enumerate(days)]
+        out = r.build({"SPY": spy, "XLK": strong, "XLE": weak, "XLF": strong, "XLV": weak, "XLI": strong, "XLU": weak})
+        q = {s["t"]: s["q"] for s in out}
+        self.assertEqual(q["XLE"] in ("lag", "weak", "improve"), True)
+        self.assertTrue(next(s for s in out if s["t"] == "XLK")["ratio"] > 100)
+        self.assertTrue(next(s for s in out if s["t"] == "XLE")["ratio"] < 100)
+        self.assertEqual(len(next(s for s in out if s["t"] == "XLK")["trail"]), 6)
