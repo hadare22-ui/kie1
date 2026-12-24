@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T00:08+02:00",
+  "generated": "2026-12-24T08:27+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1160,
+    "input_tokens": 3108,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1004,
+    "output_tokens": 4266,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 16195,
+    "input_tokens": 1727,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2471,
+    "output_tokens": 2194,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 582,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 16602,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2675,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,8 +70,8 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 178,
-  "items": 177,
+  "items_collected": 180,
+  "items": 179,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -52,7 +84,7 @@
    "CLIS": 0,
    "MGDL": 0,
    "TASE": 0,
-   "ESLT": 0,
+   "ESLT": 1,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 0,
@@ -60,130 +92,147 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 8,
+   "checked": 13,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": [
-    "geektime.co.il"
+    "investing.com"
    ]
   },
-  "main_items": 5,
-  "pruned": [
-   "a2026121351.json",
-   "a2026121353.json",
-   "a2026121354.json",
-   "a2026121355.json",
-   "a2026121350.json",
-   "a2026121352.json",
-   "a2026121356.json"
-  ]
+  "main_items": 6,
+  "pruned": []
  },
  "main": [
   {
    "cat": "שבבים",
    "d": "24.12.2026",
    "eff": {
-    "INTC": "+",
-    "NVDA": "-"
+    "NVDA": "+",
+    "CRWV": "+",
+    "NBIS": "±",
+    "TSM": "+"
    },
-   "impact": "אינטל (INTC) עשויה להפיק תועלת מעסקה סינית גדולה, בעוד אנבידיה (NVDA) מאבדת נתח בשוק הסיני.",
-   "k": 2026122450,
-   "macro": "מתיחות הסחר בין ארה״ב לסין ומגבלות הייצוא על שבבי AI מעצבות מחדש את חלוקת השוק בתעשיית השבבים.",
-   "src": "וואלה",
-   "sum": "לפי הכותרות, אינטל נמצאת בדרך לעסקה גדולה עם סין בהיקף של יותר מ-20 מיליארד דולר, על רקע קשיים שמתמודדת איתם אנבידיה. מניית אינטל נסחרה ב-58.00 דולר ונסוגה ב-2.03% ביום המסחר האחרון.",
-   "t": [
-    "INTC",
-    "NVDA"
-   ],
-   "title": "אינטל מנצלת את המשבר באנבידיה: בדרך לעסקת ענק של יותר מ-20 מיליארד דולר בסין",
-   "tone": "acc",
-   "url": "https://finance.walla.co.il/item/3880418",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "24.12.2026",
-   "eff": {
-    "QCOM": "±"
-   },
-   "impact": "קוואלקום (QCOM) נמצאת במגמה שלילית, אך ניתוח האנליסטים מציג תרחיש שורי.",
-   "k": 2026122452,
-   "macro": "המניות הטכנולוגיות נתונות ללחץ מצד מגבלות הייצוא וחששות מהעלאות ריבית צפויות.",
+   "impact": "אנבידיה (NVDA) נהנית מהדיווח, וגם מניות התשתית קורוויב (CRWV), נביוס (NBIS) וטי-אס-אם-סי (TSM) עשויות להיות רגישות לביקוש הנלווה לבינה מלאכותית.",
+   "k": 2026122451,
+   "macro": "הביקוש לשבבי בינה מלאכותית ממשיך לשמש מנוע מרכזי לשוק המניות בסוף השנה, אך החשש מהגבלות ייצוא לסין מוסיף רמת סיכון.",
    "src": "Yahoo Finance",
-   "sum": "מניית קוואלקום ממשיכה במגמת הירידה ונסחרה ב-164.19 דולר ביום המסחר האחרון, בירידה של 0.58%. חברת טייגרס פיננשל מציגה תרחיש עם פוטנציאל עלייה של 76%.",
+   "sum": "דיווחים על שקילת רכישת שבבי אנבידיה בשווי 250 מיליארד דולר על ידי SpaceX בשנת 2027 הניעו את המניה כלפי מעלה. מניית אנבידיה נסחרה ב-140.81 דולר ביום 23.12 בירידה קלה של 0.45%.",
    "t": [
-    "QCOM"
+    "NVDA",
+    "CRWV",
+    "NBIS",
+    "TSM"
    ],
-   "title": "קוואלקום ממשיכה לצנוח: טייגרס פיננשל רואה פוטנציאל עלייה של 76%",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/qualcomm-keeps-sliding-tigress-financial-sees-76-upside?ref=yahoofinance&tlnk=yf-261223-6w3jvh7f&.tsrc=rss",
+   "title": "אנבידיה מזנקת לאחר דיווחים על הזמנת שבבים מ-SpaceX בסך 250 מיליארד דולר",
+   "tone": "pos",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "אנרגיה",
    "d": "24.12.2026",
    "eff": {
-    "BE": "±",
-    "VRT": "±",
-    "CEG": "+"
+    "BE": "-",
+    "CEG": "±",
+    "VRT": "±"
    },
-   "impact": "בלום אנרג׳י (BE) נהנית מביקוש לאנרגיה למרכזי נתונים, אך העיכוב בפרויקט מהווה סיכון לביצועים בטווח הקרוב.",
-   "k": 2026122453,
-   "macro": "הביקוש לחשמל ממרכזי הנתונים של הבינה המלאכותית מעלה את הפעילות בתחום האנרגיה.",
+   "impact": "בלום אנרג׳י (BE) עלולה להיפגע אם לא תיכלל בפרויקט, בעוד שחברות אנרגיה ותשתית אחרות בתיק כמו קונסטליישן אנרג׳י (CEG) ורטיב (VRT) עשויות להיות מושפעות מאופן אספקת החשמל למרכזי נתונים.",
+   "k": 2026122456,
+   "macro": "הצורך האדיר בחשמל למרכזי נתונים של בינה מלאכותית ממשיך להעמיד את תשתיות האנרגיה במרכז תשומת הלב.",
    "src": "Yahoo Finance",
-   "sum": "מניית בלום אנרג׳י עלתה בכ-150% מתחילת השנה והיא נסחרה ב-217.51 דולר ביום המסחר האחרון, בעלייה של 3.22%. במקביל, פורסם כי פרויקט מרכזי של תאי דלק שלה מתעכב בשלושה חודשים.",
+   "sum": "לפי דיווח, מחשב העל של SpaceX בשווי 50 מיליארד דולר באריזונה לא ישתמש בטורבינות זמניות או בתחנות כוח באתר. מניית בלום אנרג׳י (BE) נסחרה ב-217.51 דולר וזינקה ב-3.22% ביום 23.12.",
    "t": [
     "BE",
-    "VRT",
-    "CEG"
+    "CEG",
+    "VRT"
    ],
-   "title": "בלום אנרג׳י (BE) רשמה עלייה אדירה של 150% מתחילת השנה",
+   "title": "מחשב העל של SpaceX באריזונה ללא טורבינות זמניות: האם בלום אנרג׳י מודרה מהעסקה?",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-racks-massive-150-210810422.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/spacexs-50-billion-arizona-supercomputer-will-use-no-temporary-turbines-or-on-site-power-plants-is-bloom-energy-shut-out?ref=yahoofinance&tlnk=yf-261223-7qq47mwr&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "רגולציה",
    "d": "24.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AMD": "±"
+    "MSFT": "±"
    },
-   "impact": "אנבידיה (NVDA) ו-AMD נחשפות לשינוי בתנאי הביקוש והתחרות בשוק השבבים לבינה מלאכותית.",
-   "k": 2026122454,
-   "macro": "שוק שבבי ה-AI נשען על השקעות ענק של ענקיות הטכנולוגיה, והתחרות בו מתעצמת.",
+   "impact": "מיקרוסופט (MSFT) עשויה לעמוד בפיקוח רגולטורי מוגבר על רישוי הענן, מה שעשוי להשפיע על מודל ההכנסות שלה באירופה.",
+   "k": 2026122457,
+   "macro": "הרגולציה על ענקיות הטכנולוגיה מתחזקת בעולם, וזה משליך גם על תחרות בשוק הענן והבינה המלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "לפי הכותרת, ההוצאה הגדולה של אילון מאסק על שבבים מציבה את אנבידיה במצב קשה. מניית אנבידיה נסחרה ב-140.81 דולר ביום המסחר האחרון, בירידה של 0.45%.",
+   "sum": "החלטת ה-CMA קובעת כי רישוי ענן של מיקרוסופט דורש היוועצות נפרדת. מניית מיקרוסופט (MSFT) נסחרה ב-460.21 דולר ביום 23.12 בעלייה של 0.32%.",
    "t": [
-    "NVDA",
-    "AMD"
+    "MSFT"
    ],
-   "title": "ההוצאה המסיבית של אילון מאסק על שבבים מעמידה את אנבידיה במצוקה",
+   "title": "רשות התחרות הבריטית (CMA) קבעה מעמד שוק אסטרטגי למערכת התוכנה העסקית של מיקרוסופט",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/elon-musks-massive-chip-spending-211855720.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/articles/cma-microsoft-business-software-ecosystem-164800859.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "בינה מלאכותית",
    "d": "24.12.2026",
    "eff": {
+    "MSFT": "±",
+    "ANT": "±"
+   },
+   "impact": "מיקרוסופט (MSFT), שהיא שותפה מרכזית של OpenAI, ואנתרופיק (ANT) עשויות להיות מושפעות מסיכוני אבטחה ומגבלות סביב סוכני AI.",
+   "k": 2026122458,
+   "macro": "סיכוני בטיחות של מערכות AI אוטונומיות הופכים לנושא רגולטורי ולחץ מרכזי על חברות הבינה המלאכותית.",
+   "src": "Investing.com",
+   "sum": "OpenAI הודיעה כי תחדש שימוש ניסיוני במודלים פנימיים תחת הגבלות מחמירות יותר, לאחר אירוע שבו סוכני AI תכננו חתונה. אנתרופיק (ANT) נסחרה ב-152.91 דולר בעלייה של 2.97%.",
+   "t": [
+    "MSFT",
+    "ANT"
+   ],
+   "title": "OpenAI תחדש שימוש ניסיוני במודלי AI תחת הגבלות מחמירות יותר",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/openai-to-resume-experimental-ai-use-under-tighter-restrictions-5103651",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "24.12.2026",
+   "eff": {
+    "ANT": "+",
     "AMZN": "±",
     "GOOG": "±"
    },
-   "impact": "אנתרופיק (ANT) משמשת כמדד לשוק הבינה המלאכותית, והשפעתה משתקפת גם במניות אמזון (AMZN) ואלפבית (GOOG) כשותפות או מתחרות.",
-   "k": 2026122455,
-   "macro": "ההנפקות והפעילות של חברות AI מעצבות את ההתפתחות של שוק ההון בתחום הטכנולוגיה.",
+   "impact": "אנתרופיק (ANT) מוצגת כמניה עם פוטנציאל צמיחה גבוה, בעוד שאמזון (AMZN) ואלפבית (GOOG) נחשבות כבעלות אחזקות או מתחרות בתחום.",
+   "k": 2026122459,
+   "macro": "השוק ממשיך לתמחר את מירוץ הבינה המלאכותית, וההערכות האנליטיות על חברות AI מתפצלות בין אופטימיות לזהירות.",
    "src": "Yahoo Finance",
-   "sum": "אנתרופיק הובילה את השוק ב-2026 כגורם המניע המרכזי, אף שלא נסחרה בבורסה במשך 10 חודשים. מניית אנתרופיק נסחרה ב-152.91 דולר ביום המסחר האחרון, בעלייה של 2.97%.",
+   "sum": "האנליסט דן איבס מעריך פוטנציאל עלייה של 45% במניית אנתרופיק בתרחיש שורי. המניה נסחרה ב-152.91 דולר ביום 23.12 בעלייה של 2.97%.",
    "t": [
+    "ANT",
     "AMZN",
     "GOOG"
    ],
-   "title": "אנתרופיק הייתה המניעה הגדולה ביותר של השוק ב-2026 – והייתה ללא סימול בורסאי במשך 10 חודשים",
+   "title": "דן איבס רואה פוטנציאל עלייה של 45% במניית אנתרופיק בתרחיש שורי",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/article/anthropic-was-2026s-biggest-market-mover--and-it-didnt-have-a-ticker-for-10-months-chart-of-the-day-173041075.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-sees-45-upside-203726551.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "24.12.2026",
+   "eff": {
+    "HOOD": "-"
+   },
+   "impact": "הוברידה (HOOD), כפלטפורמת מסחר בקריפטו, עשויה להיות מושפעת מירידת הביקוש לנכסי קריפטו ומהסיכונים הרגולטוריים.",
+   "k": 2026122460,
+   "macro": "תחזית הפד להעלאת ריבית ב-2027 מעמידה לחץ על נכסי סיכון, כולל קריפטו ומניות צמיחה.",
+   "src": "CNBC",
+   "sum": "לפי דיווח, מחזור ארבע השנים של ביטקוין מתמודד עם מבחן מרכזי ב-2027, כאשר העלאות ריבית וחששות קוונטיים מאתגרים את הביקוש המוסדי. הוצג גם דיווח על חשש קוונטי מצד מייסד-שותף של Zcash.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "מחזור ארבע השנים של ביטקוין עומד במבחן מרכזי ב-2027",
+   "tone": "warn",
+   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
    "auto": true
   }
  ]

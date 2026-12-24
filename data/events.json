@@ -27,14 +27,41 @@
    "targets": [
     "usco:MU"
    ]
+  },
+  "https://www.ice.co.il/finance/news/article/1142600": {
+   "day": "24.12.2026",
+   "title": "בדרך לאקזיט ב-300 מיליון דולר: אלביט מערכות נפרדת מקינטיקס",
+   "targets": [
+    "ilco:ESLT"
+   ]
+  },
+  "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html": {
+   "day": "24.12.2026",
+   "title": "חוזים עתידיים עולים עם מניות השבבים והארכת הסכם הסחר: עדכונים שוטפים",
+   "targets": [
+    "usco:NVDA (ללא שינוי)",
+    "usco:TSM (ללא שינוי)"
+   ]
   }
  },
  "sections": {
   "il:geo": "2026-12-24T00:08+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
-  "usco:MU": "2026-12-24T00:08+02:00"
+  "usco:MU": "2026-12-24T00:08+02:00",
+  "ilco:ESLT": "2026-12-24T08:27+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-24T08:27+02:00",
+   "salvaged": [
+    "para: נמחקו 1 משפטים"
+   ],
+   "updated": [
+    "ESLT: 1 שורות בציר + פסקה"
+   ],
+   "events": 2,
+   "calls_left": 5
+  },
   {
    "at": "2026-12-24T00:08+02:00",
    "updated": [
