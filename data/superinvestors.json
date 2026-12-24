@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T06:41+00:00",
+ "generated": "2026-12-24T13:55+00:00",
  "src": "SEC EDGAR — דוחות 13F-HR",
  "funds": [
   {
@@ -34,7 +34,8 @@
      "status": "same"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -209,7 +210,8 @@
      "status": "added"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -300,7 +302,8 @@
      "status": "same"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -356,7 +359,8 @@
      "status": "cut"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -412,7 +416,8 @@
      "status": "cut"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -517,7 +522,8 @@
      "status": "added"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -615,7 +621,8 @@
      "status": "same"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -650,7 +657,8 @@
      "status": "cut"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -734,7 +742,8 @@
      "status": "cut"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -853,7 +862,8 @@
      "status": "same"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -1014,7 +1024,8 @@
      "status": "same"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   },
   {
@@ -1042,7 +1053,122 @@
      "status": "cut"
     }
    },
-   "pv": 2,
+   "pv": 3,
+   "prev_period": "2026-06-30",
+   "stale": false
+  },
+  {
+   "he": "Greenlight",
+   "who": "דייוויד איינהורן",
+   "cik": 1079114,
+   "filer_cik": 1079114,
+   "acc": "0001172661-24-001512",
+   "period": "2023-12-31",
+   "quarter": "רבעון 4 2023",
+   "filed": "2024-02-14",
+   "holdings": {},
+   "pv": 3,
+   "prev_period": "2023-09-30",
+   "stale": true
+  },
+  {
+   "he": "Himalaya",
+   "who": "לי לו",
+   "cik": 1709323,
+   "filer_cik": 1709323,
+   "acc": "0002043585-26-000030",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AAPL": {
+     "shares": 110600,
+     "prev_shares": 110600,
+     "value": 36832012,
+     "change_pct": 0.0,
+     "status": "same"
+    },
+    "GOOG": {
+     "shares": 4994600,
+     "prev_shares": 4994600,
+     "value": 1710354626,
+     "change_pct": 0.0,
+     "status": "same"
+    }
+   },
+   "pv": 3,
+   "prev_period": "2026-06-30",
+   "stale": false
+  },
+  {
+   "he": "Lone Pine",
+   "who": "סטיבן מנדל",
+   "cik": 1061165,
+   "filer_cik": 1061165,
+   "acc": "0000919574-26-008115",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-16",
+   "holdings": {
+    "AMZN": {
+     "shares": 5598502,
+     "prev_shares": 0,
+     "value": 1394866773,
+     "change_pct": null,
+     "status": "new"
+    },
+    "GOOG": {
+     "shares": 2158580,
+     "prev_shares": 215574,
+     "value": 742724206,
+     "change_pct": 901.3,
+     "status": "added"
+    },
+    "INTC": {
+     "shares": 5994254,
+     "prev_shares": 0,
+     "value": 720689158,
+     "change_pct": null,
+     "status": "new"
+    },
+    "META": {
+     "shares": 1252717,
+     "prev_shares": 0,
+     "value": 908445314,
+     "change_pct": null,
+     "status": "new"
+    },
+    "NBIS": {
+     "shares": 1530647,
+     "prev_shares": 4258008,
+     "value": 361049014,
+     "change_pct": -64.1,
+     "status": "cut"
+    },
+    "TSM": {
+     "shares": 1716117,
+     "prev_shares": 101242,
+     "value": 782875414,
+     "change_pct": 1595.1,
+     "status": "added"
+    }
+   },
+   "pv": 3,
+   "prev_period": "2026-06-30",
+   "stale": false
+  },
+  {
+   "he": "Dalal Street",
+   "who": "מוניש פבראי",
+   "cik": 1549575,
+   "filer_cik": 1549575,
+   "acc": "0001549575-26-000023",
+   "period": "2026-09-30",
+   "quarter": "רבעון 3 2026",
+   "filed": "2026-11-13",
+   "holdings": {},
+   "pv": 3,
+   "prev_period": "2026-06-30",
    "stale": false
   }
  ],
@@ -1077,6 +1203,16 @@
     "value": 131103314,
     "change_pct": -25.7,
     "status": "cut"
+   },
+   {
+    "fund": "Himalaya",
+    "who": "לי לו",
+    "quarter": "רבעון 3 2026",
+    "shares": 110600,
+    "prev_shares": 110600,
+    "value": 36832012,
+    "change_pct": 0.0,
+    "status": "same"
    }
   ],
   "CVX": [
@@ -1211,6 +1347,26 @@
     "value": 323679000,
     "change_pct": -30.8,
     "status": "cut"
+   },
+   {
+    "fund": "Himalaya",
+    "who": "לי לו",
+    "quarter": "רבעון 3 2026",
+    "shares": 4994600,
+    "prev_shares": 4994600,
+    "value": 1710354626,
+    "change_pct": 0.0,
+    "status": "same"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 2158580,
+    "prev_shares": 215574,
+    "value": 742724206,
+    "change_pct": 901.3,
+    "status": "added"
    }
   ],
   "AMD": [
@@ -1395,6 +1551,16 @@
     "value": 932781000,
     "change_pct": 0.0,
     "status": "same"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 5598502,
+    "prev_shares": 0,
+    "value": 1394866773,
+    "change_pct": null,
+    "status": "new"
    }
   ],
   "AVGO": [
@@ -1543,6 +1709,16 @@
     "value": 340250900,
     "change_pct": 2730.0,
     "status": "added"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 5994254,
+    "prev_shares": 0,
+    "value": 720689158,
+    "change_pct": null,
+    "status": "new"
    }
   ],
   "META": [
@@ -1635,6 +1811,16 @@
     "value": 109868396,
     "change_pct": 595.7,
     "status": "added"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 1252717,
+    "prev_shares": 0,
+    "value": 908445314,
+    "change_pct": null,
+    "status": "new"
    }
   ],
   "MRVL": [
@@ -2197,6 +2383,16 @@
     "value": 250409534,
     "change_pct": 5.1,
     "status": "added"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 1716117,
+    "prev_shares": 101242,
+    "value": 782875414,
+    "change_pct": 1595.1,
+    "status": "added"
    }
   ],
   "VRT": [
@@ -2351,6 +2547,16 @@
     "value": 0,
     "change_pct": -100.0,
     "status": "exited"
+   },
+   {
+    "fund": "Lone Pine",
+    "who": "סטיבן מנדל",
+    "quarter": "רבעון 3 2026",
+    "shares": 1530647,
+    "prev_shares": 4258008,
+    "value": 361049014,
+    "change_pct": -64.1,
+    "status": "cut"
    }
   ]
  },

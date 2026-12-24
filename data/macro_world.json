@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T06:42+00:00",
+ "generated": "2026-12-24T13:56+00:00",
  "countries": {
   "us": {
    "he": "ארה״ב",
@@ -29,8 +29,8 @@
     "src": "BIS"
    },
    "cpi": {
-    "v": 1.06,
-    "period": "10.2026",
+    "v": 1.35,
+    "period": "11.2026",
     "src": "OECD"
    },
    "y10": {
@@ -70,15 +70,16 @@
     "prev": 3.75
    },
    "cpi": {
-    "v": 3.7,
-    "period": "10.2026",
+    "v": 3.6,
+    "period": "11.2026",
     "src": "OECD"
    },
    "y10": {
-    "v": 5.2,
-    "period": "11.2026",
-    "src": "OECD",
-    "chg_m_bp": -14
+    "v": 5.0,
+    "date": "17.12.2026",
+    "src": "בנק אנגליה",
+    "chg_m_bp": -29,
+    "chg_w_bp": 1
    }
   },
   "japan": {
@@ -274,11 +275,11 @@
   "chg_w_bp": 11
  },
  "ea10": {
-  "v": 3.28,
-  "date": "22.12.2026",
+  "v": 3.295,
+  "date": "23.12.2026",
   "src": "ECB",
-  "chg_m_bp": -3,
-  "chg_w_bp": 13
+  "chg_m_bp": 4,
+  "chg_w_bp": 8
  },
  "calendar": [
   {
@@ -543,7 +544,6 @@
  ],
  "errors": [
   "BIS policy: HTTPError: HTTP Error 503: Service Unavailable",
-  "BIS CPI: HTTPError: HTTP Error 503: Service Unavailable",
-  "BoE 10Y: ValueError: BoE: אין נתונים"
+  "BIS CPI: HTTPError: HTTP Error 503: Service Unavailable"
  ]
 }

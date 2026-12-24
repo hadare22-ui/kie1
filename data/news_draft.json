@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T15:29+02:00",
+  "generated": "2026-12-24T16:02+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3252,
+    "input_tokens": 2766,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4391,
+    "output_tokens": 3774,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1376,
+    "input_tokens": 2880,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1696,
+    "output_tokens": 3381,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 589,
+    "input_tokens": 580,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 186,
+    "output_tokens": 146,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 16762,
+    "input_tokens": 17091,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2421,
+    "output_tokens": 2583,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,17 +68,13 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: שבבי אנבידיה אותרו בכטב״מים איראניים",
-   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
-   "main item duplicate: Erste משדרגת את ברודקום ל״קנייה״ על רקע תחזית למכירות שבבי A"
-  ],
-  "rejected": 1,
-  "items_collected": 185,
-  "items": 184,
+  "errors": [],
+  "rejected": 0,
+  "items_collected": 198,
+  "items": 197,
   "model_turn": true,
   "il_items": {
-   "LUMI": 0,
+   "LUMI": 1,
    "POLI": 0,
    "DSCT": 0,
    "MZTF": 0,
@@ -96,74 +92,124 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 13,
+   "checked": 22,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "רגולציה",
+   "cat": "זיכרון",
    "d": "24.12.2026",
    "eff": {
-    "AMZN": "±"
+    "SKHY": "+",
+    "MU": "±",
+    "SNDK": "±"
    },
-   "impact": "אמזון עשויה לספוג עלויות תפעוליות נוספות במסירות בעיר ניו יורק, ומשקיעים עוקבים אחרי ההשפעה על מודל העסקי שלה.",
-   "k": 2026122464,
-   "macro": "רגולציה עירונית ולאומית על ענקיות הטכנולוגיה והלוגיסטיקה הופכת לגורם מרכזי בהערכת שווי החברות.",
-   "src": "Yahoo Finance",
-   "sum": "חוק מסירה חדש בניו יורק נבחן ביחס למניית אמזון, כאשר המשקיעים מנסים להעריך את השפעתו התפעולית. המניה נסחרה ב-273.24 דולר עם שינוי יומי של 0.15%.",
+   "impact": "השקעה זו מחזקת את מעמדה של אס-קיי הייניקס כשחקנית מרכזית בזיכרון AI, ומשפיעה באופן עקיף על מיקרון וסנדיסק כמתחרות ושחקניות באותו שוק זיכרון.",
+   "k": 2026122467,
+   "macro": "הביקוש לזיכרון AI ממשיך להתרחב, וההשקעות בתשתיות השבבים נמשכות גם מול סביבה רגולטורית מתוחה בסחר עם סין.",
+   "src": "CNBC",
+   "sum": "אס-קיי הייניקס הודיעה על השקעה של 10 מיליארד דולר בתחומי ה-AI והמוליכים למחצה. מניית החברה נסחרה אתמול בעלייה של 1.72%.",
    "t": [
-    "AMZN"
+    "SKHY",
+    "MU",
+    "SNDK"
    ],
-   "title": "מניית אמזון מול חוק המסירה החדש של ניו יורק",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/23/amazon-stock-vs-new-york-city-s-new-delivery-law-what-investors-need-to-know/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "AI",
-   "d": "24.12.2026",
-   "eff": {
-    "ANT": "+",
-    "GOOG": "±"
-   },
-   "impact": "אנתרופיק נהנית מתנועה גוברת לסוכני AI, ואלפבית נבחנת ביחס לתחרות במודלים ובשירותי AI לחברות.",
-   "k": 2026122465,
-   "macro": "מעבר השימוש מצ׳אטבוטים לסוכנים אוטונומיים משנה את שוק ה-AI ואת הערכות השווי של חברות הפלטפורמה והמודלים.",
-   "src": "Yahoo Finance",
-   "sum": "דיווח מצביע על כך שסוכני AI מהווים כעת 79% מהטוקנים בפלטפורמת OpenRouter, שאלה מהשאלות המרכזיות היא מה המשמעות לאלפבית ולאנתרופיק. אנתרופיק זינקה ב-10.92% ביום המסחר האחרון.",
-   "t": [
-    "ANT",
-    "GOOG"
-   ],
-   "title": "סוכני AI משתמשים כעת ב-79% מהטוקנים של OpenRouter",
+   "title": "אס-קיי הייניקס תשקיע 10 מיליארד דולר ב-AI ובמוליכים למחצה",
    "tone": "pos",
-   "url": "https://www.tikr.com/blog/ai-agents-now-use-79-of-openrouters-tokens-so-where-does-that-leave-alphabet-and-anthropic?ref=yahoofinance&tlnk=yf-261223-2jjxpm74&.tsrc=rss",
+   "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "ענן",
    "d": "24.12.2026",
    "eff": {
-    "HOOD": "±"
+    "CRWV": "+"
    },
-   "impact": "רובינהוד עשויה להיות בחזית תשומת הלב של המשקיעים בשאלת ממשל תאגידי ותגמול הנהלה, בזמן שהמניה נסחרת בתנודתיות.",
-   "k": 2026122466,
-   "macro": "תגמול הנהלה נועז בחברות פינטק ממשיך למשוך ביקורת, במיוחד בתקופות שבהן מניות הקריפטו והמסחר הקמעונאי נתונות לתנודות.",
+   "impact": "המהלך משפיע ישירות על קורוויב (CRWV), וההקשר של ירידה של כ-60% משיא מאי מדגיש את התנודתיות הגבוהה של המניה.",
+   "k": 2026122468,
+   "macro": "שוק תשתיות ענן ה-AI נשען על ביקוש לכוח מחשוב, אך עדיין רגיש להחלטות מימון ולחששות מהאטה בהוצאות הענק על AI.",
    "src": "Yahoo Finance",
-   "sum": "רובינהוד הציעה למנכ״ל ולאד טניב חבילת תגמול בלתי סבירה בסגנון זה של אילון מאסק, לפי הדיווח. המניה נסחרה ב-75.76 דולר עם שינוי יומי של 0.60%.",
+   "sum": "מניית CoreWeave זינקה ב-18% במהלך השבוע, לאחר שבראד גרסטנר מ-Altimeter חזר לרכוש בה. אתמול עלתה המניה ב-6.64% לכ-55.74 דולר.",
    "t": [
-    "HOOD"
+    "CRWV"
    ],
-   "title": "רובינהוד הציעה למנכ״ל ולאד טניב חבילת שכר בלתי סבירה בסגנון אילון מאסק",
+   "title": "״זול מכדי להתעלם״: קורוויב זינקה ב-18% בשבוע כשבראד גרסטנר מ-Altimeter חוזר לקנות",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/too-cheap-to-ignore-coreweave-soars-18-in-a-week-as-altimeters-brad-gerstner-buys-back-in-time-to-buy?ref=yahoofinance&tlnk=yf-261224-2h8jp82x&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "24.12.2026",
+   "eff": {
+    "SKHY": "±",
+    "MU": "±"
+   },
+   "impact": "הירידה המשמעותית מדגישה את הסיכון במניה, אך השקעת ההרחבה עשויה לחזק את הציפיות לביקוש לזיכרון AI בטווח הבינוני.",
+   "k": 2026122469,
+   "macro": "מגזר הזיכרון מתנודד בין ציפיות חיוביות לביקוש AI לבין חששות ממחזוריות המחירים ומהאטה אפשרית בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אס-קיי הייניקס ירדה בכ-60% מהשיא שלה, בזמן שהחברה הודיעה על השקעה של 10 מיליארד דולר בתחומי AI ושבבים. המניה נסחרת בכ-127.49 דולר.",
+   "t": [
+    "SKHY",
+    "MU"
+   ],
+   "title": "מניית אס-קיי הייניקס ירדה ב-60% משיאה, אך יצרנית השבבים מכפילה את ההימור על AI",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/article/robinhood-just-handed-ceo-vlad-tenev-an-improbable-elon-musk-style-pay-package-223533104.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-stock-down-60-042858514.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "24.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AMD": "±",
+    "AVGO": "±",
+    "TSM": "±"
+   },
+   "impact": "אנבידיה (NVDA) היא המושפעת הישירה, ומניות שבבים נוספות בתיק כמו AMD, ברודקום ו-TSMC מושפעות מאותה מגמת בקרות ייצוא.",
+   "k": 2026122470,
+   "macro": "מתח הסחר בין ארה״ב לסין ממשיך להשפיע על שוק השבבים, בעוד הבית הנבחרים מקדם חוק רחב לבקרת ייצוא שבבי AI.",
+   "src": "Yahoo Finance",
+   "sum": "הפרשן גאבין בייקר טוען כי הגבלות הייצוא לסין אינן צפויות לפגוע כלכלית באנבידיה במקרה הגרוע, והחברה תמכור כל שבב Rubin שתוכל לייצר. מניית אנבידיה עלתה ב-4.36% אתמול לכ-140.81 דולר.",
+   "t": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "TSM"
+   ],
+   "title": "הגבלות סין \"חסרות השפעה כלכלית על אנבידיה במקרה הגרוע\", לפי גאבין בייקר",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/china-curbs-are-economically-irrelevant-for-nvidia-at-worst-per-gavin-baker-it-will-sell-every-rubin-it-can-make?ref=yahoofinance&tlnk=yf-261224-4543jp4j&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "24.12.2026",
+   "eff": {
+    "SNDK": "±"
+   },
+   "impact": "סאנדיסק (SNDK) מושפעת מתנודתיות גבוהה בענף הזיכרון, וההקשר של הזינוק השנתי מול הירידה משיא יוני רלוונטי למשקיעים במניה.",
+   "k": 2026122471,
+   "macro": "מגזר הזיכרון נהנה מביקוש AI, אך נתון לתנודות חדות ברווחיות ובמחירים.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סאנדיסק עלתה ב-194% מתחילת השנה, אך נמצאת כ-70% מתחת לשיא שנרשם ביוני. אתמול עלתה המניה ב-1.13% לכ-87.32 דולר.",
+   "t": [
+    "SNDK"
+   ],
+   "title": "סאנדיסק עלתה ב-194% מתחילת 2026, אך נמוכה ב-70% משיא יוני",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/sandisk-is-up-194-in-2026-but-70-below-its-june-high-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261224-ff3m2cj6&.tsrc=rss",
    "auto": true
   }
  ]
