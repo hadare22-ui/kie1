@@ -1,0 +1,21 @@
+{
+ "cat": "AI",
+ "d": "24.12.2026",
+ "eff": {
+  "ANT": "+",
+  "GOOG": "±"
+ },
+ "impact": "אנתרופיק נהנית מתנועה גוברת לסוכני AI, ואלפבית נבחנת ביחס לתחרות במודלים ובשירותי AI לחברות.",
+ "k": 2026122465,
+ "macro": "מעבר השימוש מצ׳אטבוטים לסוכנים אוטונומיים משנה את שוק ה-AI ואת הערכות השווי של חברות הפלטפורמה והמודלים.",
+ "src": "Yahoo Finance",
+ "sum": "דיווח מצביע על כך שסוכני AI מהווים כעת 79% מהטוקנים בפלטפורמת OpenRouter, שאלה מהשאלות המרכזיות היא מה המשמעות לאלפבית ולאנתרופיק. אנתרופיק זינקה ב-10.92% ביום המסחר האחרון.",
+ "t": [
+  "ANT",
+  "GOOG"
+ ],
+ "title": "סוכני AI משתמשים כעת ב-79% מהטוקנים של OpenRouter",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/ai-agents-now-use-79-of-openrouters-tokens-so-where-does-that-leave-alphabet-and-anthropic?ref=yahoofinance&tlnk=yf-261223-2jjxpm74&.tsrc=rss",
+ "auto": true
+}

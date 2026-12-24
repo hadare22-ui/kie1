@@ -1,12 +1,81 @@
 {
  "log": {
-  "generated": "2026-12-24T09:09+02:00",
+  "generated": "2026-12-24T15:29+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
-  "errors": [],
-  "rejected": 0,
-  "items_collected": 184,
-  "items": 183,
+  "usage": [
+   {
+    "input_tokens": 3252,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4391,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1376,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1696,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 589,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 186,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 16762,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2421,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
+  "errors": [
+   "main item duplicate: שבבי אנבידיה אותרו בכטב״מים איראניים",
+   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2",
+   "main item duplicate: Erste משדרגת את ברודקום ל״קנייה״ על רקע תחזית למכירות שבבי A"
+  ],
+  "rejected": 1,
+  "items_collected": 185,
+  "items": 184,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -23,20 +92,79 @@
    "NICE": 0,
    "TEVA": 0,
    "ICL": 0,
-   "AZRG": 2,
+   "AZRG": 3,
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 13,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 3,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "רגולציה",
+   "d": "24.12.2026",
+   "eff": {
+    "AMZN": "±"
+   },
+   "impact": "אמזון עשויה לספוג עלויות תפעוליות נוספות במסירות בעיר ניו יורק, ומשקיעים עוקבים אחרי ההשפעה על מודל העסקי שלה.",
+   "k": 2026122464,
+   "macro": "רגולציה עירונית ולאומית על ענקיות הטכנולוגיה והלוגיסטיקה הופכת לגורם מרכזי בהערכת שווי החברות.",
+   "src": "Yahoo Finance",
+   "sum": "חוק מסירה חדש בניו יורק נבחן ביחס למניית אמזון, כאשר המשקיעים מנסים להעריך את השפעתו התפעולית. המניה נסחרה ב-273.24 דולר עם שינוי יומי של 0.15%.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "מניית אמזון מול חוק המסירה החדש של ניו יורק",
+   "tone": "acc",
+   "url": "https://www.fool.com/investing/2026/12/23/amazon-stock-vs-new-york-city-s-new-delivery-law-what-investors-need-to-know/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "24.12.2026",
+   "eff": {
+    "ANT": "+",
+    "GOOG": "±"
+   },
+   "impact": "אנתרופיק נהנית מתנועה גוברת לסוכני AI, ואלפבית נבחנת ביחס לתחרות במודלים ובשירותי AI לחברות.",
+   "k": 2026122465,
+   "macro": "מעבר השימוש מצ׳אטבוטים לסוכנים אוטונומיים משנה את שוק ה-AI ואת הערכות השווי של חברות הפלטפורמה והמודלים.",
+   "src": "Yahoo Finance",
+   "sum": "דיווח מצביע על כך שסוכני AI מהווים כעת 79% מהטוקנים בפלטפורמת OpenRouter, שאלה מהשאלות המרכזיות היא מה המשמעות לאלפבית ולאנתרופיק. אנתרופיק זינקה ב-10.92% ביום המסחר האחרון.",
+   "t": [
+    "ANT",
+    "GOOG"
+   ],
+   "title": "סוכני AI משתמשים כעת ב-79% מהטוקנים של OpenRouter",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/ai-agents-now-use-79-of-openrouters-tokens-so-where-does-that-leave-alphabet-and-anthropic?ref=yahoofinance&tlnk=yf-261223-2jjxpm74&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "24.12.2026",
+   "eff": {
+    "HOOD": "±"
+   },
+   "impact": "רובינהוד עשויה להיות בחזית תשומת הלב של המשקיעים בשאלת ממשל תאגידי ותגמול הנהלה, בזמן שהמניה נסחרת בתנודתיות.",
+   "k": 2026122466,
+   "macro": "תגמול הנהלה נועז בחברות פינטק ממשיך למשוך ביקורת, במיוחד בתקופות שבהן מניות הקריפטו והמסחר הקמעונאי נתונות לתנודות.",
+   "src": "Yahoo Finance",
+   "sum": "רובינהוד הציעה למנכ״ל ולאד טניב חבילת תגמול בלתי סבירה בסגנון זה של אילון מאסק, לפי הדיווח. המניה נסחרה ב-75.76 דולר עם שינוי יומי של 0.60%.",
+   "t": [
+    "HOOD"
+   ],
+   "title": "רובינהוד הציעה למנכ״ל ולאד טניב חבילת שכר בלתי סבירה בסגנון אילון מאסק",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/article/robinhood-just-handed-ceo-vlad-tenev-an-improbable-elon-musk-style-pay-package-223533104.html?.tsrc=rss",
+   "auto": true
+  }
+ ]
 }

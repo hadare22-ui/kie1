@@ -42,15 +42,34 @@
     "usco:NVDA (ללא שינוי)",
     "usco:TSM (ללא שינוי)"
    ]
+  },
+  "https://www.tikr.com/blog/china-curbs-are-economically-irrelevant-for-nvidia-at-worst-per-gavin-baker-it-will-sell-every-rubin-it-can-make?ref=yahoofinance&tlnk=yf-261224-4543jp4j&.tsrc=rss": {
+   "day": "24.12.2026",
+   "title": "מגבלות הסין \"לא רלוונטיות כלכלית לאנבידיה בגרוע מכל\", לדברי גאווין בייקר; לטענתו, החברה תמכור כל Rub",
+   "targets": [
+    "usco:NVDA"
+   ]
   }
  },
  "sections": {
   "il:geo": "2026-12-24T00:08+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
   "usco:MU": "2026-12-24T00:08+02:00",
-  "ilco:ESLT": "2026-12-24T08:27+02:00"
+  "ilco:ESLT": "2026-12-24T08:27+02:00",
+  "usco:NVDA": "2026-12-24T15:29+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-24T15:29+02:00",
+   "errors": [
+    "ilco:AZRG: invalid literal for int() with base 10: 'אחרי 30'"
+   ],
+   "updated": [
+    "NVDA: 2 שורות בציר"
+   ],
+   "events": 1,
+   "calls_left": 6
+  },
   {
    "at": "2026-12-24T09:08+02:00",
    "events": 0,
