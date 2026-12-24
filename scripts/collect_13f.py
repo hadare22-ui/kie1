@@ -18,6 +18,7 @@ import collect_research as cr  # noqa: E402  (get + SEC_UA עם המייל מ-SE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/superinvestors.json"
+FULL = ROOT / "data/investors.json"  # התיק המלא של כל קרן — קובץ נפרד, נטען רק בעמוד משקיעי-העל (לא באתחול האתר)
 
 
 def tag(block, name):
@@ -25,7 +26,7 @@ def tag(block, name):
     return m.group(1) if m else ""
 
 
-PARSE_V = 2  # גרסת הפרסור: דוח שנשמר בגרסה ישנה מעובד מחדש (2: תבניות ROBINHOOD MARKETS / AMAZON.COM וערכים באלפים, 17.12)
+PARSE_V = 3  # 3: התיק המלא של כל קרן (24.12); גרסת הפרסור: דוח שנשמר בגרסה ישנה מעובד מחדש (2: תבניות ROBINHOOD MARKETS / AMAZON.COM וערכים באלפים, 17.12)
 
 
 def parse_infotable(xml, patterns):
@@ -49,6 +50,99 @@ def parse_infotable(xml, patterns):
         for o in out.values():
             o["value"] *= 1000
     return out
+
+
+def parse_full(xml):
+    """התיק המלא: {cusip: {name, shares, value}} — מניות רגילות בלבד (בלי put/call), מאוחד לפי CUSIP."""
+    out = {}
+    for b in re.findall(r"<(?:\w+:)?infoTable>([\s\S]*?)</(?:\w+:)?infoTable>", xml, re.I):
+        if tag(b, "putCall"):
+            continue
+        cu = tag(b, "cusip").upper().strip()
+        if not cu:
+            continue
+        o = out.setdefault(cu, {"name": tag(b, "nameOfIssuer").strip(), "shares": 0.0, "value": 0.0})
+        o["shares"] += float(tag(b, "sshPrnamt") or 0)
+        o["value"] += float(tag(b, "value") or 0)
+    per = sorted(o["value"] / o["shares"] for o in out.values() if o["shares"] > 0)
+    if per and per[len(per) // 2] < 1.0:  # מגיש שמדווח באלפי דולרים
+        for o in out.values():
+            o["value"] *= 1000
+    return out
+
+
+NAMES = {}
+
+
+def cusip_map():
+    """CUSIP (9 תווים) → סימול, ממטמון OpenFIGI של סוכן הרעיונות (data/universe.json; מפתחות ISIN או CUSIP). גם שמות החברות."""
+    try:
+        U = json.loads((ROOT / "data/universe.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    u = U.get("cusip", {})
+    NAMES.update(U.get("names") or {})
+    m = {}
+    for k, t in u.items():
+        if not t:
+            continue
+        if len(k) == 12 and k[:2].isalpha():
+            m[k[2:11]] = t
+        elif len(k) == 9:
+            m[k] = t
+    return m
+
+
+def portfolio(cur, before, cmap, top=50):
+    """התיק של הקרן: שווי, מספר אחזקות, 50 הגדולות (משקל, שינוי) והמהלכים של הרבעון (חדשות, יציאות, הגדלות, קיצוצים)."""
+    tot = sum(o["value"] for o in cur.values()) or 1
+    tot0 = sum(o["value"] for o in before.values()) or 0
+
+    def row(cu):
+        c, b = cur.get(cu, {}), before.get(cu, {})
+        s1, s0 = c.get("shares", 0), b.get("shares", 0)
+        if s1 and not s0:
+            st, ch = ("new", None) if before else ("same", None)
+        elif s0 and not s1:
+            st, ch = "exited", -100.0
+        else:
+            ch = round((s1 / s0 - 1) * 100, 1) if s0 else None
+            st = "added" if ch is not None and ch >= 5 else "cut" if ch is not None and ch <= -5 else "same"
+        nm = (c or b).get("name", "")
+        t = cmap.get(cu)
+        return {"t": t, "name": NAMES.get(t) or (nm.title() if nm.isupper() else nm), "cusip": cu, "value": round(c.get("value", 0)),
+                "w": round(c.get("value", 0) / tot * 100, 2), "shares": int(s1), "prev": int(s0), "chg": ch, "st": st,
+                "pw": round(b.get("value", 0) / tot0 * 100, 2) if tot0 else None}
+    rows = [row(cu) for cu in set(cur) | set(before)]
+    held = sorted([r for r in rows if r["shares"]], key=lambda r: -r["value"])
+    moves = {
+        "new": sorted([r for r in rows if r["st"] == "new"], key=lambda r: -r["value"])[:15],
+        "exited": sorted([r for r in rows if r["st"] == "exited"], key=lambda r: -(r["pw"] or 0))[:15],
+        "added": sorted([r for r in rows if r["st"] == "added"], key=lambda r: -r["w"])[:15],
+        "cut": sorted([r for r in rows if r["st"] == "cut"], key=lambda r: -r["w"])[:15],
+    }
+    return {"total": round(tot), "prev_total": round(tot0) if tot0 else None, "n": len(held), "top": held[:top], "moves": moves,
+            "top10_w": round(sum(r["w"] for r in held[:10]), 1)}
+
+
+def aggregate(funds):
+    """על פני כל הקרנות: מה נקנה הכי הרבה ברבעון (פוזיציה חדשה או הגדלה) ומה מוחזק אצל הכי הרבה קרנות."""
+    buys, holds, sells = {}, {}, {}
+    for f in funds:
+        P = f.get("port") or {}
+        for r in P.get("top") or []:
+            k = r["t"] or r["name"]
+            h = holds.setdefault(k, {"t": r["t"], "name": r["name"], "funds": [], "w": 0.0})
+            h["funds"].append(f["he"]); h["w"] += r["w"]
+        for kind, D in (("new", buys), ("added", buys), ("exited", sells), ("cut", sells)):
+            for r in (P.get("moves") or {}).get(kind, []):
+                k = r["t"] or r["name"]
+                x = D.setdefault(k, {"t": r["t"], "name": r["name"], "funds": []})
+                x["funds"].append([f["he"], kind])
+    srt = lambda D: sorted(D.values(), key=lambda x: (-len(x["funds"]), x["name"]))[:20]  # noqa: E731
+    for h in holds.values():
+        h["w"] = round(h["w"] / len(h["funds"]), 2)
+    return {"buys": srt(buys), "sells": srt(sells), "held": srt(holds)}
 
 
 def filings_13f(cik):
@@ -136,7 +230,12 @@ def main():
     except Exception:  # noqa: BLE001
         prev = {}
     prev_funds = {f["cik"]: f for f in prev.get("funds", [])}
+    try:
+        prev_full = {f["cik"]: f.get("port") for f in json.loads(FULL.read_text(encoding="utf-8")).get("funds", [])}
+    except Exception:  # noqa: BLE001
+        prev_full = {}
     funds, errors = [], []
+    cmap = cusip_map()
     for f in cfg["funds"]:
         cik = f.get("cik") or f["expect"]
         try:
@@ -146,11 +245,14 @@ def main():
             if not fl:
                 raise ValueError("אין דוח 13F-HR")
             old = prev_funds.get(cik)
-            if old and old.get("acc") == fl[0]["acc"] and old.get("pv") == PARSE_V:
-                funds.append(old)  # אין דוח חדש — בלי בקשות נוספות
+            if old and old.get("acc") == fl[0]["acc"] and old.get("pv") == PARSE_V and prev_full.get(cik):
+                funds.append(dict(old, port=prev_full[cik]))  # אין דוח חדש — בלי בקשות נוספות
                 continue
-            cur = parse_infotable(infotable_xml(fl[0]["cik"], fl[0]["acc"]), pats)
-            before = parse_infotable(infotable_xml(fl[1]["cik"], fl[1]["acc"]), pats) if len(fl) > 1 else {}
+            x1 = infotable_xml(fl[0]["cik"], fl[0]["acc"])
+            x0 = infotable_xml(fl[1]["cik"], fl[1]["acc"]) if len(fl) > 1 else ""
+            cur = parse_infotable(x1, pats)
+            before = parse_infotable(x0, pats) if x0 else {}
+            port = portfolio(parse_full(x1), parse_full(x0) if x0 else {}, cmap)
             h = {}
             for t in sorted(set(cur) | set(before)):
                 s1, s0 = cur.get(t, {}).get("shares", 0), before.get(t, {}).get("shares", 0)
@@ -165,11 +267,12 @@ def main():
                         "change_pct": ch, "status": st}
             funds.append({"he": f["he"], "who": f.get("who", ""), "cik": cik, "filer_cik": fl[0]["cik"], "acc": fl[0]["acc"],
                           "period": fl[0]["period"], "quarter": quarter_he(fl[0]["period"]), "filed": fl[0]["filed"],
-                          "holdings": h, "pv": PARSE_V})
+                          "holdings": h, "pv": PARSE_V, "port": port,
+                          "prev_period": fl[1]["period"] if len(fl) > 1 else None})
         except Exception as e:  # noqa: BLE001
             errors.append(f"{f['he']}: {e}")
             if cik in prev_funds:
-                funds.append(prev_funds[cik])
+                funds.append(dict(prev_funds[cik], port=prev_full.get(cik)))
     if not funds:
         print("13F: nothing collected", errors, file=sys.stderr)
         return 0
@@ -183,9 +286,14 @@ def main():
         for t, x in f["holdings"].items():
             if x["status"] != "same" or x["shares"]:
                 by_t.setdefault(t, []).append({"fund": f["he"], "who": f["who"], "quarter": f["quarter"], **x})
-    out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-           "src": "SEC EDGAR — דוחות 13F-HR", "funds": funds, "by_ticker": by_t, "errors": errors}
+    gen = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+    full = {"generated": gen, "src": "SEC EDGAR — דוחות 13F-HR",
+            "funds": [{k: f.get(k) for k in ("he", "who", "cik", "quarter", "period", "prev_period", "filed", "stale", "port")} for f in funds if f.get("port")],
+            "agg": aggregate([f for f in funds if not f["stale"] and f.get("port")])}
+    out = {"generated": gen, "src": "SEC EDGAR — דוחות 13F-HR", "funds": [{k: v for k, v in f.items() if k != "port"} for f in funds],
+           "by_ticker": by_t, "errors": errors}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    FULL.write_text(json.dumps(full, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"13F: {len(funds)} funds, {len(by_t)} tickers, errors: {errors}")
     return 0
 

@@ -12,7 +12,11 @@
   {"he": "Tiger Global", "who": "צ׳ייס קולמן", "cik": 1167483, "expect": "TIGER"},
   {"he": "Coatue", "who": "פיליפ לפונט", "cik": 1135730, "expect": "COATUE"},
   {"he": "Soros Fund Management", "who": "", "cik": 1029160, "expect": "SOROS"},
-  {"he": "Baupost", "who": "סת׳ קלרמן", "cik": 1061768, "search": "Baupost Group", "expect": "BAUPOST"}
+  {"he": "Baupost", "who": "סת׳ קלרמן", "cik": 1061768, "search": "Baupost Group", "expect": "BAUPOST"},
+  {"he": "Greenlight", "who": "דייוויד איינהורן", "cik": 1079114, "expect": "GREENLIGHT"},
+  {"he": "Himalaya", "who": "לי לו", "cik": 1709323, "expect": "HIMALAYA"},
+  {"he": "Lone Pine", "who": "סטיבן מנדל", "cik": 1061165, "expect": "LONE PINE"},
+  {"he": "Dalal Street", "who": "מוניש פבראי", "cik": 1549575, "expect": "DALAL"}
  ],
  "names": {
   "MSFT": "^MICROSOFT CORP", "NVDA": "^NVIDIA CORP", "AVGO": "^BROADCOM INC", "TSM": "^TAIWAN SEMICONDUCTOR", "SKHY": "^SK HYNIX",

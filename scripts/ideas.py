@@ -262,6 +262,30 @@ def sec_check(t, cik, get=http):
         last4 = sorted(ni)[-4:]
         if (last4[-1] - last4[0]).days <= 300:
             out["ni_ttm_pos"] = sum(ni[d] for d in last4) > 0
+    # חוב (24.12, לפי ההגדרה "צמיחה בהכנסות, דילול מניות וחוב"): חוב לטווח ארוך — שינוי בשנה ויחס להון העצמי
+    def inst(tags):
+        for tag in tags:
+            u = (g.get(tag) or {}).get("units", {}).get("USD") or []
+            v = {}
+            for x in u:
+                if x.get("form") in ("10-Q", "10-K", "10-Q/A", "10-K/A") and x.get("end"):
+                    try:
+                        v[dt.date.fromisoformat(x["end"])] = x["val"]
+                    except ValueError:
+                        pass
+            if v:
+                return v
+        return {}
+    debt = inst(["LongTermDebt", "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"])
+    eq = inst(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"])
+    if debt:
+        dl = max(debt)
+        out["debt"] = debt[dl]
+        old_d = [d for d in debt if 330 <= (dl - d).days <= 400]
+        if old_d and debt[old_d[-1]]:
+            out["debt_yoy"] = round((debt[dl] / debt[old_d[-1]] - 1) * 100, 1)
+        if eq.get(dl) and eq[dl] > 0:
+            out["de"] = round(debt[dl] / eq[dl], 2)
     sh = (f.get("facts", {}).get("dei", {}).get("EntityCommonStockSharesOutstanding") or {}).get("units", {}).get("shares") or []
     pts = sorted({dt.date.fromisoformat(x["end"]): x["val"] for x in sh if x.get("end")}.items())
     if len(pts) >= 2:
@@ -288,6 +312,49 @@ def signals_13f(si, seen):
                 out.append((t, {"k": "13f", "who": f.get("he", ""), "person": f.get("who", ""), "d": f.get("filed", ""),
                                 "txt": f"{f.get('he', '')} פתחה פוזיציה חדשה ({f.get('quarter', '')}) — דוח 13F", "src": "SEC EDGAR"}))
         seen.append(acc)
+    return out
+
+
+def signals_13f_full(full, seen, min_w=1.0, today=None, max_age=60, cap=15):
+    """24.12: פוזיציות חדשות בכל התיק של הקרן (data/investors.json), לא רק במניות התיק — רק פוזיציה של 1% ומעלה מהתיק של הקרן
+    ורק מניה עם סימול (כלומר ביקום S&P 500 / נאסד״ק 100). דוח שכבר נקרא — לא שוב."""
+    out = []
+    for f in (full or {}).get("funds", []):
+        key = f"{f.get('cik')}|{f.get('period')}"
+        if f.get("stale") or not f.get("port") or key in seen:
+            continue
+        try:
+            if today and (today - dt.date.fromisoformat(f.get("filed") or "")).days > max_age:
+                seen.append(key)  # דוח ישן — לא רעיון חדש
+                continue
+        except ValueError:
+            pass
+        for r in (f["port"].get("moves") or {}).get("new", []):
+            if r.get("t") and (r.get("w") or 0) >= min_w:
+                out.append((r["t"], {"k": "13f", "who": f.get("he", ""), "person": f.get("who", ""), "d": f.get("filed", ""),
+                                     "txt": f"{f.get('he', '')} פתחה פוזיציה חדשה ({f.get('quarter', '')}) — {r['w']}% מהתיק שלה, דוח 13F", "src": "SEC EDGAR"}))
+        seen.append(key)
+    out.sort(key=lambda x: -float(re.search(r"([\d.]+)% מהתיק", x[1]["txt"]).group(1)))
+    return out[:cap]
+
+
+def signals_earnings(earn, today, seen, min_surprise=5.0):
+    """הפתעה בדוחות: דוח ב-10 הימים האחרונים עם רווח למניה מעל הצפי ב-5% ומעלה וצמיחה בהכנסות (data/earnings.json)."""
+    out = []
+    for t, rows in ((earn or {}).get("tickers") or {}).items():
+        r = rows[0] if isinstance(rows, list) and rows else None
+        if not r or r.get("eps_surprise") is None or not r.get("rep_date"):
+            continue
+        try:
+            d = dt.date.fromisoformat(r["rep_date"])
+        except ValueError:
+            continue
+        key = f"{t}|{r['rep_date']}"
+        if (today - d).days > 10 or d > today or key in seen or r["eps_surprise"] < min_surprise or (r.get("rev_yoy") or 0) <= 0:
+            continue
+        seen.append(key)
+        out.append((t, {"k": "earnings", "who": "", "d": r["rep_date"], "src": "SEC EDGAR / יאהו פייננס",
+                        "txt": f"דוח מעל הצפי: רווח למניה גבוה ב-{r['eps_surprise']}% מהצפי, הכנסות +{r['rev_yoy']}% מול אשתקד"}))
     return out
 
 
@@ -334,7 +401,7 @@ def signals_upgrades(res, today, seen):
                 continue
             seen.append(key)
             out.append((t, {"k": "upgrade", "who": r[1], "d": d.isoformat(), "src": "יאהו פייננס",
-                            "txt": f"{r[1]} העלה את הדירוג מ-{r[3]} ל-{r[2]}"}))
+                            "txt": f"{r[1]} העלה את הדירוג" + (f" מ-{r[2]}" if r[2] else "") + f" ל-{r[3]}"}))  # [תאריך, בית, מ-, ל-, פעולה]
     return out
 
 
@@ -348,6 +415,10 @@ def breaks(m, sec):
         b.append(f"ההכנסות ירדו {abs(sec['rev_yoy'])}% ברבעון האחרון מול אשתקד — המחיר רץ לפני העסק")
     if sec.get("dil_yoy") is not None and sec["dil_yoy"] > 5:
         b.append(f"מספר המניות גדל {sec['dil_yoy']}% בשנה — דילול")
+    if sec.get("debt_yoy") is not None and sec["debt_yoy"] > 25:
+        b.append(f"החוב לטווח ארוך גדל {sec['debt_yoy']}% בשנה")
+    if sec.get("de") is not None and sec["de"] > 2:
+        b.append(f"חוב לטווח ארוך גבוה: פי {sec['de']} מההון העצמי")
     if sec.get("ni_ttm_pos") is False:
         b.append("הפסד נקי ב-4 הרבעונים האחרונים")
     return b
@@ -377,9 +448,19 @@ def run(now=None, get=http, post=None, prices=None, cikmap=None):
     log = {"universe": len(universe), "errors": []}
 
     # אותות מהנתונים שכבר נאספו
+    state["seen"].setdefault("13f_full", [])
+    state["seen"].setdefault("earnings", [])
     sig = signals_13f(load(ROOT / "data/superinvestors.json"), state["seen"]["13f"])
+    sig += signals_13f_full(load(ROOT / "data/investors.json"), state["seen"]["13f_full"], today=today)
+    sig += signals_earnings(load(ROOT / "data/earnings.json"), today, state["seen"]["earnings"])
     sig += signals_insiders(load(ROOT / "data/insiders.json"), today, state["seen"]["insider"])
     sig += signals_upgrades(load(ROOT / "data/research.json"), today, state["seen"]["upgrade"])
+    uniq, sig0 = set(), sig
+    sig = []
+    for t, x in sig0:  # אותו משקיע על אותה מניה משני המקורות (מניות התיק + התיק המלא) — פעם אחת
+        if (t, x["k"], x.get("who")) not in uniq:
+            uniq.add((t, x["k"], x.get("who")))
+            sig.append((t, x))
     universe = sorted(set(universe) | {t for t, _ in sig})
 
     if prices is None:

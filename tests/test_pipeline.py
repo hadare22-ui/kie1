@@ -4619,3 +4619,54 @@ class SessionStrictNews(unittest.TestCase):
         self.assertEqual(ms.check_text("מניית ניסאן זינקה ב-13% לאחר דיווחים על מיזוג.", pre, ["אנבידיה", "NVDA"], strict=True), [])
         self.assertTrue(ms.check_text("מניית אנבידיה זינקה ב-3%.", pre, ["אנבידיה", "NVDA"], strict=True))
         self.assertTrue(ms.check_text("מניות וול סטריט ירדו בחדות.", pre, [], strict=True))
+
+
+class SuperInvestorsFull(unittest.TestCase):
+    """משקיעי-על (24.12): התיק המלא של כל קרן, המהלכים ברבעון והסיכום על פני הקרנות."""
+
+    def x(self, rows):
+        return "".join(f"<infoTable><nameOfIssuer>{n}</nameOfIssuer><cusip>{c}</cusip><value>{v}</value><shrsOrPrnAmt><sshPrnamt>{s}</sshPrnamt></shrsOrPrnAmt>{'<putCall>Put</putCall>' if p else ''}</infoTable>"
+                       for n, c, v, s, p in rows)
+
+    def test_portfolio_and_moves(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        c = load_module("collect_13f")
+        cur = c.parse_full(self.x([("APPLE INC", "037833100", 600_000, 3000, 0), ("NEW CO", "111111111", 300_000, 1000, 0),
+                                   ("APPLE INC", "037833100", 100_000, 500, 1), ("BANK", "222222222", 100_000, 900, 0)]))
+        before = c.parse_full(self.x([("APPLE INC", "037833100", 500_000, 2000, 0), ("OLD CO", "333333333", 400_000, 100, 0),
+                                      ("BANK", "222222222", 100_000, 1000, 0)]))
+        p = c.portfolio(cur, before, {"037833100": "AAPL"})
+        self.assertEqual((p["total"], p["n"]), (1_000_000, 3))
+        self.assertEqual((p["top"][0]["t"], p["top"][0]["name"], p["top"][0]["w"], p["top"][0]["st"]), ("AAPL", "Apple Inc", 60.0, "added"))
+        self.assertEqual([r["name"] for r in p["moves"]["new"]], ["New Co"])
+        self.assertEqual([r["name"] for r in p["moves"]["exited"]], ["Old Co"])
+        self.assertEqual([r["name"] for r in p["moves"]["cut"]], ["Bank"])
+        agg = c.aggregate([{"he": "א", "port": p}, {"he": "ב", "port": p}])
+        self.assertEqual((agg["buys"][0]["name"], len(agg["buys"][0]["funds"])), ("Apple Inc", 2))
+
+
+class IdeasSpec(unittest.TestCase):
+    """סוכן הרעיונות לפי ההגדרה (22.12): משקיעי-על בכל התיק, הפתעות בדוחות, העלאות דירוג, חוב בבדיקת העסק."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.i = load_module("ideas")
+        import datetime as _dt
+        self.today = _dt.date(2026, 12, 24)
+
+    def test_full_13f_new_positions(self):
+        full = {"funds": [{"cik": 1, "period": "2026-09-30", "filed": "2026-11-14", "he": "קרן", "quarter": "רבעון 3 2026", "stale": False,
+                           "port": {"moves": {"new": [{"t": "ABT", "w": 2.5}, {"t": None, "w": 5}, {"t": "XYZ", "w": 0.3}]}}}]}
+        seen = []
+        out = self.i.signals_13f_full(full, seen, today=self.today)
+        self.assertEqual([t for t, _ in out], ["ABT"])
+        self.assertEqual(self.i.signals_13f_full(full, seen, today=self.today), [])  # אותו דוח — לא שוב
+
+    def test_earnings_surprise(self):
+        earn = {"tickers": {"MSFT": [{"rep_date": "2026-12-18", "eps_surprise": 8.1, "rev_yoy": 12.0}], "AAPL": [{"rep_date": "2026-12-18", "eps_surprise": 1.0, "rev_yoy": 5}]}}
+        self.assertEqual([t for t, _ in self.i.signals_earnings(earn, self.today, [])], ["MSFT"])
+
+    def test_upgrade_text_direction(self):
+        res = {"tickers": {"NVDA": {"ud": [["22.12.2026", "Citi", "Hold", "Buy", "up", 0, 200]]}}}
+        (_, x), = self.i.signals_upgrades(res, self.today, [])
+        self.assertIn("מ-Hold ל-Buy", x["txt"])
