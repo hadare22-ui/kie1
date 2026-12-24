@@ -4719,3 +4719,24 @@ class IdeasV2(unittest.TestCase):
         weak = {"triggers": [{"k": "13f"}], "rs": 20, "now": {"pass": False}, "sec": {"rev_yoy": -5, "dil_yoy": 12, "ni_ttm_pos": False}, "ext": 40}
         self.assertGreater(self.i.conviction(strong), 80)
         self.assertLess(self.i.conviction(weak), 20)
+
+
+class IdeasBacktestTest(unittest.TestCase):
+    def test_run_bt_synthetic(self):
+        import numpy as np
+        import pandas as pd
+        b = load_module("ideas_backtest")
+        rng = np.random.default_rng(7)
+        idx = pd.bdate_range("2022-01-03", periods=900)
+        drift = np.linspace(-0.0005, 0.0015, 40)
+        close = pd.DataFrame(100 * np.exp(np.cumsum(rng.normal(drift, 0.015, (900, 40)), axis=0)), index=idx, columns=[f"T{i}" for i in range(40)])
+        bench = pd.Series(100 * np.exp(np.cumsum(rng.normal(0.0004, 0.01, 900))), index=idx)
+        trades, summ = b.run_bt(close, bench)
+        self.assertTrue(trades)
+        json.dumps({"s": summ, "r": trades})  # בלי טיפוסי numpy
+        self.assertEqual(summ["n"], len(trades))
+        per_day = {}
+        for t in trades:
+            per_day[t["d"]] = per_day.get(t["d"], 0) + 1
+        self.assertLessEqual(max(per_day.values()), b.CAP_UP)
+        self.assertTrue(all(t.get("exit_days", 0) <= 252 for t in trades))
