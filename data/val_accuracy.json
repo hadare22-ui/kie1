@@ -1,1 +1,1 @@
-{"houses":[{"house":"Jefferies","n":8,"hit":50,"mae":18.6},{"house":"Morgan Stanley","n":4,"hit":75,"mae":43358.3},{"house":"D.A. Davidson","n":3,"hit":0,"mae":110.0}],"model":null,"generated":"2026-12-24T15:07:01+00:00","min_days":60}
+{"houses":[{"house":"Jefferies","n":8,"hit":38,"mae":17.9},{"house":"Morgan Stanley","n":4,"hit":75,"mae":43359.9},{"house":"D.A. Davidson","n":3,"hit":0,"mae":110.6}],"model":null,"generated":"2026-12-24T21:42:13+00:00","min_days":60}

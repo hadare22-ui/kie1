@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T20:25+02:00",
+  "generated": "2026-12-24T23:45+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3007,
+    "input_tokens": 2691,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3587,
+    "output_tokens": 3585,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2189,
+    "input_tokens": 2997,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2948,
+    "output_tokens": 3886,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 17931,
+    "input_tokens": 1508,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2337,
+    "output_tokens": 1713,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 947,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 840,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 18188,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3051,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,19 +84,16 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי במחיר 29,990 דולר",
-   "main item duplicate: קורוויב זינקה ב-7% לאחר שברד גרסטנר חזר לקנות"
-  ],
-  "rejected": 1,
-  "items_collected": 207,
-  "items": 206,
+  "errors": [],
+  "rejected": 0,
+  "items_collected": 213,
+  "items": 212,
   "model_turn": true,
   "il_items": {
-   "LUMI": 1,
-   "POLI": 0,
-   "DSCT": 0,
-   "MZTF": 0,
+   "LUMI": 3,
+   "POLI": 1,
+   "DSCT": 1,
+   "MZTF": 1,
    "FIBI": 0,
    "HARL": 0,
    "PHOE": 0,
@@ -79,7 +108,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 16,
+   "checked": 29,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
@@ -88,7 +117,7 @@
     "investing.com"
    ]
   },
-  "main_items": 3,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
@@ -97,74 +126,139 @@
    "d": "24.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-",
-    "AMD": "-",
-    "INTC": "±"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "אנבידיה, ברודקום, טי-אס-אם-סי, מיקרון, אס-קיי הייניקס, קוואלקום, מרוול, AMD ו-Intel עשויות להיות מושפעות מהגבלות נוספות על מכירות לסין.",
-   "k": 2026122478,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה הגלובלית של מוליכים למחצה.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח NBC News, הנשיא טראמפ צפוי לחתום בקרוב על חוק המחמיר את בקרות ייצוא שבבי ה-AI. מניות השבבים הרגישות לסין מגיבות לחדשות.",
+   "impact": "אנבידיה (NVDA) עצמה במוקד, וקורוויב (CRWV) ונביוס (NBIS) נחשבות למפסידות פוטנציאליות בשל תלותן בשרשרת הערך של אנבידיה.",
+   "k": 2026122481,
+   "macro": "הדירוג המופחת מעלה שאלות על יציבות הנהגת השוק בתחום שבבי הבינה המלאכותית, בזמן שההשקעות הענקיות בתשתיות ממשיכות.",
+   "src": "Yahoo Finance",
+   "sum": "S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד והזהירה מהורדה נוספת, על רקע חששות מההנהגה. מניית אנבידיה נסחרת היום בעלייה קלה של 0.72%.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
-    "AMD",
-    "INTC"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "טראמפ צפוי לחתום על חוק בקרות ייצוא השבבים בקרוב",
+   "title": "הורדת הדירוג של S&P לאנבידיה מעמידה בספק את מעמדה כ״בנק המרכזי של הבינה המלאכותית״",
    "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+   "url": "https://www.tikr.com/blog/sps-cut-dents-nvidias-role-as-ais-central-bank-coreweave-is-the-real-loser?ref=yahoofinance&tlnk=yf-261224-6g4pv8qv&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענקיות טכנולוגיה",
+   "cat": "ענן",
    "d": "24.12.2026",
    "eff": {
-    "AMZN": "±"
+    "CRWV": "±",
+    "NBIS": "±",
+    "NVDA": "+"
    },
-   "impact": "אמזון עצמה מושפעת מהפער בין הרווח לתנועת המניה, וגם מההשקעה באנתרופיק שמופיעה בחדשות אחרות.",
-   "k": 2026122479,
-   "macro": "השוק ממשיך לתמחר ציפיות לצמיחה בבינה מלאכותית גם כאשר הרווחיות הנוכחית נחלשת.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) מתחרות בשוק הניאוקלאוד, ואנבידיה (NVDA) נהנית מהזמנות הענק.",
+   "k": 2026122482,
+   "macro": "הביקוש לתשתיות מחשוב בינה מלאכותית ממשיך לגדול בקצב מהיר, אך תחרות הענקים מציבה שאלות על חלוקת הנתח בשוק.",
    "src": "Yahoo Finance",
-   "sum": "מניית Amazon.com עלתה למרות שהרווח ירד, ומניית AMZN נסחרת במחיר 273.24 דולר (+0.15%). הדיווח מדגיש פער בין הרווח לתגובת השוק.",
+   "sum": "לפי דיווחים, אנבידיה צפויה לספק שבבים בהיקף של 250 מיליארד דולר לספייס-אקס, בזמן שקורוויב מחזיקה כיום בהספק של 1.7 GW. מניית קורוויב עלתה ב-2.35% ביום המסחר.",
    "t": [
-    "AMZN"
+    "CRWV",
+    "NBIS",
+    "NVDA"
    ],
-   "title": "מניית Amazon עלתה למרות ירידה ברווח",
+   "title": "קורוויב: 1.7 GW היום, ודיווחים על שבבי אנבידיה בהיקף 250 מיליארד דולר בדרך",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-amzn-shares-rose-130816359.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/coreweave-has-a-spacex-problem-same-1-7-gw-today-250-billion-of-nvidia-chips-reportedly-coming?ref=yahoofinance&tlnk=yf-261224-xjgxv3jf&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "שבבים",
    "d": "24.12.2026",
    "eff": {
-    "SNDK": "+",
-    "MU": "+"
+    "TSM": "+",
+    "NVDA": "±",
+    "AMD": "±",
+    "AVGO": "±"
    },
-   "impact": "סאנדיסק עצמה מושפעת מהביקוש לזיכרון לבינה מלאכותית, וגם מיקרון מושפעת ממגמה דומה בשוק הזיכרון.",
-   "k": 2026122480,
-   "macro": "שוק הזיכרון מתאושש בחדות בעקבות הביקוש לתשתיות AI, אך הוא נתון לתנודתיות גבוהה.",
+   "impact": "טי-אס-אם-סי (TSM) נמצאת במרכז שרשרת הייצור של שבבי הבינה המלאכותית, ומשפיעה על אנבידיה (NVDA), AMD ו-ברודקום (AVGO).",
+   "k": 2026122483,
+   "macro": "רכישות פנים מצביעות על אמון בהנהלה, בזמן שהמניות המובילות בענף עדיין רחוקות משיאיהן.",
    "src": "Yahoo Finance",
-   "sum": "מניית סאנדיסק זינקה ב-194% מתחילת 2026, ונסחרת כעת במחיר 87.32 דולר (+1.13%). המניה עדיין נמוכה מהשיא שלה ביוני.",
+   "sum": "מניית טי-אס-אם-סי נסחרת כ-28% מתחת לשיאה, וסגנית נשיא לצד בת זוגו של מנהל בכיר רכשו מניות בשווי כולל של 171 אלף דולר. המניה נסחרת היום ב-0.50%-.",
    "t": [
-    "SNDK",
-    "MU"
+    "TSM",
+    "NVDA",
+    "AMD",
+    "AVGO"
    ],
-   "title": "סאנדיסק רשמה זינוק של 194% מתחילת השנה",
+   "title": "טייוואן סמיקונדקטור (TSMC) נמצאת 28% מתחת לשיאה; סגנית נשיא ובת זוגו של מנהל בכיר רכשו מניות בשווי 171 אלף דולר",
    "tone": "pos",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-gets-remarkable-194-213146359.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/tsmc-is-28-below-its-high-a-vice-president-and-another-executives-spouse-just-bought-171000-of-stock?ref=yahoofinance&tlnk=yf-261224-jq5ffqf6&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "24.12.2026",
+   "eff": {
+    "ANT": "+",
+    "AMZN": "+",
+    "DXYZ": "+"
+   },
+   "impact": "אנתרופיק (ANT) עצמה במוקד, ואמזון (AMZN) ו-DXYZ מושפעות מהחשיפה שלהן לחברה.",
+   "k": 2026122484,
+   "macro": "שוק ההשקעות בחברות בינה מלאכותית ממשיך להתרחב, אך השווי הגבוה מעלה שאלות על רמת התמחור.",
+   "src": "Investing.com",
+   "sum": "מניית אנתרופיק, שנסחרת בבורסה לאחר תקופה ללא סימול, זינקה לשווי של מעל שני טריליון דולר. המניה עלתה ב-2.71% ביום המסחר.",
+   "t": [
+    "ANT",
+    "AMZN",
+    "DXYZ"
+   ],
+   "title": "מניית אנתרופיק זינקה מעל לשני טריליון דולר",
+   "tone": "acc",
+   "url": "https://www.investing.com/news/stock-market-news/anthropic-stock-soars-past-2-trillion-as-its-ai-agents-put-each-other-to-work-5103968",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "24.12.2026",
+   "eff": {
+    "ORCL": "±",
+    "NOW": "±"
+   },
+   "impact": "אורקל (ORCL) עצמה מושפעת מהשינוי הארגוני, בזמן שמניות תוכנה כמו ServiceNow (NOW) נסחרות בעלייה.",
+   "k": 2026122485,
+   "macro": "קיצוצים רחבים בענף הטכנולוגיה משקפים לחץ עלויות ומעבר של חברות לבינה מלאכותית ולמיקוד בליבת העסק.",
+   "src": "Yahoo Finance",
+   "sum": "אורקל מתכננת לפטר כשליש מעובדיה, לאחר שכבר קיצצה כ-21 אלף עובדים. מניית אורקל עלתה ב-1.88% ביום המסחר.",
+   "t": [
+    "ORCL",
+    "NOW"
+   ],
+   "title": "קיצוץ דרמטי באורקל: החברה שוקלת לפטר כשליש מעובדיה",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-smashes-record-wall-173710653.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "24.12.2026",
+   "eff": {
+    "AMD": "±",
+    "NVDA": "-",
+    "AVGO": "±",
+    "NBIS": "±"
+   },
+   "impact": "AMD ואנבידיה (NVDA) נמצאות בתחרות ישירה, וברודקום (AVGO) ונביוס (NBIS) מושפעות מהשוק הרחב של מערכות ה-AI.",
+   "k": 2026122486,
+   "macro": "התחרות בשוק שבבי הבינה המלאכותית מתעצמת, ויריבים מנסים לבסס נתח שוק מול הדומיננטיות של אנבידיה.",
+   "src": "Investing.com",
+   "sum": "AMD מרחיבה את מערכת Helios שלה במטרה לתקוף את מעמדה הדומיננטי של אנבידיה בשוק הבינה המלאכותית. מניית AMD נסחרת היום ב-1.34%- ומניית אנבידיה ב-0.72%+.",
+   "t": [
+    "AMD",
+    "NVDA",
+    "AVGO",
+    "NBIS"
+   ],
+   "title": "הרחבת מערכת Helios של AMD בוחנת את יכולתה לאתגר את השליטה של אנבידיה בבינה מלאכותית",
+   "tone": "acc",
+   "url": "https://www.investing.com/analysis/amds-helios-expansion-tests-its-ability-to-challenge-nvidias-ai-dominance-200694237",
    "auto": true
   }
  ]
