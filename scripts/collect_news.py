@@ -26,16 +26,14 @@ DIRECT = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),  # Technology
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"),  # Investing
           ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135"),  # Earnings
-          ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
           ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1225"),  # גלובלי ושוקי עולם
           # 23.12 (המשתמש: "תכין פידים פתוחים לכולם"): כל אתר מאושר שיש לו פיד פתוח (נבדק עם curl). port — רק ידיעות שמזכירות מניה מהתיק
           ("Investing.com", "https://www.investing.com/rss/news_25.rss", {"tz": 0}),  # שוק המניות
           ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
           ("SEC", "https://www.sec.gov/news/pressreleases.rss", {"port": True}),
-          ("TechCrunch", "https://techcrunch.com/feed/", {"port": True}),
           ("The Verge", "https://www.theverge.com/rss/index.xml", {"port": True}),
-          ("Electrek", "https://electrek.co/feed/", {"port": True}),
-          ("Crunchbase", "https://news.crunchbase.com/feed/", {"port": True})]
+          ("Electrek", "https://electrek.co/feed/", {"port": True})]
+# הוסרו 23.12 אחרי שהיומן רשם את הסיבה: יאהו rssindex ‏(HTTP 404 — הכתובת בוטלה); TechCrunch ו-Crunchbase ‏(HTTP 403 לבוטים — לא עוקפים)
 # נבדקו ואין פיד פתוח (23.12): רויטרס, AP, Axios, Trading Economics, Times of Israel, מוטלי פול (רק דרך פיד יאהו לכל מניה) — נשארים דרך החיפוש
 DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"),
              ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585"),  # שוק ההון (23.12)
@@ -44,8 +42,7 @@ DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.a
              ("וואלה", "https://rss.walla.co.il/feed/3"),  # וואלה כסף
              ("ice", "https://www.ice.co.il/rss", {"tz": 2, "only": _ILB}),
              ("מעריב", "https://www.maariv.co.il/Rss/RssFeedsKalkala", {"only": _ILB}),
-             ("כלכליסט", "https://www.calcalist.co.il/GeneralRSS/0,16335,L-8,00.xml"),
-             ("ביזפורטל", "https://www.bizportal.co.il/rss"),
+             # כלכליסט וביזפורטל — HTTP 403 לבוטים (23.12); נשארים דרך החיפוש במאגר ודרך פידים אחרים, לא עוקפים
              ("גיקטיים", "https://www.geektime.co.il/feed/", {"port": True})]
 MAX_PAY_FETCH = 60  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
 # שוק ישראל (--market il): שאילתות על הבורסה בתל אביב; "התיק" = 16 המניות של עמוד ישראל (config/israel.json)
@@ -55,9 +52,7 @@ IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR 
 VC_Q_HE = ["הון סיכון", "סטארטאפ גיוס", "גייסה סבב", "אקזיט סטארטאפ", "הנפקה ראשונית הייטק"]
 VC_Q_EN = ["venture capital", "startup raises Series funding", "AI startup funding round valuation", "tech IPO filing",
            "startup acquisition billion", "Anthropic OR OpenAI OR SpaceX OR Databricks valuation"]
-DIRECT_VC = [("TechCrunch", "https://techcrunch.com/category/venture/feed/"),
-             ("Crunchbase News", "https://news.crunchbase.com/feed/"),
-             ("גיקטיים", "https://www.geektime.co.il/feed/")]
+DIRECT_VC = [("גיקטיים", "https://www.geektime.co.il/feed/")]  # TechCrunch ו-Crunchbase — HTTP 403 לבוטים (23.12)
 VC_CATS = ("גיוס", "עסקה", "הנפקה", "טכנולוגיה", "קרנות", "דוח")
 MARKET = "us"
 # רק האתרים שהוגדרו — מקור אחד לכל האתר: config/sources.json (כדי להוסיף אתר — משנים שם, לא כאן).

@@ -4599,3 +4599,12 @@ class EventsAuto(unittest.TestCase):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
             self.ev.run(self.now)
         self.assertEqual(json.loads((self.tmp / "data/events.json").read_text())["done"], {})
+class FeedpoolQuery(unittest.TestCase):
+    def test_or_binds_adjacent_words_only(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        fp = load_module("feedpool")
+        q = "EU Digital Markets Act Google OR Microsoft OR Amazon"
+        self.assertFalse(fp.match("Judge blocks New York City delivery driver law in win for Amazon", q))
+        self.assertTrue(fp.match("EU Digital Markets Act probe into Amazon marketplace", q))
+        self.assertFalse(fp.match("Reuters: markets rally", "EU"))
+        self.assertTrue(fp.match('בנק לאומי מעלה ריבית', 'בנק לאומי'))

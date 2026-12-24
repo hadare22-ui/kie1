@@ -105,21 +105,38 @@ def items(max_age_min=30):
     return _MEM["items"]
 
 
-def _terms(q):
-    """'"Nvidia" OR "Microsoft"' → [['nvidia'], ['microsoft']]; 'בנק לאומי' → [['בנק', 'לאומי']] (כל המילים בחלופה)."""
-    alts = []
-    for part in re.split(r"\s+OR\s+", q or ""):
-        phr = re.findall(r'"([^"]+)"', part)
-        rest = re.sub(r'"[^"]+"', " ", part)
-        ws = [p.lower() for p in phr] + [w.lower() for w in re.findall(r"[\w\u0590-\u05FF&.'-]+", rest) if len(w) > 1]
-        if ws:
-            alts.append(ws)
-    return alts
+def _groups(q):
+    """חיפוש בסגנון גוגל: כל מילה (או "ביטוי") חובה, ו-OR מחבר רק את שתי המילים שמשני צדיו.
+    'EU Digital Markets Act Google OR Microsoft OR Amazon' → [[eu], [digital], [markets], [act], [google, microsoft, amazon]].
+    (23.12: הפירוש הקודם הפך את "OR Amazon" לחלופה לכל השאילתה — ידיעה על אמזון בניו יורק נכנסה לרגולציה באירופה.)"""
+    toks = re.findall(r'"[^"]+"|\bOR\b|[\w\u0590-\u05FF&.\'-]+', q or "")
+    groups, join = [], False
+    for t in toks:
+        if t == "OR":
+            join = bool(groups)
+            continue
+        w = t.strip('"').lower()
+        if len(w) < 2 and not t.startswith('"'):
+            continue
+        if join:
+            groups[-1].append(w)
+        else:
+            groups.append([w])
+        join = False
+    return groups
+
+
+def _has(low, w):
+    """מילה לועזית — כמילה שלמה ("eu" לא בתוך "reuters"); עברית — גם עם תחילית (ב/ה/ו/ל/מ/ש)."""
+    if re.search(r"[a-z0-9]", w) and not re.search(r"[\u0590-\u05FF]", w):
+        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", low) is not None
+    return w in low
 
 
 def match(text, q):
     low = (text or "").lower()
-    return any(all(w in low for w in alt) for alt in _terms(q))
+    gs = _groups(q)
+    return bool(gs) and all(any(_has(low, w) for w in g) for g in gs)
 
 
 def search(q, days=7, he=None, now=None, market=None):
