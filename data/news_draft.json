@@ -1,64 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-24T08:48+02:00",
+  "generated": "2026-12-24T08:59+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2713,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3557,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 646,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 304,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 16320,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2515,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: שבבי אנבידיה אותרו בכטב״מים איראנים למרות מגבלות הסחר",
-   "main item duplicate: סמסונג צופה שביקוש ה-KV Cache לבדו יעלה על היצע הזיכרון עד 2"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 192,
-  "items": 191,
+  "items_collected": 172,
+  "items": 171,
   "model_turn": true,
   "il_items": {
    "LUMI": 0,
@@ -79,79 +27,16 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 17,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "ענן",
-   "d": "24.12.2026",
-   "eff": {
-    "CRWV": "+",
-    "NBIS": "+"
-   },
-   "impact": "קורוויב נהנית מההשקעה החוזרת, וגם נביוס, שנחשבת לשחקנית דומה בתחום ענן ה-AI, מושפעת מאותה מגמה.",
-   "k": 2026122461,
-   "macro": "השקעות בתשתיות ענן ו-AI ממשיכות למשוך תשומת לב, אף שהמניות בתחום נסחרות רחוק משיאיהן.",
-   "src": "Yahoo Finance",
-   "sum": "ברד גרסנר מ-Altimeter חזר להשקיע בקורוויב, ואפלייד דיגיטל זינקה ב-8%. מניית קורוויב עלתה ב-6.64% ביום המסחר האחרון.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב זינקה לאחר שברד גרסנר חזר לקנות במניה",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/applied-digital-soars-8-as-gerstner-buys-back-into-coreweave-too-cheap-to-ignore?ref=yahoofinance&tlnk=yf-261223-39vjp9rw&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "AI",
-   "d": "24.12.2026",
-   "eff": {
-    "AMZN": "+",
-    "ANT": "+"
-   },
-   "impact": "אמזון נהנית מהערך העקיף של האחזקה, ואנתרופיק עצמה נסחרת כעת בבורסה ומשפיעה על התמחור של מניות ה-AI בתיק.",
-   "k": 2026122462,
-   "macro": "שווי חברות ה-AI הפרטיות ומוצאן לבורסה הופכים למרכזיים בדיון על תמחור תעשיית הבינה המלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "השווי של אחזקת אמזון באנתרופיק זינק בכ-14 מיליארד דולר בבוקר המסחר, אך מניית אמזון נותרה כמעט ללא שינוי. מניית אנתרופיק עלתה ב-10.92%.",
-   "t": [
-    "AMZN",
-    "ANT"
-   ],
-   "title": "אחזקת אמזון באנתרופיק עלתה בכ-14 מיליארד דולר, אך מניית אמזון כמעט לא זזה",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/amazons-anthropic-stake-gained-14-175435209.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "24.12.2026",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "+"
-   },
-   "impact": "ברודקום נהנית מהשדרוג והתחזית, ומרוול נחשבת למתחרה ישירה באותו מגזר.",
-   "k": 2026122463,
-   "macro": "הביקוש לשבבי AI מוסיף להיות מנוע הצמיחה המרכזי של מגזר השבבים, גם בתוך סביבת סיכון רגולטורי.",
-   "src": "Yahoo Finance",
-   "sum": "בית ההשקעות Erste שדרג את ברודקום להמלצת קנייה, בהתבסס על תחזית של 26 מיליארד דולר למכירות שבבי AI. מניית ברודקום עלתה ב-2.75% ביום המסחר האחרון.",
-   "t": [
-    "AVGO",
-    "MRVL"
-   ],
-   "title": "Erste שדרגה את ברודקום להמלצת קנייה על רקע תחזית למכירות שבבי AI",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/ai/articles/erste-upgrades-broadcom-stock-buy-202253067.html?.tsrc=rss",
-   "auto": true
-  }
- ]
+ "main": []
 }
