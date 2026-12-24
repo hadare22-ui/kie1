@@ -2638,10 +2638,30 @@ function loadInv(cb) {
 }
 setTimeout(function () { loadInv(function (D) { if (D && typeof chrome === 'function') chrome(curHash() || 'home'); }); }, 1400);
 var INV_ST = {new: ['חדשה', 'pos'], added: ['הגדלה', 'pos'], cut: ['קיצוץ', 'neg'], exited: ['יציאה', 'neg'], same: ['ללא שינוי', '']};
-function invMoney(v) { return v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v / 1e3) + 'K'; }
+function invMoney(v) { return v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(v < 1e7 ? 1 : 0) + 'M' : '$' + Math.round(v / 1e3) + 'K'; }
 function invTk(r) { var t = r.t, mine = t && typeof byT !== 'undefined' && byT[t.toLowerCase()];
   return '<bdi dir="ltr">' + (t ? (mine ? '<a class="mono" href="#co-' + t.toLowerCase() + '">' + esc(t) + '</a>' : '<b class="mono">' + esc(t) + '</b>') + ' · ' : '') + esc(r.name) + '</bdi>' + (mine ? ' <span class="pill acc">בתיק</span>' : ''); }
 function invChg(r) { return r.st === 'new' ? '<span class="pill pos">חדשה</span>' : r.st === 'exited' ? '<span class="pill neg">יצאה</span>' : okN(r.chg) && r.chg !== 0 ? '<b class="' + cls(r.chg) + '">' + (r.chg > 500 ? 'פי ' + Math.round(r.chg / 100 + 1) : fmtP(r.chg)) + '</b>' : '—'; }
+/* קניות מנהלים בכל היקום (data/insider_buys.json, טופס 4 מהאינדקס היומי של SEC) */
+function invBuys() {
+  var go = function (U) {
+    var box = document.getElementById('inv-buys'); if (!box || !U || !U.buys) return;
+    var since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), nm = U.names || {};
+    var tk = function (t) { return invTk({t: t, name: nm[t] || ''}); };
+    var C = (U.clusters || []).slice(0, 10), g = {};
+    U.buys.forEach(function (b) { if (b.d < since || b.plan || /10%/.test(b.role || '')) return; var k = b.t + '|' + b.who; var a = g[k] || (g[k] = {t: b.t, who: b.who, role: b.role, v: 0, d: b.d}); a.v += b.v; if (b.d > a.d) a.d = b.d; });
+    var L = Object.keys(g).map(function (k) { return g[k]; }).filter(function (a) { return a.v >= 1e5; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 15);
+    if (!C.length && !L.length) return;
+    box.innerHTML = '<section class="block"><div class="sec-h"><span class="idx">04</span><h2>קניות של מנהלים בכל השוק</h2><span class="note">30 הימים האחרונים</span></div><div class="grid g2">' +
+      (C.length ? '<div class="panel"><h3>קנייה בקבוצה — כמה אנשים מבפנים קנו יחד</h3><div class="tbl-wrap"><table><thead><tr><th>מניה</th><th class="num">אנשים</th><th class="num">סכום</th><th>מי</th></tr></thead><tbody>' +
+        C.map(function (c) { return '<tr><td>' + tk(c.t) + '</td><td class="num">' + c.n + '</td><td class="num">' + invMoney(c.v) + '</td><td><small>' + c.who.slice(0, 4).map(function (w) { return esc(w.who) + ' (' + esc(w.role) + ')'; }).join(', ') + '</small></td></tr>'; }).join('') + '</tbody></table></div></div>' : '') +
+      (L.length ? '<div class="panel"><h3>הקניות הגדולות</h3><div class="tbl-wrap"><table><thead><tr><th>מניה</th><th>מי</th><th class="num">סכום</th><th class="num">תאריך</th></tr></thead><tbody>' +
+        L.map(function (a) { return '<tr><td>' + tk(a.t) + '</td><td><small>' + esc(a.who) + ' (' + esc(a.role) + ')</small></td><td class="num">' + invMoney(a.v) + '</td><td class="num">' + N(isoD(a.d)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' : '') +
+      '</div><p class="note">קניות בשוק הפתוח (קוד P בטופס 4) של מנהלים ודירקטורים במניות S&amp;P 500 ונאסד״ק 100, בלי תוכניות 10b5-1, תוכניות מניות לעובדים ובעלי 10%. SEC EDGAR.</p></section>';
+  };
+  if (window.INV_BUYS !== undefined) return go(window.INV_BUYS);
+  fetch(new URL('data/insider_buys.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (U) { window.INV_BUYS = U; go(U); });
+}
 function vInvestors() {
   var D = window.INV;
   var head = '<div class="hero"><div class="eyebrow">משקיעי-על · דוחות 13F</div><h1>מה מחזיקים ומה קנו <span class="hl">המשקיעים הגדולים</span></h1><p class="lede">התיק המלא של כל משקיע, המהלכים ברבעון האחרון, ומה הכי נקנה ונמכר על פני כולם.</p></div>';
@@ -2660,9 +2680,11 @@ function vInvestors() {
       '<p class="note">' + P.top.slice(0, 4).map(function (r) { return '<bdi>' + esc(r.t || r.name) + '</bdi> ' + r.w.toFixed(1) + '%'; }).join(' · ') + '</p>' +
       '<p class="note">חדשות: ' + P.moves.new.length + ' · יציאות: ' + P.moves.exited.length + '</p></a>';
   }).join('');
+  setTimeout(invBuys, 0);
   return head + '<section class="block"><div class="sec-h"><span class="idx">01</span><h2>מה הכי נקנה ונמכר ברבעון</h2></div><div class="grid g2">' + aggT(A.buys, 'נקנו (פוזיציה חדשה או הגדלה)', true) + aggT(A.sells, 'נמכרו (יציאה או קיצוץ)', true) + '</div></section>' +
     '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>המשקיעים</h2><span class="note">לחיצה פותחת את התיק המלא</span></div><div class="grid g3 inv-grid">' + cards + '</div></section>' +
     '<section class="block"><div class="sec-h"><span class="idx">03</span><h2>האחזקות הנפוצות</h2></div>' + aggT(A.held, 'מוחזקות אצל הכי הרבה משקיעים (מתוך 50 האחזקות הגדולות של כל אחד)', false) + '</section>' +
+    '<div id="inv-buys"></div>' +
     '<p class="note">לפי דוחות 13F שהקרנות מגישות ל-SEC פעם ברבעון, עד 45 יום אחרי סוף הרבעון. הדוח מציג אחזקות במניות אמריקאיות בסוף הרבעון (בלי שורט, אופציות ואחזקות מחוץ לארה״ב), לא את מועד הקנייה. SEC EDGAR.</p>';
 }
 function vInvestor(cik) {

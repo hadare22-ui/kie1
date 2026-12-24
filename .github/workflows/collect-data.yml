@@ -61,6 +61,10 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "עסקאות בעלי עניין" -- python3 scripts/collect_insiders.py
+      - name: Insider buys across the universe (SEC daily index, Form 4 code P, clusters) — non-blocking
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python3 scripts/run_step.py "קניות מנהלים בכל השוק" -- python3 scripts/collect_insider_buys.py
       - name: Earnings vs estimates (SEC XBRL actuals + Yahoo consensus) — non-blocking
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
