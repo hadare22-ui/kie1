@@ -243,6 +243,27 @@ def reactions(ed, hist, n=12):
     return out or None
 
 
+def inst_history(res, path):
+    """בעלות מוסדית לאורך רבעונים (מצטבר, לא נמחק): {t: {yyyy-mm-dd של הדוח: {"inst": % מוסדיים, "top": {מחזיק: %}}}}.
+    יאהו מחזירה רק את הרבעון האחרון — ההיסטוריה נבנית מהאיסוף לאורך הזמן."""
+    try:
+        h = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        h = {}
+    for t, r in res.items():
+        rows = r.get("inst") or []
+        dates = [x[4] for x in rows if x[4]]
+        if not dates:
+            continue
+        dd = max(set(dates), key=dates.count)  # תאריך הדוח הנפוץ (רוב המחזיקים מדווחים לאותו רבעון)
+        iso = f"{dd[6:10]}-{dd[3:5]}-{dd[0:2]}"
+        h.setdefault(t, {})[iso] = {"inst": (r.get("own") or {}).get("inst"), "top": {x[0]: x[1] for x in rows if x[1] is not None}}
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(h, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(path)
+    return h
+
+
 def est_history(res, path, today=None):
     """היסטוריית צפי הרווח למניה (קונצנזוס) — נקודה ליום לכל מניה, מצטברת (לא נמחקת): {t: [[yyyy-mm-dd, צפי השנה, צפי השנה הבאה]]}."""
     today = today or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -686,6 +707,10 @@ def main():
         quant_scores(res, load("data/stocks.json").get("tickers", {}))
     except Exception as e:  # noqa: BLE001
         errors.append(f"quant: {e}")
+    try:
+        inst_history(res, ROOT / "data/inst_hist.json")
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"inst_hist: {e}")
     try:
         est_history(res, ROOT / "data/est_hist.json")
     except Exception as e:  # noqa: BLE001

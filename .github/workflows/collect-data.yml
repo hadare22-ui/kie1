@@ -69,6 +69,8 @@ jobs:
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/run_step.py "משקיעי-על (13F)" -- python3 scripts/collect_13f.py
+      - name: רוטציה בין סקטורים
+        run: python3 scripts/run_step.py "רוטציה בין סקטורים" -- python3 scripts/collect_rotation.py
       - name: US index profiles (holdings, sectors, P/E from the tracking ETF) — non-blocking
         run: python3 scripts/run_step.py "הרכב מדדי ארה״ב" -- python3 scripts/collect_index_profiles.py
       - name: What moves each index (constituent and sector contribution, sensitivity) — non-blocking
