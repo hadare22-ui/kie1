@@ -2740,6 +2740,25 @@ function ideaRow(i) {
     '<td class="num">' + perf + '</td></tr>' +
     (open ? '<tr class="id-dr"><td colspan="9">' + ideaDetail(i) + '</td></tr>' : '');
 }
+/* בדיקה לאחור (data/ideas_backtest.json): אותם כללי מגמה ומצב שוק על 3 השנים האחרונות */
+function ideasBt() {
+  var box = document.getElementById('ideas-bt'); if (!box) return;
+  var go = function (T) {
+    box = document.getElementById('ideas-bt'); if (!box || !T || !T.summary || !T.summary.n) return;
+    var S = T.summary, HB = [['m1', 'אחרי חודש'], ['m3', 'אחרי 3 חודשים'], ['m12', 'אחרי שנה']];
+    var cell = function (b) { return '<td class="num">' + (b && b.n ? sgnP(b.ret) + ' <span class="note">מול</span> ' + sgnP(b.spx) + '<br><small>' + N(b.beat) + '% עקפו · ' + N(b.n) + ' עסקאות</small>' : '—') + '</td>'; };
+    var rows = '<tr><td><b>כל התקופה</b></td>' + HB.map(function (h) { return cell(S.all[h[0]]); }).join('') + '</tr>' +
+      Object.keys(S.by_year || {}).sort().map(function (y) { return '<tr><td>' + N(y) + '</td>' + HB.map(function (h) { return cell(S.by_year[y][h[0]]); }).join('') + '</tr>'; }).join('');
+    var X = S.exit;
+    box.innerHTML = '<section class="block"><div class="sec-h"><span class="idx">↺</span><h2>בדיקה לאחור — איך הכללים היו עובדים</h2></div>' +
+      '<p class="note">אותם כללים של הסוכן — כניסה לתבנית המגמה, עוצמה יחסית 70 ומעלה ומסנן מצב השוק — הופעלו על ' + N(T.universe) + ' מניות מ-' + N(isoD(T.from)) + ' עד ' + N(isoD(T.to)) + ': ' + N(S.n) + ' רעיונות. כניסה בסגירה של יום המסחר הבא, מול אותו סכום ב-S&amp;P 500.</p>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>תקופה</th>' + HB.map(function (h) { return '<th class="num">' + h[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (X && X.n ? '<p style="margin-top:8px"><b>עם כלל יציאה</b> (מוכרים בסגירה הראשונה מתחת לממוצע 50 יום, עד שנה): ממוצע ' + sgnP(X.ret) + ' מול ' + sgnP(X.spx) + ' ל-S&amp;P · ' + N(X.beat) + '% עקפו את המדד · ' + N(X.win) + '% הרוויחו · ' + N(X.n) + ' עסקאות.</p>' : '') +
+      '<p class="note">' + esc(T.note || '') + ' תוצאות עבר אינן מבטיחות תוצאות בעתיד. מקור המחירים: ' + esc(T.src || '') + '.</p></section>';
+  };
+  if (window.IDEAS_BT !== undefined) return go(window.IDEAS_BT);
+  fetch(new URL('data/ideas_backtest.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (T) { window.IDEAS_BT = T; go(T); });
+}
 function renderIdeas(D) {
   var el = document.getElementById('ideas-root'); if (!el) return;
   if (!D) { location.hash = '#home'; return; }
@@ -2770,7 +2789,8 @@ function renderIdeas(D) {
     '<div class="tbl-wrap"><table class="id-t"><thead><tr><th>מניה</th><th>סיבה</th><th>עלה</th><th>מחיר</th><th title="ציון שכנוע 0–100: כמה אותות מצטרפים, עוצמה, מגמה, הדוחות ל-SEC, ומתיחה מעל ממוצע 50">ציון</th><th title="עוצמה יחסית: 0–99, מול כל המניות שנסרקו">עוצמה</th><th title="המרחק מממוצע 50 יום — מתחתיו המגמה נשברת">מעל ממוצע 50</th><th>מגמה</th><th>מאז הכניסה מול S&amp;P</th></tr></thead><tbody>' +
     sel.map(ideaRow).join('') + '</tbody></table></div>' +
     '<p class="note" style="margin-top:8px">לחיצה על שורה פותחת את הפרטים: למה עלה הרעיון, תבנית המגמה, הדוחות ל-SEC ומה ישבור אותו. נסרקו ' + N((D.log && D.log.scanned) || (D.scanned && D.scanned.length) || '—') + ' מניות מ-S&amp;P 500 ונאסד״ק 100.</p>';
-  el.insertAdjacentHTML('beforeend', sb);
+  el.insertAdjacentHTML('beforeend', sb + '<div id="ideas-bt"></div>');
+  ideasBt();
   [].forEach.call(el.querySelectorAll('[data-is]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); IDEAS_S = a.getAttribute('data-is'); renderIdeas(D); }); });
   [].forEach.call(el.querySelectorAll('[data-if]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); IDEAS_F = a.getAttribute('data-if'); renderIdeas(D); }); });
   [].forEach.call(el.querySelectorAll('.id-row'), function (r) { r.addEventListener('click', function (e) { if (e.target.closest('a')) return; var t = r.getAttribute('data-it'); IDEAS_OPEN[t] = !IDEAS_OPEN[t]; renderIdeas(D); }); });
