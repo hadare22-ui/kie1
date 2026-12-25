@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-25T15:28+02:00",
+  "generated": "2026-12-25T20:27+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3473,
+    "input_tokens": 3316,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4338,
+    "output_tokens": 3964,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2919,
+    "input_tokens": 1310,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4031,
+    "output_tokens": 1409,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,30 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 664,
+    "input_tokens": 16548,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 323,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 17022,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2862,
+    "output_tokens": 2379,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,11 +53,11 @@
    }
   ],
   "errors": [
-   "main item duplicate: דיווחים: שבבי אנבידיה במל״טים איראניים שתקפו כוחות אמריקאיים"
+   "main item duplicate: אנבידיה מזנקת לאחר דיווחים על תוכנית הוצאה של ספייסX בסך 250"
   ],
   "rejected": 0,
-  "items_collected": 229,
-  "items": 227,
+  "items_collected": 227,
+  "items": 225,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -94,86 +78,126 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 19,
+   "checked": 9,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "ביטחון",
    "d": "25.12.2026",
    "eff": {
     "NVDA": "-",
-    "GOOG": "+",
-    "AVGO": "+"
+    "AMD": "-",
+    "INTC": "±"
    },
-   "impact": "אנבידיה (NVDA) עשויה לספוג לחץ על תמחור ועל נתח שוק; אלפבית (GOOG) נהנית מהפוטנציאל של ה-TPU שלה; ברודקום (AVGO), שמייצרת שבבים מותאמים אישית, עשויה להיות רלוונטית גם כן.",
-   "k": 2026122564,
-   "macro": "שוק שבבי ה-AI נע מתלות כמעט מלאה באנבידיה לארכיטקטורות מגוונות יותר של ספקי הענן הגדולים.",
+   "impact": "אנבידיה (NVDA) עלולה להיות מושפעת מסיכוני מוניטין ורגולציה ביצוא שבבים; מניות השבבים הרגישות לגיאופוליטיקה עשויות לספוג לחץ.",
+   "k": 2026122567,
+   "macro": "המתיחות הגיאופוליטית והבקרות על יצוא שבבי AI ממשיכות להכביד על ענף השבבים.",
    "src": "Yahoo Finance",
-   "sum": "ניתוח מציע כי שבבי ה-TPU של אלפבית עשויים להפוך לחלופה משמעותית בשוק התשתיות, בדומה למקום ש-AWS תפסה בענן. המשמעות היא לחץ אפשרי על כוח התמחור של אנבידיה.",
+   "sum": "הנשיא טראמפ מסר כי לדבריו הדיווחים על שבבי אנבידיה ברחפנים איראניים אינם גורמים נזק רב. הנושא עולה על רקע הגבלות היצוא לסין ואיראן.",
    "t": [
     "NVDA",
-    "GOOG",
-    "AVGO"
+    "AMD",
+    "INTC"
    ],
-   "title": "שבבי ה-TPU של אלפבית עשויים להפוך לתשתית ענן מתחרה, חדשות רעות לכוח התמחור של אנבידיה",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/alphabets-tpu-chips-could-be-the-new-aws-thats-bad-news-for-nvidias-pricing-power?ref=yahoofinance&tlnk=yf-261225-4xr2923v&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "25.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+",
-    "SKHY": "+",
-    "AAPL": "-"
-   },
-   "impact": "מיקרון (MU), סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) נהנות מהלחץ על ההיצע; אפל (AAPL) וחברות צריכה אחרות עלולות להיפגע מעלויות זיכרון גבוהות.",
-   "k": 2026122565,
-   "macro": "ביקוש ה-AI לזיכרון מגביר את הלחץ על ההיצע בשוק הסמיקונדקטורים בטווח הבינוני.",
-   "src": "Yahoo Finance",
-   "sum": "האנליסטית בת׳ק׳ נדיג צופה כי 2027 תביא לחץ חריף בשרשרת האספקה של הזיכרון, מה שמחזק את כוח התמחור של יצרניות הזיכרון. מניית מיקרון (MU) נסחרה ב-760.19 דולר, ירידה של 1.41% ביום המסחר האחרון.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY",
-    "AAPL"
-   ],
-   "title": "בת׳ק׳ נדיג: 2027 תביא ״לחץ בשרשרת האספקה שלא ראינו כמותו״; כוח התמחור של מיקרון מתחזק",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/opinion-2027-brings-a-supply-chain-squeeze-unlike-anything-weve-seen-yet-per-beth-kindig-microns-pricing-power-gets-stronger?ref=yahoofinance&tlnk=yf-261225-x9mfrrvv&.tsrc=rss",
+   "title": "טראמפ מזלזל בדיווחים על שבבי אנבידיה ברחפנים איראניים נגד חיילים אמריקאים",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/not-doing-much-damage-trump-021922448.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "25.12.2026",
    "eff": {
-    "NBIS": "+",
-    "CRWV": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "נביוס (NBIS) נהנית מהחוזה החדש, אך הערכת השווי מציבה סימן שאלה; קורוויב (CRWV), עמיתתה בענן ה-AI, רלוונטית להשוואה בתחום.",
-   "k": 2026122566,
-   "macro": "חברות הענן של ה-AI, הנקראות Neoclouds, נסחרות בתנודתיות בשל שאלות על מימון והיקפי הביקוש.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) נחשפות לאותו תחום ענני AI; ההשוואה משקפת את הפיזור בין השתיים לנוכח לחץ המימון בענף.",
+   "k": 2026122568,
+   "macro": "לחץ המימון למרכזי נתונים ולענני AI הוא נושא מרכזי בענף כולו.",
    "src": "Yahoo Finance",
-   "sum": "נביוס מדווחת על חוזה חדש בתחום הבינה המלאכותית, אך הניתוח מעריך שהמניה עשויה להיסחר מתחת לשווי ההוגן שלה. המניה נסחרה ב-95.17 דולר, ללא שינוי משמעותי ביום האחרון.",
+   "sum": "כתבה משווה בין נביוס לקורוויב כבחירה לשנת 2027 בתחום ענני ה-AI. מניית קורוויב עלתה ב-2.35% ביום האחרון, ומניית נביוס ירדה ב-0.15%.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "מניית נביוס (NBIS) עשויה להיסחר מתחת לשווי הוגן, למרות חדשות על חוזה בינה מלאכותית חדש",
+   "title": "המניה הטובה יותר לשנת 2027 מתחום הניאוקלאוד: נביוס מול קורוויב",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-nbis-stock-may-trade-221020105.html?.tsrc=rss",
+   "url": "https://www.fool.com/investing/2026/12/24/better-neocloud-stock-for-2027-nebius-vs-coreweave/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "25.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-",
+    "VRT": "-"
+   },
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) תלויות במימון להרחבת קיבולת; ורטיב (VRT) חשופה להאטה פוטנציאלית בהשקעות תשתית.",
+   "k": 2026122569,
+   "macro": "שאלות המימון של מרכזי הנתונים משפיעות על כל שרשרת השקעות ה-AI.",
+   "src": "Investing.com",
+   "sum": "ניתוח טוען כי הסיכון העיקרי למרכזי הנתונים של AI אינו הביקוש אלא המימון. סופטבנק הקפיאה את תוכניות ההנפקה של מרכזי נתונים בשל שאלות מימון.",
+   "t": [
+    "CRWV",
+    "NBIS",
+    "VRT"
+   ],
+   "title": "סיכון מרכזי יותר במרכזי נתונים של AI: הביקוש אינו הבעיה, המימון הוא",
+   "tone": "warn",
+   "url": "https://www.investing.com/analysis/ai-data-center-risk-demand-isnt-the-problem-financing-is-200694251",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "25.12.2026",
+   "eff": {
+    "CVX": "±"
+   },
+   "impact": "שברון (CVX) מושפעת ישירות ממחיר הנפט; הרגעת המתיחות מפחיתה פרמיית סיכון באנרגיה.",
+   "k": 2026122570,
+   "macro": "המתיחות במזרח התיכון והמסלול של מחיר הנפט משפיעים על ציפיות האינפלציה והשווקים.",
+   "src": "CNBC",
+   "sum": "מחיר הנפט התייצב לאחר שטראמפ הרגיע את החששות מפני איראן, בעקבות תקיפות על מכליות. מניית שברון עלתה ב-0.59% ביום האחרון.",
+   "t": [
+    "CVX"
+   ],
+   "title": "מחיר הנפט מתייצב כשטראמפ מרגיע את החששות מפני איראן לאחר תקיפות על מכליות",
+   "tone": "acc",
+   "url": "https://www.cnbc.com/2026/12/24/oil-price-today-wti-brent-hormuz.html",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "25.12.2026",
+   "eff": {
+    "NVDA": "+",
+    "AVGO": "+",
+    "TSM": "+",
+    "MU": "±"
+   },
+   "impact": "מניות השבבים בתיק, כגון אנבידיה (NVDA), ברודקום (AVGO) וטי-אס-אם-סי (TSM), נהנות ממגמת השוק; מיקרון (MU) עם תנועה מעורבת.",
+   "k": 2026122571,
+   "macro": "הארכת הפסקת הסחר בין ארה״ב לסין מפחיתה את חשש ההסלמה הכלכלית, אך הבקרות על שבבי AI נותרות בתוקף.",
+   "src": "CNBC",
+   "sum": "חוזים עתידיים על מדדי המניות עלו, בעקבות עליית מניות השבבים והארכת הפסקת הסחר בין ארה״ב לסין בשישה חודשים. מניית מיקרון ירדה ב-1.41% ביום האחרון.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU"
+   ],
+   "title": "חוזים עתידיים עולים לקראת סוף השנה בזכות מניות שבבים ואישור הארכת הסחר",
+   "tone": "pos",
+   "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
    "auto": true
   }
  ]

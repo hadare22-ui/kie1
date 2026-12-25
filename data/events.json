@@ -98,6 +98,21 @@
    "targets": [
     "ilco:POLI"
    ]
+  },
+  "https://www.tikr.com/blog/investor-sandisk-is-now-his-top-pick-and-largest-position-after-selling-anthropic-its-88-9-billion-of-contracts-explain-why?ref=yahoofinance&tlnk=yf-261225-45pw395m&.tsrc=rss": {
+   "day": "25.12.2026",
+   "title": "המשקיע גורגאבין צ׳נדהוק מכריז על סנדיסק כ״הבחירה המובילה והפוזיציה הגדולה ביותר״ שלו לאחר מכירת אנתר",
+   "targets": [
+    "usco:ANT (ללא שינוי)",
+    "usco:SNDK"
+   ]
+  },
+  "https://www.tikr.com/blog/openai-slowdown-microsoft-stock?ref=yahoofinance&tlnk=yf-261225-hc35wqcm&.tsrc=rss": {
+   "day": "25.12.2026",
+   "title": "סם אלטמן: OpenAI \"האטה משמעותית\" את קצב שיפור היכולות שלה. זו בעיה עבור מיקרוסופט",
+   "targets": [
+    "usco:MSFT"
+   ]
   }
  },
  "sections": {
@@ -108,9 +123,23 @@
   "usco:NVDA": "2026-12-25T08:24+02:00",
   "ilco:AZRG": "2026-12-25T08:24+02:00",
   "ilco:POLI": "2026-12-25T15:28+02:00",
-  "usco:ONDS": "2026-12-25T09:20+02:00"
+  "usco:ONDS": "2026-12-25T09:20+02:00",
+  "usco:MSFT": "2026-12-25T20:27+02:00",
+  "usco:SNDK": "2026-12-25T20:27+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-25T20:27+02:00",
+   "review": [
+    "MSFT: מנכ\"ל OpenAI סם אלטמן כתב ברשת X כי החברה \"האטה משמעותית\" את קצב שיפור היכולות שלה כדי להתמקד בבטיחות ובביטחון, וקרא לתש"
+   ],
+   "updated": [
+    "MSFT: 2 שורות בציר",
+    "SNDK: 1 שורות בציר"
+   ],
+   "events": 2,
+   "calls_left": 5
+  },
   {
    "at": "2026-12-25T15:28+02:00",
    "review": [
