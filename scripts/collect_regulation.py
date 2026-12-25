@@ -510,10 +510,10 @@ def explain(markets, prev, today, log, key):
     for lst in markets.values():
         for it in lst:
             p = prev.get(it["id"])
-            redo = p and p.get("state") == "rejected" and str(p.get("reason") or "").startswith("בדיקה שנייה: ") and omission_only(p["reason"])
+            redo = p and p.get("state") == "rejected" and str(p.get("reason") or "").startswith("בדיקה שנייה: ") and (omission_only(p["reason"]) or not p.get("fx"))
             if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped") and not redo:
                 it["state"], it["xv"] = p["state"], XV
-                for f in ("title_he", "what", "status", "dates", "level", "reason"):
+                for f in ("title_he", "what", "status", "dates", "level", "reason", "fx"):
                     if p.get(f) is not None:
                         it[f] = p[f]
                 if p["state"] == "ok":
@@ -544,6 +544,9 @@ def explain(markets, prev, today, log, key):
             prompt += ESG_PROMPT
         if second:
             prompt += "\n\nתשובה קודמת נפסלה: title_he ו-what חייבים להיות בעברית בלבד (גם כשהמקור באנגלית), באורך המותר."
+            fx = [(n, it["_fix"]) for n, it in enumerate(batch) if it.get("_fix")]
+            if fx:  # 25.12: טעות עובדתית שהבודק השני מצא — ניסיון תיקון אחד במקום פסילה
+                prompt += "\nבדיקת העובדות מצאה טעויות בתשובה הקודמת — תקן אותן בדיוק לפי המקור:\n" + "\n".join(f"פריט {n}: {pr}" for n, pr in fx)
         try:
             res = ask({"model": MODEL(), "max_tokens": 4500, "messages": [{"role": "user", "content": prompt}]}, key)
             out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
@@ -594,8 +597,11 @@ def explain(markets, prev, today, log, key):
             return  # הבדיקה השנייה לא הושלמה — נשארים ממתינים, לא עולים
         for n, it, ex in cand:
             it["xv"] = XV
-            if n in bad:
-                it["state"], it["reason"] = "rejected", "בדיקה שנייה: " + bad[n]
+            if n in bad and not second:
+                it["_fix"] = bad[n]  # נשאר ממתין; מוסבר שוב עם הבעיה
+                retry.append(it)
+            elif n in bad:
+                it["state"], it["reason"], it["fx"] = "rejected", "בדיקה שנייה: " + bad[n], 1
                 log["rejected"].append({"url": it["url"], "why": it["reason"]})
             else:
                 it.update(ex)
@@ -608,6 +614,9 @@ def explain(markets, prev, today, log, key):
     for b in range(0, len(retry), BATCH):
         run_batch(retry[b:b + BATCH], True)
     for it in retry:  # נכשל גם בניסיון השני
+        fix = it.pop("_fix", None)
+        if it["state"] == "pending" and fix:
+            continue  # התיקון לא הושלם (תקלה בקריאה) — נשאר ממתין לריצה הבאה
         if it["state"] == "pending":
             it["state"], it["xv"], it["reason"] = "rejected", XV, "לא בעברית / אורך לא תקין (גם בניסיון חוזר)"
             log["rejected"].append({"url": it["url"], "why": it["reason"]})

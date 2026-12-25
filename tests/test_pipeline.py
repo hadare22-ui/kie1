@@ -2137,6 +2137,38 @@ class RegulationTracking(unittest.TestCase):
         it, log = self.run_explain("k", make([{"i": 0, "error": False, "problem": "הניסוח שונה מעט"}]))  # error=false — לא נפסל
         self.assertEqual(it["state"], "ok")
 
+    def test_second_check_error_gets_one_fix_attempt(self):
+        seen, checks = [], []
+
+        def ask(payload, key):
+            c = payload["messages"][0]["content"]
+            if "אתה עורך" in c:
+                seen.append(c)
+                return {"content": [{"type": "text", "text": json.dumps([self.explained()])}]}
+            checks.append(1)
+            v = [{"i": 0, "error": True, "problem": "כתוב אזורים במקום ישויות"}] if len(checks) == 1 else []
+            return {"content": [{"type": "text", "text": json.dumps(v)}]}
+        it, log = self.run_explain("k", ask)
+        self.assertEqual(it["state"], "ok")
+        self.assertEqual(len(seen), 2)
+        self.assertIn("כתוב אזורים במקום ישויות", seen[1])
+        self.assertNotIn("_fix", it)
+
+    def test_old_second_check_reject_is_redone_once(self):
+        it = self.item()
+        prev = {it["id"]: dict(it, state="rejected", xv=self.cr.XV, reason="בדיקה שנייה: טעות כלשהי")}
+        markets = {"us": [it]}
+        log = {"explained": 0, "cached": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+        with mock.patch.object(self.cr, "ask", lambda p, k: {"content": [{"type": "text", "text": json.dumps([self.explained()]) if "אתה עורך" in p["messages"][0]["content"] else "[]"}]}):
+            self.cr.explain(markets, prev, self.TODAY, log, "k")
+        self.assertEqual(markets["us"][0]["state"], "ok")
+        it2 = self.item()
+        prev2 = {it2["id"]: dict(it2, state="rejected", xv=self.cr.XV, reason="בדיקה שנייה: טעות כלשהי", fx=1)}
+        log2 = {"explained": 0, "cached": 0, "dropped": 0, "rejected": [], "errors": [], "pending": 0}
+        self.cr.explain({"us": [it2]}, prev2, self.TODAY, log2, "k")
+        self.assertEqual(it2["state"], "rejected")  # כבר נוסה תיקון — לא שוב
+        self.assertEqual(log2["cached"], 1)
+
     def test_second_check_failure_keeps_item_pending(self):
         def ask(payload, key):
             if "אתה עורך" in payload["messages"][0]["content"]:
@@ -4886,3 +4918,12 @@ class Rejects2512Test(unittest.TestCase):
         ans = '[{"i": 0, "error": true, "problem": "התקציר משמיט את תקופת המעבר"}]'
         with mock.patch.object(r, "ask", return_value={"content": [{"type": "text", "text": ans}]}):
             self.assertEqual(r.verify_reg(pairs, "m", "k", log), {})
+
+
+class NewsDeepNotPortfolioTest(unittest.TestCase):
+    def test_not_portfolio(self):
+        nd = load_module("news_deep")
+        self.assertTrue(nd.not_portfolio(["אין השפעה על אף מניה"]))
+        self.assertTrue(nd.not_portfolio(["ניתוח חסר או קצר מדי", "אין השפעה על אף מניה"]))
+        self.assertFalse(nd.not_portfolio(["ניתוח חסר או קצר מדי"]))
+        self.assertFalse(nd.not_portfolio(["אין השפעה על אף מניה", "מספרים שלא במקור: 5%"]))
