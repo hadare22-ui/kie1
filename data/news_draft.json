@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-25T08:24+02:00",
+  "generated": "2026-12-25T09:00+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3468,
+    "input_tokens": 2616,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4763,
+    "output_tokens": 3343,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,46 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 835,
+    "input_tokens": 15572,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 553,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 572,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 157,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15896,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2921,
+    "output_tokens": 2502,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,12 +37,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: מניית אנבידיה עולה לאחר דיווחים על תוכנית הוצאה של SpaceX בס",
-   "main item duplicate: טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי"
+   "main item duplicate: מניית אנבידיה עולה לאחר דיווחים על תוכנית הוצאה של ספייסX בס",
+   "main item duplicate: הגבלות ייצוא השבבים לסין מכבידות על מניות תשתיות ה-AI"
   ],
   "rejected": 0,
-  "items_collected": 217,
-  "items": 215,
+  "items_collected": 220,
+  "items": 218,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -95,7 +63,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 10,
+   "checked": 11,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
@@ -103,174 +71,95 @@
    "blocked": []
   },
   "main_items": 4,
-  "pruned": [
-   "a2026121514.json",
-   "a2026121491.json",
-   "a2026121512.json",
-   "a2026121509.json",
-   "a2026121502.json",
-   "a2026121471.json",
-   "a2026121453.json",
-   "a2026121472.json",
-   "a2026121455.json",
-   "a2026121522.json",
-   "a2026121501.json",
-   "a2026121504.json",
-   "a2026121457.json",
-   "a2026121525.json",
-   "a2026121461.json",
-   "a2026121493.json",
-   "a2026121474.json",
-   "a2026121494.json",
-   "a2026121510.json",
-   "a2026121498.json",
-   "a2026121486.json",
-   "a2026121470.json",
-   "a2026121458.json",
-   "a2026121513.json",
-   "a2026121476.json",
-   "a2026121515.json",
-   "a2026121489.json",
-   "a2026121478.json",
-   "a2026121467.json",
-   "a2026121480.json",
-   "a2026121518.json",
-   "a2026121451.json",
-   "a2026121462.json",
-   "a2026121507.json",
-   "a2026121469.json",
-   "a2026121492.json",
-   "a2026121487.json",
-   "a2026121473.json",
-   "a2026121490.json",
-   "a2026121459.json",
-   "a2026121481.json",
-   "a2026121484.json",
-   "a2026121479.json",
-   "a2026121465.json",
-   "a2026121523.json",
-   "a2026121511.json",
-   "a2026121450.json",
-   "a2026121521.json",
-   "a2026121506.json",
-   "a2026121503.json",
-   "a2026121496.json",
-   "a2026121468.json",
-   "a2026121452.json",
-   "a2026121517.json",
-   "a2026121477.json",
-   "a2026121475.json",
-   "a2026121460.json",
-   "a2026121488.json",
-   "a2026121524.json",
-   "a2026121466.json",
-   "a2026121482.json",
-   "a2026121508.json",
-   "a2026121497.json",
-   "a2026121464.json",
-   "a2026121463.json",
-   "a2026121519.json",
-   "a2026121456.json",
-   "a2026121485.json",
-   "a2026121516.json",
-   "a2026121505.json",
-   "a2026121500.json",
-   "a2026121499.json",
-   "a2026121483.json",
-   "a2026121495.json",
-   "a2026121454.json",
-   "a2026121520.json"
-  ]
+  "pruned": []
  },
  "main": [
   {
-   "cat": "AI",
+   "cat": "מאקרו",
    "d": "25.12.2026",
    "eff": {
-    "AMZN": "+",
-    "GOOG": "+",
-    "DXYZ": "+"
+    "MSFT": "±"
    },
-   "impact": "אמזון (AMZN) ואלפבית (GOOG) מחזיקות בחלקים משמעותיים באנתרופיק ולכן נהנות מהעלייה; תיק DXYZ חשוף אליה בעקיפין.",
-   "k": 2026122552,
-   "macro": "ההתלהבות סביב חברות AI פרטיות ומגודלות ממשיכה למשוך הון לתחום, לצד שאלות על הערכות השווי.",
+   "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מהבדיקה הרגולטורית ומשינויים במדיניות העסקה; לשאר המניות בתיק ההשפעה עקיפה.",
+   "k": 2026122555,
+   "macro": "מדיניות הסחר והעבודה של ארה״ב נכנסת לשלב של התערבות ישירה בהחלטות תעסוקה של חברות גדולות.",
    "src": "Yahoo Finance",
-   "sum": "מניית אנתרופיק הגיעה לשיא חדש ונסחרה ב-157.05 דולר (+2.71%) ביום המסחר האחרון. בכך נבחנת הערכת השווי של החברה בתחום ה-AI.",
+   "sum": "הנשיא טראמפ מבקש לצמצם העברת משרות צווארון לבן לחו״ל, והחברות קרוגר ומיקרוסופט עומדות תחת בדיקה. מניית מיקרוסופט נסחרה ב-466.63 דולר, בעלייה של 1.40%.",
    "t": [
-    "AMZN",
-    "GOOG",
-    "DXYZ"
+    "MSFT"
    ],
-   "title": "מניית אנתרופיק מגיעה לשיא חדש, והשווי של כ-2 טריליון דולר במרכז תשומת הלב",
-   "tone": "acc",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?.tsrc=rss",
+   "title": "טראמפ מבקש לצמצם העברת משרות צווארון לבן לחו״ל, ומעמיד את מיקרוסופט תחת בדיקה",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/economy/policy/articles/trump-moves-curb-white-collar-044240702.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "25.12.2026",
    "eff": {
-    "TSM": "+",
-    "DXYZ": "±"
-   },
-   "impact": "טי-אס-אם-סי (TSM) נהנית מביקוש של משקיעים מוסדיים; DXYZ חשוף לאנתרופיק בעקיפין.",
-   "k": 2026122553,
-   "macro": "הון מוסדי מסיט חלק מההשקעה מחברות AI פרטיות לחברות שבבים ציבוריות בעלות תזרים מבוסס.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הדיווח, מנהלת ARK קתי ווד הגדילה את החשיפה למניית טי-אס-אם-סי, שנסחרת ב-348.11 דולר, והקטינה את האחזקה באנתרופיק.",
-   "t": [
-    "TSM",
-    "DXYZ"
-   ],
-   "title": "קתי ווד מגדילה את אחזקותיה במניית טי-אס-אם-סי ומקטינה את האחזקה באנתרופיק",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-loads-tsmc-stock-221006381.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "25.12.2026",
-   "eff": {
-    "CRWV": "+",
+    "NVDA": "+",
+    "CRWV": "±",
     "NBIS": "±"
    },
-   "impact": "קורוויב (CRWV) נהנית מהשקעה מחודשת; נביוס (NBIS) נחשבת מתחרה בתחום הניאוקלאוד.",
-   "k": 2026122554,
-   "macro": "חברות ענן ייעודיות ל-AI ממשיכות למשוך עניין, אך הדיווחים על מימון מרכזי הנתונים מעוררים זהירות.",
+   "impact": "אנבידיה (NVDA) היא המושפעת הישירה; קורוויב (CRWV) ונביוס (NBIS) רלוונטיות כשחקניות ענן שמשכירות תשתית AI.",
+   "k": 2026122557,
+   "macro": "מודל השכרת תשתית AI מתפתח כחלופה לרכישה ישירה של שבבים בשוק הענן.",
    "src": "Yahoo Finance",
-   "sum": "מייסד Altimeter בראד גרסטנר חזר לרכוש את מניית קורוויב, שנסחרה ב-57.05 דולר (+2.35%) ביום המסחר האחרון.",
+   "sum": "מנכ״ל אנבידיה ג׳נסן הואנג אמר שתוכנית השכרת השבבים של החברה תהיה לטובת בעלי המניות. המניה נסחרה ב-141.83 דולר.",
    "t": [
+    "NVDA",
     "CRWV",
     "NBIS"
    ],
-   "title": "בראד גרסטנר קונה שוב את מניית קורוויב וקורא לה ״זולה מכדי להתעלם״",
+   "title": "ג׳נסן הואנג אמר שתוכנית השכרת השבבים של אנבידיה תהיה \"fantastic\" לבעלי המניות",
    "tone": "pos",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/brad-gerstner-buys-coreweave-stock-172712456.html?.tsrc=rss",
+   "url": "https://www.fool.com/investing/2026/12/24/jensen-huang-just-said-nvidia-s-chip-rental-plan-will-turn-out-fantastic-for-shareholders-here-s-where-i-stand-on-the-stock/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "25.12.2026",
    "eff": {
-    "MU": "-",
-    "AAPL": "+",
-    "SNDK": "±",
+    "SNDK": "-",
+    "MU": "±",
     "SKHY": "±"
    },
-   "impact": "אפל (AAPL) עשויה ליהנות משולי רווח גבוהים יותר; מיקרון (MU) ובעלי מניות זיכרון אחרים נחשפים לירידת מחירים.",
-   "k": 2026122556,
-   "macro": "מחזור הזיכרון מושפע מהיצע וביקוש, והשפעתו על רווחי חברות הזיכרון והמכשירים ממשיכה להיות מרכזית.",
+   "impact": "סנדיסק (SNDK) חשופה ישירות לסיכון הנאנד; מיקרון (MU) ואס-קיי הייניקס (SKHY) מושפעות מהתחרות ומהביקוש בשוק הזיכרון.",
+   "k": 2026122558,
+   "macro": "שוק הזיכרון מושפע מהמתיחות הגיאופוליטית ומשינויים במדיניות היצוא של ארה״ב.",
    "src": "Yahoo Finance",
-   "sum": "ג׳ים קריימר אמר כי ירידה במחירי זיכרון DRAM תועיל לאפל, בעוד שמניית מיקרון נסחרת ב-760.19 דולר (-1.41%).",
+   "sum": "ניתוח מציין כי שבבי NAND עשויים להיות החשופים ביותר להגבלות השבבים מסין. מניית סנדיסק נסחרה ב-87.46 דולר, בעלייה קלה.",
    "t": [
-    "MU",
-    "AAPL",
     "SNDK",
+    "MU",
     "SKHY"
    ],
-   "title": "ג׳ים קריימר: מחירי DRAM נמוכים ״יעזרו ממש״ לאפל, בעלי מניות מיקרון מקווים לדבר ההפוך",
+   "title": "בין יצרניות הזיכרון, ״ייתכן שניתן הנאנד הוא הנחשף ביותר״ להגבלות השבבים מסין",
    "tone": "warn",
-   "url": "https://www.tikr.com/blog/jim-cramer-lower-dram-prices-would-really-help-apple-micron-owners-are-rooting-for-the-opposite?ref=yahoofinance&tlnk=yf-261224-gc65ppcg&.tsrc=rss",
+   "url": "https://www.tikr.com/blog/among-memory-makers-nand-might-be-the-most-at-risk-from-china-chip-curbs-sandisk-has-nowhere-to-hide?ref=yahoofinance&tlnk=yf-261224-jjqgj4wr&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "25.12.2026",
+   "eff": {
+    "AVGO": "+",
+    "NVDA": "-",
+    "TSM": "±"
+   },
+   "impact": "ברודקום (AVGO) נהנית מהמיקוד המחודש בתחום שבבי ה-AI; אנבידיה (NVDA) עשויה לספוג לחץ מיציאת המשקיע.",
+   "k": 2026122559,
+   "macro": "זרימות הון בין מניות שבבים משקפות שינוי בתפיסת המשקיעים לגבי מנהיגות שוק ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "המשקיע מייקל בורי רכש מניית ברודקום ויצא מאנבידיה, לפי דיווחים. מניית ברודקום נסחרה ב-398.38 דולר, בירידה קלה של 0.32%.",
+   "t": [
+    "AVGO",
+    "NVDA",
+    "TSM"
+   ],
+   "title": "מייקל בורי קנה מניית ברודקום ויצא מאנבידיה",
+   "tone": "acc",
+   "url": "https://www.fool.com/investing/2026/12/25/michael-burry-just-bought-broadcom-stock-and-got-out-of-nvidia-here-s-what-i-think-about-broadcom/?.tsrc=rss",
    "auto": true
   }
  ]

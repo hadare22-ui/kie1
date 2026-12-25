@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "25.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) היא המושפעת הישירה; קורוויב (CRWV) ונביוס (NBIS) רלוונטיות כשחקניות ענן שמשכירות תשתית AI.",
+ "k": 2026122557,
+ "macro": "מודל השכרת תשתית AI מתפתח כחלופה לרכישה ישירה של שבבים בשוק הענן.",
+ "src": "Yahoo Finance",
+ "sum": "מנכ״ל אנבידיה ג׳נסן הואנג אמר שתוכנית השכרת השבבים של החברה תהיה לטובת בעלי המניות. המניה נסחרה ב-141.83 דולר.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "ג׳נסן הואנג אמר שתוכנית השכרת השבבים של אנבידיה תהיה \"fantastic\" לבעלי המניות",
+ "tone": "pos",
+ "url": "https://www.fool.com/investing/2026/12/24/jensen-huang-just-said-nvidia-s-chip-rental-plan-will-turn-out-fantastic-for-shareholders-here-s-where-i-stand-on-the-stock/?.tsrc=rss",
+ "auto": true
+}

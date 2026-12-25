@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T21:33:34+00:00",
+ "generated": "2026-12-25T06:41:19+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -88246,15 +88246,6 @@
      "sh": 150455,
      "v": 11381804,
      "plan": true
-    },
-    {
-     "d": "2025-12-24",
-     "who": "Brian M Venturo",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 281250,
-     "v": 22319643,
-     "plan": true
     }
    ]
   },
@@ -89926,12 +89917,12 @@
   "QCOM": {
    "days": 90,
    "buy": 0,
-   "sell": 8334246,
-   "net": -8334246,
+   "sell": 6334246,
+   "net": -6334246,
    "nb": 0,
-   "ns": 7,
-   "n": 36,
-   "plan": 0.999,
+   "ns": 6,
+   "n": 35,
+   "plan": 0.998,
    "people": [
     {
      "who": "Alexander H Rogers",
@@ -89939,13 +89930,6 @@
      "buy": 0,
      "sell": 2572505,
      "n": 3
-    },
-    {
-     "who": "Cristiano R Amon",
-     "role": "מנכ״ל",
-     "buy": 0,
-     "sell": 2000000,
-     "n": 1
     },
     {
      "who": "Ann C Chaplin",
@@ -90125,18 +90109,6 @@
      "v": 18282,
      "px": 186.55,
      "after": 0,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-25",
-     "who": "Cristiano R Amon",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 10000,
-     "v": 2000000,
-     "px": 200.0,
-     "after": 177568,
      "plan": true,
      "n": 1
     }
@@ -99320,15 +99292,6 @@
      "sh": 35000,
      "v": 6821150,
      "plan": true
-    },
-    {
-     "d": "2025-12-24",
-     "who": "Mark Hura",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 15000,
-     "v": 2953314,
-     "plan": false
     }
    ]
   },

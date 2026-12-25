@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "25.12.2026",
+ "eff": {
+  "AVGO": "+",
+  "NVDA": "-",
+  "TSM": "±"
+ },
+ "impact": "ברודקום (AVGO) נהנית מהמיקוד המחודש בתחום שבבי ה-AI; אנבידיה (NVDA) עשויה לספוג לחץ מיציאת המשקיע.",
+ "k": 2026122559,
+ "macro": "זרימות הון בין מניות שבבים משקפות שינוי בתפיסת המשקיעים לגבי מנהיגות שוק ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "המשקיע מייקל בורי רכש מניית ברודקום ויצא מאנבידיה, לפי דיווחים. מניית ברודקום נסחרה ב-398.38 דולר, בירידה קלה של 0.32%.",
+ "t": [
+  "AVGO",
+  "NVDA",
+  "TSM"
+ ],
+ "title": "מייקל בורי קנה מניית ברודקום ויצא מאנבידיה",
+ "tone": "acc",
+ "url": "https://www.fool.com/investing/2026/12/25/michael-burry-just-bought-broadcom-stock-and-got-out-of-nvidia-here-s-what-i-think-about-broadcom/?.tsrc=rss",
+ "auto": true
+}

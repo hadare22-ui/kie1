@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "25.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "MU": "±",
+  "SKHY": "±"
+ },
+ "impact": "סנדיסק (SNDK) חשופה ישירות לסיכון הנאנד; מיקרון (MU) ואס-קיי הייניקס (SKHY) מושפעות מהתחרות ומהביקוש בשוק הזיכרון.",
+ "k": 2026122558,
+ "macro": "שוק הזיכרון מושפע מהמתיחות הגיאופוליטית ומשינויים במדיניות היצוא של ארה״ב.",
+ "src": "Yahoo Finance",
+ "sum": "ניתוח מציין כי שבבי NAND עשויים להיות החשופים ביותר להגבלות השבבים מסין. מניית סנדיסק נסחרה ב-87.46 דולר, בעלייה קלה.",
+ "t": [
+  "SNDK",
+  "MU",
+  "SKHY"
+ ],
+ "title": "בין יצרניות הזיכרון, ״ייתכן שניתן הנאנד הוא הנחשף ביותר״ להגבלות השבבים מסין",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/among-memory-makers-nand-might-be-the-most-at-risk-from-china-chip-curbs-sandisk-has-nowhere-to-hide?ref=yahoofinance&tlnk=yf-261224-jjqgj4wr&.tsrc=rss",
+ "auto": true
+}
