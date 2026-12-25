@@ -4865,3 +4865,24 @@ class InvestorDetailTest(unittest.TestCase):
         self.assertNotIn("about", d["BBB"])  # מספר בתיאור — נדחה, ננסה שוב
         q = d["AAA"]["q"]["2026-09-30"]
         self.assertTrue(q[0] <= q[2] <= q[1])
+
+
+class Rejects2512Test(unittest.TestCase):
+    def test_teaser_title_via_aggregator_dropped(self):
+        cn = load_module("collect_news")
+        link = "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/?.tsrc=rss"
+        self.assertFalse(cn.relevant("Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.", link, "Yahoo Finance"))
+        self.assertTrue(cn.is_opinion("Fed holds rates steady", link, "Yahoo Finance"))
+        for t in ("This stock market rally has legs, strategists say", "Nvidia stock jumps after earnings", "Fed cuts rates; stocks rally"):
+            self.assertTrue(cn.relevant(t, "https://www.cnbc.com/2026/12/24/x.html", "CNBC"), t)
+
+    def test_regulation_omission_is_not_an_error(self):
+        r = load_module("collect_regulation")
+        self.assertTrue(r.omission_only("המקור קובע שתקופת המעבר מסתיימת ב-1 בדצמבר 2028. התקציר משמיט את זה"))
+        self.assertFalse(r.omission_only("התאריך שגוי: המקור אומר 26.02 ולא 26.03"))
+        self.assertFalse(r.omission_only("התקציר משמיט את התנאי ולכן מטעה"))
+        log = {"errors": []}
+        pairs = [(0, {"text": "src", "kind": "Rule", "dates": []}, {"title_he": "", "what": "", "status": "", "dates": "", "impact": {}})]
+        ans = '[{"i": 0, "error": true, "problem": "התקציר משמיט את תקופת המעבר"}]'
+        with mock.patch.object(r, "ask", return_value={"content": [{"type": "text", "text": ans}]}):
+            self.assertEqual(r.verify_reg(pairs, "m", "k", log), {})

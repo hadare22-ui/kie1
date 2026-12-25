@@ -169,7 +169,10 @@ OPINION = re.compile(r"^prediction:|\bmy (prediction|honest take)\b|\bi'?d (buy|
                      r"^this [\w -]{0,25}stocks? (is|are|could|has|have|will|just)\b|^\d+ [\w &-]{0,30}stocks (with|to|that could|for)\b|"
                      # טור אישי ("I'll remember the man", "Here's Why I'm Not Worried") ועצות לקראת קריסה
                      r"^if an? (stock[- ]market )?(crash|correction|recession)\b|"
-                     r"^(the )?most[\w -]{0,20} stocks\b", re.I)
+                     r"^(the )?most[\w -]{0,20} stocks\b|"
+                     # כותרת-פיתיון שמסתירה את המניה (25.12: "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way") — אין בה ידיעה
+                     r"^not [\w .&'-]{1,30}[.,]\s*not\b|\bthis (?:[\w-]+ ){0,3}stocks? (?:gets?|is|are|could|has|have|will|just|might|may|pays?|keeps?)\b|"
+                     r"\b(?:\d+|one|two|three|four|five) (?:[\w-]+ ){0,3}stocks? (?:to|that|for|with|i)\b", re.I)
 # 03.12.2026: "Why is Future stock sliding today?" — תנועה של מניה מחוץ לתיק, בלי תוכן; נכנסת רק אם היא על חברה בתיק
 MOVER = re.compile(r"^why (is|are|did|does) [\w .&'-]{1,40} (stock|shares)\b", re.I)
 SERVICE = re.compile(r"earnings calendar|is the (stock )?market open|trading hours|earnings call (is live|highlights|summary|transcript)|"
@@ -198,7 +201,8 @@ OP_TOPIC = re.compile(r"\b(fed|stocks?|markets?|rates?|inflation|econom\w*|tarif
 
 def is_opinion(title, link="", src=None):
     """טור דעה ממקור מכובד (סימון בכותרת או /opinion/ בכתובת), או כל פריט מאתר דעה/המלצות (OPINION_SRC). src=None — בלי בדיקת מקור."""
-    if src and any(_sub(a, src.lower()) for a in OPINION_SRC):
+    host = paywall.host_of(link) if link and is_direct(link) else ""
+    if (src and any(_sub(a, src.lower()) for a in OPINION_SRC)) or (host and any(a.replace(" ", "") in host.replace("-", "") for a in OPINION_SRC if "." in a)):  # גם דרך מאגד (יאהו → fool.com, 25.12)
         return bool(OP_TOPIC.search(title))
     if not (OPINION_MARK.search(title) or OPINION_URL.search(link or "")):
         return False

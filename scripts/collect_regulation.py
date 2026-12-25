@@ -449,9 +449,19 @@ def verify_reg(pairs, model, key, log):
         except (TypeError, ValueError):
             continue
         err = (o or {}).get("error")
-        if k in ids and (err is True or str(err).lower() == "true") and str((o or {}).get("problem") or "").strip():
-            bad[k] = str(o["problem"]).strip()[:160]
+        prob = str((o or {}).get("problem") or "").strip()
+        if k in ids and (err is True or str(err).lower() == "true") and prob and not omission_only(prob):
+            bad[k] = prob[:160]
     return bad
+
+
+OMIT_RX = re.compile(r"משמיט|השמיט|לא מציין|אינו מציין|אינה מציינת|לא מזכיר|אינו מזכיר|אינה מזכירה|חסר(?:ה|ים|ות)? |לא כולל|אינו כולל|\bomit|\bmissing\b|does not mention")
+WRONG_RX = re.compile(r"שגוי|הפוך|הפוכה|סותר|סותרת|לא נכון|לא נכונה|מטעה|מוטעה|בטעות|במקום|\bwrong\b|incorrect|contradict|mislead")
+
+
+def omission_only(problem):
+    """25.12: הבודק השני פסל על "התקציר משמיט את..." למרות שההנחיה אוסרת — פרט שחסר אינו טעות עובדתית. נפסל רק אם נטען גם שמשהו שגוי."""
+    return bool(OMIT_RX.search(problem)) and not WRONG_RX.search(problem)
 
 
 def MODEL():
@@ -500,7 +510,8 @@ def explain(markets, prev, today, log, key):
     for lst in markets.values():
         for it in lst:
             p = prev.get(it["id"])
-            if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped"):
+            redo = p and p.get("state") == "rejected" and str(p.get("reason") or "").startswith("בדיקה שנייה: ") and omission_only(p["reason"])
+            if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped") and not redo:
                 it["state"], it["xv"] = p["state"], XV
                 for f in ("title_he", "what", "status", "dates", "level", "reason"):
                     if p.get(f) is not None:
