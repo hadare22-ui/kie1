@@ -307,6 +307,14 @@ def repair(o, port, sources_text):
     return o if not check(o, port, sources_text) else None
 
 
+NOT_PORT_OK = {"אין השפעה על אף מניה", "ניתוח חסר או קצר מדי"}
+
+
+def not_portfolio(errs):
+    """הבעיה היחידה היא שהידיעה לא משפיעה על מניה בתיק (וממילא הניתוח קצר) — זו לא פסילה אלא ידיעה שלא שייכת לניתוח."""
+    return "אין השפעה על אף מניה" in errs and set(errs) <= NOT_PORT_OK
+
+
 def analyze(c, body, basis, port, prices, key, model, log):
     it = c["item"]
     pf = {t: {"he": v["he"], **({"mentioned": True} if t in c["tickers"] else {})} for t, v in port.items()}
@@ -330,7 +338,7 @@ def analyze(c, body, basis, port, prices, key, model, log):
             errs = check(o, port, sources_text)
         if not errs:
             return o
-        if errs == ["אין השפעה על אף מניה"] and attempt:  # 22.12: ידיעה שלא נוגעת לתיק (Askul היפנית) — מדלגים, לא פסילה
+        if attempt and not_portfolio(errs):  # 22.12: ידיעה שלא נוגעת לתיק (Askul היפנית) — מדלגים, לא פסילה; 25.12: גם כשהניתוח קצר בגלל זה (נאדלה על סייבר)
             log["skipped"].append(f"not portfolio: {it.get('title', '')[:70]}")
             return None
         prompt += "\n\nהניתוח הקודם נפסל: " + "; ".join(errs[:5]) + ". כתוב מחדש לפי הכללים."
@@ -341,9 +349,17 @@ def analyze(c, body, basis, port, prices, key, model, log):
         return fixed
     import salvage
     try:
-        res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}, key)
-        log["usage"].append(dict(res.get("usage", {}), model=salvage.FALLBACK_MODEL))
-        o = normalize(parse_json("".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text")))
+        o = None
+        for k in range(2):  # 25.12: המודל החזק החזיר טקסט בלי JSON — ניסיון נוסף אחד עם דרישה מפורשת
+            p2 = prompt if not k else prompt + "\n\nהחזר אובייקט JSON אחד בלבד, בלי שום טקסט לפניו או אחריו."
+            res = ask({"model": salvage.FALLBACK_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": p2}]}, key)
+            log["usage"].append(dict(res.get("usage", {}), model=salvage.FALLBACK_MODEL))
+            try:
+                o = normalize(parse_json("".join(x.get("text", "") for x in res.get("content", []) if x.get("type") == "text")))
+                break
+            except Exception:  # noqa: BLE001
+                if k:
+                    raise
         errs = check(o, port, sources_text) if isinstance(o, dict) else ["JSON"]
         if errs:
             o = repair(o, port, sources_text)
