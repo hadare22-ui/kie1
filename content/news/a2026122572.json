@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "25.12.2026",
+ "eff": {
+  "NVDA": "±"
+ },
+ "impact": "אנבידיה (NVDA) נמצאת במרכז העניין, כשהשאלות סביב רכישות השבבים והמיסוי עשויות להשפיע על תדמיתה ועל ההתפתחויות הרגולטוריות סביבה.",
+ "k": 2026122572,
+ "macro": "הדיון על זרימת שבבי הבינה המלאכותית בין מדינות ומערכות המס ממשיך להתעצם ככל שהממשל האמריקאי מחמיר בקרות ייצוא.",
+ "src": "Yahoo Finance",
+ "sum": "סינגפור החליטה להטיל מס על חברת Megaspeed, שרכשה שבבי אנבידיה בשווי 4.8 מיליארד דולר. סנטור אמריקאי דורש מאנבידיה תשובות בנוגע לעניין המס עד ינואר.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "סינגפור תטיל מס על Megaspeed שרכשה שבבי אנבידיה בשווי 4.8 מיליארד דולר",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/singapore-will-charge-megaspeed-which-bought-4-8-billion-of-nvidia-chips-a-senator-wants-nvidias-tax-answers-by-jan?ref=yahoofinance&tlnk=yf-261225-hjmxx3vh&.tsrc=rss",
+ "auto": true
+}
