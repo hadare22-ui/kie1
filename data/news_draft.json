@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-24T23:45+02:00",
+  "generated": "2026-12-25T08:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2691,
+    "input_tokens": 3468,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3585,
+    "output_tokens": 4763,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2997,
+    "input_tokens": 835,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3886,
+    "output_tokens": 553,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1508,
+    "input_tokens": 572,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1713,
+    "output_tokens": 157,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,30 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 947,
+    "input_tokens": 15896,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 840,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 18188,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3051,
+    "output_tokens": 2921,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -84,15 +68,18 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: מניית אנבידיה עולה לאחר דיווחים על תוכנית הוצאה של SpaceX בס",
+   "main item duplicate: טסלה מסרה את ה-Cybercab הראשון ללקוח פרטי"
+  ],
   "rejected": 0,
-  "items_collected": 213,
-  "items": 212,
+  "items_collected": 217,
+  "items": 215,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
    "POLI": 1,
-   "DSCT": 1,
+   "DSCT": 2,
    "MZTF": 1,
    "FIBI": 0,
    "HARL": 0,
@@ -108,157 +95,182 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 29,
+   "checked": 10,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 6,
-  "pruned": []
+  "main_items": 4,
+  "pruned": [
+   "a2026121514.json",
+   "a2026121491.json",
+   "a2026121512.json",
+   "a2026121509.json",
+   "a2026121502.json",
+   "a2026121471.json",
+   "a2026121453.json",
+   "a2026121472.json",
+   "a2026121455.json",
+   "a2026121522.json",
+   "a2026121501.json",
+   "a2026121504.json",
+   "a2026121457.json",
+   "a2026121525.json",
+   "a2026121461.json",
+   "a2026121493.json",
+   "a2026121474.json",
+   "a2026121494.json",
+   "a2026121510.json",
+   "a2026121498.json",
+   "a2026121486.json",
+   "a2026121470.json",
+   "a2026121458.json",
+   "a2026121513.json",
+   "a2026121476.json",
+   "a2026121515.json",
+   "a2026121489.json",
+   "a2026121478.json",
+   "a2026121467.json",
+   "a2026121480.json",
+   "a2026121518.json",
+   "a2026121451.json",
+   "a2026121462.json",
+   "a2026121507.json",
+   "a2026121469.json",
+   "a2026121492.json",
+   "a2026121487.json",
+   "a2026121473.json",
+   "a2026121490.json",
+   "a2026121459.json",
+   "a2026121481.json",
+   "a2026121484.json",
+   "a2026121479.json",
+   "a2026121465.json",
+   "a2026121523.json",
+   "a2026121511.json",
+   "a2026121450.json",
+   "a2026121521.json",
+   "a2026121506.json",
+   "a2026121503.json",
+   "a2026121496.json",
+   "a2026121468.json",
+   "a2026121452.json",
+   "a2026121517.json",
+   "a2026121477.json",
+   "a2026121475.json",
+   "a2026121460.json",
+   "a2026121488.json",
+   "a2026121524.json",
+   "a2026121466.json",
+   "a2026121482.json",
+   "a2026121508.json",
+   "a2026121497.json",
+   "a2026121464.json",
+   "a2026121463.json",
+   "a2026121519.json",
+   "a2026121456.json",
+   "a2026121485.json",
+   "a2026121516.json",
+   "a2026121505.json",
+   "a2026121500.json",
+   "a2026121499.json",
+   "a2026121483.json",
+   "a2026121495.json",
+   "a2026121454.json",
+   "a2026121520.json"
+  ]
  },
  "main": [
   {
-   "cat": "שבבים",
-   "d": "24.12.2026",
+   "cat": "AI",
+   "d": "25.12.2026",
    "eff": {
-    "NVDA": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "AMZN": "+",
+    "GOOG": "+",
+    "DXYZ": "+"
    },
-   "impact": "אנבידיה (NVDA) עצמה במוקד, וקורוויב (CRWV) ונביוס (NBIS) נחשבות למפסידות פוטנציאליות בשל תלותן בשרשרת הערך של אנבידיה.",
-   "k": 2026122481,
-   "macro": "הדירוג המופחת מעלה שאלות על יציבות הנהגת השוק בתחום שבבי הבינה המלאכותית, בזמן שההשקעות הענקיות בתשתיות ממשיכות.",
+   "impact": "אמזון (AMZN) ואלפבית (GOOG) מחזיקות בחלקים משמעותיים באנתרופיק ולכן נהנות מהעלייה; תיק DXYZ חשוף אליה בעקיפין.",
+   "k": 2026122552,
+   "macro": "ההתלהבות סביב חברות AI פרטיות ומגודלות ממשיכה למשוך הון לתחום, לצד שאלות על הערכות השווי.",
    "src": "Yahoo Finance",
-   "sum": "S&P הורידה את דירוג האשראי של אנבידיה בשלב אחד והזהירה מהורדה נוספת, על רקע חששות מההנהגה. מניית אנבידיה נסחרת היום בעלייה קלה של 0.72%.",
+   "sum": "מניית אנתרופיק הגיעה לשיא חדש ונסחרה ב-157.05 דולר (+2.71%) ביום המסחר האחרון. בכך נבחנת הערכת השווי של החברה בתחום ה-AI.",
    "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS"
+    "AMZN",
+    "GOOG",
+    "DXYZ"
    ],
-   "title": "הורדת הדירוג של S&P לאנבידיה מעמידה בספק את מעמדה כ״בנק המרכזי של הבינה המלאכותית״",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/sps-cut-dents-nvidias-role-as-ais-central-bank-coreweave-is-the-real-loser?ref=yahoofinance&tlnk=yf-261224-6g4pv8qv&.tsrc=rss",
+   "title": "מניית אנתרופיק מגיעה לשיא חדש, והשווי של כ-2 טריליון דולר במרכז תשומת הלב",
+   "tone": "acc",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "25.12.2026",
+   "eff": {
+    "TSM": "+",
+    "DXYZ": "±"
+   },
+   "impact": "טי-אס-אם-סי (TSM) נהנית מביקוש של משקיעים מוסדיים; DXYZ חשוף לאנתרופיק בעקיפין.",
+   "k": 2026122553,
+   "macro": "הון מוסדי מסיט חלק מההשקעה מחברות AI פרטיות לחברות שבבים ציבוריות בעלות תזרים מבוסס.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הדיווח, מנהלת ARK קתי ווד הגדילה את החשיפה למניית טי-אס-אם-סי, שנסחרת ב-348.11 דולר, והקטינה את האחזקה באנתרופיק.",
+   "t": [
+    "TSM",
+    "DXYZ"
+   ],
+   "title": "קתי ווד מגדילה את אחזקותיה במניית טי-אס-אם-סי ומקטינה את האחזקה באנתרופיק",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-loads-tsmc-stock-221006381.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "ענן",
-   "d": "24.12.2026",
+   "d": "25.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "±",
-    "NVDA": "+"
-   },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) מתחרות בשוק הניאוקלאוד, ואנבידיה (NVDA) נהנית מהזמנות הענק.",
-   "k": 2026122482,
-   "macro": "הביקוש לתשתיות מחשוב בינה מלאכותית ממשיך לגדול בקצב מהיר, אך תחרות הענקים מציבה שאלות על חלוקת הנתח בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווחים, אנבידיה צפויה לספק שבבים בהיקף של 250 מיליארד דולר לספייס-אקס, בזמן שקורוויב מחזיקה כיום בהספק של 1.7 GW. מניית קורוויב עלתה ב-2.35% ביום המסחר.",
-   "t": [
-    "CRWV",
-    "NBIS",
-    "NVDA"
-   ],
-   "title": "קורוויב: 1.7 GW היום, ודיווחים על שבבי אנבידיה בהיקף 250 מיליארד דולר בדרך",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/coreweave-has-a-spacex-problem-same-1-7-gw-today-250-billion-of-nvidia-chips-reportedly-coming?ref=yahoofinance&tlnk=yf-261224-xjgxv3jf&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "24.12.2026",
-   "eff": {
-    "TSM": "+",
-    "NVDA": "±",
-    "AMD": "±",
-    "AVGO": "±"
-   },
-   "impact": "טי-אס-אם-סי (TSM) נמצאת במרכז שרשרת הייצור של שבבי הבינה המלאכותית, ומשפיעה על אנבידיה (NVDA), AMD ו-ברודקום (AVGO).",
-   "k": 2026122483,
-   "macro": "רכישות פנים מצביעות על אמון בהנהלה, בזמן שהמניות המובילות בענף עדיין רחוקות משיאיהן.",
-   "src": "Yahoo Finance",
-   "sum": "מניית טי-אס-אם-סי נסחרת כ-28% מתחת לשיאה, וסגנית נשיא לצד בת זוגו של מנהל בכיר רכשו מניות בשווי כולל של 171 אלף דולר. המניה נסחרת היום ב-0.50%-.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "AMD",
-    "AVGO"
-   ],
-   "title": "טייוואן סמיקונדקטור (TSMC) נמצאת 28% מתחת לשיאה; סגנית נשיא ובת זוגו של מנהל בכיר רכשו מניות בשווי 171 אלף דולר",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/tsmc-is-28-below-its-high-a-vice-president-and-another-executives-spouse-just-bought-171000-of-stock?ref=yahoofinance&tlnk=yf-261224-jq5ffqf6&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "24.12.2026",
-   "eff": {
-    "ANT": "+",
-    "AMZN": "+",
-    "DXYZ": "+"
-   },
-   "impact": "אנתרופיק (ANT) עצמה במוקד, ואמזון (AMZN) ו-DXYZ מושפעות מהחשיפה שלהן לחברה.",
-   "k": 2026122484,
-   "macro": "שוק ההשקעות בחברות בינה מלאכותית ממשיך להתרחב, אך השווי הגבוה מעלה שאלות על רמת התמחור.",
-   "src": "Investing.com",
-   "sum": "מניית אנתרופיק, שנסחרת בבורסה לאחר תקופה ללא סימול, זינקה לשווי של מעל שני טריליון דולר. המניה עלתה ב-2.71% ביום המסחר.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "DXYZ"
-   ],
-   "title": "מניית אנתרופיק זינקה מעל לשני טריליון דולר",
-   "tone": "acc",
-   "url": "https://www.investing.com/news/stock-market-news/anthropic-stock-soars-past-2-trillion-as-its-ai-agents-put-each-other-to-work-5103968",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "24.12.2026",
-   "eff": {
-    "ORCL": "±",
-    "NOW": "±"
-   },
-   "impact": "אורקל (ORCL) עצמה מושפעת מהשינוי הארגוני, בזמן שמניות תוכנה כמו ServiceNow (NOW) נסחרות בעלייה.",
-   "k": 2026122485,
-   "macro": "קיצוצים רחבים בענף הטכנולוגיה משקפים לחץ עלויות ומעבר של חברות לבינה מלאכותית ולמיקוד בליבת העסק.",
-   "src": "Yahoo Finance",
-   "sum": "אורקל מתכננת לפטר כשליש מעובדיה, לאחר שכבר קיצצה כ-21 אלף עובדים. מניית אורקל עלתה ב-1.88% ביום המסחר.",
-   "t": [
-    "ORCL",
-    "NOW"
-   ],
-   "title": "קיצוץ דרמטי באורקל: החברה שוקלת לפטר כשליש מעובדיה",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-smashes-record-wall-173710653.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "24.12.2026",
-   "eff": {
-    "AMD": "±",
-    "NVDA": "-",
-    "AVGO": "±",
+    "CRWV": "+",
     "NBIS": "±"
    },
-   "impact": "AMD ואנבידיה (NVDA) נמצאות בתחרות ישירה, וברודקום (AVGO) ונביוס (NBIS) מושפעות מהשוק הרחב של מערכות ה-AI.",
-   "k": 2026122486,
-   "macro": "התחרות בשוק שבבי הבינה המלאכותית מתעצמת, ויריבים מנסים לבסס נתח שוק מול הדומיננטיות של אנבידיה.",
-   "src": "Investing.com",
-   "sum": "AMD מרחיבה את מערכת Helios שלה במטרה לתקוף את מעמדה הדומיננטי של אנבידיה בשוק הבינה המלאכותית. מניית AMD נסחרת היום ב-1.34%- ומניית אנבידיה ב-0.72%+.",
+   "impact": "קורוויב (CRWV) נהנית מהשקעה מחודשת; נביוס (NBIS) נחשבת מתחרה בתחום הניאוקלאוד.",
+   "k": 2026122554,
+   "macro": "חברות ענן ייעודיות ל-AI ממשיכות למשוך עניין, אך הדיווחים על מימון מרכזי הנתונים מעוררים זהירות.",
+   "src": "Yahoo Finance",
+   "sum": "מייסד Altimeter בראד גרסטנר חזר לרכוש את מניית קורוויב, שנסחרה ב-57.05 דולר (+2.35%) ביום המסחר האחרון.",
    "t": [
-    "AMD",
-    "NVDA",
-    "AVGO",
+    "CRWV",
     "NBIS"
    ],
-   "title": "הרחבת מערכת Helios של AMD בוחנת את יכולתה לאתגר את השליטה של אנבידיה בבינה מלאכותית",
-   "tone": "acc",
-   "url": "https://www.investing.com/analysis/amds-helios-expansion-tests-its-ability-to-challenge-nvidias-ai-dominance-200694237",
+   "title": "בראד גרסטנר קונה שוב את מניית קורוויב וקורא לה ״זולה מכדי להתעלם״",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/brad-gerstner-buys-coreweave-stock-172712456.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "25.12.2026",
+   "eff": {
+    "MU": "-",
+    "AAPL": "+",
+    "SNDK": "±",
+    "SKHY": "±"
+   },
+   "impact": "אפל (AAPL) עשויה ליהנות משולי רווח גבוהים יותר; מיקרון (MU) ובעלי מניות זיכרון אחרים נחשפים לירידת מחירים.",
+   "k": 2026122556,
+   "macro": "מחזור הזיכרון מושפע מהיצע וביקוש, והשפעתו על רווחי חברות הזיכרון והמכשירים ממשיכה להיות מרכזית.",
+   "src": "Yahoo Finance",
+   "sum": "ג׳ים קריימר אמר כי ירידה במחירי זיכרון DRAM תועיל לאפל, בעוד שמניית מיקרון נסחרת ב-760.19 דולר (-1.41%).",
+   "t": [
+    "MU",
+    "AAPL",
+    "SNDK",
+    "SKHY"
+   ],
+   "title": "ג׳ים קריימר: מחירי DRAM נמוכים ״יעזרו ממש״ לאפל, בעלי מניות מיקרון מקווים לדבר ההפוך",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/jim-cramer-lower-dram-prices-would-really-help-apple-micron-owners-are-rooting-for-the-opposite?ref=yahoofinance&tlnk=yf-261224-gc65ppcg&.tsrc=rss",
    "auto": true
   }
  ]

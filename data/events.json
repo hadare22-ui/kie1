@@ -49,16 +49,67 @@
    "targets": [
     "usco:NVDA"
    ]
+  },
+  "https://www.ice.co.il/finance/news/article/1142601": {
+   "day": "25.12.2026",
+   "title": "גל התייקרויות צפוי ב-2027: המזון, הטיסות ושכר הדירה",
+   "targets": [
+    "il:geo"
+   ]
+  },
+  "https://en.globes.co.il/en/article-1001568881#utm_source=RSS": {
+   "day": "24.12.2026",
+   "title": "דנה אזריאלי מבהירה, לדעתה, את האיסור על המרפסת של בנימין נתניהו לאחר עימות עם Rapyd",
+   "targets": [
+    "ilco:AZRG"
+   ]
+  },
+  "https://www.ynet.co.il/economy/article/rjuhnuq11mg": {
+   "day": "24.12.2026",
+   "title": "דנה עזריאלי על הסירוב לאפשר לנתניהו לנאום: \"אחריות להוריד את גובה הלהבות\"",
+   "targets": [
+    "ilco:AZRG"
+   ]
+  },
+  "https://www.ice.co.il/finance/news/article/1142755": {
+   "day": "24.12.2026",
+   "title": "בנק הפועלים בתוכנית התייעלות דרמטית: מאות עובדים ילכו הביתה",
+   "targets": [
+    "ilco:POLI"
+   ]
+  },
+  "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/?.tsrc=rss": {
+   "day": "25.12.2026",
+   "title": "מניות בורסת המניות היום, 24.12: אנבידיה מטפסת לאחר דיווח על תוכנית רכש שבבי בינה מלאכותית של SpaceX ",
+   "targets": [
+    "usco:NVDA"
+   ]
   }
  },
  "sections": {
-  "il:geo": "2026-12-24T00:08+02:00",
+  "il:geo": "2026-12-25T08:24+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
   "usco:MU": "2026-12-24T00:08+02:00",
   "ilco:ESLT": "2026-12-24T08:27+02:00",
-  "usco:NVDA": "2026-12-24T15:29+02:00"
+  "usco:NVDA": "2026-12-25T08:24+02:00",
+  "ilco:AZRG": "2026-12-25T08:24+02:00",
+  "ilco:POLI": "2026-12-25T08:24+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-25T08:24+02:00",
+   "updated": [
+    "ישראל/geo: הוסף את הממשלה החדשה ואת מצב הביטחון והסכם הסיוע המעודכנים, והוסף תחזית האינפלציה של דיסקונט לשנה הקרובה.",
+    "AZRG: 2 שורות בציר + פסקה",
+    "POLI: 1 שורות בציר + פסקה",
+    "NVDA: 1 שורות בציר"
+   ],
+   "review": [
+    "NVDA: מניית אנבידיה עלתה ב-0.72% ל-141.83 דולר, בעקבות דיווח לא מאומת של New York Times על רכישות שבבי AI בהיקף של כ-250 מיליא"
+   ],
+   "events": 5,
+   "calls_left": 4
+  },
   {
    "at": "2026-12-24T20:25+02:00",
    "errors": [

@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "25.12.2026",
+ "eff": {
+  "AMZN": "+",
+  "GOOG": "+",
+  "DXYZ": "+"
+ },
+ "impact": "אמזון (AMZN) ואלפבית (GOOG) מחזיקות בחלקים משמעותיים באנתרופיק ולכן נהנות מהעלייה; תיק DXYZ חשוף אליה בעקיפין.",
+ "k": 2026122552,
+ "macro": "ההתלהבות סביב חברות AI פרטיות ומגודלות ממשיכה למשוך הון לתחום, לצד שאלות על הערכות השווי.",
+ "src": "Yahoo Finance",
+ "sum": "מניית אנתרופיק הגיעה לשיא חדש ונסחרה ב-157.05 דולר (+2.71%) ביום המסחר האחרון. בכך נבחנת הערכת השווי של החברה בתחום ה-AI.",
+ "t": [
+  "AMZN",
+  "GOOG",
+  "DXYZ"
+ ],
+ "title": "מניית אנתרופיק מגיעה לשיא חדש, והשווי של כ-2 טריליון דולר במרכז תשומת הלב",
+ "tone": "acc",
+ "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?.tsrc=rss",
+ "auto": true
+}

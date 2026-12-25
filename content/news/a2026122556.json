@@ -1,0 +1,25 @@
+{
+ "cat": "זיכרון",
+ "d": "25.12.2026",
+ "eff": {
+  "MU": "-",
+  "AAPL": "+",
+  "SNDK": "±",
+  "SKHY": "±"
+ },
+ "impact": "אפל (AAPL) עשויה ליהנות משולי רווח גבוהים יותר; מיקרון (MU) ובעלי מניות זיכרון אחרים נחשפים לירידת מחירים.",
+ "k": 2026122556,
+ "macro": "מחזור הזיכרון מושפע מהיצע וביקוש, והשפעתו על רווחי חברות הזיכרון והמכשירים ממשיכה להיות מרכזית.",
+ "src": "Yahoo Finance",
+ "sum": "ג׳ים קריימר אמר כי ירידה במחירי זיכרון DRAM תועיל לאפל, בעוד שמניית מיקרון נסחרת ב-760.19 דולר (-1.41%).",
+ "t": [
+  "MU",
+  "AAPL",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "ג׳ים קריימר: מחירי DRAM נמוכים ״יעזרו ממש״ לאפל, בעלי מניות מיקרון מקווים לדבר ההפוך",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/jim-cramer-lower-dram-prices-would-really-help-apple-micron-owners-are-rooting-for-the-opposite?ref=yahoofinance&tlnk=yf-261224-gc65ppcg&.tsrc=rss",
+ "auto": true
+}
