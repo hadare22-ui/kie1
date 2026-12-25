@@ -84,6 +84,13 @@
    "targets": [
     "usco:NVDA"
    ]
+  },
+  "https://www.tikr.com/blog/ondas-soars-10-as-drone-stocks-rally-and-it-confirms-up-to-500-million-army-contract?ref=yahoofinance&tlnk=yf-261224-9gcp2wj9&.tsrc=rss": {
+   "day": "24.12.2026",
+   "title": "אונדס זינקה ב-10% בעקבות עלייה במניות הרחפנים ואישור חוזה צבאי של עד 500 מיליון דולר",
+   "targets": [
+    "usco:ONDS"
+   ]
   }
  },
  "sections": {
@@ -93,9 +100,21 @@
   "ilco:ESLT": "2026-12-24T08:27+02:00",
   "usco:NVDA": "2026-12-25T08:24+02:00",
   "ilco:AZRG": "2026-12-25T08:24+02:00",
-  "ilco:POLI": "2026-12-25T08:24+02:00"
+  "ilco:POLI": "2026-12-25T08:24+02:00",
+  "usco:ONDS": "2026-12-25T09:20+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-25T09:20+02:00",
+   "review": [
+    "ONDS: אונדס אישרה רשמית חוזה עם צבא ארה\"ב בהיקף של עד 500 מיליון דולר, והמניה זינקה ב-10% במסחר."
+   ],
+   "updated": [
+    "ONDS: 1 שורות בציר"
+   ],
+   "events": 1,
+   "calls_left": 7
+  },
   {
    "at": "2026-12-25T08:24+02:00",
    "updated": [
