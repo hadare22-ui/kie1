@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "26.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "VRT": "-"
+ },
+ "impact": "אנבידיה ו-ורטיב, שתלויות בהמשך ההוצאות של ספקי הענן הגדולים.",
+ "k": 2026122651,
+ "macro": "הקשר להשקעות ענק בתשתיות AI ולשאלה אם ספקי הענן ימשיכו להגדיל הוצאות.",
+ "src": "Yahoo Finance",
+ "sum": "דעה שפורסמה מציינת שהאטה בהשקעות הון בתשתיות AI עשויה להוביל לירידה נוספת של כ-25% במניות הסקטור. אנבידיה נסחרת ב-141.83 דולר (+0.72%).",
+ "t": [
+  "NVDA",
+  "VRT"
+ ],
+ "title": "אנליסט: האטה בהשקעות הון עלולה להוריד את המניות עוד 25%",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-a-capex-slowdown-is-enough-to-send-the-stocks-down-another-25-nvidia-holders-need-hyperscalers-to-keep-spending?ref=yahoofinance&tlnk=yf-261225-jc345c79&.tsrc=rss",
+ "auto": true
+}

@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "26.12.2026",
+ "eff": {
+  "ORCL": "±",
+  "MSFT": "±"
+ },
+ "impact": "אורקל, שהחשיפה שלה ל-OpenAI מרוכזת, ומיקרוסופט שמחזיקה בהשקעה ב-OpenAI.",
+ "k": 2026122653,
+ "macro": "ריכוזיות הביקוש בחברות AI בודדות מעוררת שאלות על יציבות צברי ההזמנות בענף.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הערכת S&P, כמחצית מצבר ההזמנות של אורקל בסך 638 מיליארד דולר קשור ל-OpenAI. מניית אורקל נסחרת ב-120.04 דולר (+1.88%).",
+ "t": [
+  "ORCL",
+  "MSFT"
+ ],
+ "title": "אורקל: צבר ההזמנות של 638 מיליארד דולר תלוי בכמחצית מ-OpenAI",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/an-urgent-moment-for-ai-says-altman-oracles-638-billion-backlog-is-about-half-openai-sp-estimates?ref=yahoofinance&tlnk=yf-261225-wj899fc8&.tsrc=rss",
+ "auto": true
+}

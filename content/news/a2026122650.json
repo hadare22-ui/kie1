@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "26.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "VRT": "-"
+ },
+ "impact": "אנבידיה, שהמניה שלה עשויה להיפגע מהאטה בהוצאות ההון של ספקי הענן, ו-ורטיב המחוברת להשקעות אלה.",
+ "k": 2026122650,
+ "macro": "האם ההשקעות הענקיות בתשתיות AI יימשכו או יתחילו להתמתן בשנים הקרובות.",
+ "src": "Yahoo Finance",
+ "sum": "גארי גנסלר העריך שהגל ההשקעות בתשתיות בינה מלאכותית (Capex) ייעצר עד סוף 2027. אנבידיה נסחרת ב-141.83 דולר (+0.72%) ביום האחרון.",
+ "t": [
+  "NVDA",
+  "VRT"
+ ],
+ "title": "גארי גנסלר: הגל ההשקעות בתשתיות AI צפוי להגיע לשיאו עד סוף 2027",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-ais-capex-boom-will-probably-crest-by-end-of-2027-per-gary-gensler-thats-a-warning-for-nvidia-holders?ref=yahoofinance&tlnk=yf-261225-m3rw5mf8&.tsrc=rss",
+ "auto": true
+}

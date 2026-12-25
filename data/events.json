@@ -113,6 +113,13 @@
    "targets": [
     "usco:MSFT"
    ]
+  },
+  "https://www.tikr.com/blog/marvell-is-up-89-in-2026-yet-half-off-its-high-jim-cramer-says-buy-half-a-position-right-here?ref=yahoofinance&tlnk=yf-261225-gx7f924p&.tsrc=rss": {
+   "day": "25.12.2026",
+   "title": "מרוול עלתה ב-89% מתחילת 2026 אך נסחרת במחצית משיא שלה. ג'ים קרמר: ״קנו חצי פוזיציה כאן״",
+   "targets": [
+    "usco:MRVL (ללא שינוי)"
+   ]
   }
  },
  "sections": {
@@ -128,6 +135,11 @@
   "usco:SNDK": "2026-12-25T20:27+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-26T00:12+02:00",
+   "events": 1,
+   "calls_left": 7
+  },
   {
    "at": "2026-12-25T20:27+02:00",
    "review": [
