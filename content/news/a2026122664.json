@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "26.12.2026",
+ "eff": {
+  "MU": "+",
+  "SNDK": "+"
+ },
+ "impact": "מיקרון וסנדיסק נהנות מהזרמת ההשקעות של ענקיות הענן לתשתיות זיכרון.",
+ "k": 2026122664,
+ "macro": "תוכניות ההוצאות ההוניות של הענקיות משמשות כמדד מרכזי לביקוש לזיכרון ולשבבים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי ג׳וש בראון, רווחי הענקיות מופנים כעת לחברות הזיכרון מיקרון וסנדיסק. מיקרון נסחרת ב-760.19 דולר וסנדיסק ב-87.46 דולר.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "רווחי הענקיות זורמים למיקרון וסנדיסק, והתוכניות להוצאות ההון הן ההנחיה האמיתית",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/hyperscaler-profits-are-flowing-into-the-microns-and-the-sandisks-per-josh-brown-their-capex-plans-are-the-real-guidance?ref=yahoofinance&tlnk=yf-261226-j2h5j69g&.tsrc=rss",
+ "auto": true
+}

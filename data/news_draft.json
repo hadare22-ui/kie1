@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-26T08:24+02:00",
+  "generated": "2026-12-26T15:27+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3064,
+    "input_tokens": 3402,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3704,
+    "output_tokens": 4238,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 13360,
+    "input_tokens": 13263,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2361,
+    "output_tokens": 2338,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -38,8 +38,8 @@
   ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 230,
-  "items": 228,
+  "items_collected": 225,
+  "items": 222,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -60,14 +60,14 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 9,
+   "checked": 7,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -75,29 +75,25 @@
    "cat": "שבבים",
    "d": "26.12.2026",
    "eff": {
-    "NVDA": "±",
+    "NVDA": "+",
     "AVGO": "+",
-    "TSM": "+",
-    "CRWV": "+",
-    "NBIS": "+",
-    "AMD": "+"
+    "TSM": "±",
+    "MU": "±"
    },
-   "impact": "אנבידיה, ברודקום וטי-אס-אם-סי עשויות להיות במוקד הזרם, וקורוויב ונביוס נהנות מאותה מגמה של תשתיות AI.",
-   "k": 2026122655,
-   "macro": "הביקוש להשקעות תשתית בבינה מלאכותית ממשיך להיות המנוע המרכזי לתנועות במגזר השבבים והענן.",
+   "impact": "אנבידיה, ברודקום, TSMC ומיקרון עשויות להיות מושפעות מהערכות על היקף הביקוש לשבבי AI.",
+   "k": 2026122661,
+   "macro": "הביקוש להשקעות בתשתיות AI נותר המנוע המרכזי של מגזר השבבים ומשפיע על מדדי הטכנולוגיה.",
    "src": "Yahoo Finance",
-   "sum": "דיווחי החדשות על אנבידיה מפנים את תשומת הלב של המשקיעים אל חברות התשתית שנהנות מהשקעות ה-AI. המניה נסחרה ב-141.83 דולר בסוף יום המסחר של 24.12.",
+   "sum": "דיווחים על הזמנות שבבים בהיקף של כ-250 מיליארד דולר הובילו לתשומת לב רבה למניות השבבים והתשתיות. אנבידיה נסחרת כעת ב-141.83 דולר לאחר עלייה של 0.72% ביום האחרון.",
    "t": [
     "NVDA",
     "AVGO",
     "TSM",
-    "CRWV",
-    "NBIS",
-    "AMD"
+    "MU"
    ],
-   "title": "חדשות על מניית אנבידיה מכוונות משקיעים אל מובילי תשתיות ה-AI",
+   "title": "שלוש מניות שבבי AI לעקוב אחריהן לאחר דוח הביקוש של אנבידיה בסך 250 מיליארד דולר",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-news-sending-investors-010603422.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-watch-200945838.html?.tsrc=rss",
    "auto": true
   },
   {
@@ -105,108 +101,83 @@
    "d": "26.12.2026",
    "eff": {
     "NVDA": "+",
-    "TSM": "+",
-    "NBIS": "+",
-    "AMD": "+"
+    "NBIS": "±"
    },
-   "impact": "אנבידיה היא הנושא המרכזי, וטי-אס-אם-סי, נביוס ו-AMD נלוות לאותו נרטיב של צמיחה בשבבי AI.",
-   "k": 2026122656,
-   "macro": "התחזיות לצמיחה בשוק השבבים משקפות את ציפיות המשקיעים להמשך ההשקעה בתשתיות בינה מלאכותית.",
+   "impact": "אנבידיה מושפעת ישירות מהזמנות גדולות מלקוח מרכזי; נביוס עשויה להיות מושפעת מהשינוי בשוק תשתיות ה-AI.",
+   "k": 2026122662,
+   "macro": "הריכוז של הביקוש לשבבי AI אצל מספר קטן של לקוחות גדולים ממשיך להיות נושא מרכזי בשוק.",
    "src": "Yahoo Finance",
-   "sum": "אנליסט שנחשב לאופטימי ביותר בוול סטריט מעריך כי אנבידיה תגיע לשווי של 8.4 טריליון דולר עד סוף 2027. המניה נסחרה ב-141.83 דולר ב-24.12.",
+   "sum": "מדווחים כי ספייסX עשויה להפוך ללקוחה הגדולה ביותר של אנבידיה בשנת 2027. מניית אנבידיה נסחרת ב-141.83 דולר.",
    "t": [
     "NVDA",
-    "TSM",
-    "NBIS",
-    "AMD"
+    "NBIS"
    ],
-   "title": "אנליסט אופטימי צופה לאנבידיה שווי של 8.4 טריליון דולר עד סוף 2027",
+   "title": "ספייסX עשויה להפוך ללקוחה הגדולה ביותר של אנבידיה ב-2027",
    "tone": "pos",
-   "url": "https://www.fool.com/investing/2026/12/25/if-wall-streets-most-bullish-analyst-is-right-nvidia-will-be-an-8-4-trillion-company-by-the-end-of-2027/?.tsrc=rss",
+   "url": "https://www.fool.com/investing/2026/12/26/spacex-could-become-nvidias-biggest-customer-in-2027-heres-what-it-means-for-the-chipmaker/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "26.12.2026",
+   "eff": {
+    "CRWV": "±",
+    "NBIS": "±"
+   },
+   "impact": "קורוויב ונביוס, שתיהן חברות ניאוקלאוד, מושפעות מהתחושה לגבי מגזר תשתיות הענן ל-AI.",
+   "k": 2026122663,
+   "macro": "מגזר ענני ה-AI המיוחדים נתון ללחץ מימוני ולשאלות על היקף ההשקעות של הענקיות.",
+   "src": "Yahoo Finance",
+   "sum": "קורוויב ירדה ביותר מ-20% מתחילת השנה, ובמקביל דווח על קנייה חוזרת של המניה על ידי בראד גרסטנר. המניה נסחרת ב-57.05 דולר לאחר עלייה של 2.35%.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "קורוויב ירדה ביותר מ-20% מתחילת 2026 והשאלה: הזדמנות לשנת 2027 או מלכודת ערך?",
+   "tone": "warn",
+   "url": "https://www.fool.com/investing/2026/12/25/coreweave-is-down-over-20-in-2026-is-it-a-buy-for-2027-or-a-value-trap/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "26.12.2026",
    "eff": {
-    "SNDK": "+",
-    "ANT": "-"
+    "MU": "+",
+    "SNDK": "+"
    },
-   "impact": "סאנדיסק ו-SK Hynix נהנות מהביקוש לזיכרון, ואנתרופיק מושפעת ממכירת המשקיע שלה.",
-   "k": 2026122657,
-   "macro": "מניות הזיכרון ממשיכות לקבל תשומת לב רבה בגלל הביקוש הגובר לתשתיות AI.",
+   "impact": "מיקרון וסנדיסק נהנות מהזרמת ההשקעות של ענקיות הענן לתשתיות זיכרון.",
+   "k": 2026122664,
+   "macro": "תוכניות ההוצאות ההוניות של הענקיות משמשות כמדד מרכזי לביקוש לזיכרון ולשבבים.",
    "src": "Yahoo Finance",
-   "sum": "משקיע הפך את סאנדיסק להחזקה הגדולה והבחירה המובילה שלו לאחר שמכר את אנתרופיק, בזכות חוזים בשווי 88.9 מיליארד דולר. המניה נסחרה ב-87.46 דולר ב-24.12.",
+   "sum": "לפי ג׳וש בראון, רווחי הענקיות מופנים כעת לחברות הזיכרון מיקרון וסנדיסק. מיקרון נסחרת ב-760.19 דולר וסנדיסק ב-87.46 דולר.",
    "t": [
-    "SNDK",
-    "ANT"
+    "MU",
+    "SNDK"
    ],
-   "title": "משקיע מסמן את סאנדיסק כפוזיציה הגדולה ביותר שלו לאחר מכירת אנתרופיק",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/investor-sandisk-is-now-his-top-pick-and-largest-position-after-selling-anthropic-its-88-9-billion-of-contracts-explain-why?ref=yahoofinance&tlnk=yf-261225-45pw395m&.tsrc=rss",
+   "title": "רווחי הענקיות זורמים למיקרון וסנדיסק, והתוכניות להוצאות ההון הן ההנחיה האמיתית",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/hyperscaler-profits-are-flowing-into-the-microns-and-the-sandisks-per-josh-brown-their-capex-plans-are-the-real-guidance?ref=yahoofinance&tlnk=yf-261226-j2h5j69g&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "בינה מלאכותית",
+   "cat": "תוכנה",
    "d": "26.12.2026",
    "eff": {
-    "ANT": "±",
-    "AMZN": "±",
-    "GOOG": "±"
+    "MSFT": "-",
+    "DXYZ": "-"
    },
-   "impact": "אנתרופיק עצמה נמצאת במוקד, ולצידה אמזון וגוגל שמחזיקות בה או קשורות אליה.",
-   "k": 2026122658,
-   "macro": "הפער בין צמיחת ההכנסות לבין ההפסדים הכבדים בחברות AI מעורר שאלות על הערכות השווי בסקטור.",
+   "impact": "מיקרוסופט מושפעת מירידה בשווי ההשקעה שלה ב-OpenAI; סיכון זה נוגע גם לחשיפה של DXYZ.",
+   "k": 2026122665,
+   "macro": "הערכות השווי של חברות הבינה המלאכותית הפרטיות משפיעות על תחושת השוק כלפי ענקיות התוכנה.",
    "src": "Yahoo Finance",
-   "sum": "ההכנסות של אנתרופיק צמחו ב-1,200% בתשעה חודשים, אך באותה תקופה נרשם הפסד של 104 מיליארד דולר. המניה נסחרה ב-157.05 דולר ב-24.12 לאחר עלייה של 2.71%.",
+   "sum": "דיווחים מצביעים על כך ש-OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר, מה שמכווץ את חלקה של מיקרוסופט. מניית מיקרוסופט נסחרת ב-466.63 דולר לאחר עלייה של 1.40%.",
    "t": [
-    "ANT",
-    "AMZN",
-    "GOOG"
+    "MSFT",
+    "DXYZ"
    ],
-   "title": "הכנסות אנתרופיק זינקו ב-1,200% בתשעה חודשים, אך ההפסד הגיע ל-104 מיליארד דולר",
+   "title": "OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר",
    "tone": "warn",
-   "url": "https://www.fool.com/investing/2026/12/25/anthropic-s-revenue-grew-1-200-in-nine-months-but-so-did-a-usd104-billion-loss-is-its-stock-worth-buying-for-2027/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "26.12.2026",
-   "eff": {
-    "ORCL": "-",
-    "CRWV": "±"
-   },
-   "impact": "אורקל נמצאת במרכז הביקורת, וחברות ה-AI שתלויות ב-OpenAI, כמו קורוויב, עשויות להיות מושפעות באופן עקיף.",
-   "k": 2026122659,
-   "macro": "הריכוז של עסקאות תשתית AI אצל לקוח אחד מעלה חששות לגבי יציבות המימון בסקטור.",
-   "src": "Yahoo Finance",
-   "sum": "מייקל בארי מתח ביקורת על אורקל וטען כי צבר ההזמנות הכבד שלה ב-OpenAI מהווה בעיה. המניה נסחרה ב-120.04 דולר ב-24.12.",
-   "t": [
-    "ORCL",
-    "CRWV"
-   ],
-   "title": "מייקל בארי: אורקל עשתה דבר שעלול להיות ״טיפשי באופן קטסטרופלי״",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/michael-burry-oracle-did-something-that-could-be-catastrophically-stupid-its-openai-heavy-backlog-is-the-problem?ref=yahoofinance&tlnk=yf-261225-jwxf93c3&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "26.12.2026",
-   "eff": {
-    "ORCL": "-"
-   },
-   "impact": "אורקל נמצאת בלחץ ניהולי ותפעולי, והדבר עשוי להשפיע על ביצועי החברה בעסקאות הענן.",
-   "k": 2026122660,
-   "macro": "סיכוני המימון והתלות בלקוחות AI גדולים מעמידים את חברות הענן תחת בחינה מוגברת.",
-   "src": "Yahoo Finance",
-   "sum": "עובדים בכירים של אורקל שהרוויחו מעל מיליון דולר ב-2025 עוזבים את החברה, בעוד סיכוני העסקה עם OpenAI גוברים. המניה נסחרה ב-120.04 דולר ב-24.12.",
-   "t": [
-    "ORCL"
-   ],
-   "title": "עובדי אורקל שהרוויחו מעל מיליון דולר ב-2025 עוזבים",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/articles/oracle-employees-earned-1m-2025-150000040.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/opinion-openai-may-have-to-accept-the-valuation-of-700-billion-instead-of-1-25-trillion-microsofts-stake-shrinks-with-it?ref=yahoofinance&tlnk=yf-261225-2p3q2vrc&.tsrc=rss",
    "auto": true
   }
  ]

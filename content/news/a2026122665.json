@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "26.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "DXYZ": "-"
+ },
+ "impact": "מיקרוסופט מושפעת מירידה בשווי ההשקעה שלה ב-OpenAI; סיכון זה נוגע גם לחשיפה של DXYZ.",
+ "k": 2026122665,
+ "macro": "הערכות השווי של חברות הבינה המלאכותית הפרטיות משפיעות על תחושת השוק כלפי ענקיות התוכנה.",
+ "src": "Yahoo Finance",
+ "sum": "דיווחים מצביעים על כך ש-OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר, מה שמכווץ את חלקה של מיקרוסופט. מניית מיקרוסופט נסחרת ב-466.63 דולר לאחר עלייה של 1.40%.",
+ "t": [
+  "MSFT",
+  "DXYZ"
+ ],
+ "title": "OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-openai-may-have-to-accept-the-valuation-of-700-billion-instead-of-1-25-trillion-microsofts-stake-shrinks-with-it?ref=yahoofinance&tlnk=yf-261225-2p3q2vrc&.tsrc=rss",
+ "auto": true
+}
