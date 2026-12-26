@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-26T15:27+02:00",
+  "generated": "2026-12-26T20:26+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3402,
+    "input_tokens": 2157,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4238,
+    "output_tokens": 2636,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 13263,
+    "input_tokens": 12571,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2338,
+    "output_tokens": 2372,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,10 +36,12 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: נביוס ירדה 68% משיאה ביוני: מה ייקח לה לחזור ל-290 דולר"
+  ],
   "rejected": 0,
-  "items_collected": 225,
-  "items": 222,
+  "items_collected": 205,
+  "items": 205,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -60,7 +62,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 7,
+   "checked": 6,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
@@ -75,109 +77,97 @@
    "cat": "שבבים",
    "d": "26.12.2026",
    "eff": {
-    "NVDA": "+",
     "AVGO": "+",
-    "TSM": "±",
-    "MU": "±"
+    "NVDA": "+"
    },
-   "impact": "אנבידיה, ברודקום, TSMC ומיקרון עשויות להיות מושפעות מהערכות על היקף הביקוש לשבבי AI.",
-   "k": 2026122661,
-   "macro": "הביקוש להשקעות בתשתיות AI נותר המנוע המרכזי של מגזר השבבים ומשפיע על מדדי הטכנולוגיה.",
+   "impact": "ברודקום (AVGO) ואנבידיה (NVDA) עשויות להיות מושפעות מהתרחבות תוכניות הרכישה העצמית בענף השבבים.",
+   "k": 2026122666,
+   "macro": "הענף כולו נהנה מביקוש חזק לשבבי בינה מלאכותית, והחזרים לבעלי המניות הופכים לנושא מרכזי בשוק.",
    "src": "Yahoo Finance",
-   "sum": "דיווחים על הזמנות שבבים בהיקף של כ-250 מיליארד דולר הובילו לתשומת לב רבה למניות השבבים והתשתיות. אנבידיה נסחרת כעת ב-141.83 דולר לאחר עלייה של 0.72% ביום האחרון.",
+   "sum": "מאמר דעה טוען כי תחום המוליכים למחצה עשוי לראות רכישות עצמיות רבות יותר השנה, ומציע לבעלי מניות אנבידיה וברודקום ״לגבות״ את התהליך. מניית ברודקום נסחרה ב-398.38 דולר בסגירה של 24.12 (ירידה של 0.32%).",
    "t": [
-    "NVDA",
     "AVGO",
-    "TSM",
-    "MU"
+    "NVDA"
    ],
-   "title": "שלוש מניות שבבי AI לעקוב אחריהן לאחר דוח הביקוש של אנבידיה בסך 250 מיליארד דולר",
+   "title": "מוליכים למחצה צפויים לראות יותר רכישות עצמיות השנה",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-watch-200945838.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "26.12.2026",
-   "eff": {
-    "NVDA": "+",
-    "NBIS": "±"
-   },
-   "impact": "אנבידיה מושפעת ישירות מהזמנות גדולות מלקוח מרכזי; נביוס עשויה להיות מושפעת מהשינוי בשוק תשתיות ה-AI.",
-   "k": 2026122662,
-   "macro": "הריכוז של הביקוש לשבבי AI אצל מספר קטן של לקוחות גדולים ממשיך להיות נושא מרכזי בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "מדווחים כי ספייסX עשויה להפוך ללקוחה הגדולה ביותר של אנבידיה בשנת 2027. מניית אנבידיה נסחרת ב-141.83 דולר.",
-   "t": [
-    "NVDA",
-    "NBIS"
-   ],
-   "title": "ספייסX עשויה להפוך ללקוחה הגדולה ביותר של אנבידיה ב-2027",
-   "tone": "pos",
-   "url": "https://www.fool.com/investing/2026/12/26/spacex-could-become-nvidias-biggest-customer-in-2027-heres-what-it-means-for-the-chipmaker/?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/opinion-semis-are-the-area-that-could-see-more-buybacks-this-year-nvidia-and-broadcom-holders-should-collect?ref=yahoofinance&tlnk=yf-261226-wc7j4496&.tsrc=rss",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "26.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NBIS": "±"
+    "ORCL": "-"
    },
-   "impact": "קורוויב ונביוס, שתיהן חברות ניאוקלאוד, מושפעות מהתחושה לגבי מגזר תשתיות הענן ל-AI.",
-   "k": 2026122663,
-   "macro": "מגזר ענני ה-AI המיוחדים נתון ללחץ מימוני ולשאלות על היקף ההשקעות של הענקיות.",
+   "impact": "אורקל (ORCL) עומדת במרכז הדיון על מימון הרחבת תשתיות הבינה המלאכותית שלה ותלות בחוזים עם OpenAI.",
+   "k": 2026122667,
+   "macro": "שאלות המימון סביב השקעות ה-AI הגדולות הופכות לסיכון מרכזי לשוק, במיוחד לחברות עם תזרים מזומנים שלילי.",
    "src": "Yahoo Finance",
-   "sum": "קורוויב ירדה ביותר מ-20% מתחילת השנה, ובמקביל דווח על קנייה חוזרת של המניה על ידי בראד גרסטנר. המניה נסחרת ב-57.05 דולר לאחר עלייה של 2.35%.",
+   "sum": "ג׳ים לבנטל אומר שתזקיק המזומנים של אורקל יסתיים תוך כ-10 חודשים, בעוד מייקל בורי סבור שהחברה עלולה להיכשל. מניית אורקל נסחרה ב-120.04 דולר בסגירה של 24.12 (עלייה של 1.88%).",
    "t": [
-    "CRWV",
-    "NBIS"
+    "ORCL"
    ],
-   "title": "קורוויב ירדה ביותר מ-20% מתחילת 2026 והשאלה: הזדמנות לשנת 2027 או מלכודת ערך?",
+   "title": "אורקל: תזקיק המזומנים צפוי להסתיים בתוך כ-10 חודשים, מייקל בורי חושב שהחברה עלולה להיכשל",
    "tone": "warn",
-   "url": "https://www.fool.com/investing/2026/12/25/coreweave-is-down-over-20-in-2026-is-it-a-buy-for-2027-or-a-value-trap/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "26.12.2026",
-   "eff": {
-    "MU": "+",
-    "SNDK": "+"
-   },
-   "impact": "מיקרון וסנדיסק נהנות מהזרמת ההשקעות של ענקיות הענן לתשתיות זיכרון.",
-   "k": 2026122664,
-   "macro": "תוכניות ההוצאות ההוניות של הענקיות משמשות כמדד מרכזי לביקוש לזיכרון ולשבבים.",
-   "src": "Yahoo Finance",
-   "sum": "לפי ג׳וש בראון, רווחי הענקיות מופנים כעת לחברות הזיכרון מיקרון וסנדיסק. מיקרון נסחרת ב-760.19 דולר וסנדיסק ב-87.46 דולר.",
-   "t": [
-    "MU",
-    "SNDK"
-   ],
-   "title": "רווחי הענקיות זורמים למיקרון וסנדיסק, והתוכניות להוצאות ההון הן ההנחיה האמיתית",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/hyperscaler-profits-are-flowing-into-the-microns-and-the-sandisks-per-josh-brown-their-capex-plans-are-the-real-guidance?ref=yahoofinance&tlnk=yf-261226-j2h5j69g&.tsrc=rss",
+   "url": "https://www.tikr.com/blog/oracles-cash-burn-ends-within-another-10-months-per-jim-lebenthal-michael-burry-thinks-it-could-fail-whos-right?ref=yahoofinance&tlnk=yf-261226-27j3r9v7&.tsrc=rss",
    "auto": true
   },
   {
    "cat": "תוכנה",
    "d": "26.12.2026",
    "eff": {
-    "MSFT": "-",
-    "DXYZ": "-"
+    "MSFT": "±"
    },
-   "impact": "מיקרוסופט מושפעת מירידה בשווי ההשקעה שלה ב-OpenAI; סיכון זה נוגע גם לחשיפה של DXYZ.",
-   "k": 2026122665,
-   "macro": "הערכות השווי של חברות הבינה המלאכותית הפרטיות משפיעות על תחושת השוק כלפי ענקיות התוכנה.",
+   "impact": "מיקרוסופט (MSFT) נהנית משותפויות AI חדשות, אך המשקיעים שואלים אם ההערכה כבר משקפת את הפוטנציאל.",
+   "k": 2026122668,
+   "macro": "הרשות הבריטית קבעה לאחרונה מעמד שוק אסטרטגי לתוכנה העסקית של החברה, והשאלה על תמחור מיקרוסופט מתעצמת בהקשר הרגולטורי.",
    "src": "Yahoo Finance",
-   "sum": "דיווחים מצביעים על כך ש-OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר, מה שמכווץ את חלקה של מיקרוסופט. מניית מיקרוסופט נסחרת ב-466.63 דולר לאחר עלייה של 1.40%.",
+   "sum": "מאמר בוחן האם מיקרוסופט מתומחרת במלואה לאחר שותפות הבינה המלאכותית שהכריזה עם בוש. מניית מיקרוסופט נסחרה ב-466.63 דולר בסגירה של 24.12 (עלייה של 1.40%).",
    "t": [
-    "MSFT",
-    "DXYZ"
+    "MSFT"
    ],
-   "title": "OpenAI עשויה לקבל שווי של 700 מיליארד דולר במקום 1.25 טריליון דולר",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/opinion-openai-may-have-to-accept-the-valuation-of-700-billion-instead-of-1-25-trillion-microsofts-stake-shrinks-with-it?ref=yahoofinance&tlnk=yf-261225-2p3q2vrc&.tsrc=rss",
+   "title": "מיקרוסופט: שאלת השווי לאחר שותפות הבינה המלאכותית עם בוש",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-fully-valued-following-190740239.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "26.12.2026",
+   "eff": {
+    "ANT": "±"
+   },
+   "impact": "אנתרופיק (ANT) נסחרת בבורסה לצד מניות הבינה המלאכותית האחרות בתיק, והשוואה זו מדגישה את עניין המשקיעים בחברה.",
+   "k": 2026122669,
+   "macro": "אנתרופיק הפכה לאחת המניעות הגדולות בשוק ב-2026, לאחר שנסחרה לזמן ממושך ללא סימול בורסאי.",
+   "src": "Yahoo Finance",
+   "sum": "מאמר משווה בין אנתרופיק לבין SpaceX מבחינת הפוטנציאל כקנייה. מניית אנתרופיק נסחרה ב-157.05 דולר בסגירה של 24.12 (עלייה של 2.71%).",
+   "t": [
+    "ANT"
+   ],
+   "title": "השוואה: אנתרופיק מול SpaceX – איזו מניה קנייה טובה יותר",
+   "tone": "acc",
+   "url": "https://www.fool.com/investing/2026/12/25/anthropic-vs-spacex-which-stock-is-the-better-buy/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "רכב",
+   "d": "26.12.2026",
+   "eff": {
+    "TSLA": "+"
+   },
+   "impact": "טסלה (TSLA) מרחיבה את פעילות הייצור באירופה, צעד שעשוי לתמוך בהגדלת הקיבולת העתידית.",
+   "k": 2026122670,
+   "macro": "התרחבות תעשייתית באירופה מתחברת לשאיפה כללית של חברות הרכב לקדם רכבים אוטונומיים.",
+   "src": "Yahoo Finance",
+   "sum": "טסלה מתכננת אלפי משרות חדשות במפעל Giga Berlin בגרמניה, במסגרת הגברת השאיפות לרכב ה-Cybercab. מניית טסלה נסחרה ב-393.52 דולר בסגירה של 24.12 (ירידה של 0.13%).",
+   "t": [
+    "TSLA"
+   ],
+   "title": "טסלה מתכננת אלפי משרות חדשות במפעל Giga Berlin",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/technology/articles/tesla-plans-thousands-jobs-germany-013004664.html?.tsrc=rss",
    "auto": true
   }
  ]
