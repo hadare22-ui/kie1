@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "26.12.2026",
+ "eff": {
+  "ORCL": "-",
+  "CRWV": "±"
+ },
+ "impact": "אורקל נמצאת במרכז הביקורת, וחברות ה-AI שתלויות ב-OpenAI, כמו קורוויב, עשויות להיות מושפעות באופן עקיף.",
+ "k": 2026122659,
+ "macro": "הריכוז של עסקאות תשתית AI אצל לקוח אחד מעלה חששות לגבי יציבות המימון בסקטור.",
+ "src": "Yahoo Finance",
+ "sum": "מייקל בארי מתח ביקורת על אורקל וטען כי צבר ההזמנות הכבד שלה ב-OpenAI מהווה בעיה. המניה נסחרה ב-120.04 דולר ב-24.12.",
+ "t": [
+  "ORCL",
+  "CRWV"
+ ],
+ "title": "מייקל בארי: אורקל עשתה דבר שעלול להיות ״טיפשי באופן קטסטרופלי״",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/michael-burry-oracle-did-something-that-could-be-catastrophically-stupid-its-openai-heavy-backlog-is-the-problem?ref=yahoofinance&tlnk=yf-261225-jwxf93c3&.tsrc=rss",
+ "auto": true
+}

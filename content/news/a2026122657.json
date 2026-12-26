@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "26.12.2026",
+ "eff": {
+  "SNDK": "+",
+  "ANT": "-"
+ },
+ "impact": "סאנדיסק ו-SK Hynix נהנות מהביקוש לזיכרון, ואנתרופיק מושפעת ממכירת המשקיע שלה.",
+ "k": 2026122657,
+ "macro": "מניות הזיכרון ממשיכות לקבל תשומת לב רבה בגלל הביקוש הגובר לתשתיות AI.",
+ "src": "Yahoo Finance",
+ "sum": "משקיע הפך את סאנדיסק להחזקה הגדולה והבחירה המובילה שלו לאחר שמכר את אנתרופיק, בזכות חוזים בשווי 88.9 מיליארד דולר. המניה נסחרה ב-87.46 דולר ב-24.12.",
+ "t": [
+  "SNDK",
+  "ANT"
+ ],
+ "title": "משקיע מסמן את סאנדיסק כפוזיציה הגדולה ביותר שלו לאחר מכירת אנתרופיק",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/investor-sandisk-is-now-his-top-pick-and-largest-position-after-selling-anthropic-its-88-9-billion-of-contracts-explain-why?ref=yahoofinance&tlnk=yf-261225-45pw395m&.tsrc=rss",
+ "auto": true
+}

@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-26T00:12+02:00",
+  "generated": "2026-12-26T08:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 574,
+    "input_tokens": 3064,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 171,
+    "output_tokens": 3704,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 13452,
+    "input_tokens": 13360,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2127,
+    "output_tokens": 2361,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,12 +36,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: סאנדיסק עלתה ב-194% מתחילת השנה אך נמוכה ב-70% משיא יוני ['194', '70', '194', '70']"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 231,
-  "items": 229,
+  "items_collected": 230,
+  "items": 228,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -62,164 +60,153 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 9,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 5,
-  "pruned": [
-   "a2026121590.json",
-   "a2026121574.json",
-   "a2026121572.json",
-   "a2026121579.json",
-   "a2026121553.json",
-   "a2026121567.json",
-   "a2026121582.json",
-   "a2026121577.json",
-   "a2026121589.json",
-   "a2026121552.json",
-   "a2026121569.json",
-   "a2026121550.json",
-   "a2026121556.json",
-   "a2026121571.json",
-   "a2026121565.json",
-   "a2026121588.json",
-   "a2026121554.json",
-   "a2026121570.json",
-   "a2026121557.json",
-   "a2026121585.json",
-   "a2026121558.json",
-   "a2026121564.json",
-   "a2026121560.json",
-   "a2026121575.json",
-   "a2026121580.json",
-   "a2026121568.json",
-   "a2026121559.json",
-   "a2026121563.json",
-   "a2026121562.json",
-   "a2026121587.json",
-   "a2026121583.json",
-   "a2026121555.json",
-   "a2026121578.json",
-   "a2026121586.json",
-   "a2026121584.json",
-   "a2026121561.json",
-   "a2026121576.json",
-   "a2026121551.json",
-   "a2026121573.json",
-   "a2026121566.json",
-   "a2026121581.json"
-  ]
+  "main_items": 6,
+  "pruned": []
  },
  "main": [
   {
    "cat": "שבבים",
    "d": "26.12.2026",
    "eff": {
-    "NVDA": "-",
-    "VRT": "-"
+    "NVDA": "±",
+    "AVGO": "+",
+    "TSM": "+",
+    "CRWV": "+",
+    "NBIS": "+",
+    "AMD": "+"
    },
-   "impact": "אנבידיה, שהמניה שלה עשויה להיפגע מהאטה בהוצאות ההון של ספקי הענן, ו-ורטיב המחוברת להשקעות אלה.",
-   "k": 2026122650,
-   "macro": "האם ההשקעות הענקיות בתשתיות AI יימשכו או יתחילו להתמתן בשנים הקרובות.",
+   "impact": "אנבידיה, ברודקום וטי-אס-אם-סי עשויות להיות במוקד הזרם, וקורוויב ונביוס נהנות מאותה מגמה של תשתיות AI.",
+   "k": 2026122655,
+   "macro": "הביקוש להשקעות תשתית בבינה מלאכותית ממשיך להיות המנוע המרכזי לתנועות במגזר השבבים והענן.",
    "src": "Yahoo Finance",
-   "sum": "גארי גנסלר העריך שהגל ההשקעות בתשתיות בינה מלאכותית (Capex) ייעצר עד סוף 2027. אנבידיה נסחרת ב-141.83 דולר (+0.72%) ביום האחרון.",
+   "sum": "דיווחי החדשות על אנבידיה מפנים את תשומת הלב של המשקיעים אל חברות התשתית שנהנות מהשקעות ה-AI. המניה נסחרה ב-141.83 דולר בסוף יום המסחר של 24.12.",
    "t": [
     "NVDA",
-    "VRT"
+    "AVGO",
+    "TSM",
+    "CRWV",
+    "NBIS",
+    "AMD"
    ],
-   "title": "גארי גנסלר: הגל ההשקעות בתשתיות AI צפוי להגיע לשיאו עד סוף 2027",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/opinion-ais-capex-boom-will-probably-crest-by-end-of-2027-per-gary-gensler-thats-a-warning-for-nvidia-holders?ref=yahoofinance&tlnk=yf-261225-m3rw5mf8&.tsrc=rss",
+   "title": "חדשות על מניית אנבידיה מכוונות משקיעים אל מובילי תשתיות ה-AI",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-news-sending-investors-010603422.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "26.12.2026",
    "eff": {
-    "NVDA": "-",
-    "VRT": "-"
+    "NVDA": "+",
+    "TSM": "+",
+    "NBIS": "+",
+    "AMD": "+"
    },
-   "impact": "אנבידיה ו-ורטיב, שתלויות בהמשך ההוצאות של ספקי הענן הגדולים.",
-   "k": 2026122651,
-   "macro": "הקשר להשקעות ענק בתשתיות AI ולשאלה אם ספקי הענן ימשיכו להגדיל הוצאות.",
+   "impact": "אנבידיה היא הנושא המרכזי, וטי-אס-אם-סי, נביוס ו-AMD נלוות לאותו נרטיב של צמיחה בשבבי AI.",
+   "k": 2026122656,
+   "macro": "התחזיות לצמיחה בשוק השבבים משקפות את ציפיות המשקיעים להמשך ההשקעה בתשתיות בינה מלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "דעה שפורסמה מציינת שהאטה בהשקעות הון בתשתיות AI עשויה להוביל לירידה נוספת של כ-25% במניות הסקטור. אנבידיה נסחרת ב-141.83 דולר (+0.72%).",
+   "sum": "אנליסט שנחשב לאופטימי ביותר בוול סטריט מעריך כי אנבידיה תגיע לשווי של 8.4 טריליון דולר עד סוף 2027. המניה נסחרה ב-141.83 דולר ב-24.12.",
    "t": [
     "NVDA",
-    "VRT"
+    "TSM",
+    "NBIS",
+    "AMD"
    ],
-   "title": "אנליסט: האטה בהשקעות הון עלולה להוריד את המניות עוד 25%",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/opinion-a-capex-slowdown-is-enough-to-send-the-stocks-down-another-25-nvidia-holders-need-hyperscalers-to-keep-spending?ref=yahoofinance&tlnk=yf-261225-jc345c79&.tsrc=rss",
+   "title": "אנליסט אופטימי צופה לאנבידיה שווי של 8.4 טריליון דולר עד סוף 2027",
+   "tone": "pos",
+   "url": "https://www.fool.com/investing/2026/12/25/if-wall-streets-most-bullish-analyst-is-right-nvidia-will-be-an-8-4-trillion-company-by-the-end-of-2027/?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "זיכרון",
    "d": "26.12.2026",
    "eff": {
-    "CRWV": "-",
-    "VRT": "-"
+    "SNDK": "+",
+    "ANT": "-"
    },
-   "impact": "קורוויב, שתלויה בגישה למימון לבניית קיבולת, וורטיב כחלק משרשרת התשתיות.",
-   "k": 2026122652,
-   "macro": "מגבלות המימון מעלות את השאלה אם שוק תשתיות ה-AI יוכל לעמוד בקצב ההשקעות הנדרש.",
+   "impact": "סאנדיסק ו-SK Hynix נהנות מהביקוש לזיכרון, ואנתרופיק מושפעת ממכירת המשקיע שלה.",
+   "k": 2026122657,
+   "macro": "מניות הזיכרון ממשיכות לקבל תשומת לב רבה בגלל הביקוש הגובר לתשתיות AI.",
    "src": "Yahoo Finance",
-   "sum": "לפי בלומברג, סופטבנק השהתה את תוכניות ההנפקה של מרכזי נתונים לבינה מלאכותית בשל שאלות סביב המימון. קורוויב נסחרת ב-57.05 דולר (+2.35%).",
+   "sum": "משקיע הפך את סאנדיסק להחזקה הגדולה והבחירה המובילה שלו לאחר שמכר את אנתרופיק, בזכות חוזים בשווי 88.9 מיליארד דולר. המניה נסחרה ב-87.46 דולר ב-24.12.",
    "t": [
-    "CRWV",
-    "VRT"
+    "SNDK",
+    "ANT"
    ],
-   "title": "סופטבנק מקפיאה את תוכניות ההנפקה של מרכזי הנתונים ל-AI בשל שאלות על מימון",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/softbank-puts-ai-data-center-042205341.html?.tsrc=rss",
+   "title": "משקיע מסמן את סאנדיסק כפוזיציה הגדולה ביותר שלו לאחר מכירת אנתרופיק",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/investor-sandisk-is-now-his-top-pick-and-largest-position-after-selling-anthropic-its-88-9-billion-of-contracts-explain-why?ref=yahoofinance&tlnk=yf-261225-45pw395m&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "בינה מלאכותית",
    "d": "26.12.2026",
    "eff": {
-    "ORCL": "±",
-    "MSFT": "±"
+    "ANT": "±",
+    "AMZN": "±",
+    "GOOG": "±"
    },
-   "impact": "אורקל, שהחשיפה שלה ל-OpenAI מרוכזת, ומיקרוסופט שמחזיקה בהשקעה ב-OpenAI.",
-   "k": 2026122653,
-   "macro": "ריכוזיות הביקוש בחברות AI בודדות מעוררת שאלות על יציבות צברי ההזמנות בענף.",
+   "impact": "אנתרופיק עצמה נמצאת במוקד, ולצידה אמזון וגוגל שמחזיקות בה או קשורות אליה.",
+   "k": 2026122658,
+   "macro": "הפער בין צמיחת ההכנסות לבין ההפסדים הכבדים בחברות AI מעורר שאלות על הערכות השווי בסקטור.",
    "src": "Yahoo Finance",
-   "sum": "לפי הערכת S&P, כמחצית מצבר ההזמנות של אורקל בסך 638 מיליארד דולר קשור ל-OpenAI. מניית אורקל נסחרת ב-120.04 דולר (+1.88%).",
-   "t": [
-    "ORCL",
-    "MSFT"
-   ],
-   "title": "אורקל: צבר ההזמנות של 638 מיליארד דולר תלוי בכמחצית מ-OpenAI",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/an-urgent-moment-for-ai-says-altman-oracles-638-billion-backlog-is-about-half-openai-sp-estimates?ref=yahoofinance&tlnk=yf-261225-wj899fc8&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "26.12.2026",
-   "eff": {
-    "ANT": "+",
-    "CRWV": "-"
-   },
-   "impact": "אנתרופיק, שנכנסת למדד, וקורוויב, שיוצאת ממנו, עם השפעה על זרימות הכסף של קרנות המעקב אחרי המדד.",
-   "k": 2026122654,
-   "macro": "שינויי הרכב במדדים המרכזיים משקפים את המעבר של משקיעים לחברות AI.",
-   "src": "Yahoo Finance",
-   "sum": "אנתרופיק הצטרפה למדד נאסד״ק-100 בזמן שקורוויב הודחה ממנו. מניית אנתרופיק נסחרת ב-157.05 דולר (+2.71%) וקורוויב ב-57.05 דולר (+2.35%).",
+   "sum": "ההכנסות של אנתרופיק צמחו ב-1,200% בתשעה חודשים, אך באותה תקופה נרשם הפסד של 104 מיליארד דולר. המניה נסחרה ב-157.05 דולר ב-24.12 לאחר עלייה של 2.71%.",
    "t": [
     "ANT",
+    "AMZN",
+    "GOOG"
+   ],
+   "title": "הכנסות אנתרופיק זינקו ב-1,200% בתשעה חודשים, אך ההפסד הגיע ל-104 מיליארד דולר",
+   "tone": "warn",
+   "url": "https://www.fool.com/investing/2026/12/25/anthropic-s-revenue-grew-1-200-in-nine-months-but-so-did-a-usd104-billion-loss-is-its-stock-worth-buying-for-2027/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "26.12.2026",
+   "eff": {
+    "ORCL": "-",
+    "CRWV": "±"
+   },
+   "impact": "אורקל נמצאת במרכז הביקורת, וחברות ה-AI שתלויות ב-OpenAI, כמו קורוויב, עשויות להיות מושפעות באופן עקיף.",
+   "k": 2026122659,
+   "macro": "הריכוז של עסקאות תשתית AI אצל לקוח אחד מעלה חששות לגבי יציבות המימון בסקטור.",
+   "src": "Yahoo Finance",
+   "sum": "מייקל בארי מתח ביקורת על אורקל וטען כי צבר ההזמנות הכבד שלה ב-OpenAI מהווה בעיה. המניה נסחרה ב-120.04 דולר ב-24.12.",
+   "t": [
+    "ORCL",
     "CRWV"
    ],
-   "title": "אנתרופיק הצטרפה למדד נאסד״ק-100, וקורוויב הודחה",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/25/anthropic-just-joined-the-nasdaq-100-while-coreweave-was-kicked-out-here-s-the-1-i-d-buy-for-2027/?.tsrc=rss",
+   "title": "מייקל בארי: אורקל עשתה דבר שעלול להיות ״טיפשי באופן קטסטרופלי״",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/michael-burry-oracle-did-something-that-could-be-catastrophically-stupid-its-openai-heavy-backlog-is-the-problem?ref=yahoofinance&tlnk=yf-261225-jwxf93c3&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "26.12.2026",
+   "eff": {
+    "ORCL": "-"
+   },
+   "impact": "אורקל נמצאת בלחץ ניהולי ותפעולי, והדבר עשוי להשפיע על ביצועי החברה בעסקאות הענן.",
+   "k": 2026122660,
+   "macro": "סיכוני המימון והתלות בלקוחות AI גדולים מעמידים את חברות הענן תחת בחינה מוגברת.",
+   "src": "Yahoo Finance",
+   "sum": "עובדים בכירים של אורקל שהרוויחו מעל מיליון דולר ב-2025 עוזבים את החברה, בעוד סיכוני העסקה עם OpenAI גוברים. המניה נסחרה ב-120.04 דולר ב-24.12.",
+   "t": [
+    "ORCL"
+   ],
+   "title": "עובדי אורקל שהרוויחו מעל מיליון דולר ב-2025 עוזבים",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/articles/oracle-employees-earned-1m-2025-150000040.html?.tsrc=rss",
    "auto": true
   }
  ]
