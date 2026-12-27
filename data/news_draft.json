@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-27T18:04+02:00",
+  "generated": "2026-12-27T20:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2933,
+    "input_tokens": 2252,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3817,
+    "output_tokens": 2407,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2245,
+    "input_tokens": 9300,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2515,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 9156,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2238,
+    "output_tokens": 2194,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,14 +37,13 @@
    }
   ],
   "errors": [
-   "main item rejected: ברקליס צופה האטה בצמיחת Anthropic; חדשות רעות לברודקום ['14']",
+   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק — חדשות רעות לברודקום ['14']",
    "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף 10 מיליארד ",
-   "main item duplicate: וול סטריט צופה לאנבידיה שווי של 5.1 טריליון דולר עד סוף 2027",
-   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E"
+   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E מהדור הבא"
   ],
-  "rejected": 1,
-  "items_collected": 199,
-  "items": 199,
+  "rejected": 0,
+  "items_collected": 187,
+  "items": 187,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -81,14 +64,14 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 14,
+   "checked": 4,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 2,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
@@ -96,40 +79,57 @@
    "cat": "שבבים",
    "d": "27.12.2026",
    "eff": {
-    "AVGO": "±"
+    "NVDA": "+"
    },
-   "impact": "ברודקום (AVGO) מושפעת מהרכישה ומהערבות הכספית שלה, שעלולה להוות נטל.",
-   "k": 2026122770,
-   "macro": "משקיעים גדולים ממשיכים לבחון את חשיפת חברות תשתית ה-AI למנועי הביקוש והמימון שלהן.",
+   "impact": "אנבידיה (NVDA) במרכז התחזית; ברודקום ו-AMD נחשבות לחלק מאותו סקטור בינה מלאכותית.",
+   "k": 2026122772,
+   "macro": "הקשר רחב: השוק ממשיך למדוד את שווי ענקיות השבבים לאור השקעות ה-AI.",
    "src": "Yahoo Finance",
-   "sum": "המשקיע מייקל בארי רכש מניית ברודקום (AVGO) וכינה אותה ״מנצחת טבעית״. הכתבה מציינת כי ערבות בסך 43 מיליארד דולר מהווה סיכון מרכזי בהשקעה.",
+   "sum": "לפי כתבה, וול סטריט צופה שאנבידיה תגיע לשווי של 5.1 טריליון דולר עד סוף 2027, וטוענת שהתחזית עשויה להיות נמוכה מדי. המניה נסחרה ב-141.83 דולר ב-24.12, +0.72%.",
    "t": [
-    "AVGO"
+    "NVDA"
    ],
-   "title": "בארי קנה את ברודקום ומכנה אותה ״מנצחת טבעית״",
+   "title": "וול סטריט צופה שאנבידיה תשווה 5.1 טריליון דולר עד סוף 2027",
    "tone": "acc",
-   "url": "https://www.tikr.com/blog/burry-just-bought-broadcom-calling-it-a-natural-winner-its-43-billion-backstop-is-the-catch?ref=yahoofinance&tlnk=yf-261227-q8hj5vvj&.tsrc=rss",
+   "url": "https://www.fool.com/investing/2026/12/27/wall-street-nvidia-worth-usd5-1-trillion-by-end-2027-why-prediction-too-low/?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "קמעונאות",
    "d": "27.12.2026",
    "eff": {
-    "SNDK": "+",
-    "MU": "+"
+    "AMZN": "+"
    },
-   "impact": "סנדיסק (SNDK) ומיקרון (MU), שנהנו מהמגמה, נמצאות במרכז הדיון.",
-   "k": 2026122771,
-   "macro": "ביצועי מגזר הזיכרון משקפים את הביקוש הגבוה לתשתיות AI לאורך השנה.",
+   "impact": "אמזון (AMZN) נהנית מאוטומציה ורובוטיקה במרכזי הלוגיסטיקה שלה.",
+   "k": 2026122773,
+   "macro": "הקשר רחב: השוק בוחן אילו חברות יפיקו תועלת מטכנולוגיות AI מעבר לענן ולשבבים.",
    "src": "Yahoo Finance",
-   "sum": "מניות הזיכרון הובילו בביצועים בקרב מניות ה-AI בשנת 2026. הכתבה בוחנת אם הן מהוות קנייה לקראת 2027.",
+   "sum": "לפי הכותרת, גולדמן סבורה שמרווחי הקמעונאות של אמזון יכולים לגדול בזכות עלויות האוטומציה. מניית AMZN נסחרה ב-274.21 דולר ב-24.12, +0.35%.",
    "t": [
-    "SNDK",
-    "MU"
+    "AMZN"
    ],
-   "title": "מניות הזיכרון היו מניות ה-AI הטובות ביותר ב-2026",
+   "title": "אמזון נחשבת לאחת מאחזקות הרובוטיקה הפחות מוערכות; החישוב של גולדמן מראה מקום לצמיחה במרווחי הקמעונאות",
    "tone": "pos",
-   "url": "https://www.fool.com/investing/2026/12/27/the-best-performing-ai-stocks-of-2026-were-memory-stocks-are-they-buys-for-2027/?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/amazon-is-one-of-the-most-underappreciated-robotics-plays-goldmans-cost-math-says-retail-margins-have-room-to-run?ref=yahoofinance&tlnk=yf-261227-q449r3fm&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "27.12.2026",
+   "eff": {
+    "CVX": "±"
+   },
+   "impact": "אין השפעה ישירה ברורה על מניות התיק; השפעה עקיפה אפשרית על סיכוני אזור ואנרגיה.",
+   "k": 2026122774,
+   "macro": "הקשר רחב: מתיחות ביטחונית באזור ממשיכה להשפיע על מחירי האנרגיה והנזילות.",
+   "src": "CNBC",
+   "sum": "לפי CNBC, הצבא הישראלי הרג מפקד בכיר בחיזבאללה, לפי הודעת הארגון. הידיעה אינה משפיעה ישירות על מניות בתיק.",
+   "t": [
+    "CVX"
+   ],
+   "title": "צה״ל הרג מפקד חיזבאללה, לפי הארגון",
+   "tone": "acc",
+   "url": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
    "auto": true
   }
  ]

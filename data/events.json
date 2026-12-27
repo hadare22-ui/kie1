@@ -217,6 +217,13 @@
    "targets": [
     "ilco:POLI"
    ]
+  },
+  "https://www.tikr.com/blog/barclays-sees-anthropics-growth-slowing-thats-bad-news-for-broadcom-which-backstops-its-racks?ref=yahoofinance&tlnk=yf-261227-jrwrpx4h&.tsrc=rss": {
+   "day": "27.12.2026",
+   "title": "בארקליז צופה שצמיחת אנתרופיק תאט. זו בשורה רעה לברודקום, שמגבה את המדפים שלה",
+   "targets": [
+    "usco:AVGO"
+   ]
   }
  },
  "sections": {
@@ -234,9 +241,21 @@
   "ilco:DSCT": "2026-12-27T15:28+02:00",
   "ilco:FIBI": "2026-12-27T15:28+02:00",
   "ilco:LUMI": "2026-12-27T15:28+02:00",
-  "ilco:MZTF": "2026-12-27T15:28+02:00"
+  "ilco:MZTF": "2026-12-27T15:28+02:00",
+  "usco:AVGO": "2026-12-27T20:24+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-27T20:24+02:00",
+   "review": [
+    "AVGO: בארקליז צופה שצמיחת ההכנסות הרבעונית של אנתרופיק תואטה לכ-14% ברבעון הרביעי של 2026, מכ-47% ברבעון השלישי, ורואה ברבעון "
+   ],
+   "updated": [
+    "AVGO: 1 שורות בציר"
+   ],
+   "events": 1,
+   "calls_left": 7
+  },
   {
    "at": "2026-12-27T15:28+02:00",
    "errors": [
