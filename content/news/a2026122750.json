@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "27.12.2026",
+ "eff": {
+  "SKHY": "+",
+  "SNDK": "+",
+  "MU": "+"
+ },
+ "impact": "SK Hynix (SKHY) נמצאת במרכז הידיעה, ומניית SKHY ירדה ב-2.40% בסוף מסחר 24.12. לסנדיסק (SNDK) וממיקרון (MU) יש חשיפה דומה לשוק הזיכרונות.",
+ "k": 2026122750,
+ "macro": "ענף הזיכרונות נמצא בתנודתיות גבוהה, והשאלה אם מחזור ההזמנות הנוכחי יחזיק מעמד לאורך זמן נשארת פתוחה.",
+ "src": "Yahoo Finance",
+ "sum": "לפי דיווח של TIKR, יצרניות השבבים הקוריאניות גובות מהלקוחות הגדולים תשלום מראש, מה שמעניק להן מעמד של מממנות. מהדיווח עולה כי תשלום מראש של הקונים אינו מעיד על שיא במחזור.",
+ "t": [
+  "SKHY",
+  "SNDK",
+  "MU"
+ ],
+ "title": "יצרניות השבבים הקוריאניות הופכות לקוחות גדולים למלווים",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/koreas-chipmakers-are-turning-big-tech-customers-into-lenders-buyers-paying-upfront-doesnt-look-like-a-peak?ref=yahoofinance&tlnk=yf-261226-fqr3qgqp&.tsrc=rss",
+ "auto": true
+}
