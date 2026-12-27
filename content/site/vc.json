@@ -251,5 +251,152 @@
    "דוח",
    "דוחות ונתונים"
   ]
- ]
+ ],
+ "companies": {
+  "אנתרופיק": {
+   "desc": "מפתחת את מודלי הבינה המלאכותית Claude, ומרוויחה משימוש עסקי ב-API וממנויים (כולל Claude Code).",
+   "public": "ANT",
+   "val": "כ-1.27 טריליון $",
+   "event": "שווי השוק בסוף יום המסחר הראשון. הנפקה בנאסד״ק (ANT) ב-83$ למניה, מעל הטווח של 70–78$; גייסה כ-81.3 מיליארד $. הסבב הפרטי האחרון: 65 מיליארד $ לפי שווי של 965 מיליארד $ אחרי הכסף (28.5.2026).",
+   "date": "19.11.2026",
+   "recent": "נפתחה ב-111.50$ (+34% ממחיר ההנפקה) ונסגרה ביום הראשון ב-97.17$. במאי 2026 קצב ההכנסות השנתי שלה עבר 47 מיליארד $ (החברה).",
+   "src": [
+    [
+     "יאהו פייננס — Opening Day: Anthropic debuts on Nasdaq",
+     "https://finance.yahoo.com/markets/stocks/articles/opening-day-anthropic-debuts-nasdaq-231533809.html"
+    ],
+    [
+     "אנתרופיק — Series H",
+     "https://www.anthropic.com/news/series-h?pubDate=20260528"
+    ]
+   ]
+  },
+  "אופן-איי-איי": {
+   "desc": "מפתחת את ChatGPT ומודלי GPT, ומרוויחה ממנויי ChatGPT לצרכנים ולעסקים, משימוש ב-API ומפרסום.",
+   "val": "852 מיליארד $",
+   "event": "סבב גיוס של 122 מיליארד $ בהתחייבויות, לפי שווי של 852 מיליארד $ אחרי הכסף (הודעת החברה).",
+   "date": "31.3.2026",
+   "recent": "במרץ 2026 דיווחה החברה על הכנסות של 2 מיליארד $ בחודש ועל יותר מ-900 מיליון משתמשים שבועיים ב-ChatGPT.",
+   "src": [
+    [
+     "OpenAI — Accelerating the next phase of AI",
+     "https://openai.com/index/accelerating-the-next-phase-ai/"
+    ]
+   ]
+  },
+  "SpaceX": {
+   "desc": "שיגורי רקטות (Falcon ו-Starship), חוזים עם ממשלת ארה״ב ומשרד ההגנה, ואינטרנט לווייני במנוי (Starlink).",
+   "public": "SPCX",
+   "val": "כ-1.8 טריליון $",
+   "event": "קצת פחות מ-1.8 טריליון $ לפי מחיר ההנפקה. הנפקה בנאסד״ק (SPCX): 555.6 מיליון מניות ב-135$; גייסה כ-75 מיליארד $. ביום המסחר הראשון נסגרה ב-161.50$.",
+   "date": "12.6.2026",
+   "recent": "בשיגור ה-16 של Starship נתפסו לראשונה גם המאיץ וגם החללית במגדל השיגור (AP, 22.12.2026).",
+   "src": [
+    [
+     "TechCrunch — SpaceX prices shares at $135",
+     "https://techcrunch.com/2026/06/11/spacex-officially-prices-shares-at-135-in-the-largest-ipo-ever/"
+    ],
+    [
+     "AP — SpaceX scores its first double catch of Starship",
+     "https://www.wcvb.com/article/spacex-starship-booster-catch-full-recovery-artemis/74770171"
+    ]
+   ]
+  },
+  "Databricks": {
+   "desc": "פלטפורמת נתונים ובינה מלאכותית לעסקים (lakehouse); גובה לפי השימוש בענן.",
+   "val": "236 מיליארד $",
+   "event": "סבב של 4 מיליארד $ בהובלת TPG (רויטרס).",
+   "date": "16.12.2026",
+   "recent": "קצב ההכנסות השנתי עבר 8 מיליארד $ ברבעון השלישי, צמיחה של יותר מ-70% בשנה. השווי עלה ב-24% מ-190 מיליארד $ באוגוסט 2026 (רויטרס).",
+   "src": [
+    [
+     "רויטרס — Databricks valued at $236 billion (דרך The Star)",
+     "https://www.thestar.com.my/tech/tech-news/2026/12/16/databricks-valued-at-236-billion-in-latest-funding-round"
+    ]
+   ]
+  },
+  "Ramp": {
+   "desc": "כרטיסי אשראי לחברות ומערכת לניהול הוצאות ותשלומי ספקים; מרוויחה בעיקר מעמלות כרטיס ומנויי תוכנה.",
+   "val": "78 מיליארד $",
+   "event": "סבב של 3 מיליארד $ בהובלת Coatue — הגיוס השלישי ב-2026.",
+   "date": "16.12.2026",
+   "recent": "צופה הכנסות בקצב שנתי של 2.5 מיליארד $ בסוף 2026 ותזרים חיובי; היקף התשלומים השנתי מעל 350 מיליארד $ (+170% בשנה). השווי כמעט הוכפל בחצי שנה (44 מיליארד $ ביוני).",
+   "src": [
+    [
+     "TechCrunch — Ramp's valuation nearly doubles in 6 months",
+     "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
+    ]
+   ]
+  },
+  "Anduril": {
+   "desc": "טכנולוגיה ביטחונית: רחפנים ומערכות אוטונומיות, הגנה מפני טילים ותוכנת Lattice — בעיקר בחוזים עם צבא ארה״ב ובעלות בריתה.",
+   "val": "90 מיליארד $",
+   "event": "מכירת מניות של עובדים באוקטובר 2026. סבב הגיוס האחרון: 5 מיליארד $ לפי שווי של 61 מיליארד $ (13.5.2026).",
+   "date": "10.2026",
+   "recent": "הכנסות 2025: 2.2 מיליארד $; התחזית ל-2026: 4.3 מיליארד $, עם הפסד תפעולי של כ-1.2 מיליארד $ (יאהו פייננס).",
+   "src": [
+    [
+     "TechCrunch — Anduril raises $5B, doubles valuation to $61B",
+     "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"
+    ],
+    [
+     "יאהו פייננס — Defense Startup Anduril",
+     "https://finance.yahoo.com/markets/stocks/articles/defense-startup-anduril-raising-over-152304846.html"
+    ]
+   ]
+  },
+  "Flock": {
+   "desc": "Flock Safety: מצלמות לזיהוי לוחיות רישוי, רחפנים ותוכנה למשטרות, ערים ועסקים, בעיקר במנוי.",
+   "val": "8.4 מיליארד $",
+   "event": "סבב גיוס באפריל 2026 (לפי אקסיוס).",
+   "date": "4.2026",
+   "recent": "מפטרת כ-28% מהעובדים (יותר מ-350) על רקע ביקורת על שימוש לרעה במצלמות, אחרי עזיבה מרצון של 18% באוקטובר (אקסיוס, 2.12.2026).",
+   "src": [
+    [
+     "אקסיוס — Flock is laying off 28% of its staff",
+     "https://www.axios.com/2026/12/02/flock-safety-layoffs"
+    ]
+   ]
+  },
+  "Mercor": {
+   "desc": "מספקת מומחים אנושיים לאימון, בדיקה ומדידה של מודלי בינה מלאכותית, למעבדות ולחברות.",
+   "val": "20 מיליארד $",
+   "event": "סבב D של 750 מיליון $.",
+   "date": "11.11.2026",
+   "recent": "הכסף מיועד להרחבת כלי הבדיקה למודלים בחברות: מדדים מותאמים לכל לקוח וסדרת המדדים הפומבית APEX.",
+   "src": [
+    [
+     "יאהו פייננס — Mercor raises $750m",
+     "https://finance.yahoo.com/news/mercor-raises-750m-expand-ai-101538708.html"
+    ]
+   ]
+  },
+  "Revolut": {
+   "desc": "בנק דיגיטלי ואפליקציית פיננסים בריטית; מרוויחה מעמלות כרטיס, מנויים, המרת מט״ח ומסחר, וריבית על פיקדונות.",
+   "val": "115 מיליארד $",
+   "event": "מכירת מניות קיימות (בלי כסף חדש לחברה).",
+   "date": "4.11.2026",
+   "recent": "השווי עלה ב-53% בשנה. ב-2025: הכנסות של כ-6 מיליארד $ ושולי רווח של 38%, יותר מ-80 מיליון לקוחות; קיבלה אישור מותנה לבנק בארה״ב, שצפוי לפעול במחצית הראשונה של 2027.",
+   "src": [
+    [
+     "TechCrunch (דרך יאהו פייננס) — Revolut's valuation jumps 53% to $115B",
+     "https://finance.yahoo.com/markets/stocks/articles/revolut-valuation-jumps-53-115b-141010626.html"
+    ]
+   ]
+  },
+  "Erebor": {
+   "desc": "בנק אמריקאי חדש שהקימו פאלמר לאקי ואחרים, לחברות טכנולוגיה, ביטחון, אנרגיה וקריפטו; מרוויח מאשראי ומשירותי בנק.",
+   "val": "8 מיליארד $ (מו״מ)",
+   "event": "8 מיליארד $ לפני הכסף, במשא ומתן. דווח שהבנק קרוב לגיוס של כ-1.5 מיליארד $ (אקסיוס); לא אושר שהסבב נסגר.",
+   "date": "8.2026",
+   "recent": "",
+   "src": [
+    [
+     "אקסיוס — Erebor nears $1.5B raise at $8B valuation",
+     "https://www.axios.com/pro/fintech-deals/2026/08/10/erebor-raise-8-billion-valuation"
+    ]
+   ]
+  }
+ },
+ "companiesNote": "השווי האחרון שפורסם לכל חברה (סבב גיוס, מכירת מניות או הנפקה) לפי המקור המצוין. חברה פרטית לא מתומחרת כל יום — השווי האמיתי יכול להיות שונה."
 }
