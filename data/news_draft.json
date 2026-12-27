@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-27T13:26+02:00",
+  "generated": "2026-12-27T15:29+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3007,
+    "input_tokens": 3015,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3482,
+    "output_tokens": 3633,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 581,
+    "input_tokens": 9787,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 176,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 9404,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2463,
+    "output_tokens": 2280,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -54,11 +38,11 @@
   ],
   "errors": [
    "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E",
-   "main item duplicate: אורקל: תזקיק המזומנים צפוי להסתיים בתוך כ-10 חודשים"
+   "main item rejected: שיעורי ביטחון עולים: תקיפות ישראליות וחיסול מפקד בחיזבאללה []"
   ],
-  "rejected": 6,
-  "items_collected": 203,
-  "items": 203,
+  "rejected": 5,
+  "items_collected": 202,
+  "items": 201,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -79,7 +63,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 9,
+   "checked": 7,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
@@ -94,21 +78,21 @@
    "cat": "ענן",
    "d": "27.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "±"
+    "CRWV": "-",
+    "NVDA": "±"
    },
-   "impact": "נביוס (NBIS) עומדת במרכז הכתבה; הכותרת מטילה ספק בביצועיה לאורך 2027, בעוד קורוויב (CRWV) נבחנת מולה באותו נושא תשתיות הניאוקלאוד.",
-   "k": 2026122762,
-   "macro": "שוק תשתיות הניאוקלאוד והבינה המלאכותית נבחן כעת לפי שאלות של מימון והשקעות הון.",
+   "impact": "קורוויב (CRWV) חשופה לתלות בחומרה של אנבידיה, והביקורת עלולה להשפיע על תמחורה; אנבידיה (NVDA) עצמה נסחרה ב-141.83 דולר.",
+   "k": 2026122766,
+   "macro": "שאלות על תמחור ותלות בשרשרת ה-AI מתעוררות לקראת 2027.",
    "src": "Yahoo Finance",
-   "sum": "כותרת מאמר מדווחת כי מניית נביוס צפויה להתקשות בשנה הבאה. המניה נסחרה ב-95.17 דולר בתאריך 24.12 עם שינוי יומי של -0.15%.",
+   "sum": "המשקיע ג'ים שאנוס העלה שאלה ביקורתית לגבי תמחור עסקי בינה מלאכותית התלויים באנבידיה. קורוויב נסחרה ב-57.05 דולר, עלייה של 2.35% במסחר האחרון.",
    "t": [
-    "NBIS",
-    "CRWV"
+    "CRWV",
+    "NVDA"
    ],
-   "title": "למה מניית נביוס צפויה להתקשות ב-2027",
+   "title": "ג'ים שאנוס שואל מדוע כל \"עסק תלוי לחלוטין\" באנבידיה צריך להיסחר מעל שוויה",
    "tone": "warn",
-   "url": "https://www.fool.com/investing/2026/12/27/why-nebius-stock-is-likely-to-struggle-in-2027/?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/jim-chanos-asks-why-any-ai-business-wholly-dependent-on-nvidia-should-trade-above-it-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-hv48xj68&.tsrc=rss",
    "auto": true
   },
   {
@@ -119,67 +103,61 @@
     "AMZN": "±",
     "DXYZ": "±"
    },
-   "impact": "אנתרופיק (ANT) נמצאת במרכז הכתבה; אמזון (AMZN) ודקסטר טק (DXYZ) מוזכרות כחלק מהשוואת ההשקעה בתחום הבינה המלאכותית.",
-   "k": 2026122763,
-   "macro": "הנפקת החברות המובילות בתחום הבינה המלאכותית מעוררת שאלות על שווי ותשואה יחסית לשוק.",
+   "impact": "אנתרופיק (ANT) עצמה מושפעת מהתחזית, וההשפעה העקיפה נוגעת לאמזון (AMZN) שמחזיקה בה ולמניות ה-AI בתיק.",
+   "k": 2026122767,
+   "macro": "הצמיחה בחברות הבינה המלאכותית הפרטיות והציבוריות נבחנת מחדש לקראת סוף השנה.",
    "src": "Yahoo Finance",
-   "sum": "כתבה מציגה תחזית לפיה מניית אנתרופיק תפגר אחרי מדד S&P 500 במהלך 2027. המניה עלתה ב-2.71% ל-157.05 דולר בתאריך 24.12.",
+   "sum": "ברקליז צופה שהצמיחה הרבעונית של אנתרופיק תאט לכ-14%, ורואה ברבעון הרביעי את השפל. המניה נסחרה ב-157.05 דולר, עלייה של 2.71%.",
    "t": [
     "ANT",
     "AMZN",
     "DXYZ"
    ],
-   "title": "תחזית: מניית אנתרופיק תפגר אחרי מדד S&P 500 ב-2027",
+   "title": "ברקליז צופה האטה בצמיחה הרבעונית של אנתרופיק לכ-14%",
    "tone": "warn",
-   "url": "https://www.fool.com/investing/2026/12/26/prediction-anthropic-stock-will-underperform-the-s-and-p-500-in-2027-here-s-why/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "27.12.2026",
-   "eff": {
-    "AMZN": "+",
-    "NVDA": "-",
-    "AVGO": "±"
-   },
-   "impact": "אמזון (AMZN) נהנית מהתחזקות עסק השבבים שלה; אנבידיה (NVDA) ובראודקום (AVGO) חשופות לתחרות בתחום שבבי הבינה המלאכותית.",
-   "k": 2026122764,
-   "macro": "חברות הענן הגדולות מפתחות שבבים פנימיים, מה שמשנה את מאזן הכוחות בשוק השבבים לבינה מלאכותית.",
-   "src": "Yahoo Finance",
-   "sum": "כותרת מדווחת כי עסק השבבים של אמזון הופך ליתרון תחרותי עצמאי. המניה נסחרה ב-274.21 דולר בתאריך 24.12 עם שינוי של +0.35%.",
-   "t": [
-    "AMZN",
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "עסק השבבים של אמזון הופך למבצר משלו",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/26/amazon-s-chip-business-is-becoming-a-moat-of-its-own/?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/barclays-sees-anthropics-quarterly-growth-slowing-to-about-14-we-see-4q-as-the-trough-time-to-buy?ref=yahoofinance&tlnk=yf-261227-f3mp242x&.tsrc=rss",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "27.12.2026",
    "eff": {
-    "MU": "+",
-    "MSFT": "-",
-    "AAPL": "-",
-    "META": "-"
+    "MU": "-",
+    "SNDK": "-",
+    "ORCL": "-"
    },
-   "impact": "מיקרון (MU) ונהנית מזרם המזומנים שמופנה אליה; מיקרוסופט (MSFT), אפל (AAPL) ומטא (META) מושפעות מירידת רכישות העצמיות שלהן.",
-   "k": 2026122765,
-   "macro": "שינוי בהתנהגות הון של ענקיות הטכנולוגיה מסמן מעבר של הכסף לכיוון חברות זיכרון ושבבים.",
+   "impact": "מיקרון (MU) וסנדיסק (SNDK) מושפעות מהחשש שהביקוש לזיכרון תלוי בהוצאות הון של ענקיות הטכנולוגיה; אורקל (ORCL) מוזכרת כסימן לחשש זה.",
+   "k": 2026122768,
+   "macro": "השוק בוחן האם השקעות התשתית בבינה מלאכותית ימשיכו לתמוך בביקוש לשבבי זיכרון.",
    "src": "Yahoo Finance",
-   "sum": "על פי ג׳וש בראון, רכישות העצמיות של ענקיות הטכנולוגיה קרסו השנה, והמזומנים זורמים לכיוון מיקרון. מיקרון נסחרה ב-760.19 דולר בתאריך 24.12 עם שינוי של -1.41%.",
+   "sum": "דוחות מיקרון היו חזקים, אך המניה לא זכתה לתגמול בשוק בשל חששות מהוצאות ה-AI. מניית מיקרון נסחרה ב-760.19 דולר, ירידה של 1.41%.",
    "t": [
     "MU",
-    "MSFT",
-    "AAPL",
-    "META"
+    "SNDK",
+    "ORCL"
    ],
-   "title": "ביצועי רכישות העצמיות של ענקיות הטכנולוגיה קרסו השנה",
+   "title": "הרווחים החזקים של מיקרון לא תוגמלו תחת בחינה של הוצאות AI",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/microns-great-earnings-went-unrewarded-under-ai-spending-scrutiny-oracles-24-week-says-memory-is-the-real-worry?ref=yahoofinance&tlnk=yf-261226-9fh9qr69&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "27.12.2026",
+   "eff": {
+    "NVDA": "±"
+   },
+   "impact": "אנבידיה (NVDA) עשויה להיתפס כחשופה לתמיכה פוליטית, וההשפעה נוגעת גם לשבבים ולמניות תשתית ה-AI בתיק.",
+   "k": 2026122769,
+   "macro": "הקשר בין מדיניות הממשל לענקיות השבבים נותר רגיש בשוק.",
+   "src": "Yahoo Finance",
+   "sum": "הנשיא טראמפ הגן על תמיכתו בג'נסן הואנג ושאל האם אנבידיה גדולה מכדי להיכשל. מניית אנבידיה נסחרה ב-141.83 דולר, עלייה של 0.72%.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "טראמפ מגן על תמיכתו בג'נסן הואנג: \"אני לא רוצה לנהל שפל כלכלי\"",
    "tone": "acc",
-   "url": "https://www.tikr.com/blog/big-techs-buybacks-have-collapsed-this-year-that-cash-is-flowing-into-the-microns-per-josh-brown?ref=yahoofinance&tlnk=yf-261226-m5hcxq2x&.tsrc=rss",
+   "url": "https://www.tikr.com/blog/trump-defends-backing-jensen-huang-i-dont-want-to-preside-over-a-depression-is-nvidia-too-big-to-fail?ref=yahoofinance&tlnk=yf-261227-ff7c95pj&.tsrc=rss",
    "auto": true
   }
  ]

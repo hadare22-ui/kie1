@@ -1,0 +1,23 @@
+{
+ "cat": "בינה מלאכותית",
+ "d": "27.12.2026",
+ "eff": {
+  "ANT": "-",
+  "AMZN": "±",
+  "DXYZ": "±"
+ },
+ "impact": "אנתרופיק (ANT) עצמה מושפעת מהתחזית, וההשפעה העקיפה נוגעת לאמזון (AMZN) שמחזיקה בה ולמניות ה-AI בתיק.",
+ "k": 2026122767,
+ "macro": "הצמיחה בחברות הבינה המלאכותית הפרטיות והציבוריות נבחנת מחדש לקראת סוף השנה.",
+ "src": "Yahoo Finance",
+ "sum": "ברקליז צופה שהצמיחה הרבעונית של אנתרופיק תאט לכ-14%, ורואה ברבעון הרביעי את השפל. המניה נסחרה ב-157.05 דולר, עלייה של 2.71%.",
+ "t": [
+  "ANT",
+  "AMZN",
+  "DXYZ"
+ ],
+ "title": "ברקליז צופה האטה בצמיחה הרבעונית של אנתרופיק לכ-14%",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/barclays-sees-anthropics-quarterly-growth-slowing-to-about-14-we-see-4q-as-the-trough-time-to-buy?ref=yahoofinance&tlnk=yf-261227-f3mp242x&.tsrc=rss",
+ "auto": true
+}

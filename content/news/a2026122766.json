@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "27.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NVDA": "±"
+ },
+ "impact": "קורוויב (CRWV) חשופה לתלות בחומרה של אנבידיה, והביקורת עלולה להשפיע על תמחורה; אנבידיה (NVDA) עצמה נסחרה ב-141.83 דולר.",
+ "k": 2026122766,
+ "macro": "שאלות על תמחור ותלות בשרשרת ה-AI מתעוררות לקראת 2027.",
+ "src": "Yahoo Finance",
+ "sum": "המשקיע ג'ים שאנוס העלה שאלה ביקורתית לגבי תמחור עסקי בינה מלאכותית התלויים באנבידיה. קורוויב נסחרה ב-57.05 דולר, עלייה של 2.35% במסחר האחרון.",
+ "t": [
+  "CRWV",
+  "NVDA"
+ ],
+ "title": "ג'ים שאנוס שואל מדוע כל \"עסק תלוי לחלוטין\" באנבידיה צריך להיסחר מעל שוויה",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/jim-chanos-asks-why-any-ai-business-wholly-dependent-on-nvidia-should-trade-above-it-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-hv48xj68&.tsrc=rss",
+ "auto": true
+}

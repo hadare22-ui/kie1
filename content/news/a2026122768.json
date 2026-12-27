@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "27.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "ORCL": "-"
+ },
+ "impact": "מיקרון (MU) וסנדיסק (SNDK) מושפעות מהחשש שהביקוש לזיכרון תלוי בהוצאות הון של ענקיות הטכנולוגיה; אורקל (ORCL) מוזכרת כסימן לחשש זה.",
+ "k": 2026122768,
+ "macro": "השוק בוחן האם השקעות התשתית בבינה מלאכותית ימשיכו לתמוך בביקוש לשבבי זיכרון.",
+ "src": "Yahoo Finance",
+ "sum": "דוחות מיקרון היו חזקים, אך המניה לא זכתה לתגמול בשוק בשל חששות מהוצאות ה-AI. מניית מיקרון נסחרה ב-760.19 דולר, ירידה של 1.41%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "ORCL"
+ ],
+ "title": "הרווחים החזקים של מיקרון לא תוגמלו תחת בחינה של הוצאות AI",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/microns-great-earnings-went-unrewarded-under-ai-spending-scrutiny-oracles-24-week-says-memory-is-the-real-worry?ref=yahoofinance&tlnk=yf-261226-9fh9qr69&.tsrc=rss",
+ "auto": true
+}

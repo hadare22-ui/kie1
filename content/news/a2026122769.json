@@ -1,0 +1,19 @@
+{
+ "cat": "מאקרו",
+ "d": "27.12.2026",
+ "eff": {
+  "NVDA": "±"
+ },
+ "impact": "אנבידיה (NVDA) עשויה להיתפס כחשופה לתמיכה פוליטית, וההשפעה נוגעת גם לשבבים ולמניות תשתית ה-AI בתיק.",
+ "k": 2026122769,
+ "macro": "הקשר בין מדיניות הממשל לענקיות השבבים נותר רגיש בשוק.",
+ "src": "Yahoo Finance",
+ "sum": "הנשיא טראמפ הגן על תמיכתו בג'נסן הואנג ושאל האם אנבידיה גדולה מכדי להיכשל. מניית אנבידיה נסחרה ב-141.83 דולר, עלייה של 0.72%.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "טראמפ מגן על תמיכתו בג'נסן הואנג: \"אני לא רוצה לנהל שפל כלכלי\"",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/trump-defends-backing-jensen-huang-i-dont-want-to-preside-over-a-depression-is-nvidia-too-big-to-fail?ref=yahoofinance&tlnk=yf-261227-ff7c95pj&.tsrc=rss",
+ "auto": true
+}
