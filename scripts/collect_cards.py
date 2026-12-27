@@ -16,7 +16,8 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/cards.json"
-INFO_DAYS, INFO_MAX, DESC_MAX, NQ = 7, 140, 60, 9
+INFO_DAYS, INFO_MAX, DESC_MAX, NQ = 7, 140, 150, 9
+CARD_V = 2  # 2: דיבידנד באחוזים ותאריך הדוח הבא/האחרון — כרטיס בגרסה ישנה נשלף מחדש
 SECT_HE = {"Technology": "טכנולוגיה", "Healthcare": "בריאות", "Financial Services": "פיננסים", "Consumer Cyclical": "צריכה מחזורית",
            "Consumer Defensive": "צריכה בסיסית", "Communication Services": "תקשורת", "Industrials": "תעשייה", "Energy": "אנרגיה",
            "Utilities": "תשתיות", "Real Estate": "נדל״ן", "Basic Materials": "חומרי גלם"}
@@ -72,6 +73,10 @@ def price_block(s, today):
         if len(w) >= 15:
             q[e.isoformat()] = [round(float(w.min()), 2), round(float(w.max()), 2), round(float(w.mean()), 2), round(float(w.iloc[-1]), 2)]
     out["q"] = q
+    mon = {}
+    for x, v in zip(s.index, s.values):  # מחיר סוף חודש, 24 החודשים האחרונים — לגרף בכרטיס המניה
+        mon[x.strftime("%Y-%m")] = round(float(v), 2)
+    out["m"] = [[k, mon[k]] for k in sorted(mon)][-24:]
     return out
 
 
@@ -84,21 +89,23 @@ def info_block(i):
         except (TypeError, ValueError):
             return None
         return round(v, r) if v == v and abs(v) != float("inf") else None
-    ts = i.get("earningsTimestamp") or i.get("earningsTimestampStart")
-    nxt = dt.datetime.fromtimestamp(ts, dt.timezone.utc).date().isoformat() if isinstance(ts, (int, float)) and ts > 0 else None
+    # 27.12: earningsTimestamp הוא לפעמים הדוח האחרון (GRMN: "הדוח הבא 28.10") — הבא רק אם הוא בעתיד, אחרת "האחרון"
+    today = dt.date.today().isoformat()
+    ds = sorted({dt.datetime.fromtimestamp(v, dt.timezone.utc).date().isoformat() for v in (i.get(k) for k in ("earningsTimestamp", "earningsTimestampStart", "earningsTimestampEnd")) if isinstance(v, (int, float)) and v > 0})
+    nxt = next((d for d in ds if d >= today), None)
+    last = next((d for d in reversed(ds) if d < today), None)
     out = {"name": i.get("longName") or i.get("shortName"), "sector": SECT_HE.get(i.get("sector")),
            "mcap": n("marketCap", 0), "pe": n("trailingPE", 1), "fpe": n("forwardPE", 1), "ps": n("priceToSalesTrailing12Months", 1),
            "dy": n("dividendYield", 2), "rev_g": n("revenueGrowth", 3), "nm": n("profitMargins", 3), "beta": n("beta", 2),
            "rec": REC_HE.get(i.get("recommendationKey")), "rec_m": n("recommendationMean", 2), "an": n("numberOfAnalystOpinions", 0),
            "tg": n("targetMeanPrice", 2), "tg_hi": n("targetHighPrice", 2), "tg_lo": n("targetLowPrice", 2),
-           "hi52": n("fiftyTwoWeekHigh", 2), "lo52": n("fiftyTwoWeekLow", 2), "next_er": nxt,
+           "hi52": n("fiftyTwoWeekHigh", 2), "lo52": n("fiftyTwoWeekLow", 2), "next_er": nxt, "last_er": last,
            "_sum": (i.get("longBusinessSummary") or "")[:1200]}
     if out["rev_g"] is not None:
         out["rev_g"] = round(out["rev_g"] * 100, 1)
     if out["nm"] is not None:
         out["nm"] = round(out["nm"] * 100, 1)
-    if out["dy"] is not None and out["dy"] < 1:  # יאהו מחזירה לפעמים שבר ולפעמים אחוז
-        out["dy"] = round(out["dy"] * 100, 2)
+    # 27.12: dividendYield של יאהו כבר באחוזים (META 0.3 = 0.3%, לא 30%)
     if out["an"] is not None:
         out["an"] = int(out["an"])
     return {k: v for k, v in out.items() if v not in (None, "")}
@@ -146,7 +153,7 @@ def run(today, names, closes, info_get, key=None, ask=None, path=OUT):
             pb = price_block(s, today)
             if pb:
                 c.update(pb)
-    stale = sorted([t for t in names if (cards[t].get("upd") or "") < (today - dt.timedelta(days=INFO_DAYS)).isoformat()],
+    stale = sorted([t for t in names if (cards[t].get("upd") or "") < (today - dt.timedelta(days=INFO_DAYS)).isoformat() or cards[t].get("v") != CARD_V],
                    key=lambda t: cards[t].get("upd") or "")[:INFO_MAX]
     nerr = 0
     for t in stale:
@@ -158,7 +165,11 @@ def run(today, names, closes, info_get, key=None, ask=None, path=OUT):
             continue
         if len(ib) > 2:
             cards[t].update(ib)
-            cards[t]["upd"] = today.isoformat()
+            cards[t]["upd"], cards[t]["v"] = today.isoformat(), CARD_V
+            if "next_er" not in ib:
+                cards[t].pop("next_er", None)
+            if cards[t].get("dy") and "dy" not in ib:
+                cards[t].pop("dy", None)
     todo = [t for t in names if cards[t].get("_sum") and not cards[t].get("about")][:DESC_MAX]
     nd = describe(cards, todo, key, ask)
     for c in cards.values():

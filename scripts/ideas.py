@@ -549,7 +549,7 @@ def scoreboard(ideas, prices, bench):
     return out
 
 
-def why_now(ideas, log, max_n=10):
+def why_now(ideas, log, max_n=30):
     """'למה עכשיו': שני משפטים בעברית לכל רעיון חדש, מהעובדות של הרעיון בלבד (Haiku). מספר שאינו בעובדות — המשפט נמחק."""
     import os
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -569,7 +569,7 @@ def why_now(ideas, log, max_n=10):
               "רק מהעובדות שקיבלת: כל מספר חייב להופיע בהן. בלי המלצה ('כדאי לקנות'), בלי תחזית מחיר, בלי הערות על הנתונים.\n"
               "החזר JSON בלבד: רשימה של {'i', 'why'} (במירכאות כפולות, JSON תקין).\n\n" + json.dumps(facts, ensure_ascii=False))
     try:
-        res = ask({"model": os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5", "max_tokens": 2500, "messages": [{"role": "user", "content": prompt}]}, key)
+        res = ask({"model": os.environ.get("BRIEF_MODEL") or "claude-haiku-5-5", "max_tokens": 6000, "messages": [{"role": "user", "content": prompt}]}, key)
         out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
     except Exception as e:  # noqa: BLE001
         log["errors"].append(f"why: {str(e)[:150]}")
