@@ -269,7 +269,63 @@
      "אנתרופיק — Series H",
      "https://www.anthropic.com/news/series-h?pubDate=20260528"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2023-12",
+     "v": 18400000000.0,
+     "t": "סבב C",
+     "u": "https://news.crunchbase.com/ai/unicorn-anthropic-funding-menlo-goog-amzn/",
+     "r": 750000000.0
+    },
+    {
+     "d": "2025-03",
+     "v": 61500000000.0,
+     "t": "סבב E",
+     "u": "https://techcrunch.com/2025/03/03/anthropic-raises-3-5b-to-fuel-its-ai-ambitions/",
+     "r": 3500000000.0
+    },
+    {
+     "d": "2025-09",
+     "v": 183000000000.0,
+     "t": "סבב F",
+     "u": "https://techcrunch.com/2025/09/02/anthropic-raises-13b-series-f-at-183b-valuation",
+     "r": 13000000000.0
+    },
+    {
+     "d": "2026-02",
+     "v": 380000000000.0,
+     "t": "סבב G",
+     "u": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+     "r": 30000000000.0
+    },
+    {
+     "d": "2026-05",
+     "v": 965000000000.0,
+     "t": "סבב H",
+     "u": "https://www.anthropic.com/news/series-h",
+     "r": 65000000000.0
+    },
+    {
+     "d": "2026-11",
+     "v": 1270000000000.0,
+     "t": "הנפקה (סוף יום ראשון)",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/opening-day-anthropic-debuts-nasdaq-231533809.html",
+     "r": 81300000000.0
+    }
+   ],
+   "ipo": [
+    "נסחרת בנאסד״ק מ-19.11.2026 (ANT), במחיר הנפקה של 83$.",
+    "https://finance.yahoo.com/markets/stocks/articles/opening-day-anthropic-debuts-nasdaq-231533809.html"
+   ],
+   "prof": {
+    "founded": 2021,
+    "hq": "סן פרנסיסקו",
+    "ceo": "דריו אמודיי",
+    "rev": "הכנסות של 33.2 מיליארד $ ב-9 החודשים הראשונים של 2026",
+    "inv": "אמזון, אלפבית, GIC, Coatue, ICONIQ",
+    "u": "https://foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo"
+   }
   },
   "אופן-איי-איי": {
    "desc": "מפתחת את ChatGPT ומודלי GPT, ומרוויחה ממנויי ChatGPT לצרכנים ולעסקים, משימוש ב-API ומפרסום.",
@@ -282,7 +338,56 @@
      "OpenAI — Accelerating the next phase of AI",
      "https://openai.com/index/accelerating-the-next-phase-ai/"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2024-10",
+     "v": 157000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://techcrunch.com/2024/10/02/openai-raises-6-6b-and-is-now-valued-at-157b/",
+     "r": 6600000000.0
+    },
+    {
+     "d": "2025-03",
+     "v": 300000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://techcrunch.com/2026/02/27/openai-raises-110b-in-one-of-the-largest-private-funding-rounds-in-history/",
+     "r": 40000000000.0
+    },
+    {
+     "d": "2025-10",
+     "v": 500000000000.0,
+     "t": "מכירת מניות עובדים",
+     "u": "https://techcrunch.com/2025/10/02/openai-is-the-worlds-most-valuable-private-company-after-private-stock-sale/"
+    },
+    {
+     "d": "2026-03",
+     "v": 852000000000.0,
+     "t": "סבב גיוס (אחרי הכסף)",
+     "u": "https://openai.com/index/accelerating-the-next-phase-ai/",
+     "r": 122000000000.0
+    },
+    {
+     "d": "2026-11",
+     "v": 1250000000000.0,
+     "t": "סבב גיוס — דווח, לא אושר על ידי החברה",
+     "u": "https://www.techbuzz.ai/articles/openai-hits-1-25t-valuation-on-11b-round",
+     "r": 11000000000.0,
+     "n": "דיווח"
+    }
+   ],
+   "ipo": [
+    "הגישה טיוטת תשקיף חסויה ל-SEC ב-8.6.2026; לפי דיווחים מדצמבר, ההנהלה שוקלת לפרסם את התשקיף עד סוף פברואר לקראת הנפקה באביב 2027. החברה: 'עוד לא החלטנו על מועד'.",
+    "https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/"
+   ],
+   "prof": {
+    "founded": 2015,
+    "hq": "סן פרנסיסקו",
+    "ceo": "סם אלטמן",
+    "rev": "הכנסות של 2 מיליארד $ בחודש (מרץ 2026)",
+    "inv": "מיקרוסופט, סופטבנק, אמזון, אנבידיה, Thrive",
+    "u": "https://openai.com/index/accelerating-the-next-phase-ai/"
+   }
   },
   "SpaceX": {
    "desc": "שיגורי רקטות (Falcon ו-Starship), חוזים עם ממשלת ארה״ב ומשרד ההגנה, ואינטרנט לווייני במנוי (Starlink).",
@@ -300,7 +405,52 @@
      "AP — SpaceX scores its first double catch of Starship",
      "https://www.wcvb.com/article/spacex-starship-booster-catch-full-recovery-artemis/74770171"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2024-06",
+     "v": 210000000000.0,
+     "t": "הצעת רכש לבעלי מניות",
+     "u": "https://business-standard.com/world-news/musk-s-spacex-tender-offer-said-to-value-company-at-record-210-billion-124062700217_1.html"
+    },
+    {
+     "d": "2024-12",
+     "v": 350000000000.0,
+     "t": "מכירת מניות פנימית",
+     "u": "https://www.business-standard.com/world-news/spacex-eyes-share-sale-deals-valuation-likely-to-hit-around-400-billion-125070900343_1.html"
+    },
+    {
+     "d": "2025-07",
+     "v": 400000000000.0,
+     "t": "מכירת מניות",
+     "u": "https://fortune.com/2025/12/13/spacex-ipo-plan-2026-secondary-offering-insider-share-sale-800-billion-valuation"
+    },
+    {
+     "d": "2025-12",
+     "v": 800000000000.0,
+     "t": "מכירת מניות פנימית",
+     "u": "https://fortune.com/2025/12/13/spacex-ipo-plan-2026-secondary-offering-insider-share-sale-800-billion-valuation"
+    },
+    {
+     "d": "2026-06",
+     "v": 1800000000000.0,
+     "t": "הנפקה (במחיר ההנפקה)",
+     "u": "https://techcrunch.com/2026/06/11/spacex-officially-prices-shares-at-135-in-the-largest-ipo-ever/",
+     "r": 75000000000.0
+    }
+   ],
+   "ipo": [
+    "נסחרת בנאסד״ק מ-12.6.2026 (SPCX), במחיר הנפקה של 135$.",
+    "https://techcrunch.com/2026/06/16/spacex-is-public-everything-you-need-to-know-post-ipo/"
+   ],
+   "prof": {
+    "founded": 2002,
+    "hq": "סטארבייס, טקסס",
+    "ceo": "אילון מאסק",
+    "rev": "הכנסות של 19.3 מיליארד $ ב-12 החודשים עד מרץ 2026",
+    "inv": "אלפבית, Valor, Founders Fund, פידליטי",
+    "u": "https://www.renaissancecapital.com/IPO-Center/News/119552/spacex-sets-terms-for-record-breaking-75-billion-ipo"
+   }
   },
   "Databricks": {
    "desc": "פלטפורמת נתונים ובינה מלאכותית לעסקים (lakehouse); גובה לפי השימוש בענן.",
@@ -313,7 +463,63 @@
      "רויטרס — Databricks valued at $236 billion (דרך The Star)",
      "https://www.thestar.com.my/tech/tech-news/2026/12/16/databricks-valued-at-236-billion-in-latest-funding-round"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2023-09",
+     "v": 43000000000.0,
+     "t": "סבב I",
+     "u": "https://www.databricks.com/de/company/newsroom/press-releases/databricks-raises-series-i-investment-43b-valuation",
+     "r": 500000000.0
+    },
+    {
+     "d": "2024-12",
+     "v": 62000000000.0,
+     "t": "סבב J",
+     "u": "https://www.databricks.com/company/newsroom/press-releases/databricks-raising-10b-series-j-investment-62b-valuation",
+     "r": 10000000000.0
+    },
+    {
+     "d": "2025-09",
+     "v": 100000000000.0,
+     "t": "סבב K",
+     "u": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-4b-revenue-run-rate-exceeding-1b-ai-revenue",
+     "r": 1000000000.0
+    },
+    {
+     "d": "2025-12",
+     "v": 134000000000.0,
+     "t": "סבב L",
+     "u": "https://techcrunch.com/2025/12/16/databricks-raises-4b-at-134b-valuation-as-its-ai-business-heats-up",
+     "r": 4000000000.0
+    },
+    {
+     "d": "2026-08",
+     "v": 190000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://thenextweb.com/news/databricks-closes-5-billion-round-at-190-billion-valuation",
+     "r": 5000000000.0
+    },
+    {
+     "d": "2026-12",
+     "v": 236000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn",
+     "r": 4000000000.0
+    }
+   ],
+   "ipo": [
+    "לא הוגש תשקיף. המנכ״ל עלי גודסי אמר ב-16.12.2026 'נהיה ציבוריים', וייתכן ב-2027.",
+    "https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn"
+   ],
+   "prof": {
+    "founded": 2013,
+    "hq": "סן פרנסיסקו",
+    "ceo": "עלי גודסי",
+    "rev": "קצב הכנסות שנתי של יותר מ-8 מיליארד $ (+70% בשנה)",
+    "inv": "Thrive, אנדריסן הורוביץ, Insight, טי רו פרייס, Coatue",
+    "u": "https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn"
+   }
   },
   "Ramp": {
    "desc": "כרטיסי אשראי לחברות ומערכת לניהול הוצאות ותשלומי ספקים; מרוויחה בעיקר מעמלות כרטיס ומנויי תוכנה.",
@@ -326,7 +532,76 @@
      "TechCrunch — Ramp's valuation nearly doubles in 6 months",
      "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2023-08",
+     "v": 5800000000.0,
+     "t": "סבב D",
+     "u": "https://techcrunch.com/2024/04/17/ramp-raises-another-150-million-co-led-by-khosla-founders-fund-at-a-7-65b-valuation",
+     "r": 300000000.0
+    },
+    {
+     "d": "2024-04",
+     "v": 7650000000.0,
+     "t": "הרחבת סבב D",
+     "u": "https://techcrunch.com/2024/04/17/ramp-raises-another-150-million-co-led-by-khosla-founders-fund-at-a-7-65b-valuation",
+     "r": 150000000.0
+    },
+    {
+     "d": "2025-03",
+     "v": 13000000000.0,
+     "t": "מכירת מניות קיימות",
+     "u": "https://techcrunch.com/2025/03/03/fintech-startup-ramp-nearly-doubles-valuation-to-13b-in-secondary-share-sale/"
+    },
+    {
+     "d": "2025-07",
+     "v": 22500000000.0,
+     "t": "סבב E-2",
+     "u": "https://techcrunch.com/2025/07/30/ramp-hits-22-5b-valuation-just-45-days-after-reaching-16b/",
+     "r": 500000000.0
+    },
+    {
+     "d": "2025-11",
+     "v": 32000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://siliconangle.com/2025/11/17/financial-technology-startup-ramp-closes-300m-investment-32b-valuation/",
+     "r": 300000000.0
+    },
+    {
+     "d": "2026-06",
+     "v": 44000000000.0,
+     "t": "סבב F",
+     "u": "https://otpp.com/en-ca/about-us/news-and-insights/2026/ramp-raises-series-f-at-44-billion-valuation/",
+     "r": 750000000.0
+    },
+    {
+     "d": "2026-10",
+     "v": 60000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://techfundingnews.com/ramp-raises-1-85b-at-60b-valuation-as-annualised-revenue-tops-2b/",
+     "r": 1850000000.0
+    },
+    {
+     "d": "2026-12",
+     "v": 78000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
+     "r": 3000000000.0
+    }
+   ],
+   "ipo": [
+    "אין תוכנית הנפקה ידועה.",
+    null
+   ],
+   "prof": {
+    "founded": 2019,
+    "hq": "ניו יורק",
+    "ceo": "אריק גליימן",
+    "rev": "צופה הכנסות בקצב שנתי של יותר מ-2.5 מיליארד $ בסוף 2026",
+    "inv": "Founders Fund, Thrive, ICONIQ, Coatue, Khosla",
+    "u": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
+   }
   },
   "Anduril": {
    "desc": "טכנולוגיה ביטחונית: רחפנים ומערכות אוטונומיות, הגנה מפני טילים ותוכנת Lattice — בעיקר בחוזים עם צבא ארה״ב ובעלות בריתה.",
@@ -343,20 +618,89 @@
      "יאהו פייננס — Defense Startup Anduril",
      "https://finance.yahoo.com/markets/stocks/articles/defense-startup-anduril-raising-over-152304846.html"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2024-08",
+     "v": 14000000000.0,
+     "t": "סבב F",
+     "u": "https://techcrunch.com/2024/08/07/anduril-raises-1-5b-to-hyper-scale-defense-production",
+     "r": 1500000000.0
+    },
+    {
+     "d": "2025-06",
+     "v": 30500000000.0,
+     "t": "סבב G",
+     "u": "https://news.crunchbase.com/venture/defense-tech-unicorn-anduril-doubles-valuation/",
+     "r": 2500000000.0
+    },
+    {
+     "d": "2026-05",
+     "v": 61000000000.0,
+     "t": "סבב H",
+     "u": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/",
+     "r": 5000000000.0
+    },
+    {
+     "d": "2026-10",
+     "v": 90000000000.0,
+     "t": "מכירת מניות לעובדים",
+     "u": "https://www.benzinga.com/node/63369119"
+    }
+   ],
+   "ipo": [
+    "לא הוגש תשקיף. בנובמבר 2026 אמרה ההנהלה שיש צוות ותקציב להנפקה 'בשנתיים הקרובות'; דיווחים על הנפקה ב-2027 לא אושרו.",
+    "https://www.benzinga.com/node/63369119"
+   ],
+   "prof": {
+    "founded": 2017,
+    "hq": "קוסטה מסה, קליפורניה",
+    "ceo": "בריאן שימפף",
+    "rev": "הכנסות של כ-2.2 מיליארד $ ב-2025",
+    "inv": "Founders Fund, Thrive, אנדריסן הורוביץ, Sands, פידליטי",
+    "u": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"
+   }
   },
   "Flock": {
    "desc": "Flock Safety: מצלמות לזיהוי לוחיות רישוי, רחפנים ותוכנה למשטרות, ערים ועסקים, בעיקר במנוי.",
-   "val": "8.4 מיליארד $",
-   "event": "סבב גיוס באפריל 2026 (לפי אקסיוס).",
-   "date": "4.2026",
+   "val": "8.3 מיליארד $",
+   "event": "סבב H של 500 מיליון $ (אנדריסן הורוביץ, Tiger Global). אקסיוס ציינה 8.4 מיליארד $ מסבב באפריל.",
+   "date": "8.2026",
    "recent": "מפטרת כ-28% מהעובדים (יותר מ-350) על רקע ביקורת על שימוש לרעה במצלמות, אחרי עזיבה מרצון של 18% באוקטובר (אקסיוס, 2.12.2026).",
    "src": [
     [
      "אקסיוס — Flock is laying off 28% of its staff",
      "https://www.axios.com/2026/12/02/flock-safety-layoffs"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2025-03",
+     "v": 7500000000.0,
+     "t": "סבב גיוס",
+     "u": "https://techcrunch.com/2025/03/13/y-combinators-police-surveillance-darling-flock-safety-raises-275m-at-7-5b-valuation",
+     "r": 275000000.0
+    },
+    {
+     "d": "2026-08",
+     "v": 8300000000.0,
+     "t": "סבב H",
+     "u": "https://dealroom.co/news/147728-flock-hits-8-3b-valuation-on-500m-raise-as-camera-backlash-builds/",
+     "r": 500000000.0
+    }
+   ],
+   "ipo": [
+    "אין תוכנית הנפקה ידועה.",
+    null
+   ],
+   "prof": {
+    "founded": 2017,
+    "hq": "אטלנטה",
+    "ceo": "גארט לנגלי",
+    "rev": "הכנסות חוזרות שנתיות של יותר מ-500 מיליון $ (מחצית 2026)",
+    "inv": "אנדריסן הורוביץ, Tiger Global, Bedrock, Greenoaks",
+    "u": "https://fortune.com/2026/08/24/flock-safety-has-been-a-venture-darling-will-data-privacy-controversies-halt-its-rise/"
+   }
   },
   "Mercor": {
    "desc": "מספקת מומחים אנושיים לאימון, בדיקה ומדידה של מודלי בינה מלאכותית, למעבדות ולחברות.",
@@ -369,7 +713,42 @@
      "יאהו פייננס — Mercor raises $750m",
      "https://finance.yahoo.com/news/mercor-raises-750m-expand-ai-101538708.html"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2025-02",
+     "v": 2000000000.0,
+     "t": "סבב B",
+     "u": "https://techcrunch.com/2025/02/20/mercor-an-ai-recruiting-startup-founded-by-21-year-olds-raises-100m-at-2b-valuation",
+     "r": 100000000.0
+    },
+    {
+     "d": "2025-10",
+     "v": 10000000000.0,
+     "t": "סבב C",
+     "u": "https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/",
+     "r": 350000000.0
+    },
+    {
+     "d": "2026-11",
+     "v": 20000000000.0,
+     "t": "סבב D",
+     "u": "https://siliconangle.com/2026/11/10/mercor-raises-750m-at-20b-valuation-to-take-ai-agent-evaluation-to-enterprises/",
+     "r": 750000000.0
+    }
+   ],
+   "ipo": [
+    "אין תוכנית הנפקה ידועה.",
+    null
+   ],
+   "prof": {
+    "founded": 2023,
+    "hq": "סן פרנסיסקו",
+    "ceo": "ברנדן פודי",
+    "rev": "הכנסות ברוטו בקצב שנתי של יותר מ-2 מיליארד $ (יוני 2026)",
+    "inv": "Felicis, Benchmark, General Catalyst, אנבידיה, סיילספורס",
+    "u": "https://dealroom.co/news/137121-mercor-doubles-to-2b-gross-revenue-run-rate-as-ai-labs-buy-expert-data/"
+   }
   },
   "Revolut": {
    "desc": "בנק דיגיטלי ואפליקציית פיננסים בריטית; מרוויחה מעמלות כרטיס, מנויים, המרת מט״ח ומסחר, וריבית על פיקדונות.",
@@ -382,7 +761,39 @@
      "TechCrunch (דרך יאהו פייננס) — Revolut's valuation jumps 53% to $115B",
      "https://finance.yahoo.com/markets/stocks/articles/revolut-valuation-jumps-53-115b-141010626.html"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2024-08",
+     "v": 45000000000.0,
+     "t": "מכירת מניות קיימות",
+     "u": "https://techcrunch.com/2024/08/16/uk-neobank-revolut-valued-at-45b-after-secondary-market-sale"
+    },
+    {
+     "d": "2025-11",
+     "v": 75000000000.0,
+     "t": "מכירת מניות קיימות",
+     "u": "https://tech.eu/2025/11/24/revolut-valued-at-75bn-with-nvidia-and-a16z-joining-investor-roster/"
+    },
+    {
+     "d": "2026-11",
+     "v": 115000000000.0,
+     "t": "מכירת מניות קיימות",
+     "u": "https://tech.eu/2026/11/04/revolut-confirms-115bn-valuation-after-completing-secondary-sale/"
+    }
+   ],
+   "ipo": [
+    "לא הוגש תשקיף. המנכ״ל אמר באפריל 2026 שההנפקה 'בעוד שנתיים' (לא לפני 2028); נשקל רישום כפול בלונדון ובנאסד״ק.",
+    "https://www.euronews.com/2026/09/18/revolut-weighs-dual-listing-in-new-york-and-london-for-its-long-awaited-ipo"
+   ],
+   "prof": {
+    "founded": 2015,
+    "hq": "לונדון",
+    "ceo": "ניק סטורונסקי",
+    "rev": "הכנסות של 4.5 מיליארד ליש״ט ב-2025 ורווח לפני מס של 1.7 מיליארד ליש״ט",
+    "inv": "Coatue, Greenoaks, Dragoneer, פידליטי, טי רו פרייס",
+    "u": "https://dealroom.co/news/127556-revolut-ceo-says-ipo-is-two-years-out-eyes-150-200bn-valuation/"
+   }
   },
   "Erebor": {
    "desc": "בנק אמריקאי חדש שהקימו פאלמר לאקי ואחרים, לחברות טכנולוגיה, ביטחון, אנרגיה וקריפטו; מרוויח מאשראי ומשירותי בנק.",
@@ -395,7 +806,42 @@
      "אקסיוס — Erebor nears $1.5B raise at $8B valuation",
      "https://www.axios.com/pro/fintech-deals/2026/08/10/erebor-raise-8-billion-valuation"
     ]
-   ]
+   ],
+   "hist": [
+    {
+     "d": "2025-07",
+     "v": 2000000000.0,
+     "t": "סבב גיוס",
+     "u": "https://www.benzinga.com/news/topics/25/07/46506798/oculus-founder-palmer-luckeys-lord-of-the-rings-inspired-digital-bank-hits-2-billion-valuation-with-backing-from-founders-fund",
+     "r": 225000000.0
+    },
+    {
+     "d": "2025-12",
+     "v": 4350000000.0,
+     "t": "סבב גיוס",
+     "u": "https://www.theblock.co/news/deals/2025-12-22-banking-startup-erebor-350-million-4-billion-valuation-fdic-approval-axios-383533",
+     "r": 350000000.0
+    },
+    {
+     "d": "2026-08",
+     "v": 8000000000.0,
+     "t": "במשא ומתן (לפני הכסף) — לא נסגר",
+     "u": "https://www.crowdfundinsider.com/2026/08/296293-erebor-bank-nears-1-5b-raise-to-fill-gap-left-by-silicon-valley-bank-demise/",
+     "n": "דיווח"
+    }
+   ],
+   "ipo": [
+    "אין תוכנית הנפקה ידועה.",
+    null
+   ],
+   "prof": {
+    "founded": 2025,
+    "hq": "קולומבוס, אוהיו",
+    "ceo": "אוון רפפורט",
+    "rev": "פיקדונות של 4.6 מיליארד $ (יולי 2026); קיבל רישיון בנק לאומי מלא בפברואר 2026",
+    "inv": "Founders Fund, 8VC, Lux, Haun, אנדריסן הורוביץ",
+    "u": "https://www.crowdfundinsider.com/2026/08/296293-erebor-bank-nears-1-5b-raise-to-fill-gap-left-by-silicon-valley-bank-demise/"
+   }
   }
  },
  "companiesNote": "השווי האחרון שפורסם לכל חברה (סבב גיוס, מכירת מניות או הנפקה) לפי המקור המצוין. חברה פרטית לא מתומחרת כל יום — השווי האמיתי יכול להיות שונה."
