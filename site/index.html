@@ -2814,7 +2814,7 @@ function vStock(t) {
     return '<tr><td><a href="#inv-' + o.f.cik + '">' + esc(o.f.he) + '</a><br><small class="note">' + esc(o.f.quarter) + '</small></td><td class="num">' + (o.r.shares ? N(o.r.w.toFixed(2) + '%') : '—') + '</td><td><span class="pill ' + s[1] + '">' + s[0] + '</span> ' + (o.r.st === 'added' || o.r.st === 'cut' ? invChg(o.r) : '') + '</td><td><small>' + esc(sinceTxt(o.r)) + '</small>' + histBars(o.r.h) + '</td><td>' + (q ? '≈ ' + usd(q[2]) + ' <small class="note">(' + N(f2(q[0])) + '–' + N(f2(q[1])) + ')</small>' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
   return '<div class="hero"><div class="eyebrow">כרטיס מניה' + (c.sector ? ' · ' + esc(c.sector) : '') + '</div><h1><bdi dir="ltr">' + esc(t) + '</bdi> <span class="hl">' + esc(c.name || '') + '</span></h1>' +
     (c.about ? '<p class="lede">' + esc(c.about) + '</p>' : '') + (c.px ? '<p>מחיר ' + usd(c.px) + ' <span class="note">· נכון ל-' + N(isoD(c.d)) + '</span></p>' : '') + '</div>' +
-    stkStory(c) + stkChart(c) + stkFacts(c) + anBlock(c) +
+    stkStory(c) + stkChart(c) + stkFacts(c) + anBlock(c) + stkPeers(t, c) +
     (idea ? '<div class="callout"><b>בסוכן הרעיונות</b> מ-' + N(isoD(idea.date)) + ': ' + esc(idea.triggers.map(function (x) { return x.txt; }).join(' · ')) + ' <a href="#ideas">לעמוד הרעיונות ←</a></div>' : '') +
     (fundsHtml ? '<section class="block"><div class="sec-h"><span class="idx">01</span><h2>אצל משקיעי-העל</h2></div>' + fundsHtml + '</section>' : '') +
     (buys.length ? '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>קניות של מנהלים בחברה</h2></div><div class="tbl-wrap"><table><thead><tr><th>מי</th><th class="num">תאריך</th><th class="num">מניות</th><th class="num">מחיר</th><th class="num">סכום</th></tr></thead><tbody>' +
@@ -2890,6 +2890,47 @@ function invAggStory(A, rowsFor, flow) {
   var both = B.filter(function (x) { return Sl.some(function (y) { return y.t && y.t === x.t; }); }).map(function (x) { return x.t; });
   if (both.length) out.push('על ' + both.slice(0, 4).map(esc).join(', ') + ' הקרנות חלוקות: חלקן קנו וחלקן מכרו באותו רבעון.');
   return out.join(' ');
+}
+/* תוצאות המהלכים של קרן (ב-8 הרבעונים שבהיסטוריה): פוזיציות שנפתחו — מהמחיר הממוצע ברבעון הכניסה עד היום (או עד רבעון היציאה), מול S&P 500 */
+function invTrack(P, f) {
+  var spy = crd('SPY'), rows = [], seen = {};
+  (P.top || []).concat([].concat.apply([], Object.keys(P.moves || {}).map(function (k) { return P.moves[k]; }))).forEach(function (r) {
+    if (!r.h || !r.t || seen[r.cusip]) return; seen[r.cusip] = 1;
+    var c = crd(r.t); if (!c || !c.q) return;
+    var h = r.h, i0 = -1;
+    for (var i = 1; i < h.length; i++) if (h[i][1] && !h[i - 1][1]) i0 = i;  /* הכניסה האחרונה בתוך החלון */
+    if (i0 < 0) return;
+    var e = c.q[h[i0][0]], exitQ = null;
+    for (var j = i0 + 1; j < h.length; j++) if (!h[j][1]) { exitQ = h[j][0]; break; }
+    var x = exitQ ? c.q[exitQ] : null, endPx = exitQ ? (x && x[2]) : c.px;
+    if (!e || !endPx) return;
+    var se = spy && spy.q && spy.q[h[i0][0]], sx = exitQ ? (spy && spy.q && spy.q[exitQ] && spy.q[exitQ][2]) : (spy && spy.px);
+    rows.push({r: r, c: c, inQ: h[i0][0], outQ: exitQ, ent: e[2], end: endPx, ret: (endPx / e[2] - 1) * 100, spx: se && sx ? (sx / se[2] - 1) * 100 : null});
+  });
+  if (rows.length < 3) return '';
+  rows.sort(function (a, b) { return b.ret - a.ret; });
+  var n = rows.length, avg = rows.reduce(function (a, x) { return a + x.ret; }, 0) / n, win = rows.filter(function (x) { return x.ret > 0; }).length;
+  var vs = rows.filter(function (x) { return x.spx != null; }), beat = vs.filter(function (x) { return x.ret > x.spx; }).length, avgS = vs.length ? vs.reduce(function (a, x) { return a + x.spx; }, 0) / vs.length : null;
+  var line = function (x) {
+    return '<tr><td>' + invTk(x.r) + '</td><td>' + esc(qHe(x.inQ)) + '<br><small class="note">≈ ' + usd(x.ent) + '</small></td><td>' + (x.outQ ? 'יצאה ב' + esc(qHe(x.outQ)) + '<br><small class="note">≈ ' + usd(x.end) + '</small>' : 'עדיין מחזיקה<br><small class="note">היום ' + usd(x.end) + '</small>') + '</td>' +
+      '<td class="nr">' + sgnP(x.ret) + '</td><td class="nr">' + (x.spx != null ? sgnP(x.spx) : '—') + '</td></tr>';
+  };
+  var sel = n > 12 ? rows.slice(0, 6).concat(rows.slice(-6)) : rows;
+  return '<section class="block"><div class="sec-h"><span class="idx">04</span><h2>האם הקרן צדקה? תוצאות המהלכים</h2></div>' +
+    '<p class="lede" style="font-size:1rem">מתוך ' + N(n) + ' פוזיציות שהקרן פתחה ב-8 הרבעונים האחרונים (מבין האחזקות והמהלכים שמוצגים כאן), ' + N(win) + ' ברווח. התשואה הממוצעת מהמחיר המשוער בכניסה: ' + sgnP(avg) +
+    (avgS != null ? ', מול ' + sgnP(avgS) + ' ל-S&amp;P 500 באותן תקופות; ' + N(beat) + ' מתוך ' + N(vs.length) + ' עשו יותר מהמדד' : '') + '.</p>' +
+    '<div class="tbl-wrap"><table class="iv-t"><thead><tr><th>מניה</th><th>נכנסה</th><th>יצאה / היום</th><th class="nr">תשואה</th><th class="nr">S&amp;P 500 באותה תקופה</th></tr></thead><tbody>' + sel.map(line).join('') + '</tbody></table></div>' +
+    '<p class="note">' + (n > 12 ? 'מוצגות 6 הטובות ו-6 החלשות. ' : '') + 'מחיר הכניסה והיציאה הם ממוצע מחירי הסגירה ברבעון שבו הדוח הראה את המהלך (הדוח לא מגלה את היום). בלי דיבידנדים ובלי שינויים בתוך הרבעון.</p></section>';
+}
+/* השוואה ל-4 המניות הגדולות באותו סקטור (מהכרטיסים): מכפיל צפוי, תשואה ב-3 חודשים ובשנה, פער מיעד האנליסטים */
+function stkPeers(t, c) {
+  if (!window.CARDS || !c || !c.sector) return '';
+  var P = Object.keys(window.CARDS).filter(function (k) { var x = window.CARDS[k]; return k !== t && k !== 'SPY' && x.sector === c.sector && x.mcap && x.px; })
+    .sort(function (a, b) { return window.CARDS[b].mcap - window.CARDS[a].mcap; }).slice(0, 4);
+  if (P.length < 2) return '';
+  var row = function (k, x, me) { var u = cUp(x); return '<tr' + (me ? ' style="background:rgba(63,224,255,.07)"' : '') + '><td>' + (me ? '<b class="mono">' + esc(k) + '</b>' : '<a class="mono" href="#' + (typeof byT !== 'undefined' && byT[k.toLowerCase()] ? 'co-' + esc(k.toLowerCase()) : 'stk-' + esc(k)) + '">' + esc(k) + '</a>') + ' <small class="note">' + esc((x.name || '').slice(0, 26)) + '</small></td><td class="nr">' + (x.mcap ? invMoney(x.mcap) : '—') + '</td><td class="nr">' + (x.fpe ? N(f2(x.fpe, 1)) : '—') + '</td><td class="nr">' + (okN(x.r3m) ? sgnP(x.r3m) : '—') + '</td><td class="nr">' + (okN(x.r12m) ? sgnP(x.r12m) : '—') + '</td><td class="nr">' + (u != null ? sgnP(u) : '—') + '</td></tr>'; };
+  return '<div><b>מול המניות הגדולות בסקטור ' + esc(c.sector) + '</b><div class="tbl-wrap"><table class="iv-t"><thead><tr><th>מניה</th><th class="nr">שווי שוק</th><th class="nr">מכפיל צפוי</th><th class="nr">3 חודשים</th><th class="nr">שנה</th><th class="nr">עד יעד האנליסטים</th></tr></thead><tbody>' +
+    row(t, c, true) + P.map(function (k) { return row(k, window.CARDS[k]); }).join('') + '</tbody></table></div></div>';
 }
 /* קניות מנהלים בכל היקום (data/insider_buys.json, טופס 4 מהאינדקס היומי של SEC) */
 function invBuys() {
@@ -2984,7 +3025,7 @@ function vInvestor(cik) {
     invAnalysis(P, f) +
     '<section class="block"><div class="sec-h"><span class="idx">02</span><h2>המהלכים ברבעון</h2><span class="note">לחיצה על שורה פותחת ניתוח של המניה</span></div>' + invMovesTable(P, f) +
     '<p class="note">איך לקרוא: דוח 13F מוגש פעם ברבעון ומראה מה הקרן החזיקה ביום האחרון של הרבעון. הוא לא מגלה באיזה יום קנתה או מכרה — רק שזה קרה במהלך הרבעון. לכן המחיר הוא הערכה: ממוצע מחירי הסגירה ברבעון, ובסוגריים הטווח (הנמוך–הגבוה) שבו הקרן יכלה לבצע את העסקה. "מאז" — כמה המניה זזה מאותו מחיר ממוצע ועד היום.</p></section>' +
-    '<section class="block"><div class="sec-h"><span class="idx">03</span><h2>התיק</h2><span class="note">' + P.top.length + ' האחזקות הגדולות · לחיצה פותחת ניתוח</span></div>' + invHoldTable(P, f) + '</section>' +
+    '<section class="block"><div class="sec-h"><span class="idx">03</span><h2>התיק</h2><span class="note">' + P.top.length + ' האחזקות הגדולות · לחיצה פותחת ניתוח</span></div>' + invHoldTable(P, f) + '</section>' + invTrack(P, f) +
     '<p class="note">דוח 13F לרבעון שהסתיים ב-' + isoD(f.period) + (f.prev_period ? ', בהשוואה לדוח של ' + isoD(f.prev_period) : '') + '. אחזקות במניות אמריקאיות בלבד, בלי אופציות ושורט. "מוחזקת" — מאיזה רבעון הקרן מחזיקה ברציפות (עד 8 רבעונים אחורה). מקורות: SEC EDGAR, יאהו פייננס. לא המלצה.</p>';
 }
 function loadIdeas(cb) {
@@ -3027,7 +3068,7 @@ function ideaDetail(i) {
   if (S.de != null) sec.push('חוב להון עצמי ' + S.de.toFixed(2));
   var lv = i.lv ? '<div class="id-sec"><b>רמות בגרף</b> מחיר ' + N(f2(i.lv.px)) + '$ · ממוצע 50 יום ' + N(f2(i.lv.s50)) + '$ · ממוצע 200 יום ' + N(f2(i.lv.s200)) + '$ · שפל שנתי ' + N(f2(i.lv.lo)) + '$ · שיא שנתי ' + N(f2(i.lv.hi)) + '$</div>' : '';
   var link = i.in_port ? '<a href="#co-' + esc(i.t.toLowerCase()) + '">לעמוד החברה ←</a>' : '<a href="#stk-' + esc(i.t) + '">לכרטיס המניה: משקיעי-על, מנהלים, אנליסטים ←</a>';
-  var cd = crd(i.t), about = cd ? '<div class="id-sec"><b>על החברה</b>' + (cd.about ? ' ' + esc(cd.about) : '') + stkStory(cd) + stkFacts(cd) + '</div>' : '';
+  var cd = crd(i.t), about = cd ? '<div class="id-sec"><b>על החברה</b>' + (cd.about ? ' ' + esc(cd.about) : '') + stkStory(cd) + stkChart(cd) + stkFacts(cd) + stkPeers(i.t, cd) + '</div>' : '';
   return '<div class="id-det">' + (i.why ? '<div class="id-sec id-why"><b>למה עכשיו</b> ' + esc(i.why) + '</div>' : '') + about +
     (i.exit ? '<div class="id-sec"><b>כלל היציאה הופעל</b> ' + esc(i.exit.why) + ' ב-' + isoD(i.exit.d) + ': ' + sgnP(i.exit.ret) + ' מול ' + sgnP(i.exit.spx_ret) + ' ל-S&amp;P 500</div>' : '') +
     '<div class="id-sec"><b>למה עלה הרעיון</b><ul>' + i.triggers.map(function (x) { return '<li>' + esc(x.txt) + ' <span class="note">(' + esc(x.src) + (x.d ? ' · ' + isoD(x.d) : '') + ')</span></li>'; }).join('') + '</ul></div>' +
@@ -3167,9 +3208,15 @@ function vVc() {
         f.holdings.slice(0, 3).map(function (x) { return esc(x[0]) + ' ' + x[1] + '%'; }).join(' · ') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">' + esc(V.premiumNote) + '</p>';
   var cos = [], seen = {};
   F.forEach(function (f) { f.holdings.forEach(function (x) { if (!seen[x[0]]) { seen[x[0]] = 1; cos.push(x[0]); } }); });
-  var ov = '<div class="tbl-wrap"><table><thead><tr><th>חברה</th>' + F.map(function (f) { return '<th class="num">' + f.t + ' <small class="note">(' + esc(f.hDate) + ')</small></th>'; }).join('') + '</tr></thead><tbody>' +
-    cos.map(function (c) { return '<tr><td>' + esc(c) + '</td>' + F.map(function (f) { var x = f.holdings.filter(function (y) { return y[0] === c; })[0]; return '<td class="num">' + (x ? x[1] + '%' : '—') + '</td>'; }).join('') + '</tr>'; }).join('') +
-    '<tr><td>מזומן ואג״ח קצרות</td>' + F.map(function (f) { return '<td class="num">' + (f.cash ? f.cash[1] + '%' : '—') + '</td>'; }).join('') + '</tr></tbody></table></div><p class="note">' + esc(V.overlapNote) + '</p>';
+  setTimeout(function () { invRowsBind($('#view')); }, 0);
+  var ov = '<div class="tbl-wrap"><table class="iv-t"><thead><tr><th>חברה</th><th>שווי אחרון</th>' + F.map(function (f) { return '<th class="num">' + f.t + ' <small class="note">(' + esc(f.hDate) + ')</small></th>'; }).join('') + '</tr></thead><tbody>' +
+    cos.map(function (c) { var I = (V.companies || {})[c];
+      return '<tr class="' + (I ? 'iv-row' : '') + '"><td style="max-width:340px">' + (I ? '<span class="id-arr">◂</span> ' : '') + '<b>' + esc(c) + '</b>' + (I && I.public ? ' <a class="mono" href="#stk-' + esc(I.public) + '">' + esc(I.public) + '</a> <span class="pill acc">בבורסה</span>' : '') + (I ? '<div class="note" style="font-size:.8rem;line-height:1.5;margin-top:3px">' + esc(I.desc) + '</div>' : '') + '</td>' +
+        '<td style="white-space:nowrap">' + (I ? '<b>' + esc(I.val) + '</b><br><small class="note">' + esc(I.date) + '</small>' : '—') + '</td>' +
+        F.map(function (f) { var x = f.holdings.filter(function (y) { return y[0] === c; })[0]; return '<td class="num">' + (x ? x[1] + '%' : '—') + '</td>'; }).join('') + '</tr>' +
+        (I ? '<tr class="iv-dr" hidden><td colspan="' + (F.length + 2) + '"><div class="id-det"><p><b>השווי:</b> ' + esc(I.event) + '</p>' + (I.recent ? '<p><b>מה חדש:</b> ' + esc(I.recent) + '</p>' : '') +
+          '<p class="note">מקורות: ' + I.src.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div></td></tr>' : ''); }).join('') +
+    '<tr><td>מזומן ואג״ח קצרות</td><td></td>' + F.map(function (f) { return '<td class="num">' + (f.cash ? f.cash[1] + '%' : '—') + '</td>'; }).join('') + '</tr></tbody></table></div><p class="note">' + esc(V.overlapNote) + (V.companiesNote ? ' ' + esc(V.companiesNote) : '') + ' לחיצה על שורה פותחת את פרטי השווי, מה חדש והמקורות.</p>';
   return '<div class="hero"><div class="eyebrow">הון סיכון וסטארטאפים</div><h1>חברות פרטיות <span class="hl">דרך הבורסה</span>: קרנות, גיוסים ועסקאות</h1><p class="lede">' + esc(V.intro) + '</p></div>' +
     '<nav class="subnav" aria-label="בעמוד זה"><a href="#vc" data-jump="vc-funds">הקרנות</a><a href="#vc" data-jump="vc-overlap">מי מחזיק מה</a><a href="#vc" data-jump="vc-news">חדשות</a></nav>' +
     '<section class="block" id="vc-funds" style="border-top:0"><div class="sec-h"><span class="idx">01</span><h2>קרנות הון סיכון שנסחרות בבורסה</h2><span class="note">המחיר מתעדכן כל 30 שניות</span></div>' + tbl + '</section>' +
