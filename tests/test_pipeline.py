@@ -4927,3 +4927,12 @@ class NewsDeepNotPortfolioTest(unittest.TestCase):
         self.assertTrue(nd.not_portfolio(["ניתוח חסר או קצר מדי", "אין השפעה על אף מניה"]))
         self.assertFalse(nd.not_portfolio(["ניתוח חסר או קצר מדי"]))
         self.assertFalse(nd.not_portfolio(["אין השפעה על אף מניה", "מספרים שלא במקור: 5%"]))
+
+
+class BrokenDecimalTest(unittest.TestCase):
+    def test_broken_decimal_in_source_counts(self):
+        a = load_module("auto_brief")
+        src = "Micron Technology (MU) reported record quarterly revenue of $63. 61 billion, but its shares fell 6."
+        self.assertEqual(a.unknown_numbers("מיקרון דיווחה על הכנסות שיא של 63.61 מיליארד דולר", src), [])
+        self.assertEqual(a.unknown_numbers("רכשה מניות ב-19.12 מיליארד דולר", "repurchased 25 million shares for $19. 12 billion in seven days"), [])
+        self.assertEqual(a.unknown_numbers("הכנסות של 64.5 מיליארד", src), ["64.5"])  # מספר שלא במקור — עדיין נתפס
