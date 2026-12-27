@@ -2806,7 +2806,7 @@ function loadBuys(cb) {
   if (window.INV_BUYS !== undefined) { cb(window.INV_BUYS); return; }
   fetch(new URL('data/insider_buys.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (U) { window.INV_BUYS = U; cb(U); });
 }
-function cDy(c) { var d = c && c.dy; if (!d) return null; return c.v !== 2 && d >= 15 ? d / 100 : d; } /* כרטיס ישן: דיבידנד הוכפל ב-100 בטעות */
+function cDy(c) { var d = c && c.dy; if (!d) return null; return !(c.v >= 2) && d >= 15 ? d / 100 : d; } /* כרטיס ישן: דיבידנד הוכפל ב-100 בטעות */
 function crd(t) { return t && window.CARDS ? window.CARDS[t] || null : null; }
 function qHe(p) { var m = /^(\d{4})-(\d\d)/.exec(p || ''); return m ? 'רבעון ' + Math.ceil(+m[2] / 3) + ' ' + m[1] : ''; }
 function qShort(p) { var m = /^(\d{4})-(\d\d)/.exec(p || ''); return m ? 'ר' + Math.ceil(+m[2] / 3) + '·' + m[1].slice(2) : ''; }
