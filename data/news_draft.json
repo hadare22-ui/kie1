@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-27T15:29+02:00",
+  "generated": "2026-12-27T18:04+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3015,
+    "input_tokens": 2933,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3633,
+    "output_tokens": 3817,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9787,
+    "input_tokens": 2245,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2280,
+    "output_tokens": 2515,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 9156,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2238,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,12 +53,14 @@
    }
   ],
   "errors": [
-   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E",
-   "main item rejected: שיעורי ביטחון עולים: תקיפות ישראליות וחיסול מפקד בחיזבאללה []"
+   "main item rejected: ברקליס צופה האטה בצמיחת Anthropic; חדשות רעות לברודקום ['14']",
+   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף 10 מיליארד ",
+   "main item duplicate: וול סטריט צופה לאנבידיה שווי של 5.1 טריליון דולר עד סוף 2027",
+   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E"
   ],
-  "rejected": 5,
-  "items_collected": 202,
-  "items": 201,
+  "rejected": 1,
+  "items_collected": 199,
+  "items": 199,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -63,101 +81,55 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 7,
+   "checked": 14,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 2,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "27.12.2026",
    "eff": {
-    "CRWV": "-",
-    "NVDA": "±"
+    "AVGO": "±"
    },
-   "impact": "קורוויב (CRWV) חשופה לתלות בחומרה של אנבידיה, והביקורת עלולה להשפיע על תמחורה; אנבידיה (NVDA) עצמה נסחרה ב-141.83 דולר.",
-   "k": 2026122766,
-   "macro": "שאלות על תמחור ותלות בשרשרת ה-AI מתעוררות לקראת 2027.",
+   "impact": "ברודקום (AVGO) מושפעת מהרכישה ומהערבות הכספית שלה, שעלולה להוות נטל.",
+   "k": 2026122770,
+   "macro": "משקיעים גדולים ממשיכים לבחון את חשיפת חברות תשתית ה-AI למנועי הביקוש והמימון שלהן.",
    "src": "Yahoo Finance",
-   "sum": "המשקיע ג'ים שאנוס העלה שאלה ביקורתית לגבי תמחור עסקי בינה מלאכותית התלויים באנבידיה. קורוויב נסחרה ב-57.05 דולר, עלייה של 2.35% במסחר האחרון.",
+   "sum": "המשקיע מייקל בארי רכש מניית ברודקום (AVGO) וכינה אותה ״מנצחת טבעית״. הכתבה מציינת כי ערבות בסך 43 מיליארד דולר מהווה סיכון מרכזי בהשקעה.",
    "t": [
-    "CRWV",
-    "NVDA"
+    "AVGO"
    ],
-   "title": "ג'ים שאנוס שואל מדוע כל \"עסק תלוי לחלוטין\" באנבידיה צריך להיסחר מעל שוויה",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/jim-chanos-asks-why-any-ai-business-wholly-dependent-on-nvidia-should-trade-above-it-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-hv48xj68&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "בינה מלאכותית",
-   "d": "27.12.2026",
-   "eff": {
-    "ANT": "-",
-    "AMZN": "±",
-    "DXYZ": "±"
-   },
-   "impact": "אנתרופיק (ANT) עצמה מושפעת מהתחזית, וההשפעה העקיפה נוגעת לאמזון (AMZN) שמחזיקה בה ולמניות ה-AI בתיק.",
-   "k": 2026122767,
-   "macro": "הצמיחה בחברות הבינה המלאכותית הפרטיות והציבוריות נבחנת מחדש לקראת סוף השנה.",
-   "src": "Yahoo Finance",
-   "sum": "ברקליז צופה שהצמיחה הרבעונית של אנתרופיק תאט לכ-14%, ורואה ברבעון הרביעי את השפל. המניה נסחרה ב-157.05 דולר, עלייה של 2.71%.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "DXYZ"
-   ],
-   "title": "ברקליז צופה האטה בצמיחה הרבעונית של אנתרופיק לכ-14%",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/barclays-sees-anthropics-quarterly-growth-slowing-to-about-14-we-see-4q-as-the-trough-time-to-buy?ref=yahoofinance&tlnk=yf-261227-f3mp242x&.tsrc=rss",
+   "title": "בארי קנה את ברודקום ומכנה אותה ״מנצחת טבעית״",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/burry-just-bought-broadcom-calling-it-a-natural-winner-its-43-billion-backstop-is-the-catch?ref=yahoofinance&tlnk=yf-261227-q8hj5vvj&.tsrc=rss",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "27.12.2026",
    "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "ORCL": "-"
+    "SNDK": "+",
+    "MU": "+"
    },
-   "impact": "מיקרון (MU) וסנדיסק (SNDK) מושפעות מהחשש שהביקוש לזיכרון תלוי בהוצאות הון של ענקיות הטכנולוגיה; אורקל (ORCL) מוזכרת כסימן לחשש זה.",
-   "k": 2026122768,
-   "macro": "השוק בוחן האם השקעות התשתית בבינה מלאכותית ימשיכו לתמוך בביקוש לשבבי זיכרון.",
+   "impact": "סנדיסק (SNDK) ומיקרון (MU), שנהנו מהמגמה, נמצאות במרכז הדיון.",
+   "k": 2026122771,
+   "macro": "ביצועי מגזר הזיכרון משקפים את הביקוש הגבוה לתשתיות AI לאורך השנה.",
    "src": "Yahoo Finance",
-   "sum": "דוחות מיקרון היו חזקים, אך המניה לא זכתה לתגמול בשוק בשל חששות מהוצאות ה-AI. מניית מיקרון נסחרה ב-760.19 דולר, ירידה של 1.41%.",
+   "sum": "מניות הזיכרון הובילו בביצועים בקרב מניות ה-AI בשנת 2026. הכתבה בוחנת אם הן מהוות קנייה לקראת 2027.",
    "t": [
-    "MU",
     "SNDK",
-    "ORCL"
+    "MU"
    ],
-   "title": "הרווחים החזקים של מיקרון לא תוגמלו תחת בחינה של הוצאות AI",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/microns-great-earnings-went-unrewarded-under-ai-spending-scrutiny-oracles-24-week-says-memory-is-the-real-worry?ref=yahoofinance&tlnk=yf-261226-9fh9qr69&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "27.12.2026",
-   "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה (NVDA) עשויה להיתפס כחשופה לתמיכה פוליטית, וההשפעה נוגעת גם לשבבים ולמניות תשתית ה-AI בתיק.",
-   "k": 2026122769,
-   "macro": "הקשר בין מדיניות הממשל לענקיות השבבים נותר רגיש בשוק.",
-   "src": "Yahoo Finance",
-   "sum": "הנשיא טראמפ הגן על תמיכתו בג'נסן הואנג ושאל האם אנבידיה גדולה מכדי להיכשל. מניית אנבידיה נסחרה ב-141.83 דולר, עלייה של 0.72%.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "טראמפ מגן על תמיכתו בג'נסן הואנג: \"אני לא רוצה לנהל שפל כלכלי\"",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/trump-defends-backing-jensen-huang-i-dont-want-to-preside-over-a-depression-is-nvidia-too-big-to-fail?ref=yahoofinance&tlnk=yf-261227-ff7c95pj&.tsrc=rss",
+   "title": "מניות הזיכרון היו מניות ה-AI הטובות ביותר ב-2026",
+   "tone": "pos",
+   "url": "https://www.fool.com/investing/2026/12/27/the-best-performing-ai-stocks-of-2026-were-memory-stocks-are-they-buys-for-2027/?.tsrc=rss",
    "auto": true
   }
  ]
