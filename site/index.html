@@ -112,6 +112,7 @@ table.corr td{min-width:30px;text-align:center;font-size:.7rem;padding:4px 2px}t
 tr.on td{background:rgba(63,224,255,.07)}
 .bt-y{display:grid;grid-template-columns:48px 1fr 150px;gap:10px;align-items:center;margin:6px 0}.bt-b{display:flex;align-items:center;gap:6px;height:16px;margin:2px 0}.bt-b i{display:block;height:10px;border-radius:3px}.bt-b i.ag,.bt-lg i.ag{background:#3FE0FF}.bt-b i.sp,.bt-lg i.sp{background:#A8B6CB;opacity:.6}.bt-b span{font-size:.8rem}.bt-lg{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:6px}.bt-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px}.bt-more{margin-top:10px}.bt-more summary{cursor:pointer;color:var(--cyan);font-weight:600}.bt-more p{line-height:1.7}
 .vc-ex{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.6}
+.vh{display:grid;gap:4px;margin-top:6px}.vh-r{display:grid;grid-template-columns:44px 1fr 120px minmax(120px,260px);gap:8px;align-items:center;font-size:.82rem}.vh-b{direction:ltr;background:rgba(168,182,203,.1);border-radius:3px;height:10px}.vh-b i{display:block;height:10px;border-radius:3px;background:#3FE0FF}
 .hb{direction:ltr;display:flex;gap:4px;align-items:flex-end;height:64px;margin-top:6px}.hb div{flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.hb i{display:block;width:100%;background:var(--cyan);opacity:.75;border-radius:3px 3px 0 0}.hb small{font-size:.62rem;color:var(--muted);margin-top:2px;white-space:nowrap}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.kv div{border:1px solid var(--line);border-radius:8px;padding:6px 8px}.kv small{display:block;color:var(--muted);font-size:.72rem}.kv b{font-size:.95rem}
 .iv-row{cursor:pointer}.iv-row:hover,.iv-row.on{background:rgba(63,224,255,.05)}.iv-t{width:100%;border-collapse:collapse}.iv-t td{white-space:normal;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.iv-t td small{white-space:nowrap}.iv-t td.iv-who{font-size:.8rem;line-height:1.9;min-width:220px}.iv-t td.iv-who .pill{white-space:nowrap}.iv-dr td{background:rgba(63,224,255,.03)}
@@ -765,13 +766,12 @@ function alertsBlock() {
     return '<li><span class="flag">' + (K[a.kind] || a.kind) + '</span> ' + esc(a.text) + (a.link ? ' · <a href="' + esc(a.link) + '" target="_blank" rel="noopener">לדיווח</a>' : '') + ' <span class="note">' + esc((a.date || '').slice(0, 5)) + '</span></li>';
   }).join('') + '</ul><p class="note">התראות אוטומטיות: תנועה של 5% ומעלה, דוחות, דיווחים מהותיים ל-SEC, שדרוגים והורדות, קניות של בעלי עניין ושינויים חדים בצפי הרווח.</p></section>';
 }
-/* 27.12: רק מקורות מאושרים (config/sources.json) או האתר הרשמי של בית ההשקעות — שורה מאתר אחר לא מוצגת */
-var SRC_OK = ["reuters", "cnbc", "yahoo", "investing.com", "trading economics", "tradingeconomics", "finviz", "macrotrends", "stock analysis", "stockanalysis", "motley fool", "fool.com", "tikr", "whale wisdom", "whalewisdom", "globes", "calcalist", "bizportal", "maariv", "walla", "sponser", "funder", "ice.co.il", "sec.gov", "federal reserve", "bank of israel", "tase", "maya.tase", "associated press", "ap news", "apnews", "axios", "techcrunch", "ynet", "times of israel", "jerusalem post", "jpost", "the verge", "electrek", "crunchbase", "geektime", "calcalistech", "ctech"], SRC_OFFICIAL = ['oppenheimer.com', 'smbcnikko.co.jp', 'meitav.co.il', 'boi.org.il', 'imf.org', 'goldmansachs.com', 'morganstanley.com', 'jpmorgan.com', 'ubs.com', 'hsbc.com', 'citigroup.com', 'db.com'];
+/* 27.12 (המשתמש: "מקורות לא ברשימה, כל עוד הם חינמיים"): כל אתר חינמי מותר; אתר עם חומת תשלום (config/sources.json → paywall) — לא מוצג */
+var SRC_PAY = ["themarker", "the marker", "haaretz", "wsj", "wall street journal", "bloomberg", "barron", "barrons", "financial times", "ft", "marketwatch", "seeking alpha", "seekingalpha", "the information", "economist", "business insider", "nytimes", "new york times", "washington post", "tradingview", "tipranks"];
 function srcOk(u) {
   var m = /^https?:\/\/([^\/]+)/i.exec(u || ''); if (!m) return false;
-  var h = m[1].toLowerCase().replace(/^www\./, ''), flat = h.replace(/-/g, '');
-  if (SRC_OFFICIAL.some(function (o) { return h === o || h.slice(-o.length - 1) === '.' + o; })) return true;
-  return SRC_OK.some(function (a) { return flat.indexOf(a.replace(/ /g, '').replace('.com', '')) > -1; });
+  var flat = m[1].toLowerCase().replace(/^www\./, '').replace(/-/g, '');
+  return !SRC_PAY.some(function (a) { a = a.replace(/ /g, ''); return a.length > 3 && flat.indexOf(a) > -1; });
 }
 /* תחזיות בתי ההשקעות לשווקים — content/site/outlook.json (us/eu/asia/il) */
 function outlookBlock(key, idx) {
@@ -3371,6 +3371,50 @@ function vcNav(f) { return f.nav[f.nav.length - 1]; }
 function vcPxCell(t) { return '<span class="num vc-px" data-vc="' + t + '">…</span>'; }
 function vcPrCell(t) { return '<span class="num vc-pr" data-vc="' + t + '">…</span>'; }
 function vcLink(f) { var l = f.t.toLowerCase(); return f.page === '#co-' + l ? (byT[l] ? '#co-' + l : '') : f.page; }
+/* הון סיכון (27.12): פרופיל, הנפקה ומעקב שווי לאורך זמן לכל חברה — content/site/vc.json → companies */
+function vcMoney(v) { return v >= 1e12 ? (v / 1e12).toFixed(v >= 1e13 ? 1 : 2) + ' טריליון $' : v >= 1e9 ? (v / 1e9 >= 100 ? Math.round(v / 1e9) : (v / 1e9).toFixed(1).replace(/\.0$/, '')) + ' מיליארד $' : Math.round(v / 1e6) + ' מיליון $'; }
+function vcProfile(I) {
+  var P = I.prof; if (!P) return '';
+  var K = [['נוסדה', P.founded], ['מטה', P.hq], ['מנכ״ל', P.ceo]].filter(function (x) { return x[1]; });
+  return '<div class="sk-k">' + K.map(function (k) { return '<div><small>' + k[0] + '</small><b>' + esc(String(k[1])) + '</b></div>'; }).join('') + '</div>' +
+    (P.rev ? '<p><b>הכנסות:</b> ' + esc(P.rev) + (P.u ? ' <a href="' + esc(P.u) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</p>' : '') + (P.inv ? '<p><b>משקיעים עיקריים:</b> ' + esc(P.inv) + '</p>' : '') +
+    (I.ipo ? '<p><b>הנפקה:</b> ' + esc(I.ipo[0]) + (I.ipo[1] ? ' <a href="' + esc(I.ipo[1]) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</p>' : '');
+}
+function vcHist(I) {
+  var Hh = I.hist; if (!Hh || Hh.length < 2) return '';
+  var mx = Math.max.apply(null, Hh.map(function (x) { return x.v; })), first = Hh[0], last = Hh[Hh.length - 1];
+  var mult = last.v / first.v, yrs = Math.max(0.25, (new Date(last.d + '-01') - new Date(first.d + '-01')) / (365.25 * 864e5));
+  return '<div><b>השווי לאורך הזמן</b> <span class="note">פי ' + N(mult >= 10 ? Math.round(mult) : mult.toFixed(1)) + ' מ-' + esc(first.d.slice(5, 7) + '.' + first.d.slice(0, 4)) + ' (בערך פי ' + N(Math.pow(mult, 1 / yrs).toFixed(1)) + ' בשנה)</span>' +
+    '<div class="vh">' + Hh.map(function (x) { return '<div class="vh-r"><span class="num">' + esc(x.d.slice(5, 7) + '.' + x.d.slice(2, 4)) + '</span><div class="vh-b"><i style="width:' + Math.max(2, Math.round(x.v / mx * 100)) + '%' + (x.n ? ';opacity:.45' : '') + '"></i></div><b>' + vcMoney(x.v) + '</b><small class="note"><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>' + (x.r ? ' · גויסו ' + vcMoney(x.r) : '') + '</small></div>'; }).join('') + '</div></div>';
+}
+function vcIpo(V) {
+  var C = V.companies || {}, rows = Object.keys(C).filter(function (k) { return C[k].ipo; }).map(function (k) { var I = C[k]; return [k, I]; });
+  var rank = function (I) { return I.public ? 0 : /טיוטת|תשקיף חסוי|הגישה/.test(I.ipo[0]) ? 1 : /אין תוכנית/.test(I.ipo[0]) ? 3 : 2; };
+  rows.sort(function (a, b) { return rank(a[1]) - rank(b[1]); });
+  var lbl = ['כבר בבורסה', 'הגישה תשקיף', 'מדברת על הנפקה', 'אין תוכנית ידועה'], cl = ['pos', 'acc', 'warn', ''];
+  return '<div class="tbl-wrap"><table class="iv-t"><thead><tr><th>חברה</th><th>מצב</th><th>מה ידוע</th><th>שווי אחרון</th></tr></thead><tbody>' + rows.map(function (r) { var I = r[1], k = rank(I);
+    return '<tr><td><b>' + esc(r[0]) + '</b>' + (I.public ? ' <a class="mono" href="#stk-' + esc(I.public) + '">' + esc(I.public) + '</a>' : '') + '</td><td><span class="pill ' + cl[k] + '">' + lbl[k] + '</span></td><td style="max-width:520px">' + esc(I.ipo[0]) + (I.ipo[1] ? ' <a href="' + esc(I.ipo[1]) + '" target="_blank" rel="noopener">למקור</a>' : '') + '</td><td style="white-space:nowrap">' + esc(I.val) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+}
+/* גרף פרמיה/הנחה לכל קרן: מחיר יומי (api/chart, שנה) מול שווי הנכסים האחרון שדווח באותו יום */
+async function vcPremCharts() {
+  var F = (window.VC && VC.funds) || [];
+  for (var i = 0; i < F.length; i++) {
+    var f = F[i], el = document.querySelector('.vc-pc[data-vc="' + f.t + '"]'); if (!el) continue;
+    try {
+      var q = await tfFetch(f.t, '1y'); if (!q || !q.rows || q.rows.length < 20) throw 0;
+      var nav = f.nav.map(function (n) { var a = n[0].split('.'); return [Date.UTC(+a[2], +a[1] - 1, +a[0]) / 1000, n[1]]; }).sort(function (a, b) { return a[0] - b[0]; });
+      var pts = q.rows.map(function (r) { var nv = null; nav.forEach(function (n) { if (n[0] <= r[0]) nv = n[1]; }); return nv ? [r[0], (r[4] / nv - 1) * 100] : null; }).filter(Boolean);
+      if (pts.length < 10) throw 0;
+      var W = 520, Hh = 150, vs = pts.map(function (p) { return p[1]; }), lo = Math.min(0, Math.min.apply(null, vs)), hi = Math.max(0, Math.max.apply(null, vs)), rg = hi - lo || 1;
+      var X = function (j) { return 4 + j * (W - 8) / (pts.length - 1); }, Y = function (v) { return 10 + (hi - v) / rg * (Hh - 30); };
+      var d = pts.map(function (p, j) { return (j ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' '), lastV = vs[vs.length - 1];
+      var dt = function (t) { var x = new Date(t * 1000); return ('0' + (x.getMonth() + 1)).slice(-2) + '.' + String(x.getFullYear()).slice(2); };
+      el.innerHTML = '<div class="eyebrow">' + esc(f.t) + ' · עכשיו ' + (lastV >= 0 ? 'פרמיה' : 'הנחה') + ' של ' + N(Math.abs(lastV).toFixed(1) + '%') + ' · טווח בשנה ' + N(Math.min.apply(null, vs).toFixed(0) + '%') + ' עד ' + N(Math.max.apply(null, vs).toFixed(0) + '%') + '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + Hh + '" style="width:100%;height:auto;direction:ltr"><line x1="0" x2="' + W + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/><text x="' + (W - 4) + '" y="' + (Y(0) - 3).toFixed(1) + '" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">שווי הנכסים</text>' +
+        '<path d="' + d + '" fill="none" stroke="#3FE0FF" stroke-width="1.8"/><text x="4" y="' + (Hh - 4) + '" font-size="10" fill="currentColor" opacity=".6">' + dt(pts[0][0]) + '</text><text x="' + (W - 4) + '" y="' + (Hh - 4) + '" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">' + dt(pts[pts.length - 1][0]) + '</text></svg>';
+    } catch (e) { el.innerHTML = '<div class="eyebrow">' + esc(f.t) + '</div><p class="note">אין מספיק היסטוריית מחירים.</p>'; }
+  }
+}
 function vVc() {
   var V = window.VC; if (!V || !V.funds) return vHome();
   var F = V.funds;
@@ -3380,22 +3424,25 @@ function vVc() {
         f.holdings.slice(0, 3).map(function (x) { return esc(x[0]) + ' ' + x[1] + '%'; }).join(' · ') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note">' + esc(V.premiumNote) + '</p>';
   var cos = [], seen = {};
   F.forEach(function (f) { f.holdings.forEach(function (x) { if (!seen[x[0]]) { seen[x[0]] = 1; cos.push(x[0]); } }); });
-  setTimeout(function () { invRowsBind($('#view')); }, 0);
+  setTimeout(function () { invRowsBind($('#view')); vcPremCharts(); }, 0);
   var ov = '<div class="tbl-wrap"><table class="iv-t"><thead><tr><th>חברה</th><th>שווי אחרון</th>' + F.map(function (f) { return '<th class="num">' + f.t + ' <small class="note">(' + esc(f.hDate) + ')</small></th>'; }).join('') + '</tr></thead><tbody>' +
     cos.map(function (c) { var I = (V.companies || {})[c];
       return '<tr class="' + (I ? 'iv-row' : '') + '"><td style="max-width:340px">' + (I ? '<span class="id-arr">◂</span> ' : '') + '<b>' + esc(c) + '</b>' + (I && I.public ? ' <a class="mono" href="#stk-' + esc(I.public) + '">' + esc(I.public) + '</a> <span class="pill acc">בבורסה</span>' : '') + (I ? '<div class="note" style="font-size:.8rem;line-height:1.5;margin-top:3px">' + esc(I.desc) + '</div>' : '') + '</td>' +
         '<td style="white-space:nowrap">' + (I ? '<b>' + esc(I.val) + '</b><br><small class="note">' + esc(I.date) + '</small>' : '—') + '</td>' +
         F.map(function (f) { var x = f.holdings.filter(function (y) { return y[0] === c; })[0]; return '<td class="num">' + (x ? x[1] + '%' : '—') + '</td>'; }).join('') + '</tr>' +
-        (I ? '<tr class="iv-dr" hidden><td colspan="' + (F.length + 2) + '"><div class="id-det"><p><b>השווי:</b> ' + esc(I.event) + '</p>' + (I.recent ? '<p><b>מה חדש:</b> ' + esc(I.recent) + '</p>' : '') +
+        (I ? '<tr class="iv-dr" hidden><td colspan="' + (F.length + 2) + '"><div class="id-det">' + vcProfile(I) + '<p><b>השווי:</b> ' + esc(I.event) + '</p>' + (I.recent ? '<p><b>מה חדש:</b> ' + esc(I.recent) + '</p>' : '') + vcHist(I) +
           '<p class="note">מקורות: ' + I.src.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div></td></tr>' : ''); }).join('') +
     '<tr><td>מזומן ואג״ח קצרות</td><td></td>' + F.map(function (f) { return '<td class="num">' + (f.cash ? f.cash[1] + '%' : '—') + '</td>'; }).join('') + '</tr></tbody></table></div><p class="note">' + esc(V.overlapNote) + (V.companiesNote ? ' ' + esc(V.companiesNote) : '') + ' לחיצה על שורה פותחת את פרטי השווי, מה חדש והמקורות.</p>';
   return '<div class="hero"><div class="eyebrow">הון סיכון וסטארטאפים</div><h1>חברות פרטיות <span class="hl">דרך הבורסה</span>: קרנות, גיוסים ועסקאות</h1><p class="lede">' + esc(V.intro) + '</p></div>' +
-    '<nav class="subnav" aria-label="בעמוד זה"><a href="#vc" data-jump="vc-funds">הקרנות</a><a href="#vc" data-jump="vc-overlap">מי מחזיק מה</a><a href="#vc" data-jump="vc-lt">מה קונים ב-1,000$</a><a href="#vc" data-jump="vc-news">חדשות</a></nav>' +
+    '<nav class="subnav" aria-label="בעמוד זה"><a href="#vc" data-jump="vc-funds">הקרנות</a><a href="#vc" data-jump="vc-overlap">מי מחזיק מה</a><a href="#vc" data-jump="vc-pc">פרמיה לאורך זמן</a><a href="#vc" data-jump="vc-ipo">הנפקות</a><a href="#vc" data-jump="vc-lt">מה קונים ב-1,000$</a><a href="#vc" data-jump="vc-news">חדשות</a></nav>' +
     '<section class="block" id="vc-funds" style="border-top:0"><div class="sec-h"><span class="idx">01</span><h2>קרנות הון סיכון שנסחרות בבורסה</h2><span class="note">המחיר מתעדכן כל 30 שניות</span></div>' + tbl + '</section>' +
     '<section class="block" id="vc-overlap"><div class="sec-h"><span class="idx">02</span><h2>מי מחזיק מה</h2></div>' + ov + '</section>' +
-    '<section class="block" id="vc-lt"><div class="sec-h"><span class="idx">03</span><h2>מה באמת קונים ב-1,000$</h2></div><p class="stk-story">כשקרן נסחרת בפרמיה, חלק מהכסף משלם על הפרמיה ולא על נכסים. כך נראית השקעה של 1,000$ בכל קרן לפי המחיר בבורסה עכשיו ושווי הנכסים האחרון שדווח — ומה החשיפה שמתקבלת לכל חברה.</p><div class="tbl-wrap"><table class="iv-t"><thead><tr><th>קרן</th><th>פרמיה / הנחה</th><th>על 1,000$ מקבלים</th></tr></thead><tbody>' +
+    '<section class="block" id="vc-pc"><div class="sec-h"><span class="idx">03</span><h2>הפרמיה וההנחה לאורך השנה</h2></div><p class="stk-story">כמה יותר (או פחות) משווי הנכסים שילמו על כל קרן בכל יום בשנה האחרונה. הקו המקווקו הוא שווי הנכסים עצמו; מעליו — פרמיה, מתחתיו — הנחה. פרמיה גבוהה לאורך זמן אומרת שהמשקיעים מוכנים לשלם הרבה על גישה לחברות האלה; ירידה חדה בה יכולה להוריד את מחיר הקרן גם כשהחברות עצמן לא השתנו.</p><div class="grid g3">' +
+      F.map(function (f) { return '<div class="panel vc-pc" data-vc="' + f.t + '"><div class="eyebrow">' + f.t + '</div><p class="note">טוען…</p></div>'; }).join('') + '</div></section>' +
+    '<section class="block" id="vc-ipo"><div class="sec-h"><span class="idx">04</span><h2>מי בדרך לבורסה</h2></div>' + vcIpo(V) + '</section>' +
+    '<section class="block" id="vc-lt"><div class="sec-h"><span class="idx">05</span><h2>מה באמת קונים ב-1,000$</h2></div><p class="stk-story">כשקרן נסחרת בפרמיה, חלק מהכסף משלם על הפרמיה ולא על נכסים. כך נראית השקעה של 1,000$ בכל קרן לפי המחיר בבורסה עכשיו ושווי הנכסים האחרון שדווח — ומה החשיפה שמתקבלת לכל חברה.</p><div class="tbl-wrap"><table class="iv-t"><thead><tr><th>קרן</th><th>פרמיה / הנחה</th><th>על 1,000$ מקבלים</th></tr></thead><tbody>' +
       F.map(function (f) { return '<tr><td><b class="mono">' + f.t + '</b> · ' + esc(f.he) + '</td><td>' + vcPrCell(f.t) + '</td><td class="vc-lt" data-vc="' + f.t + '">…</td></tr>'; }).join('') + '</tbody></table></div><p class="note">החשיפה מחושבת לפי האחזקות הגדולות שכל קרן פרסמה ושווי הנכסים האחרון שלה; המחיר בבורסה מתעדכן כל 30 שניות.</p></section>' +
-    '<section class="block" id="vc-news"><div class="sec-h"><span class="idx">04</span><h2>חדשות: גיוסים, עסקאות, הנפקות וטכנולוגיה חדשה</h2></div><div id="vc-hot" class="lv-wrap"></div></section>';
+    '<section class="block" id="vc-news"><div class="sec-h"><span class="idx">06</span><h2>חדשות: גיוסים, עסקאות, הנפקות וטכנולוגיה חדשה</h2></div><div id="vc-hot" class="lv-wrap"></div></section>';
 }
 function vVcFund(id) {
   var V = window.VC, f = V && V.funds.filter(function (x) { return x.t.toLowerCase() === id; })[0];
