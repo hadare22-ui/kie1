@@ -4936,3 +4936,23 @@ class BrokenDecimalTest(unittest.TestCase):
         self.assertEqual(a.unknown_numbers("מיקרון דיווחה על הכנסות שיא של 63.61 מיליארד דולר", src), [])
         self.assertEqual(a.unknown_numbers("רכשה מניות ב-19.12 מיליארד דולר", "repurchased 25 million shares for $19. 12 billion in seven days"), [])
         self.assertEqual(a.unknown_numbers("הכנסות של 64.5 מיליארד", src), ["64.5"])  # מספר שלא במקור — עדיין נתפס
+
+
+class OutlookSourceTest(unittest.TestCase):
+    def test_outlook_url_must_be_an_event_link(self):
+        ev = load_module("events")
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "content/site").mkdir(parents=True)
+            (root / "content/site/outlook.json").write_text(json.dumps({"updated": "", "us": [], "eu": [], "asia": [], "il": []}), encoding="utf-8")
+            ev.ROOT = root
+            it = {"title": "Citi sets 2027 S&P 500 target at 8,300", "link": "https://www.cnbc.com/x", "_day": "20.12.2026", "src": "CNBC"}
+            events = [(it, None)]
+            good = {"region": "us", "house": "Citi", "index": "S&P 500", "target": 8300, "why": "<p>היעד 8,300.</p>", "date": "20.12.2026", "url": "https://www.cnbc.com/x"}
+            bad = dict(good, house="Other", url="https://ceoeconomy.com/y")
+            import datetime as _dt
+            now = _dt.datetime(2026, 12, 21, 9, tzinfo=ev.TZ)
+            with mock.patch.object(ev, "source_text", lambda it, dp: it["title"]), mock.patch.object(ev, "call", lambda *a, **k: {"items": [good, bad]}), mock.patch.object(ev, "html_errors", lambda *a, **k: []):
+                ev.update_outlook(events, now, [5], {}, False)
+            d = json.loads((root / "content/site/outlook.json").read_text(encoding="utf-8"))
+            self.assertEqual([x["house"] for x in d["us"]], ["Citi"])
