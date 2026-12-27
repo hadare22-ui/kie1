@@ -377,8 +377,8 @@ def update_outlook(events, now, budget, log, dry):
                "eps": None, "pe": None, "why": str(x.get("why") or "")[:400], "date": x["date"], "url": str(x.get("url") or ""), "via": "press"}
         if reg == "asia":
             row["market"] = str(x.get("market") or "")[:20]
-        if not row["house"] or "news.google." in row["url"]:
-            continue
+        if not row["house"] or "news.google." in row["url"] or row["url"] not in {it.get("link") for it, _ in events}:
+            continue  # 27.12: הקישור חייב להיות אחת הידיעות (ממקור מאושר) — לא כתובת שהמודל המציא או מאתר אחר
         d[reg] = [r for r in d.get(reg, []) if not (r["house"] == row["house"] and r.get("index") == row["index"])]
         d[reg].insert(0, row)
         n += 1
