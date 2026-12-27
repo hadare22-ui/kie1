@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T21:33:11+00:00",
+ "generated": "2026-12-27T06:38:33+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -89500,15 +89500,6 @@
      "sh": 30000,
      "v": 10434603,
      "plan": false
-    },
-    {
-     "d": "2025-12-26",
-     "who": "Mark David Brazeal",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 25921,
-     "v": 9126058,
-     "plan": false
     }
    ]
   },
@@ -99086,15 +99077,6 @@
      "k": "sell",
      "sh": 4365,
      "v": 524629,
-     "plan": true
-    },
-    {
-     "d": "2025-12-26",
-     "who": "C Douglas McMillon",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 19416,
-     "v": 2171217,
      "plan": true
     }
    ]

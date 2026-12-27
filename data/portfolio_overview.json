@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-27",
  "equal": true,
  "n": 32,
  "sectors": [
@@ -133,7 +133,7 @@
   }
  ],
  "upside": {
-  "avg": 20.1,
+  "avg": 20.3,
   "n": 30
  },
  "vol": {

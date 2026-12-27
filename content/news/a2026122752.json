@@ -1,0 +1,23 @@
+{
+ "cat": "מאקרו",
+ "d": "27.12.2026",
+ "eff": {
+  "SKHY": "-",
+  "MU": "±",
+  "SNDK": "±"
+ },
+ "impact": "SK Hynix (SKHY) חשופה לסיכון רגולטורי במפעליה בסין; מיקרון (MU) וסנדיסק (SNDK) עשויות להיות מושפעות מהשינוי ברגולציית השבבים מול סין.",
+ "k": 2026122752,
+ "macro": "מדיניות השבבים בין ארה״ב לסין ממשיכה להשפיע על שרשרת האספקה העולמית של הזיכרון.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווחים, הנשיא טראמפ לא יטיל וטו על חוק שבבים הקשור לסין, והדבר מערער את האפשרות של מפעלי SK Hynix בסין למצוא מסלול יציאה. המניה ירדה ב-2.40% ביום המסחר האחרון שנבדק (24.12).",
+ "t": [
+  "SKHY",
+  "MU",
+  "SNDK"
+ ],
+ "title": "טראמפ כנראה לא יטיל וטו על חוק שבבי סין; מפעלי SK Hynix בסין איבדו את דרך המוצא שלהם",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/trump-reportedly-rules-out-a-veto-on-the-china-chip-bill-sk-hynixs-china-fabs-just-lost-their-way-out?ref=yahoofinance&tlnk=yf-261226-q5mpgcv8&.tsrc=rss",
+ "auto": true
+}

@@ -1,8 +1,8 @@
 {
  "months": {
   "2026-12": {
-   "usd": 1.713292,
-   "calls": 1136,
+   "usd": 1.914018,
+   "calls": 1257,
    "by": {
     "collect_news": {
      "usd": 0.302371,
@@ -13,28 +13,28 @@
      "calls": 314
     },
     "news_ai": {
-     "usd": 0.27318,
-     "calls": 135
+     "usd": 0.278768,
+     "calls": 138
     },
     "collect_regulation": {
-     "usd": 0.016789,
-     "calls": 23
+     "usd": 0.018436,
+     "calls": 25
     },
     "company_weekly": {
-     "usd": 0.024185,
-     "calls": 114
+     "usd": 0.039145,
+     "calls": 163
     },
     "auto_pages": {
-     "usd": 0.065346,
-     "calls": 126
+     "usd": 0.096683,
+     "calls": 182
     },
     "auto_brief": {
-     "usd": 0.008739,
-     "calls": 4
+     "usd": 0.010981,
+     "calls": 5
     },
     "auto_israel": {
-     "usd": 0.426736,
-     "calls": 18
+     "usd": 0.565179,
+     "calls": 24
     },
     "events": {
      "usd": 0.019037,
@@ -45,12 +45,12 @@
      "calls": 6
     },
     "collect_cards": {
-     "usd": 0.032319,
-     "calls": 20
+     "usd": 0.038826,
+     "calls": 24
     }
    }
   }
  },
  "limit_usd": 10.0,
- "updated": "2026-12-27T08:30+02:00"
+ "updated": "2026-12-27T08:54+02:00"
 }

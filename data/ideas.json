@@ -3823,7 +3823,7 @@
 "WTW",
 "ZBH"
 ],
-"generated": "2026-12-25T21:41+00:00",
+"generated": "2026-12-27T06:48+00:00",
 "src": "SEC EDGAR (N-PORT, 13F, Form 4, XBRL), OpenFIGI, יאהו פייננס",
 "log": {
 "universe": 527,
@@ -3831,7 +3831,7 @@
 "scanned": 518,
 "passing": 80,
 "regime": "up",
-"why": 10,
+"why": 0,
 "added": 0
 },
 "scanned": [
