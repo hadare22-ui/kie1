@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-27T09:19+02:00",
+  "generated": "2026-12-27T13:26+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 932,
+    "input_tokens": 3007,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 775,
+    "output_tokens": 3482,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -27,7 +27,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 159,
+    "output_tokens": 176,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9671,
+    "input_tokens": 9404,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2163,
+    "output_tokens": 2463,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,11 +53,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E"
+   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E",
+   "main item duplicate: אורקל: תזקיק המזומנים צפוי להסתיים בתוך כ-10 חודשים"
   ],
-  "rejected": 0,
-  "items_collected": 202,
-  "items": 202,
+  "rejected": 6,
+  "items_collected": 203,
+  "items": 203,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -78,112 +79,107 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 3,
+   "checked": 9,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 5,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
+   "cat": "ענן",
+   "d": "27.12.2026",
+   "eff": {
+    "NBIS": "-",
+    "CRWV": "±"
+   },
+   "impact": "נביוס (NBIS) עומדת במרכז הכתבה; הכותרת מטילה ספק בביצועיה לאורך 2027, בעוד קורוויב (CRWV) נבחנת מולה באותו נושא תשתיות הניאוקלאוד.",
+   "k": 2026122762,
+   "macro": "שוק תשתיות הניאוקלאוד והבינה המלאכותית נבחן כעת לפי שאלות של מימון והשקעות הון.",
+   "src": "Yahoo Finance",
+   "sum": "כותרת מאמר מדווחת כי מניית נביוס צפויה להתקשות בשנה הבאה. המניה נסחרה ב-95.17 דולר בתאריך 24.12 עם שינוי יומי של -0.15%.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "למה מניית נביוס צפויה להתקשות ב-2027",
+   "tone": "warn",
+   "url": "https://www.fool.com/investing/2026/12/27/why-nebius-stock-is-likely-to-struggle-in-2027/?.tsrc=rss",
+   "auto": true
+  },
+  {
    "cat": "בינה מלאכותית",
    "d": "27.12.2026",
    "eff": {
+    "ANT": "-",
     "AMZN": "±",
     "DXYZ": "±"
    },
-   "impact": "אמזון (AMZN) כמשקיעה ושותפה באנתרופיק, וקרן דסטיני טק (DXYZ) החשופה ל-SpaceX ולאנתרופיק.",
-   "k": 2026122757,
-   "macro": "העסקאות הגדולות בתחום הבינה המלאכותית ממשיכות להגדיר מחדש את מבנה ההשקעות בטכנולוגיה.",
+   "impact": "אנתרופיק (ANT) נמצאת במרכז הכתבה; אמזון (AMZN) ודקסטר טק (DXYZ) מוזכרות כחלק מהשוואת ההשקעה בתחום הבינה המלאכותית.",
+   "k": 2026122763,
+   "macro": "הנפקת החברות המובילות בתחום הבינה המלאכותית מעוררת שאלות על שווי ותשואה יחסית לשוק.",
    "src": "Yahoo Finance",
-   "sum": "מדווח על עסקה בשווי 120.5 מיליארד דולר המקשרת בין SpaceX לאנתרופיק, עם השלכות אפשריות על שתי המניות עד סוף 2027. אמזון (AMZN) נסחרה ב-274.21 דולר, ודקסי (DXYZ) ב-25.25 דולר.",
+   "sum": "כתבה מציגה תחזית לפיה מניית אנתרופיק תפגר אחרי מדד S&P 500 במהלך 2027. המניה עלתה ב-2.71% ל-157.05 דולר בתאריך 24.12.",
    "t": [
+    "ANT",
     "AMZN",
     "DXYZ"
    ],
-   "title": "העסקה בשווי 120.5 מיליארד דולר בין SpaceX לאנתרופיק",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/27/the-usd120-5-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-for-both-stocks-by-year-end-2027/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "27.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד (HOOD) חשופה לתנודתיות בשוק הקריפטו ולתנאי הנזילות.",
-   "k": 2026122758,
-   "macro": "ציפיות הריבית והנזילות במערכת הפיננסית ממשיכות להשפיע על נכסי סיכון.",
-   "src": "Investing.com",
-   "sum": "ביטקוין מתייצב סביב 49,000 דולר, בעוד שציפיות הריבית וחששות מנזילות מכבידים על השוק. רובינהוד (HOOD) נסחרה ב-76.64 דולר, עם עלייה של 1.16% ביום המסחר האחרון שנרשם.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין מתייצב סביב 49,000 דולר בעקבות חששות מריביות ונזילות",
+   "title": "תחזית: מניית אנתרופיק תפגר אחרי מדד S&P 500 ב-2027",
    "tone": "warn",
-   "url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-holds-near-49000-as-rate-outlook-liquidity-concerns-weigh-5104179",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "27.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD), כמתחרה פעילה בשוק הקריפטו והפינטק, עשויה להיות מושפעת מתפיסת הסיכון לאבטחת המידע בענף.",
-   "k": 2026122759,
-   "macro": "אבטחת המידע בפלטפורמות פיננסיות דיגיטליות נותרת נושא רגיש לשוק.",
-   "src": "Investing.com",
-   "sum": "קוינבייס מסרה כי האקרים ניצלו באג כדי לגנוב מזומנים מהחברה. רובינהוד (HOOD) נסחרה ב-76.64 דולר לאחר עלייה של 1.16%.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "קוינבייס: האקרים ניצלו באג כדי לגנוב מזומנים של החברה",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash-5104169",
+   "url": "https://www.fool.com/investing/2026/12/26/prediction-anthropic-stock-will-underperform-the-s-and-p-500-in-2027-here-s-why/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "27.12.2026",
    "eff": {
-    "NVDA": "-"
+    "AMZN": "+",
+    "NVDA": "-",
+    "AVGO": "±"
    },
-   "impact": "אנבידיה (NVDA) מושפעת מהמכירה של אחת המשקיעות הבולטות בה, בלי להתייחס לשווי ההוגן שלה.",
-   "k": 2026122760,
-   "macro": "שינויי אחזקות של משקיעים מובילים בתחום השבבים ממשיכים למשוך את תשומת הלב לשוק הבינה המלאכותית.",
+   "impact": "אמזון (AMZN) נהנית מהתחזקות עסק השבבים שלה; אנבידיה (NVDA) ובראודקום (AVGO) חשופות לתחרות בתחום שבבי הבינה המלאכותית.",
+   "k": 2026122764,
+   "macro": "חברות הענן הגדולות מפתחות שבבים פנימיים, מה שמשנה את מאזן הכוחות בשוק השבבים לבינה מלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "קתי ווד מכרה את מניית אנבידיה וקנתה את מניית ארčר אוויאיישן. אנבידיה (NVDA) נסחרה ב-141.83 דולר, עלייה של 0.72% ביום המסחר האחרון שנרשם.",
+   "sum": "כותרת מדווחת כי עסק השבבים של אמזון הופך ליתרון תחרותי עצמאי. המניה נסחרה ב-274.21 דולר בתאריך 24.12 עם שינוי של +0.35%.",
    "t": [
-    "NVDA"
-   ],
-   "title": "קתי ווד מכרה מניית אנבידיה וקנתה מניית ארčר אוויאיישן",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/26/cathie-wood-just-sold-nvidia-stock-and-bought-archer-aviation-should-investors-follow-suit-for-2027/?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "27.12.2026",
-   "eff": {
-    "AVGO": "+"
-   },
-   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבי AI, אך התגובה השוקית שמורה בהערכה זהירה.",
-   "k": 2026122761,
-   "macro": "הביקוש לשבבי בינה מלאכותית ממשיך להיות מרכזי בתיאור השוק.",
-   "src": "Yahoo Finance",
-   "sum": "המשקיעים מגיבים לצמיחה בשבבי הבינה המלאכותית של ברודקום. המניה נסחרה ב-398.38 דולר, ירידה של 0.32% ביום המסחר האחרון שנרשם.",
-   "t": [
+    "AMZN",
+    "NVDA",
     "AVGO"
    ],
-   "title": "המשקיעים מגיבים לצמיחה בשבבי הבינה המלאכותית של ברודקום",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/ai/articles/investors-reacting-broadcom-avgo-ai-230904051.html?.tsrc=rss",
+   "title": "עסק השבבים של אמזון הופך למבצר משלו",
+   "tone": "acc",
+   "url": "https://www.fool.com/investing/2026/12/26/amazon-s-chip-business-is-becoming-a-moat-of-its-own/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "27.12.2026",
+   "eff": {
+    "MU": "+",
+    "MSFT": "-",
+    "AAPL": "-",
+    "META": "-"
+   },
+   "impact": "מיקרון (MU) ונהנית מזרם המזומנים שמופנה אליה; מיקרוסופט (MSFT), אפל (AAPL) ומטא (META) מושפעות מירידת רכישות העצמיות שלהן.",
+   "k": 2026122765,
+   "macro": "שינוי בהתנהגות הון של ענקיות הטכנולוגיה מסמן מעבר של הכסף לכיוון חברות זיכרון ושבבים.",
+   "src": "Yahoo Finance",
+   "sum": "על פי ג׳וש בראון, רכישות העצמיות של ענקיות הטכנולוגיה קרסו השנה, והמזומנים זורמים לכיוון מיקרון. מיקרון נסחרה ב-760.19 דולר בתאריך 24.12 עם שינוי של -1.41%.",
+   "t": [
+    "MU",
+    "MSFT",
+    "AAPL",
+    "META"
+   ],
+   "title": "ביצועי רכישות העצמיות של ענקיות הטכנולוגיה קרסו השנה",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/big-techs-buybacks-have-collapsed-this-year-that-cash-is-flowing-into-the-microns-per-josh-brown?ref=yahoofinance&tlnk=yf-261226-m5hcxq2x&.tsrc=rss",
    "auto": true
   }
  ]
