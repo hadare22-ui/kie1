@@ -905,10 +905,34 @@ function retTable() {
   }).join('');
   return '<div class="tbl-wrap"><table class="rt"><thead><tr><th>מניה</th><th>' + (CH.pxLive && Object.keys(CH.pxLive).length ? 'מחיר' : 'סגירה') + '</th><th>יום</th><th>שבוע</th><th>חודש</th><th>מתחילת השנה</th><th>12 חודשים</th><th>מהשיא (52ש׳)</th><th>עד יעד ממוצע</th><th>ציון</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
+/* סיכום במילים של טבלת התשואות (27.12): מי בלט, מי רחוק מהשיא, ואיפה האנליסטים רואים הכי הרבה פוטנציאל */
+function retSummary() {
+  var R = PORTFOLIO.map(function (t) { var r = retOf(t), w = CH.w52[t]; return {t: t, he: byT[t.toLowerCase()].he, r: r, fh: w ? pct(CH.px[t].last, w[1]) : null, u: upside(t)}; }).filter(function (x) { return okN(x.r.w); });
+  if (R.length < 5) return '';
+  var by = function (k, f) { return R.filter(function (x) { return okN(f(x)); }).sort(function (a, b) { return f(b) - f(a); }); };
+  var nm = function (x) { return '<a href="#co-' + x.t.toLowerCase() + '">' + esc(x.he) + '</a>'; };
+  var W = by('w', function (x) { return x.r.w; }), up = W.filter(function (x) { return x.r.w > 0; }).length;
+  var Y = by('a', function (x) { return x.r.a; }), F = by('fh', function (x) { return x.fh; }).reverse(), U = by('u', function (x) { return x.u; });
+  var far = R.filter(function (x) { return x.fh != null && x.fh < -30; }).length;
+  var S = [];
+  S.push('השבוע ' + N(up) + ' מתוך ' + N(W.length) + ' המניות עלו. הבולטות לטובה: ' + W.slice(0, 2).map(function (x) { return nm(x) + ' (' + sgnP(x.r.w) + ')'; }).join(' ו') + '; לרעה: ' + W.slice(-2).reverse().map(function (x) { return nm(x) + ' (' + sgnP(x.r.w) + ')'; }).join(' ו') + '.');
+  if (Y.length) S.push('ב-12 החודשים האחרונים המובילה היא ' + nm(Y[0]) + ' (' + sgnP(Y[0].r.a) + ') והחלשה ' + nm(Y[Y.length - 1]) + ' (' + sgnP(Y[Y.length - 1].r.a) + ').');
+  if (far) S.push(N(far) + ' מניות נמצאות יותר מ-30% מתחת לשיא השנתי שלהן, והרחוקה ביותר היא ' + nm(F[0]) + ' (' + sgnP(F[0].fh) + ').');
+  if (U.length) S.push('הפער הגדול ביותר עד יעד האנליסטים הממוצע: ' + U.slice(0, 3).map(function (x) { return nm(x) + ' (' + sgnP(x.u) + ')'; }).join(', ') + '. פער גדול מאוד יכול להעיד על הזדמנות — או על יעדים שעוד לא עודכנו אחרי ירידה.');
+  return '<p class="stk-story">' + S.join(' ') + '</p>';
+}
+/* מה מבט התיק אומר במילים: תנודתיות מול המדד, ריכוז, ומי מפזר */
+function pfStory(P) {
+  var S = [];
+  if (P.vol && P.vol.idx && P.vol.idx[0]) { var k = P.vol.basket / P.vol.idx[0].v; S.push('התיק תנודתי פי ' + N(k.toFixed(1)) + ' מ-' + esc(P.vol.idx[0].k) + ' (' + N(P.vol.basket + '%') + ' מול ' + N(P.vol.idx[0].v + '%') + ' בשנה) — ביום רגיל הוא יכול לזוז פי ' + N(k.toFixed(1)) + ' מהשוק, לשני הכיוונים.'); }
+  if (P.sectors && P.sectors.length >= 2) { var a = P.sectors[0], b = P.sectors[1]; S.push('הריכוז הגדול: ' + esc(a.k) + ' (' + N(Math.round(a.w * 100) + '%') + ') ו' + esc(b.k) + ' (' + N(Math.round(b.w * 100) + '%') + ') — יחד ' + N(Math.round((a.w + b.w) * 100) + '%') + ' מהתיק, ושניהם חלק משרשרת הבינה המלאכותית.'); }
+  if (P.upside && P.score) S.push('לפי מודל השווי ההוגן באתר הפוטנציאל הממוצע הוא ' + sgnP(P.upside.avg) + ', אבל רק ' + N(Math.round((P.score.dist.filter(function (x) { return x.k === 'אטרקטיבית'; })[0] || {w: 0}).w * 100) + '%') + ' מהמניות מדורגות "אטרקטיבית".');
+  return S.length ? '<p class="stk-story">' + S.join(' ') + '</p>' : '';
+}
 window.PF_HTML = function () {
   return '<section class="block" id="pf" style="border-top:0;padding-top:0"><div class="sec-h"><span class="idx">★</span><h2>התיק במבט אחד</h2><span class="note">' + CH.asof + '</span></div>' +
     '<div class="panel"><h3>מפת חום — התיק לפי שווי שוק</h3><div id="hm">' + heatInner() + '</div><p class="note">גודל המשבצת לפי שווי השוק, מקובצות לפי סקטור; הצבע לפי המדד שנבחר. מתעדכן עם המחירים החיים. הקשה על משבצת פותחת את עמוד החברה.</p></div>' +
-    '<h3 style="margin-top:6px">תשואות, מרחק מהשיא ופוטנציאל לפי האנליסטים</h3>' + retTable() +
+    '<h3 style="margin-top:6px">תשואות, מרחק מהשיא ופוטנציאל לפי האנליסטים</h3>' + retSummary() + retTable() +
     '<p class="note">' + CH.retNote + '</p></section>';
 };
 /* ===== פונקציות דינמיות (24.12): מפת חום לפי שווי שוק, השוואה בתוך הסקטור, מפת מתאמים, רוטציה, מחשבון שווי ===== */
@@ -1035,6 +1059,19 @@ document.addEventListener('click', function (ev) { var a = ev.target.closest ? e
 
 /* רוטציה בין סקטורים (data/rotation.json): גרף הסיבוב היחסי מול S&P 500 */
 window.ROT = null;
+/* מה הרוטציה אומרת במילים: לאן זורם הכסף, מה מתחיל להתחזק ומה מאבד גובה */
+function rotStory(D, QN) {
+  var g = {}; D.sectors.forEach(function (s) { (g[s.q] = g[s.q] || []).push(s); });
+  var L = function (q) { return (g[q] || []).map(function (s) { return '<b>' + esc(s.he) + '</b> (' + N(fmtP(s.m1)) + ' בחודש)'; }).join(', '); };
+  var S = [];
+  if (g.lead) S.push('<b>מובילים</b> — חזקים מהשוק והעוצמה עדיין עולה: ' + L('lead') + '. כאן נמצא המומנטום כרגע.');
+  if (g.improve) S.push('<b>משתפרים</b> — עדיין חלשים מהשוק אבל מתחזקים: ' + L('improve') + '. אם המגמה תימשך הם יעברו למובילים; זה המקום לחפש בו את המובילים הבאים.');
+  if (g.weak) S.push('<b>נחלשים</b> — עדיין חזקים מהשוק, אבל העוצמה דועכת: ' + L('weak') + '. סימן אזהרה למי שמחזיק בהם.');
+  if (g.lag) S.push('<b>מפגרים</b> — חלשים מהשוק וממשיכים להיחלש: ' + L('lag') + '.');
+  var T = D.sectors.filter(function (s) { return s.t === 'XLK'; })[0];
+  if (T) S.push('לתיק חשוב במיוחד סקטור הטכנולוגיה, שרוב המניות בו שייכות אליו: הוא כרגע ב"' + QN[T.q] + '" (' + N(fmtP(T.m3)) + ' ב-3 חודשים).');
+  return '<div class="panel" style="margin-top:12px"><h3>מה זה אומר</h3>' + S.map(function (x) { return '<p class="stk-story" style="margin:4px 0">' + x + '</p>'; }).join('') + '</div>';
+}
 function rotDraw() {
   var box = document.getElementById('rot-b'); if (!box) return;
   var go = function (D) {
@@ -1051,7 +1088,7 @@ function rotDraw() {
         '<circle cx="' + X(s.ratio).toFixed(1) + '" cy="' + Y(s.mom).toFixed(1) + '" r="5" fill="' + c + '"><title>' + s.he + ' (' + s.t + ')</title></circle><text x="' + (X(s.ratio) + 7).toFixed(1) + '" y="' + (Y(s.mom) + 4).toFixed(1) + '" font-size="12" fill="currentColor">' + s.he + '</text>'; });
     var rows = D.sectors.slice().sort(function (a, b) { return b.ratio - a.ratio; }).map(function (s) { return '<tr><td>' + s.he + ' <span class="mono note">' + s.t + '</span></td><td><span class="pill" style="color:' + QC[s.q] + '">' + QN[s.q] + '</span></td><td class="num ' + cls(s.m1) + '">' + fmtP(s.m1) + '</td><td class="num ' + cls(s.m3) + '">' + fmtP(s.m3) + '</td></tr>'; }).join('');
     box.innerHTML = '<div class="grid g2"><div class="panel"><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;direction:ltr">' + svg + '</svg><p class="note">ציר אופקי: עוצמה יחסית מול S&P 500 (ימינה = חזק מהשוק). ציר אנכי: האם העוצמה משתפרת (למעלה) או נחלשת. השובל: 5 השבועות האחרונים. סקטורים נעים בדרך כלל נגד כיוון השעון: משתפרים → מובילים → נחלשים → מפגרים.</p></div>' +
-      '<div class="panel"><div class="tbl-wrap"><table><thead><tr><th>סקטור</th><th>מצב</th><th class="num">חודש</th><th class="num">3 חודשים</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">קרנות הסקטורים של S&P 500 (SPDR) · ' + esc(D.asof || '') + ' · יאהו פייננס</p></div></div>';
+      '<div class="panel"><div class="tbl-wrap"><table><thead><tr><th>סקטור</th><th>מצב</th><th class="num">חודש</th><th class="num">3 חודשים</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">קרנות הסקטורים של S&P 500 (SPDR) · ' + esc(D.asof || '') + ' · יאהו פייננס</p></div></div>' + rotStory(D, QN);
   };
   if (window.ROT) return go(window.ROT);
   fetch(new URL('data/rotation.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (D) { window.ROT = D; go(D); });
@@ -3182,6 +3219,7 @@ function vPortfolio() {
   out += '<div class="hero"><h1 style="font-size:1.6rem">מבט על התיק</h1><p class="pf-lbl">' + P.n + ' מניות · ' + (P.equal ? 'משקל שווה' : 'לפי משקלים שהוגדרו') + '</p></div>';
   if (kp.length) out += '<div class="grid g4" style="margin:12px 0">' + kp.map(function (k) { return '<div class="panel"><div class="eyebrow">' + k[0] + '</div><h3 style="margin:4px 0 0">' + k[1] + '</h3></div>'; }).join('') + '</div>';
   if (P.vol) out += '<p class="pf-lbl">התנודתיות מחושבת מ-' + P.vol.days + ' ימי מסחר אחרונים, מונחית לשנה.</p>';
+  out += pfStory(P);
   var cm = corrMap(); if (cm) out += '<section class="block"><div class="sec-h"><span class="idx">⇄</span><h2>מפת מתאמים — מי זז עם מי</h2></div><div id="corr-b">' + cm + '</div></section>';
   out += '<div class="grid g2" style="margin-top:12px">' + (P.sectors && P.sectors.length ? '<section class="panel"><h3>חשיפה לפי סקטור</h3>' + pfBars(P.sectors) + '</section>' : '') +
     (P.countries && P.countries.length ? '<section class="panel"><h3>חשיפה לפי מדינה</h3>' + pfBars(P.countries) + '</section>' : '') + '</div>';
