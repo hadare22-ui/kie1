@@ -91,6 +91,53 @@ def summarize(trades):
     return out
 
 
+def bt_13f(close, bench, hist, cmap, lag_days=46, min_shares=1):
+    """בדיקה לאחור לאות 'פוזיציה חדשה של משקיע-על' (27.12): לכל קרן ורבעון — מניה שלא הוחזקה ברבעון הקודם.
+    כניסה בסגירה הראשונה אחרי סוף הרבעון + lag_days (המועד האחרון להגשת דוח 13F), מדידה אחרי 3 חודשים ושנה מול S&P 500."""
+    import pandas as pd
+    close = close.sort_index()
+    bench = bench.reindex(close.index).ffill()
+    idx = close.index
+    trades = []
+    for cik, per in (hist or {}).items():
+        ps = sorted(per)
+        for a, b in zip(ps, ps[1:]):
+            prev, cur = per[a], per[b]
+            for cu, sh in cur.items():
+                if sh < min_shares or prev.get(cu):
+                    continue
+                t = cmap.get(cu)
+                if not t or t not in close.columns:
+                    continue
+                d0 = pd.Timestamp(b) + pd.Timedelta(days=lag_days)
+                j = idx.searchsorted(d0)
+                if j >= len(idx) or pd.isna(close[t].iloc[j]):
+                    continue
+                e_px, e_b = float(close[t].iloc[j]), float(bench.iloc[j])
+                tr = {"t": t, "d": idx[j].date().isoformat(), "fund": cik, "q": b}
+                for h, n in (("m3", 63), ("m12", 252)):
+                    k = j + n
+                    if k < len(idx) and not pd.isna(close[t].iloc[k]):
+                        tr[h] = round(float((close[t].iloc[k] / e_px - 1) * 100), 2)
+                        tr[h + "_spx"] = round(float((bench.iloc[k] / e_b - 1) * 100), 2)
+                trades.append(tr)
+    seen, uniq = set(), []
+    for tr in sorted(trades, key=lambda x: x["d"]):
+        k = (tr["t"], tr["q"])  # אותה מניה שכמה קרנות פתחו באותו רבעון — עסקה אחת
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(tr)
+
+    def agg(rows, k):
+        xs = [r for r in rows if r.get(k) is not None]
+        if not xs:
+            return None
+        return {"n": len(xs), "ret": round(sum(r[k] for r in xs) / len(xs), 2), "spx": round(sum(r[k + "_spx"] for r in xs) / len(xs), 2),
+                "beat": round(sum(1 for r in xs if r[k] > r[k + "_spx"]) / len(xs) * 100), "win": round(sum(1 for r in xs if r[k] > 0) / len(xs) * 100)}
+    return {"n": len(uniq), "m3": agg(uniq, "m3"), "m12": agg(uniq, "m12"), "from": uniq[0]["d"] if uniq else None}
+
+
 def main():
     try:
         old = json.loads(OUT.read_text(encoding="utf-8"))
@@ -116,7 +163,24 @@ def main():
     if not trades:
         print("FAIL: backtest — no trades", file=sys.stderr)
         return 1
-    out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "years": YEARS, "universe": int(close.shape[1]),
+    sig13 = None
+    try:
+        hist = json.loads((ROOT / "data/13f_hist.json").read_text(encoding="utf-8"))
+        U = json.loads((ROOT / "data/universe.json").read_text(encoding="utf-8")).get("cusip", {})
+        cmap = {(k[2:11] if len(k) == 12 else k): t for k, t in U.items() if t}
+        try:
+            cmap.update({k: t for k, t in json.loads((ROOT / "data/cusip_extra.json").read_text(encoding="utf-8")).items() if t})
+        except Exception:  # noqa: BLE001
+            pass
+        need = sorted({cmap[cu] for per in hist.values() for q in per.values() for cu in q if cu in cmap} - set(close.columns))
+        if need:
+            ex = yf.download(need[:400], period=period, interval="1d", auto_adjust=True, progress=False, threads=True)["Close"]
+            if hasattr(ex, "columns"):
+                close = pd.concat([close, ex.loc[:, [c for c in ex.columns if c not in close.columns]]], axis=1)
+        sig13 = bt_13f(close, bench, hist, cmap)
+    except Exception as e:  # noqa: BLE001
+        print(f"backtest 13F: {e}", file=sys.stderr)
+    out = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "years": YEARS, "universe": int(close.shape[1]), "sig13f": sig13,
            "from": trades[0]["d"], "to": trades[-1]["d"], "summary": summ, "recent": trades[-30:],
            "note": "היקום: המניות של S&P 500 ונאסד״ק 100 היום (הטיית שורדים); בלי עמלות, מסים ודיבידנדים.", "src": "יאהו פייננס"}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
