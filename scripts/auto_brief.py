@@ -381,6 +381,8 @@ def norm(n):
 def numbers_ok_set(text):
     """כל המספרים בטקסט העובדות + חלקי תאריכים + עיגולים שלהם (16.94 → 16.9, 17). מספר שלא קיים בכלל — עדיין לא עובר."""
     ok = set()
+    # 27.12: תקצירי יאהו/TIKR שוברים מספר עשרוני ברווח ("$63. 61 billion") — גם הגרסה המחוברת נחשבת במקור
+    text = text + " " + " ".join(m.group(1) + "." + m.group(2) for m in re.finditer(r"(\d[\d,]*)\. (\d{1,3})(?=\s?(?:%|percent|billion|million|trillion|bn|m\b|b\b|,|\s))", text))
     for x in NUM.findall(text):
         n = norm(x)
         ok.add(n)
