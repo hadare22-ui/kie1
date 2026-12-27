@@ -155,22 +155,73 @@
    "targets": [
     "usco:PLTR"
    ]
+  },
+  "https://www.ice.co.il/finance/news/article/1142842": {
+   "day": "27.12.2026",
+   "title": "כאל נערכת להנפקת ענק: מכוונת לשווי של 4 מיליארד שקל",
+   "targets": [
+    "ilco:DSCT"
+   ]
+  },
+  "https://www.ice.co.il/finance/news/article/1142850": {
+   "day": "27.12.2026",
+   "title": "לאחר האיום בשביתה: מנכ\"ל בנק הפועלים מתחייב שלא יהיו פיטורים",
+   "targets": [
+    "ilco:POLI"
+   ]
+  },
+  "https://www.tikr.com/blog/big-techs-buybacks-have-collapsed-this-year-that-cash-is-flowing-into-the-microns-per-josh-brown?ref=yahoofinance&tlnk=yf-261226-m5hcxq2x&.tsrc=rss": {
+   "day": "26.12.2026",
+   "title": "הרכישות העצמיות של ענקיות הטכנולוגיה קרסו השנה. הכסף ״זורם אל המיקרונים״, לדברי ג׳וש בראון",
+   "targets": [
+    "usco:MSFT (ללא שינוי)",
+    "usco:MU"
+   ]
+  },
+  "https://www.tikr.com/blog/microns-great-earnings-went-unrewarded-under-ai-spending-scrutiny-oracles-24-week-says-memory-is-the-real-worry?ref=yahoofinance&tlnk=yf-261226-9fh9qr69&.tsrc=rss": {
+   "day": "27.12.2026",
+   "title": "מיקרון: דוחות שיא לא זכו לתגמול, בזמן שאורקל זינקה ב-24% בשבוע",
+   "targets": [
+    "usco:MU",
+    "usco:ORCL (ללא שינוי)"
+   ]
+  },
+  "https://www.tikr.com/blog/the-company-is-paying-you-to-wait-microns-buyback-lets-holders-sit-through-the-cycle-debate?ref=yahoofinance&tlnk=yf-261226-mp6x6jj7&.tsrc=rss": {
+   "day": "27.12.2026",
+   "title": "״החברה משלמת לך כדי לחכות״: תוכנית הרכישה העצמית של מיקרון מאפשרת למחזיקים לעבור את דיון המחזור",
+   "targets": [
+    "usco:MU"
+   ]
   }
  },
  "sections": {
   "il:geo": "2026-12-26T20:26+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
-  "usco:MU": "2026-12-24T00:08+02:00",
+  "usco:MU": "2026-12-27T09:19+02:00",
   "ilco:ESLT": "2026-12-24T08:27+02:00",
   "usco:NVDA": "2026-12-27T08:29+02:00",
   "ilco:AZRG": "2026-12-25T08:24+02:00",
-  "ilco:POLI": "2026-12-27T08:29+02:00",
+  "ilco:POLI": "2026-12-27T09:19+02:00",
   "usco:ONDS": "2026-12-25T09:20+02:00",
   "usco:MSFT": "2026-12-25T20:27+02:00",
   "usco:SNDK": "2026-12-26T20:26+02:00",
-  "usco:PLTR": "2026-12-27T08:29+02:00"
+  "usco:PLTR": "2026-12-27T08:29+02:00",
+  "ilco:DSCT": "2026-12-27T09:19+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-27T09:19+02:00",
+   "review": [
+    "DSCT: כאל נערכת להגיש השבוע תשקיף להנפקה בבורסה לפי שווי מבוקש של 4 מיליארד שקל; דיסקונט מחזיק ב-71.8% ממניותיה ועשוי למכור כ-"
+   ],
+   "updated": [
+    "DSCT: 1 שורות בציר + פסקה",
+    "POLI: 1 שורות בציר + פסקה",
+    "MU: 1 שורות בציר"
+   ],
+   "events": 5,
+   "calls_left": 3
+  },
   {
    "at": "2026-12-27T08:29+02:00",
    "updated": [

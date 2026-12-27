@@ -1,0 +1,21 @@
+{
+ "cat": "בינה מלאכותית",
+ "d": "27.12.2026",
+ "eff": {
+  "AMZN": "±",
+  "DXYZ": "±"
+ },
+ "impact": "אמזון (AMZN) כמשקיעה ושותפה באנתרופיק, וקרן דסטיני טק (DXYZ) החשופה ל-SpaceX ולאנתרופיק.",
+ "k": 2026122757,
+ "macro": "העסקאות הגדולות בתחום הבינה המלאכותית ממשיכות להגדיר מחדש את מבנה ההשקעות בטכנולוגיה.",
+ "src": "Yahoo Finance",
+ "sum": "מדווח על עסקה בשווי 120.5 מיליארד דולר המקשרת בין SpaceX לאנתרופיק, עם השלכות אפשריות על שתי המניות עד סוף 2027. אמזון (AMZN) נסחרה ב-274.21 דולר, ודקסי (DXYZ) ב-25.25 דולר.",
+ "t": [
+  "AMZN",
+  "DXYZ"
+ ],
+ "title": "העסקה בשווי 120.5 מיליארד דולר בין SpaceX לאנתרופיק",
+ "tone": "acc",
+ "url": "https://www.fool.com/investing/2026/12/27/the-usd120-5-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-for-both-stocks-by-year-end-2027/?.tsrc=rss",
+ "auto": true
+}
