@@ -8,6 +8,9 @@
   rating   — שדרוג או הורדת דירוג של בית השקעות
   insider  — קנייה של בעל עניין מעל מיליון $ ב-14 הימים האחרונים
   revision — צפי הרווח לשנה הבאה זז 5% ומעלה ב-30 יום
+  superinv — משקיע-על פתח פוזיציה חדשה או יצא לגמרי ממניה בתיק (דוח 13F שהוגש ב-10 הימים האחרונים)
+  cluster  — קנייה בקבוצה: 2+ מנהלים קנו מניה בתיק, או 3+ מנהלים קנו מניה ביקום (data/insider_buys.json)
+  idea     — רעיון חדש בציון 70 ומעלה, או רעיון שכלל היציאה שלו הופעל (סגירה מתחת לממוצע 50)
 
 כל התראה נשלחת פעם אחת (data/alerts_state.json שומר מפתחות שנשלחו).
 בהרצה הראשונה (אין קובץ מצב) — רק נרשם מצב התחלתי, בלי שליחה.
@@ -101,6 +104,39 @@ def main():
                             f"ההפסד הצפוי של {n} בשנה הבאה {'הצטמצם' if ch > 0 else 'גדל'}")
                     txt = f"{what} {abs(ch):.1f}% ב-30 יום (למניה: {e['d30']:g} ← {e['cur']:g})"
                 add(f"rev:{t}:{'u' if ch > 0 else 'd'}:{wk[0]}-{wk[1]}", t, "revision", txt)
+
+    # 27.12: משקיעי-על, קנייה בקבוצה וסוכן הרעיונות
+    si = load("data/superinvestors.json")
+    filed = {f.get("he"): f.get("filed") for f in si.get("funds") or []}
+    for t, rows in (si.get("by_ticker") or {}).items():
+        if t not in stocks:
+            continue
+        for x in rows:
+            fd = filed.get(x.get("fund"))
+            if x.get("status") not in ("new", "exited") or not fd:
+                continue
+            try:
+                age = (today - dt.date.fromisoformat(fd)).days
+            except ValueError:
+                continue
+            if age <= 10:
+                verb = "פתחה פוזיציה חדשה ב" if x["status"] == "new" else "מכרה את כל המניות של "
+                add(f"si:{t}:{x['fund']}:{x.get('quarter')}", t, "superinv", f"{x['fund']} {verb}{names.get(t, t)} ({x.get('quarter')}, דוח 13F מ-{fd[8:10]}.{fd[5:7]})")
+    ub = load("data/insider_buys.json")
+    for c in ub.get("clusters") or []:
+        mine = c["t"] in stocks
+        if c.get("n", 0) >= (2 if mine else 3):
+            nm = names.get(c["t"]) or (ub.get("names") or {}).get(c["t"], c["t"])
+            add(f"cl:{c['t']}:{c.get('d2')}", c["t"], "cluster", f"קנייה בקבוצה ב{nm}{' (בתיק)' if mine else ''}: {c['n']} מנהלים ודירקטורים קנו מניות בכ-{c['v'] / 1e6:.1f} מיליון $ ({c.get('d1', '')[8:10]}.{c.get('d1', '')[5:7]}–{c.get('d2', '')[8:10]}.{c.get('d2', '')[5:7]})")
+    for i in load("data/ideas.json").get("ideas") or []:
+        ex = i.get("exit") or {}
+        try:
+            if ex.get("d") and (today - dt.date.fromisoformat(ex["d"])).days <= 3:
+                add(f"ix:{i['t']}:{ex['d']}", i["t"], "idea", f"כלל היציאה הופעל ב{i.get('name') or i['t']} ({ex.get('why', '')}): {ex.get('ret', 0):+.1f}% מאז הכניסה, מול {ex.get('spx_ret', 0):+.1f}% ל-S&P 500")
+            if (i.get("score") or 0) >= 70 and i.get("date") and (today - dt.date.fromisoformat(str(i["date"])[:10])).days <= 2:
+                add(f"in:{i['t']}:{i['date']}", i["t"], "idea", f"רעיון חדש בציון {i['score']}: {i.get('name') or i['t']} — " + "; ".join(x.get("txt", "") for x in (i.get("triggers") or [])[:2]))
+        except ValueError:
+            continue
 
     for a in found:
         seen[a["key"]] = a["date"]

@@ -16,8 +16,8 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/cards.json"
-INFO_DAYS, INFO_MAX, DESC_MAX, NQ = 7, 140, 150, 9
-CARD_V = 2  # 2: דיבידנד באחוזים ותאריך הדוח הבא/האחרון — כרטיס בגרסה ישנה נשלף מחדש
+INFO_DAYS, INFO_MAX, DESC_MAX, NQ = 7, 110, 150, 9
+CARD_V = 3  # 3: דוחות רבעוניים (הכנסות ורווח למניה) והיסטוריית דוחות מול צפי. 2: 2: דיבידנד באחוזים ותאריך הדוח הבא/האחרון — כרטיס בגרסה ישנה נשלף מחדש
 SECT_HE = {"Technology": "טכנולוגיה", "Healthcare": "בריאות", "Financial Services": "פיננסים", "Consumer Cyclical": "צריכה מחזורית",
            "Consumer Defensive": "צריכה בסיסית", "Communication Services": "תקשורת", "Industrials": "תעשייה", "Energy": "אנרגיה",
            "Utilities": "תשתיות", "Real Estate": "נדל״ן", "Basic Materials": "חומרי גלם"}
@@ -111,6 +111,39 @@ def info_block(i):
     return {k: v for k, v in out.items() if v not in (None, "")}
 
 
+def fin_block(tk):
+    """8 הרבעונים האחרונים: הכנסות ורווח למניה מדולל (quarterly_income_stmt), ו-8 הדוחות האחרונים מול הצפי (get_earnings_dates)."""
+    out = {}
+    try:
+        q = tk.quarterly_income_stmt
+        if q is not None and not q.empty:
+            rows = []
+            for col in sorted(q.columns)[-8:]:
+                rev = q.at["Total Revenue", col] if "Total Revenue" in q.index else None
+                eps = q.at["Diluted EPS", col] if "Diluted EPS" in q.index else None
+                rev = float(rev) if rev is not None and rev == rev else None
+                eps = float(eps) if eps is not None and eps == eps else None
+                if rev or eps is not None:
+                    rows.append([str(col)[:10], round(rev) if rev else None, round(eps, 2) if eps is not None else None])
+            if rows:
+                out["fin"] = rows
+    except Exception as e:  # noqa: BLE001
+        print(f"cards: income: {str(e)[:100]}", file=sys.stderr)
+    try:
+        ed = tk.get_earnings_dates(limit=12)
+        if ed is not None and not ed.empty:
+            er = []
+            for idx, row in ed.sort_index().iterrows():
+                est, rep, sur = row.get("EPS Estimate"), row.get("Reported EPS"), row.get("Surprise(%)")
+                if rep == rep and rep is not None:
+                    er.append([idx.date().isoformat(), None if est != est else round(float(est), 2), round(float(rep), 2), None if sur != sur else round(float(sur), 1)])
+            if er:
+                out["er"] = er[-8:]
+    except Exception as e:  # noqa: BLE001
+        print(f"cards: earnings: {str(e)[:100]}", file=sys.stderr)
+    return out
+
+
 def describe(cards, todo, key, ask=None):
     """תיאור קצר בעברית (שני משפטים, בלי מספרים) מהתיאור של יאהו. מחזיר כמה נכתבו."""
     if not todo or not key:
@@ -141,7 +174,7 @@ def describe(cards, todo, key, ask=None):
     return n
 
 
-def run(today, names, closes, info_get, key=None, ask=None, path=OUT):
+def run(today, names, closes, info_get, key=None, ask=None, path=OUT, fin_get=None):
     old = load(path, {})
     cards = old.get("cards") or {}
     for t, nm in names.items():
@@ -165,6 +198,11 @@ def run(today, names, closes, info_get, key=None, ask=None, path=OUT):
             continue
         if len(ib) > 2:
             cards[t].update(ib)
+            if fin_get:
+                try:
+                    cards[t].update({k: v for k, v in (fin_get(t) or {}).items() if v})
+                except Exception as e:  # noqa: BLE001
+                    print(f"cards: fin {t}: {str(e)[:120]}", file=sys.stderr)
             cards[t]["upd"], cards[t]["v"] = today.isoformat(), CARD_V
             if "next_er" not in ib:
                 cards[t].pop("next_er", None)
@@ -203,7 +241,10 @@ def main():
         time.sleep(0.3)
         return yf.Ticker(t).info
 
-    r = run(dt.date.today(), names, closes, info_get, os.environ.get("ANTHROPIC_API_KEY", "").strip())
+    def fin_get(t):
+        return fin_block(yf.Ticker(t))
+
+    r = run(dt.date.today(), names, closes, info_get, os.environ.get("ANTHROPIC_API_KEY", "").strip(), fin_get=fin_get)
     print(f"cards: {r['n']} stocks, prices {len(closes)}, info {r['info']} (errors {r['err']}), descriptions {r['desc']}")
     if not closes:
         print("FAIL: cards — no prices", file=sys.stderr)

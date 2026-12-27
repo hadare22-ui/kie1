@@ -4956,3 +4956,42 @@ class OutlookSourceTest(unittest.TestCase):
                 ev.update_outlook(events, now, [5], {}, False)
             d = json.loads((root / "content/site/outlook.json").read_text(encoding="utf-8"))
             self.assertEqual([x["house"] for x in d["us"]], ["Citi"])
+
+
+class Backtest13FTest(unittest.TestCase):
+    def test_new_positions(self):
+        import numpy as np
+        import pandas as pd
+        b = load_module("ideas_backtest")
+        idx = pd.bdate_range("2025-01-01", periods=600)
+        close = pd.DataFrame({"AAA": np.linspace(10, 30, 600), "BBB": np.linspace(30, 10, 600)}, index=idx)
+        bench = pd.Series(np.linspace(100, 110, 600), index=idx)
+        hist = {"1": {"2025-03-31": {"C1": 5}, "2025-06-30": {"C1": 5, "C2": 9}}, "2": {"2025-03-31": {}, "2025-06-30": {"C2": 3}}}
+        r = b.bt_13f(close, bench, hist, {"C1": "AAA", "C2": "BBB"})
+        self.assertEqual(r["n"], 1)  # BBB נפתחה אצל שתי קרנות באותו רבעון — עסקה אחת; AAA לא חדשה
+        self.assertLess(r["m3"]["ret"], 0)
+        self.assertEqual(r["m3"]["beat"], 0)
+
+
+class AlertsNewKindsTest(unittest.TestCase):
+    def test_superinv_cluster_idea(self):
+        al = load_module("alerts")
+        import datetime as _dt
+        today = _dt.datetime.now(al.IL).date()
+        iso = lambda n: (today - _dt.timedelta(days=n)).isoformat()  # noqa: E731
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "data").mkdir()
+            (root / "content/companies").mkdir(parents=True)
+            w = lambda p, o: (root / p).write_text(json.dumps(o, ensure_ascii=False), encoding="utf-8")  # noqa: E731
+            w("data/stocks.json", {"tickers": {"AAA": {"px": {"d1": 1, "last": 10}, "pxDate": "01.01.2026"}}})
+            w("data/research.json", {"tickers": {}})
+            w("content/companies/AAA.json", {"he": "איי"})
+            w("data/alerts_state.json", {"seen": {}})
+            w("data/superinvestors.json", {"funds": [{"he": "קרן", "filed": iso(2)}], "by_ticker": {"AAA": [{"fund": "קרן", "quarter": "רבעון 3 2026", "status": "new"}]}})
+            w("data/insider_buys.json", {"clusters": [{"t": "AAA", "n": 2, "v": 3e6, "d1": iso(5), "d2": iso(3)}, {"t": "ZZZ", "n": 2, "v": 1e6, "d1": iso(5), "d2": iso(3)}]})
+            w("data/ideas.json", {"ideas": [{"t": "BBB", "name": "Bee", "score": 80, "date": iso(0), "triggers": [{"txt": "מומנטום"}]}, {"t": "CCC", "name": "Cee", "exit": {"d": iso(1), "why": "סגירה מתחת לממוצע 50 יום", "ret": -2, "spx_ret": 1}}]})
+            al.ROOT = root
+            al.main()
+            kinds = sorted(a["kind"] for a in json.loads((root / "data/alerts.json").read_text(encoding="utf-8"))["items"])
+        self.assertEqual(kinds, ["cluster", "idea", "idea", "superinv"])  # ZZZ (2 אנשים, מחוץ לתיק) — לא

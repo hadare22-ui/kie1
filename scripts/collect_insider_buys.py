@@ -20,7 +20,7 @@ import collect_research as cr  # noqa: E402
 
 ROOT = cr.ROOT
 OUT = ROOT / "data/insider_buys.json"
-DAYS, CLUSTER_DAYS, KEEP_ACC_DAYS = 30, 30, 60
+DAYS, CLUSTER_DAYS = 400, 30  # 27.12: שנה ויותר אחורה (נאסף בהדרגה, MAX_TOTAL לריצה) — לבדיקה לאחור של אות קניית המנהלים
 MAX_TOTAL, SLEEP = 450, 0.12
 ROW = re.compile(r"^(\S+)\s+(.+?)\s+(\d{3,10})\s+(\d{8}|\d{4}-\d{2}-\d{2})\s+(edgar/\S+)\s*$")
 
@@ -130,9 +130,9 @@ def run(today, uni_cik, getter=cr.get, sleep=SLEEP, path=OUT, names=None):
                              "plan": bool(plan), "acc": acc, "i": i, "filed": filed})
         if complete:
             days_done.add(ds)
-    keep = (today - dt.timedelta(days=KEEP_ACC_DAYS)).isoformat()
-    acc_done = {a: f for a, f in acc_done.items() if f >= keep}  # מטמון "כבר נבדק" בלבד; הקניות עצמן נשמרות
+    keep = (today - dt.timedelta(days=DAYS + 10)).isoformat()
     days_done = {x for x in days_done if x >= keep}
+    acc_done = {a: f for a, f in acc_done.items() if f >= keep and f not in days_done}  # מטמון "כבר נבדק" רק לימים שלא הושלמו; הקניות עצמן נשמרות
     buys.sort(key=lambda b: (b["d"], b["v"]), reverse=True)
     doc = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "by": "scripts/collect_insider_buys.py",
            "src": "SEC EDGAR — טופס 4", "universe": len(uni_cik), "buys": buys, "clusters": clusters(buys, today),
