@@ -1,17 +1,65 @@
 {
  "log": {
-  "generated": "2026-12-28T09:15+02:00",
+  "generated": "2026-12-28T15:28+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 8214,
+    "input_tokens": 2981,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2497,
+    "output_tokens": 3968,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1096,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1044,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 843,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 665,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 9303,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2398,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -21,17 +69,20 @@
    }
   ],
   "errors": [
-   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק; ברודקום חשופה דרך ערבויות  ['מספרים: 14']"
+   "main item rejected: מניות הקריפטו יורדות לפני הפתיחה עם ירידת ביטקוין ['מספרים: 49,000']",
+   "main item rejected: ברקליס צופה האטה בצמיחת Anthropic ['מספרים: 14']",
+   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף 10 מיליארד ",
+   "main item duplicate: סינגפור מגישה כתב אישום נגד Megaspeed בתיק הקשור לשבבי אנביד"
   ],
   "rejected": 0,
-  "items_collected": 189,
-  "items": 188,
+  "items_collected": 185,
+  "items": 185,
   "model_turn": true,
   "il_items": {
-   "LUMI": 3,
+   "LUMI": 5,
    "POLI": 6,
    "DSCT": 2,
-   "MZTF": 2,
+   "MZTF": 3,
    "FIBI": 0,
    "HARL": 0,
    "PHOE": 0,
@@ -46,126 +97,63 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 16,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 5,
+  "main_items": 2,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "פינטק",
-   "d": "28.12.2026",
-   "eff": {
-    "ANT": "-",
-    "AMZN": "±",
-    "DXYZ": "±"
-   },
-   "impact": "אנתרופיק (ANT) עצמה, וכן אמזון (AMZN) ו-DXYZ שמחזיקות בחשיפה לחברה. חוסר דירוג עלול להכביד על עלויות המימון של הפעילות.",
-   "k": 2026122856,
-   "macro": "התקררות שוקי החוב המשויך לבינה המלאכותית מעלה שאלות על יכולת המימון של ענפי התשתית והמודלים בשנת 2027.",
-   "src": "Yahoo Finance",
-   "sum": "לאנתרופיק עדיין אין דירוג אשראי השקעתי חמישה שבועות לאחר ההנפקה, בעוד שוקי החוב של הבינה המלאכותית מתקררים. המניה נסחרה ב-157.05 דולר לאחר עלייה של 2.71% ביום המסחר שנרשם בנתוני ה-24.12.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "DXYZ"
-   ],
-   "title": "אנתרופיק חמישה שבועות אחרי ההנפקה: עדיין ללא דירוג אשראי השקעתי",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/five-weeks-after-its-ipo-anthropic-still-has-no-investment-grade-credit-rating-thats-a-problem-as-ai-debt-markets-cool?ref=yahoofinance&tlnk=yf-261227-8h8j445v&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "אנרגיה",
-   "d": "28.12.2026",
-   "eff": {
-    "BE": "+"
-   },
-   "impact": "בלום אנרג'י (BE) עשויה להרוויח מביקוש לאנרגיה מבוזרת למרכזי נתונים. הירידה היומית מעידה שהשוק עדיין לא תמחר זאת במלואו.",
-   "k": 2026122857,
-   "macro": "הביקוש לחשמל למרכזי נתונים של בינה מלאכותית הופך לנושא מרכזי בתעשיית האנרגיה.",
-   "src": "Yahoo Finance",
-   "sum": "תוכנית מחשוב של 13 ג'יגה-וואט מיוחסת ל-SpaceX ונחשבת לחדשות טובות לבלום אנרג'י (BE). המניה נסחרה ב-212.42 דולר לאחר ירידה של 2.34% בנתוני ה-24.12.",
-   "t": [
-    "BE"
-   ],
-   "title": "תוכנית המחשוב של SpaceX בהיקף 13 ג'יגה-וואט: חדשות טובות לבלום אנרג'י",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/spacexs-13-gw-compute-plan-is-good-news-for-bloom-energy-heres-the-number-that-matters?ref=yahoofinance&tlnk=yf-261227-vrxhhrff&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "28.12.2026",
-   "eff": {
-    "MU": "±",
-    "SNDK": "±",
-    "SKHY": "±"
-   },
-   "impact": "מיקרון (MU), סנדיסק (SNDK) ו-אס-קיי הייניקס (SKHY) חשופות למחירי הזיכרון ולעלות המימון.",
-   "k": 2026122858,
-   "macro": "סביבת ריבית גבוהה מעלה את עלות ההון לחברות מחזור כבד כמו יצרניות הזיכרון.",
-   "src": "Yahoo Finance",
-   "sum": "לפי ניק טימיראוס, מחירי הזיכרון נשארים גבוהים כי הביקוש עולה על ההיצע, בעוד העליות בריבית של הפד עשויות לפגוע בשולי הרווח של מיקרון. מיקרון (MU) נסחרה ב-760.19 דולר לאחר ירידה של 1.41% בנתוני ה-24.12.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "מחירי הזיכרון נשארים גבוהים; העליות בריבית עשויות להשפיע על שולי מיקרון",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/memory-prices-stick-because-demand-running-ahead-of-supply-per-nick-timiraos-the-feds-hikes-aim-at-microns-margins?ref=yahoofinance&tlnk=yf-261227-hq7mv925&.tsrc=rss",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "28.12.2026",
    "eff": {
     "SKHY": "-",
     "MU": "-",
-    "NVDA": "-",
-    "AVGO": "-"
+    "SNDK": "±"
    },
-   "impact": "אס-קיי הייניקס (SKHY) ומיקרון (MU) חשופות למגבלות ייצוא לסין. אנבידיה (NVDA) וברודקום (AVGO) עשויות להיות מושפעות מאותן הגבלות.",
-   "k": 2026122859,
-   "macro": "מגבלות הייצוא האמריקאיות מעצבות מחדש את שרשרת האספקה הגלובלית של השבבים.",
-   "src": "CNBC",
-   "sum": "טראמפ הודיע שייתן לחוק בקרת הייצוא לשבבים להפוך לחוק ללא חתימתו. מניות השבבים באסיה צנחו בעקבות ההודעה, ומניית אס-קיי הייניקס (SKHY) נסחרה ב-124.43 דולר לאחר ירידה של 2.40% בנתוני ה-24.12.",
+   "impact": "אס-קיי הייניקס (SKHY) ומיקרון (MU) חשופות לתנודתיות בענף הזיכרון; סנדיסק (SNDK) עשויה להיגרר בעקבות אותו סנטימנט.",
+   "k": 2026122861,
+   "macro": "חששות מהגבלות ייצוא שבבים וממחירי הזיכרון הגבוהים מחזקים את ההיסטוריה של מחזוריות בענף.",
+   "src": "Investing.com",
+   "sum": "מניית אס-קיי הייניקס נסחרת בירידה לפני הפתיחה, בעוד שכותרות נוספות מדווחות על ירידות במניות השבבים והזיכרון. המניה נסגרה ב-124.43 דולר ב-24.12 עם ירידה של 2.40%.",
    "t": [
     "SKHY",
     "MU",
-    "NVDA",
-    "AVGO"
+    "SNDK"
    ],
-   "title": "טראמפ לא יטיל וטו על חוק בקרת הייצוא לשבבים לסין",
+   "title": "מניית אס-קיי הייניקס נופלת במסחר המוקדם",
    "tone": "neg",
-   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "url": "https://www.investing.com/news/stock-market-news/why-is-sk-hynix-stock-sliding-today-93CH-5104247",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "שוק",
    "d": "28.12.2026",
    "eff": {
-    "ANT": "+",
-    "DXYZ": "±"
+    "CRWV": "±",
+    "NVDA": "±",
+    "HOOD": "±"
    },
-   "impact": "אנתרופיק (ANT) עצמה, ו-DXYZ שמחזיקה בחשיפה לחברה.",
-   "k": 2026122860,
-   "macro": "ההנפקה מסמנת את הרצון של השוק להשקיע במודלי בינה מלאכותית ככלי השקעה ישיר.",
-   "src": "גלובס",
-   "sum": "הנפקת ענק הביאה לשוק מניית בינה מלאכותית שממשיכה לזנק, לפי גלובס. אנתרופיק (ANT) נסחרה ב-157.05 דולר לאחר עלייה של 2.71% בנתוני ה-24.12.",
+   "impact": "CoreWeave (CRWV) ואנבידיה (NVDA) מושפעות מתנודות בשוק תשתיות ה-AI; Robinhood (HOOD) מושפעת מתנודות במניות הקריפטו והפינטק.",
+   "k": 2026122862,
+   "macro": "התנועות לפני הפתיחה משקפות מתח בין ציפיות לרלי סוף השנה לבין חששות מהגבלות שבבים.",
+   "src": "CNBC",
+   "sum": "אנבידיה, CoreWeave ו-Robinhood מופיעות ברשימת המניות עם התנועות הגדולות ביותר לפני הפתיחה. CoreWeave נסגרה ב-57.05 דולר עם עלייה של 2.35% ב-24.12, ואנבידיה ב-141.83 דולר עם עלייה של 0.72%.",
    "t": [
-    "ANT",
-    "DXYZ"
+    "CRWV",
+    "NVDA",
+    "HOOD"
    ],
-   "title": "הנפקת הענק שהביאה לשוק מניית AI שלא מפסיקה לזנק",
+   "title": "המניות שנעות הכי הרבה לפני הפתיחה: אנבידיה, CoreWeave ו-Robinhood",
    "tone": "acc",
-   "url": "https://www.globes.co.il/news/article.aspx?did=1001568936#utm_source=RSS",
+   "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
    "auto": true
   }
  ]
