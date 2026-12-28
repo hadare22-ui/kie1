@@ -150,12 +150,20 @@ def call(prompt, model, budget, log, max_tokens=3000):
     if not key:
         log.setdefault("errors", []).append("אין ANTHROPIC_API_KEY")
         return None
-    try:
-        res = ask({"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, key)
-        return parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-    except Exception as e:  # noqa: BLE001
-        log.setdefault("errors", []).append(f"מודל: {str(e)[:160]}")
-        return None
+    # 28.12: "no JSON in model output" שלוש פעמים ברצף (תשובה שנקטעה או פרוזה) — ניסיון חוזר אחד עם יותר מקום והוראת JSON מפורשת
+    for attempt in (0, 1):
+        try:
+            p = prompt if not attempt else prompt + "\n\nהחזר אובייקט JSON תקין בלבד, בלי שום טקסט לפניו או אחריו."
+            res = ask({"model": model, "max_tokens": max_tokens * (1 + attempt), "messages": [{"role": "user", "content": p}]}, key)
+            return parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+        except ValueError as e:
+            if attempt or "JSON" not in str(e):
+                log.setdefault("errors", []).append(f"מודל: {str(e)[:160]}")
+                return None
+        except Exception as e:  # noqa: BLE001
+            log.setdefault("errors", []).append(f"מודל: {str(e)[:160]}")
+            return None
+    return None
 
 
 def html_errors(new, old, sources, now, min_ratio=0.6):

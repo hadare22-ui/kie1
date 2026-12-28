@@ -134,6 +134,11 @@ FOREIGN_RX = re.compile(r"לונדון|בריטני|אירופ|גרמני|צרפ
                         r"הונג[ -]?קונג|האנג סנג|שנגחאי|סין|טייוואן|הודו|סעודי|תדאול|Tadawul|מפרץ|דובאי|אבו דאבי|קטאר|אוסטרלי|קנדה|טורונטו|ברזיל|מקסיקו|תל[ -]אביב|ת״א")
 
 
+# 28.12: "נושאים נוספים שעלו הם..." — "עלו" במובן "הועלו/צצו", לא תנועת מחיר
+TOPIC_RX = re.compile(r"(?:נושא(?:ים)?|שאל(?:ה|ות)|סוגי(?:ה|ות)|טענ(?:ה|ות)|חשש(?:ות)?|דיווח(?:ים)?|שמות|הצע(?:ה|ות)|רעיונות|תהיות|ספקות)(?:\s+\S+){0,2}\s+ש?עלו\b|"
+                      r"ש?על(?:ו|ה|תה)\s+(?:לדיון|לכותרות|על הפרק|בדיון|לסדר היום|בשיחה|בשיחות|בכנס|לראשונה בדיון)")
+
+
 US_MKT = re.compile(r"וול[ -]סטריט|נאסד|S&P|ענקיות הטכנולוגיה|חברות הטכנולוגיה האמריקאיות|דאו ג׳ונס|הדאו")
 
 
@@ -172,6 +177,6 @@ def check_text(text, now, names=(), strict=False):
         for sen in re.split(r"(?<=[.!?])\s+", para):
             if QUAL_RX.search(sen):
                 ctx = True
-            elif MOVE_RX.search(sen) and _names_stock(sen, names, strict) and not ctx and not (FOREIGN_RX.search(sen) and not any(n and n in sen for n in names)):
+            elif MOVE_RX.search(TOPIC_RX.sub(" ", sen)) and _names_stock(sen, names, strict) and not ctx and not (FOREIGN_RX.search(sen) and not any(n and n in sen for n in names)):
                 errs.append("תנועת מניה אמריקאית בלי ציון \"במסחר המוקדם\" או הסשן (המסחר הרגיל טרם נפתח): " + sen.strip()[:60])
     return errs[:3]

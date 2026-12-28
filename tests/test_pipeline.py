@@ -4995,3 +4995,54 @@ class AlertsNewKindsTest(unittest.TestCase):
             al.main()
             kinds = sorted(a["kind"] for a in json.loads((root / "data/alerts.json").read_text(encoding="utf-8"))["items"])
         self.assertEqual(kinds, ["cluster", "idea", "idea", "superinv"])  # ZZZ (2 אנשים, מחוץ לתיק) — לא
+
+
+class Rejects2812Test(unittest.TestCase):
+    def test_topics_raised_is_not_a_price_move(self):
+        ms = load_module("market_session")
+        pre = dt.datetime(2026, 12, 28, 11, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(ms.check_text("נושאים נוספים שעלו הם מימון חברות הבינה המלאכותית ואנבידיה.", pre, ["אנבידיה"], strict=True), [])
+        self.assertEqual(ms.check_text("שאלות על ההוצאות שעלו לדיון פגעו באנבידיה בעבר.", pre, ["אנבידיה"], strict=True), [])
+        self.assertTrue(ms.check_text("מניות אנבידיה עלו בחדות.", pre, ["אנבידיה"], strict=True))  # תנועה אמיתית — עדיין נתפסת
+
+    def test_model_refusal_is_meta(self):
+        ap = load_module("auto_pages")
+        txt = "כתיבת פסקה כזו עם מספרים הייתה דורשת להמציא אותם. לכן אני מחזיר ללא תוכן."
+        self.assertTrue(ap.sentence_extra(txt))
+
+    def test_no_market_job_for_country_without_index(self):
+        src = (ROOT / "scripts/auto_pages.py").read_text(encoding="utf-8")
+        self.assertIn('if cc.get("index"):', src)
+        cfg = json.loads((ROOT / "config/pages.json").read_text(encoding="utf-8"))
+        self.assertFalse(cfg["countries"]["north-korea"].get("index"))
+        reg = (ROOT / "content/site/regions.json").read_text(encoding="utf-8")
+        self.assertNotIn("אני מחזיר", reg)
+
+    def test_events_call_retries_on_no_json(self):
+        ev = load_module("events")
+        import auto_brief
+        calls = []
+
+        def fake_ask(body, key):
+            calls.append(body["max_tokens"])
+            return {"content": [{"type": "text", "text": "אין לי" if len(calls) == 1 else '{"ok": 1}'}]}
+        old, auto_brief.ask = auto_brief.ask, fake_ask
+        had = os.environ.get("ANTHROPIC_API_KEY")  # ב-CI של בקשת מיזוג המשתנה קיים וריק
+        os.environ["ANTHROPIC_API_KEY"] = had or "x"
+        try:
+            log = {}
+            B = type("B", (), {"left": 3})()
+            self.assertEqual(ev.call("p", "m", B, log, 1000), {"ok": 1})
+            self.assertEqual(calls, [1000, 2000])
+            self.assertFalse(log.get("errors"))
+        finally:
+            auto_brief.ask = old
+            if had is None:
+                os.environ.pop("ANTHROPIC_API_KEY", None)
+            else:
+                os.environ["ANTHROPIC_API_KEY"] = had
+
+    def test_main_news_numbers_from_hebrew_summary(self):
+        src = (ROOT / "scripts/news_ai.py").read_text(encoding="utf-8")
+        self.assertIn('x["title"] + " " + (x.get("he") or "")', src)
+        self.assertIn("main item not portfolio", src)
