@@ -1,0 +1,19 @@
+{
+ "cat": "רכב אוטונומי",
+ "d": "28.12.2026",
+ "eff": {
+  "TSLA": "±"
+ },
+ "impact": "טסלה (TSLA) חשופה לתפקוד מערכת הנהיגה העצמית ולציפיות סביב שירות הרובוטקסי.",
+ "k": 2026122871,
+ "macro": "הדרך למסחור נהיגה אוטונומית נשארת תלויה בבשלות טכנולוגית ובאישורים רגולטוריים.",
+ "src": "Yahoo Finance",
+ "sum": "מאסק אמר שמערכת ה-FSD של טסלה חשדנית מדי כלפי מעברי רכבת, וכי בעלי השורה של הרובוטקסי צריכים לרצות תיקון מהיר. טסלה (TSLA) נסחרה במחיר 393.52 דולר ב-24.12, עם שינוי של -0.13%.",
+ "t": [
+  "TSLA"
+ ],
+ "title": "מאסק: מערכת ה-FSD של טסלה ״חשדנית מדי ביחס למעברי רכבת״",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/musk-teslas-fsd-is-too-paranoid-about-railway-crossings-robotaxi-bulls-should-want-that-fix-fast?ref=yahoofinance&tlnk=yf-261228-5jq24x8f&.tsrc=rss",
+ "auto": true
+}

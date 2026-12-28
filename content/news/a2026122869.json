@@ -1,0 +1,21 @@
+{
+ "cat": "זיכרון",
+ "d": "28.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "±"
+ },
+ "impact": "מיקרון (MU) מתמודדת עם מתחרה חדש בתחום הזיכרון בעל צריכת חשמל נמוכה; סאנדיסק (SNDK) חשופה לאותו שוק זיכרונות.",
+ "k": 2026122869,
+ "macro": "מחזור הזיכרונות והתחרות בין היצרניות הקוריאניות והאמריקאיות מעצבים את רווחיות הענף.",
+ "src": "Yahoo Finance",
+ "sum": "SK Hynix הודיעה על שבב HBM4E בן שמונה השכבות שנכנס לייצור המוני, עם שיפור של מעל 20% ביעילות ההספק. זהו עדכון טכנולוגי מהדור הבא בזיכרון.",
+ "t": [
+  "MU",
+  "SNDK"
+ ],
+ "title": "SK Hynix מציגה HBM4E בעל שיפור של מעל 20% ביעילות ההספק, והשבב נכנס לייצור המוני",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/over-20-improved-power-efficiency-says-sk-hynix-of-its-hbm4e-microns-low-power-pitch-now-has-company?ref=yahoofinance&tlnk=yf-261228-chgjwcc5&.tsrc=rss",
+ "auto": true
+}

@@ -1,0 +1,19 @@
+{
+ "cat": "שבבים",
+ "d": "28.12.2026",
+ "eff": {
+  "NVDA": "+"
+ },
+ "impact": "אנבידיה (NVDA) עשויה להיהנות מביקוש לשבבים מצד SpaceX; ידיעה זו מחזקת את התזה הכללית על פעילות הענק.",
+ "k": 2026122870,
+ "macro": "ביקוש תשתיות ה-AI ממשיך להיות מוקד ההשקעות בענף השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "Wedbush סבורה שבניית שבבים של SpaceX תתמוך בפוטנציאל הצמיחה של אנבידיה בשנת 2027. הידיעה היא ניתוח אנליסט על ביקוש עתידי.",
+ "t": [
+  "NVDA"
+ ],
+ "title": "בניית השבבים של SpaceX תניע את הפוטנציאל של אנבידיה ב-2027, לפי Wedbush",
+ "tone": "pos",
+ "url": "https://finance.yahoo.com/technology/articles/spacex-chip-buildout-drive-nvidia-165324525.html?.tsrc=rss",
+ "auto": true
+}

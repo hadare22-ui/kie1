@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-28T16:30+02:00",
+  "generated": "2026-12-28T19:33+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2878,
+    "input_tokens": 2655,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3761,
+    "output_tokens": 3668,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1604,
+    "input_tokens": 2870,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2182,
+    "output_tokens": 3673,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 678,
+    "input_tokens": 2897,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 388,
+    "output_tokens": 3949,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9425,
+    "input_tokens": 1420,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2396,
+    "output_tokens": 1582,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 663,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 335,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 14618,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2265,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,17 +101,16 @@
    }
   ],
   "errors": [
-   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק; זו חדשות רעות לברודקום ['מספרים: 14']",
-   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף של 10 מיליא"
+   "main item duplicate: טראמפ: חוק שבבי סין ״אינו הכרחי״, אך לא יטיל עליו וטו; מפעלי"
   ],
   "rejected": 0,
-  "items_collected": 200,
-  "items": 200,
+  "items_collected": 212,
+  "items": 211,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
    "POLI": 6,
-   "DSCT": 2,
+   "DSCT": 3,
    "MZTF": 3,
    "FIBI": 0,
    "HARL": 0,
@@ -95,40 +126,36 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 12,
+   "checked": 40,
    "dead": 0,
    "replaced": 0,
-   "dropped": 1,
+   "dropped": 0,
    "hidden": 0,
    "blocked": [
     "investing.com"
    ]
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "אנרגיה",
    "d": "28.12.2026",
    "eff": {
-    "AVGO": "+",
-    "MRVL": "+",
-    "NVDA": "-"
+    "CVX": "±"
    },
-   "impact": "ברודקום ומרוול עשויות להיות מושפעות מהשינוי ביחסי הכוחות בשוק שבבי ה-AI.",
-   "k": 2026122863,
-   "macro": "הדיון על חלוקת הרווחים בשרשרת שבבי הבינה המלאכותית ממשיך להשפיע על מיקוד המשקיעים.",
-   "src": "Yahoo Finance",
-   "sum": "מייקל בורי טוען כי ברודקום עשויה להרוויח אם מעמדה של אנבידיה ייחלש. המניה נסחרה בסגירה האחרונה ב-398.38 דולר (ירידה של 0.32%).",
+   "impact": "שברון (CVX) עשויה להיות מושפעת מתנועות מחיר הנפט, בכיוון לא ברור.",
+   "k": 2026122867,
+   "macro": "מתיחות גיאופוליטית מחוץ לאזור המזרח התיכון משפיעה על ציפיות האספקה ועל מחירי האנרגיה.",
+   "src": "CNBC",
+   "sum": "מחירי הנפט זינקו בעקבות תקיפה אמריקאית בקובה ולאחר מכן התייצבו. הידיעה מתארת את התנודתיות בשוק האנרגיה בתגובה לאירוע הגיאופוליטי.",
    "t": [
-    "AVGO",
-    "MRVL",
-    "NVDA"
+    "CVX"
    ],
-   "title": "מייקל בורי רואה את ברודקום מרוויחה מאנבידיה חלשה יותר",
+   "title": "חוזי הנפט העתידיים מתייצבים לאחר זינוק בעקבות תקיפה אמריקאית בקובה",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-sees-broadcom-winning-131841413.html?.tsrc=rss",
+   "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
    "auto": true
   },
   {
@@ -136,74 +163,83 @@
    "d": "28.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "-",
-    "TSM": "-",
-    "MU": "-",
-    "SKHY": "-",
-    "QCOM": "-",
-    "MRVL": "-",
     "AMD": "-",
-    "INTC": "-"
+    "AVGO": "-",
+    "MU": "-"
    },
-   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, אס-קיי הייניקס, קוואלקום, מרוול, AMD ואינטל עשויות להיות מושפעות ממגבלות הייצוא לסין.",
-   "k": 2026122864,
-   "macro": "מגבלות הייצוא האמריקאיות לסין ממשיכות לעצב את שוק השבבים העולמי ואת סחר הטכנולוגיה בין ארה״ב לסין.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הדיווח, הנשיא טראמפ לא יחתום על חוק בקרת הייצוא לשבבים, אך החוק צפוי להיכנס לתוקף. מניות השבבים נמצאות תחת לחץ מאז פרסום הידיעה.",
+   "impact": "אנבידיה (NVDA), AMD, ברודקום (AVGO) ומיקרון (MU) חשופות למגבלות היצוא על שבבי AI.",
+   "k": 2026122868,
+   "macro": "מגבלות הייצוא על שבבים והמתיחות הגיאופוליטית מעמיקים את הזהירות בשוק הטכנולוגיה.",
+   "src": "Investing.com",
+   "sum": "חוזי המדדים האמריקאיים ירדו בפתיחת המסחר בעקבות התקיפה בקובה ומגבלות חדשות על שבבי AI. מניות טכנולוגיה נלחצו בתוך כך.",
    "t": [
     "NVDA",
-    "AVGO",
-    "TSM",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
     "AMD",
-    "INTC"
+    "AVGO",
+    "MU"
    ],
-   "title": "טראמפ לא יחתום על חוק הייצוא של שבבים, אך הוא ייכנס לתוקף בכל זאת",
+   "title": "חוזי המניות בארה״ב יורדים כשתקיפה בקובה ומגבלות שבבי AI מכבידות על מניות הטכנולוגיה",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/video/trump-wont-sign-chip-export-bill-but-it-will-still-become-law-140915772.html?.tsrc=rss",
+   "url": "https://www.investing.com/news/stock-market-news/premarket-movers--nvidia-micron-fall-usa-rare-earth-jumps-5104498",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "זיכרון",
    "d": "28.12.2026",
    "eff": {
-    "GOOG": "±",
-    "ANT": "±"
+    "MU": "-",
+    "SNDK": "±"
    },
-   "impact": "אלפבית מושפעת מהצעד בתחום בטיחות הבינה המלאכותית, ואנתרופיק (שנסחרת בבורסה) מופיעה במקביל בחדשות.",
-   "k": 2026122865,
-   "macro": "רגולציה ובטיחות של מודלי בינה מלאכותית הופכות לנושא מרכזי עבור חברות הענק בתחום.",
-   "src": "SiliconANGLE",
-   "sum": "גוגל הודיעה על אמצעי הגנה שמטרתם למנוע שימוש ב-Gemini לשבירת קריפטוגרפיה נפוצה, בדומה לצעד שנקטה אנתרופיק. המניה נסחרה ב-289.20 דולר (+1.30%).",
-   "t": [
-    "GOOG",
-    "ANT"
-   ],
-   "title": "גוגל מפעילה אמצעי הגנה למניעת שימוש ב-Gemini לפריצת קריפטוגרפיה",
-   "tone": "acc",
-   "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "28.12.2026",
-   "eff": {
-    "ONDS": "+"
-   },
-   "impact": "אונדס מושפעת ישירות מהעסקה, שמרחיבה את עסקי ההגנה שלה.",
-   "k": 2026122866,
-   "macro": "הוצאות הביטחון האמריקאיות ממשיכות להזרים הזמנות לחברות טכנולוגיית הגנה קטנות.",
+   "impact": "מיקרון (MU) מתמודדת עם מתחרה חדש בתחום הזיכרון בעל צריכת חשמל נמוכה; סאנדיסק (SNDK) חשופה לאותו שוק זיכרונות.",
+   "k": 2026122869,
+   "macro": "מחזור הזיכרונות והתחרות בין היצרניות הקוריאניות והאמריקאיות מעצבים את רווחיות הענף.",
    "src": "Yahoo Finance",
-   "sum": "אונדס זכתה בחוזה של 500 מיליון דולר מצבא ארה״ב להרחבת פעילותה בהגנה מפני רחפנים. המניה זינקה ב-10.00% ל-5.17 דולר.",
+   "sum": "SK Hynix הודיעה על שבב HBM4E בן שמונה השכבות שנכנס לייצור המוני, עם שיפור של מעל 20% ביעילות ההספק. זהו עדכון טכנולוגי מהדור הבא בזיכרון.",
    "t": [
-    "ONDS"
+    "MU",
+    "SNDK"
    ],
-   "title": "אונדס זוכה בעסקה של 500 מיליון דולר עם צבא ארה״ב להרחבת עסקי ההגנה מפני רחפנים",
+   "title": "SK Hynix מציגה HBM4E בעל שיפור של מעל 20% ביעילות ההספק, והשבב נכנס לייצור המוני",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/over-20-improved-power-efficiency-says-sk-hynix-of-its-hbm4e-microns-low-power-pitch-now-has-company?ref=yahoofinance&tlnk=yf-261228-chgjwcc5&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "28.12.2026",
+   "eff": {
+    "NVDA": "+"
+   },
+   "impact": "אנבידיה (NVDA) עשויה להיהנות מביקוש לשבבים מצד SpaceX; ידיעה זו מחזקת את התזה הכללית על פעילות הענק.",
+   "k": 2026122870,
+   "macro": "ביקוש תשתיות ה-AI ממשיך להיות מוקד ההשקעות בענף השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "Wedbush סבורה שבניית שבבים של SpaceX תתמוך בפוטנציאל הצמיחה של אנבידיה בשנת 2027. הידיעה היא ניתוח אנליסט על ביקוש עתידי.",
+   "t": [
+    "NVDA"
+   ],
+   "title": "בניית השבבים של SpaceX תניע את הפוטנציאל של אנבידיה ב-2027, לפי Wedbush",
    "tone": "pos",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-wins-500m-u-army-130900096.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/articles/spacex-chip-buildout-drive-nvidia-165324525.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "רכב אוטונומי",
+   "d": "28.12.2026",
+   "eff": {
+    "TSLA": "±"
+   },
+   "impact": "טסלה (TSLA) חשופה לתפקוד מערכת הנהיגה העצמית ולציפיות סביב שירות הרובוטקסי.",
+   "k": 2026122871,
+   "macro": "הדרך למסחור נהיגה אוטונומית נשארת תלויה בבשלות טכנולוגית ובאישורים רגולטוריים.",
+   "src": "Yahoo Finance",
+   "sum": "מאסק אמר שמערכת ה-FSD של טסלה חשדנית מדי כלפי מעברי רכבת, וכי בעלי השורה של הרובוטקסי צריכים לרצות תיקון מהיר. טסלה (TSLA) נסחרה במחיר 393.52 דולר ב-24.12, עם שינוי של -0.13%.",
+   "t": [
+    "TSLA"
+   ],
+   "title": "מאסק: מערכת ה-FSD של טסלה ״חשדנית מדי ביחס למעברי רכבת״",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/musk-teslas-fsd-is-too-paranoid-about-railway-crossings-robotaxi-bulls-should-want-that-fix-fast?ref=yahoofinance&tlnk=yf-261228-5jq24x8f&.tsrc=rss",
    "auto": true
   }
  ]
