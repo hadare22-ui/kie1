@@ -17,6 +17,7 @@
 """
 import datetime as dt
 import json
+import re
 import os
 import pathlib
 import subprocess
@@ -132,7 +133,7 @@ def main():
         ex = i.get("exit") or {}
         try:
             if ex.get("d") and (today - dt.date.fromisoformat(ex["d"])).days <= 3:
-                add(f"ix:{i['t']}:{ex['d']}", i["t"], "idea", f"כלל היציאה הופעל ב{i.get('name') or i['t']} ({ex.get('why', '')}): {ex.get('ret', 0):+.1f}% מאז הכניסה, מול {ex.get('spx_ret', 0):+.1f}% ל-S&P 500")
+                add(f"ix:{i['t']}:{ex['d']}", i["t"], "idea", f"רעיון ההשקעה ב{'' if re.match(r'[֐-׿]', i.get('name') or i['t']) else '-'}{i.get('name') or i['t']} הגיע לנקודת יציאה ({ex.get('why', '')}): {ex.get('ret', 0):+.1f}% מאז הכניסה, מול {ex.get('spx_ret', 0):+.1f}% ל-S&P 500")
             if (i.get("score") or 0) >= 70 and i.get("date") and (today - dt.date.fromisoformat(str(i["date"])[:10])).days <= 2:
                 add(f"in:{i['t']}:{i['date']}", i["t"], "idea", f"רעיון חדש בציון {i['score']}: {i.get('name') or i['t']} — " + "; ".join(x.get("txt", "") for x in (i.get("triggers") or [])[:2]))
         except ValueError:
@@ -146,6 +147,8 @@ def main():
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=0), encoding="utf-8")
 
     hist = load("data/alerts.json", {"items": []}).get("items", [])
+    for h in hist:  # 28.12: ניסוח ישן ופנימי ("כלל היציאה הופעל ב...") — מוחלף בניסוח לקורא
+        h["text"] = re.sub(r"רעיון ההשקעה ב(?=[A-Za-z])", "רעיון ההשקעה ב-", re.sub(r"כלל היציאה הופעל ב(.+?) \(", lambda m: "רעיון ההשקעה ב" + ("" if re.match(r"[֐-׿]", m.group(1)) else "-") + m.group(1) + " הגיע לנקודת יציאה (", h.get("text", "")))
     items = (found + hist)[:40]
     (ROOT / "data/alerts.json").write_text(json.dumps(
         {"generated": now.isoformat(timespec="minutes"), "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")

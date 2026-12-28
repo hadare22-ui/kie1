@@ -5056,3 +5056,28 @@ class Feeds2812Test(unittest.TestCase):
         self.assertGreaterEqual(len(cn.DIRECT_IL), 14)
         self.assertGreaterEqual(len(cn.DIRECT_VC), 8)
         self.assertFalse(any("RssFeedsKalkala" in u for _, u, *_ in cn.DIRECT_IL))  # הכתובת הישנה — חדשות כלליות
+
+
+class BriefPublic2812Test(unittest.TestCase):
+    def test_market_state_internal_terms_and_source_tag(self):
+        a = load_module("auto_brief")
+        self.assertTrue(a.session_state("השוק האמריקאי סגור ליום שני, והמדדים עלו"))
+        self.assertTrue(a.session_state("בישראל המסחר סגור והמדדים יציבים"))
+        self.assertFalse(a.session_state("וול סטריט סגורה היום לרגל חג המולד"))
+        self.assertFalse(a.session_state("המדד נסגר בעלייה של 0.7%"))
+        self.assertTrue(a.INTERNAL.search("כלל היציאה הופעל במניות"))
+        self.assertEqual(a.public_text("הדאו ב-50,539.15 (+0.86%) (נתוני שוק)."), "הדאו ב-50,539.15 (+0.86%).")
+        self.assertEqual(a.public_text("שאלות על מימון (נתוני שוק; Yahoo Finance)."), "שאלות על מימון (Yahoo Finance).")
+        self.assertEqual(a.public_text("ידיעה (CNBC)."), "ידיעה (CNBC).")
+
+    def test_published_brief_is_clean(self):
+        b = json.loads((ROOT / "content/site/brief.json").read_text(encoding="utf-8"))
+        txt = b["headline"] + " ".join(p[0] + p[1] for p in b["points"])
+        self.assertNotIn("נתוני שוק", txt)
+        self.assertNotIn("התראות מערכת", txt)
+        self.assertNotIn("כלל היציאה", txt)
+
+    def test_alert_text_is_public(self):
+        src = (ROOT / "scripts/alerts.py").read_text(encoding="utf-8")
+        self.assertNotIn('f"כלל היציאה הופעל', src)
+        self.assertIn("הגיע לנקודת יציאה", src)

@@ -242,7 +242,8 @@ PROMPT = """אתה עורך תדריך שוק יומי בעברית לאתר מ�
 1. כל מספר שאתה כותב (מחיר, אחוז, תאריך, סכום) חייב להופיע בעובדות בדיוק כפי שהוא כתוב שם. אל תעגל, אל תחשב ואל תמציא מספרים.
 2. אל תוסיף עובדות, אירועים או הסברים שאינם בעובדות, גם אם אתה "יודע" אותם. אם אין מידע — אל תכתוב.
 3. בכל נקודה ציין בסוגריים את המקור: לחדשות — שם האתר (שדה source); למחירים ומדדים — (נתוני שוק).
-4. אם us_market_open_now הוא true — המסחר בוול סטריט עדיין פתוח: המחירים של ארה״ב הם תוך-יומיים; כתוב "במסחר" ולא "נסגר", ואל תכתוב שהשבוע הסתיים. אם הוא false — הבורסה בארה״ב סגורה עכשיו והמחירים הם של הסגירה האחרונה: אל תכתוב "במסחר", "תוך-יומי" או "המסחר נמשך". בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
+4. אל תכתוב אם הבורסה סגורה או פתוחה עכשיו ("השוק סגור ליום שני", "בישראל המסחר סגור") — כתוב על המהלכים עצמם. אל תשתמש במונחים פנימיים של האתר ("התראות מערכת", "כלל היציאה"); לנקודת ההתראות קרא "אותות ועדכוני אנליסטים".
+4א. אם us_market_open_now הוא true — המסחר בוול סטריט עדיין פתוח: המחירים של ארה״ב הם תוך-יומיים; כתוב "במסחר" ולא "נסגר", ואל תכתוב שהשבוע הסתיים. אם הוא false — הבורסה בארה״ב סגורה עכשיו והמחירים הם של הסגירה האחרונה: אל תכתוב "במסחר", "תוך-יומי" או "המסחר נמשך". בלי המלצות קנייה/מכירה ובלי תחזיות. ניסוח עיתונאי, ענייני, בעברית תקינה. שמות חברות בעברית כשמקובל (מיקרוסופט, אנבידיה...).
 5. כשכל העובדות בנקודה מאותו מקור — ציין אותו פעם אחת בסוף הנקודה. הכותרת: משפט או שניים עם המהלכים העיקריים. 4–7 נקודות: סגירה/מדדים, המניות הבולטות בתיק, דוחות (קרובים או שפורסמו) אם יש, ההתראות (שדה alerts — שדרוגים/הורדות, דיווחים ל-SEC, קניות בעלי עניין, שינויי תחזיות) אם יש, ו-2–4 נקודות חדשות מהותיות לתיק. מקור להתראות: (יאהו פייננס) או (SEC).
 6. "market_note": פסקה של 2–4 משפטים — מה חשוב היום לתיק.
 
@@ -642,6 +643,27 @@ def direction_errors(text, facts_json):
     return errs
 
 
+# 28.12 (המשתמש, צילום מסך): "השוק האמריקאי סגור ליום שני" נכתב בבוקר ונשאר מוצג גם כשהמסחר נפתח; "התראות מערכת"/"כלל היציאה" — שפה פנימית
+SESSION_STATE = re.compile(r"(?:השוק|הבורסה|המסחר|וול[ -]סטריט)[^.;,]{0,25}(?:סגור|סגורה|פתוח|פתוחה)(?![\u0590-\u05FF])|סגור(?:ה)? ליום")
+INTERNAL = re.compile(r"התראות מערכת|כלל היציאה|אות היציאה הופעל")
+HOLIDAY = re.compile(r"חג|לרגל|בשל ה|קריסמס|כריסמס|ראש השנה|יום כיפור|פסח|סוכות|Thanksgiving|חג ההודיה")
+
+
+def session_state(t):
+    """תיאור מצב המסחר עכשיו — חוץ מסגירה בגלל חג (מידע אמיתי שלא מתיישן באותו יום)."""
+    return any(not HOLIDAY.search(t[m.start():m.end() + 40]) for m in SESSION_STATE.finditer(t))
+
+
+SRC_TAG = re.compile(r"\s*\((?:נתוני שוק)\)")
+
+
+def public_text(t):
+    """בלי תגית המקור "(נתוני שוק)" — הערה פנימית; מקורות חדשות (שם האתר) נשארים."""
+    t = re.sub(r"\((?:נתוני שוק)[;,]\s*", "(", t or "")
+    t = re.sub(r"[;,]\s*נתוני שוק\)", ")", t)
+    return SRC_TAG.sub("", t).replace(" .", ".").strip()
+
+
 def validate(out, F, now=None):
     errs = []
     if not isinstance(out, dict) or not out.get("headline") or not isinstance(out.get("points"), list):
@@ -674,6 +696,10 @@ def validate(out, F, now=None):
         errs += [f"{where}: {e}" for e in market_session.check_text(t, now)] if now else []
         if not F.get("us_market_open_now") and re.search(r"תוך[- ]יומי|המסחר נמשך|עדיין פתוח|במסחר בוול סטריט|במהלך המסחר היום", t):
             errs.append(f"{where}: מתאר מסחר פתוח בארה״ב, אבל הבורסה סגורה עכשיו — המחירים הם של הסגירה האחרונה")
+        if session_state(t):
+            errs.append(f"{where}: תיאור של מצב המסחר עכשיו (פתוח/סגור) — מתיישן תוך שעות; כתוב על המהלכים")
+        if INTERNAL.search(t):
+            errs.append(f"{where}: מונח פנימי של האתר ('{INTERNAL.search(t).group(0)}')")
     if not (60 <= len(out.get("market_note", "")) <= 1200):
         errs.append("אורך 'מילה על השוק' לא סביר")
     return errs
@@ -694,6 +720,8 @@ def salvage_brief(cand, F, now=None):
             e.append("אנגלית")
         if not F.get("us_market_open_now") and re.search(r"תוך[- ]יומי|המסחר נמשך|עדיין פתוח|במסחר בוול סטריט|במהלך המסחר היום", t):
             e.append("מסחר פתוח")
+        if session_state(t) or INTERNAL.search(t):
+            e.append("מצב מסחר / מונח פנימי")
         return e
 
     def fix(t):
@@ -842,14 +870,14 @@ def main():
         log["template_errors"] = validate(out, F)
 
     old = load("content/site/brief.json")
-    brief = {"date": F["today"], "headline": out["headline"], "points": out["points"],
+    brief = {"date": F["today"], "headline": public_text(out["headline"]), "points": [[p[0], public_text(p[1])] for p in out["points"]],
              "prices": prices_table(old.get("prices", []), F), "auto": log["source"]}
     I = {i["id"]: i for i in F["indices"]}
     status = " · ".join(x for x in [
         f"מדדי ארה״ב: סגירה {I['SPX']['date']}" if "SPX" in I else "",
         f"אסיה: {I['KOSPI']['date']}" if "KOSPI" in I else "",
         f"חדשות: {F['news'][0]['date']}" if F["news"] else ""] if x)
-    note = f"<p><b>מילה על השוק — {F['today']}.</b> {html.escape(out['market_note'])}</p>"
+    note = f"<p><b>מילה על השוק — {F['today']}.</b> {html.escape(public_text(out['market_note']))}</p>"
 
     draft = {"log": log, "brief": brief, "MARKET_NOTE": note, "statusNote": status}
     (ROOT / "data/brief_draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")

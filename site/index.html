@@ -3244,6 +3244,42 @@ setTimeout(function () { loadIdeas(function (D) { if (D && typeof chrome === 'fu
 function isoD(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : esc(s || ''); }
 var IDEA_K = {momentum: 'מומנטום', '13f': 'משקיעי-על', insider: 'קניית מנהלים', upgrade: 'העלאת דירוג', earnings: 'הפתעה בדוחות'};
 var IDEA_CHK = [['above_150_200', 'מעל ממוצע 150 ו-200 יום'], ['150_above_200', 'ממוצע 150 מעל 200'], ['200_rising', 'ממוצע 200 עולה (חודש)'], ['50_above_150_200', 'ממוצע 50 מעל 150 ו-200'], ['above_50', 'מעל ממוצע 50 יום'], ['30pct_above_low', '30% לפחות מעל השפל השנתי'], ['near_high', 'עד 25% מתחת לשיא השנתי']];
+/* 28.12 (המשתמש, צילום מסך): "(+0.71%)" בטקסט עברי הוצג "(0.71%+)". כל מספר עם סימן (+/−) בטקסט באתר מבודד כ-ltr — גם בטקסטים מהמודל */
+var SIGNED_RX = /(^|[^\u0590-\u05FFA-Za-z0-9.,$])([+\u2212\-]\$?\d[\d,]*(?:\.\d+)?%?)/g;
+var BIDI_SEEN = new WeakSet();
+function bidiNode(n) {
+  if (BIDI_SEEN.has(n)) return; BIDI_SEEN.add(n);
+  var t = n.nodeValue; if (!t || t.indexOf('+') < 0 && t.indexOf('-') < 0 && t.indexOf('\u2212') < 0) return;
+  var p = n.parentNode; if (!p || p.closest && p.closest('bdi,[dir="ltr"],script,style,textarea,code,svg,.num,.hb,.nr')) return;
+  SIGNED_RX.lastIndex = 0; if (!SIGNED_RX.test(t)) return; SIGNED_RX.lastIndex = 0;
+  var f = document.createDocumentFragment(), last = 0, m;
+  while ((m = SIGNED_RX.exec(t))) {
+    var st = m.index + m[1].length;
+    if (st > last) f.appendChild(document.createTextNode(t.slice(last, st)));
+    var b = document.createElement('bdi'); b.setAttribute('dir', 'ltr'); b.textContent = m[2]; f.appendChild(b);
+    last = st + m[2].length;
+  }
+  if (last < t.length) f.appendChild(document.createTextNode(t.slice(last)));
+  p.replaceChild(f, n);
+}
+function bidiScan(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { bidiNode(root); return; }
+  if (root.nodeType !== 1) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [], n;
+  while ((n = w.nextNode())) L.push(n);
+  L.forEach(bidiNode);
+}
+(function () {
+  if (!window.MutationObserver) return;
+  var Q = [], on = false;
+  function run() { on = false; var q = Q; Q = []; q.forEach(function (x) { if (x.isConnected) bidiScan(x); }); }
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeName !== 'BDI') Q.push(x); }); });
+    if (!on && Q.length) { on = true; setTimeout(run, 30); }
+  }).observe(document.body || document.documentElement, {childList: true, subtree: true});
+  document.addEventListener('DOMContentLoaded', function () { bidiScan(document.body); });
+})();
 function sgnP(v) { return v == null ? '—' : '<b dir="ltr" style="unicode-bidi:isolate" class="' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + f2(Math.abs(v)) + '%</b>'; }
 /* רעיונות — תצוגה מרוכזת: לוח סיכום, טבלה של שורה לכל רעיון, ופרטים שנפתחים בלחיצה */
 var IDEAS_OPEN = {}, IDEAS_S = 'date', IDEAS_SEC = 'כל הסקטורים';
@@ -3858,7 +3894,14 @@ function overlayBonds(B, R) {
     var M = S.meta || {};
     W.META = M; W.PORTFOLIO_LIST = M.portfolio || [];
     W.MACRO = S.macro || {}; W.MARKET_NOTE = M.MARKET_NOTE || '';
-    W.SECTORS = (S.sectors || {}).list || []; W.VC = S.vc || null; W.REGIONS = S.regions || {}; W.BRIEF = S.brief || {};
+    /* 28.12: "(נתוני שוק)" — תגית מקור פנימית בתדריך; כותרת נקודה "התראות מערכת" — שפה פנימית */
+    function briefClean(B) {
+      var c = function (t) { return String(t || '').replace(/\(נתוני שוק[;,]\s*/g, '(').replace(/[;,]\s*נתוני שוק\)/g, ')').replace(/\s*\(נתוני שוק\)/g, '').replace(/\s+\./g, '.'); };
+      if (B && B.points) B.points = B.points.map(function (p) { return [p[0] === 'התראות מערכת' ? 'אותות ועדכוני אנליסטים' : p[0], c(p[1])]; });
+      if (B && B.headline) B.headline = c(B.headline);
+      return B;
+    }
+    W.SECTORS = (S.sectors || {}).list || []; W.VC = S.vc || null; W.REGIONS = S.regions || {}; W.BRIEF = briefClean(S.brief || {});
     W.EVENTS = (S.events || {}).list || []; W.BONDS = S.bonds; W.IL_MARKET = S.ilmarket || null; W.OUTLOOK = S.outlook || null;
     var items = cols[3].docs.map(function (d) { return d.data(); }).sort(function (a, b) { return b.k - a.k; });
     W.NEWS = Object.assign({}, S.newsmeta || {}, {items: items, count: items.length});
