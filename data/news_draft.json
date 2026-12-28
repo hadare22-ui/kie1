@@ -1,108 +1,9 @@
 {
  "log": {
-  "generated": "2026-12-28T19:33+02:00",
+  "generated": "2026-12-28T20:27+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2655,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3668,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2870,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3673,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2897,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3949,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 1420,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1582,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 663,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 335,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 14618,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2265,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: טראמפ: חוק שבבי סין ״אינו הכרחי״, אך לא יטיל עליו וטו; מפעלי"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
   "items_collected": 212,
   "items": 211,
@@ -126,121 +27,16 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 40,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
-   "dropped": 0,
+   "dropped": 1,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "אנרגיה",
-   "d": "28.12.2026",
-   "eff": {
-    "CVX": "±"
-   },
-   "impact": "שברון (CVX) עשויה להיות מושפעת מתנועות מחיר הנפט, בכיוון לא ברור.",
-   "k": 2026122867,
-   "macro": "מתיחות גיאופוליטית מחוץ לאזור המזרח התיכון משפיעה על ציפיות האספקה ועל מחירי האנרגיה.",
-   "src": "CNBC",
-   "sum": "מחירי הנפט זינקו בעקבות תקיפה אמריקאית בקובה ולאחר מכן התייצבו. הידיעה מתארת את התנודתיות בשוק האנרגיה בתגובה לאירוע הגיאופוליטי.",
-   "t": [
-    "CVX"
-   ],
-   "title": "חוזי הנפט העתידיים מתייצבים לאחר זינוק בעקבות תקיפה אמריקאית בקובה",
-   "tone": "acc",
-   "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "28.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AMD": "-",
-    "AVGO": "-",
-    "MU": "-"
-   },
-   "impact": "אנבידיה (NVDA), AMD, ברודקום (AVGO) ומיקרון (MU) חשופות למגבלות היצוא על שבבי AI.",
-   "k": 2026122868,
-   "macro": "מגבלות הייצוא על שבבים והמתיחות הגיאופוליטית מעמיקים את הזהירות בשוק הטכנולוגיה.",
-   "src": "Investing.com",
-   "sum": "חוזי המדדים האמריקאיים ירדו בפתיחת המסחר בעקבות התקיפה בקובה ומגבלות חדשות על שבבי AI. מניות טכנולוגיה נלחצו בתוך כך.",
-   "t": [
-    "NVDA",
-    "AMD",
-    "AVGO",
-    "MU"
-   ],
-   "title": "חוזי המניות בארה״ב יורדים כשתקיפה בקובה ומגבלות שבבי AI מכבידות על מניות הטכנולוגיה",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/premarket-movers--nvidia-micron-fall-usa-rare-earth-jumps-5104498",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "28.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "±"
-   },
-   "impact": "מיקרון (MU) מתמודדת עם מתחרה חדש בתחום הזיכרון בעל צריכת חשמל נמוכה; סאנדיסק (SNDK) חשופה לאותו שוק זיכרונות.",
-   "k": 2026122869,
-   "macro": "מחזור הזיכרונות והתחרות בין היצרניות הקוריאניות והאמריקאיות מעצבים את רווחיות הענף.",
-   "src": "Yahoo Finance",
-   "sum": "SK Hynix הודיעה על שבב HBM4E בן שמונה השכבות שנכנס לייצור המוני, עם שיפור של מעל 20% ביעילות ההספק. זהו עדכון טכנולוגי מהדור הבא בזיכרון.",
-   "t": [
-    "MU",
-    "SNDK"
-   ],
-   "title": "SK Hynix מציגה HBM4E בעל שיפור של מעל 20% ביעילות ההספק, והשבב נכנס לייצור המוני",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/over-20-improved-power-efficiency-says-sk-hynix-of-its-hbm4e-microns-low-power-pitch-now-has-company?ref=yahoofinance&tlnk=yf-261228-chgjwcc5&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "28.12.2026",
-   "eff": {
-    "NVDA": "+"
-   },
-   "impact": "אנבידיה (NVDA) עשויה להיהנות מביקוש לשבבים מצד SpaceX; ידיעה זו מחזקת את התזה הכללית על פעילות הענק.",
-   "k": 2026122870,
-   "macro": "ביקוש תשתיות ה-AI ממשיך להיות מוקד ההשקעות בענף השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "Wedbush סבורה שבניית שבבים של SpaceX תתמוך בפוטנציאל הצמיחה של אנבידיה בשנת 2027. הידיעה היא ניתוח אנליסט על ביקוש עתידי.",
-   "t": [
-    "NVDA"
-   ],
-   "title": "בניית השבבים של SpaceX תניע את הפוטנציאל של אנבידיה ב-2027, לפי Wedbush",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/articles/spacex-chip-buildout-drive-nvidia-165324525.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "רכב אוטונומי",
-   "d": "28.12.2026",
-   "eff": {
-    "TSLA": "±"
-   },
-   "impact": "טסלה (TSLA) חשופה לתפקוד מערכת הנהיגה העצמית ולציפיות סביב שירות הרובוטקסי.",
-   "k": 2026122871,
-   "macro": "הדרך למסחור נהיגה אוטונומית נשארת תלויה בבשלות טכנולוגית ובאישורים רגולטוריים.",
-   "src": "Yahoo Finance",
-   "sum": "מאסק אמר שמערכת ה-FSD של טסלה חשדנית מדי כלפי מעברי רכבת, וכי בעלי השורה של הרובוטקסי צריכים לרצות תיקון מהיר. טסלה (TSLA) נסחרה במחיר 393.52 דולר ב-24.12, עם שינוי של -0.13%.",
-   "t": [
-    "TSLA"
-   ],
-   "title": "מאסק: מערכת ה-FSD של טסלה ״חשדנית מדי ביחס למעברי רכבת״",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/musk-teslas-fsd-is-too-paranoid-about-railway-crossings-robotaxi-bulls-should-want-that-fix-fast?ref=yahoofinance&tlnk=yf-261228-5jq24x8f&.tsrc=rss",
-   "auto": true
-  }
- ]
+ "main": []
 }
