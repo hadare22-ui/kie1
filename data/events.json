@@ -224,6 +224,20 @@
    "targets": [
     "usco:AVGO"
    ]
+  },
+  "https://www.ice.co.il/realestate/news/article/1142946": {
+   "day": "28.12.2026",
+   "title": "מנכ\"ל האוצר לשעבר: \"הנגיד התפטר כי לאיזנקוט אין מושג. אין שרת אוצר\"",
+   "targets": [
+    "il:debt"
+   ]
+  },
+  "https://www.ynet.co.il/economy/article/yokra15003174": {
+   "day": "28.12.2026",
+   "title": "תוכנית האוצר: המע\"מ יעלה ל-19% בזמן הקרוב",
+   "targets": [
+    "il:debt"
+   ]
   }
  },
  "sections": {
@@ -242,9 +256,23 @@
   "ilco:FIBI": "2026-12-27T15:28+02:00",
   "ilco:LUMI": "2026-12-27T15:28+02:00",
   "ilco:MZTF": "2026-12-27T15:28+02:00",
-  "usco:AVGO": "2026-12-27T20:24+02:00"
+  "usco:AVGO": "2026-12-27T20:24+02:00",
+  "il:debt": "2026-12-28T08:26+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-28T08:26+02:00",
+   "updated": [
+    "ישראל/debt: נוספו הצעת האוצר להעלאת המע\"מ ל-19% ופירוט הפטורים הנדונים, וזה עודכן במדד תקציב 2027; תיאור הפגישה עם הנגיד נשאר כמו שה"
+   ],
+   "errors": [
+    "מודל: no JSON in model output",
+    "מודל: no JSON in model output",
+    "מודל: no JSON in model output"
+   ],
+   "events": 2,
+   "calls_left": 4
+  },
   {
    "at": "2026-12-27T20:24+02:00",
    "review": [

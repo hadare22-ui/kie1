@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-27T20:24+02:00",
+  "generated": "2026-12-28T08:27+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2252,
+    "input_tokens": 2980,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2407,
+    "output_tokens": 3830,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9300,
+    "input_tokens": 2135,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2194,
+    "output_tokens": 2824,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 586,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 173,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 8686,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2349,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,13 +69,13 @@
    }
   ],
   "errors": [
-   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק — חדשות רעות לברודקום ['14']",
-   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף 10 מיליארד ",
-   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E מהדור הבא"
+   "main item rejected: ברקליס צופה האטה בצמיחה הרבעונית של אנתרופיק לכ-14% ['14', '14']",
+   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E מהדור הבא",
+   "main item rejected: מאסק: Grok 3.6T נמצא כ-20 ימים מהשלמה, מבחן ה-Frontier של Sp []"
   ],
   "rejected": 0,
-  "items_collected": 187,
-  "items": 187,
+  "items_collected": 189,
+  "items": 188,
   "model_turn": true,
   "il_items": {
    "LUMI": 3,
@@ -64,72 +96,125 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 4,
+   "checked": 17,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
   "main_items": 3,
-  "pruned": []
+  "pruned": [
+   "a2026121762.json",
+   "a2026121757.json",
+   "a2026121772.json",
+   "a2026121765.json",
+   "a2026121760.json",
+   "a2026121778.json",
+   "a2026121783.json",
+   "a2026121750.json",
+   "a2026121776.json",
+   "a2026121769.json",
+   "a2026121764.json",
+   "a2026121763.json",
+   "a2026121752.json",
+   "a2026121782.json",
+   "a2026121773.json",
+   "a2026121770.json",
+   "a2026121761.json",
+   "a2026121774.json",
+   "a2026121768.json",
+   "a2026121753.json",
+   "a2026121754.json",
+   "a2026121759.json",
+   "a2026121775.json",
+   "a2026121780.json",
+   "a2026121771.json",
+   "a2026121767.json",
+   "a2026121755.json",
+   "a2026121756.json",
+   "a2026121781.json",
+   "a2026121779.json",
+   "a2026121751.json",
+   "a2026121766.json",
+   "a2026121784.json",
+   "a2026121758.json",
+   "a2026121785.json",
+   "a2026121777.json"
+  ]
  },
  "main": [
   {
+   "cat": "בינה מלאכותית",
+   "d": "28.12.2026",
+   "eff": {
+    "MSFT": "-",
+    "DXYZ": "-"
+   },
+   "impact": "מיקרוסופט ו-DXYZ עשויות להיות מושפעות, בשל החשיפה של מיקרוסופט לשותפות עם OpenAI והחשיפה של DXYZ למניות פרטיות בתחום ה-AI.",
+   "k": 2026122850,
+   "macro": "האטה בצמיחת חברות הבינה המלאכותית המובילות מעוררת שאלות על קצב הביקוש וההשקעות בתשתיות AI.",
+   "src": "Investing.com",
+   "sum": "לפי דיווח ה-FT, צמיחת ההכנסות של OpenAI מאטה ותוצאות הרבעון הרביעי לא עמדו ביעדים. מיקרוסופט עומדת במחיר 466.63 דולר לאחר עלייה של 1.40% ביום המסחר האחרון.",
+   "t": [
+    "MSFT",
+    "DXYZ"
+   ],
+   "title": "צמיחת ההכנסות של OpenAI מאטה ותוצאות הרבעון הרביעי מפספסות יעדים",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports-5104252",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
-   "d": "27.12.2026",
+   "d": "28.12.2026",
    "eff": {
-    "NVDA": "+"
+    "NVDA": "±",
+    "AMD": "±",
+    "MU": "±",
+    "SKHY": "±",
+    "QCOM": "±",
+    "MRVL": "±",
+    "INTC": "±"
    },
-   "impact": "אנבידיה (NVDA) במרכז התחזית; ברודקום ו-AMD נחשבות לחלק מאותו סקטור בינה מלאכותית.",
-   "k": 2026122772,
-   "macro": "הקשר רחב: השוק ממשיך למדוד את שווי ענקיות השבבים לאור השקעות ה-AI.",
+   "impact": "אנבידיה, AMD, מיקרון, SK Hynix, קוואלקום, מרוול ואינטל נמצאות בלב הדיון על ביקוש ושרשרת האספקה של שבבי AI.",
+   "k": 2026122851,
+   "macro": "מדיניות הייצוא האמריקאית לסין ממשיכה לעצב את חלוקת הביקוש בשוק השבבים הגלובלי.",
    "src": "Yahoo Finance",
-   "sum": "לפי כתבה, וול סטריט צופה שאנבידיה תגיע לשווי של 5.1 טריליון דולר עד סוף 2027, וטוענת שהתחזית עשויה להיות נמוכה מדי. המניה נסחרה ב-141.83 דולר ב-24.12, +0.72%.",
+   "sum": "מגבלות ייצוא אמריקאיות חדשות מכוונות את תשומת הלב לשחקנים שהביקוש שלהם ל-AI מגיע משווקים מחוץ לסין. אנבידיה נסחרת ב-141.83 דולר ו-AMD ב-481.10 דולר.",
    "t": [
-    "NVDA"
+    "NVDA",
+    "AMD",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL",
+    "INTC"
    ],
-   "title": "וול סטריט צופה שאנבידיה תשווה 5.1 טריליון דולר עד סוף 2027",
+   "title": "שלוש מניות שבבים הקשורות לביקוש AI מחוץ לסין לאחר מגבלות ייצוא אמריקאיות חדשות",
    "tone": "acc",
-   "url": "https://www.fool.com/investing/2026/12/27/wall-street-nvidia-worth-usd5-1-trillion-by-end-2027-why-prediction-too-low/?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/3-chip-stocks-tied-non-010526936.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "קמעונאות",
-   "d": "27.12.2026",
+   "cat": "ענן",
+   "d": "28.12.2026",
    "eff": {
-    "AMZN": "+"
+    "NBIS": "-"
    },
-   "impact": "אמזון (AMZN) נהנית מאוטומציה ורובוטיקה במרכזי הלוגיסטיקה שלה.",
-   "k": 2026122773,
-   "macro": "הקשר רחב: השוק בוחן אילו חברות יפיקו תועלת מטכנולוגיות AI מעבר לענן ולשבבים.",
+   "impact": "נביוס עשויה להיות מושפעת מההצהרה, שמעמידה בספק את המודל העסקי של תשתיות ענן AI מבוססות קרקע.",
+   "k": 2026122854,
+   "macro": "טכנולוגיות חדשות לתשתיות מחשוב עשויות לשנות את כלכלת מרכזי הנתונים בשנים הקרובות.",
    "src": "Yahoo Finance",
-   "sum": "לפי הכותרת, גולדמן סבורה שמרווחי הקמעונאות של אמזון יכולים לגדול בזכות עלויות האוטומציה. מניית AMZN נסחרה ב-274.21 דולר ב-24.12, +0.35%.",
+   "sum": "מאסק טען שהחלל יהפוך למקום הזול ביותר להצבת מחשוב AI תוך 36 חודשים. מניית נביוס נסחרה ב-95.17 דולר.",
    "t": [
-    "AMZN"
+    "NBIS"
    ],
-   "title": "אמזון נחשבת לאחת מאחזקות הרובוטיקה הפחות מוערכות; החישוב של גולדמן מראה מקום לצמיחה במרווחי הקמעונאות",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/amazon-is-one-of-the-most-underappreciated-robotics-plays-goldmans-cost-math-says-retail-margins-have-room-to-run?ref=yahoofinance&tlnk=yf-261227-q449r3fm&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "27.12.2026",
-   "eff": {
-    "CVX": "±"
-   },
-   "impact": "אין השפעה ישירה ברורה על מניות התיק; השפעה עקיפה אפשרית על סיכוני אזור ואנרגיה.",
-   "k": 2026122774,
-   "macro": "הקשר רחב: מתיחות ביטחונית באזור ממשיכה להשפיע על מחירי האנרגיה והנזילות.",
-   "src": "CNBC",
-   "sum": "לפי CNBC, הצבא הישראלי הרג מפקד בכיר בחיזבאללה, לפי הודעת הארגון. הידיעה אינה משפיעה ישירות על מניות בתיק.",
-   "t": [
-    "CVX"
-   ],
-   "title": "צה״ל הרג מפקד חיזבאללה, לפי הארגון",
-   "tone": "acc",
-   "url": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
+   "title": "מאסק: החלל יהיה המקום הזול ביותר להציב בו AI תוך 36 חודשים",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/musk-space-will-be-by-far-the-cheapest-place-to-put-ai-within-36-months-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-6m4xhwj2&.tsrc=rss",
    "auto": true
   }
  ]

@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "28.12.2026",
+ "eff": {
+  "NBIS": "-"
+ },
+ "impact": "נביוס עשויה להיות מושפעת מההצהרה, שמעמידה בספק את המודל העסקי של תשתיות ענן AI מבוססות קרקע.",
+ "k": 2026122854,
+ "macro": "טכנולוגיות חדשות לתשתיות מחשוב עשויות לשנות את כלכלת מרכזי הנתונים בשנים הקרובות.",
+ "src": "Yahoo Finance",
+ "sum": "מאסק טען שהחלל יהפוך למקום הזול ביותר להצבת מחשוב AI תוך 36 חודשים. מניית נביוס נסחרה ב-95.17 דולר.",
+ "t": [
+  "NBIS"
+ ],
+ "title": "מאסק: החלל יהיה המקום הזול ביותר להציב בו AI תוך 36 חודשים",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/musk-space-will-be-by-far-the-cheapest-place-to-put-ai-within-36-months-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-6m4xhwj2&.tsrc=rss",
+ "auto": true
+}
