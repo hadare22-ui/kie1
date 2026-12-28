@@ -1,33 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-28T08:48+02:00",
+  "generated": "2026-12-28T09:15+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1936,
+    "input_tokens": 8214,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3018,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 8863,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2543,
+    "output_tokens": 2497,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,9 +21,7 @@
    }
   ],
   "errors": [
-   "main item duplicate: מניית אס-קיי הייניקס נופלת היום",
-   "main item rejected: לאנתרופיק עדיין אין דירוג אשראי השקעתי חמישה שבועות אחרי ההנ []",
-   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק ['14']"
+   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק; ברודקום חשופה דרך ערבויות  ['מספרים: 14']"
   ],
   "rejected": 0,
   "items_collected": 189,
@@ -64,85 +46,126 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 5,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
-   "blocked": [
-    "geektime.co.il",
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 3,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
   {
+   "cat": "פינטק",
+   "d": "28.12.2026",
+   "eff": {
+    "ANT": "-",
+    "AMZN": "±",
+    "DXYZ": "±"
+   },
+   "impact": "אנתרופיק (ANT) עצמה, וכן אמזון (AMZN) ו-DXYZ שמחזיקות בחשיפה לחברה. חוסר דירוג עלול להכביד על עלויות המימון של הפעילות.",
+   "k": 2026122856,
+   "macro": "התקררות שוקי החוב המשויך לבינה המלאכותית מעלה שאלות על יכולת המימון של ענפי התשתית והמודלים בשנת 2027.",
+   "src": "Yahoo Finance",
+   "sum": "לאנתרופיק עדיין אין דירוג אשראי השקעתי חמישה שבועות לאחר ההנפקה, בעוד שוקי החוב של הבינה המלאכותית מתקררים. המניה נסחרה ב-157.05 דולר לאחר עלייה של 2.71% ביום המסחר שנרשם בנתוני ה-24.12.",
+   "t": [
+    "ANT",
+    "AMZN",
+    "DXYZ"
+   ],
+   "title": "אנתרופיק חמישה שבועות אחרי ההנפקה: עדיין ללא דירוג אשראי השקעתי",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/five-weeks-after-its-ipo-anthropic-still-has-no-investment-grade-credit-rating-thats-a-problem-as-ai-debt-markets-cool?ref=yahoofinance&tlnk=yf-261227-8h8j445v&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "28.12.2026",
+   "eff": {
+    "BE": "+"
+   },
+   "impact": "בלום אנרג'י (BE) עשויה להרוויח מביקוש לאנרגיה מבוזרת למרכזי נתונים. הירידה היומית מעידה שהשוק עדיין לא תמחר זאת במלואו.",
+   "k": 2026122857,
+   "macro": "הביקוש לחשמל למרכזי נתונים של בינה מלאכותית הופך לנושא מרכזי בתעשיית האנרגיה.",
+   "src": "Yahoo Finance",
+   "sum": "תוכנית מחשוב של 13 ג'יגה-וואט מיוחסת ל-SpaceX ונחשבת לחדשות טובות לבלום אנרג'י (BE). המניה נסחרה ב-212.42 דולר לאחר ירידה של 2.34% בנתוני ה-24.12.",
+   "t": [
+    "BE"
+   ],
+   "title": "תוכנית המחשוב של SpaceX בהיקף 13 ג'יגה-וואט: חדשות טובות לבלום אנרג'י",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/spacexs-13-gw-compute-plan-is-good-news-for-bloom-energy-heres-the-number-that-matters?ref=yahoofinance&tlnk=yf-261227-vrxhhrff&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "28.12.2026",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±",
+    "SKHY": "±"
+   },
+   "impact": "מיקרון (MU), סנדיסק (SNDK) ו-אס-קיי הייניקס (SKHY) חשופות למחירי הזיכרון ולעלות המימון.",
+   "k": 2026122858,
+   "macro": "סביבת ריבית גבוהה מעלה את עלות ההון לחברות מחזור כבד כמו יצרניות הזיכרון.",
+   "src": "Yahoo Finance",
+   "sum": "לפי ניק טימיראוס, מחירי הזיכרון נשארים גבוהים כי הביקוש עולה על ההיצע, בעוד העליות בריבית של הפד עשויות לפגוע בשולי הרווח של מיקרון. מיקרון (MU) נסחרה ב-760.19 דולר לאחר ירידה של 1.41% בנתוני ה-24.12.",
+   "t": [
+    "MU",
+    "SNDK",
+    "SKHY"
+   ],
+   "title": "מחירי הזיכרון נשארים גבוהים; העליות בריבית עשויות להשפיע על שולי מיקרון",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/memory-prices-stick-because-demand-running-ahead-of-supply-per-nick-timiraos-the-feds-hikes-aim-at-microns-margins?ref=yahoofinance&tlnk=yf-261227-hq7mv925&.tsrc=rss",
+   "auto": true
+  },
+  {
    "cat": "שבבים",
    "d": "28.12.2026",
    "eff": {
-    "NVDA": "-",
     "SKHY": "-",
-    "TSM": "-",
-    "AMD": "±",
-    "INTC": "±"
+    "MU": "-",
+    "NVDA": "-",
+    "AVGO": "-"
    },
-   "impact": "הגבלות ייצוא על שבבים עלולות לפגוע בחברות שבבים ובייצור שבבי AI מחוץ לסין, ובכלל זה אנבידיה (NVDA), SK Hynix (SKHY) וטי-אס-אם-סי (TSM).",
-   "k": 2026122852,
-   "macro": "מדיניות הייצוא האמריקאית כלפי סין נותרת גורם מרכזי במחירי מניות השבבים הגלובליות.",
-   "src": "Yahoo Finance",
-   "sum": "טראמפ הודיע שיאפשר לחוק בקרת הייצוא על שבבים להפוך לחוק ללא חתימתו, ומניות אסיה נסחרו בירידה בעקבות כך. במקביל, CNBC מדווח כי הנשיא הודיע על כך במסגרת חוק בקרת הייצוא.",
+   "impact": "אס-קיי הייניקס (SKHY) ומיקרון (MU) חשופות למגבלות ייצוא לסין. אנבידיה (NVDA) וברודקום (AVGO) עשויות להיות מושפעות מאותן הגבלות.",
+   "k": 2026122859,
+   "macro": "מגבלות הייצוא האמריקאיות מעצבות מחדש את שרשרת האספקה הגלובלית של השבבים.",
+   "src": "CNBC",
+   "sum": "טראמפ הודיע שייתן לחוק בקרת הייצוא לשבבים להפוך לחוק ללא חתימתו. מניות השבבים באסיה צנחו בעקבות ההודעה, ומניית אס-קיי הייניקס (SKHY) נסחרה ב-124.43 דולר לאחר ירידה של 2.40% בנתוני ה-24.12.",
    "t": [
-    "NVDA",
     "SKHY",
-    "TSM",
-    "AMD",
-    "INTC"
+    "MU",
+    "NVDA",
+    "AVGO"
    ],
-   "title": "מניות אסיה צונחות כשטראמפ מאפשר לחוק השבבים האמריקאי להפוך לחוק",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html?.tsrc=rss",
+   "title": "טראמפ לא יטיל וטו על חוק בקרת הייצוא לשבבים לסין",
+   "tone": "neg",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "תוכנה",
    "d": "28.12.2026",
    "eff": {
-    "NVDA": "±"
+    "ANT": "+",
+    "DXYZ": "±"
    },
-   "impact": "אנבידיה (NVDA) עשויה להיות מושפעת מהתיק אם יתברר קשר לשרשרת אספקה או לייצוא לא חוקי של שבבים.",
-   "k": 2026122853,
-   "macro": "בדיקות אכיפה על מסחר בשבבי AI מוסיפות שכבת סיכון רגולטורית לשרשרת האספקה הגלובלית.",
-   "src": "Investing.com",
-   "sum": "התובעים בסינגפור הגישו כתב אישום נגד חברת Megaspeed בתיק הקשור לשבבי אנבידיה. המניה של אנבידיה נסגרה ב-141.83 דולר ביום 24.12 בעליה של 0.72%.",
+   "impact": "אנתרופיק (ANT) עצמה, ו-DXYZ שמחזיקה בחשיפה לחברה.",
+   "k": 2026122860,
+   "macro": "ההנפקה מסמנת את הרצון של השוק להשקיע במודלי בינה מלאכותית ככלי השקעה ישיר.",
+   "src": "גלובס",
+   "sum": "הנפקת ענק הביאה לשוק מניית בינה מלאכותית שממשיכה לזנק, לפי גלובס. אנתרופיק (ANT) נסחרה ב-157.05 דולר לאחר עלייה של 2.71% בנתוני ה-24.12.",
    "t": [
-    "NVDA"
+    "ANT",
+    "DXYZ"
    ],
-   "title": "התובעים בסינגפור הגישו כתב אישום נגד Megaspeed בתיק הקשור לשבבי אנבידיה",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips-5104264",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "28.12.2026",
-   "eff": {
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "קורוויב (CRWV) ונביוס (NBIS) נמצאות במוקד; ריכוז בענף עשוי להשפיע על מיצובן כספקיות תשתית AI עצמאיות.",
-   "k": 2026122855,
-   "macro": "שוק תשתיות הענן לבינה מלאכותית ממשיך להתרכז, עם שחקנים עצמאיים מול שחקנים גדולים.",
-   "src": "Yahoo Finance",
-   "sum": "לפי SemiAnalysis, צפויות לפחות ארבע רכישות של חברות ניאו-ענן ב-2027. מניית קורוויב (CRWV) נסגרה ב-57.05 דולר ביום 24.12 בעליה של 2.35%, ומניית נביוס (NBIS) ב-95.17 דולר בירידה של 0.15%.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "לפחות ארבע רכישות של חברות ניאו-ענן צפויות ב-2027, לפי SemiAnalysis",
+   "title": "הנפקת הענק שהביאה לשוק מניית AI שלא מפסיקה לזנק",
    "tone": "acc",
-   "url": "https://www.tikr.com/blog/at-least-four-neocloud-acquisitions-are-coming-in-2027-per-semianalysis-so-where-does-that-leave-nebius-and-iren?ref=yahoofinance&tlnk=yf-261227-j66cf33r&.tsrc=rss",
+   "url": "https://www.globes.co.il/news/article.aspx?did=1001568936#utm_source=RSS",
    "auto": true
   }
  ]
