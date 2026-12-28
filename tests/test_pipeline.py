@@ -5046,3 +5046,13 @@ class Rejects2812Test(unittest.TestCase):
         src = (ROOT / "scripts/news_ai.py").read_text(encoding="utf-8")
         self.assertIn('x["title"] + " " + (x.get("he") or "")', src)
         self.assertIn("main item not portfolio", src)
+
+
+class Feeds2812Test(unittest.TestCase):
+    def test_every_direct_feed_is_an_allowed_free_source(self):
+        cn = load_module("collect_news")
+        for src, url, *_ in cn.DIRECT_IL + cn.DIRECT_VC:
+            self.assertTrue(cn.allowed(src, url), src)
+        self.assertGreaterEqual(len(cn.DIRECT_IL), 14)
+        self.assertGreaterEqual(len(cn.DIRECT_VC), 8)
+        self.assertFalse(any("RssFeedsKalkala" in u for _, u, *_ in cn.DIRECT_IL))  # הכתובת הישנה — חדשות כלליות
