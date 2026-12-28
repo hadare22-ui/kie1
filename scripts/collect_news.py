@@ -41,7 +41,15 @@ DIRECT_IL = [("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.a
              ("ynet", "https://www.ynet.co.il/Integration/StoryRss6.xml"),  # כלכלה
              ("וואלה", "https://rss.walla.co.il/feed/3"),  # וואלה כסף
              ("ice", "https://www.ice.co.il/rss", {"tz": 2, "only": _ILB}),
-             ("מעריב", "https://www.maariv.co.il/Rss/RssFeedsKalkala", {"only": _ILB}),
+             # 28.12 (המשתמש: "אמרתי לך להרחיב את המקורות") — הכתובת הישנה של מעריב החזירה חדשות כלליות; פידים שנבדקו 28.12 (XML, חינם, robots מתיר)
+             ("מעריב", "https://www.maariv.co.il/rss/rssfeedsasakim"),  # עסקים
+             ("מעריב", "https://www.maariv.co.il/rss/rssfeedskalkalabaarez"),  # כלכלה בארץ
+             ("מעריב", "https://www.maariv.co.il/rss/rssfeedsasakimbaolam"),  # עסקים בעולם
+             ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=594"),  # טכנולוגיה (מפרסם גם בסוף שבוע)
+             ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=607"),  # נדל"ן
+             ("N12", "https://rcs.mako.co.il/rss/news-money.xml"),  # כסף וצרכנות
+             ("Jerusalem Post", "https://www.jpost.com/rss/rssbusinessandinnovation"),  # עסקים — מפרסם גם בשישי-שבת
+             ("JNS", "https://www.jns.org/feed/", {"only": r"/(?:business|economy|israel-news)"}),
              # כלכליסט וביזפורטל — HTTP 403 לבוטים (23.12); נשארים דרך החיפוש במאגר ודרך פידים אחרים, לא עוקפים
              ("גיקטיים", "https://www.geektime.co.il/feed/", {"port": True})]
 MAX_PAY_FETCH = 60  # בדיקות חומת תשלום לריצה (דפים של קישורים ישירים בלבד; התוצאה נשמרת לפי כתובת)
@@ -52,7 +60,17 @@ IL_Q_EN = ["Tel Aviv Stock Exchange", "TA-35", "Bank of Israel interest rate OR 
 VC_Q_HE = ["הון סיכון", "סטארטאפ גיוס", "גייסה סבב", "אקזיט סטארטאפ", "הנפקה ראשונית הייטק"]
 VC_Q_EN = ["venture capital", "startup raises Series funding", "AI startup funding round valuation", "tech IPO filing",
            "startup acquisition billion", "Anthropic OR OpenAI OR SpaceX OR Databricks valuation"]
-DIRECT_VC = [("גיקטיים", "https://www.geektime.co.il/feed/")]  # TechCrunch ו-Crunchbase — HTTP 403 לבוטים (23.12)
+# TechCrunch ו-Crunchbase — HTTP 403 לבוטים (23.12; ב-28.12 גם robots.txt של TechCrunch חסום — לא משתמשים)
+# 28.12 (המשתמש): עוד מקורות חינמיים להון סיכון — נבדקו: XML עם ידיעות עדכניות, חינם, robots מתיר
+DIRECT_VC = [("גיקטיים", "https://www.geektime.co.il/feed/"),
+             ("גלובס", "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=594"),  # טכנולוגיה והייטק
+             ("Globes English", "https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725"),
+             ("SiliconANGLE", "https://siliconangle.com/feed/"),
+             ("The Next Web", "https://thenextweb.com/feed"),
+             ("EU-Startups", "https://www.eu-startups.com/feed/"),
+             ("IPOScoop", "https://www.iposcoop.com/feed/"),
+             ("PR Newswire", "https://www.prnewswire.com/rss/financial-services-latest-news/venture-capital-list.rss"),
+             ("SaaStr", "https://www.saastr.com/feed/")]
 VC_CATS = ("גיוס", "עסקה", "הנפקה", "טכנולוגיה", "קרנות", "דוח")
 MARKET = "us"
 # רק האתרים שהוגדרו — מקור אחד לכל האתר: config/sources.json (כדי להוסיף אתר — משנים שם, לא כאן).
