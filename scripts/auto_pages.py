@@ -273,7 +273,9 @@ def clean(o):
     return o
 
 
-META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי", re.I)
+META = re.compile(r"שנמסר|שסופק|נמסרו לי|שברשותי|לפי הנתונים ש|בנתונים שבידי|אין בידי|אין בידנו|לא נמצאו נתוני|לא נכלל בנתונים|אינו מופיע בנתונים|null|\bindex\b|facts|העובדות שקיבלתי|"
+                  # 28.12: סירוב של המודל פורסם כפסקה ("כתיבת פסקה כזו ... הייתה דורשת להמציא אותם. לכן אני מחזיר ללא תוכן")
+                  r"להמציא|ללא תוכן|אני מחזיר|איני יכול|אינני יכול|לא אוכל לכתוב|יש צורך בעובדות|נדרשות עובדות", re.I)
 
 
 def clean_html(text):
@@ -500,10 +502,11 @@ def main():
             cc = cfg["countries"].get(c["id"])
             if not cc:
                 continue
-            jobs.append((f"regions.{reg}.{c['id']}.market", ("country", reg, c["id"], "market"),
-                         f"כתוב את פסקת 'מצב השוק' של {c['name']}: מה עשה שוק המניות לאחרונה ולמה, לפי המדד והחדשות. פסקה אחת או שתיים.",
-                         lambda cc=cc: {"index": idx_facts(I, cc["index"]) if cc.get("index") else None, "news": news(cc["q"])},
-                         "", 900))
+            if cc.get("index"):  # 28.12: מדינה בלי בורסה (קוריאה הצפונית) — אין "מצב השוק" לכתוב; הטקסט הקבוע נשאר
+                jobs.append((f"regions.{reg}.{c['id']}.market", ("country", reg, c["id"], "market"),
+                             f"כתוב את פסקת 'מצב השוק' של {c['name']}: מה עשה שוק המניות לאחרונה ולמה, לפי המדד והחדשות. פסקה אחת או שתיים.",
+                             lambda cc=cc: {"index": idx_facts(I, cc["index"]), "news": news(cc["q"])},
+                             "", 900))
             fin = fin_facts(RF.get("countries", {}).get(c["id"]))
             if fin:
                 jobs.append((f"regions.{reg}.{c['id']}.fin", ("country", reg, c["id"], "fin"),

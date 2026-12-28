@@ -503,11 +503,17 @@ def main_news(items, cache, names, now, key, model, mode, log):
             if o.get(f):
                 o[f] = _cn().strip_source_notes(o[f])
         txt = " ".join(str(o.get(k, "")) for k in ("title", "sum", "impact", "macro"))
-        allowed = allowed_base + " " + " ".join(x["title"] for x in cands.values()) + " " + now.strftime("%d.%m.%Y")
+        # 28.12: מספר מהתקציר העברי של המועמד ("he") נפסל כ"לא במקור" (ברקליס: 14%) — גם התקציר הוא מקור
+        allowed = allowed_base + " " + " ".join(x["title"] + " " + (x.get("he") or "") for x in cands.values()) + " " + now.strftime("%d.%m.%Y")
         good, bad = nums_ok(txt, allowed)
         ts = [t for t in (o.get("t") or []) if t in portfolio]
-        if not good or not clean_bad(txt) or not HEB.search(str(o.get("title", ""))) or not ts or not str(o.get("sum", "")).strip():
-            log["errors"].append(f"main item rejected: {o.get('title', '')[:60]} {bad[:5]}")
+        if not ts:  # ידיעה בלי מניה מהתיק — דילוג, לא פסילה (28.12: נרשמה כ"נפסלה" עם רשימת שגיאות ריקה)
+            log.setdefault("skipped", []).append(f"main item not portfolio: {o.get('title', '')[:60]}")
+            continue
+        why = (["מספרים: " + ", ".join(bad[:5])] if not good else []) + (["ביטוי אסור/הערה"] if not clean_bad(txt) else []) + \
+              (["כותרת לא בעברית"] if not HEB.search(str(o.get("title", ""))) else []) + (["בלי תקציר"] if not str(o.get("sum", "")).strip() else [])
+        if why:
+            log["errors"].append(f"main item rejected: {o.get('title', '')[:60]} {why}")
             continue
         if any(same_story(o["title"], w) for w in week_titles + [r["title"] for r in res]):
             log["errors"].append(f"main item duplicate: {o.get('title', '')[:60]}")  # 16.12: אותו סיפור 4 ימים ברצף
