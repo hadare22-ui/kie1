@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-28T15:28+02:00",
+  "generated": "2026-12-28T16:23+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2981,
+    "input_tokens": 3192,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3968,
+    "output_tokens": 4003,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1096,
+    "input_tokens": 1490,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1044,
+    "output_tokens": 2042,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 843,
+    "input_tokens": 589,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 665,
+    "output_tokens": 174,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9303,
+    "input_tokens": 9572,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2398,
+    "output_tokens": 2515,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,18 +69,16 @@
    }
   ],
   "errors": [
-   "main item rejected: מניות הקריפטו יורדות לפני הפתיחה עם ירידת ביטקוין ['מספרים: 49,000']",
-   "main item rejected: ברקליס צופה האטה בצמיחת Anthropic ['מספרים: 14']",
-   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף 10 מיליארד ",
-   "main item duplicate: סינגפור מגישה כתב אישום נגד Megaspeed בתיק הקשור לשבבי אנביד"
+   "main item duplicate: טראמפ לא יחתום על חוק בקרת הייצוא לשבבים, אך החוק ייכנס לתוק",
+   "main item duplicate: אס-קיי הייניקס חושפת קרן בהיקף 10 מיליארד דולר לבינה מלאכותי"
   ],
   "rejected": 0,
-  "items_collected": 185,
-  "items": 185,
+  "items_collected": 199,
+  "items": 199,
   "model_turn": true,
   "il_items": {
-   "LUMI": 5,
-   "POLI": 6,
+   "LUMI": 6,
+   "POLI": 5,
    "DSCT": 2,
    "MZTF": 3,
    "FIBI": 0,
@@ -97,63 +95,97 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 16,
-   "dead": 0,
+   "checked": 12,
+   "dead": 1,
    "replaced": 0,
-   "dropped": 0,
+   "dropped": 1,
    "hidden": 0,
    "blocked": [
     "investing.com"
    ]
   },
-  "main_items": 2,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "ענן",
    "d": "28.12.2026",
    "eff": {
-    "SKHY": "-",
-    "MU": "-",
-    "SNDK": "±"
+    "NBIS": "-",
+    "CRWV": "-"
    },
-   "impact": "אס-קיי הייניקס (SKHY) ומיקרון (MU) חשופות לתנודתיות בענף הזיכרון; סנדיסק (SNDK) עשויה להיגרר בעקבות אותו סנטימנט.",
-   "k": 2026122861,
-   "macro": "חששות מהגבלות ייצוא שבבים וממחירי הזיכרון הגבוהים מחזקים את ההיסטוריה של מחזוריות בענף.",
-   "src": "Investing.com",
-   "sum": "מניית אס-קיי הייניקס נסחרת בירידה לפני הפתיחה, בעוד שכותרות נוספות מדווחות על ירידות במניות השבבים והזיכרון. המניה נסגרה ב-124.43 דולר ב-24.12 עם ירידה של 2.40%.",
+   "impact": "CoreWeave (CRWV) נחשבת לחשופה במיוחד לעלויות המימון של תשתיות ה-AI שלה, ו-NBIS (נביוס) נמצאת באותו מגזר של ניאו-ענן.",
+   "k": 2026122863,
+   "macro": "הנטל הכספי של חברות תשתית ה-AI מתגבר ככל שההשקעות בתשתיות נמשכות, וזו נקודת סיכון שהשוק מתחיל לתמחר.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הדיווח, הוצאות הריבית של CoreWeave צפויות לעבור מיליארד דולר ברבעון, בזמן שמניית החברה נמצאת בירידה. המניה נסחרה ב-57.05 דולר בסגירה של 24.12.",
    "t": [
-    "SKHY",
-    "MU",
-    "SNDK"
+    "NBIS",
+    "CRWV"
    ],
-   "title": "מניית אס-קיי הייניקס נופלת במסחר המוקדם",
-   "tone": "neg",
-   "url": "https://www.investing.com/news/stock-market-news/why-is-sk-hynix-stock-sliding-today-93CH-5104247",
+   "title": "הריבית ששוחקת את CoreWeave: הוצאות המימון צפויות לחצות מיליארד דולר ברבעון",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-interest-bill-set-top-132758680.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "שוק",
+   "cat": "זיכרון",
    "d": "28.12.2026",
    "eff": {
-    "CRWV": "±",
-    "NVDA": "±",
-    "HOOD": "±"
+    "SNDK": "±"
    },
-   "impact": "CoreWeave (CRWV) ואנבידיה (NVDA) מושפעות מתנודות בשוק תשתיות ה-AI; Robinhood (HOOD) מושפעת מתנודות במניות הקריפטו והפינטק.",
-   "k": 2026122862,
-   "macro": "התנועות לפני הפתיחה משקפות מתח בין ציפיות לרלי סוף השנה לבין חששות מהגבלות שבבים.",
-   "src": "CNBC",
-   "sum": "אנבידיה, CoreWeave ו-Robinhood מופיעות ברשימת המניות עם התנועות הגדולות ביותר לפני הפתיחה. CoreWeave נסגרה ב-57.05 דולר עם עלייה של 2.35% ב-24.12, ואנבידיה ב-141.83 דולר עם עלייה של 0.72%.",
+   "impact": "סנדיסק (SNDK) היא המושפעת הישירה. הירידה ביעד מציבה שאלה לגבי התמחור של מניית הזיכרון לאחר עלייה חדה.",
+   "k": 2026122864,
+   "macro": "מניות הזיכרון נבחנות מחדש לקראת סוף המחזור, כשהשאלה היא האם הביקוש המבני יחזיק את הרווחיות.",
+   "src": "Yahoo Finance",
+   "sum": "וולס פארגו הורידה את יעד המחיר למניית סנדיסק ל-100 דולר, למרות צבר הזמנות בהיקף 88.9 מיליארד דולר. המניה נסחרה ב-87.46 דולר בסגירה של 24.12.",
    "t": [
-    "CRWV",
+    "SNDK"
+   ],
+   "title": "וולס פארגו הורידה את יעד המחיר של סנדיסק ל-100 דולר",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-cuts-sandisk-stock-132122529.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "28.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "MU": "-"
+   },
+   "impact": "אנבידיה (NVDA) ומיקרון (MU) נמצאות בראש רשימת המניות שנפגעו, ומניות טכנולוגיה נוספות בתיק עלולות להיות חשופות לאותה תנודתיות.",
+   "k": 2026122865,
+   "macro": "סיכוני גאופוליטיקה וחששות מרגולציית שבבים משפיעים יחד על מצב הרוח בשוק הרחב.",
+   "src": "Investing.com",
+   "sum": "חוזי המניות העתידיים בארה״ב נפלו בתחילת המסחר בעקבות תקיפה אמריקאית בקובה וחששות מהגבלות על שבבי AI, כשאנבידיה ומיקרון מובילות את הירידות.",
+   "t": [
     "NVDA",
+    "MU"
+   ],
+   "title": "חוזי המניות האמריקאיים נופלים לאחר תקיפה בקובה והגבלות שבבי AI",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/premarket-movers--nvidia-micron-fall-usa-rare-earth-jumps-5104498",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "28.12.2026",
+   "eff": {
+    "HOOD": "-"
+   },
+   "impact": "רובינהוד (HOOD) חשופה לתנודתיות בשוק הקריפטו ולמצב הרוח של המשקיעים הקמעונאיים, ולכן עלולה להיפגע מהירידה.",
+   "k": 2026122866,
+   "macro": "שוק הקריפטו מגיב במהירות לחששות מרגולציה ומנזילות, והשפעת הירידה מתגלגלת גם לפלטפורמות המסחר.",
+   "src": "Investing.com",
+   "sum": "מניות הקריפטו ירדו לפני הפתיחה כשביטקוין נפל לאחר חששות מהגבלות על שבבים. רובינהוד נסחרה ב-76.64 דולר בסגירה של 24.12.",
+   "t": [
     "HOOD"
    ],
-   "title": "המניות שנעות הכי הרבה לפני הפתיחה: אנבידיה, CoreWeave ו-Robinhood",
-   "tone": "acc",
-   "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+   "title": "מניות הקריפטו נופלות לפני הפתיחה כשביטקוין יורד בשל חששות מהגבלות שבבים",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/crypto-stocks-slide-premarket-as-bitcoin-drops-on-chipcurb-jitters-5104513",
    "auto": true
   }
  ]
