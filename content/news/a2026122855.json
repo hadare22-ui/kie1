@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "28.12.2026",
+ "eff": {
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "קורוויב (CRWV) ונביוס (NBIS) נמצאות במוקד; ריכוז בענף עשוי להשפיע על מיצובן כספקיות תשתית AI עצמאיות.",
+ "k": 2026122855,
+ "macro": "שוק תשתיות הענן לבינה מלאכותית ממשיך להתרכז, עם שחקנים עצמאיים מול שחקנים גדולים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי SemiAnalysis, צפויות לפחות ארבע רכישות של חברות ניאו-ענן ב-2027. מניית קורוויב (CRWV) נסגרה ב-57.05 דולר ביום 24.12 בעליה של 2.35%, ומניית נביוס (NBIS) ב-95.17 דולר בירידה של 0.15%.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "לפחות ארבע רכישות של חברות ניאו-ענן צפויות ב-2027, לפי SemiAnalysis",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/at-least-four-neocloud-acquisitions-are-coming-in-2027-per-semianalysis-so-where-does-that-leave-nebius-and-iren?ref=yahoofinance&tlnk=yf-261227-j66cf33r&.tsrc=rss",
+ "auto": true
+}

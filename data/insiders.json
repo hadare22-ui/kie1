@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T15:50:08+00:00",
+ "generated": "2026-12-28T06:37:37+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -97219,12 +97219,12 @@
   "META": {
    "days": 90,
    "buy": 0,
-   "sell": 38645250,
-   "net": -38645250,
+   "sell": 37525694,
+   "net": -37525694,
    "nb": 0,
    "ns": 6,
-   "n": 71,
-   "plan": 0.634,
+   "n": 67,
+   "plan": 0.623,
    "people": [
     {
      "who": "Marc L Andreessen",
@@ -97237,8 +97237,8 @@
      "who": "Javier Olivan",
      "role": "סמנכ״ל תפעול",
      "buy": 0,
-     "sell": 12656981,
-     "n": 52
+     "sell": 11537425,
+     "n": 48
     },
     {
      "who": "Susan J LI",
@@ -97483,18 +97483,6 @@
      "v": 1087023,
      "px": 728.08,
      "after": 76621,
-     "plan": true,
-     "n": 4
-    },
-    {
-     "d": "2026-09-28",
-     "who": "Javier Olivan",
-     "role": "סמנכ״ל תפעול",
-     "k": "sell",
-     "sh": 1493,
-     "v": 1119556,
-     "px": 749.87,
-     "after": 77029,
      "plan": true,
      "n": 4
     }

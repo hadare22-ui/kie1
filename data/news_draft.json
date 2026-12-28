@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-28T08:27+02:00",
+  "generated": "2026-12-28T08:48+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2980,
+    "input_tokens": 1936,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3830,
+    "output_tokens": 3018,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,46 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2135,
+    "input_tokens": 8863,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2824,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 586,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 173,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 8686,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2349,
+    "output_tokens": 2543,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,9 +37,9 @@
    }
   ],
   "errors": [
-   "main item rejected: ברקליס צופה האטה בצמיחה הרבעונית של אנתרופיק לכ-14% ['14', '14']",
-   "main item duplicate: SK Hynix מתחילה בייצור המוני של שבבי HBM4E מהדור הבא",
-   "main item rejected: מאסק: Grok 3.6T נמצא כ-20 ימים מהשלמה, מבחן ה-Frontier של Sp []"
+   "main item duplicate: מניית אס-קיי הייניקס נופלת היום",
+   "main item rejected: לאנתרופיק עדיין אין דירוג אשראי השקעתי חמישה שבועות אחרי ההנ []",
+   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק ['14']"
   ],
   "rejected": 0,
   "items_collected": 189,
@@ -96,125 +64,85 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 17,
+   "checked": 5,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0,
    "blocked": [
+    "geektime.co.il",
     "investing.com"
    ]
   },
   "main_items": 3,
-  "pruned": [
-   "a2026121762.json",
-   "a2026121757.json",
-   "a2026121772.json",
-   "a2026121765.json",
-   "a2026121760.json",
-   "a2026121778.json",
-   "a2026121783.json",
-   "a2026121750.json",
-   "a2026121776.json",
-   "a2026121769.json",
-   "a2026121764.json",
-   "a2026121763.json",
-   "a2026121752.json",
-   "a2026121782.json",
-   "a2026121773.json",
-   "a2026121770.json",
-   "a2026121761.json",
-   "a2026121774.json",
-   "a2026121768.json",
-   "a2026121753.json",
-   "a2026121754.json",
-   "a2026121759.json",
-   "a2026121775.json",
-   "a2026121780.json",
-   "a2026121771.json",
-   "a2026121767.json",
-   "a2026121755.json",
-   "a2026121756.json",
-   "a2026121781.json",
-   "a2026121779.json",
-   "a2026121751.json",
-   "a2026121766.json",
-   "a2026121784.json",
-   "a2026121758.json",
-   "a2026121785.json",
-   "a2026121777.json"
-  ]
+  "pruned": []
  },
  "main": [
   {
-   "cat": "בינה מלאכותית",
+   "cat": "שבבים",
    "d": "28.12.2026",
    "eff": {
-    "MSFT": "-",
-    "DXYZ": "-"
+    "NVDA": "-",
+    "SKHY": "-",
+    "TSM": "-",
+    "AMD": "±",
+    "INTC": "±"
    },
-   "impact": "מיקרוסופט ו-DXYZ עשויות להיות מושפעות, בשל החשיפה של מיקרוסופט לשותפות עם OpenAI והחשיפה של DXYZ למניות פרטיות בתחום ה-AI.",
-   "k": 2026122850,
-   "macro": "האטה בצמיחת חברות הבינה המלאכותית המובילות מעוררת שאלות על קצב הביקוש וההשקעות בתשתיות AI.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח ה-FT, צמיחת ההכנסות של OpenAI מאטה ותוצאות הרבעון הרביעי לא עמדו ביעדים. מיקרוסופט עומדת במחיר 466.63 דולר לאחר עלייה של 1.40% ביום המסחר האחרון.",
+   "impact": "הגבלות ייצוא על שבבים עלולות לפגוע בחברות שבבים ובייצור שבבי AI מחוץ לסין, ובכלל זה אנבידיה (NVDA), SK Hynix (SKHY) וטי-אס-אם-סי (TSM).",
+   "k": 2026122852,
+   "macro": "מדיניות הייצוא האמריקאית כלפי סין נותרת גורם מרכזי במחירי מניות השבבים הגלובליות.",
+   "src": "Yahoo Finance",
+   "sum": "טראמפ הודיע שיאפשר לחוק בקרת הייצוא על שבבים להפוך לחוק ללא חתימתו, ומניות אסיה נסחרו בירידה בעקבות כך. במקביל, CNBC מדווח כי הנשיא הודיע על כך במסגרת חוק בקרת הייצוא.",
    "t": [
-    "MSFT",
-    "DXYZ"
+    "NVDA",
+    "SKHY",
+    "TSM",
+    "AMD",
+    "INTC"
    ],
-   "title": "צמיחת ההכנסות של OpenAI מאטה ותוצאות הרבעון הרביעי מפספסות יעדים",
+   "title": "מניות אסיה צונחות כשטראמפ מאפשר לחוק השבבים האמריקאי להפוך לחוק",
    "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports-5104252",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "28.12.2026",
    "eff": {
-    "NVDA": "±",
-    "AMD": "±",
-    "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±",
-    "INTC": "±"
+    "NVDA": "±"
    },
-   "impact": "אנבידיה, AMD, מיקרון, SK Hynix, קוואלקום, מרוול ואינטל נמצאות בלב הדיון על ביקוש ושרשרת האספקה של שבבי AI.",
-   "k": 2026122851,
-   "macro": "מדיניות הייצוא האמריקאית לסין ממשיכה לעצב את חלוקת הביקוש בשוק השבבים הגלובלי.",
-   "src": "Yahoo Finance",
-   "sum": "מגבלות ייצוא אמריקאיות חדשות מכוונות את תשומת הלב לשחקנים שהביקוש שלהם ל-AI מגיע משווקים מחוץ לסין. אנבידיה נסחרת ב-141.83 דולר ו-AMD ב-481.10 דולר.",
+   "impact": "אנבידיה (NVDA) עשויה להיות מושפעת מהתיק אם יתברר קשר לשרשרת אספקה או לייצוא לא חוקי של שבבים.",
+   "k": 2026122853,
+   "macro": "בדיקות אכיפה על מסחר בשבבי AI מוסיפות שכבת סיכון רגולטורית לשרשרת האספקה הגלובלית.",
+   "src": "Investing.com",
+   "sum": "התובעים בסינגפור הגישו כתב אישום נגד חברת Megaspeed בתיק הקשור לשבבי אנבידיה. המניה של אנבידיה נסגרה ב-141.83 דולר ביום 24.12 בעליה של 0.72%.",
    "t": [
-    "NVDA",
-    "AMD",
-    "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
-    "INTC"
+    "NVDA"
    ],
-   "title": "שלוש מניות שבבים הקשורות לביקוש AI מחוץ לסין לאחר מגבלות ייצוא אמריקאיות חדשות",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/3-chip-stocks-tied-non-010526936.html?.tsrc=rss",
+   "title": "התובעים בסינגפור הגישו כתב אישום נגד Megaspeed בתיק הקשור לשבבי אנבידיה",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips-5104264",
    "auto": true
   },
   {
    "cat": "ענן",
    "d": "28.12.2026",
    "eff": {
-    "NBIS": "-"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "נביוס עשויה להיות מושפעת מההצהרה, שמעמידה בספק את המודל העסקי של תשתיות ענן AI מבוססות קרקע.",
-   "k": 2026122854,
-   "macro": "טכנולוגיות חדשות לתשתיות מחשוב עשויות לשנות את כלכלת מרכזי הנתונים בשנים הקרובות.",
+   "impact": "קורוויב (CRWV) ונביוס (NBIS) נמצאות במוקד; ריכוז בענף עשוי להשפיע על מיצובן כספקיות תשתית AI עצמאיות.",
+   "k": 2026122855,
+   "macro": "שוק תשתיות הענן לבינה מלאכותית ממשיך להתרכז, עם שחקנים עצמאיים מול שחקנים גדולים.",
    "src": "Yahoo Finance",
-   "sum": "מאסק טען שהחלל יהפוך למקום הזול ביותר להצבת מחשוב AI תוך 36 חודשים. מניית נביוס נסחרה ב-95.17 דולר.",
+   "sum": "לפי SemiAnalysis, צפויות לפחות ארבע רכישות של חברות ניאו-ענן ב-2027. מניית קורוויב (CRWV) נסגרה ב-57.05 דולר ביום 24.12 בעליה של 2.35%, ומניית נביוס (NBIS) ב-95.17 דולר בירידה של 0.15%.",
    "t": [
+    "CRWV",
     "NBIS"
    ],
-   "title": "מאסק: החלל יהיה המקום הזול ביותר להציב בו AI תוך 36 חודשים",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/musk-space-will-be-by-far-the-cheapest-place-to-put-ai-within-36-months-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-6m4xhwj2&.tsrc=rss",
+   "title": "לפחות ארבע רכישות של חברות ניאו-ענן צפויות ב-2027, לפי SemiAnalysis",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/at-least-four-neocloud-acquisitions-are-coming-in-2027-per-semianalysis-so-where-does-that-leave-nebius-and-iren?ref=yahoofinance&tlnk=yf-261227-j66cf33r&.tsrc=rss",
    "auto": true
   }
  ]
