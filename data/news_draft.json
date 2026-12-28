@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-28T16:23+02:00",
+  "generated": "2026-12-28T16:30+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3192,
+    "input_tokens": 2878,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4003,
+    "output_tokens": 3761,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1490,
+    "input_tokens": 1604,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2042,
+    "output_tokens": 2182,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 589,
+    "input_tokens": 678,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 174,
+    "output_tokens": 388,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 9572,
+    "input_tokens": 9425,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2515,
+    "output_tokens": 2396,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -69,16 +69,16 @@
    }
   ],
   "errors": [
-   "main item duplicate: טראמפ לא יחתום על חוק בקרת הייצוא לשבבים, אך החוק ייכנס לתוק",
-   "main item duplicate: אס-קיי הייניקס חושפת קרן בהיקף 10 מיליארד דולר לבינה מלאכותי"
+   "main item rejected: ברקליס צופה האטה בצמיחת אנתרופיק; זו חדשות רעות לברודקום ['מספרים: 14']",
+   "main item duplicate: אס-קיי הייניקס חושפת קרן AI ומוליכים למחצה בהיקף של 10 מיליא"
   ],
   "rejected": 0,
-  "items_collected": 199,
-  "items": 199,
+  "items_collected": 200,
+  "items": 200,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
-   "POLI": 5,
+   "POLI": 6,
    "DSCT": 2,
    "MZTF": 3,
    "FIBI": 0,
@@ -96,7 +96,7 @@
   },
   "links": {
    "checked": 12,
-   "dead": 1,
+   "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
@@ -112,80 +112,98 @@
    "cat": "ענן",
    "d": "28.12.2026",
    "eff": {
-    "NBIS": "-",
-    "CRWV": "-"
+    "AVGO": "+",
+    "MRVL": "+",
+    "NVDA": "-"
    },
-   "impact": "CoreWeave (CRWV) נחשבת לחשופה במיוחד לעלויות המימון של תשתיות ה-AI שלה, ו-NBIS (נביוס) נמצאת באותו מגזר של ניאו-ענן.",
+   "impact": "ברודקום ומרוול עשויות להיות מושפעות מהשינוי ביחסי הכוחות בשוק שבבי ה-AI.",
    "k": 2026122863,
-   "macro": "הנטל הכספי של חברות תשתית ה-AI מתגבר ככל שההשקעות בתשתיות נמשכות, וזו נקודת סיכון שהשוק מתחיל לתמחר.",
+   "macro": "הדיון על חלוקת הרווחים בשרשרת שבבי הבינה המלאכותית ממשיך להשפיע על מיקוד המשקיעים.",
    "src": "Yahoo Finance",
-   "sum": "לפי הדיווח, הוצאות הריבית של CoreWeave צפויות לעבור מיליארד דולר ברבעון, בזמן שמניית החברה נמצאת בירידה. המניה נסחרה ב-57.05 דולר בסגירה של 24.12.",
+   "sum": "מייקל בורי טוען כי ברודקום עשויה להרוויח אם מעמדה של אנבידיה ייחלש. המניה נסחרה בסגירה האחרונה ב-398.38 דולר (ירידה של 0.32%).",
    "t": [
-    "NBIS",
-    "CRWV"
+    "AVGO",
+    "MRVL",
+    "NVDA"
    ],
-   "title": "הריבית ששוחקת את CoreWeave: הוצאות המימון צפויות לחצות מיליארד דולר ברבעון",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-interest-bill-set-top-132758680.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "28.12.2026",
-   "eff": {
-    "SNDK": "±"
-   },
-   "impact": "סנדיסק (SNDK) היא המושפעת הישירה. הירידה ביעד מציבה שאלה לגבי התמחור של מניית הזיכרון לאחר עלייה חדה.",
-   "k": 2026122864,
-   "macro": "מניות הזיכרון נבחנות מחדש לקראת סוף המחזור, כשהשאלה היא האם הביקוש המבני יחזיק את הרווחיות.",
-   "src": "Yahoo Finance",
-   "sum": "וולס פארגו הורידה את יעד המחיר למניית סנדיסק ל-100 דולר, למרות צבר הזמנות בהיקף 88.9 מיליארד דולר. המניה נסחרה ב-87.46 דולר בסגירה של 24.12.",
-   "t": [
-    "SNDK"
-   ],
-   "title": "וולס פארגו הורידה את יעד המחיר של סנדיסק ל-100 דולר",
+   "title": "מייקל בורי רואה את ברודקום מרוויחה מאנבידיה חלשה יותר",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-cuts-sandisk-stock-132122529.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-sees-broadcom-winning-131841413.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "שבבים",
    "d": "28.12.2026",
    "eff": {
     "NVDA": "-",
-    "MU": "-"
+    "AVGO": "-",
+    "TSM": "-",
+    "MU": "-",
+    "SKHY": "-",
+    "QCOM": "-",
+    "MRVL": "-",
+    "AMD": "-",
+    "INTC": "-"
    },
-   "impact": "אנבידיה (NVDA) ומיקרון (MU) נמצאות בראש רשימת המניות שנפגעו, ומניות טכנולוגיה נוספות בתיק עלולות להיות חשופות לאותה תנודתיות.",
-   "k": 2026122865,
-   "macro": "סיכוני גאופוליטיקה וחששות מרגולציית שבבים משפיעים יחד על מצב הרוח בשוק הרחב.",
-   "src": "Investing.com",
-   "sum": "חוזי המניות העתידיים בארה״ב נפלו בתחילת המסחר בעקבות תקיפה אמריקאית בקובה וחששות מהגבלות על שבבי AI, כשאנבידיה ומיקרון מובילות את הירידות.",
+   "impact": "אנבידיה, ברודקום, TSMC, מיקרון, אס-קיי הייניקס, קוואלקום, מרוול, AMD ואינטל עשויות להיות מושפעות ממגבלות הייצוא לסין.",
+   "k": 2026122864,
+   "macro": "מגבלות הייצוא האמריקאיות לסין ממשיכות לעצב את שוק השבבים העולמי ואת סחר הטכנולוגיה בין ארה״ב לסין.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הדיווח, הנשיא טראמפ לא יחתום על חוק בקרת הייצוא לשבבים, אך החוק צפוי להיכנס לתוקף. מניות השבבים נמצאות תחת לחץ מאז פרסום הידיעה.",
    "t": [
     "NVDA",
-    "MU"
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL",
+    "AMD",
+    "INTC"
    ],
-   "title": "חוזי המניות האמריקאיים נופלים לאחר תקיפה בקובה והגבלות שבבי AI",
+   "title": "טראמפ לא יחתום על חוק הייצוא של שבבים, אך הוא ייכנס לתוקף בכל זאת",
    "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/premarket-movers--nvidia-micron-fall-usa-rare-earth-jumps-5104498",
+   "url": "https://finance.yahoo.com/video/trump-wont-sign-chip-export-bill-but-it-will-still-become-law-140915772.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "תוכנה",
    "d": "28.12.2026",
    "eff": {
-    "HOOD": "-"
+    "GOOG": "±",
+    "ANT": "±"
    },
-   "impact": "רובינהוד (HOOD) חשופה לתנודתיות בשוק הקריפטו ולמצב הרוח של המשקיעים הקמעונאיים, ולכן עלולה להיפגע מהירידה.",
-   "k": 2026122866,
-   "macro": "שוק הקריפטו מגיב במהירות לחששות מרגולציה ומנזילות, והשפעת הירידה מתגלגלת גם לפלטפורמות המסחר.",
-   "src": "Investing.com",
-   "sum": "מניות הקריפטו ירדו לפני הפתיחה כשביטקוין נפל לאחר חששות מהגבלות על שבבים. רובינהוד נסחרה ב-76.64 דולר בסגירה של 24.12.",
+   "impact": "אלפבית מושפעת מהצעד בתחום בטיחות הבינה המלאכותית, ואנתרופיק (שנסחרת בבורסה) מופיעה במקביל בחדשות.",
+   "k": 2026122865,
+   "macro": "רגולציה ובטיחות של מודלי בינה מלאכותית הופכות לנושא מרכזי עבור חברות הענק בתחום.",
+   "src": "SiliconANGLE",
+   "sum": "גוגל הודיעה על אמצעי הגנה שמטרתם למנוע שימוש ב-Gemini לשבירת קריפטוגרפיה נפוצה, בדומה לצעד שנקטה אנתרופיק. המניה נסחרה ב-289.20 דולר (+1.30%).",
    "t": [
-    "HOOD"
+    "GOOG",
+    "ANT"
    ],
-   "title": "מניות הקריפטו נופלות לפני הפתיחה כשביטקוין יורד בשל חששות מהגבלות שבבים",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/crypto-stocks-slide-premarket-as-bitcoin-drops-on-chipcurb-jitters-5104513",
+   "title": "גוגל מפעילה אמצעי הגנה למניעת שימוש ב-Gemini לפריצת קריפטוגרפיה",
+   "tone": "acc",
+   "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
+   "auto": true
+  },
+  {
+   "cat": "ביטחון",
+   "d": "28.12.2026",
+   "eff": {
+    "ONDS": "+"
+   },
+   "impact": "אונדס מושפעת ישירות מהעסקה, שמרחיבה את עסקי ההגנה שלה.",
+   "k": 2026122866,
+   "macro": "הוצאות הביטחון האמריקאיות ממשיכות להזרים הזמנות לחברות טכנולוגיית הגנה קטנות.",
+   "src": "Yahoo Finance",
+   "sum": "אונדס זכתה בחוזה של 500 מיליון דולר מצבא ארה״ב להרחבת פעילותה בהגנה מפני רחפנים. המניה זינקה ב-10.00% ל-5.17 דולר.",
+   "t": [
+    "ONDS"
+   ],
+   "title": "אונדס זוכה בעסקה של 500 מיליון דולר עם צבא ארה״ב להרחבת עסקי ההגנה מפני רחפנים",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-wins-500m-u-army-130900096.html?.tsrc=rss",
    "auto": true
   }
  ]
