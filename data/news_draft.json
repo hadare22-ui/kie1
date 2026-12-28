@@ -1,12 +1,95 @@
 {
  "log": {
-  "generated": "2026-12-28T20:27+02:00",
+  "generated": "2026-12-28T23:47+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
-  "errors": [],
+  "usage": [
+   {
+    "input_tokens": 2683,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4030,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2907,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3734,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 2949,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3904,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 1101,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1155,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 14715,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2392,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
+  "errors": [
+   "main item duplicate: בארקליז צופה האטה בצמיחה של אנתרופיק — חדשות רעות לברודקום"
+  ],
   "rejected": 0,
-  "items_collected": 212,
-  "items": 211,
+  "items_collected": 219,
+  "items": 218,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -27,16 +110,131 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 27,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 5,
   "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "תוכנה",
+   "d": "28.12.2026",
+   "eff": {
+    "MSFT": "+",
+    "ORCL": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) נהנית מהביקוש לשירותי AI ארגוניים; אנתרופיק (ANT) ואורקל (ORCL) קשורות לאותו שוק.",
+   "k": 2026122872,
+   "macro": "שוק תוכנות ה-AI הארגוניות ממשיך להתרחב, אך המשקיעים מתמקדים בשאלה מתי ההשקעות יתורגמו לרווחים.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מצביעים על האצה בצבר ההזמנות של מיקרוסופט ועל ביקוש ארגוני חזק למוצרי AI. המניה נסחרת ב-463.73 דולר (-0.62%).",
+   "t": [
+    "MSFT",
+    "ORCL"
+   ],
+   "title": "צבר הזמנות מואץ וביקוש ארגוני מחזקים את תזת המונטיזציה של ה-AI במיקרוסופט",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-corporation-msft-accelerating-backlog-171527360.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "28.12.2026",
+   "eff": {
+    "CRWV": "-",
+    "NBIS": "-"
+   },
+   "impact": "CoreWeave (CRWV) נושאת חוב גבוה; גם נביוס (NBIS) וחברות ניאו-ענן נוספות חשופות לעלויות מימון גבוהות.",
+   "k": 2026122873,
+   "macro": "עלויות מימון גבוהות מעמידות את מודל הענן המבוסס על הוצאות הון תחת לחץ.",
+   "src": "Yahoo Finance",
+   "sum": "על פי הדיווח, עלות הריבית של CoreWeave צפויה לעבור מיליארד דולר ברבעון. המניה נסחרת ב-57.79 דולר (+1.30%) לאחר ירידות מתחילת השנה.",
+   "t": [
+    "CRWV",
+    "NBIS"
+   ],
+   "title": "הריבית שמשלמת CoreWeave צפויה לעבור מיליארד דולר לרבעון בעוד המניות יורדות",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-interest-bill-set-top-132758680.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "28.12.2026",
+   "eff": {
+    "SNDK": "±",
+    "MU": "±",
+    "SKHY": "±"
+   },
+   "impact": "סאנדיסק (SNDK) וגם מיקרון (MU) ו-SK הייניקס (SKHY) תלויות במחזור מחירי הזיכרון ובהוצאות ה-AI.",
+   "k": 2026122874,
+   "macro": "שוק הזיכרון נמצא בתנודתיות, והמשקיעים בוחנים האם הביקוש המתמשך יחזיק את המחירים.",
+   "src": "Yahoo Finance",
+   "sum": "וולס פארגו הורידה את יעד המחיר לסאנדיסק ל-100 דולר, אף שהחברה מדווחת על צבר הזמנות של 88.9 מיליארד דולר. המניה נסחרת ב-87.70 דולר (+0.27%).",
+   "t": [
+    "SNDK",
+    "MU",
+    "SKHY"
+   ],
+   "title": "וולס פארגו מורידה את יעד המחיר של סאנדיסק ל-100 דולר למרות צבר הזמנות של 88.9 מיליארד דולר",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-cuts-sandisk-stock-132122529.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "28.12.2026",
+   "eff": {
+    "SNDK": "-",
+    "SKHY": "-",
+    "MU": "-",
+    "NVDA": "-",
+    "AMD": "-"
+   },
+   "impact": "סאנדיסק (SNDK), SK הייניקס (SKHY) ומיקרון (MU) חשופות להגבלות על מכירות לסין; אנבידיה (NVDA) ו-AMD מושפעות מאותו חוק.",
+   "k": 2026122875,
+   "macro": "מדיניות הייצוא האמריקאית לסין ממשיכה להכביד על שרשראות האספקה של השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "טראמפ אפשר לחוק בקרת ייצוא השבבים לסין להפוך לחוק, וכינה אותו סכנה לביטחון הלאומי. סאנדיסק ירדה כ-2% בעקבות כך.",
+   "t": [
+    "SNDK",
+    "SKHY",
+    "MU",
+    "NVDA",
+    "AMD"
+   ],
+   "title": "סאנדיסק יורדת ב-2% לאחר שטראמפ אפשר לחוק ייצוא שבבים להפוך לחוק",
+   "tone": "neg",
+   "url": "https://www.tikr.com/blog/sandisk-falls-2-as-trump-lets-chip-export-bill-become-law-calling-it-a-national-security-danger?ref=yahoofinance&tlnk=yf-261228-9f3qwjgm&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "AI",
+   "d": "28.12.2026",
+   "eff": {
+    "ANT": "-",
+    "AMZN": "±"
+   },
+   "impact": "אנתרופיק (ANT) נחשפת לסיכון מוניטין ואמון משתמשים; אמזון (AMZN), השותפה שלה, נשארת בהקשר.",
+   "k": 2026122876,
+   "macro": "סוגיות פרטיות ואמון במוצרי AI הופכות לנושא רגולטורי ותדמיתי מרכזי בשוק.",
+   "src": "CNBC",
+   "sum": "אנתרופיק הסירה סורק נסתר מאפליקציית Claude Desktop לאחר ביקורת ציבורית שכינתה אותו תוכנת ריגול. המניה נסחרת ב-154.16 דולר (-1.84%).",
+   "t": [
+    "ANT",
+    "AMZN"
+   ],
+   "title": "אנתרופיק מסירה סורק נסתר מ-Claude Desktop לאחר שמבקרים כינו אותו ״תוכנת ריגול״",
+   "tone": "warn",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+   "auto": true
+  }
+ ]
 }

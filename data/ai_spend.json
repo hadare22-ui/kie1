@@ -1,8 +1,8 @@
 {
  "months": {
   "2026-12": {
-   "usd": 2.510475,
-   "calls": 1684,
+   "usd": 2.521361,
+   "calls": 1690,
    "by": {
     "collect_news": {
      "usd": 0.385478,
@@ -13,8 +13,8 @@
      "calls": 426
     },
     "news_ai": {
-     "usd": 0.338013,
-     "calls": 175
+     "usd": 0.348056,
+     "calls": 180
     },
     "collect_regulation": {
      "usd": 0.019177,
@@ -45,12 +45,12 @@
      "calls": 7
     },
     "collect_cards": {
-     "usd": 0.055404,
-     "calls": 35
+     "usd": 0.056247,
+     "calls": 36
     }
    }
   }
  },
  "limit_usd": 10.0,
- "updated": "2026-12-28T20:27+02:00"
+ "updated": "2026-12-28T23:48+02:00"
 }

@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "28.12.2026",
+ "eff": {
+  "SNDK": "-",
+  "SKHY": "-",
+  "MU": "-",
+  "NVDA": "-",
+  "AMD": "-"
+ },
+ "impact": "סאנדיסק (SNDK), SK הייניקס (SKHY) ומיקרון (MU) חשופות להגבלות על מכירות לסין; אנבידיה (NVDA) ו-AMD מושפעות מאותו חוק.",
+ "k": 2026122875,
+ "macro": "מדיניות הייצוא האמריקאית לסין ממשיכה להכביד על שרשראות האספקה של השבבים.",
+ "src": "Yahoo Finance",
+ "sum": "טראמפ אפשר לחוק בקרת ייצוא השבבים לסין להפוך לחוק, וכינה אותו סכנה לביטחון הלאומי. סאנדיסק ירדה כ-2% בעקבות כך.",
+ "t": [
+  "SNDK",
+  "SKHY",
+  "MU",
+  "NVDA",
+  "AMD"
+ ],
+ "title": "סאנדיסק יורדת ב-2% לאחר שטראמפ אפשר לחוק ייצוא שבבים להפוך לחוק",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/sandisk-falls-2-as-trump-lets-chip-export-bill-become-law-calling-it-a-national-security-danger?ref=yahoofinance&tlnk=yf-261228-9f3qwjgm&.tsrc=rss",
+ "auto": true
+}
