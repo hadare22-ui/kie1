@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "29.12.2026",
+ "eff": {
+  "CRWV": "-",
+  "NBIS": "-"
+ },
+ "impact": "קורוויב (CRWV) וגם נביוס (NBIS) חשופות לסיכון המימון של מודל הענן המיוחד ל-AI.",
+ "k": 2026122969,
+ "macro": "הדיון על יכולת המימון של תשתיות ה-AI ממשיך להעסיק את השוק, בעיקר בקרב חברות ללא מקור הכנסה יציב.",
+ "src": "Yahoo Finance",
+ "sum": "מאמר מזהיר כי נאו-קלאודס שאינן מסוגלות לממן את תשתיות הבנייה שלהן עלולות להתרסק לאפס. מניית קורוויב נסחרת ב-56.46 דולר (-2.30%) ביום 29.12.",
+ "t": [
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "נאו-קלאודס ללא מימון לבנייה עלולות לרדת לאפס — סיכון לקורוויב",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/neoclouds-that-cant-finance-their-builds-could-go-to-zero-thats-a-big-risk-for-coreweave?ref=yahoofinance&tlnk=yf-261229-pv7g79v6&.tsrc=rss",
+ "auto": true
+}

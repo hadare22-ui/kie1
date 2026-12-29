@@ -1,0 +1,19 @@
+{
+ "cat": "פינטק",
+ "d": "29.12.2026",
+ "eff": {
+  "HOOD": "-"
+ },
+ "impact": "רובינהוד (HOOD) עשויה להיפגע מהצרת מוצרי המסחר החדשים שהיא מציעה ללקוחותיה.",
+ "k": 2026122970,
+ "macro": "הרגולציה על מוצרי נגזרים חדשים נותרת אי-ודאות מרכזית בשוק הפינטק והקריפטו.",
+ "src": "Yahoo Finance",
+ "sum": "שופט הורה זמנית על השהיית חוזים מתמשכים (perpetuals) על מניות, וקבע כי הרגולטור CFTC כנראה חרג מסמכותו. מניית רובינהוד נסחרת ב-72.07 דולר (-2.38%).",
+ "t": [
+  "HOOD"
+ ],
+ "title": "שופט השהה זמנית חוזים מתמשכים על מניות — ה-CFTC כנראה חרג מסמכותו",
+ "tone": "neg",
+ "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html?.tsrc=rss",
+ "auto": true
+}

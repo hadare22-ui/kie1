@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-29T20:31+02:00",
+  "generated": "2026-12-29T23:42+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3086,
+    "input_tokens": 2703,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4370,
+    "output_tokens": 3681,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2661,
+    "input_tokens": 2940,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3452,
+    "output_tokens": 4034,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 591,
+    "input_tokens": 3015,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 175,
+    "output_tokens": 3596,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,14 +52,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 15244,
+    "input_tokens": 690,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2538,
+    "output_tokens": 360,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 581,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 164,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 15559,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2367,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -68,12 +100,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item rejected: מניות SpaceX עולות לאחר הגשת הצעה ל-FCC לרשת Lunarlink בת 60 ['ביטוי אסור/הערה']"
-  ],
-  "rejected": 3,
-  "items_collected": 248,
-  "items": 243,
+  "errors": [],
+  "rejected": 1,
+  "items_collected": 254,
+  "items": 249,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -86,7 +116,7 @@
    "CLIS": 0,
    "MGDL": 0,
    "TASE": 0,
-   "ESLT": 2,
+   "ESLT": 3,
    "NICE": 0,
    "TEVA": 0,
    "ICL": 0,
@@ -94,7 +124,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 20,
+   "checked": 32,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
@@ -103,71 +133,140 @@
     "investing.com"
    ]
   },
-  "main_items": 3,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "ענן",
    "d": "29.12.2026",
    "eff": {
-    "SNDK": "±"
+    "CRWV": "-",
+    "NBIS": "-"
    },
-   "impact": "סנדיסק (SNDK) מושפעת ישירות מהערכות האנליסטים ומסיכוני סחר השבבים מול סין.",
-   "k": 2026122966,
-   "macro": "מתח הסחר האמריקאי-סיני על שבבים ממשיך לרחף מעל מניות הזיכרון והשבבים.",
+   "impact": "קורוויב (CRWV) וגם נביוס (NBIS) חשופות לסיכון המימון של מודל הענן המיוחד ל-AI.",
+   "k": 2026122969,
+   "macro": "הדיון על יכולת המימון של תשתיות ה-AI ממשיך להעסיק את השוק, בעיקר בקרב חברות ללא מקור הכנסה יציב.",
    "src": "Yahoo Finance",
-   "sum": "אנליסטים בוול סטריט מציגים פוטנציאל עליות של 167% למניית סנדיסק, בעוד סיכוני מסחר השבבים נותרים בעינם. המניה נסחרה ב-87.7 דולר בסוף המסחר של 28.12, ללא שינוי יומי משמעותי.",
+   "sum": "מאמר מזהיר כי נאו-קלאודס שאינן מסוגלות לממן את תשתיות הבנייה שלהן עלולות להתרסק לאפס. מניית קורוויב נסחרת ב-56.46 דולר (-2.30%) ביום 29.12.",
    "t": [
-    "SNDK"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "וול סטריט רואה פוטנציאל של 167% למניית סנדיסק, למרות סיכוני מסחר השבבים",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-167-upside-145242092.html?.tsrc=rss",
+   "title": "נאו-קלאודס ללא מימון לבנייה עלולות לרדת לאפס — סיכון לקורוויב",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/neoclouds-that-cant-finance-their-builds-could-go-to-zero-thats-a-big-risk-for-coreweave?ref=yahoofinance&tlnk=yf-261229-pv7g79v6&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "תוכנה",
+   "cat": "פינטק",
    "d": "29.12.2026",
    "eff": {
-    "MSFT": "±"
+    "HOOD": "-"
    },
-   "impact": "מיקרוסופט (MSFT) מושפעת מאחזקתה ב-OpenAI ומהשאלה על מסלול ההנפקה והשווי של החברה.",
-   "k": 2026122967,
-   "macro": "שאלת הערכת חברות ה-AI הפרטיות והצפי לשוק ההנפקות שלהן ממשיכים להשפיע על מניות הטכנולוגיה הציבוריות.",
+   "impact": "רובינהוד (HOOD) עשויה להיפגע מהצרת מוצרי המסחר החדשים שהיא מציעה ללקוחותיה.",
+   "k": 2026122970,
+   "macro": "הרגולציה על מוצרי נגזרים חדשים נותרת אי-ודאות מרכזית בשוק הפינטק והקריפטו.",
    "src": "Yahoo Finance",
-   "sum": "פורסם ניתוח לפיו OpenAI עשויה להיות ההנפקה האחרונה בשווי של 3 טריליון דולר, עם השלכות על בעלי מניות מיקרוסופט שמחזיקים בחלקה בחברה. מניית מיקרוסופט נסחרה ב-463.73 דולר, ללא שינוי משמעותי ביום.",
+   "sum": "שופט הורה זמנית על השהיית חוזים מתמשכים (perpetuals) על מניות, וקבע כי הרגולטור CFTC כנראה חרג מסמכותו. מניית רובינהוד נסחרת ב-72.07 דולר (-2.38%).",
    "t": [
-    "MSFT"
+    "HOOD"
    ],
-   "title": "דעה: OpenAI עשויה להיות ״ההנפקה האחרונה של 3 טריליון דולר״; בעלי מניות מיקרוסופט יראו סוף סוף את שווי אחזקתם",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/opinion-openai-could-be-the-last-of-the-3-trillion-ipos-microsoft-holders-would-finally-see-their-stakes-worth?ref=yahoofinance&tlnk=yf-261229-24mhm9jj&.tsrc=rss",
+   "title": "שופט השהה זמנית חוזים מתמשכים על מניות — ה-CFTC כנראה חרג מסמכותו",
+   "tone": "neg",
+   "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "AI",
    "d": "29.12.2026",
    "eff": {
-    "NVDA": "-",
-    "PLTR": "-",
-    "CRWV": "-",
-    "NBIS": "-"
+    "AMZN": "±",
+    "DXYZ": "±"
    },
-   "impact": "אנבידיה (NVDA), פלנטיר (PLTR), CoreWeave (CRWV) ונביוס (NBIS) נתונות לביקורת על ההערכות והמחזור של תשתיות ה-AI.",
-   "k": 2026122968,
-   "macro": "הוויכוח על קיומה של בועת ה-AI ועל היקף ההוצאות על תשתיות ממשיך לעצב את מצב מניות התשתית.",
+   "impact": "אנתרופיק (ANT) עצמה נסחרת ב-150.34 דולר (-2.48%); אמזון (AMZN) ודקסיין (DXYZ) נחשפות להשקעות ולהערכת השווי הפרטית שלה.",
+   "k": 2026122971,
+   "macro": "הערכות השווי של חברות ה-AI המובילות נבחנות בשוק לאור צמיחה מאטה וסיכוני מימון.",
    "src": "Yahoo Finance",
-   "sum": "מייקל בורי הצהיר כי בועת ה-AI התפוצצה, הזהיר מפני מניית אנבידיה ושוב נכנס לפוזיציה שורטת על פלנטיר. מניית אנבידיה נסחרה ב-141.85 דולר ללא שינוי, ופלנטיר ירדה ב-0.64% ל-206.82 דולר.",
+   "sum": "כתבה מציינת כי אנתרופיק נכנסת לשנת 2027 מול אתגר בלתי צפוי. ב-Yahoo Finance מדווחים גם על דירוג אשראי עדיין לא השקעתי, ללא פירוט נוסף בכותרת.",
+   "t": [
+    "AMZN",
+    "DXYZ"
+   ],
+   "title": "אנתרופיק מתמודדת עם אתגר בלתי צפוי לקראת 2027",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-faces-unexpected-challenge-heading-210242206.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "29.12.2026",
+   "eff": {
+    "TSM": "+",
+    "NVDA": "-",
+    "AMD": "-"
+   },
+   "impact": "TSM מרוויחה מהעלאת המחירים; אנבידיה (NVDA) ו-AMD עשויות לשלם יותר על ייצור השבבים שלהן.",
+   "k": 2026122972,
+   "macro": "הביקוש לשבבי AI ממשיך לדחוף את התפוסה והמחירים בשרשרת האספקה, בעוד שוק השבבים נותר רגיש לגאופוליטיקה.",
+   "src": "Yahoo Finance",
+   "sum": "דיווח על העלאת מחירים של כ-10% ב-TSMC, כשהמפעלים מלאים כמעט לחלוטין (97%). מניית TSM נסחרת ב-342.59 דולר (-1.56%).",
+   "t": [
+    "TSM",
+    "NVDA",
+    "AMD"
+   ],
+   "title": "TSMC מדווחת על העלאת מחירים של 10% לצד מפעלים מלאים ב-97%",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tsmc-stock-reported-10-price-204732401.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "29.12.2026",
+   "eff": {
+    "BE": "+",
+    "CEG": "+",
+    "VRT": "+"
+   },
+   "impact": "בלום אנרג׳י (BE) והחברות בתחום אנרגיית הגיבוי והחשמל לענן (כמו קונסטליישן אנרג׳י, CEG) מושפעות ישירות מביקוש מרכזי הנתונים.",
+   "k": 2026122973,
+   "macro": "צריכת החשמל של מרכזי הנתונים הופכת לאחד ממנועי הביקוש המרכזיים בתשתיות האנרגיה.",
+   "src": "Yahoo Finance",
+   "sum": "כתבה בוחנת את ההשפעה של עסקאות אספקת חשמל למרכזי נתונים על בלום אנרג׳י. מניית BE נסחרת ב-208.51 דולר (-2.63%).",
+   "t": [
+    "BE",
+    "CEG",
+    "VRT"
+   ],
+   "title": "כיצד עסקאות כוח למרכזי נתונים ישפיעו על מניית בלום אנרג׳י",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/data-center-power-deals-impact-200702520.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "29.12.2026",
+   "eff": {
+    "NVDA": "-",
+    "TSM": "-",
+    "AVGO": "-",
+    "AMD": "-"
+   },
+   "impact": "אנבידיה (NVDA) וטי-אס-אם-סי (TSM) חשופות לסיכון הגאופוליטי הטייוואני; גם שאר חברות השבבים בתיק מושפעות.",
+   "k": 2026122974,
+   "macro": "המתיחות הגאופוליטית סביב טייוואן ובקרות הייצוא לסין מוסיפות אי-ודאות לשרשרת האספקה של השבבים.",
+   "src": "Yahoo Finance",
+   "sum": "אנבידיה וטי-אס-אם-סי נסחרות ללא שינוי משמעותי, בעוד ניתוח מציין כי טייוואן הפכה להימור מסוכן יותר לגל הבינה המלאכותית. אנבידיה נסחרת ב-140.11 דולר (-1.23%).",
    "t": [
     "NVDA",
-    "PLTR",
-    "CRWV",
-    "NBIS"
+    "TSM",
+    "AVGO",
+    "AMD"
    ],
-   "title": "מייקל בורי אומר שבועת ה-AI התפוצצה, מזהיר מפני אנבידיה ושוב שורט את פלנטיר",
+   "title": "אנבידיה וטי-אס-אם-סי שטוחות, וטייוואן ״הפכה להימור מסוכן יותר״",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/video/nvidia-tsmc-flat-as-taiwan-just-became-a-riskier-bet-for-the-ai-boom-211619804.html?.tsrc=rss",
    "auto": true
   }
  ]
