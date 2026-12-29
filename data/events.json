@@ -373,13 +373,27 @@
    "targets": [
     "usco:ORCL"
    ]
+  },
+  "https://www.geektime.co.il/elbit-systems-ceo-bezhalel-machlis-sells-nearly100m-shares/": {
+   "day": "29.12.2026",
+   "title": "מנכ\"ל אלביט מכר מניות בכמעט 100 מיליון דולר",
+   "targets": [
+    "ilco:ESLT"
+   ]
+  },
+  "https://en.globes.co.il/en/article-1001569472#utm_source=RSS": {
+   "day": "29.12.2026",
+   "title": "מנכ\"ל אלביט מערכות מוכר מניות ברווח של 323 מיליון שקל",
+   "targets": [
+    "ilco:ESLT"
+   ]
   }
  },
  "sections": {
   "il:geo": "2026-12-29T08:27+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
   "usco:MU": "2026-12-27T09:19+02:00",
-  "ilco:ESLT": "2026-12-29T08:27+02:00",
+  "ilco:ESLT": "2026-12-29T20:31+02:00",
   "usco:NVDA": "2026-12-27T08:29+02:00",
   "ilco:AZRG": "2026-12-25T08:24+02:00",
   "ilco:POLI": "2026-12-29T15:29+02:00",
@@ -402,6 +416,20 @@
   "usco:ORCL": "2026-12-29T15:29+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-29T20:31+02:00",
+   "salvaged": [
+    "para: נמחקו 1 משפטים"
+   ],
+   "review": [
+    "ESLT: שר ההגנה של פינלנד אישר רכישת מערכות ארטילריה ATMOS לחיל הים; ההיקף והשווי לא פורסמו"
+   ],
+   "updated": [
+    "ESLT: 1 שורות בציר + פסקה"
+   ],
+   "events": 2,
+   "calls_left": 7
+  },
   {
    "at": "2026-12-29T15:29+02:00",
    "updated": [
