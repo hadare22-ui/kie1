@@ -1,0 +1,25 @@
+{
+ "cat": "AI ותשתיות",
+ "d": "29.12.2026",
+ "eff": {
+  "NVDA": "+",
+  "BE": "+",
+  "CEG": "+",
+  "DXYZ": "±"
+ },
+ "impact": "אנבידיה (NVDA) עשויה להרוויח מהביקוש לשבבים במרכזי הנתונים; בלום אנרג׳י (BE) ו-CEG נחשפות לביקוש לכוח במרכזים אלה.",
+ "k": 2026122965,
+ "macro": "הקיבולת החדשה למרכזי נתונים ממשיכה להניע את הדיון על היקף הוצאות ה-AI של השחקנים הגדולים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי ג'פרייז, SpaceX תוסיף 37% מקיבולת מרכזי הנתונים החדשים בארה״ב, ולדבריהם הכיוון של מסחר ה-AI בשנה הבאה תלוי בה. מניית אנבידיה (NVDA) נסחרה ב-141.85 דולר, כמעט ללא שינוי.",
+ "t": [
+  "NVDA",
+  "BE",
+  "CEG",
+  "DXYZ"
+ ],
+ "title": "ג'פרייז: SpaceX תוסיף 37% מקיבולת מרכזי הנתונים החדשים בארה״ב. ״הכיוון של מסחר ה-AI בשנה הבאה תלוי ב-SpaceX״",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/jefferies-spacex-adding-37-of-new-us-data-center-capacity-where-the-ai-trade-goes-next-year-hinges-on-spacex?ref=yahoofinance&tlnk=yf-261229-3gp282x9&.tsrc=rss",
+ "auto": true
+}

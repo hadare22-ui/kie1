@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "29.12.2026",
+ "eff": {
+  "NOW": "-",
+  "MSFT": "±"
+ },
+ "impact": "ServiceNow (NOW) מושפעת ישירות מהטענה על מעבר לתוכנה שמיועדת לסוכנים; מיקרוסופט (MSFT) ו-Salesforce נחשפות לאותה מגמה.",
+ "k": 2026122964,
+ "macro": "המעבר מתוכנה המיועדת לאדם לסוכני AI הופך לנושא מרכזי בהערכות תעשיית התוכנה.",
+ "src": "Yahoo Finance",
+ "sum": "ג'ייסון למקין טוען שתוכנה המיועדת קודם כל לאדם נמצאת בדעיכה, וכי סיילספורס וServiceNow צריכות להוכיח שהן מותאמות לסוכנים. מניית ServiceNow (NOW) נסחרה ב-79.62 דולר, בירידה של 0.80%.",
+ "t": [
+  "NOW",
+  "MSFT"
+ ],
+ "title": "דעה: \"כל תוכנה שמיועדת קודם כל לאדם נמצאת בדעיכה\", לפי ג'ייסון למקין. סיילספורס וServiceNow צריכות להוכיח שהן מותאמות קודם כל לסוכנים",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-all-human-first-software-is-dying-per-jason-lemkin-salesforce-and-servicenow-have-to-prove-theyre-agent-first?ref=yahoofinance&tlnk=yf-261229-3j5p8x23&.tsrc=rss",
+ "auto": true
+}

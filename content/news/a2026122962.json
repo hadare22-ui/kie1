@@ -1,0 +1,27 @@
+{
+ "cat": "שבבים",
+ "d": "29.12.2026",
+ "eff": {
+  "SKHY": "-",
+  "MU": "±",
+  "SNDK": "±",
+  "NVDA": "±",
+  "AMD": "±"
+ },
+ "impact": "SK hynix (SKHY) נפגעת ישירות ממגבלות היצוא; מיקרון (MU), סנדיסק (SNDK), אנבידיה (NVDA) ו-AMD מושפעות מהתחרות ומשרשרת האספקה.",
+ "k": 2026122962,
+ "macro": "מגבלות הייצוא האמריקאיות על שבבים לסין נמצאות במוקד המתיחות הטכנולוגית בין וושינגטון לבייג׳ינג.",
+ "src": "Yahoo Finance",
+ "sum": "הנשיא טראמפ אמר שחוק שבבי סין ״אינו הכרחי״ אך לא יטיל עליו וטו, והמפעלים של SK hynix בסין לא יקבלו הקלה. מניית SK hynix (SKHY) ירדה ב-2.37% ל-121.48 דולר.",
+ "t": [
+  "SKHY",
+  "MU",
+  "SNDK",
+  "NVDA",
+  "AMD"
+ ],
+ "title": "טראמפ: חוק שבבי סין ״אינו הכרחי״, אך הוא לא יטיל עליו וטו. המפעלים של SK hynix בסין לא מקבלים הקלה",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/trump-china-chip-bill-is-not-necessary-but-he-wont-veto-it-sk-hynixs-china-fabs-get-no-reprieve?ref=yahoofinance&tlnk=yf-261228-m82hpqgm&.tsrc=rss",
+ "auto": true
+}
