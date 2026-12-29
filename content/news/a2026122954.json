@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "29.12.2026",
+ "eff": {
+  "ORCL": "-",
+  "CRWV": "-"
+ },
+ "impact": "אורקל וקורוויב חשופות לאיתות החלש מ-OpenAI, שהיא לקוח מרכזי בתשתיות הענן וה-AI שלהן.",
+ "k": 2026122954,
+ "macro": "המתיחות סביב הכנסות חברות ה-AI וצורכי ההון שלהן משפיעה על מניות תשתיות הענן.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הדיווחים, OpenAI החמיצה את יעד הרבעון הרביעי ונדרשת לצאת לבורסה בשנה הבאה. אורקל נסחרת ב-117.71 דולר (-1.94%) וקורוויב ב-57.79 דולר (+1.30%).",
+ "t": [
+  "ORCL",
+  "CRWV"
+ ],
+ "title": "חדשות רעות לאורקל: OpenAI ״חייבת לצאת לבורסה בשנה הבאה״, ולפי הדיווחים החמיצה זה עתה את יעד הרבעון הרביעי",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/bad-news-for-oracle-openai-must-go-public-next-year-and-it-reportedly-just-missed-its-q4-target?ref=yahoofinance&tlnk=yf-261228-v2pjhpjq&.tsrc=rss",
+ "auto": true
+}

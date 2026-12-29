@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T21:33:35+00:00",
+ "generated": "2026-12-29T06:39:08+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -85808,6 +85808,62 @@
     ]
    ],
    "icik": 1674101
+  },
+  "0002032458-26-000036": {
+   "t": "SOFI",
+   "filed": "2026-12-28",
+   "v": 3,
+   "owner": "Kelli Keough",
+   "role": "סמנכ״ל",
+   "tx": [
+    [
+     "2026-12-23",
+     "S",
+     9870.0,
+     13.0588,
+     437309.0,
+     true,
+     false
+    ]
+   ],
+   "icik": 1818874
+  },
+  "0001213900-26-133286": {
+   "t": "ONDS",
+   "filed": "2026-12-28",
+   "v": 3,
+   "owner": "Neil J Laird",
+   "role": "סמנכ״ל כספים",
+   "tx": [
+    [
+     "2026-12-23",
+     "S",
+     4994.0,
+     4.87,
+     49752.0,
+     false,
+     false
+    ]
+   ],
+   "icik": 1646188
+  },
+  "0001219888-26-000004": {
+   "t": "NVDA",
+   "filed": "2026-12-28",
+   "v": 3,
+   "owner": "Dawn E Hudson",
+   "role": "דירקטור",
+   "tx": [],
+   "icik": 1045810
+  },
+  "0001197649-26-000017": {
+   "t": "NVDA",
+   "filed": "2026-12-28",
+   "v": 3,
+   "owner": "Jen Hsun Huang",
+   "role": "מנכ״ל",
+   "tx": [],
+   "icik": 1045810
   }
  },
  "tickers": {
@@ -85997,26 +86053,26 @@
   "CRWV": {
    "days": 90,
    "buy": 0,
-   "sell": 59376124,
-   "net": -59376124,
+   "sell": 32714354,
+   "net": -32714354,
    "nb": 0,
    "ns": 9,
-   "n": 48,
-   "plan": 0.584,
+   "n": 36,
+   "plan": 0.245,
    "people": [
-    {
-     "who": "Michael N Intrator",
-     "role": "מנכ״ל",
-     "buy": 0,
-     "sell": 34131509,
-     "n": 14
-    },
     {
      "who": "Nitin Agrawal",
      "role": "סמנכ״ל כספים",
      "buy": 0,
      "sell": 8265029,
      "n": 13
+    },
+    {
+     "who": "Michael N Intrator",
+     "role": "מנכ״ל",
+     "buy": 0,
+     "sell": 7469739,
+     "n": 2
     },
     {
      "who": "Brian M Venturo",
@@ -86380,18 +86436,6 @@
      "after": 157095,
      "plan": false,
      "n": 1
-    },
-    {
-     "d": "2026-09-29",
-     "who": "Michael N Intrator",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 307692,
-     "v": 26661770,
-     "px": 86.65,
-     "after": 0,
-     "plan": true,
-     "n": 12
     }
    ],
    "hist": [
@@ -88362,11 +88406,11 @@
   "NBIS": {
    "days": 90,
    "buy": 330441,
-   "sell": 142094759,
-   "net": -141764318,
+   "sell": 142083009,
+   "net": -141752568,
    "nb": 1,
    "ns": 7,
-   "n": 59,
+   "n": 58,
    "plan": 0.866,
    "people": [
     {
@@ -88401,8 +88445,8 @@
      "who": "John Wilson Boynton IV",
      "role": "דירקטור",
      "buy": 0,
-     "sell": 2709132,
-     "n": 30
+     "sell": 2697382,
+     "n": 29
     },
     {
      "who": "Marc Boroditsky",
@@ -88689,18 +88733,6 @@
      "px": 234.16,
      "after": 260217,
      "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-29",
-     "who": "John Wilson Boynton IV",
-     "role": "דירקטור",
-     "k": "sell",
-     "sh": 50,
-     "v": 11750,
-     "px": 235.01,
-     "after": 410782,
-     "plan": true,
      "n": 1
     }
    ],
@@ -91341,22 +91373,34 @@
   "SOFI": {
    "days": 90,
    "buy": 0,
-   "sell": 285126,
-   "net": -285126,
+   "sell": 414016,
+   "net": -414016,
    "nb": 0,
    "ns": 1,
-   "n": 2,
+   "n": 3,
    "plan": 1.0,
    "people": [
     {
      "who": "Kelli Keough",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 285126,
-     "n": 2
+     "sell": 414016,
+     "n": 3
     }
    ],
    "rows": [
+    {
+     "d": "2026-12-23",
+     "who": "Kelli Keough",
+     "role": "סמנכ״ל",
+     "k": "sell",
+     "sh": 9870,
+     "v": 128890,
+     "px": 13.06,
+     "after": 437309,
+     "plan": true,
+     "n": 1
+    },
     {
      "d": "2026-11-20",
      "who": "Kelli Keough",
@@ -91383,6 +91427,15 @@
     }
    ],
    "hist": [
+    {
+     "d": "2026-12-23",
+     "who": "Kelli Keough",
+     "role": "סמנכ״ל",
+     "k": "sell",
+     "sh": 9870,
+     "v": 128890,
+     "plan": true
+    },
     {
      "d": "2026-11-20",
      "who": "Kelli Keough",
@@ -92316,13 +92369,20 @@
   "ONDS": {
    "days": 90,
    "buy": 0,
-   "sell": 60779,
-   "net": -60779,
+   "sell": 85100,
+   "net": -85100,
    "nb": 0,
-   "ns": 3,
-   "n": 5,
+   "ns": 4,
+   "n": 6,
    "plan": 0.0,
    "people": [
+    {
+     "who": "Neil J Laird",
+     "role": "סמנכ״ל כספים",
+     "buy": 0,
+     "sell": 24321,
+     "n": 1
+    },
     {
      "who": "Richard M Cohen",
      "role": "דירקטור",
@@ -92346,6 +92406,18 @@
     }
    ],
    "rows": [
+    {
+     "d": "2026-12-23",
+     "who": "Neil J Laird",
+     "role": "סמנכ״ל כספים",
+     "k": "sell",
+     "sh": 4994,
+     "v": 24321,
+     "px": 4.87,
+     "after": 49752,
+     "plan": false,
+     "n": 1
+    },
     {
      "d": "2026-11-20",
      "who": "Richard M Cohen",
@@ -92384,6 +92456,15 @@
     }
    ],
    "hist": [
+    {
+     "d": "2026-12-23",
+     "who": "Neil J Laird",
+     "role": "סמנכ״ל כספים",
+     "k": "sell",
+     "sh": 4994,
+     "v": 24321,
+     "plan": false
+    },
     {
      "d": "2026-11-20",
      "who": "Richard M Cohen",
@@ -96076,12 +96157,12 @@
   "AAPL": {
    "days": 90,
    "buy": 0,
-   "sell": 170016466,
-   "net": -170016466,
+   "sell": 169209970,
+   "net": -169209970,
    "nb": 0,
    "ns": 8,
-   "n": 38,
-   "plan": 0.585,
+   "n": 37,
+   "plan": 0.583,
    "people": [
     {
      "who": "Timothy D Cook",
@@ -96115,8 +96196,8 @@
      "who": "Jennifer Newstead",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 10707449,
-     "n": 13
+     "sell": 9900953,
+     "n": 12
     },
     {
      "who": "John Ternus",
@@ -96392,18 +96473,6 @@
      "after": 59567,
      "plan": true,
      "n": 4
-    },
-    {
-     "d": "2026-09-29",
-     "who": "Jennifer Newstead",
-     "role": "סמנכ״ל",
-     "k": "sell",
-     "sh": 2399,
-     "v": 806496,
-     "px": 336.18,
-     "after": 41992,
-     "plan": true,
-     "n": 1
     }
    ],
    "hist": [
@@ -99319,36 +99388,14 @@
   },
   "ORCL": {
    "days": 90,
-   "buy": 3483800,
+   "buy": 0,
    "sell": 0,
-   "net": 3483800,
-   "nb": 1,
+   "net": 0,
+   "nb": 0,
    "ns": 0,
-   "n": 1,
-   "plan": 0.0,
-   "people": [
-    {
-     "who": "Stephen H Rusckowski",
-     "role": "דירקטור",
-     "buy": 3483800,
-     "sell": 0,
-     "n": 1
-    }
-   ],
-   "rows": [
-    {
-     "d": "2026-09-29",
-     "who": "Stephen H Rusckowski",
-     "role": "דירקטור",
-     "k": "buy",
-     "sh": 25000,
-     "v": 3483800,
-     "px": 139.35,
-     "after": 25390,
-     "plan": false,
-     "n": 1
-    }
-   ],
+   "n": 0,
+   "none": 16,
+   "rows": [],
    "hist": [
     {
      "d": "2026-09-29",

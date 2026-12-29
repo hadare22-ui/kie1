@@ -1,12 +1,45 @@
 {
  "log": {
-  "generated": "2026-12-29T08:29+02:00",
+  "generated": "2026-12-29T08:49+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 1892,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2426,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 14356,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2426,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
-  "items_collected": 227,
-  "items": 224,
+  "items_collected": 230,
+  "items": 227,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -27,52 +60,150 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 6,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
    "blocked": []
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
-  "pruned": [
-   "a2026121865.json",
-   "a2026121862.json",
-   "a2026121879.json",
-   "a2026121877.json",
-   "a2026121874.json",
-   "a2026121851.json",
-   "a2026121853.json",
-   "a2026121868.json",
-   "a2026121880.json",
-   "a2026121864.json",
-   "a2026121854.json",
-   "a2026121869.json",
-   "a2026121866.json",
-   "a2026121860.json",
-   "a2026121873.json",
-   "a2026121852.json",
-   "a2026121859.json",
-   "a2026121882.json",
-   "a2026121878.json",
-   "a2026121870.json",
-   "a2026121881.json",
-   "a2026121856.json",
-   "a2026121884.json",
-   "a2026121863.json",
-   "a2026121876.json",
-   "a2026121883.json",
-   "a2026121850.json",
-   "a2026121872.json",
-   "a2026121875.json",
-   "a2026121867.json",
-   "a2026121855.json",
-   "a2026121858.json",
-   "a2026121861.json",
-   "a2026121871.json",
-   "a2026121857.json"
-  ]
+  "main_items": 6,
+  "pruned": []
  },
- "main": []
+ "main": [
+  {
+   "cat": "שבבים",
+   "d": "29.12.2026",
+   "eff": {
+    "NVDA": "±"
+   },
+   "impact": "אנבידיה מושפעת ישירות, שכן החשד נוגע לשרשרת ההפצה של השבבים שלה ולאכיפת מגבלות הייצוא.",
+   "k": 2026122950,
+   "macro": "האכיפה נגד הברחת שבבים מתרחשת על רקע מגבלות הייצוא האמריקאיות והמתח בתחום השבבים בין וושינגטון לבייג׳ינג.",
+   "src": "Yahoo Finance",
+   "sum": "התובעים בסינגפור הגישו כתב אישום נגד Megaspeed בחשד להברחת שבבים של אנבידיה. המניה של אנבידיה נסחרת ב-141.85 דולר, ללא שינוי משמעותי ביום האחרון (+0.01%).",
+   "t": [
+    "NVDA"
+   ],
+   "title": "סינגפור הגישה כתב אישום נגד Megaspeed בחשד להברחת שבבים של אנבידיה",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-over-alleged-024539638.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "29.12.2026",
+   "eff": {
+    "NVDA": "±",
+    "AVGO": "±",
+    "TSM": "±",
+    "MU": "±",
+    "SKHY": "±",
+    "QCOM": "±",
+    "MRVL": "±",
+    "AMD": "±",
+    "INTC": "±"
+   },
+   "impact": "אנבידיה, ברודקום, טי-אס-אם-סי, מיקרון, SK hynix, קוואלקום, מרוול, AMD ואינטל חשופות לשינוי בתנאי המכירה לסין ולשרשרות האספקה.",
+   "k": 2026122951,
+   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה לעצב את תנאי הסחר והייצוא בענף השבבים העולמי.",
+   "src": "CNBC",
+   "sum": "מגבלות ייצוא שבבים אמריקאיות מחמירות מציבות את הפסקת האש המסחרית בין ארה״ב לסין במבחן. המניות בתחום נעות לאורך היום בתגובה לחדשות על חוק בקרת הייצוא.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "TSM",
+    "MU",
+    "SKHY",
+    "QCOM",
+    "MRVL",
+    "AMD",
+    "INTC"
+   ],
+   "title": "מגבלות שבבים אמריקאיות מחמירות מציבות את הפסקת האש המסחרית בין וושינגטון לבייג׳ינג במבחן",
+   "tone": "warn",
+   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "29.12.2026",
+   "eff": {
+    "MU": "+"
+   },
+   "impact": "מיקרון נהנית מהבטחת המימון לאספקה, אך המניה נסחרת בירידה ביום האחרון.",
+   "k": 2026122952,
+   "macro": "מחירי הזיכרון נותרים גבוהים והביקוש לשבבי זיכרון בתשתיות AI ממשיך לתמוך בענף.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרון מבטיחה מימון מלקוח גדול לאספקת זיכרון. המניה נסחרת ב-746.26 דולר, בירידה של 1.83% ביום האחרון.",
+   "t": [
+    "MU"
+   ],
+   "title": "מיקרון טכנולוגיה (MU) מבטיחה מימון מלקוח גדול לאספקת זיכרון",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-technology-mu-gets-big-030854454.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "29.12.2026",
+   "eff": {
+    "MSFT": "±",
+    "DXYZ": "±"
+   },
+   "impact": "מיקרוסופט, אנתרופיק ו-DXYZ (Destiny Tech100) מושפעות מהאטה אפשרית בסקטור ה-AI ומשאלת ההנפקה העתידית.",
+   "k": 2026122953,
+   "macro": "השאלה אם הוצאות ה-AI יתורגמו לצמיחה בהכנסות נותרת מרכזית לשוק הטכנולוגיה.",
+   "src": "SiliconANGLE",
+   "sum": "לפי דיווחים, צמיחה מדשדשת ועלויות מזנקות מאיימות על תוכנית ההנפקה של OpenAI בשווי טריליון דולר. מיקרוסופט נסחרת ב-463.73 דולר (-0.62%).",
+   "t": [
+    "MSFT",
+    "DXYZ"
+   ],
+   "title": "צמיחה מדשדשת ועלויות מזנקות מאיימות לפי הדיווחים על תוכנית ההנפקה של OpenAI בשווי טריליון דולר",
+   "tone": "warn",
+   "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "29.12.2026",
+   "eff": {
+    "ORCL": "-",
+    "CRWV": "-"
+   },
+   "impact": "אורקל וקורוויב חשופות לאיתות החלש מ-OpenAI, שהיא לקוח מרכזי בתשתיות הענן וה-AI שלהן.",
+   "k": 2026122954,
+   "macro": "המתיחות סביב הכנסות חברות ה-AI וצורכי ההון שלהן משפיעה על מניות תשתיות הענן.",
+   "src": "Yahoo Finance",
+   "sum": "לפי הדיווחים, OpenAI החמיצה את יעד הרבעון הרביעי ונדרשת לצאת לבורסה בשנה הבאה. אורקל נסחרת ב-117.71 דולר (-1.94%) וקורוויב ב-57.79 דולר (+1.30%).",
+   "t": [
+    "ORCL",
+    "CRWV"
+   ],
+   "title": "חדשות רעות לאורקל: OpenAI ״חייבת לצאת לבורסה בשנה הבאה״, ולפי הדיווחים החמיצה זה עתה את יעד הרבעון הרביעי",
+   "tone": "neg",
+   "url": "https://www.tikr.com/blog/bad-news-for-oracle-openai-must-go-public-next-year-and-it-reportedly-just-missed-its-q4-target?ref=yahoofinance&tlnk=yf-261228-v2pjhpjq&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "29.12.2026",
+   "eff": {
+    "SKHY": "-"
+   },
+   "impact": "SK hynix נסחרת בירידה לאחר סיום תמיכת הרכישות, בזמן שהמפעלים שלה בסין מחכים להכרעה על חוק השבבים.",
+   "k": 2026122955,
+   "macro": "סיום תוכניות הרכישה העצמית וחוסר הוודאות ברגולציה של השבבים מכבידים על מניות הזיכרון בקוריאה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית SK hynix ירדה ב-3.7% עם סיום תוכנית הרכישה העצמית בסך 20 טריליון וון. המניה נסחרת ב-121.48 דולר (-2.37% ביום האחרון).",
+   "t": [
+    "SKHY"
+   ],
+   "title": "מניית SK hynix צונחת ב-3.7% עם סיום תוכנית הרכישה העצמית בסך 20 טריליון וון",
+   "tone": "neg",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stock-falls-3-174217288.html?.tsrc=rss",
+   "auto": true
+  }
+ ]
 }
