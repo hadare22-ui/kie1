@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-29T08:49+02:00",
+  "generated": "2026-12-29T15:29+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1892,
+    "input_tokens": 3133,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2426,
+    "output_tokens": 3434,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,46 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 14356,
+    "input_tokens": 2810,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2426,
+    "output_tokens": 3542,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 586,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 14701,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2485,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,10 +68,12 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: מדוע מניית קוואלקום צונחת היום?"
+  ],
   "rejected": 0,
-  "items_collected": 230,
-  "items": 227,
+  "items_collected": 236,
+  "items": 234,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -60,14 +94,16 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 6,
+   "checked": 20,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 6,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -75,73 +111,71 @@
    "cat": "שבבים",
    "d": "29.12.2026",
    "eff": {
-    "NVDA": "±"
-   },
-   "impact": "אנבידיה מושפעת ישירות, שכן החשד נוגע לשרשרת ההפצה של השבבים שלה ולאכיפת מגבלות הייצוא.",
-   "k": 2026122950,
-   "macro": "האכיפה נגד הברחת שבבים מתרחשת על רקע מגבלות הייצוא האמריקאיות והמתח בתחום השבבים בין וושינגטון לבייג׳ינג.",
-   "src": "Yahoo Finance",
-   "sum": "התובעים בסינגפור הגישו כתב אישום נגד Megaspeed בחשד להברחת שבבים של אנבידיה. המניה של אנבידיה נסחרת ב-141.85 דולר, ללא שינוי משמעותי ביום האחרון (+0.01%).",
-   "t": [
-    "NVDA"
-   ],
-   "title": "סינגפור הגישה כתב אישום נגד Megaspeed בחשד להברחת שבבים של אנבידיה",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-over-alleged-024539638.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "29.12.2026",
-   "eff": {
-    "NVDA": "±",
+    "NVDA": "-",
+    "AMD": "-",
     "AVGO": "±",
-    "TSM": "±",
+    "TSM": "-",
     "MU": "±",
-    "SKHY": "±",
-    "QCOM": "±",
-    "MRVL": "±",
-    "AMD": "±",
-    "INTC": "±"
+    "SNDK": "±"
    },
-   "impact": "אנבידיה, ברודקום, טי-אס-אם-סי, מיקרון, SK hynix, קוואלקום, מרוול, AMD ואינטל חשופות לשינוי בתנאי המכירה לסין ולשרשרות האספקה.",
-   "k": 2026122951,
-   "macro": "המתיחות הטכנולוגית בין ארה״ב לסין ממשיכה לעצב את תנאי הסחר והייצוא בענף השבבים העולמי.",
-   "src": "CNBC",
-   "sum": "מגבלות ייצוא שבבים אמריקאיות מחמירות מציבות את הפסקת האש המסחרית בין ארה״ב לסין במבחן. המניות בתחום נעות לאורך היום בתגובה לחדשות על חוק בקרת הייצוא.",
+   "impact": "אנבידיה, AMD, ברודקום וטי-אס-אם-סי עשויות להיפגע מהגבלות על מכירות שבבי AI לסין, וסנדיסק ומיקרון חשופות להשלכות על שוק הזיכרונות.",
+   "k": 2026122956,
+   "macro": "מתיחות טכנולוגית בין ארה״ב לסין מגדירה מחדש את שרשראות האספקה הגלובליות של שבבי הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "ארה״ב עומדת בצומת דרכים בנוגע לבקרות הייצוא על שבבים, כשהשאלה היא האם וושינגטון ערוכה למה שיבוא. מגבלות שבבים אמריקאיות מחמירות מעמידות את הפסקת האש המסחרית בין וושינגטון לבייג׳ינג במבחן.",
    "t": [
     "NVDA",
+    "AMD",
     "AVGO",
     "TSM",
     "MU",
-    "SKHY",
-    "QCOM",
-    "MRVL",
-    "AMD",
-    "INTC"
+    "SNDK"
    ],
-   "title": "מגבלות שבבים אמריקאיות מחמירות מציבות את הפסקת האש המסחרית בין וושינגטון לבייג׳ינג במבחן",
+   "title": "בקרות הייצוא על שבבים של ארה״ב נמצאות בצומת דרכים",
    "tone": "warn",
-   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "url": "https://finance.yahoo.com/video/us-chip-controls-are-at-a-crossroads-is-washington-ready-for-whats-next-225034759.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "זיכרון",
+   "cat": "אנרגיה",
    "d": "29.12.2026",
    "eff": {
-    "MU": "+"
+    "CVX": "+"
    },
-   "impact": "מיקרון נהנית מהבטחת המימון לאספקה, אך המניה נסחרת בירידה ביום האחרון.",
-   "k": 2026122952,
-   "macro": "מחירי הזיכרון נותרים גבוהים והביקוש לשבבי זיכרון בתשתיות AI ממשיך לתמוך בענף.",
-   "src": "Yahoo Finance",
-   "sum": "מיקרון מבטיחה מימון מלקוח גדול לאספקת זיכרון. המניה נסחרת ב-746.26 דולר, בירידה של 1.83% ביום האחרון.",
+   "impact": "שברון נהנית מעליית מחירי הנפט, בעוד שחברות טכנולוגיה עם עלויות אנרגיה גבוהות עלולות לספוג לחץ על שולי הרווח.",
+   "k": 2026122957,
+   "macro": "סיכוני גיאופוליטיקה באזור הים התיכון והמפרץ מחזקים את תמחור פרמיית הסיכון בשווקי האנרגיה ובשווקי המניות.",
+   "src": "Investing.com",
+   "sum": "מחירי הנפט עלו לאחר התקפות על מכליות בהורמוז, שהחזירו את החשש מהיצע. חוזי הנפט העתידיים התייצבו לאחר הזינוק שנרשם בעקבות תקיפה אמריקאית בקובה.",
    "t": [
-    "MU"
+    "CVX"
    ],
-   "title": "מיקרון טכנולוגיה (MU) מבטיחה מימון מלקוח גדול לאספקת זיכרון",
+   "title": "מחירי הנפט עולים לאחר התקפות על מכליות בהורמוז",
    "tone": "pos",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-technology-mu-gets-big-030854454.html?.tsrc=rss",
+   "url": "https://www.investing.com/news/commodities-news/oil-edges-up-as-hormuz-attacks-stoke-supply-concern-5105689",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "29.12.2026",
+   "eff": {
+    "ANT": "-",
+    "MSFT": "±",
+    "GOOG": "±"
+   },
+   "impact": "אנתרופיק חברה בתיק שנסחרת בבורסה לאחר ההנפקה, ורגולציה או פגיעה במוניטין עשויות להשפיע על תזת הנכס. מיקרוסופט וגוגל, שמשקיעות בתחום, נחשפות להשלכות עקיפות.",
+   "k": 2026122958,
+   "macro": "הדיון הציבורי והרגולטורי על בטיחות בינה מלאכותית מתחזק ככל שהתחרות בתחום מתגברת.",
+   "src": "The Next Web",
+   "sum": "חוקרים טוענים, לפי מסמכים שהוגשו, כי OpenAI ו-Anthropic הורידו את סטנדרטי הבטיחות שלהן. הטענה מתפרסמת על רקע הדיווחים על צמיחה מאטה והחמצת יעדים ב-OpenAI.",
+   "t": [
+    "ANT",
+    "MSFT",
+    "GOOG"
+   ],
+   "title": "חוקרים טוענים ש-OpenAI ו-Anthropic הורידו סטנדרטים של בטיחות",
+   "tone": "warn",
+   "url": "https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations",
    "auto": true
   },
   {
@@ -149,60 +183,41 @@
    "d": "29.12.2026",
    "eff": {
     "MSFT": "±",
-    "DXYZ": "±"
+    "NOW": "±"
    },
-   "impact": "מיקרוסופט, אנתרופיק ו-DXYZ (Destiny Tech100) מושפעות מהאטה אפשרית בסקטור ה-AI ומשאלת ההנפקה העתידית.",
-   "k": 2026122953,
-   "macro": "השאלה אם הוצאות ה-AI יתורגמו לצמיחה בהכנסות נותרת מרכזית לשוק הטכנולוגיה.",
-   "src": "SiliconANGLE",
-   "sum": "לפי דיווחים, צמיחה מדשדשת ועלויות מזנקות מאיימות על תוכנית ההנפקה של OpenAI בשווי טריליון דולר. מיקרוסופט נסחרת ב-463.73 דולר (-0.62%).",
+   "impact": "מיקרוסופט בתיק עצמו נבחנת לאור ההשקעות ב-AI ובמודל ההכנסות שלה, ומשפיעה על מניות תוכנה ובינה מלאכותית אחרות.",
+   "k": 2026122959,
+   "macro": "המשקיעים בוחנים את החזר ההשקעות בתשתיות AI של ענקיות הטכנולוגיה, שהוצאות ההון שלהן גדלות במהירות.",
+   "src": "Yahoo Finance",
+   "sum": "מיקרוסופט נבחנת לנוכח הוצאות ההון הגבוהות להשקעות ב-AI, בשאלה האם הדיבידנדים והרכישות העצמיות ישמרו על המניה אטרקטיבית. המניה נסחרה ב-463.73 דולר לאחר ירידה של 0.62% אתמול.",
    "t": [
     "MSFT",
-    "DXYZ"
+    "NOW"
    ],
-   "title": "צמיחה מדשדשת ועלויות מזנקות מאיימות לפי הדיווחים על תוכנית ההנפקה של OpenAI בשווי טריליון דולר",
-   "tone": "warn",
-   "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/",
+   "title": "האם דיבידנדים ורכישות עצמיות ישמרו על המניה של מיקרוסופט אטרקטיבית לנוכח ההשקעות בהון?",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/dividends-buybacks-keep-microsoft-stock-135200129.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "שבבים",
    "d": "29.12.2026",
    "eff": {
-    "ORCL": "-",
-    "CRWV": "-"
+    "TSM": "±",
+    "NVDA": "±"
    },
-   "impact": "אורקל וקורוויב חשופות לאיתות החלש מ-OpenAI, שהיא לקוח מרכזי בתשתיות הענן וה-AI שלהן.",
-   "k": 2026122954,
-   "macro": "המתיחות סביב הכנסות חברות ה-AI וצורכי ההון שלהן משפיעה על מניות תשתיות הענן.",
+   "impact": "טי-אס-אם-סי בתיק עצמו, ומכירותיה הן אינדיקטור מרכזי לביקוש לשבבי AI אצל אנבידיה ולקוחות נוספים.",
+   "k": 2026122960,
+   "macro": "מכירות החברה משקפות את מחזור הביקוש בשוק הבינה המלאכותית הגלובלי.",
    "src": "Yahoo Finance",
-   "sum": "לפי הדיווחים, OpenAI החמיצה את יעד הרבעון הרביעי ונדרשת לצאת לבורסה בשנה הבאה. אורקל נסחרת ב-117.71 דולר (-1.94%) וקורוויב ב-57.79 דולר (+1.30%).",
+   "sum": "טי-אס-אם-סי זקוקה למכירות של כ-546 מיליארד דולר טייוואני בדצמבר כדי להגיע לאמצע טווח התחזית שלה. המניה נסחרה ב-348.03 דולר.",
    "t": [
-    "ORCL",
-    "CRWV"
+    "TSM",
+    "NVDA"
    ],
-   "title": "חדשות רעות לאורקל: OpenAI ״חייבת לצאת לבורסה בשנה הבאה״, ולפי הדיווחים החמיצה זה עתה את יעד הרבעון הרביעי",
-   "tone": "neg",
-   "url": "https://www.tikr.com/blog/bad-news-for-oracle-openai-must-go-public-next-year-and-it-reportedly-just-missed-its-q4-target?ref=yahoofinance&tlnk=yf-261228-v2pjhpjq&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "29.12.2026",
-   "eff": {
-    "SKHY": "-"
-   },
-   "impact": "SK hynix נסחרת בירידה לאחר סיום תמיכת הרכישות, בזמן שהמפעלים שלה בסין מחכים להכרעה על חוק השבבים.",
-   "k": 2026122955,
-   "macro": "סיום תוכניות הרכישה העצמית וחוסר הוודאות ברגולציה של השבבים מכבידים על מניות הזיכרון בקוריאה.",
-   "src": "Yahoo Finance",
-   "sum": "מניית SK hynix ירדה ב-3.7% עם סיום תוכנית הרכישה העצמית בסך 20 טריליון וון. המניה נסחרת ב-121.48 דולר (-2.37% ביום האחרון).",
-   "t": [
-    "SKHY"
-   ],
-   "title": "מניית SK hynix צונחת ב-3.7% עם סיום תוכנית הרכישה העצמית בסך 20 טריליון וון",
-   "tone": "neg",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stock-falls-3-174217288.html?.tsrc=rss",
+   "title": "טי-אס-אם-סי זקוקה לכ-546 מיליארד דולר טייוואני במכירות דצמבר כדי להגיע לאמצע התחזית",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tsmc-needs-nt-546-billion-203621902.html?.tsrc=rss",
    "auto": true
   }
  ]
