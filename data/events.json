@@ -322,18 +322,55 @@
    "targets": [
     "usco:CRWV"
    ]
+  },
+  "https://www.maariv.co.il/economy/israel/article-1403423": {
+   "day": "29.12.2026",
+   "title": "רעידת אדמה בבנק ישראל: פרישת הנגיד עלולה להיות רק ההתחלה",
+   "targets": [
+    "il:geo"
+   ]
+  },
+  "https://www.ice.co.il/finance/news/article/1143097": {
+   "day": "29.12.2026",
+   "title": "ככה מסיימים שנה: מנכ\"ל אלביט בצלאל מכליס מכר מניות ב-324 מיליון שקל",
+   "targets": [
+    "ilco:ESLT"
+   ]
+  },
+  "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-subdued-cuba-011211746.html?.tsrc=rss": {
+   "day": "29.12.2026",
+   "title": "החוזים על מדד וול סטריט שקטים לאחר תקיפות בקובה ומגבלות על שבבי בינה מלאכותית",
+   "targets": [
+    "usco:AMD",
+    "usco:NVDA (ללא שינוי)"
+   ]
+  },
+  "https://www.tikr.com/blog/they-need-the-money-openais-reported-q4-miss-tests-amds-up-to-6-gigawatt-deal?ref=yahoofinance&tlnk=yf-261228-2jvqqq87&.tsrc=rss": {
+   "day": "28.12.2026",
+   "title": "״הם צריכים את הכסף״: הפספוס הרבעוני המדווח של OpenAI מעמיד במבחן את עסקת ה-6 גיגה-וואט של AMD",
+   "targets": [
+    "usco:AMD",
+    "usco:ORCL"
+   ]
+  },
+  "https://finance.yahoo.com/markets/stocks/articles/dividends-buybacks-keep-microsoft-stock-135200129.html?.tsrc=rss": {
+   "day": "28.12.2026",
+   "title": "האם דיבידנדים ורכישות עצמיות ישמרו על המניה של מיקרוסופט אטרקטיבית לנוכח השקעות ההון?",
+   "targets": [
+    "usco:MSFT"
+   ]
   }
  },
  "sections": {
-  "il:geo": "2026-12-28T20:26+02:00",
+  "il:geo": "2026-12-29T08:27+02:00",
   "il:tase": "2026-12-24T00:08+02:00",
   "usco:MU": "2026-12-27T09:19+02:00",
-  "ilco:ESLT": "2026-12-24T08:27+02:00",
+  "ilco:ESLT": "2026-12-29T08:27+02:00",
   "usco:NVDA": "2026-12-27T08:29+02:00",
   "ilco:AZRG": "2026-12-25T08:24+02:00",
   "ilco:POLI": "2026-12-28T20:26+02:00",
   "usco:ONDS": "2026-12-28T16:30+02:00",
-  "usco:MSFT": "2026-12-25T20:27+02:00",
+  "usco:MSFT": "2026-12-29T08:27+02:00",
   "usco:SNDK": "2026-12-26T20:26+02:00",
   "usco:PLTR": "2026-12-27T08:29+02:00",
   "ilco:DSCT": "2026-12-28T20:26+02:00",
@@ -346,9 +383,26 @@
   "ilco:HARL": "2026-12-28T20:26+02:00",
   "ilco:MGDL": "2026-12-28T15:27+02:00",
   "ilco:PHOE": "2026-12-28T15:27+02:00",
-  "usco:CRWV": "2026-12-28T20:26+02:00"
+  "usco:CRWV": "2026-12-28T20:26+02:00",
+  "usco:AMD": "2026-12-29T08:27+02:00",
+  "usco:ORCL": "2026-12-29T08:27+02:00"
  },
  "log": [
+  {
+   "at": "2026-12-29T08:27+02:00",
+   "updated": [
+    "ישראל/geo: נוספה ידיעת מעריב (29.12.2026) על השלכות פרישת הנגיד על המפקח על הבנקים ומועמדים לתפקידים הכלכליים הבכירים.",
+    "ESLT: 2 שורות בציר",
+    "AMD: 3 שורות בציר",
+    "MSFT: 1 שורות בציר",
+    "ORCL: 1 שורות בציר"
+   ],
+   "review": [
+    "ORCL: לפי דיווח הפיננסיאל טיימס, תוצאות הרבעון הרביעי של OpenAI נמוכות מהיעדים הפנימיים שלה; אורקל ירדה לפני הפתיחה. OpenAI שר"
+   ],
+   "events": 5,
+   "calls_left": 2
+  },
   {
    "at": "2026-12-28T20:26+02:00",
    "updated": [
