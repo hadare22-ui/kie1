@@ -1,23 +1,23 @@
 {
- "cat": "זיכרון",
+ "cat": "שבבים",
  "d": "30.12.2026",
  "eff": {
-  "MU": "-",
-  "SNDK": "-",
-  "SKHY": "-"
+  "TSM": "±",
+  "NVDA": "±",
+  "AMD": "±"
  },
- "impact": "מיקרון (MU), סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) חשופות ישירות לירידת מחירי הזיכרון.",
+ "impact": "TSMC היא הנושאת הישירה של הסיכון; אנבידיה ו-AMD תלויות באותה שרשרת אספקה.",
  "k": 2026123080,
- "macro": "לאחר תקופת עלייה חדה במחירי הזיכרון, השוק מתחיל לתמחר סיכון לעודף היצע ולירידת רווחיות.",
+ "macro": "זינוק בהזמנות עשוי לשקף ביקוש אמיתי או מלאי מנופח, ומכאן החשש מהיפוך מחזורי.",
  "src": "Yahoo Finance",
- "sum": "TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2027. מניית מיקרון (MU) ירדה ב-4.54% ל-712.35 דולר, ומניית סנדיסק (SNDK) ירדה ב-1.35% ל-86.52 דולר.",
+ "sum": "הזמנות היצוא של שבבים מטייוואן זינקו ביותר מ-100%, אך פייפר סנדלר מזהירה מפני הזמנה כפולה של לקוחות. מניית TSMC נסחרה ב-342.59 דולר ביום 29.12, בירידה של 1.56%.",
  "t": [
-  "MU",
-  "SNDK",
-  "SKHY"
+  "TSM",
+  "NVDA",
+  "AMD"
  ],
- "title": "הערכת סיכון לפי מניות הזיכרון: מיקרון, סנדיסק ואס-קיי הייניקס תחת לחץ",
+ "title": "הזמנות היצוא של שבבים מטייוואן זינקו ביותר מ-100%, ופייפר סנדלר מזהירה מ״הזמנה כפולה״",
  "tone": "warn",
- "url": "https://www.tikr.com/blog/opinion-ai-will-create-companies-bigger-than-apple-bigger-than-nvidia-todays-giants-arent-guaranteed-to-stay-on-top?ref=yahoofinance&tlnk=yf-261230-xw64hxpr&.tsrc=rss",
+ "url": "https://www.tikr.com/blog/taiwans-chip-export-orders-rose-over-100-and-piper-sandler-warns-of-double-ordering-thats-a-risk-for-tsmc?ref=yahoofinance&tlnk=yf-261230-33ph8qx4&.tsrc=rss",
  "auto": true
 }

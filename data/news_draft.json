@@ -1,6 +1,6 @@
 {
  "log": {
-  "generated": "2026-12-30T23:23+02:00",
+  "generated": "2026-12-30T23:26+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
@@ -11,7 +11,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1136,
+    "output_tokens": 1104,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 15906,
+    "input_tokens": 15923,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2512,
+    "output_tokens": 2294,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,8 +37,7 @@
    }
   ],
   "errors": [
-   "main item duplicate: ברודקום מממנת לאורקל עד 15.7 מיליארד דולר לרכישת שבבי OpenAI",
-   "main item duplicate: ברודקום עשויה להלוות לאורקל 15.7 מיליארד דולר עבור המתחרה של"
+   "main item rejected: הבקשה החדשה של ה-FCC לרשת לוויינים של SpaceX מעלה את המניות  ['מספרים: 605']"
   ],
   "rejected": 0,
   "items_collected": 289,
@@ -70,7 +69,7 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
@@ -78,92 +77,111 @@
    "cat": "שבבים",
    "d": "30.12.2026",
    "eff": {
-    "NVDA": "-",
     "AVGO": "±",
-    "AMD": "±"
+    "ORCL": "±",
+    "NVDA": "-"
    },
-   "impact": "אנבידיה (NVDA) עצמה, וכן מניות שבבים נוספות שקשורות לאותו מחזור ביקוש ל-AI.",
+   "impact": "ברודקום ואורקל במרכז העסקה; אנבידיה עשויה להיות מושפעת מלחץ תחרותי על שוק שבבי ה-AI.",
    "k": 2026123079,
-   "macro": "שוק השבבים נמצא בתקופה של ציפיות גבוהות מאוד, וכל סימן להאטה עלול להשפיע על מכלול המניות הקשורות לבינה מלאכותית.",
+   "macro": "מימון מעגלי בין ספקי שבבים, ענן וחברות AI מעלה שאלות על עומק הביקוש לתשתיות הבינה המלאכותית.",
    "src": "Yahoo Finance",
-   "sum": "מאמר דעה מזהיר כי תחזיות האנליסטים מציבות את 2026 כשנת שיא הצמיחה של אנבידיה. מניית NVDA נסחרה ב-140.11 דולר לאחר ירידה של 1.23% ביום האחרון.",
+   "sum": "לפי דיווחים, אורקל עשויה ללוות עד 15.7 מיליארד דולר מברודקום לרכישת שבבי OpenAI. מניית ברודקום נסחרה ב-397.98 דולר ביום 29.12, בירידה של 1.52%.",
    "t": [
-    "NVDA",
     "AVGO",
-    "AMD"
+    "ORCL",
+    "NVDA"
    ],
-   "title": "אנבידיה: הערכות האנליסטים הופכות את 2026 לשיא הצמיחה, ומזהירות מפני קנייה בירידות",
+   "title": "ברודקום מעורבת בעסקת שבבים של 15.7 מיליארד דולר עם אורקל",
    "tone": "warn",
-   "url": "https://www.tikr.com/blog/nvidia-stock-2026-peak-growth-buy-the-dip?ref=yahoofinance&tlnk=yf-261230-gqcpg63x&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "30.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "SKHY": "-"
-   },
-   "impact": "מיקרון (MU), סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) חשופות ישירות לירידת מחירי הזיכרון.",
-   "k": 2026123080,
-   "macro": "לאחר תקופת עלייה חדה במחירי הזיכרון, השוק מתחיל לתמחר סיכון לעודף היצע ולירידת רווחיות.",
-   "src": "Yahoo Finance",
-   "sum": "TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2027. מניית מיקרון (MU) ירדה ב-4.54% ל-712.35 דולר, ומניית סנדיסק (SNDK) ירדה ב-1.35% ל-86.52 דולר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "הערכת סיכון לפי מניות הזיכרון: מיקרון, סנדיסק ואס-קיי הייניקס תחת לחץ",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/opinion-ai-will-create-companies-bigger-than-apple-bigger-than-nvidia-todays-giants-arent-guaranteed-to-stay-on-top?ref=yahoofinance&tlnk=yf-261230-xw64hxpr&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "30.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "MSFT": "±"
-   },
-   "impact": "אמזון (AMZN) ומיקרוסופט (MSFT) מושפעות מהשינוי במדיניות התמחור של שירותי הענן וה-AI.",
-   "k": 2026123081,
-   "macro": "תחרות הענן על לקוחות AI מתעצמת, ושינויים בתמחור עשויים להשפיע על רווחיות ועל קצב אימוץ השירותים.",
-   "src": "The Next Web",
-   "sum": "לפי דיווח ב-The Register, AWS ביטלה הנחות על הזמנות חדשות של קיבולת שבבי AI. מניית אמזון (AMZN) נסחרה ב-273.99 דולר ללא שינוי משמעותי ביום האחרון.",
-   "t": [
-    "AMZN",
-    "MSFT"
-   ],
-   "title": "AWS מבטלת הנחות על הזמנות חדשות של שבבי AI",
-   "tone": "acc",
-   "url": "https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-stock-takes-center-stage-135004774.html?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "שבבים",
    "d": "30.12.2026",
    "eff": {
-    "GOOG": "+",
-    "MSFT": "+",
-    "ORCL": "±",
-    "NVDA": "-"
+    "TSM": "±",
+    "NVDA": "±",
+    "AMD": "±"
    },
-   "impact": "אלפבית (GOOG), מיקרוסופט (MSFT) ואורקל (ORCL) מושפעות מהמגמה של פיתוח שבבים פנימיים שעשוי להפחית תלות באנבידיה.",
-   "k": 2026123082,
-   "macro": "הפיתוח של שבבים פנימיים מסמן שינוי מבני בשוק השבבים, עם השפעה ארוכת טווח על מבנה התחרות.",
+   "impact": "TSMC היא הנושאת הישירה של הסיכון; אנבידיה ו-AMD תלויות באותה שרשרת אספקה.",
+   "k": 2026123080,
+   "macro": "זינוק בהזמנות עשוי לשקף ביקוש אמיתי או מלאי מנופח, ומכאן החשש מהיפוך מחזורי.",
    "src": "Yahoo Finance",
-   "sum": "דיווח מ-Yahoo Finance מצביע על מעבר של ענקיות הטכנולוגיה לפיתוח שבבים מותאמים אישית לבינה מלאכותית. מניית אלפבית (GOOG) נסחרה ב-281.75 דולר לאחר ירידה של 1.40%.",
+   "sum": "הזמנות היצוא של שבבים מטייוואן זינקו ביותר מ-100%, אך פייפר סנדלר מזהירה מפני הזמנה כפולה של לקוחות. מניית TSMC נסחרה ב-342.59 דולר ביום 29.12, בירידה של 1.56%.",
    "t": [
-    "GOOG",
-    "MSFT",
-    "ORCL",
-    "NVDA"
+    "TSM",
+    "NVDA",
+    "AMD"
    ],
-   "title": "מירוץ הבינה המלאכותית הופך למירוץ שבבים מותאמים אישית",
+   "title": "הזמנות היצוא של שבבים מטייוואן זינקו ביותר מ-100%, ופייפר סנדלר מזהירה מ״הזמנה כפולה״",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/taiwans-chip-export-orders-rose-over-100-and-piper-sandler-warns-of-double-ordering-thats-a-risk-for-tsmc?ref=yahoofinance&tlnk=yf-261230-33ph8qx4&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "30.12.2026",
+   "eff": {
+    "SNDK": "±",
+    "MU": "±",
+    "SKHY": "±"
+   },
+   "impact": "סאנדיסק, מיקרון ואס-קיי הייניקס חשופות למחזוריות מחירי הזיכרון.",
+   "k": 2026123081,
+   "macro": "מחירי הזיכרון ממשיכים להיות תנודתיים, וחברות הזיכרון נסחרות בהתאם למגמות הביקוש לבינה מלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "מניית סאנדיסק עלתה ב-183% בשנה האחרונה ונסחרת רחוק משיא יוני. המניה נסחרה ב-86.52 דולר ביום 29.12, בירידה של 1.35%.",
+   "t": [
+    "SNDK",
+    "MU",
+    "SKHY"
+   ],
+   "title": "סאנדיסק עלתה ב-183% בשנה, אך רחוקה משיא יוני",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/video/the-ai-race-is-becoming-a-custom-chip-race-211552261.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/memory-is-on-sale-sandisk-is-up-183-in-a-year-yet-far-below-its-june-high-time-to-buy?ref=yahoofinance&tlnk=yf-261230-wh2hfwxg&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "30.12.2026",
+   "eff": {
+    "SKHY": "-",
+    "MU": "±"
+   },
+   "impact": "אס-קיי הייניקס חשופה לירידה בנתח השוק ולחץ על מחירי DRAM; מיקרון עשויה להיות מושפעת מאותה תחרות.",
+   "k": 2026123082,
+   "macro": "שינויים רגולטוריים בסין ובארה״ב משנים את תנאי התחרות בשוק הזיכרון העולמי.",
+   "src": "Yahoo Finance",
+   "sum": "אס-קיי הייניקס צפויה להתמודד עם תחרות חדשה בזיכרון DRAM לאחר שינוי רגולטורי. המניה נסחרה ב-117.32 דולר ביום 29.12, בירידה של 3.42%.",
+   "t": [
+    "SKHY",
+    "MU"
+   ],
+   "title": "אס-קיי הייניקס מתמודדת עם תחרות חדשה בזיכרון DRAM לאחר שינוי רגולטורי",
+   "tone": "neg",
+   "url": "https://finance.yahoo.com/technology/articles/sk-hynix-skhy-faces-fresh-130834718.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "30.12.2026",
+   "eff": {
+    "NBIS": "±",
+    "CRWV": "±"
+   },
+   "impact": "נביוס נחשבת לחברת ניאו-ענן; כל שינוי במימון ובביקוש לתשתיות AI משפיע עליה ישירות.",
+   "k": 2026123083,
+   "macro": "חברות ניאו-ענן תלויות במימון חיצוני, וזה מעלה את הרגישות לתנאי השוק.",
+   "src": "Yahoo Finance",
+   "sum": "מאמר מציין כי נביוס אינה נראית כמניה בטוחה, אך ממליץ למשקיעים להמשיך לעקוב אחריה. המניה נסחרה ב-91.11 דולר ביום 29.12, בירידה של 2.93%.",
+   "t": [
+    "NBIS",
+    "CRWV"
+   ],
+   "title": "נביוס: סיכון גבוה, אך היא נשארת ברשימות המעקב של משקיעים",
+   "tone": "warn",
+   "url": "https://www.fool.com/investing/2026/12/30/nebius-doesn-t-look-like-a-safe-stock-but-here-s-why-investors-should-still-keep-it-on-their-watch-lists/?.tsrc=rss",
    "auto": true
   }
  ]
