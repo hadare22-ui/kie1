@@ -1,0 +1,23 @@
+{
+ "cat": "AI",
+ "d": "30.12.2026",
+ "eff": {
+  "ANT": "-",
+  "AMZN": "±",
+  "GOOG": "±"
+ },
+ "impact": "Anthropic חשופה לסיכון מוניטין ומשפטי; אמזון וגוגל, כמשקיעות וספקיות ענן, עשויות להיות מושפעות בעקיפין.",
+ "k": 2026123084,
+ "macro": "שאלות של קניין רוחני ושימוש בנתוני אימון הופכות למרכזיות בתחרות על מודלי AI.",
+ "src": "Investing.com",
+ "sum": "לפי דיווח של הניו יורק טיימס, SpaceX השתמשה בחשאי בבינה המלאכותית של Anthropic לצורך אימון Grok. מניית Anthropic — חברה הנסחרת בבורסה לפי התיק — נסחרת ב-153.37 דולר (עלייה של 2.02%).",
+ "t": [
+  "ANT",
+  "AMZN",
+  "GOOG"
+ ],
+ "title": "SpaceX השתמשה בחשאי בבינה המלאכותית של Anthropic כדי לאמן את Grok",
+ "tone": "warn",
+ "url": "https://www.investing.com/news/stock-market-news/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports-5107637",
+ "auto": true
+}
