@@ -338,7 +338,7 @@ def _parse_json(text):
     s = m.group(0)
     for cand in (s, re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", s)):
         try:
-            return json.loads(cand)
+            return json.loads(cand, strict=False)  # 30.12: ירידת שורה בתוך מחרוזת (תו בקרה) — JSON תקין לכל דבר אחר
         except json.JSONDecodeError:
             pass
     # 03.12.2026: המודל החזיר אובייקט בכל שורה, או JSON ואחריו הערה ("Extra data") — לוקחים את ה-JSON עצמו
