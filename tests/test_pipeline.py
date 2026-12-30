@@ -5105,3 +5105,12 @@ class Rejects3012Test(unittest.TestCase):
     def test_json_with_raw_newline_in_string(self):
         a = load_module("auto_brief")
         self.assertEqual(a._parse_json('{"a": "שורה\nשנייה"}'), {"a": "שורה\nשנייה"})
+
+
+class TitleNumbersHe3012Test(unittest.TestCase):
+    def test_approx_prefix_and_construct_forms(self):
+        cn = load_module("collect_news")
+        en = "Two Koi founders leave Palo Alto 8 months after acquisition"
+        self.assertEqual(cn.lost_title_numbers(en, "שני מייסדי קוי עוזבים את פאלו אלטו כשמונה חודשים אחרי הרכישה"), [])
+        self.assertEqual(cn.lost_title_numbers("8 key takeaways", "שמונת הלקחים המרכזיים"), [])
+        self.assertEqual(cn.lost_title_numbers(en, "שני מייסדי קוי עוזבים את פאלו אלטו חודשים אחרי הרכישה"), ["8"])  # חסר באמת — עדיין נתפס
