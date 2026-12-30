@@ -1,0 +1,21 @@
+{
+ "cat": "שבבים",
+ "d": "30.12.2026",
+ "eff": {
+  "AVGO": "+",
+  "NVDA": "-"
+ },
+ "impact": "ברודקום (AVGO) — ההימור של בורי מציב אותה כמנצחת פוטנציאלית מחולשה יחסית של אנבידיה.",
+ "k": 2026123060,
+ "macro": "המשקיעים ממשיכים לחפש מנצחים ביחס בתוך שרשרת האספקה של שבבי ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "מייקל בורי, שמוכר בהימורי השורט שלו, הגדיל את חשיפתו לברודקום, לפי דיווח Yahoo Finance. ברודקום נסחרה לפני הפתיחה בירידה של 1.52% ל-397.98 דולר.",
+ "t": [
+  "AVGO",
+  "NVDA"
+ ],
+ "title": "מייקל בורי: ההימור החדש על ברודקום עשוי להיות בזמן הנכון",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/opinion-renting-chips-is-actually-positive-for-the-nvidia-model-per-dan-ives-coreweave-holders-should-hope-hes-wrong?ref=yahoofinance&tlnk=yf-261229-9qj73grj&.tsrc=rss",
+ "auto": true
+}

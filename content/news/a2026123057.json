@@ -1,0 +1,23 @@
+{
+ "cat": "שבבים",
+ "d": "30.12.2026",
+ "eff": {
+  "NVDA": "±",
+  "CRWV": "±",
+  "NBIS": "±"
+ },
+ "impact": "אנבידיה (NVDA) — שינוי במודל המכירה עשוי להשפיע על שולי הרווח. קורוויב (CRWV) ונביוס (NBIS) — מרוויחות מהשכרה, אך חשופות לשינוי בביקוש.",
+ "k": 2026123057,
+ "macro": "מגבלות הייצוא האמריקאיות ממשיכות לעצב את מבנה השוק הגלובלי של שבבי ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הערכה של בראד גרסטנר, אנבידיה תמכור שבבים רק לשותפים אמריקאיים מהימנים במיוחד, וגורמים אחרים יצטרכו לשכור מחשוב. המניה נסחרה לפני הפתיחה בירידה של 1.23% ל-140.11 דולר.",
+ "t": [
+  "NVDA",
+  "CRWV",
+  "NBIS"
+ ],
+ "title": "אנבידיה תמכור רק ל״שותפים אמריקאיים מהימנים במיוחד״",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/nvidia-will-sell-only-to-highly-trusted-american-partners-per-brad-gerstner-everyone-else-rents-so-what-happens-to-margins?ref=yahoofinance&tlnk=yf-261229-7p9hwxgg&.tsrc=rss",
+ "auto": true
+}

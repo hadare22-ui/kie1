@@ -1,27 +1,37 @@
 {
- "generated": "2026-12-29T23:43+02:00",
+ "generated": "2026-12-30T08:49+02:00",
  "ok": false,
  "critical": [
-  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (59 ימים>50); countries.uk.y10.date 2026-12-17 (12 ימים>6)"
+  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (60 ימים>50); countries.uk.y10.date 2026-12-17 (13 ימים>6)"
  ],
  "minor": [
+  "חדשות 30.12.2026: רק 9 מתוך 10",
   "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "אירוע שמצדיק בדיקה של ציון הכדאיות: ESLT: שר ההגנה של פינלנד אישר רכישת מערכות ארטילריה ATMOS לחיל הים; ההיקף והשווי לא פורסמו",
-  "רגולציה: 5 פריטים בלי הסבר בעברית",
+  "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: prnewswire.com",
+  "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: prnewswire.com",
+  "10 החדשות החמות: 2 ידיעות ממתינות להסבר — בדיקת תרגום: no valid JSON in model output",
+  "10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "חדשות ישראל 30.12.2026: רק 5 מתוך 10",
+  "חדשות ישראל 29.12.2026: רק 8 מתוך 10",
+  "רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden",
   "מאקרו עולמי: BIS policy: HTTPError: HTTP Error 503: Service Unavailable; BIS CPI: HTTPError: HTTP Error 503: Service Unavailable",
-  "עמודים שלא עודכנו מעל 8 ימים: reports (12)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (168 ימים>120)"
+  "עמודים שלא עודכנו מעל 8 ימים: reports (13)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (169 ימים>120)"
  ],
  "issues": [
-  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (59 ימים>50); countries.uk.y10.date 2026-12-17 (12 ימים>6)",
+  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (60 ימים>50); countries.uk.y10.date 2026-12-17 (13 ימים>6)",
+  "משני: חדשות 30.12.2026: רק 9 מתוך 10",
   "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "משני: אירוע שמצדיק בדיקה של ציון הכדאיות: ESLT: שר ההגנה של פינלנד אישר רכישת מערכות ארטילריה ATMOS לחיל הים; ההיקף והשווי לא פורסמו",
-  "משני: רגולציה: 5 פריטים בלי הסבר בעברית",
+  "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: prnewswire.com",
+  "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: prnewswire.com",
+  "משני: 10 החדשות החמות: 2 ידיעות ממתינות להסבר — בדיקת תרגום: no valid JSON in model output",
+  "משני: 10 החדשות החמות: 2 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "משני: חדשות ישראל 30.12.2026: רק 5 מתוך 10",
+  "משני: חדשות ישראל 29.12.2026: רק 8 מתוך 10",
+  "משני: רגולציה — מקורות שנכשלו: rss DOJ Antitrust: HTTP Error 403: Forbidden",
   "משני: מאקרו עולמי: BIS policy: HTTPError: HTTP Error 503: Service Unavailable; BIS CPI: HTTPError: HTTP Error 503: Service Unavailable",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: reports (12)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (168 ימים>120)"
+  "משני: עמודים שלא עודכנו מעל 8 ימים: reports (13)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (169 ימים>120)"
  ],
  "info": {
   "age_h_stocks": 0.2,
@@ -29,52 +39,55 @@
   "age_h_fx": 0.2,
   "age_h_rates": 0.2,
   "age_h_research": 0.2,
-  "age_h_company_news": 0.0,
-  "age_h_hotnews": 3.4,
+  "age_h_company_news": 0.1,
+  "age_h_hotnews": 0.5,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
-   "checked": 10,
+   "checked": 15,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0
   },
   "links_hot_il": {
-   "checked": 7,
-   "dead": 1,
+   "checked": 14,
+   "dead": 0,
    "replaced": 0,
-   "dropped": 3,
+   "dropped": 2,
    "hidden": 0
   },
   "links_hot_vc": {
-   "checked": 1,
+   "checked": 10,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0
   },
   "links_news": {
-   "checked": 32,
+   "checked": 11,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
    "hidden": 0
   },
-  "news_items": 249,
+  "news_pending": 2,
+  "news_pending_old": 0,
+  "news_items": 251,
   "news_main": 6,
-  "news_rejected": 1,
+  "news_rejected": 0,
   "brief_source": "model",
-  "content_bonds_days": 0,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
-  "content_houses_days": 2,
+  "content_events_days": 0,
+  "content_houses_days": 3,
   "content_ilmarket_days": 0,
-  "content_outlook_days": 2,
-  "content_regions_days": 4,
-  "content_reports_days": 12,
-  "content_scen_days": 2,
+  "content_outlook_days": 3,
+  "content_regions_days": 5,
+  "content_reports_days": 13,
+  "content_scen_days": 3,
   "content_sectors_days": 0,
-  "content_vc_days": 7
+  "content_vc_days": 8
  },
  "freshness": {
   "checked": 523,
@@ -91,7 +104,7 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 59,
+    "age_days": 60,
     "max_days": 50
    },
    {
@@ -101,7 +114,7 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 12,
+    "age_days": 13,
     "max_days": 6
    },
    {
@@ -111,7 +124,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 168,
+    "age_days": 169,
     "max_days": 120
    }
   ],

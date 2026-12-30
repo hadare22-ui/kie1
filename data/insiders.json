@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T21:33:03+00:00",
+ "generated": "2026-12-30T06:37:55+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -85864,6 +85864,60 @@
    "role": "מנכ״ל",
    "tx": [],
    "icik": 1045810
+  },
+  "0001193125-26-513823": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "Anat Ashkenazi",
+   "role": "סמנכ״ל כספים",
+   "tx": [],
+   "icik": 1652044
+  },
+  "0001193125-26-513822": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "Ruth Porat",
+   "role": "נשיא",
+   "tx": [],
+   "icik": 1652044
+  },
+  "0001193125-26-513821": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "John Kent Walker",
+   "role": "נשיא",
+   "tx": [],
+   "icik": 1652044
+  },
+  "0001193125-26-513820": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "Philipp Schindler",
+   "role": "סמנכ״ל",
+   "tx": [],
+   "icik": 1652044
+  },
+  "0001193125-26-513819": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "Sundar Pichai",
+   "role": "מנכ״ל",
+   "tx": [],
+   "icik": 1652044
+  },
+  "0001193125-26-513818": {
+   "t": "GOOG",
+   "filed": "2026-12-29",
+   "v": 3,
+   "owner": "Marsida Saraci",
+   "role": "חשב ראשי",
+   "tx": [],
+   "icik": 1652044
   }
  },
  "tickers": {
@@ -86053,40 +86107,19 @@
   "CRWV": {
    "days": 90,
    "buy": 0,
-   "sell": 32714354,
-   "net": -32714354,
+   "sell": 15112956,
+   "net": -15112956,
    "nb": 0,
    "ns": 9,
-   "n": 36,
-   "plan": 0.245,
+   "n": 28,
+   "plan": 0.531,
    "people": [
     {
      "who": "Nitin Agrawal",
      "role": "סמנכ״ל כספים",
      "buy": 0,
-     "sell": 8265029,
-     "n": 13
-    },
-    {
-     "who": "Michael N Intrator",
-     "role": "מנכ״ל",
-     "buy": 0,
-     "sell": 7469739,
-     "n": 2
-    },
-    {
-     "who": "Brian M Venturo",
-     "role": "נושא משרה",
-     "buy": 0,
-     "sell": 6015479,
-     "n": 2
-    },
-    {
-     "who": "Brannin McBee",
-     "role": "נושא משרה",
-     "buy": 0,
-     "sell": 5120581,
-     "n": 2
+     "sell": 8264591,
+     "n": 12
     },
     {
      "who": "Jonathan Jones",
@@ -86099,29 +86132,50 @@
      "who": "Chen Goldberg",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 1308737,
-     "n": 4
+     "sell": 1308299,
+     "n": 3
     },
     {
      "who": "Sachin Jain",
      "role": "סמנכ״ל תפעול",
      "buy": 0,
-     "sell": 953267,
-     "n": 3
+     "sell": 952916,
+     "n": 2
+    },
+    {
+     "who": "Michael N Intrator",
+     "role": "מנכ״ל",
+     "buy": 0,
+     "sell": 581514,
+     "n": 1
     },
     {
      "who": "Jeff Baker",
      "role": "נושא משרה",
      "buy": 0,
-     "sell": 464115,
-     "n": 4
+     "sell": 463677,
+     "n": 3
+    },
+    {
+     "who": "Brian M Venturo",
+     "role": "נושא משרה",
+     "buy": 0,
+     "sell": 261612,
+     "n": 1
     },
     {
      "who": "Kristen J McVeety",
      "role": "נושא משרה",
      "buy": 0,
-     "sell": 176888,
-     "n": 2
+     "sell": 176450,
+     "n": 1
+    },
+    {
+     "who": "Brannin McBee",
+     "role": "נושא משרה",
+     "buy": 0,
+     "sell": 163378,
+     "n": 1
     }
    ],
    "rows": [
@@ -86339,102 +86393,6 @@
      "px": 88.6,
      "after": 132596,
      "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Michael N Intrator",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 78552,
-     "v": 6888225,
-     "px": 87.69,
-     "after": 548935,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Brian M Venturo",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 65616,
-     "v": 5753867,
-     "px": 87.69,
-     "after": 302526,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Brannin McBee",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 56531,
-     "v": 4957203,
-     "px": 87.69,
-     "after": 392279,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Nitin Agrawal",
-     "role": "סמנכ״ל כספים",
-     "k": "sell",
-     "sh": 5,
-     "v": 438,
-     "px": 87.69,
-     "after": 132599,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Jeff Baker",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 5,
-     "v": 438,
-     "px": 87.69,
-     "after": 8340,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Chen Goldberg",
-     "role": "סמנכ״ל",
-     "k": "sell",
-     "sh": 5,
-     "v": 438,
-     "px": 87.69,
-     "after": 50553,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Kristen J McVeety",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 5,
-     "v": 438,
-     "px": 87.69,
-     "after": 123316,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Sachin Jain",
-     "role": "סמנכ״ל תפעול",
-     "k": "sell",
-     "sh": 4,
-     "v": 351,
-     "px": 87.69,
-     "after": 157095,
-     "plan": false,
      "n": 1
     }
    ],
@@ -88391,15 +88349,6 @@
      "sh": 57636,
      "v": 4182723,
      "plan": false
-    },
-    {
-     "d": "2025-12-29",
-     "who": "Brannin McBee",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 150455,
-     "v": 11381804,
-     "plan": true
     }
    ]
   },
@@ -93505,12 +93454,12 @@
   "GOOG": {
    "days": 90,
    "buy": 0,
-   "sell": 165462,
-   "net": -165462,
+   "sell": 137205,
+   "net": -137205,
    "nb": 0,
    "ns": 2,
-   "n": 4,
-   "plan": 0.855,
+   "n": 3,
+   "plan": 0.826,
    "people": [
     {
      "who": "John L. Hennessy",
@@ -93523,8 +93472,8 @@
      "who": "Frances Arnold",
      "role": "דירקטור",
      "buy": 0,
-     "sell": 75462,
-     "n": 3
+     "sell": 47205,
+     "n": 2
     }
    ],
    "rows": [
@@ -93561,18 +93510,6 @@
      "v": 23288,
      "px": 284.0,
      "after": 19157,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-09-30",
-     "who": "Frances Arnold",
-     "role": "דירקטור",
-     "k": "sell",
-     "sh": 83,
-     "v": 28257,
-     "px": 340.45,
-     "after": 19076,
      "plan": true,
      "n": 1
     }
@@ -98425,15 +98362,6 @@
      "k": "sell",
      "sh": 519,
      "v": 341860,
-     "plan": true
-    },
-    {
-     "d": "2025-12-29",
-     "who": "Javier Olivan",
-     "role": "סמנכ״ל תפעול",
-     "k": "sell",
-     "sh": 517,
-     "v": 340258,
      "plan": true
     }
    ]
