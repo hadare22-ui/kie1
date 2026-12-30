@@ -587,10 +587,36 @@ def salvage_explained(o, it, now=None):
     src = " ".join([it["title"]] + it.get("ctx", {}).get("alts", []) + it.get("ctx", {}).get("descs", []))
 
     def extra(t):
-        return (["אסור"] if any(f in t.lower() for f in FORBIDDEN) else []) + (["מטא"] if META_RX.search(t) else [])
+        return (["אסור"] if any(f in t.lower() for f in FORBIDDEN) else []) + (["מטא"] if meta_hit(t) else [])
     o2, n = salvage.salvage_obj(o, ["what", "why"], src, None, now, extra)
     o2["tickers"] = [x for x in o2.get("tickers") or [] if isinstance(x, dict)]
+    for f, mx in (("what", 420), ("why", 480)):  # 30.12: "אורך לא תקין" — הסבר ארוך מדי מקוצר בגבול משפט, לא נפסל
+        t = fit_len(o2.get(f, ""), mx)
+        if t != (o2.get(f) or ""):
+            o2[f], n = t, n + 1
     return o2 if n else None
+
+
+def fit_len(t, mx):
+    """טקסט ארוך מ-mx: משפטים שלמים מההתחלה עד הגבול (לפחות משפט אחד שנכנס)."""
+    t = str(t or "").strip()
+    if len(t) <= mx:
+        return t
+    out = ""
+    for sen in re.split(r"(?<=[.!?])\s+", t):
+        if len(out) + len(sen) + 1 > mx:
+            break
+        out = (out + " " + sen).strip()
+    return out or t
+
+
+# 30.12: "סכום העסקה לא פורט" / "תנאי העסקה לא פורסמו" — עובדה על העסקה (נפוץ בגיוסים ורכישות), לא הערה על המקור
+DEAL_UNDISCLOSED = re.compile(r"(?:סכום|תנאי|שווי|היקף|מחיר|פרטי)\s*(?:ה?(?:עסקה|רכישה|גיוס|סבב|מכירה|הסכם))?\s*(?:לא|אינם|אינו|טרם)\s+"
+                              r"(?:פורט|פורטו|פורסם|פורסמו|נחשף|נחשפו|נמסר|נמסרו|הוכרז|הוכרזו)")
+
+
+def meta_hit(t):
+    return META_RX.search(DEAL_UNDISCLOSED.sub(" ", t or ""))
 
 
 def check_explained(o, it, port, now=None):
@@ -611,7 +637,7 @@ def check_explained(o, it, port, now=None):
         errs.append("ביטוי אסור")  # בכותרת מותר כשהיא שאלה של המקור ("האם כדאי לקנות...?")
     if it.get("kind") == "opinion" and not OP_ATTR.search(what):
         errs.append("טור דעה חייב להיות מוצג כדעת הכותב (\"לדעת הכותב...\")")
-    m = META_RX.search(what + " " + why)
+    m = meta_hit(what + " " + why)
     if m:
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
     errs += session_errs(what + "\n" + why, now, port)

@@ -5081,3 +5081,27 @@ class BriefPublic2812Test(unittest.TestCase):
         src = (ROOT / "scripts/alerts.py").read_text(encoding="utf-8")
         self.assertNotIn('f"כלל היציאה הופעל', src)
         self.assertIn("הגיע לנקודת יציאה", src)
+
+
+class Rejects3012Test(unittest.TestCase):
+    def test_deal_terms_undisclosed_is_a_fact_not_meta(self):
+        cn = load_module("collect_news")
+        self.assertIsNone(cn.meta_hit("החברה נרכשה על ידי קרן פרטית; סכום העסקה לא פורט."))
+        self.assertIsNone(cn.meta_hit("תנאי העסקה לא פורסמו."))
+        self.assertTrue(cn.meta_hit("הכותרת אינה מפרטת את הסכום."))
+        self.assertTrue(cn.meta_hit("הסיבה לא פורטה בידיעה, כנראה בגלל..."))
+
+    def test_long_explanation_is_trimmed_not_rejected(self):
+        cn = load_module("collect_news")
+        long = "ישראכרט רוכשת את בנק וואן זירו. " * 20
+        t = cn.fit_len(long, 420)
+        self.assertLessEqual(len(t), 420)
+        self.assertTrue(t.endswith("."))
+        it = {"title": "Isracard buying One Zero Bank", "ctx": {}}
+        o2 = cn.salvage_explained({"what": long, "why": "משפט קצר על ההשלכות לענף הבנקאות בישראל.", "tickers": []}, it)
+        self.assertIsNotNone(o2)
+        self.assertLessEqual(len(o2["what"]), 420)
+
+    def test_json_with_raw_newline_in_string(self):
+        a = load_module("auto_brief")
+        self.assertEqual(a._parse_json('{"a": "שורה\nשנייה"}'), {"a": "שורה\nשנייה"})

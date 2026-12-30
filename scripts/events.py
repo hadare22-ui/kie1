@@ -155,10 +155,13 @@ def call(prompt, model, budget, log, max_tokens=3000):
         try:
             p = prompt if not attempt else prompt + "\n\nהחזר אובייקט JSON תקין בלבד, בלי שום טקסט לפניו או אחריו."
             res = ask({"model": model, "max_tokens": max_tokens * (1 + attempt), "messages": [{"role": "user", "content": p}]}, key)
-            return parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+            txt = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+            return parse_json(txt)
         except ValueError as e:
             if attempt or "JSON" not in str(e):
-                log.setdefault("errors", []).append(f"מודל: {str(e)[:160]}")
+                # 30.12: אבחון — סיבת העצירה וסוף התשובה (נקטעה? טקסט אחרי ה-JSON?)
+                tail = (" · " + str(res.get("stop_reason", "")) + " · …" + txt[-80:].replace("\n", " ")) if "txt" in locals() else ""
+                log.setdefault("errors", []).append(f"מודל: {str(e)[:120]}{tail}")
                 return None
         except Exception as e:  # noqa: BLE001
             log.setdefault("errors", []).append(f"מודל: {str(e)[:160]}")
