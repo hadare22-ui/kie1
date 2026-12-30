@@ -1,49 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-30T23:06+02:00",
+  "generated": "2026-12-30T23:11+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 1457,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 1490,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15893,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2486,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: ברודקום במרכז עסקת השבבים של אורקל בסך 15.7 מיליארד דולר",
-   "main item duplicate: אס-קיי הייניקס מזמינה ציוד ייצור שבבים מ-ASML בשווי 6.5 מילי",
-   "main item duplicate: TrendForce צופה ירידה של עד 8% במחירי פלאש ועודף היצע ב-2027"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 287,
-  "items": 280,
+  "items_collected": 288,
+  "items": 281,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -64,7 +27,7 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 3,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 3,
@@ -76,63 +39,5 @@
   "main_items": 3,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "פינטק",
-   "d": "30.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD), שמציעה מסחר בקריפטו ובחוזים, עשויה להיות מושפעת מההגבלה על מוצרי נגזרים חדשים בתחום.",
-   "k": 2026123076,
-   "macro": "הרגולציה האמריקאית על מוצרי נגזרים ועל מסחר בקריפטו ממשיכה להתעצב בבתי המשפט ובגופים הרגולטוריים.",
-   "src": "Investing.com",
-   "sum": "שופטת אמריקאית חסמה את Kalshi ואת חוזי ה-perpetual על מניית Coinbase. מניית רובינהוד נסחרה ב-72.07 דולר (ירידה של 2.38%) בסגירה של 29.12.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "שופטת אמריקאית חוסמת את Kalshi וחוזי perpetual על מניית Coinbase",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/us-judge-blocks-kalshi-coinnbase-stock-perpetuals-5106441",
-   "auto": true
-  },
-  {
-   "cat": "רגולציה",
-   "d": "30.12.2026",
-   "eff": {
-    "META": "±"
-   },
-   "impact": "מטא (META) היא הצד המרכזי בהסכם הפשרה; ההשלכות הכספיות והרגולטוריות על החברה ייבחנו במשך הזמן.",
-   "k": 2026123077,
-   "macro": "רגולציה על רשתות חברתיות ובטיחות ילדים מתחזקת בארה״ב, וחברות הפלטפורמה נאלצות לשלם על תביעות קיבוציות.",
-   "src": "Yahoo Finance",
-   "sum": "סנאפ הצטרפה למטא בהסכם פשרה היסטורי בתביעות רשתות חברתיות בנושא בטיחות ילדים. מניית מטא נסחרה ב-722.07 דולר (ירידה של 0.97%) בסגירה של 29.12.",
-   "t": [
-    "META"
-   ],
-   "title": "סנאפ מצטרפת למטא בהסכם פשרה היסטורי בתביעות רשתות חברתיות בנושא בטיחות ילדים",
-   "tone": "warn",
-   "url": "https://www.axios.com/2026/12/30/snap-meta-social-media-settlement#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ביטחון",
-   "d": "30.12.2026",
-   "eff": {
-    "GOOG": "-"
-   },
-   "impact": "אלפבית (GOOG) היא החברה שנפגעה מהגניבה; ההשלכות העיקריות נוגעות לאבטחת המידע ולמוניטין המוצר.",
-   "k": 2026123078,
-   "macro": "אבטחת מודלי AI וקוד פנימי הופכת לנושא מרכזי, והחקירה הפדרלית מדגישה את הסיכון הביטחוני והעסקי.",
-   "src": "The Next Web",
-   "sum": "לפי דיווח ב-Financial Times, ה-FBI חוקר את גניבת הקוד של Gemini מגוגל. מניית אלפבית נסחרה ב-281.75 דולר (ירידה של 1.40%) בסגירה של 29.12.",
-   "t": [
-    "GOOG"
-   ],
-   "title": "ה-FBI חוקר גניבת קוד של Gemini של גוגל, לפי Financial Times",
-   "tone": "warn",
-   "url": "https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft",
-   "auto": true
-  }
- ]
+ "main": []
 }
