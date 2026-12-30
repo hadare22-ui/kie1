@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-30T22:51+02:00",
+  "generated": "2026-12-30T23:06+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3160,
+    "input_tokens": 1457,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3490,
+    "output_tokens": 1490,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1481,
+    "input_tokens": 15893,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1967,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15879,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2536,
+    "output_tokens": 2486,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,12 +37,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: ברודקום מלווה לאורקל כ-15.7 מיליארד דולר לרכישת שבבי OpenAI",
-   "main item duplicate: TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2",
-   "main item duplicate: ה-FBI חוקר גניבת קוד של Gemini של גוגל"
+   "main item duplicate: ברודקום במרכז עסקת השבבים של אורקל בסך 15.7 מיליארד דולר",
+   "main item duplicate: אס-קיי הייניקס מזמינה ציוד ייצור שבבים מ-ASML בשווי 6.5 מילי",
+   "main item duplicate: TrendForce צופה ירידה של עד 8% במחירי פלאש ועודף היצע ב-2027"
   ],
-  "rejected": 1,
-  "items_collected": 288,
+  "rejected": 0,
+  "items_collected": 287,
   "items": 280,
   "model_turn": true,
   "il_items": {
@@ -80,58 +64,55 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 11,
+   "checked": 3,
    "dead": 0,
    "replaced": 0,
    "dropped": 3,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
+  "main_items": 3,
   "pruned": []
  },
  "main": [
   {
-   "cat": "שבבים",
+   "cat": "פינטק",
    "d": "30.12.2026",
    "eff": {
-    "AVGO": "+",
-    "ORCL": "±"
+    "HOOD": "-"
    },
-   "impact": "ברודקום (AVGO) נהנית מביקוש לשבבים מותאמים, ואורקל (ORCL) נסחרה ב-115.26 דולר לאחר ירידה של 2.08%.",
-   "k": 2026123073,
-   "macro": "הדרישה לחומרה ייעודית לבינה מלאכותית מתרחבת מעבר למעבדי הדור הקודם, ומשנה את מבנה התחרות בשוק השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על מהלכי אורקל לתמיכה בבניית חומרה עבור OpenAI מעלים את תשומת הלב למניות שבבי AI מותאמים. מניית ברודקום, שעומדת במרכז העסקה, נסחרה ב-397.98 דולר לאחר ירידה של 1.52%.",
+   "impact": "רובינהוד (HOOD), שמציעה מסחר בקריפטו ובחוזים, עשויה להיות מושפעת מההגבלה על מוצרי נגזרים חדשים בתחום.",
+   "k": 2026123076,
+   "macro": "הרגולציה האמריקאית על מוצרי נגזרים ועל מסחר בקריפטו ממשיכה להתעצב בבתי המשפט ובגופים הרגולטוריים.",
+   "src": "Investing.com",
+   "sum": "שופטת אמריקאית חסמה את Kalshi ואת חוזי ה-perpetual על מניית Coinbase. מניית רובינהוד נסחרה ב-72.07 דולר (ירידה של 2.38%) בסגירה של 29.12.",
    "t": [
-    "AVGO",
-    "ORCL"
+    "HOOD"
    ],
-   "title": "שבבי AI מותאמים אישית: הזדמנויות לאורך שרשרת האספקה לאחר מהלכי אורקל",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/ai/articles/custom-ai-chip-stocks-watch-110906118.html?.tsrc=rss",
+   "title": "שופטת אמריקאית חוסמת את Kalshi וחוזי perpetual על מניית Coinbase",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/us-judge-blocks-kalshi-coinnbase-stock-perpetuals-5106441",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "רגולציה",
    "d": "30.12.2026",
    "eff": {
-    "MSFT": "±",
-    "ORCL": "±"
+    "META": "±"
    },
-   "impact": "מיקרוסופט (MSFT) ואורקל (ORCL) משדרות זו לזו את הפער בתפיסת השווי של השקעות ה-AI.",
-   "k": 2026123074,
-   "macro": "שוק ה-AI מתחלק בין מי שמשקיעים בתשתיות ומי שמוכרים שירותי ענן, והשוואת השווי משקפת שאלה על התשואה להשקעות אלה.",
+   "impact": "מטא (META) היא הצד המרכזי בהסכם הפשרה; ההשלכות הכספיות והרגולטוריות על החברה ייבחנו במשך הזמן.",
+   "k": 2026123077,
+   "macro": "רגולציה על רשתות חברתיות ובטיחות ילדים מתחזקת בארה״ב, וחברות הפלטפורמה נאלצות לשלם על תביעות קיבוציות.",
    "src": "Yahoo Finance",
-   "sum": "סקירה השוואתית בין אורקל למיקרוסופט בוחנת את שווי ההשקעות בבינה מלאכותית ואת תיקי ההשקעה של שתי החברות. מניית מיקרוסופט נסחרה ב-461.84 דולר לאחר ירידה של 0.41%, ומניית אורקל ב-115.26 דולר לאחר ירידה של 2.08%.",
+   "sum": "סנאפ הצטרפה למטא בהסכם פשרה היסטורי בתביעות רשתות חברתיות בנושא בטיחות ילדים. מניית מטא נסחרה ב-722.07 דולר (ירידה של 0.97%) בסגירה של 29.12.",
    "t": [
-    "MSFT",
-    "ORCL"
+    "META"
    ],
-   "title": "אורקל מול מיקרוסופט: השוואת שווי ההשקעות בבינה מלאכותית",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/oracle-vs-microsoft-comparing-ai-131927252.html?.tsrc=rss",
+   "title": "סנאפ מצטרפת למטא בהסכם פשרה היסטורי בתביעות רשתות חברתיות בנושא בטיחות ילדים",
+   "tone": "warn",
+   "url": "https://www.axios.com/2026/12/30/snap-meta-social-media-settlement#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI?.tsrc=rss",
    "auto": true
   },
   {
@@ -140,17 +121,17 @@
    "eff": {
     "GOOG": "-"
    },
-   "impact": "אלפבית (GOOG) נפגעת מהאירוע, בעוד שמניות סייבר נהנות מההתעניינות המוגברת באבטחה.",
-   "k": 2026123075,
-   "macro": "הדגש על אבטחת מערכות AI הופך לנושא מרכזי לחברות טכנולוגיה ולמשקיעים כאחד.",
-   "src": "Yahoo Finance",
-   "sum": "מניית BlackBerry זינקה 12% בעקבות גניבת הקוד של Gemini, וגוגל קראה ל״הגנה קולקטיבית״. מניית אלפבית ירדה ב-1.40% ל-281.75 דולר ביום המסחר האחרון.",
+   "impact": "אלפבית (GOOG) היא החברה שנפגעה מהגניבה; ההשלכות העיקריות נוגעות לאבטחת המידע ולמוניטין המוצר.",
+   "k": 2026123078,
+   "macro": "אבטחת מודלי AI וקוד פנימי הופכת לנושא מרכזי, והחקירה הפדרלית מדגישה את הסיכון הביטחוני והעסקי.",
+   "src": "The Next Web",
+   "sum": "לפי דיווח ב-Financial Times, ה-FBI חוקר את גניבת הקוד של Gemini מגוגל. מניית אלפבית נסחרה ב-281.75 דולר (ירידה של 1.40%) בסגירה של 29.12.",
    "t": [
     "GOOG"
    ],
-   "title": "BlackBerry זינקה 12% כשגניבת הקוד של Gemini הגבירה את מניות הסייבר",
+   "title": "ה-FBI חוקר גניבת קוד של Gemini של גוגל, לפי Financial Times",
    "tone": "warn",
-   "url": "https://www.tikr.com/blog/blackberry-soars-12-as-googles-gemini-code-theft-lifts-cyber-stocks-google-urges-collective-defense?ref=yahoofinance&tlnk=yf-261230-w8946m4q&.tsrc=rss",
+   "url": "https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft",
    "auto": true
   }
  ]

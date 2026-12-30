@@ -1,0 +1,19 @@
+{
+ "cat": "פינטק",
+ "d": "30.12.2026",
+ "eff": {
+  "HOOD": "-"
+ },
+ "impact": "רובינהוד (HOOD), שמציעה מסחר בקריפטו ובחוזים, עשויה להיות מושפעת מההגבלה על מוצרי נגזרים חדשים בתחום.",
+ "k": 2026123076,
+ "macro": "הרגולציה האמריקאית על מוצרי נגזרים ועל מסחר בקריפטו ממשיכה להתעצב בבתי המשפט ובגופים הרגולטוריים.",
+ "src": "Investing.com",
+ "sum": "שופטת אמריקאית חסמה את Kalshi ואת חוזי ה-perpetual על מניית Coinbase. מניית רובינהוד נסחרה ב-72.07 דולר (ירידה של 2.38%) בסגירה של 29.12.",
+ "t": [
+  "HOOD"
+ ],
+ "title": "שופטת אמריקאית חוסמת את Kalshi וחוזי perpetual על מניית Coinbase",
+ "tone": "warn",
+ "url": "https://www.investing.com/news/stock-market-news/us-judge-blocks-kalshi-coinnbase-stock-perpetuals-5106441",
+ "auto": true
+}
