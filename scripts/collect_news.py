@@ -629,7 +629,7 @@ def check_explained(o, it, port, now=None):
     if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
         errs.append("לא בעברית")
     if not (10 <= len(what) <= 420) or not (15 <= len(why) <= 480):
-        errs.append("אורך לא תקין")
+        errs.append(f"אורך לא תקין (מה קרה {len(what)} תווים, למה זה חשוב {len(why)})")  # 30.12: האורכים — לאבחון ולמשוב למודל
     bad = unknown_numbers(" ".join([title_he, what, why]), src)
     if bad:
         errs.append(f"מספרים שלא במקור: {bad[:4]}")
@@ -689,14 +689,18 @@ def verify_titles(pairs, model, key, ask, parse_json, log, fixes=None):
               "לכל טעות כתוב ב-problem מה בדיוק שגוי, וב-title_he_fixed כותרת עברית מתוקנת ונאמנה למקור (עם כל המספרים שבכותרת המקור).\n"
               "החזר JSON בלבד: רשימה של {\"i\", \"problem\", \"title_he_fixed\"} רק לידיעות עם טעות (רשימה ריקה אם הכול תקין).\n\n"
               + json.dumps([{"i": k, "title": it["title"], "title_he": it.get("title_he"), "what": it.get("what"), **({"kind": "opinion"} if it.get("kind") == "opinion" else {})} for k, it in pairs], ensure_ascii=False))
-    try:
-        res = ask({"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]}, key)
-        out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
-        if isinstance(out, dict):
-            out = next((v for v in out.values() if isinstance(v, list)), [])
-    except Exception as e:  # noqa: BLE001
-        log["errors"].append(f"בדיקת תרגום: {str(e)[:200]}")
-        return None  # הבדיקה לא הושלמה — ההסברים לא עולים (נשארים ממתינים לריצה הבאה)
+    out = None
+    for mt in (1500, 3000):  # 30.12: "no valid JSON" — ניסיון חוזר אחד עם יותר מקום (תשובה שנקטעה)
+        try:
+            res = ask({"model": model, "max_tokens": mt, "messages": [{"role": "user", "content": prompt}]}, key)
+            out = parse_json("".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text"))
+            if isinstance(out, dict):
+                out = next((v for v in out.values() if isinstance(v, list)), [])
+            break
+        except Exception as e:  # noqa: BLE001
+            if mt == 3000 or "JSON" not in str(e):
+                log["errors"].append(f"בדיקת תרגום: {str(e)[:200]}")
+                return None  # הבדיקה לא הושלמה — ההסברים לא עולים (נשארים ממתינים לריצה הבאה)
     ids = {k for k, _ in pairs}
     bad = {}
     for o in out if isinstance(out, list) else []:
