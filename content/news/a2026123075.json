@@ -1,0 +1,19 @@
+{
+ "cat": "ביטחון",
+ "d": "30.12.2026",
+ "eff": {
+  "GOOG": "-"
+ },
+ "impact": "אלפבית (GOOG) נפגעת מהאירוע, בעוד שמניות סייבר נהנות מההתעניינות המוגברת באבטחה.",
+ "k": 2026123075,
+ "macro": "הדגש על אבטחת מערכות AI הופך לנושא מרכזי לחברות טכנולוגיה ולמשקיעים כאחד.",
+ "src": "Yahoo Finance",
+ "sum": "מניית BlackBerry זינקה 12% בעקבות גניבת הקוד של Gemini, וגוגל קראה ל״הגנה קולקטיבית״. מניית אלפבית ירדה ב-1.40% ל-281.75 דולר ביום המסחר האחרון.",
+ "t": [
+  "GOOG"
+ ],
+ "title": "BlackBerry זינקה 12% כשגניבת הקוד של Gemini הגבירה את מניות הסייבר",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/blackberry-soars-12-as-googles-gemini-code-theft-lifts-cyber-stocks-google-urges-collective-defense?ref=yahoofinance&tlnk=yf-261230-w8946m4q&.tsrc=rss",
+ "auto": true
+}
