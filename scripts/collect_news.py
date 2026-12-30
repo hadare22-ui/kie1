@@ -666,7 +666,7 @@ def check_explained(o, it, port, now=None):
         errs.append("עיקרי בלי מניה מהתיק")
     lost = [] if it.get("he") else lost_title_numbers(it["title"], title_he)
     if lost:
-        errs.append(f"מספר מהכותרת חסר בתרגום (צריך בספרות): {lost[:3]}")
+        errs.append(f"מספר מהכותרת חסר בתרגום (צריך בספרות): {lost[:3]} — '{title_he[:90]}'")  # 30.12: הכותרת שנפסלה — לאבחון
     title_ok = bool(re.search(r"[\u0590-\u05FF]", title_he)) and not unknown_numbers(title_he, src) and len(title_he) <= 220 \
         and not (any(f in title_he.lower() for f in FORBIDDEN) and "?" not in title_he) and not lost
     cat = None
