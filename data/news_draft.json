@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-30T08:46+02:00",
+  "generated": "2026-12-30T15:29+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2492,
+    "input_tokens": 3069,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3555,
+    "output_tokens": 3945,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 14910,
+    "input_tokens": 2874,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2388,
+    "output_tokens": 3816,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 15108,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3113,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -39,7 +55,7 @@
   "errors": [],
   "rejected": 0,
   "items_collected": 257,
-  "items": 251,
+  "items": 252,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -60,122 +76,40 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 11,
+   "checked": 16,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
    "hidden": 0,
    "blocked": [
-    "prnewswire.com"
+    "investing.com"
    ]
   },
-  "main_items": 6,
+  "main_items": 4,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "שבבים",
-   "d": "30.12.2026",
-   "eff": {
-    "ORCL": "±",
-    "AVGO": "±"
-   },
-   "impact": "אורקל (ORCL) — המימון הגבוה מעלה שאלות על מינוף החברה. ברודקום (AVGO) — קשורה לפיתוח השבבים עבור OpenAI.",
-   "k": 2026123055,
-   "macro": "הדיווחים על מימון ענק לתשתיות בינה מלאכותית ממשיכים להגדיר את השאלה כמה מההשקעה בתחום מבוססת על מינוף.",
-   "src": "Yahoo Finance",
-   "sum": "לפי דיווח ב-The Information, אורקל מבקשת לגייס הלוואה של עד 16 מיליארד דולר כדי לרכוש שבבים שפיתחה OpenAI. המניה נסחרה לפני הפתיחה בירידה של 2.08% ל-115.26 דולר.",
-   "t": [
-    "ORCL",
-    "AVGO"
-   ],
-   "title": "אורקל מבקשת ללוות עד 16 מיליארד דולר לרכישת שבבים מ-OpenAI",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/oracle-seeks-borrow-16-bln-033612825.html?.tsrc=rss",
-   "auto": true
-  },
   {
    "cat": "זיכרון",
    "d": "30.12.2026",
    "eff": {
     "MU": "-",
-    "SKHY": "-",
-    "SNDK": "-"
+    "SNDK": "±",
+    "SKHY": "±"
    },
-   "impact": "מיקרון (MU) — הירידה במחירי הזיכרון ובשוליים עלולה להשפיע על הרווחיות. סמסונג ו-SK hynix (SKHY) — חשופות לאותה מגמה בשוק הזיכרון.",
-   "k": 2026123056,
-   "macro": "שוק הזיכרון מסתמן כשוק שבו מחזור המחירים עלול להתהפך לאחר תקופת עליות חדה.",
+   "impact": "מיקרון (MU) נפגעת ישירות; בהקשר הזיכרון גם סנדיסק (SNDK) וSK Hynix (SKHY) נמצאות תחת לחץ דומה.",
+   "k": 2026123061,
+   "macro": "שוק הזיכרון מתמודד עם מחזוריות מחירים ועם שאלה האם הביקוש המואץ לשבבי AI ימשיך לתמוך ברווחיות לאורך זמן.",
    "src": "Yahoo Finance",
-   "sum": "מניית מיקרון נסחרה לפני הפתיחה בירידה של 4.54% ל-712.35 דולר, ואנליסטים הפחיתו את השווי ההוגן שלה תוך שקילת ביקוש ה-AI וסיכוני השולים. במקביל, גלובס מדווח כי מחירי שבבי האחסון צפויים לרדת.",
+   "sum": "אנליסטים הפחיתו את שווי ההוגן של מיקרון בעקבות שאלות סביב היקף הביקוש לשבבי AI וסיכוני שולי הרווח. המניה ירדה ב-4.54% ביום המסחר האחרון ונסחרת סביב 712.35 דולר.",
    "t": [
     "MU",
-    "SKHY",
-    "SNDK"
+    "SNDK",
+    "SKHY"
    ],
-   "title": "מיקרון טכנולוגי (MU) ממשיכה לרדת: מה קורה",
-   "tone": "neg",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-technology-mu-keeps-declining-023837921.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "30.12.2026",
-   "eff": {
-    "NVDA": "±",
-    "CRWV": "±",
-    "NBIS": "±"
-   },
-   "impact": "אנבידיה (NVDA) — שינוי במודל המכירה עשוי להשפיע על שולי הרווח. קורוויב (CRWV) ונביוס (NBIS) — מרוויחות מהשכרה, אך חשופות לשינוי בביקוש.",
-   "k": 2026123057,
-   "macro": "מגבלות הייצוא האמריקאיות ממשיכות לעצב את מבנה השוק הגלובלי של שבבי ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "לפי הערכה של בראד גרסטנר, אנבידיה תמכור שבבים רק לשותפים אמריקאיים מהימנים במיוחד, וגורמים אחרים יצטרכו לשכור מחשוב. המניה נסחרה לפני הפתיחה בירידה של 1.23% ל-140.11 דולר.",
-   "t": [
-    "NVDA",
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "אנבידיה תמכור רק ל״שותפים אמריקאיים מהימנים במיוחד״",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/nvidia-will-sell-only-to-highly-trusted-american-partners-per-brad-gerstner-everyone-else-rents-so-what-happens-to-margins?ref=yahoofinance&tlnk=yf-261229-7p9hwxgg&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "30.12.2026",
-   "eff": {
-    "HOOD": "-"
-   },
-   "impact": "רובינהוד (HOOD) — חשופה לשוק הקריפטו דרך פעילות המסחר בנכסים דיגיטליים.",
-   "k": 2026123058,
-   "macro": "הירידה החדה בשוק הקריפטו ממשיכה להעיב על פעילות הפלטפורמות הפיננסיות החשופות לנכסים דיגיטליים.",
-   "src": "CNBC",
-   "sum": "בנק ההשקעות BTIG הורידה את יעד מחיר המניה של Coinbase ב-29%, בציון חששות אבטחה ומחירי קריפטו חלשים. ביטקוין ירד בכ-45% לפי דיווחים שפורסמו.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "BTIG הורידה את יעד מחיר המניה של Coinbase ב-29%",
-   "tone": "neg",
-   "url": "https://www.cnbc.com/2026/12/29/btig-slashes-coinbase-share-price-target-29percent-citing-security-concerns-.html",
-   "auto": true
-  },
-  {
-   "cat": "חלל",
-   "d": "30.12.2026",
-   "eff": {
-    "DXYZ": "+"
-   },
-   "impact": "Destiny Tech100 (DXYZ) — מחזיקה בחשיפה עקיפה ל-SpaceX, והתפתחות זו רלוונטית לשוויה.",
-   "k": 2026123059,
-   "macro": "הרחבת פעילות החלל לכיוון מערכות לוויינים בקנה מידה גדול ממשיכה למשוך תשומת לב רגולטורית ומשקיעית.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח Investing.com, מניות SpaceX עלו לאחר שהחברה הגישה הצעה ל-FCC לרשת Lunarlink בת 605 לוויינים. מניית DXYZ נסחרה לפני הפתיחה בירידה של 0.20% ל-24.76 דולר.",
-   "t": [
-    "DXYZ"
-   ],
-   "title": "מניות SpaceX עולות לאחר הגשת הצעה ל-FCC לרשת לוויינים בת 605 לוויינים",
-   "tone": "pos",
-   "url": "https://www.investing.com/news/stock-market-news/spacex-shares-climb-after-filing-fcc-bid-for-605satellite-lunarlink-network-5106353",
+   "title": "מניית מיקרון (MU) מקבלת הפחתה בשווי ההוגן כשאנליסטים שוקלים ביקוש לבינה מלאכותית וסיכוני רווחיות",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-mu-stock-sees-fair-030826183.html?.tsrc=rss",
    "auto": true
   },
   {
@@ -183,20 +117,66 @@
    "d": "30.12.2026",
    "eff": {
     "AVGO": "+",
-    "NVDA": "-"
+    "ORCL": "±",
+    "NVDA": "±"
    },
-   "impact": "ברודקום (AVGO) — ההימור של בורי מציב אותה כמנצחת פוטנציאלית מחולשה יחסית של אנבידיה.",
-   "k": 2026123060,
-   "macro": "המשקיעים ממשיכים לחפש מנצחים ביחס בתוך שרשרת האספקה של שבבי ה-AI.",
+   "impact": "ברודקום (AVGO) נהנית מתפקיד מימוני ומעורבות עמוקה בשרשרת שבבי ה-AI; אורקל (ORCL) מושפעת מהמבנה הפיננסי של העסקה ומהתלות ב-OpenAI.",
+   "k": 2026123062,
+   "macro": "מבנה מימון חדש בין ספקי שבבים לענקיות ענן ממחיש את עלות בניית תשתיות ה-AI ואת השאלה כיצד היא תתממן.",
    "src": "Yahoo Finance",
-   "sum": "מייקל בורי, שמוכר בהימורי השורט שלו, הגדיל את חשיפתו לברודקום, לפי דיווח Yahoo Finance. ברודקום נסחרה לפני הפתיחה בירידה של 1.52% ל-397.98 דולר.",
+   "sum": "לפי דיווחים, ברודקום היא שמממנת את עסקת שבבי ה-AI של אורקל בהיקף של עד 15.7 מיליארד דולר, ולא אנבידיה. אורקל נסחרת ב-115.26 דולר לאחר ירידה של 2.08%.",
    "t": [
     "AVGO",
+    "ORCL",
     "NVDA"
    ],
-   "title": "מייקל בורי: ההימור החדש על ברודקום עשוי להיות בזמן הנכון",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/opinion-renting-chips-is-actually-positive-for-the-nvidia-model-per-dan-ives-coreweave-holders-should-hope-hes-wrong?ref=yahoofinance&tlnk=yf-261229-9qj73grj&.tsrc=rss",
+   "title": "ברודקום, ולא אנבידיה, מממנת את עסקת שבבי ה-AI של אורקל בסך 15.7 מיליארד דולר: דיווח",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "מאקרו",
+   "d": "30.12.2026",
+   "eff": {
+    "TSM": "-",
+    "NVDA": "-",
+    "AMD": "±"
+   },
+   "impact": "טי-אס-אם-סי (TSM) ואנבידיה (NVDA) חשופות לסיכון גיאופוליטי ולשינויים ברגולציית הייצוא; AMD נחשפת לאותו מגזר.",
+   "k": 2026123063,
+   "macro": "מתיחות סביב מגבלות ייצוא שבבים בין וושינגטון לבייג׳ינג ומעמדה של טייוואן מעלות פרמיית סיכון לשרשרת האספקה הגלובלית.",
+   "src": "Yahoo Finance",
+   "sum": "טראמפ הצהיר כי כמעט כל השבבים מיווצרים בסין, כשהוא מתכוון לטייוואן, וזאת בעקבות מגבלות ייצוא אמריקאיות חדשות. TSM ו-NVDA ירדו בימי המסחר האחרונים (-1.56% ו--1.23% בהתאמה).",
+   "t": [
+    "TSM",
+    "NVDA",
+    "AMD"
+   ],
+   "title": "טראמפ: \"כמעט כל השבבים מיוצרים בסין (טייוואן!)\" — תרחיש הירידה לטי-אס-אם-סי ולאנבידיה",
+   "tone": "neg",
+   "url": "https://www.tikr.com/blog/trump-almost-all-chips-are-made-in-china-taiwan-heres-the-downside-scenario-for-tsmc-and-nvidia?ref=yahoofinance&tlnk=yf-261229-ffpm33m9&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "פינטק",
+   "d": "30.12.2026",
+   "eff": {
+    "HOOD": "-",
+    "SOFI": "±"
+   },
+   "impact": "רובינהוד (HOOD) חשופה להשלכות על פעילות המסחר בקריפטו; סופי (SOFI) מושפעת ממגמת הסיכון בפלטפורמות פיננסיות חדשות.",
+   "k": 2026123064,
+   "macro": "ביקורת רגולטורית ושיפוטית על מוצרי קריפטו ממשיכה לעצב את תנאי השוק בתחום הפינטק.",
+   "src": "CNBC",
+   "sum": "פסיקה שיפוטית מכריעה פגעה באחת מעסקאות הקריפטו הפופולריות ביותר. רובינהוד (HOOD) נסחרת ב-72.07 דולר לאחר ירידה של 2.38%.",
+   "t": [
+    "HOOD",
+    "SOFI"
+   ],
+   "title": "פסיקת בית משפט מכריעה מפילה אחת מעסקאות הקריפטו הכי לוהטות",
+   "tone": "neg",
+   "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
    "auto": true
   }
  ]
