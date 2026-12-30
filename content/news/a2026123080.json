@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "30.12.2026",
+ "eff": {
+  "MU": "-",
+  "SNDK": "-",
+  "SKHY": "-"
+ },
+ "impact": "מיקרון (MU), סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) חשופות ישירות לירידת מחירי הזיכרון.",
+ "k": 2026123080,
+ "macro": "לאחר תקופת עלייה חדה במחירי הזיכרון, השוק מתחיל לתמחר סיכון לעודף היצע ולירידת רווחיות.",
+ "src": "Yahoo Finance",
+ "sum": "TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2027. מניית מיקרון (MU) ירדה ב-4.54% ל-712.35 דולר, ומניית סנדיסק (SNDK) ירדה ב-1.35% ל-86.52 דולר.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "הערכת סיכון לפי מניות הזיכרון: מיקרון, סנדיסק ואס-קיי הייניקס תחת לחץ",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-ai-will-create-companies-bigger-than-apple-bigger-than-nvidia-todays-giants-arent-guaranteed-to-stay-on-top?ref=yahoofinance&tlnk=yf-261230-xw64hxpr&.tsrc=rss",
+ "auto": true
+}
