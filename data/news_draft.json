@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-30T23:42+02:00",
+  "generated": "2026-12-30T23:46+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 2770,
+    "input_tokens": 1727,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4004,
+    "output_tokens": 2123,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 1116,
+    "input_tokens": 15915,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 1176,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 16167,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2697,
+    "output_tokens": 2592,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,14 +37,14 @@
    }
   ],
   "errors": [
-   "main item duplicate: אורקל לווה לכאורה עד 15.7 מיליארד דולר מברודקום לרכישת שבבי ",
-   "main item duplicate: ברודקום עשויה להלוות לאורקל 15.7 מיליארד דולר עבור שבבי Open",
+   "main item duplicate: אורקל לוותה לכאורה עד 15.7 מיליארד דולר מברודקום כדי לרכוש ש",
+   "main item duplicate: אס-קיי הייניקס הזמינה ציוד ייצור שבבים מ-ASML בשווי 6.5 מילי",
    "main item duplicate: TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2",
-   "main item duplicate: אס-קיי הייניקס הזמינה ציוד ייצור שבבים מ-ASML בשווי 6.5 מילי"
+   "main item duplicate: ברודקום עשויה להלוות לאורקל 15.7 מיליארד דולר עבור המתחרה של"
   ],
-  "rejected": 2,
-  "items_collected": 295,
-  "items": 288,
+  "rejected": 0,
+  "items_collected": 288,
+  "items": 281,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -98,42 +82,52 @@
    "cat": "AI",
    "d": "30.12.2026",
    "eff": {
-    "ANT": "-",
-    "AMZN": "±",
-    "GOOG": "±"
+    "NVDA": "-",
+    "AMD": "-",
+    "GOOG": "+",
+    "MSFT": "+",
+    "AMZN": "+",
+    "ORCL": "±",
+    "ANT": "±"
    },
-   "impact": "Anthropic חשופה לסיכון מוניטין ומשפטי; אמזון וגוגל, כמשקיעות וספקיות ענן, עשויות להיות מושפעות בעקיפין.",
+   "impact": "אנבידיה ו-AMD עשויות לחוש בלחץ תחרותי, ואלפבית, מיקרוסופט, אמזון ואורקל נהנות מיכולת להתאים את החומרה לצרכים שלהן.",
    "k": 2026123084,
-   "macro": "שאלות של קניין רוחני ושימוש בנתוני אימון הופכות למרכזיות בתחרות על מודלי AI.",
-   "src": "Investing.com",
-   "sum": "לפי דיווח של הניו יורק טיימס, SpaceX השתמשה בחשאי בבינה המלאכותית של Anthropic לצורך אימון Grok. מניית Anthropic — חברה הנסחרת בבורסה לפי התיק — נסחרת ב-153.37 דולר (עלייה של 2.02%).",
+   "macro": "הפיתוח העצמאי של שבבים מצביע על שינוי מבני בשרשרת ערך ה-AI, שבו הרווחיות עשויה לעבור בין השחקנים.",
+   "src": "Yahoo Finance",
+   "sum": "הדיון בשוק מתמקד בכך שחברות ענק מפתחות שבבי AI מותאמים אישית במקום להסתמך כולו על שבבים גנריים. המגמה מוצגת כמשנה את מאזן הכוחות בין שחקני השבבים לבין חברות הענן.",
    "t": [
-    "ANT",
+    "NVDA",
+    "AMD",
+    "GOOG",
+    "MSFT",
     "AMZN",
-    "GOOG"
+    "ORCL",
+    "ANT"
    ],
-   "title": "SpaceX השתמשה בחשאי בבינה המלאכותית של Anthropic כדי לאמן את Grok",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports-5107637",
+   "title": "מירוץ ה-AI הופך למירוץ שבבים מותאמים אישית",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/video/the-ai-race-is-becoming-a-custom-chip-race-211552261.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "ענן",
+   "cat": "קמעונאות",
    "d": "30.12.2026",
    "eff": {
-    "NBIS": "±"
+    "AMZN": "±",
+    "WMT": "±"
    },
-   "impact": "נביוס נהנית מהיקף מימון מוקדם חזק, אך נותרת חשופה לסיכון ביצוע בבניית התשתיות.",
+   "impact": "אמזון היא המושפעת הישירה, והשאלה היא מידת הפגיעה בשולי הרווח של פעילות הקמעונאות.",
    "k": 2026123085,
-   "macro": "מודל מימון מקדמה מאפשר לחברות ענן להקטין את התלות במימון חיצוני בתקופת השקעות גבוהה.",
-   "src": "Yahoo Finance",
-   "sum": "התשלומים מראש שמקבלת נביוס (NBIS) עברו 100% מההוצאות ההוניות שלה, לפי ניתוח שפורסם. מניית נביוס נסחרת ב-88.2 דולר (ירידה של 3.19%).",
+   "macro": "מלחמת המחירים בקמעונאות האינטרנטית ממשיכה להשפיע על ציפיות הרווחיות של ענקיות המסחר.",
+   "src": "Investing.com",
+   "sum": "ניסיון ההנחות של אמזון בינואר מעמיד במוקד את עלות ההתאמה למחירים נמוכים יותר.",
    "t": [
-    "NBIS"
+    "AMZN",
+    "WMT"
    ],
-   "title": "התשלומים מראש של נביוס עברו 100% מההוצאות ההונית",
+   "title": "הניסיון של אמזון בינואר מעמיד במוקד את עלות ההתאמה להנחות",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/nbis-prepayments-cross-100-capex-112500852.html?.tsrc=rss",
+   "url": "https://www.investing.com/analysis/amazons-january-trial-puts-the-cost-of-matching-a-discount-in-focus-200694428",
    "auto": true
   }
  ]
