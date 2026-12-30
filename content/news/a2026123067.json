@@ -1,0 +1,21 @@
+{
+ "cat": "תוכנה",
+ "d": "30.12.2026",
+ "eff": {
+  "NOW": "-",
+  "MSFT": "±"
+ },
+ "impact": "ServiceNow (NOW) נמצאת בקטגוריה שנפגעת מאותה מגמה, ומיקרוסופט (MSFT) נשענת על מודל ענן ותוכנה ארגונית שמשפיע על הדיון.",
+ "k": 2026123067,
+ "macro": "השאלה אם תוכנה מסורתית תשרוד את מעבר הסוכנים החכמים מתעוררת בשוק ומשפיעה על הערכות שווי.",
+ "src": "Yahoo Finance",
+ "sum": "Salesforce ירדה ב-21% בחודש האחרון, ודיווחים מדברים על סאספוקליפס סמוי שפוגע במניות תוכנה ארגונית. מניית ServiceNow (NOW) עלתה ב-0.79% ביום המסחר האחרון ל-80.25 דולר.",
+ "t": [
+  "NOW",
+  "MSFT"
+ ],
+ "title": "סיילספורס וServiceNow נמצאות תחת לחץ: הירידות בתוכנה נמשכות",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/salesforce-is-down-21-in-a-month-what-will-it-take-to-get-crm-stock-back-to-195?ref=yahoofinance&tlnk=yf-261230-pcp8j893&.tsrc=rss",
+ "auto": true
+}

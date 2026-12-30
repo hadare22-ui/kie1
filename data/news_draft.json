@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-30T15:29+02:00",
+  "generated": "2026-12-30T16:55+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3069,
+    "input_tokens": 2733,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3945,
+    "output_tokens": 3732,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2874,
+    "input_tokens": 2841,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3816,
+    "output_tokens": 3644,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,62 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 15108,
+    "input_tokens": 3030,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3113,
+    "output_tokens": 4067,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 784,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 552,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 601,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 195,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 15331,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2462,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,10 +100,12 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: מיקרון ממשיכה לרדת: הפחתה בשווי ההוגן והחשש מרווחיות"
+  ],
   "rejected": 0,
-  "items_collected": 257,
-  "items": 252,
+  "items_collected": 261,
+  "items": 256,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -65,7 +115,7 @@
    "FIBI": 0,
    "HARL": 0,
    "PHOE": 0,
-   "CLIS": 0,
+   "CLIS": 1,
    "MGDL": 0,
    "TASE": 1,
    "ESLT": 3,
@@ -76,107 +126,129 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 16,
-   "dead": 0,
+   "checked": 40,
+   "dead": 1,
    "replaced": 0,
-   "dropped": 2,
+   "dropped": 3,
    "hidden": 0,
    "blocked": [
+    "axios.com",
     "investing.com"
    ]
   },
-  "main_items": 4,
+  "main_items": 5,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "זיכרון",
-   "d": "30.12.2026",
-   "eff": {
-    "MU": "-",
-    "SNDK": "±",
-    "SKHY": "±"
-   },
-   "impact": "מיקרון (MU) נפגעת ישירות; בהקשר הזיכרון גם סנדיסק (SNDK) וSK Hynix (SKHY) נמצאות תחת לחץ דומה.",
-   "k": 2026123061,
-   "macro": "שוק הזיכרון מתמודד עם מחזוריות מחירים ועם שאלה האם הביקוש המואץ לשבבי AI ימשיך לתמוך ברווחיות לאורך זמן.",
-   "src": "Yahoo Finance",
-   "sum": "אנליסטים הפחיתו את שווי ההוגן של מיקרון בעקבות שאלות סביב היקף הביקוש לשבבי AI וסיכוני שולי הרווח. המניה ירדה ב-4.54% ביום המסחר האחרון ונסחרת סביב 712.35 דולר.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "מניית מיקרון (MU) מקבלת הפחתה בשווי ההוגן כשאנליסטים שוקלים ביקוש לבינה מלאכותית וסיכוני רווחיות",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-mu-stock-sees-fair-030826183.html?.tsrc=rss",
-   "auto": true
-  },
   {
    "cat": "שבבים",
    "d": "30.12.2026",
    "eff": {
     "AVGO": "+",
     "ORCL": "±",
-    "NVDA": "±"
+    "MRVL": "+"
    },
-   "impact": "ברודקום (AVGO) נהנית מתפקיד מימוני ומעורבות עמוקה בשרשרת שבבי ה-AI; אורקל (ORCL) מושפעת מהמבנה הפיננסי של העסקה ומהתלות ב-OpenAI.",
-   "k": 2026123062,
-   "macro": "מבנה מימון חדש בין ספקי שבבים לענקיות ענן ממחיש את עלות בניית תשתיות ה-AI ואת השאלה כיצד היא תתממן.",
+   "impact": "ברודקום (AVGO) ואורקל (ORCL) עומדות במרכז העסקה, ומרוול (MRVL) נחשבת לשחקנית נוספת בתחום השבבים המותאמים.",
+   "k": 2026123065,
+   "macro": "הגידול בהשקעות בתשתיות בינה מלאכותית וביצירת שיתופי פעולה בין ענקיות הענן והשבבים ממשיך להתפתח.",
    "src": "Yahoo Finance",
-   "sum": "לפי דיווחים, ברודקום היא שמממנת את עסקת שבבי ה-AI של אורקל בהיקף של עד 15.7 מיליארד דולר, ולא אנבידיה. אורקל נסחרת ב-115.26 דולר לאחר ירידה של 2.08%.",
+   "sum": "על פי דיווחים, ברודקום תממן לאורקל עד 15.7 מיליארד דולר לרכישת שבבי בינה מלאכותית עבור OpenAI. מניית אורקל ירדה ב-2.08% ביום המסחר האחרון ל-115.26 דולר.",
    "t": [
     "AVGO",
     "ORCL",
-    "NVDA"
+    "MRVL"
    ],
-   "title": "ברודקום, ולא אנבידיה, מממנת את עסקת שבבי ה-AI של אורקל בסך 15.7 מיליארד דולר: דיווח",
+   "title": "ברודקום מלווה לאורקל כ-15.7 מיליארד דולר לרכישת שבבי OpenAI",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html?.tsrc=rss",
+   "url": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html?.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "מאקרו",
+   "cat": "זיכרון",
    "d": "30.12.2026",
    "eff": {
-    "TSM": "-",
-    "NVDA": "-",
-    "AMD": "±"
+    "SKHY": "+",
+    "MU": "±",
+    "SNDK": "±"
    },
-   "impact": "טי-אס-אם-סי (TSM) ואנבידיה (NVDA) חשופות לסיכון גיאופוליטי ולשינויים ברגולציית הייצוא; AMD נחשפת לאותו מגזר.",
-   "k": 2026123063,
-   "macro": "מתיחות סביב מגבלות ייצוא שבבים בין וושינגטון לבייג׳ינג ומעמדה של טייוואן מעלות פרמיית סיכון לשרשרת האספקה הגלובלית.",
+   "impact": "אס-קיי הייניקס (SKHY) היא המושפעת הישירה. מיקרון (MU) וסנדיסק (SNDK) רלוונטיות להשוואה בענף הזיכרון.",
+   "k": 2026123066,
+   "macro": "השקעות הון גבוהות בציוד ייצור מעידות על המשך מירוץ ההשקעות בתחום הזיכרון לבינה מלאכותית.",
+   "src": "Investing.com",
+   "sum": "אס-קיי הייניקס הזמינה ציוד לייצור שבבים מ-ASML בשווי 6.5 מיליארד יורו. מניית אס-קיי הייניקס (SKHY) ירדה ב-3.42% ביום המסחר האחרון ל-117.32 דולר.",
+   "t": [
+    "SKHY",
+    "MU",
+    "SNDK"
+   ],
+   "title": "אס-קיי הייניקס מזמינה ציוד ייצור מ-ASML בשווי 6.5 מיליארד יורו",
+   "tone": "pos",
+   "url": "https://www.investing.com/news/stock-market-news/why-is-sk-hynix-stock-climbing-today-93CH-5107408",
+   "auto": true
+  },
+  {
+   "cat": "תוכנה",
+   "d": "30.12.2026",
+   "eff": {
+    "NOW": "-",
+    "MSFT": "±"
+   },
+   "impact": "ServiceNow (NOW) נמצאת בקטגוריה שנפגעת מאותה מגמה, ומיקרוסופט (MSFT) נשענת על מודל ענן ותוכנה ארגונית שמשפיע על הדיון.",
+   "k": 2026123067,
+   "macro": "השאלה אם תוכנה מסורתית תשרוד את מעבר הסוכנים החכמים מתעוררת בשוק ומשפיעה על הערכות שווי.",
    "src": "Yahoo Finance",
-   "sum": "טראמפ הצהיר כי כמעט כל השבבים מיווצרים בסין, כשהוא מתכוון לטייוואן, וזאת בעקבות מגבלות ייצוא אמריקאיות חדשות. TSM ו-NVDA ירדו בימי המסחר האחרונים (-1.56% ו--1.23% בהתאמה).",
+   "sum": "Salesforce ירדה ב-21% בחודש האחרון, ודיווחים מדברים על סאספוקליפס סמוי שפוגע במניות תוכנה ארגונית. מניית ServiceNow (NOW) עלתה ב-0.79% ביום המסחר האחרון ל-80.25 דולר.",
    "t": [
-    "TSM",
-    "NVDA",
-    "AMD"
+    "NOW",
+    "MSFT"
    ],
-   "title": "טראמפ: \"כמעט כל השבבים מיוצרים בסין (טייוואן!)\" — תרחיש הירידה לטי-אס-אם-סי ולאנבידיה",
-   "tone": "neg",
-   "url": "https://www.tikr.com/blog/trump-almost-all-chips-are-made-in-china-taiwan-heres-the-downside-scenario-for-tsmc-and-nvidia?ref=yahoofinance&tlnk=yf-261229-ffpm33m9&.tsrc=rss",
+   "title": "סיילספורס וServiceNow נמצאות תחת לחץ: הירידות בתוכנה נמשכות",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/salesforce-is-down-21-in-a-month-what-will-it-take-to-get-crm-stock-back-to-195?ref=yahoofinance&tlnk=yf-261230-pcp8j893&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "פינטק",
+   "cat": "ענן",
    "d": "30.12.2026",
    "eff": {
-    "HOOD": "-",
-    "SOFI": "±"
+    "CRWV": "±",
+    "NBIS": "±"
    },
-   "impact": "רובינהוד (HOOD) חשופה להשלכות על פעילות המסחר בקריפטו; סופי (SOFI) מושפעת ממגמת הסיכון בפלטפורמות פיננסיות חדשות.",
-   "k": 2026123064,
-   "macro": "ביקורת רגולטורית ושיפוטית על מוצרי קריפטו ממשיכה לעצב את תנאי השוק בתחום הפינטק.",
-   "src": "CNBC",
-   "sum": "פסיקה שיפוטית מכריעה פגעה באחת מעסקאות הקריפטו הפופולריות ביותר. רובינהוד (HOOD) נסחרת ב-72.07 דולר לאחר ירידה של 2.38%.",
+   "impact": "קורוויב (CRWV) היא המושפעת הישירה. נביוס (NBIS) נמצאת באותה קטגוריית ניאו-ענן ומושפעת מאותה תזה.",
+   "k": 2026123068,
+   "macro": "חברות הניאו-ענן נשענות על ביקוש לתשתיות בינה מלאכותית, אך נשאלת השאלה מה יקרה כשהמחסור יסתיים.",
+   "src": "Yahoo Finance",
+   "sum": "קנטור פיצג'רלד מעריכה כי למניית קורוויב (CRWV) יש פוטנציאל עליות של כ-80%. המניה ירדה ב-2.30% ביום המסחר האחרון ל-56.46 דולר.",
    "t": [
-    "HOOD",
-    "SOFI"
+    "CRWV",
+    "NBIS"
    ],
-   "title": "פסיקת בית משפט מכריעה מפילה אחת מעסקאות הקריפטו הכי לוהטות",
-   "tone": "neg",
-   "url": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
+   "title": "קנטור פיצג'רלד רואה פוטנציאל עליות של 80% במניית קורוויב",
+   "tone": "acc",
+   "url": "https://www.tikr.com/blog/80-upside-for-coreweave-cantor-fitzgerald-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261229-f5p2r3v2&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "30.12.2026",
+   "eff": {
+    "SNDK": "-",
+    "MU": "-",
+    "SKHY": "-"
+   },
+   "impact": "סנדיסק (SNDK) היא המושפעת העיקרית, ומיקרון (MU) ואס-קיי הייניקס (SKHY) חשופות לאותה מגמת מחירים בענף.",
+   "k": 2026123069,
+   "macro": "מחירי הזיכרון הם משתנה מרכזי בשוק השבבים, ותנודות בהם משפיעות על רווחיות הענף כולו.",
+   "src": "Yahoo Finance",
+   "sum": "TrendForce צופה כי מחירי זיכרון פלאש ירדו עד 8%, כאשר לסנדיסק (SNDK) יש חשיפה של כ-56% לתחום. מניית סנדיסק ירדה ב-1.35% ביום המסחר האחרון ל-86.52 דולר.",
+   "t": [
+    "SNDK",
+    "MU",
+    "SKHY"
+   ],
+   "title": "TrendForce צופה ירידה של עד 8% במחירי פלאש",
+   "tone": "warn",
+   "url": "https://www.fool.com/investing/2026/12/30/prediction-sandisk-stock-has-bottomed-out-and-now-is-the-time-to-buy/?.tsrc=rss",
    "auto": true
   }
  ]
