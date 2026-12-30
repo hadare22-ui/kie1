@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "30.12.2026",
+ "eff": {
+  "MSFT": "-",
+  "GOOG": "±",
+  "AMZN": "±"
+ },
+ "impact": "מיקרוסופט (MSFT) עשויה להיות מושפעת מהתחרות הגוברת בשוק הענן, בעיקר מול גוגל (GOOG) ואמזון (AMZN) שפועלות באותו שוק.",
+ "k": 2026123052,
+ "macro": "שוק הענן הארגוני הופך לזירת תחרות צמודה, כשכל ספק מנסה לתפוס נתח מהוצאות ה-AI של הארגונים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי Yahoo Finance, היתרון של Azure של מיקרוסופט על Google Cloud מצטמצם ל-2.5 מיליארד דולר. מניית מיקרוסופט ירדה ב-0.41% ל-461.84 דולר.",
+ "t": [
+  "MSFT",
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "מניית מיקרוסופט: יתרון Azure על Google Cloud מצטמצם ל-2.5 מיליארד דולר",
+ "tone": "warn",
+ "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-azures-lead-over-210832117.html?.tsrc=rss",
+ "auto": true
+}
