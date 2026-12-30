@@ -1,0 +1,29 @@
+{
+ "cat": "שבבים",
+ "d": "30.12.2026",
+ "eff": {
+  "NVDA": "-",
+  "TSM": "-",
+  "AMD": "-",
+  "MU": "-",
+  "SKHY": "-",
+  "NBIS": "-"
+ },
+ "impact": "אנבידיה, TSM, AMD, מיקרון ואס-קיי הייניקס עלולות להיות מושפעות מדחיית פרויקטי מרכזי הנתונים.",
+ "k": 2026123070,
+ "macro": "סימני עיכוב בבניית מרכזי הנתונים מעמידים בספק את קצב הצמיחה שבשוק מתומחר בו.",
+ "src": "Yahoo Finance",
+ "sum": "לפי ניתוח שפורסם, חלק השבבים ברווחי מדד S&P 500 מוגזם, בעוד מרכזי נתונים של AI נדחים. מניית אנבידיה נסחרה ב-140.11 דולר בסוף המסחר ב-29.12 (ירידה של 1.23%).",
+ "t": [
+  "NVDA",
+  "TSM",
+  "AMD",
+  "MU",
+  "SKHY",
+  "NBIS"
+ ],
+ "title": "דעה: חלק השבבים ברווחי S&P \"מוגזם\" כשמרכזי נתוני AI נדחים",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/opinion-the-chip-slice-of-sp-earnings-is-overstated-as-ai-data-centers-get-pushed-out-nvidia-holders-should-brace?ref=yahoofinance&tlnk=yf-261230-mvxr7v4r&.tsrc=rss",
+ "auto": true
+}

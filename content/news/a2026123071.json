@@ -1,0 +1,19 @@
+{
+ "cat": "ענן",
+ "d": "30.12.2026",
+ "eff": {
+  "NBIS": "-"
+ },
+ "impact": "CoreWeave ונביוס חשופות לסיכון שהמודל העסקי שלהן תלוי במחסור ובמחירים גבוהים.",
+ "k": 2026123071,
+ "macro": "שוק תשתיות ה-AI נשען על המשך הביקוש ועל תנאי מימון נוחים, וכל שינוי בהם משפיע על מודלי הפעילות של ספקי הענן החדשים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי ניתוח, השכרת שבבים הנעשית כדי לנצל את המחסור תסתיים כשהמחסור יסתיים. מניית CoreWeave נסחרה ב-56.46 דולר (ירידה של 2.30%) ומניית נביוס ב-91.11 דולר (ירידה של 2.93%) בסוף המסחר ב-29.12.",
+ "t": [
+  "NBIS"
+ ],
+ "title": "השכרת שבבים ליצירת רווח מהמחסור עשויה להסתיים עם סיום המחסור",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/renting-out-chips-to-take-advantage-of-the-shortage-ends-when-the-shortage-does-coreweave-and-nebius-should-worry?ref=yahoofinance&tlnk=yf-261228-3xh95gmr&.tsrc=rss",
+ "auto": true
+}
