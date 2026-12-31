@@ -5126,3 +5126,11 @@ class RegStatus3112Test(unittest.TestCase):
         self.assertEqual(r.norm_status("נכנס לתוקף"), "בתוקף")
         self.assertEqual(r.norm_status("כלל סופי"), "כלל סופי")
         self.assertEqual(r.norm_status(None), "הודעה")
+
+
+class Clamp52Test(unittest.TestCase):
+    def test_price_above_stale_high_extends_range(self):
+        cc = load_module("collect_cards")
+        self.assertEqual(cc.clamp52({"px": 137.38, "hi52": 133.97, "lo52": 72.8})["hi52"], 137.38)
+        self.assertEqual(cc.clamp52({"px": 58.55, "hi52": 165.3, "lo52": 60.12})["lo52"], 58.55)
+        self.assertEqual(cc.clamp52({"px": 100, "hi52": 120, "lo52": 80}), {"px": 100, "hi52": 120, "lo52": 80})
