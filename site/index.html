@@ -2800,7 +2800,8 @@ function loadCards(cb) {
   if (window.CARDS !== undefined) { cb(window.CARDS); return; }
   CARDS_CB.push(cb); if (CARDS_CB.length > 1) return;
   fetch(new URL('data/cards.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-    .then(function (D) { window.CARDS = D && D.cards ? D.cards : null; var L = CARDS_CB; CARDS_CB = []; L.forEach(function (f) { f(window.CARDS); }); });
+    .then(function (D) { window.CARDS = D && D.cards ? D.cards : null;
+      if (window.CARDS) Object.keys(CARDS).forEach(function (k) { var c = CARDS[k]; if (c && c.px) { if (c.hi52 && c.px > c.hi52) c.hi52 = c.px; if (c.lo52 && c.px < c.lo52) c.lo52 = c.px; } }); /* 31.12: מחיר מעל שיא 52 שבועות ישן */ var L = CARDS_CB; CARDS_CB = []; L.forEach(function (f) { f(window.CARDS); }); });
 }
 function loadBuys(cb) {
   if (window.INV_BUYS !== undefined) { cb(window.INV_BUYS); return; }
@@ -2954,7 +2955,7 @@ function vStock(t) {
   var buys = U && U.buys ? U.buys.filter(function (b) { return b.t === t && !b.plan; }).slice(0, 12) : [];
   var fundsHtml = oth.length ? '<div class="tbl-wrap"><table><thead><tr><th>קרן</th><th class="num">% מהתיק</th><th>ברבעון</th><th>מוחזקת</th><th>מחיר משוער ברבעון</th></tr></thead><tbody>' + oth.map(function (o) {
     var s = INV_ST[o.r.st] || ['', ''], q = qPx(c, o.f.period);
-    return '<tr><td><a href="#inv-' + o.f.cik + '">' + esc(o.f.he) + '</a><br><small class="note">' + esc(o.f.quarter) + '</small></td><td class="num">' + (o.r.shares ? N(o.r.w.toFixed(2) + '%') : '—') + '</td><td><span class="pill ' + s[1] + '">' + s[0] + '</span> ' + (o.r.st === 'added' || o.r.st === 'cut' ? invChg(o.r) : '') + '</td><td><small>' + esc(sinceTxt(o.r)) + '</small>' + histBars(o.r.h) + '</td><td>' + (q ? '≈ ' + usd(q[2]) + ' <small class="note">(' + N(f2(q[0])) + '–' + N(f2(q[1])) + ')</small>' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
+    return '<tr><td><a href="#inv-' + o.f.cik + '">' + esc(o.f.he) + '</a><br><small class="note">' + esc(o.f.quarter) + '</small></td><td class="num">' + (o.r.shares ? N(o.r.w.toFixed(2) + '%') : '—') + '</td><td><span class="pill ' + s[1] + '">' + s[0] + '</span> ' + (o.r.st === 'added' || o.r.st === 'cut' || (o.r.st === 'same' && o.r.chg) ? invChg(o.r) : '') + '</td><td><small>' + esc(sinceTxt(o.r)) + '</small>' + histBars(o.r.h) + '</td><td>' + (q ? '≈ ' + usd(q[2]) + ' <small class="note">(' + N(f2(q[0])) + '–' + N(f2(q[1])) + ')</small>' : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
   return '<div class="hero"><div class="eyebrow">כרטיס מניה' + (c.sector ? ' · ' + esc(c.sector) : '') + '</div><h1><bdi dir="ltr">' + esc(t) + '</bdi> <span class="hl"><bdi dir="ltr">' + esc((c.name || '').replace(/[.,]$/, '')) + '</bdi></span></h1>' +
     (c.about ? '<p class="lede">' + esc(c.about) + '</p>' : '') + '</div>' +
     stkPanel(t, c, {chart: true, peers: true, noAbout: true}) +
@@ -3180,7 +3181,7 @@ function vInvestors() {
   var flow = function (o) {
     var r = o.r, px = r.shares ? r.value / r.shares : 0;
     if (r.st === 'new') return r.value;
-    if (r.st === 'added' || r.st === 'cut') return (r.shares - r.prev) * px;
+    if (r.st === 'added' || r.st === 'cut' || (r.st === 'same' && r.prev && r.shares !== r.prev)) return (r.shares - r.prev) * px; /* 31.12: גם שינוי קטן — טייגר מכרה כ-100 מיליון $ ולא הוצג סכום */
     if (r.st === 'exited') return -((r.pw || 0) / 100 * (o.f.port.prev_total || 0));
     return 0;
   };
@@ -3196,7 +3197,7 @@ function vInvestors() {
         '<div><b>מה עשתה כל קרן</b><ul>' + R.map(function (o) {
           var st = INV_ST[o.r.st] || ['', ''], fl = flow(o);
           return '<li><a href="#inv-' + o.f.cik + '">' + esc(o.f.he) + '</a> (' + esc(o.f.quarter) + '): ' + (o.r.st !== 'same' ? '<span class="pill ' + st[1] + '">' + st[0] + '</span> ' : '') +
-            (o.r.shares ? N(o.r.w.toFixed(2) + '%') + ' מהתיק, ' + N(Math.round(o.r.shares).toLocaleString('en-US')) + ' מניות' : 'מכרה את כל ' + N(Math.round(o.r.prev).toLocaleString('en-US')) + ' המניות') +
+            (o.r.shares ? N(o.r.w.toFixed(2) + '%') + ' מהתיק' + (o.r.pw && Math.abs(o.r.w - o.r.pw) >= 1 ? ' (ברבעון הקודם ' + N(o.r.pw.toFixed(2) + '%') + ')' : '') + ', ' + N(Math.round(o.r.shares).toLocaleString('en-US')) + ' מניות' : 'מכרה את כל ' + N(Math.round(o.r.prev).toLocaleString('en-US')) + ' המניות') +
             (o.r.chg && o.r.st !== 'exited' && o.r.st !== 'new' ? ' (' + N(fmtP(o.r.chg)) + ' במספר המניות)' : '') + (fl ? ' · ' + (fl > 0 ? 'קנתה' : 'מכרה') + ' בכ-' + invMoney(Math.abs(fl)) : '') +
             (o.r.since ? ' · מחזיקה ' + esc(sinceTxt(o.r)) : '') + '</li>';
         }).join('') + '</ul></div>' +

@@ -55,6 +55,17 @@ def q_end(d):
     return nxt - dt.timedelta(days=1)
 
 
+def clamp52(c):
+    px = c.get("px")
+    if not px:
+        return c
+    if c.get("hi52") and px > c["hi52"]:
+        c["hi52"] = px
+    if c.get("lo52") and px < c["lo52"]:
+        c["lo52"] = px
+    return c
+
+
 def price_block(s, today):
     """s: Series של סגירות (אינדקס תאריכים). מחזיר {px, d, r1m, r3m, r12m, q:{סוף רבעון: [נמוך, גבוה, ממוצע, סגירה]}}."""
     s = s.dropna()
@@ -208,6 +219,8 @@ def run(today, names, closes, info_get, key=None, ask=None, path=OUT, fin_get=No
                 cards[t].pop("next_er", None)
             if cards[t].get("dy") and "dy" not in ib:
                 cards[t].pop("dy", None)
+    for c in cards.values():  # 31.12: שיא/שפל 52 שבועות מתעדכנים שבועית והמחיר יומית — מחיר מעל השיא הציג "+2.5% מהשיא"
+        clamp52(c)
     todo = [t for t in names if cards[t].get("_sum") and not cards[t].get("about")][:DESC_MAX]
     nd = describe(cards, todo, key, ask)
     for c in cards.values():
