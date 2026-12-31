@@ -1,0 +1,21 @@
+{
+ "cat": "ענן",
+ "d": "31.12.2026",
+ "eff": {
+  "ORCL": "-",
+  "MSFT": "±"
+ },
+ "impact": "אורקל (ORCL) נחשפת לסיכון מימוני ותזמוני; מיקרוסופט (MSFT) עשויה להיות מושפעת מהשפעה על שוק הענן המשותף של שחקני ה-AI.",
+ "k": 2026123163,
+ "macro": "מימון חוזי ענן ותשתיות AI עבור מודלי השפה הגדולים הופך לנושא רגיש יותר ככל שהעלויות גדלות.",
+ "src": "Yahoo Finance",
+ "sum": "על פי הדיווחים, מלווי OpenAI נעשים קשוחים יותר, וצנרת פרויקט Jupiter מתעכבת. מניית ORCL נסחרה ב-113.42 דולר בסגירת 30.12 (-1.60%).",
+ "t": [
+  "ORCL",
+  "MSFT"
+ ],
+ "title": "מלווי OpenAI מתקשים יותר, וצנרת פרויקט Jupiter מתעכבת",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/oracle-openai-lenders-project-jupiter-pipeline-delay?ref=yahoofinance&tlnk=yf-261231-3frq69rx&.tsrc=rss",
+ "auto": true
+}
