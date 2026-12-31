@@ -2114,8 +2114,9 @@ class RegulationTracking(unittest.TestCase):
     def test_invented_number_and_bad_status_rejected(self):
         errs, _ = self.cr.check_explained(self.explained(what="נוספו 47 ישויות לרשימה."), self.item(), {})
         self.assertTrue(any("מספרים" in e for e in errs))
-        errs, _ = self.cr.check_explained(self.explained(status="משהו"), self.item(), {})
-        self.assertTrue(any("סטטוס" in e for e in errs))
+        errs, v = self.cr.check_explained(self.explained(status="משהו"), self.item(), {})  # 31.12: סטטוס לא מוכר ממופה, לא נפסל
+        self.assertFalse(any("סטטוס" in e for e in errs))
+        self.assertIn(v["status"], self.cr.STATUSES)
 
     def run_explain(self, key, ask_fn):
         markets = {"us": [self.item()]}
@@ -5114,3 +5115,14 @@ class TitleNumbersHe3012Test(unittest.TestCase):
         self.assertEqual(cn.lost_title_numbers(en, "שני מייסדי קוי עוזבים את פאלו אלטו כשמונה חודשים אחרי הרכישה"), [])
         self.assertEqual(cn.lost_title_numbers("8 key takeaways", "שמונת הלקחים המרכזיים"), [])
         self.assertEqual(cn.lost_title_numbers(en, "שני מייסדי קוי עוזבים את פאלו אלטו חודשים אחרי הרכישה"), ["8"])  # חסר באמת — עדיין נתפס
+
+
+class RegStatus3112Test(unittest.TestCase):
+    def test_status_outside_list_is_mapped_not_rejected(self):
+        r = load_module("collect_regulation")
+        self.assertEqual(r.norm_status("טיוטת תקנות"), "הצעה")
+        self.assertEqual(r.norm_status("הנחיה"), "הודעה")
+        self.assertEqual(r.norm_status("אכיפה"), "חקירה/תביעה")
+        self.assertEqual(r.norm_status("נכנס לתוקף"), "בתוקף")
+        self.assertEqual(r.norm_status("כלל סופי"), "כלל סופי")
+        self.assertEqual(r.norm_status(None), "הודעה")
