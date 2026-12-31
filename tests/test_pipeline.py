@@ -5134,3 +5134,43 @@ class Clamp52Test(unittest.TestCase):
         self.assertEqual(cc.clamp52({"px": 137.38, "hi52": 133.97, "lo52": 72.8})["hi52"], 137.38)
         self.assertEqual(cc.clamp52({"px": 58.55, "hi52": 165.3, "lo52": 60.12})["lo52"], 58.55)
         self.assertEqual(cc.clamp52({"px": 100, "hi52": 120, "lo52": 80}), {"px": 100, "hi52": 120, "lo52": 80})
+
+
+class TopicsTest(unittest.TestCase):
+    def test_hebrew_word_start_and_themes(self):
+        T = load_module("topics")
+        self.assertEqual(T.match("הזכויות לא מסתכמות בקצבאות ביטוח לאומי"), [])
+        self.assertIn("geopolitics", T.match("הצבא האמריקאי תקף"))
+        self.assertIn("memory", T.match("Micron sold out of HBM for 2027"))
+        self.assertIn("tariffs", T.match("טראמפ מטיל מכס של 15% על נחושת"))
+        self.assertNotIn("ai_credit", T.match("Oracle bond sale"))  # חוב בלי AI — לא בנושא
+        self.assertIn("ai_credit", T.match("Oracle bond sale to fund OpenAI chips"))
+
+    def test_build_counts_history_and_fair_change(self):
+        T = load_module("topics")
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "data").mkdir(); (root / "content/site").mkdir(parents=True)
+            (root / "content/site/meta.json").write_text(json.dumps({"portfolio": ["MU"]}), encoding="utf-8")
+            now = dt.datetime(2026, 12, 31, 12, tzinfo=dt.timezone(dt.timedelta(hours=2)))
+            items = []
+            for k in range(14):
+                d = (now.date() - dt.timedelta(days=k)).isoformat()
+                for j in range(10):
+                    items.append({"title": ("Micron HBM" if (k < 7 or j < 2) else "Other news") + f" {k}-{j}", "link": f"https://x/{k}/{j}", "t": d + "T10:00+02:00"})
+            items.append(dict(items[0]))  # כפילות — נספרת פעם אחת
+            (root / "data/feedpool.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+            (root / "data/company_news.json").write_text(json.dumps({"tickers": {"MU": {"direct": [["31.12.2026", "מיקרון מכרה את כל ה-HBM", "", "pos", 2, "CNBC", "https://x/a", "", "Micron HBM sold out", ""]]}}}), encoding="utf-8")
+            T.ROOT = root
+            out = T.build(now)
+            m = next(x for x in out["themes"] if x["id"] == "memory")
+            self.assertEqual(m["n7"], 70)
+            self.assertEqual(m["p7"], 14)
+            self.assertEqual(m["chg"], 400)  # 100% מהחדשות מול 20% — חלק מכלל החדשות
+            self.assertEqual([list(x) for x in m["tickers"]], [["MU", 1]])
+            self.assertEqual(m["tone"], {"pos": 1})
+            (root / "data/topics.json").write_text(json.dumps(out), encoding="utf-8")
+            (root / "data/feedpool.json").write_text(json.dumps({"items": items[:10]}), encoding="utf-8")  # הימים הישנים יצאו מהמאגר
+            out2 = T.build(now)
+            m2 = next(x for x in out2["themes"] if x["id"] == "memory")
+            self.assertEqual(m2["n7"], 70)  # ההיסטוריה לא נמחקה

@@ -52,6 +52,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: python3 scripts/run_step.py "עדכון אירועים קריטיים" -- python3 scripts/events.py
+      # נושאים חמים (31.12): ספירת הידיעות לפי נושא, טון ומניות קשורות — בלי מודל. לא חוסם.
+      - name: נושאים חמים — לא חוסם
+        run: python3 scripts/run_step.py "נושאים חמים" -- python3 scripts/topics.py
       # כל החדשות באתר מתעדכנות כל שעה: חדשות לכל חברה (ארה״ב וישראל) ועמוד החדשות (vars.AUTO_NEWS). ידיעה מעובדת פעם אחת (data/news_ai_cache.json),
       # ועמוד החדשות פונה למודל רק כשיש מועמדים חדשים. מחקר החברות (data/research.json) — הגרסה האחרונה שנשמרה ב-collect-data.
       - name: חדשות לכל חברה ועמוד החדשות — לא חוסם
@@ -91,6 +94,7 @@ jobs:
           git add data/news_deep.json 2>/dev/null || true
           git add data/news_deep_il.json 2>/dev/null || true
           git add data/feedpool.json 2>/dev/null || true
+          git add data/topics.json 2>/dev/null || true
           git add data/ai_spend.json 2>/dev/null || true
           for f in data/events.json content/site/ilmarket.json content/site/outlook.json content/il content/il-stocks content/stocks; do git add "$f" 2>/dev/null || true; done
           git add -A data/linkcache.json data/company_news.json data/company_news_il.json data/news_ai_cache.json data/news_draft.json data/news_main_sig.json content/site/newsmeta.json content/news content/manifest.json 2>/dev/null || true

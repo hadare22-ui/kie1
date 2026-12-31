@@ -112,6 +112,7 @@ table.corr td{min-width:30px;text-align:center;font-size:.7rem;padding:4px 2px}t
 tr.on td{background:rgba(63,224,255,.07)}
 .bt-y{display:grid;grid-template-columns:48px 1fr 150px;gap:10px;align-items:center;margin:6px 0}.bt-b{display:flex;align-items:center;gap:6px;height:16px;margin:2px 0}.bt-b i{display:block;height:10px;border-radius:3px}.bt-b i.ag,.bt-lg i.ag{background:#3FE0FF}.bt-b i.sp,.bt-lg i.sp{background:#A8B6CB;opacity:.6}.bt-b span{font-size:.8rem}.bt-lg{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:6px}.bt-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px}.bt-more{margin-top:10px}.bt-more summary{cursor:pointer;color:var(--cyan);font-weight:600}.bt-more p{line-height:1.7}
 .vc-ex{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.6}
+.tp .tp-k{font-size:.9rem}.tp-bars{display:flex;align-items:flex-end;gap:2px;height:36px;margin:8px 0;direction:ltr}.tp-bars i{flex:1;background:#3FE0FF;opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.tp-tone{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0 2px;direction:ltr}.tp-tone i{display:block;height:6px}.tp-tone .up{background:var(--green,#3fd68a)}.tp-tone .dn{background:var(--red,#ff6b7a)}.tp-tone .nu{background:rgba(168,182,203,.35)}.tp-h{margin:10px 0 0;padding-inline-start:18px;font-size:.86rem}.tp-h li{margin-bottom:6px}
 .vh{display:grid;gap:4px;margin-top:6px}.vh-r{display:grid;grid-template-columns:44px 1fr 120px minmax(120px,260px);gap:8px;align-items:center;font-size:.82rem}.vh-b{direction:ltr;background:rgba(168,182,203,.1);border-radius:3px;height:10px}.vh-b i{display:block;height:10px;border-radius:3px;background:#3FE0FF}
 .fq{display:flex;gap:6px;align-items:flex-end;height:170px}.fq div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.fqb{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center;flex:none}.fq i{display:block;width:70%;background:#3FE0FF;opacity:.75;border-radius:3px 3px 0 0}.fq b{font-size:.68rem;margin-top:3px}.fq small{font-size:.62rem;color:var(--muted)}.fq span{font-size:.64rem;color:var(--muted)}.fq em{font-style:normal;font-size:.66rem;min-height:14px}
 .today{margin:0 0 14px;border-color:rgba(63,224,255,.35)}.today ul{margin:0;padding-inline-start:18px;line-height:1.9}.home-more{margin:14px 0}.home-more>summary{cursor:pointer;color:var(--cyan);font-weight:600;padding:8px 0}
@@ -849,9 +850,41 @@ function vNews() {
   var ins = (W.insights || []).length && W.insights_date === td;  /* תובנות שנכתבו ביום אחר — לא מוצגות כ"תובנות היום" */
   return '<div class="hero"><div class="eyebrow">חדשות · עודכן ' + W.updated + ' · ' + W.count + ' כתבות</div><h1>החדשות שמזיזות את <span class="hl">התיק שלך</span></h1><p class="lede">מה קרה היום בשווקים, למה זה חשוב, ואיזו מניה בתיק מושפעת.</p><p class="note">' + W.note + '</p></div>' +
     (!ins ? '' : '<section class="block"><div class="sec-h"><span class="idx">★</span><h2>תובנות היום</h2></div><div class="grid g2">' + W.insights.map(function (s) { return '<div class="panel"><h3>' + s.h + '</h3><p class="prose">' + s.p + '</p><div class="links">' + s.t.map(function (x) { return '<a href="#co-' + x.toLowerCase() + '">' + x + '</a>'; }).join('') + '</div></div>'; }).join('') + '</div></section>') +
+    topicsBlock() +
     '<div class="links" style="margin:16px 0 8px">' + cats.map(function (c) { return chip('data-nf', c, NEWS_FILTER); }).join('') + '</div>' +
     '<div class="links" style="margin-bottom:16px">' + tick.map(function (c) { return chip('data-nt', c, NEWS_T); }).join('') + '</div>' +
     '<div class="stack">' + (out || '<p class="note">אין כתבות מתאימות לסינון.</p>') + '</div>';
+}
+/* 31.12 (המשתמש: "4"): נושאים חמים — כמה מדברים על כל נושא, איך זה משתנה ואילו מניות בתיק קשורות. data/topics.json (scripts/topics.py, בלי מודל) */
+function loadTopics(cb) {
+  if (window.TOPICS !== undefined) { cb(window.TOPICS); return; }
+  fetch(new URL('data/topics.json', document.baseURI).href, {cache: 'default'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (U) { window.TOPICS = U; cb(U); });
+}
+function topicCard(x) {
+  /* גובה העמודה = חלק הנושא מכלל הידיעות באותו יום (בימים הראשונים נאספו פחות ידיעות — מספר מוחלט היה מטעה) */
+  var sh = function (d) { return d[2] ? d[1] / d[2] : 0; }, mx = Math.max.apply(null, x.days.map(sh).concat([0.0001]));
+  var bars = '<div class="tp-bars" title="חלק הנושא מהחדשות בכל יום' + (x.days.length ? ', מ-' + isoD(x.days[0][0]) : '') + '">' + x.days.map(function (d) { return '<i style="height:' + Math.max(2, Math.round(sh(d) / mx * 34)) + 'px" title="' + isoD(d[0]) + ': ' + d[1] + ' ידיעות (' + (100 * sh(d)).toFixed(1) + '% מהחדשות)"></i>'; }).join('') + '</div>';
+  var T = x.tone || {}, tt = (T.pos || 0) + (T.neg || 0) + (T.neu || 0);
+  var tone = tt >= 3 ? '<div class="tp-tone" title="טון הידיעות על מניות התיק"><i class="up" style="width:' + (100 * (T.pos || 0) / tt) + '%"></i><i class="nu" style="width:' + (100 * (T.neu || 0) / tt) + '%"></i><i class="dn" style="width:' + (100 * (T.neg || 0) / tt) + '%"></i></div><small class="note">טון לגבי מניות התיק: ' + N(T.pos || 0) + ' חיוביות · ' + N(T.neg || 0) + ' שליליות · ' + N(T.neu || 0) + ' ניטרליות</small>' : '';
+  var tk = (x.tickers || []).slice(0, 6).map(function (p) { var c = crd(p[0]), href = typeof byT !== 'undefined' && byT[p[0].toLowerCase()] ? '#co-' + p[0].toLowerCase() : '#stk-' + p[0];
+    return '<a href="' + href + '">' + p[0] + (c && okN(c.r1m) ? ' ' + sgnP(c.r1m) : '') + '</a>'; }).join('');
+  var hd = (x.heads || []).slice(0, 3).map(function (h) { return '<li><a href="' + esc(h[2]) + '" target="_blank" rel="noopener">' + esc(h[1]) + '</a> <small class="note">' + esc(h[3] || '') + ' · ' + isoD(h[0]) + '</small></li>'; }).join('');
+  return '<div class="panel tp"><h3>' + esc(x.he) + '</h3><p class="note" style="margin:2px 0 8px">' + esc(x.desc) + '</p>' +
+    '<div class="tp-k"><b class="num">' + N(x.n7) + '</b> ידיעות בשבוע האחרון' + (okN(x.share) ? ' · ' + N(x.share + '%') + ' מכלל החדשות' : '') +
+    (okN(x.chg) ? ' · ' + (x.chg >= 0 ? 'עלייה של ' : 'ירידה של ') + N(Math.abs(x.chg) + '%') + ' מהשבוע הקודם' : '') + '</div>' + bars + tone +
+    (tk ? '<div class="links" style="margin-top:8px">' + tk + '</div><small class="note">מניות מהתיק שהוזכרו בידיעות בנושא, והתשואה שלהן בחודש האחרון</small>' : '') +
+    (hd ? '<ul class="tp-h">' + hd + '</ul>' : '') + '</div>';
+}
+function topicsBlock() {
+  var D = window.TOPICS;
+  if (D === undefined) { loadTopics(function () { if (curHash() === 'news') route(); }); return ''; }
+  if (!D || !D.themes || !D.themes.length) return '';
+  if (window.CARDS === undefined) loadCards(function () { if (curHash() === 'news') route(); });
+  var L = D.themes.filter(function (x) { return x.n7 > 0; }), top = L.slice(0, 6), rest = L.slice(6);
+  return '<section class="block"><div class="sec-h"><span class="idx">◆</span><h2>נושאים חמים</h2></div>' +
+    '<p class="note">על מה מדברים בשווקים השבוע — לפי ' + N(Number(D.items_counted).toLocaleString('en-US')) + ' ידיעות מכל המקורות הפתוחים (ארה״ב, ישראל והון סיכון). עדכון: ' + esc(String(D.generated || '').slice(0, 10).split('-').reverse().join('.')) + '.</p>' +
+    '<div class="grid g3">' + top.map(topicCard).join('') + '</div>' +
+    (rest.length ? '<details style="margin-top:10px"><summary>עוד ' + N(rest.length) + ' נושאים</summary><div class="grid g3" style="margin-top:10px">' + rest.map(topicCard).join('') + '</div></details>' : '') + '</section>';
 }
 function newsFor(t) { return (window.NEWS ? window.NEWS.items : []).filter(function (n) { return n.t.indexOf(t) > -1 && hasHe(n.title, n.sum); }).slice(0, 4); }
 
