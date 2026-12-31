@@ -26,6 +26,19 @@ from auto_brief import ask, parse_json, unknown_numbers, FORBIDDEN, fix_signs_ob
 XV = 5  # גרסת ההסבר — העלאה מסבירה מחדש הכול. 5: החלטות מדיניות מוניטרית ורגולציה בנקאית של הפד הן כלל-שוקיות ורלוונטיות. 4: טורי דעה מסומנים, ניסיון חוזר ל"לא בעברית", רלוונטיות אסיה/אירופה, מקורות רשמיים בישראל (רשות ניירות ערך, בנק ישראל)
 STATUSES = ("הצעה", "כלל סופי", "כלל ביניים", "בתוקף", "חקירה/תביעה", "החלטה", "הודעה")
 LEVELS = ("עיקרי", "משני", "כללי")
+
+
+def norm_status(x):
+    """31.12: סטטוס מחוץ לרשימה ("טיוטה", "הנחיה", "אכיפה"...) פסל ידיעה שלמה — ממופה לקרוב ביותר; ריק/לא מזוהה → "הודעה"."""
+    x = str(x or "").strip()
+    if x in STATUSES:
+        return x
+    for rx, st in ((r"ביניים|זמני", "כלל ביניים"), (r"סופי", "כלל סופי"), (r"הצע|טיוט|תזכיר|הערות הציבור|התייעצ|שימוע|מתוכנן|יוזמ", "הצעה"),
+                   (r"חקיר|תביע|אכיפ|קנס|עיצום|כתב אישום|הליך משפטי|תובענה", "חקירה/תביעה"), (r"תוקף|נכנס|יושם|מיושם|אושר סופית", "בתוקף"),
+                   (r"החלט|פסק|פסיק|אישור|אושר|דחה|נדח", "החלטה")):
+        if re.search(rx, x):
+            return st
+    return "הודעה"
 DATE_KINDS = {"comments": "הגשת הערות עד", "effective": "כניסה לתוקף", "decision": "מועד החלטה", "other": "מועד"}
 FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_FIELDS = ["title", "type", "abstract", "publication_date", "effective_on", "comments_close_on", "html_url", "agencies", "dates", "document_number"]
@@ -397,9 +410,9 @@ def check_explained(o, it, roles):
         errs.append(f"הערה על המקורות או ניחוש ('{m.group(0)}')")
     if it["kind"] == "opinion" and not OPINION_HE.search(what):
         errs.append("טור דעה שלא מוצג כדעת הכותב")
-    status = o.get("status")
+    status = norm_status(o.get("status"))
     if status not in STATUSES:
-        errs.append("סטטוס לא תקין")
+        errs.append(f"סטטוס לא תקין ({str(o.get('status'))[:30]})")
     if it["kind"] in ("Proposed Rule", "Rule") or (it["status"] == "כלל ביניים"):
         status = it["status"]  # סוג המסמך הרשמי קובע
     level = o.get("level")
@@ -510,7 +523,8 @@ def explain(markets, prev, today, log, key):
     for lst in markets.values():
         for it in lst:
             p = prev.get(it["id"])
-            redo = p and p.get("state") == "rejected" and str(p.get("reason") or "").startswith("בדיקה שנייה: ") and (omission_only(p["reason"]) or not p.get("fx"))
+            redo = p and p.get("state") == "rejected" and ((str(p.get("reason") or "").startswith("בדיקה שנייה: ") and (omission_only(p["reason"]) or not p.get("fx")))
+                                                            or str(p.get("reason") or "") == "סטטוס לא תקין")  # 31.12: נפסל רק על הסטטוס — מוסבר מחדש
             if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped") and not redo:
                 it["state"], it["xv"] = p["state"], XV
                 for f in ("title_he", "what", "status", "dates", "level", "reason", "fx"):
