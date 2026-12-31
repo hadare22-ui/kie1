@@ -1,0 +1,21 @@
+{
+ "cat": "ביטחון",
+ "d": "31.12.2026",
+ "eff": {
+  "GOOG": "-",
+  "AMZN": "±"
+ },
+ "impact": "אלפבית (GOOG) חשופה לנזק מוניטין ולשאלות אבטחה; אמזון (AMZN) מושפעת כשותפה של אנתרופיק.",
+ "k": 2026123157,
+ "macro": "אבטחת מודלי AI הופכת לנושא רגולטורי ותחרותי מרכזי.",
+ "src": "Investing.com",
+ "sum": "על פי מקור שדיבר עם Investing.com, אנתרופיק זיהתה ניסיונות פריצה שלא צלחו בתקופה דומה לפריצת הקוד של Gemini של גוגל. גוגל נסגרה ב-278.39 דולר (ירידה של 1.19%).",
+ "t": [
+  "GOOG",
+  "AMZN"
+ ],
+ "title": "אנתרופיק ראתה ניסיונות פריצה לא מוצלחים בזמן זהה לפריצה לג'מיני של גוגל",
+ "tone": "warn",
+ "url": "https://www.investing.com/news/stock-market-news/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-5107714",
+ "auto": true
+}

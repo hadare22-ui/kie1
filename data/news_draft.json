@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2026-12-31T08:46+02:00",
+  "generated": "2026-12-31T09:19+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 1897,
+    "input_tokens": 1662,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2449,
+    "output_tokens": 1972,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 14041,
+    "input_tokens": 14082,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2638,
+    "output_tokens": 2438,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -37,12 +37,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מתקדם מ-ASML בהיקף של ",
-   "main item duplicate: אורקל יכולה ללוות 15.7 מיליארד דולר בריבית של 5.5% עבור שבבי"
+   "main item duplicate: אורקל יכולה ללוות 15.7 מיליארד דולר בריבית של 5.5% עבור שבבי",
+   "main item duplicate: TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2"
   ],
-  "rejected": 1,
-  "items_collected": 288,
-  "items": 282,
+  "rejected": 0,
+  "items_collected": 290,
+  "items": 283,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -63,59 +63,40 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 9,
+   "checked": 4,
    "dead": 0,
    "replaced": 0,
    "dropped": 3,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
   "main_items": 4,
   "pruned": []
  },
  "main": [
   {
-   "cat": "ענן",
+   "cat": "זיכרון",
    "d": "31.12.2026",
    "eff": {
-    "MSFT": "±",
-    "AMZN": "±"
+    "SNDK": "+",
+    "MU": "±",
+    "SKHY": "±"
    },
-   "impact": "מיקרוסופט ואמזון מושפעות ישירות מהיקף ההשקעות הצפוי, שמשמעו עלויות גבוהות יותר לצד הזדמנויות צמיחה.",
-   "k": 2026123150,
-   "macro": "הוצאות ההון של ענקיות הטכנולוגיה הופכות למנוע מרכזי של שוק המניות האמריקאי ושל ביקוש הציוד והשבבים.",
-   "src": "The Next Web",
-   "sum": "לפי דיווח ה-FT, חמש ענקיות הטכנולוגיה עשויות להשקיע ב-2027 סכום גבוה מזה של יתר חברות מדד ה-S&P 500 גם יחד. הדיווח מדגיש את היקף ההשקעות בתשתיות בינה מלאכותית.",
+   "impact": "סנדיסק (SNDK) נהנית מביקוש ממרכזי נתונים ומתוכנית הרכישות; מיקרון (MU) ואס-קיי הייניקס (SKHY) רלוונטיות להקשר תחרותי בזיכרון.",
+   "k": 2026123151,
+   "macro": "שוק הזיכרון מתרחק מהמחזוריות המסורתית ומתקרב לביקוש שמונע על ידי בינה מלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "סנדיסק הודיעה על תוכנית רכישות עצמיות בהיקף של 10.5 מיליארד דולר. במקביל, 44% ממכירותיה הגיעו ממרכזי נתונים לעומת 12% לפני שנה. המניה נסגרה ב-85.55 דולר (ירידה של 1.12%).",
    "t": [
-    "MSFT",
-    "AMZN"
+    "SNDK",
+    "MU",
+    "SKHY"
    ],
-   "title": "חמש ענקיות הטכנולוגיה עשויות להוציא יותר מכל שאר חברות ה-S&P 500 ב-2027",
-   "tone": "acc",
-   "url": "https://thenextweb.com/news/big-tech-capex-2027-outspend-sp-500",
-   "auto": true
-  },
-  {
-   "cat": "AI",
-   "d": "31.12.2026",
-   "eff": {
-    "ANT": "-",
-    "AMZN": "±",
-    "GOOG": "±"
-   },
-   "impact": "אנתרופיק מושפעת ישירות מחשש לגניבת קניין רוחני ומשחיקת יתרון תחרותי; אמזון וגוגל מושפעות מהקשר ההשקעתי והשותפויות.",
-   "k": 2026123153,
-   "macro": "סוגיות אבטחת מודלים וזיקוק AI הופכות לנושא רגולטורי ותחרותי מרכזי בענף הבינה המלאכותית.",
-   "src": "SiliconANGLE",
-   "sum": "לפי הדיווח, SpaceX השעתה את גישת עובדיה למודלים של אנתרופיק בשל חשד לזיקוק AI. אנתרופיק נסחרת בתיק כחברה ציבורית ומניתה עלתה ב-2.02% ל-153.37 דולר.",
-   "t": [
-    "ANT",
-    "AMZN",
-    "GOOG"
-   ],
-   "title": "דווח: SpaceX השעתה את גישת עובדיה למודלים של אנתרופיק בשל זיקוק AI",
-   "tone": "warn",
-   "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+   "title": "מה מסמנות 10.5 מיליארד דולר ברכישות עצמיות של סנדיסק (SNDK)?",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-signaling-10-5-050928037.html?.tsrc=rss",
    "auto": true
   },
   {
@@ -123,43 +104,64 @@
    "d": "31.12.2026",
    "eff": {
     "NVDA": "-",
-    "AVGO": "+",
+    "AMD": "-",
     "GOOG": "+"
    },
-   "impact": "אנבידיה מושפעת מתחרות מצד שבבי ה-TPU של גוגל; ברודקום עשויה להרוויח משותפויות בשבבים מותאמים אישית, וגוגל מושפעת מהצלחת הפיתוח הפנימי.",
-   "k": 2026123154,
-   "macro": "המעבר לשבבים מותאמים אישית מפזר את שוק ה-AI ומחליש את הדומיננטיות של ספק בודד.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים על פעילות מואצת של גוגל בשבבי AI מעוררים חשש לפגיעה בנתח השוק של אנבידיה. מניית אנבידיה ירדה ב-2.46% ל-136.67 דולר. גוגל צפויה להשתוות לאנבידיה בנפח שבבי ה-AI ב-2027, לפי רויטרס.",
+   "impact": "אנבידיה (NVDA) וAMD חשופות לתחרות בשבבי AI מותאמים; אלפבית (GOOG) נהנית מיכולת שבבים פנימית.",
+   "k": 2026123156,
+   "macro": "הענקיות הטכנולוגיות מפתחות שבבים פנימיים כדי לצמצם תלות בספקים חיצוניים.",
+   "src": "The Next Web",
+   "sum": "לפי רויטרס, גוגל צופה להשתוות לאנבידיה בנפח שבבי ה-AI ב-2027. אנבידיה ירדה ב-2.46% ל-136.67 דולר, ואלפבית ירדה ב-1.19% ל-278.39 דולר.",
    "t": [
     "NVDA",
-    "AVGO",
+    "AMD",
     "GOOG"
    ],
-   "title": "הפעילות השקטה של גוגל בשבבי AI מעוררת דאגה במניית אנבידיה",
+   "title": "גוגל צופה להשתוות לאנבידיה בנפח שבבי ה-AI ב-2027, על פי רויטרס",
    "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/googles-quiet-ai-chip-surge-231016023.html?.tsrc=rss",
+   "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027",
    "auto": true
   },
   {
-   "cat": "שבבים",
+   "cat": "ביטחון",
    "d": "31.12.2026",
    "eff": {
-    "TSM": "+",
-    "NVDA": "-"
+    "GOOG": "-",
+    "AMZN": "±"
    },
-   "impact": "TSMC מושפעת מהביקוש הגובר לייצור שבבים מתקדמים; אנבידיה מושפעת מהקטנת האחזקה על ידי משקיע מוביל.",
-   "k": 2026123155,
-   "macro": "זרימת ההון בתוך מגזר השבבים משתנה, כשהמשקיעים מחפשים חשיפה רחבה יותר לשרשרת האספקה של ה-AI.",
-   "src": "Yahoo Finance",
-   "sum": "קרן ארק של קתי ווד הגדילה את אחזקתה ב-TSMC ב-29% והקטינה את אחזקתה באנבידיה בחצי. המהלך משקף שינוי בהעדפה בין ספקי השבבים. מניית TSMC ירדה ב-0.35% ל-341.38 דולר.",
+   "impact": "אלפבית (GOOG) חשופה לנזק מוניטין ולשאלות אבטחה; אמזון (AMZN) מושפעת כשותפה של אנתרופיק.",
+   "k": 2026123157,
+   "macro": "אבטחת מודלי AI הופכת לנושא רגולטורי ותחרותי מרכזי.",
+   "src": "Investing.com",
+   "sum": "על פי מקור שדיבר עם Investing.com, אנתרופיק זיהתה ניסיונות פריצה שלא צלחו בתקופה דומה לפריצת הקוד של Gemini של גוגל. גוגל נסגרה ב-278.39 דולר (ירידה של 1.19%).",
    "t": [
-    "TSM",
-    "NVDA"
+    "GOOG",
+    "AMZN"
    ],
-   "title": "ארק של קתי ווד מעלה את אחזקתה ב-TSMC ב-29% ומקטינה את אחזקתה באנבידיה בחצי",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-woods-ark-raises-tsmc-215902193.html?.tsrc=rss",
+   "title": "אנתרופיק ראתה ניסיונות פריצה לא מוצלחים בזמן זהה לפריצה לג'מיני של גוגל",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/stock-market-news/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-5107714",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "31.12.2026",
+   "eff": {
+    "MSFT": "+",
+    "ORCL": "±"
+   },
+   "impact": "מיקרוסופט (MSFT) נהנית מתזמון חיובי של הכנסות AI; אורקל (ORCL) ונאו-קלאודס רלוונטיות להשוואה תחרותית.",
+   "k": 2026123158,
+   "macro": "השוק בוחן מתי השקעות ענק בבינה מלאכותית יתורגמו לרווחים ממשיים.",
+   "src": "Yahoo Finance",
+   "sum": "לפי Yahoo Finance, מיקרוסופט מקדמת מונטיזציה של הבינה המלאכותית, וקרנות גידור החלו לשים לב. המניה נסגרה ב-462.17 דולר (עלייה של 0.07%).",
+   "t": [
+    "MSFT",
+    "ORCL"
+   ],
+   "title": "דחיפת מיקרוסופט למונטיזציה של הבינה המלאכותית צוברת תאוצה. קרנות גידור שמות לב",
+   "tone": "pos",
+   "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-ai-monetization-push-gaining-202211339.html?.tsrc=rss",
    "auto": true
   }
  ]
