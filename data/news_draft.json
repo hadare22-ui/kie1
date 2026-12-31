@@ -1,50 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-30T23:46+02:00",
+  "generated": "2026-12-31T08:28+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 1727,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2123,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15915,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2592,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: אורקל לוותה לכאורה עד 15.7 מיליארד דולר מברודקום כדי לרכוש ש",
-   "main item duplicate: אס-קיי הייניקס הזמינה ציוד ייצור שבבים מ-ASML בשווי 6.5 מילי",
-   "main item duplicate: TrendForce צופה ירידה של 3% עד 8% במחירי NAND ועודף היצע ב-2",
-   "main item duplicate: ברודקום עשויה להלוות לאורקל 15.7 מיליארד דולר עבור המתחרה של"
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 288,
-  "items": 281,
+  "items_collected": 291,
+  "items": 285,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -65,70 +27,36 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 16,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 3,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 2,
-  "pruned": []
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
+  "pruned": [
+   "a2026122063.json",
+   "a2026122067.json",
+   "a2026122057.json",
+   "a2026122058.json",
+   "a2026122051.json",
+   "a2026122064.json",
+   "a2026122068.json",
+   "a2026122052.json",
+   "a2026122060.json",
+   "a2026122054.json",
+   "a2026122056.json",
+   "a2026122055.json",
+   "a2026122053.json",
+   "a2026122059.json",
+   "a2026122065.json",
+   "a2026122066.json",
+   "a2026122050.json",
+   "a2026122061.json",
+   "a2026122062.json"
+  ]
  },
- "main": [
-  {
-   "cat": "AI",
-   "d": "30.12.2026",
-   "eff": {
-    "NVDA": "-",
-    "AMD": "-",
-    "GOOG": "+",
-    "MSFT": "+",
-    "AMZN": "+",
-    "ORCL": "±",
-    "ANT": "±"
-   },
-   "impact": "אנבידיה ו-AMD עשויות לחוש בלחץ תחרותי, ואלפבית, מיקרוסופט, אמזון ואורקל נהנות מיכולת להתאים את החומרה לצרכים שלהן.",
-   "k": 2026123084,
-   "macro": "הפיתוח העצמאי של שבבים מצביע על שינוי מבני בשרשרת ערך ה-AI, שבו הרווחיות עשויה לעבור בין השחקנים.",
-   "src": "Yahoo Finance",
-   "sum": "הדיון בשוק מתמקד בכך שחברות ענק מפתחות שבבי AI מותאמים אישית במקום להסתמך כולו על שבבים גנריים. המגמה מוצגת כמשנה את מאזן הכוחות בין שחקני השבבים לבין חברות הענן.",
-   "t": [
-    "NVDA",
-    "AMD",
-    "GOOG",
-    "MSFT",
-    "AMZN",
-    "ORCL",
-    "ANT"
-   ],
-   "title": "מירוץ ה-AI הופך למירוץ שבבים מותאמים אישית",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/video/the-ai-race-is-becoming-a-custom-chip-race-211552261.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "קמעונאות",
-   "d": "30.12.2026",
-   "eff": {
-    "AMZN": "±",
-    "WMT": "±"
-   },
-   "impact": "אמזון היא המושפעת הישירה, והשאלה היא מידת הפגיעה בשולי הרווח של פעילות הקמעונאות.",
-   "k": 2026123085,
-   "macro": "מלחמת המחירים בקמעונאות האינטרנטית ממשיכה להשפיע על ציפיות הרווחיות של ענקיות המסחר.",
-   "src": "Investing.com",
-   "sum": "ניסיון ההנחות של אמזון בינואר מעמיד במוקד את עלות ההתאמה למחירים נמוכים יותר.",
-   "t": [
-    "AMZN",
-    "WMT"
-   ],
-   "title": "הניסיון של אמזון בינואר מעמיד במוקד את עלות ההתאמה להנחות",
-   "tone": "acc",
-   "url": "https://www.investing.com/analysis/amazons-january-trial-puts-the-cost-of-matching-a-discount-in-focus-200694428",
-   "auto": true
-  }
- ]
+ "main": []
 }
