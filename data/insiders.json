@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:10:41+00:00",
+ "generated": "2026-12-31T21:33:10+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -85992,6 +85992,43 @@
     ]
    ],
    "icik": 1326801
+  },
+  "0001354116-26-000007": {
+   "t": "MU",
+   "filed": "2026-12-31",
+   "v": 3,
+   "owner": "MaryAnn Wright",
+   "role": "דירקטור",
+   "tx": [
+    [
+     "2026-12-29",
+     "S",
+     2000.0,
+     798.96,
+     21333.0,
+     false,
+     false
+    ],
+    [
+     "2026-12-29",
+     "S",
+     1500.0,
+     776.51,
+     19833.0,
+     false,
+     false
+    ],
+    [
+     "2026-12-29",
+     "S",
+     1500.0,
+     769.0,
+     18333.0,
+     false,
+     false
+    ]
+   ],
+   "icik": 723125
   }
  },
  "tickers": {
@@ -92752,12 +92789,12 @@
   "MU": {
    "days": 90,
    "buy": 0,
-   "sell": 35489861,
-   "net": -35489861,
+   "sell": 39406046,
+   "net": -39406046,
    "nb": 0,
    "ns": 3,
-   "n": 34,
-   "plan": 0.89,
+   "n": 37,
+   "plan": 0.801,
    "people": [
     {
      "who": "Scott J Deboer",
@@ -92767,21 +92804,33 @@
      "n": 3
     },
     {
+     "who": "MaryAnn Wright",
+     "role": "דירקטור",
+     "buy": 0,
+     "sell": 7832370,
+     "n": 6
+    },
+    {
      "who": "Michael Charles Ray",
      "role": "סמנכ״ל",
      "buy": 0,
      "sell": 5883460,
      "n": 28
-    },
-    {
-     "who": "MaryAnn Wright",
-     "role": "דירקטור",
-     "buy": 0,
-     "sell": 3916185,
-     "n": 3
     }
    ],
    "rows": [
+    {
+     "d": "2026-12-29",
+     "who": "MaryAnn Wright",
+     "role": "דירקטור",
+     "k": "sell",
+     "sh": 5000,
+     "v": 3916185,
+     "px": 783.24,
+     "after": 18333,
+     "plan": false,
+     "n": 3
+    },
     {
      "d": "2026-12-23",
      "who": "MaryAnn Wright",
@@ -92844,6 +92893,15 @@
     }
    ],
    "hist": [
+    {
+     "d": "2026-12-29",
+     "who": "MaryAnn Wright",
+     "role": "דירקטור",
+     "k": "sell",
+     "sh": 5000,
+     "v": 3916185,
+     "plan": false
+    },
     {
      "d": "2026-12-23",
      "who": "MaryAnn Wright",
