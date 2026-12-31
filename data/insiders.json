@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:33:14+00:00",
+ "generated": "2026-12-31T06:37:38+00:00",
  "by": "scripts/collect_insiders.py",
  "src": "SEC — טופס 4",
  "filings": {
@@ -85918,6 +85918,80 @@
    "role": "חשב ראשי",
    "tx": [],
    "icik": 1652044
+  },
+  "0001140361-26-049908": {
+   "t": "AAPL",
+   "filed": "2026-12-30",
+   "v": 3,
+   "owner": "Jennifer Newstead",
+   "role": "סמנכ״ל",
+   "tx": [
+    [
+     "2026-12-29",
+     "S",
+     2480.0,
+     344.24,
+     24536.0,
+     true,
+     false
+    ]
+   ],
+   "icik": 320193
+  },
+  "0000950103-26-020033": {
+   "t": "META",
+   "filed": "2026-12-30",
+   "v": 3,
+   "owner": "Javier Olivan",
+   "role": "סמנכ״ל תפעול",
+   "tx": [
+    [
+     "2026-12-28",
+     "S",
+     837.0,
+     725.77,
+     5831.0,
+     true,
+     false
+    ],
+    [
+     "2026-12-28",
+     "S",
+     82.0,
+     725.77,
+     4850.0,
+     true,
+     false
+    ],
+    [
+     "2026-12-28",
+     "S",
+     57.0,
+     725.77,
+     377.0,
+     true,
+     false
+    ],
+    [
+     "2026-12-28",
+     "S",
+     82.0,
+     725.77,
+     4850.0,
+     true,
+     false
+    ],
+    [
+     "2026-12-28",
+     "S",
+     408.0,
+     725.77,
+     71725.0,
+     true,
+     false
+    ]
+   ],
+   "icik": 1326801
   }
  },
  "tickers": {
@@ -88355,12 +88429,12 @@
   "NBIS": {
    "days": 90,
    "buy": 330441,
-   "sell": 142083009,
-   "net": -141752568,
+   "sell": 123019108,
+   "net": -122688667,
    "nb": 1,
-   "ns": 7,
-   "n": 58,
-   "plan": 0.866,
+   "ns": 4,
+   "n": 55,
+   "plan": 1.0,
    "people": [
     {
      "who": "Ophir Nave",
@@ -88368,27 +88442,6 @@
      "buy": 0,
      "sell": 117765468,
      "n": 12
-    },
-    {
-     "who": "Arkadiy Volozh",
-     "role": "מנכ״ל",
-     "buy": 0,
-     "sell": 8846096,
-     "n": 1
-    },
-    {
-     "who": "Andrey Korolenko",
-     "role": "נושא משרה",
-     "buy": 0,
-     "sell": 6811714,
-     "n": 1
-    },
-    {
-     "who": "Danila Shtan",
-     "role": "סמנכ״ל טכנולוגיות",
-     "buy": 0,
-     "sell": 3406091,
-     "n": 1
     },
     {
      "who": "John Wilson Boynton IV",
@@ -88647,42 +88700,6 @@
      "after": 454685,
      "plan": true,
      "n": 12
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Arkadiy Volozh",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 37778,
-     "v": 8846096,
-     "px": 234.16,
-     "after": 785236,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Andrey Korolenko",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 29090,
-     "v": 6811714,
-     "px": 234.16,
-     "after": 522248,
-     "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Danila Shtan",
-     "role": "סמנכ״ל טכנולוגיות",
-     "k": "sell",
-     "sh": 14546,
-     "v": 3406091,
-     "px": 234.16,
-     "after": 260217,
-     "plan": false,
-     "n": 1
     }
    ],
    "hist": [
@@ -90550,26 +90567,26 @@
   "BE": {
    "days": 90,
    "buy": 0,
-   "sell": 9751685,
-   "net": -9751685,
+   "sell": 7413202,
+   "net": -7413202,
    "nb": 0,
    "ns": 6,
-   "n": 10,
-   "plan": 0.682,
+   "n": 9,
+   "plan": 0.582,
    "people": [
-    {
-     "who": "Aman Joshi",
-     "role": "נושא משרה",
-     "buy": 0,
-     "sell": 3925321,
-     "n": 3
-    },
     {
      "who": "John T Chambers",
      "role": "דירקטור",
      "buy": 0,
      "sell": 1795880,
      "n": 1
+    },
+    {
+     "who": "Aman Joshi",
+     "role": "נושא משרה",
+     "buy": 0,
+     "sell": 1586838,
+     "n": 2
     },
     {
      "who": "Maciej Kurzymski",
@@ -90706,18 +90723,6 @@
      "v": 1795880,
      "px": 203.43,
      "after": 199505,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Aman Joshi",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 8437,
-     "v": 2338483,
-     "px": 277.17,
-     "after": 147092,
      "plan": true,
      "n": 1
     }
@@ -92500,12 +92505,12 @@
   "SNDK": {
    "days": 90,
    "buy": 0,
-   "sell": 4515521,
-   "net": -4515521,
+   "sell": 3474557,
+   "net": -3474557,
    "nb": 0,
    "ns": 3,
-   "n": 12,
-   "plan": 0.476,
+   "n": 11,
+   "plan": 0.319,
    "people": [
     {
      "who": "Michael Pokorny",
@@ -92518,8 +92523,8 @@
      "who": "Bernard Shek",
      "role": "נושא משרה",
      "buy": 0,
-     "sell": 1735920,
-     "n": 2
+     "sell": 694956,
+     "n": 1
     },
     {
      "who": "Alper Ilkbahar",
@@ -92575,18 +92580,6 @@
      "v": 694956,
      "px": 144.78,
      "after": 197328,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Bernard Shek",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 4800,
-     "v": 1040964,
-     "px": 216.87,
-     "after": 204704,
      "plan": true,
      "n": 1
     }
@@ -93811,26 +93804,17 @@
      "sh": 102,
      "v": 31972,
      "plan": true
-    },
-    {
-     "d": "2025-12-30",
-     "who": "John Kent Walker",
-     "role": "נשיא",
-     "k": "sell",
-     "sh": 17829,
-     "v": 5614095,
-     "plan": true
     }
    ]
   },
   "AMZN": {
    "days": 90,
    "buy": 0,
-   "sell": 18529722,
-   "net": -18529722,
+   "sell": 18278222,
+   "net": -18278222,
    "nb": 0,
    "ns": 7,
-   "n": 55,
+   "n": 54,
    "plan": 1.0,
    "people": [
     {
@@ -93858,8 +93842,8 @@
      "who": "Douglas J Herrington",
      "role": "מנכ״ל",
      "buy": 0,
-     "sell": 3349859,
-     "n": 16
+     "sell": 3098359,
+     "n": 15
     },
     {
      "who": "Brian T Olsavsky",
@@ -94013,18 +93997,6 @@
      "v": 243470,
      "px": 243.47,
      "after": 473681,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Douglas J Herrington",
-     "role": "מנכ״ל",
-     "k": "sell",
-     "sh": 1000,
-     "v": 251500,
-     "px": 251.5,
-     "after": 474681,
      "plan": true,
      "n": 1
     }
@@ -94494,11 +94466,11 @@
   "PLTR": {
    "days": 90,
    "buy": 122253519,
-   "sell": 247810599,
-   "net": -125557080,
+   "sell": 247556636,
+   "net": -125303117,
    "nb": 1,
    "ns": 8,
-   "n": 150,
+   "n": 149,
    "plan": 1.0,
    "people": [
     {
@@ -94547,8 +94519,8 @@
      "who": "Lauren Elaina Friedman Stat",
      "role": "דירקטור",
      "buy": 0,
-     "sell": 1757139,
-     "n": 4
+     "sell": 1503176,
+     "n": 3
     },
     {
      "who": "Jeffrey Buckley",
@@ -94863,18 +94835,6 @@
      "v": 1000174,
      "px": 199.0,
      "after": 46402,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Lauren Elaina Friedman Stat",
-     "role": "דירקטור",
-     "k": "sell",
-     "sh": 1337,
-     "v": 253963,
-     "px": 189.95,
-     "after": 51428,
      "plan": true,
      "n": 1
     }
@@ -95452,26 +95412,26 @@
   "MRVL": {
    "days": 90,
    "buy": 0,
-   "sell": 11432062,
-   "net": -11432062,
+   "sell": 8811562,
+   "net": -8811562,
    "nb": 0,
    "ns": 5,
-   "n": 9,
-   "plan": 0.951,
+   "n": 8,
+   "plan": 0.936,
    "people": [
-    {
-     "who": "Chris Koopmans",
-     "role": "סמנכ״ל תפעול",
-     "buy": 0,
-     "sell": 5994600,
-     "n": 3
-    },
     {
      "who": "Matthew J Murphy",
      "role": "מנכ״ל",
      "buy": 0,
      "sell": 4005825,
      "n": 3
+    },
+    {
+     "who": "Chris Koopmans",
+     "role": "סמנכ״ל תפעול",
+     "buy": 0,
+     "sell": 3374100,
+     "n": 2
     },
     {
      "who": "Sandeep Bharathi",
@@ -95590,18 +95550,6 @@
      "px": 273.59,
      "after": 909,
      "plan": false,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Chris Koopmans",
-     "role": "סמנכ״ל תפעול",
-     "k": "sell",
-     "sh": 10000,
-     "v": 2620500,
-     "px": 262.05,
-     "after": 207941,
-     "plan": true,
      "n": 1
     }
    ],
@@ -95922,7 +95870,7 @@
    "nb": 0,
    "ns": 0,
    "n": 0,
-   "none": 13,
+   "none": 1,
    "rows": [],
    "hist": [
     {
@@ -96094,12 +96042,12 @@
   "AAPL": {
    "days": 90,
    "buy": 0,
-   "sell": 169209970,
-   "net": -169209970,
+   "sell": 170063685,
+   "net": -170063685,
    "nb": 0,
    "ns": 8,
-   "n": 37,
-   "plan": 0.583,
+   "n": 38,
+   "plan": 0.585,
    "people": [
     {
      "who": "Timothy D Cook",
@@ -96133,8 +96081,8 @@
      "who": "Jennifer Newstead",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 9900953,
-     "n": 12
+     "sell": 10754668,
+     "n": 13
     },
     {
      "who": "John Ternus",
@@ -96159,6 +96107,18 @@
     }
    ],
    "rows": [
+    {
+     "d": "2026-12-29",
+     "who": "Jennifer Newstead",
+     "role": "סמנכ״ל",
+     "k": "sell",
+     "sh": 2480,
+     "v": 853715,
+     "px": 344.24,
+     "after": 24536,
+     "plan": true,
+     "n": 1
+    },
     {
      "d": "2026-12-22",
      "who": "Jennifer Newstead",
@@ -96413,6 +96373,15 @@
     }
    ],
    "hist": [
+    {
+     "d": "2026-12-29",
+     "who": "Jennifer Newstead",
+     "role": "סמנכ״ל",
+     "k": "sell",
+     "sh": 2480,
+     "v": 853715,
+     "plan": true
+    },
     {
      "d": "2026-12-22",
      "who": "Jennifer Newstead",
@@ -97384,12 +97353,12 @@
   "META": {
    "days": 90,
    "buy": 0,
-   "sell": 37525694,
-   "net": -37525694,
+   "sell": 38530160,
+   "net": -38530160,
    "nb": 0,
    "ns": 6,
-   "n": 67,
-   "plan": 0.623,
+   "n": 71,
+   "plan": 0.633,
    "people": [
     {
      "who": "Marc L Andreessen",
@@ -97402,8 +97371,8 @@
      "who": "Javier Olivan",
      "role": "סמנכ״ל תפעול",
      "buy": 0,
-     "sell": 11537425,
-     "n": 48
+     "sell": 12541891,
+     "n": 52
     },
     {
      "who": "Susan J LI",
@@ -97435,6 +97404,18 @@
     }
    ],
    "rows": [
+    {
+     "d": "2026-12-28",
+     "who": "Javier Olivan",
+     "role": "סמנכ״ל תפעול",
+     "k": "sell",
+     "sh": 1384,
+     "v": 1004466,
+     "px": 725.77,
+     "after": 71725,
+     "plan": true,
+     "n": 4
+    },
     {
      "d": "2026-12-21",
      "who": "Javier Olivan",
@@ -97653,6 +97634,15 @@
     }
    ],
    "hist": [
+    {
+     "d": "2026-12-28",
+     "who": "Javier Olivan",
+     "role": "סמנכ״ל תפעול",
+     "k": "sell",
+     "sh": 1384,
+     "v": 1004466,
+     "plan": true
+    },
     {
      "d": "2026-12-21",
      "who": "Javier Olivan",
@@ -98354,27 +98344,18 @@
      "sh": 517,
      "v": 336262,
      "plan": true
-    },
-    {
-     "d": "2025-12-30",
-     "who": "Jennifer Newstead",
-     "role": "נושא משרה",
-     "k": "sell",
-     "sh": 519,
-     "v": 341860,
-     "plan": true
     }
    ]
   },
   "WMT": {
    "days": 90,
    "buy": 0,
-   "sell": 35999223,
-   "net": -35999223,
+   "sell": 35582627,
+   "net": -35582627,
    "nb": 0,
    "ns": 6,
-   "n": 21,
-   "plan": 0.905,
+   "n": 20,
+   "plan": 0.904,
    "people": [
     {
      "who": "Suresh Kumar",
@@ -98394,8 +98375,8 @@
      "who": "Daniel J Bartlett",
      "role": "סמנכ״ל",
      "buy": 0,
-     "sell": 3656766,
-     "n": 4
+     "sell": 3240170,
+     "n": 3
     },
     {
      "who": "Christopher James Nicholas",
@@ -98585,18 +98566,6 @@
      "v": 575000,
      "px": 115.0,
      "after": 110432,
-     "plan": true,
-     "n": 1
-    },
-    {
-     "d": "2026-10-01",
-     "who": "Daniel J Bartlett",
-     "role": "סמנכ״ל",
-     "k": "sell",
-     "sh": 3990,
-     "v": 416596,
-     "px": 104.41,
-     "after": 618359,
      "plan": true,
      "n": 1
     }
@@ -99322,7 +99291,7 @@
    "nb": 0,
    "ns": 0,
    "n": 0,
-   "none": 16,
+   "none": 15,
    "rows": [],
    "hist": [
     {
