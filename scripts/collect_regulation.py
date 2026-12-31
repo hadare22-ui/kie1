@@ -523,7 +523,8 @@ def explain(markets, prev, today, log, key):
     for lst in markets.values():
         for it in lst:
             p = prev.get(it["id"])
-            redo = p and p.get("state") == "rejected" and str(p.get("reason") or "").startswith("בדיקה שנייה: ") and (omission_only(p["reason"]) or not p.get("fx"))
+            redo = p and p.get("state") == "rejected" and ((str(p.get("reason") or "").startswith("בדיקה שנייה: ") and (omission_only(p["reason"]) or not p.get("fx")))
+                                                            or str(p.get("reason") or "") == "סטטוס לא תקין")  # 31.12: נפסל רק על הסטטוס — מוסבר מחדש
             if p and p.get("xv") == XV and p.get("state") in ("ok", "rejected", "dropped") and not redo:
                 it["state"], it["xv"] = p["state"], XV
                 for f in ("title_he", "what", "status", "dates", "level", "reason", "fx"):
