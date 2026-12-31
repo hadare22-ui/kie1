@@ -1,80 +1,12 @@
 {
  "log": {
-  "generated": "2026-12-31T19:53+02:00",
+  "generated": "2026-12-31T20:25+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 3235,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 4026,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 2950,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3627,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15527,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 147,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15560,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2659,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: ברודקום מוכנה להלוות לאורקל עד 15.7 מיליארד דולר עבור שבבי O",
-   "main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מתקדם מ-ASML בהיקף של "
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 295,
-  "items": 287,
+  "items_collected": 294,
+  "items": 286,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -95,81 +27,16 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 18,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 3,
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 3,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "פינטק",
-   "d": "31.12.2026",
-   "eff": {
-    "HOOD": "±"
-   },
-   "impact": "רובינהוד (HOOD) חשופה לפעילות הקריפטו של לקוחותיה ולכן נהנית מעליות בביטקוין. מניית רובינהוד ירדה ב-2.48% ל-70.28 דולר ב-30.12.",
-   "k": 2026123161,
-   "macro": "עניין המשקיעים בנכסים דיגיטליים נשען על תנאי השוק ועל סיכוני טכנולוגיה חדשים כמו מחשוב קוונטי.",
-   "src": "Investing.com",
-   "sum": "ביטקוין עלה מעל 51,000 דולר בעקבות פשרה באבטחה מול איומי מחשוב קוונטי, שמזינה את הרלי לסוף השנה. ההשפעה על מניית רובינהוד (HOOD), שחשופה לקריפטו, מוגבלת לעת עתה על פי המידע הזמין.",
-   "t": [
-    "HOOD"
-   ],
-   "title": "ביטקוין עולה מעל 51,000 דולר בעקבות פשרה באבטחה מפני מחשבים קוונטיים",
-   "tone": "acc",
-   "url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-tops-51000-as-quantumsecurity-compromise-fuels-yearend-rally-5108469",
-   "auto": true
-  },
-  {
-   "cat": "מאקרו",
-   "d": "31.12.2026",
-   "eff": {
-    "CVX": "+",
-    "NVDA": "-",
-    "MU": "-"
-   },
-   "impact": "שברון (CVX) נהנית מעליית מחירי הנפט. מניות הטכנולוגיה בתיק, כולל אנבידיה (NVDA) ומיקרון (MU), חשופות לירידה כללית בשוק.",
-   "k": 2026123162,
-   "macro": "זינוק הנפט והחולשה בחוזים העתידיים מעלים שאלות על תנאי השוק לקראת שנת 2027.",
-   "src": "Yahoo Finance",
-   "sum": "חוזים עתידיים על המדדים הרחבים ירדו לפני יום המסחר האחרון של השנה, בעוד מחירי הנפט זינקו. מניית שברון (CVX) נסחרה ב-213.12 דולר, ירידה של 0.93% ב-30.12.",
-   "t": [
-    "CVX",
-    "NVDA",
-    "MU"
-   ],
-   "title": "חוזים עתידיים על דאו ג׳ונס, S&P 500 ו-Nasdaq יורדים לפני יום המסחר האחרון של השנה, והנפט מזנק",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "31.12.2026",
-   "eff": {
-    "SNDK": "+",
-    "SKHY": "-",
-    "MU": "±"
-   },
-   "impact": "סנדיסק (SNDK) ואס-קיי הייניקס (SKHY) הן שתי המניות שהפערים ביניהן מודגשים. מיקרון (MU) נמצאת באותו ענף.",
-   "k": 2026123163,
-   "macro": "פריחת שבבי ה-AI לא התפזרה באופן אחיד בין החברות, וזה מדגיש את ההבדל בין סוגי הזיכרון והתמחור של כל חברה.",
-   "src": "Yahoo Finance",
-   "sum": "סיכום השנה מציג פערי ביצועים גדולים בין מניות השבבים: סנדיסק זינקה בכ-192% ואילו אס-קיי הייניקס ירדה בכ-30%. מניית סנדיסק נסחרה ב-85.55 דולר ב-30.12.",
-   "t": [
-    "SNDK",
-    "SKHY",
-    "MU"
-   ],
-   "title": "מזינוק של 192% בסנדיסק לירידה של 30% באס-קיי הייניקס: המנצחים והמפסידים של פריחת שבבי הבינה המלאכותית ב-2026",
-   "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/sandisk-192-surge-sk-hynix-113005801.html?.tsrc=rss",
-   "auto": true
-  }
- ]
+ "main": []
 }
