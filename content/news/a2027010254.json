@@ -1,23 +1,21 @@
 {
- "cat": "גיאופוליטיקה",
+ "cat": "תוכנה",
  "d": "02.01.2027",
  "eff": {
-  "TSM": "-",
-  "NVDA": "-",
-  "AMD": "-"
+  "ANT": "-",
+  "DXYZ": "-"
  },
- "impact": "TSMC, אנבידיה ו-AMD חשופות לסיכון גיאופוליטי סביב טייוואן, שכן שם מרוכזת חלק גדול מייצור השבבים המתקדמים שלהן.",
+ "impact": "אנתרופיק עצמה (ANT) נחלשת, ודי״קסיי זי (DXYZ) שמחזיקה בה נחשפת לירידה.",
  "k": 2027010254,
- "macro": "מתיחות גיאופוליטית בין ארה״ב לסין משפיעה על יציבות שרשרת האספקה הגלובלית של מוליכים למחצה.",
+ "macro": "תנודתיות חדה במניות ה-AI הפרטיות-לשעבר מעלה שאלות על תלות השוק בחברות בודדות.",
  "src": "Yahoo Finance",
- "sum": "הנשיא טראמפ הזהיר כי חוק השבבים עלול להפוך פלישה סינית לטייוואן לבלתי נמנעת. TSMC נסחרת ב-339.09 דולר לאחר ירידה של 0.67%.",
+ "sum": "מניית אנתרופיק ירדה ב-6% ליום 31.12 ונסחרת ב-144.70 דולר (-5.65%). לטרהוולף, לפי הכתבה, יש 19 מיליארד דולר תלויים בחברה.",
  "t": [
-  "TSM",
-  "NVDA",
-  "AMD"
+  "ANT",
+  "DXYZ"
  ],
- "title": "טראמפ מזהיר: חוק השבבים עלול להפוך פלישה סינית לטייוואן ל״בלתי נמנעת״",
- "tone": "warn",
- "url": "https://www.tikr.com/blog/trump-warns-the-chip-law-could-make-a-chinese-invasion-of-taiwan-inevitable-tsmc-holders-cant-shrug-that-off?ref=yahoofinance&tlnk=yf-270101-g6xf3wm6&.tsrc=rss",
+ "title": "אנתרופיק צנחה ב-6%, ולטרהוולף יש 19 מיליארד דולר תלויים בה",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/people-are-declauding-terawulf-has-19-billion-riding-on-anthropic-after-anthropics-6-drop?ref=yahoofinance&tlnk=yf-270101-v68rw2mp&.tsrc=rss",
  "auto": true
 }

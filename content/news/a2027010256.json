@@ -1,0 +1,19 @@
+{
+ "cat": "אנרגיה",
+ "d": "02.01.2027",
+ "eff": {
+  "CVX": "+"
+ },
+ "impact": "שברון (CVX) נהנית מעליית מחירי הנפט, לפי הכתבה.",
+ "k": 2027010256,
+ "macro": "מחירי הנפט מושפעים ממלאי חיץ נמוך ומהתנודתיות הגיאופוליטית במזרח התיכון.",
+ "src": "Yahoo Finance",
+ "sum": "הנפט נסחר עם מלאי חיץ קטן, וברנט זינקה ב-7% בסיום 2026. שברון נסחרת ב-215.87 דולר (+1.29%) ביום 31.12.",
+ "t": [
+  "CVX"
+ ],
+ "title": "הנפט מסיים את 2026 עם ״מלאי חיץ קטן״, כשברנט זינקה ב-7%",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/oil-ends-2026-with-little-stock-buffer-as-brent-jumps-7-thats-good-news-for-exxon?ref=yahoofinance&tlnk=yf-270101-r76g2cwv&.tsrc=rss",
+ "auto": true
+}
