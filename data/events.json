@@ -467,6 +467,21 @@
     "usco:AVGO",
     "usco:ORCL"
    ]
+  },
+  "https://www.ice.co.il/realestate/news/article/1143519": {
+   "day": "01.01.2027",
+   "title": "לפי שווי של 1.4 מיליארד שקל: ישראל קנדה מוכרת נתח מ-ICR",
+   "targets": [
+    "ilco:LUMI"
+   ]
+  },
+  "https://www.tikr.com/blog/openais-own-chips-just-got-15-7-billion-of-broadcom-financing-amd-has-a-big-problem?ref=yahoofinance&tlnk=yf-261231-rhrj9pm3&.tsrc=rss": {
+   "day": "31.12.2026",
+   "title": "השבבים המותאמים של OpenAI קיבלו מימון של 15.7 מיליארד דולר מברודקום. ל-AMD יש בעיה גדולה",
+   "targets": [
+    "usco:AMD",
+    "usco:AVGO (ללא שינוי)"
+   ]
   }
  },
  "sections": {
@@ -483,7 +498,7 @@
   "usco:PLTR": "2026-12-27T08:29+02:00",
   "ilco:DSCT": "2026-12-28T20:26+02:00",
   "ilco:FIBI": "2026-12-28T20:26+02:00",
-  "ilco:LUMI": "2026-12-28T20:26+02:00",
+  "ilco:LUMI": "2027-01-01T09:10+02:00",
   "ilco:MZTF": "2026-12-28T20:26+02:00",
   "usco:AVGO": "2027-01-01T08:28+02:00",
   "il:debt": "2026-12-28T08:26+02:00",
@@ -492,11 +507,20 @@
   "ilco:MGDL": "2026-12-28T15:27+02:00",
   "ilco:PHOE": "2026-12-30T22:51+02:00",
   "usco:CRWV": "2026-12-28T20:26+02:00",
-  "usco:AMD": "2026-12-29T08:27+02:00",
+  "usco:AMD": "2027-01-01T09:10+02:00",
   "usco:ORCL": "2027-01-01T08:28+02:00",
   "ilco:TEVA": "2026-12-30T08:28+02:00"
  },
  "log": [
+  {
+   "at": "2027-01-01T09:10+02:00",
+   "updated": [
+    "LUMI: 1 שורות בציר",
+    "AMD: 1 שורות בציר"
+   ],
+   "events": 2,
+   "calls_left": 5
+  },
   {
    "at": "2027-01-01T08:28+02:00",
    "updated": [

@@ -1,0 +1,23 @@
+{
+ "cat": "ענן",
+ "d": "01.01.2027",
+ "eff": {
+  "ORCL": "-",
+  "AVGO": "-",
+  "CRWV": "-"
+ },
+ "impact": "אורקל (ORCL) נחשפת לסיכון כפול בשל תלותה ב-OpenAI; ברודקום (AVGO) שוב חשופה לסיכון מול אותו לקוח.",
+ "k": 2027010162,
+ "macro": "תלות של חברות ענן בלקוח אחד במודל הון נשענת על אשראי, וזה מעלה את רגישות השוק לתנאי המימון.",
+ "src": "Yahoo Finance",
+ "sum": "על פי דיווח, מלווי OpenAI נעשים מחמירים יותר וצינור פרויקט Jupiter מתעכב. מניית אורקל נסחרה ב-111.04 דולר בירידה של 2.10%.",
+ "t": [
+  "ORCL",
+  "AVGO",
+  "CRWV"
+ ],
+ "title": "המלווים של OpenAI מתקשחים וצינור פרויקט Jupiter מתעכב",
+ "tone": "neg",
+ "url": "https://www.tikr.com/blog/oracle-openai-lenders-project-jupiter-pipeline-delay?ref=yahoofinance&tlnk=yf-261231-3frq69rx&.tsrc=rss",
+ "auto": true
+}
