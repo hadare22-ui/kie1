@@ -51,24 +51,24 @@
    }
   },
   "2027-01": {
-   "usd": 0.291577,
-   "calls": 145,
+   "usd": 0.367265,
+   "calls": 196,
    "by": {
     "collect_news": {
-     "usd": 0.022885,
-     "calls": 30
+     "usd": 0.039919,
+     "calls": 52
     },
     "news_deep": {
-     "usd": 0.055483,
-     "calls": 33
+     "usd": 0.098795,
+     "calls": 55
     },
     "events": {
-     "usd": 0.007552,
-     "calls": 7
+     "usd": 0.016415,
+     "calls": 11
     },
     "news_ai": {
-     "usd": 0.01361,
-     "calls": 6
+     "usd": 0.020089,
+     "calls": 9
     },
     "collect_cards": {
      "usd": 0.001387,
@@ -98,5 +98,5 @@
   }
  },
  "limit_usd": 10.0,
- "updated": "2027-01-01T09:25+02:00"
+ "updated": "2027-01-01T15:29+02:00"
 }
