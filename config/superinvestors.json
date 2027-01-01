@@ -8,7 +8,7 @@
   {"he": "Duquesne", "who": "סטנלי דרוקנמילר", "cik": 1536411, "expect": "DUQUESNE"},
   {"he": "ARK", "who": "קתי ווד", "cik": 1697748, "expect": "ARK"},
   {"he": "Altimeter", "who": "בראד גרסטנר", "cik": 1541617, "expect": "ALTIMETER"},
-  {"he": "Pershing Square", "who": "ביל אקמן", "cik": 1336528, "search": "Pershing Square", "exclude": ["HOLDCO"], "expect": "PERSHING"},
+  {"he": "Pershing Square", "who": "ביל אקמן", "cik": 1336528, "ciks": [2026053], "search": "Pershing Square", "exclude": ["HOLDCO"], "expect": "PERSHING"},
   {"he": "Tiger Global", "who": "צ׳ייס קולמן", "cik": 1167483, "expect": "TIGER"},
   {"he": "Coatue", "who": "פיליפ לפונט", "cik": 1135730, "expect": "COATUE"},
   {"he": "Soros Fund Management", "who": "", "cik": 1029160, "expect": "SOROS"},
