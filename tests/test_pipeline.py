@@ -5174,3 +5174,28 @@ class TopicsTest(unittest.TestCase):
             out2 = T.build(now)
             m2 = next(x for x in out2["themes"] if x["id"] == "memory")
             self.assertEqual(m2["n7"], 70)  # ההיסטוריה לא נמחקה
+
+
+class NewYear0101Test(unittest.TestCase):
+    def test_treasury_new_year_file_missing_uses_last_year(self):
+        cd = load_module("collect_data")
+        csv_txt = "Date,3 Mo,6 Mo,1 Yr,2 Yr,5 Yr,10 Yr,30 Yr\n12/31/2026,3.6,3.55,3.5,3.4,3.6,4.1,4.7\n12/30/2026,3.6,3.55,3.5,3.4,3.6,4.1,4.7\n"
+
+        def fake(url, *a, **k):
+            if "/2027/" in url:
+                raise OSError("HTTP Error 404: Not Found")
+            return csv_txt
+        old = cd.http_get
+        cd.http_get = fake
+        try:
+            out = cd.treasury_curve(dt.date(2027, 1, 1))
+        finally:
+            cd.http_get = old
+        self.assertTrue(out)
+
+    def test_13f_does_not_go_back_to_older_report(self):
+        src = (ROOT / "scripts/collect_13f.py").read_text(encoding="utf-8")
+        self.assertIn('fl[0]["period"] < old["period"]', src)
+        cfg = json.loads((ROOT / "config/superinvestors.json").read_text(encoding="utf-8"))
+        ps = next(f for f in cfg["funds"] if f["cik"] == 1336528)
+        self.assertIn(2026053, ps.get("ciks", []))

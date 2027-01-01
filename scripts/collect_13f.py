@@ -314,8 +314,11 @@ def main():
                 raise ValueError(f"שם לא תואם ל-{f['expect']}: {'; '.join(bad)}")
             if not fl:
                 raise ValueError("אין דוח 13F-HR")
-            fill_history(H, cik, fl, budget)
             old = prev_funds.get(cik)
+            if old and old.get("period") and fl[0]["period"] < old["period"]:
+                # 01.01.2027: חיפוש הישות החדשה נכשל והקרן חזרה לדוח ישן (פרשינג: רבעון 3 → רבעון 1) — לא חוזרים אחורה
+                raise ValueError(f"נמצא רק דוח ישן ({fl[0]['period']}) — נשאר הדוח של {old['period']}")
+            fill_history(H, cik, fl, budget)
             if old and old.get("acc") == fl[0]["acc"] and old.get("pv") == PARSE_V and prev_full.get(cik):
                 funds.append(dict(old, port=prev_full[cik]))  # אין דוח חדש — בלי בקשות נוספות
                 continue

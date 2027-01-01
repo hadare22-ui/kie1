@@ -535,7 +535,13 @@ def treasury_curve(today):
     for y in (today.year - 1, today.year):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
                f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-        for r in csv.DictReader(io.StringIO(http_get(url))):
+        try:
+            txt = http_get(url)
+        except Exception:  # noqa: BLE001
+            if y == today.year:
+                continue  # 01.01.2027: קובץ השנה החדשה עוד לא קיים (HTTP 404) — שנה שעברה מספיקה
+            raise
+        for r in csv.DictReader(io.StringIO(txt)):
             try:
                 d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
             except (KeyError, ValueError):
@@ -613,7 +619,13 @@ def treasury_real10(today):
     for y in (today.year - 1, today.year):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
                f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_real_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-        for r in csv.DictReader(io.StringIO(http_get(url))):
+        try:
+            txt = http_get(url)
+        except Exception:  # noqa: BLE001
+            if y == today.year:
+                continue  # 01.01.2027: קובץ השנה החדשה עוד לא קיים (HTTP 404) — שנה שעברה מספיקה
+            raise
+        for r in csv.DictReader(io.StringIO(txt)):
             try:
                 d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
                 v = float(r.get("10 YR") or r.get("10 Yr") or "")
