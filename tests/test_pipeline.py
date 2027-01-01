@@ -5199,3 +5199,18 @@ class NewYear0101Test(unittest.TestCase):
         cfg = json.loads((ROOT / "config/superinvestors.json").read_text(encoding="utf-8"))
         ps = next(f for f in cfg["funds"] if f["cik"] == 1336528)
         self.assertIn(2026053, ps.get("ciks", []))
+
+
+class VcNotRelevant0101Test(unittest.TestCase):
+    def test_not_relevant_without_text_is_not_rejected(self):
+        cn = load_module("collect_news")
+        cn.MARKET = "vc"
+        try:
+            it = {"title": "מסיבה לא ברורה מכונות קפה ומעברי חצייה עושים לכם את זה", "he": True, "ctx": {}}
+            errs, v = cn.check_explained({"title_he": "", "what": "", "why": "", "tickers": [], "level": "לא רלוונטי"}, it, {})
+            self.assertFalse(any("אורך" in e for e in errs), errs)
+            self.assertEqual(v["level"], "לא רלוונטי")
+            errs, _ = cn.check_explained({"title_he": "", "what": "", "why": "", "tickers": [], "level": "משני"}, it, {})
+            self.assertTrue(any("אורך" in e for e in errs))  # ידיעה רלוונטית חייבת הסבר
+        finally:
+            cn.MARKET = "us"

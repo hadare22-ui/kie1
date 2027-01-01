@@ -632,7 +632,9 @@ def check_explained(o, it, port, now=None):
     what, why = strip_source_notes(o.get("what", "")), strip_source_notes(o.get("why", ""))
     if not re.search(r"[\u0590-\u05FF]", title_he + what + why):
         errs.append("לא בעברית")
-    if not (10 <= len(what) <= 420) or not (15 <= len(why) <= 480):
+    not_rel_empty = MARKET in ("il", "vc") and o.get("level") == NOT_REL and not what.strip() and not why.strip()
+    # 01.01.2027: ידיעה "לא רלוונטית" בהון סיכון (כתבה כללית בגיקטיים) בלי הסבר — נפסלה על אורך 0; היא פשוט לא מוצגת
+    if not not_rel_empty and (not (10 <= len(what) <= 420) or not (15 <= len(why) <= 480)):
         errs.append(f"אורך לא תקין (מה קרה {len(what)} תווים, למה זה חשוב {len(why)})")  # 30.12: האורכים — לאבחון ולמשוב למודל
     bad = unknown_numbers(" ".join([title_he, what, why]), src)
     if bad:
