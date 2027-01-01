@@ -1,12 +1,12 @@
 {
  "log": {
-  "generated": "2027-01-01T20:28+02:00",
+  "generated": "2027-01-01T23:46+02:00",
   "model": "claude-haiku-5-5",
   "usage": [],
   "errors": [],
   "rejected": 0,
-  "items_collected": 275,
-  "items": 271,
+  "items_collected": 267,
+  "items": 264,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -30,7 +30,7 @@
    "checked": 0,
    "dead": 0,
    "replaced": 0,
-   "dropped": 2,
+   "dropped": 1,
    "hidden": 0,
    "blocked": []
   },

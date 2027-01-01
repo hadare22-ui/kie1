@@ -51,8 +51,8 @@
    }
   },
   "2027-01": {
-   "usd": 0.428639,
-   "calls": 253,
+   "usd": 0.436972,
+   "calls": 257,
    "by": {
     "collect_news": {
      "usd": 0.052157,
@@ -67,12 +67,12 @@
      "calls": 12
     },
     "news_ai": {
-     "usd": 0.033389,
-     "calls": 16
+     "usd": 0.040877,
+     "calls": 19
     },
     "collect_cards": {
-     "usd": 0.001761,
-     "calls": 3
+     "usd": 0.002607,
+     "calls": 4
     },
     "collect_regulation": {
      "usd": 0.003498,
@@ -98,5 +98,5 @@
   }
  },
  "limit_usd": 10.0,
- "updated": "2027-01-01T20:28+02:00"
+ "updated": "2027-01-01T23:45+02:00"
 }
