@@ -1,80 +1,12 @@
 {
  "log": {
-  "generated": "2027-01-01T17:37+02:00",
+  "generated": "2027-01-01T20:28+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [
-   {
-    "input_tokens": 2815,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3787,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 3111,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 3980,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 612,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 220,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 15809,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2984,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   }
-  ],
-  "errors": [
-   "main item duplicate: על פי דיווחים, ברודקום תלווה לאורקל עד 15.7 מיליארד דולר עבו",
-   "main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מתקדם מ-ASML בהיקף של "
-  ],
+  "usage": [],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 273,
-  "items": 269,
+  "items_collected": 275,
+  "items": 271,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -95,129 +27,16 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 17,
+   "checked": 0,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 5,
+  "main": "unchanged candidates — skipped model call",
+  "main_items": 0,
   "pruned": []
  },
- "main": [
-  {
-   "cat": "שבבים",
-   "d": "01.01.2027",
-   "eff": {
-    "AVGO": "+",
-    "MRVL": "+",
-    "NVDA": "-"
-   },
-   "impact": "ברודקום (AVGO) נהנית ישירות מהביקוש לשבבי מותאמים אישית; מרוול (MRVL) עשויה להיות מושפעת בעקיפין; אנבידיה (NVDA) עשויה לראות תחרות מוגברת בנפחים.",
-   "k": 2027010163,
-   "macro": "המרוץ לשבבי AI מותאמים אישית מתרחב ומשנה את מאזן הכוחות בשרשרת האספקה של מוליכים למחצה.",
-   "src": "Yahoo Finance",
-   "sum": "ניתוח מציג את ברודקום כמנצחת פוטנציאלית אם שבבי ה-TPU של גוגל יגיעו לנפחי השבבים של אנבידיה ב-2027. המניה נסחרה ב-386.85 דולר בסוף המסחר ושינוי יומי של -1.74%.",
-   "t": [
-    "AVGO",
-    "MRVL",
-    "NVDA"
-   ],
-   "title": "ברודקום עשויה להרוויח יותר מגוגל אם שבבי ה-TPU יתאימו לנפח שבבי אנבידיה ב-2027",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/forget-google-broadcom-is-the-real-winner-if-googles-tpus-match-nvidias-chip-volumes-in-2027?ref=yahoofinance&tlnk=yf-270101-j6ff5wxp&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "01.01.2027",
-   "eff": {
-    "TSM": "-",
-    "NVDA": "-",
-    "AMD": "-"
-   },
-   "impact": "טי-אס-אם-סי (TSM) ולאם ריסרץ' חשופות לשיבוש בשרשרת האספקה; אנבידיה (NVDA) ו-AMD מושפעות מהסיכון לייצור שבבים.",
-   "k": 2027010164,
-   "macro": "מתיחות גיאופוליטית סביב שרשראות אספקה קריטיות ממשיכה להוות גורם סיכון מרכזי לתעשיית השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "דיווח מזהיר כי הייטריום הסיני עלול לעצור חלק גדול משרשרת האספקה של המוליכים למחצה. טי-אס-אם-סי נסחרה ב-339.09 דולר עם שינוי יומי של -0.67%, ואנבידיה ב-134.85 דולר עם -1.33%.",
-   "t": [
-    "TSM",
-    "NVDA",
-    "AMD"
-   ],
-   "title": "סין עלולה לשבש חלק גדול משרשרת האספקה של מוליכים למחצה באמצעות הייטריום",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/chinas-yttrium-could-grind-much-of-the-semiconductor-supply-chain-down-to-a-halt-lam-research-and-tsmc-are-exposed?ref=yahoofinance&tlnk=yf-261231-hc7x8rrr&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "פינטק",
-   "d": "01.01.2027",
-   "eff": {
-    "HOOD": "-",
-    "SOFI": "-"
-   },
-   "impact": "רובינהוד (HOOD) חשופה לירידת פעילות הקריפטו והמסחר הקמעונאי; סופי (SOFI) עשויה להיות מושפעת מתנאי מימון מחמירים.",
-   "k": 2027010165,
-   "macro": "הסביבה המוניטרית המחמירה לוחצת על נכסי סיכון, כולל קריפטו וחברות פינטק.",
-   "src": "Investing.com",
-   "sum": "ביטקוין נסחרת מתחת לרף 50 אלף דולר, וכותרות מצביעות על המשך לחץ מריבית ב-2027. רובינהוד (HOOD) נסחרה ב-69.96 דולר עם שינוי יומי של -0.46%.",
-   "t": [
-    "HOOD",
-    "SOFI"
-   ],
-   "title": "ביטקוין נסחר מתחת ל-50 אלף דולר בעקבות לחץ ריבית",
-   "tone": "neg",
-   "url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-pinned-below-50k-as-2027-heralds-more-rate-pain-5109642",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "01.01.2027",
-   "eff": {
-    "AMZN": "+",
-    "ANT": "±"
-   },
-   "impact": "אמזון (AMZN) עשויה להרוויח מהגדלת הביקוש לענן AWS; אנתרופיק (ANT) נסחרה ב-144.70 דולר לאחר ירידה של 5.65%.",
-   "k": 2027010166,
-   "macro": "הוצאות החישוב של חברות ה-AI הופכות לסעיף ענק, וספקי הענן מתחרים על החוזים.",
-   "src": "Yahoo Finance",
-   "sum": "ניתוח מציע כי אמזון עשויה לזכות בחלק מהחישוב שאנתרופיק תכננה לרכוש בהיקף של 3 מיליארד דולר בחודש. אמזון נסחרה ב-270.02 דולר עם שינוי יומי של -0.67%.",
-   "t": [
-    "AMZN",
-    "ANT"
-   ],
-   "title": "אמזון עשויה לזכות בחישוב שאנתרופיק תכננה להוציא עליו 3 מיליארד דולר בחודש",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/forget-spacex-amazon-could-win-the-compute-anthropic-planned-to-spend-3-billion-a-month-on?ref=yahoofinance&tlnk=yf-261231-5h5g53pr&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "זיכרון",
-   "d": "01.01.2027",
-   "eff": {
-    "MU": "-",
-    "SNDK": "-",
-    "SKHY": "-"
-   },
-   "impact": "מיקרון (MU) וסנדיסק (SNDK) חשופות למחזור ירידות בשוק הזיכרון; אס-קיי הייניקס (SKHY) מושפעת באותו אופן.",
-   "k": 2027010167,
-   "macro": "מחזורי הזיכרון רגישים לשינויים בביקוש הגיאוגרפי ובמתחים הסחריים בין ארה״ב לסין.",
-   "src": "Yahoo Finance",
-   "sum": "ניתוח מזהיר כי ללא החלפת הקונים בסין על ידי קונים אמריקאים, שוק הזיכרון עלול להיכנס למחזור ירידות. מיקרון נסחרה ב-680.03 דולר עם שינוי יומי של -2.61%.",
-   "t": [
-    "MU",
-    "SNDK",
-    "SKHY"
-   ],
-   "title": "ללא החלפת הקונים האמריקאים לסין, שוק הזיכרון עלול להיכנס למחזור ירידות",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/unless-us-buyers-replace-china-memory-could-end-up-in-a-down-cycle-per-matt-bryson-micron-isnt-immune?ref=yahoofinance&tlnk=yf-261231-mf537c3w&.tsrc=rss",
-   "auto": true
-  }
- ]
+ "main": []
 }
