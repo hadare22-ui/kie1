@@ -1,8 +1,41 @@
 {
  "log": {
-  "generated": "2027-01-01T23:46+02:00",
+  "generated": "2027-01-02T00:03+02:00",
   "model": "claude-haiku-5-5",
-  "usage": [],
+  "usage": [
+   {
+    "input_tokens": 607,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 217,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 11720,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2464,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  ],
   "errors": [],
   "rejected": 0,
   "items_collected": 267,
@@ -27,16 +60,198 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 0,
+   "checked": 1,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
    "blocked": []
   },
-  "main": "unchanged candidates — skipped model call",
-  "main_items": 0,
-  "pruned": []
+  "main_items": 6,
+  "pruned": [
+   "a2026122277.json",
+   "a2026122267.json",
+   "a2026122283.json",
+   "a2026122271.json",
+   "a2026122282.json",
+   "a2026122263.json",
+   "a2026122265.json",
+   "a2026122279.json",
+   "a2026122272.json",
+   "a2026122255.json",
+   "a2026122284.json",
+   "a2026122250.json",
+   "a2026122266.json",
+   "a2026122276.json",
+   "a2026122268.json",
+   "a2026122281.json",
+   "a2026122260.json",
+   "a2026122287.json",
+   "a2026122293.json",
+   "a2026122256.json",
+   "a2026122274.json",
+   "a2026122280.json",
+   "a2026122273.json",
+   "a2026122295.json",
+   "a2026122285.json",
+   "a2026122259.json",
+   "a2026122252.json",
+   "a2026122290.json",
+   "a2026122286.json",
+   "a2026122270.json",
+   "a2026122261.json",
+   "a2026122253.json",
+   "a2026122278.json",
+   "a2026122292.json",
+   "a2026122264.json",
+   "a2026122291.json",
+   "a2026122275.json",
+   "a2026122294.json",
+   "a2026122297.json",
+   "a2026122254.json",
+   "a2026122251.json",
+   "a2026122289.json",
+   "a2026122257.json",
+   "a2026122269.json",
+   "a2026122296.json",
+   "a2026122298.json",
+   "a2026122288.json",
+   "a2026122262.json",
+   "a2026122258.json"
+  ]
  },
- "main": []
+ "main": [
+  {
+   "cat": "שבבים",
+   "d": "02.01.2027",
+   "eff": {
+    "NVDA": "-",
+    "AVGO": "+",
+    "AMD": "+"
+   },
+   "impact": "אנבידיה וברודקום ו-AMD עשויות להיות מושפעות: ביקוש לחלופות עשוי לפגוע בנתח השוק של אנבידיה ולפתוח הזדמנות לשחקנים אחרים כמו AMD וברודקום.",
+   "k": 2027010250,
+   "macro": "שוק מואצי ה-AI מתבגר ומפוזר יותר, עם לקוחות שמחפשים תלות נמוכה יותר בספק יחיד.",
+   "src": "Yahoo Finance",
+   "sum": "מנכ״ל חברת ענן מסר בבלעדיות כי לקוחות AI מתחילים לחפש חלופות לשבבי אנבידיה, לאחר שעד כה ״הכל היה אנבידיה״. אנבידיה נסחרת ב-134.85 דולר, ירידה של 1.33% ביום האחרון.",
+   "t": [
+    "NVDA",
+    "AVGO",
+    "AMD"
+   ],
+   "title": "מנכ״ל ענן: לקוחות AI מתחילים לבקש חלופות לאנבידיה",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "02.01.2027",
+   "eff": {
+    "ANT": "-",
+    "DXYZ": "-",
+    "AMZN": "±"
+   },
+   "impact": "אנתרופיק נסחרת בבורסה לפי הנתונים, וירידתה מדאיגה את משקיעי התיק; חשיפה עקיפה לסיכון הלקוח הגדול של מרכזי הנתונים, כולל אמזון ואנבידיה כספקיות התשתית.",
+   "k": 2027010251,
+   "macro": "תלות גבוהה של ספקי תשתית בחברה אחת מגדילה את הסיכון במגזר הבינה המלאכותית.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנתרופיק ירדה ב-6% ליום האחרון ונסחרת ב-144.70 דולר. חברת הכרייה טרהוולף מחזיקה בחוזים שמסתכמים ב-19 מיליארד דולר מול אנתרופיק.",
+   "t": [
+    "ANT",
+    "DXYZ",
+    "AMZN"
+   ],
+   "title": "אנתרופיק צנחה ב-6% וטרהוולף חשופה לחברה בהיקף 19 מיליארד דולר",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/people-are-declauding-terawulf-has-19-billion-riding-on-anthropic-after-anthropics-6-drop?ref=yahoofinance&tlnk=yf-270101-v68rw2mp&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "בינה מלאכותית",
+   "d": "02.01.2027",
+   "eff": {
+    "ANT": "-",
+    "DXYZ": "-"
+   },
+   "impact": "אנתרופיק ו-DXYZ (שמחזיקה בחברה) מושפעות ישירות מאמון השוק בנוהלי הפרטיות של החברה.",
+   "k": 2027010252,
+   "macro": "רגולציית בינה מלאכותית מתהדקת, כולל חוק RAISE בניו יורק שנכנס לתוקף היום.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים עולים כי אנתרופיק נחשפה לאירוע הפרת פרטיות, בעקבותיו צפויה ביקורת על נוהלי הנתונים והקשרים עם ספקים. המניה נסחרת ב-144.70 דולר לאחר ירידה של 5.65%.",
+   "t": [
+    "ANT",
+    "DXYZ"
+   ],
+   "title": "מניית אנתרופיק עשויה להיסחר בהנחה לאחר הפרת פרטיות",
+   "tone": "neg",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-ant-stock-may-trade-200729824.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "02.01.2027",
+   "eff": {
+    "MU": "+",
+    "SNDK": "+",
+    "SKHY": "+"
+   },
+   "impact": "מיקרון וסנדיסק ו-SK Hynix מושפעות מהביקוש החזק לזיכרון; מיקרון נהנית מרווחיות גבוהה בעוד שהירידה היומית מעידה על חששות מתנודתיות.",
+   "k": 2027010253,
+   "macro": "הביקוש לזיכרון מגיע ממרכזי נתונים ומשמש כמדד לבריאות שרשרת האספקה של ה-AI.",
+   "src": "Yahoo Finance",
+   "sum": "צ׳מת׳ פאליהפיטיה טען כי הרווחים של יצרניות הזיכרון עולים על יצירת שווי השוק של אנתרופיק, ורווחי מיקרון מאשרים את הטענה. מיקרון נסחרת ב-680.03 דולר לאחר ירידה של 2.61%.",
+   "t": [
+    "MU",
+    "SNDK",
+    "SKHY"
+   ],
+   "title": "רווחי יצרניות הזיכרון עולים על שווי השוק שנוצר באנתרופיק",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/memory-makers-gains-exceed-the-total-market-cap-creation-of-anthropic-per-chamath-palihapitiya-microns-profits-back-him-up?ref=yahoofinance&tlnk=yf-270101-fv8r25cv&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "גיאופוליטיקה",
+   "d": "02.01.2027",
+   "eff": {
+    "TSM": "-",
+    "NVDA": "-",
+    "AMD": "-"
+   },
+   "impact": "TSMC, אנבידיה ו-AMD חשופות לסיכון גיאופוליטי סביב טייוואן, שכן שם מרוכזת חלק גדול מייצור השבבים המתקדמים שלהן.",
+   "k": 2027010254,
+   "macro": "מתיחות גיאופוליטית בין ארה״ב לסין משפיעה על יציבות שרשרת האספקה הגלובלית של מוליכים למחצה.",
+   "src": "Yahoo Finance",
+   "sum": "הנשיא טראמפ הזהיר כי חוק השבבים עלול להפוך פלישה סינית לטייוואן לבלתי נמנעת. TSMC נסחרת ב-339.09 דולר לאחר ירידה של 0.67%.",
+   "t": [
+    "TSM",
+    "NVDA",
+    "AMD"
+   ],
+   "title": "טראמפ מזהיר: חוק השבבים עלול להפוך פלישה סינית לטייוואן ל״בלתי נמנעת״",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/trump-warns-the-chip-law-could-make-a-chinese-invasion-of-taiwan-inevitable-tsmc-holders-cant-shrug-that-off?ref=yahoofinance&tlnk=yf-270101-g6xf3wm6&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "רגולציה",
+   "d": "02.01.2027",
+   "eff": {
+    "META": "-"
+   },
+   "impact": "מטא עשויה להיות מושפעת מעלויות משפטיות ומסיכון מוניטיני; הידיעה מאותתת על סיכון רגולטורי לחברה.",
+   "k": 2027010255,
+   "macro": "רגולציה על פלטפורמות דיגיטליות בקליפורניה ובניו יורק מתחזקת בתחילת 2027.",
+   "src": "Yahoo Finance",
+   "sum": "דיון בתביעה בקליפורניה נגד מטא בנושא מודעות הונאה עשוי לחשוף מסמכים פנימיים. מניית מטא נסחרת ב-703.13 דולר לאחר ירידה של 0.29%.",
+   "t": [
+    "META"
+   ],
+   "title": "מה עשוי לחשוף דיון תביעת הונאות הפרסום בקליפורניה נגד מטא",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/could-meta-platforms-meta-discovery-200701647.html?.tsrc=rss",
+   "auto": true
+  }
+ ]
 }

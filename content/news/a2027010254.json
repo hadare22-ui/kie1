@@ -1,0 +1,23 @@
+{
+ "cat": "גיאופוליטיקה",
+ "d": "02.01.2027",
+ "eff": {
+  "TSM": "-",
+  "NVDA": "-",
+  "AMD": "-"
+ },
+ "impact": "TSMC, אנבידיה ו-AMD חשופות לסיכון גיאופוליטי סביב טייוואן, שכן שם מרוכזת חלק גדול מייצור השבבים המתקדמים שלהן.",
+ "k": 2027010254,
+ "macro": "מתיחות גיאופוליטית בין ארה״ב לסין משפיעה על יציבות שרשרת האספקה הגלובלית של מוליכים למחצה.",
+ "src": "Yahoo Finance",
+ "sum": "הנשיא טראמפ הזהיר כי חוק השבבים עלול להפוך פלישה סינית לטייוואן לבלתי נמנעת. TSMC נסחרת ב-339.09 דולר לאחר ירידה של 0.67%.",
+ "t": [
+  "TSM",
+  "NVDA",
+  "AMD"
+ ],
+ "title": "טראמפ מזהיר: חוק השבבים עלול להפוך פלישה סינית לטייוואן ל״בלתי נמנעת״",
+ "tone": "warn",
+ "url": "https://www.tikr.com/blog/trump-warns-the-chip-law-could-make-a-chinese-invasion-of-taiwan-inevitable-tsmc-holders-cant-shrug-that-off?ref=yahoofinance&tlnk=yf-270101-g6xf3wm6&.tsrc=rss",
+ "auto": true
+}

@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "02.01.2027",
+ "eff": {
+  "MU": "+",
+  "SNDK": "+",
+  "SKHY": "+"
+ },
+ "impact": "מיקרון וסנדיסק ו-SK Hynix מושפעות מהביקוש החזק לזיכרון; מיקרון נהנית מרווחיות גבוהה בעוד שהירידה היומית מעידה על חששות מתנודתיות.",
+ "k": 2027010253,
+ "macro": "הביקוש לזיכרון מגיע ממרכזי נתונים ומשמש כמדד לבריאות שרשרת האספקה של ה-AI.",
+ "src": "Yahoo Finance",
+ "sum": "צ׳מת׳ פאליהפיטיה טען כי הרווחים של יצרניות הזיכרון עולים על יצירת שווי השוק של אנתרופיק, ורווחי מיקרון מאשרים את הטענה. מיקרון נסחרת ב-680.03 דולר לאחר ירידה של 2.61%.",
+ "t": [
+  "MU",
+  "SNDK",
+  "SKHY"
+ ],
+ "title": "רווחי יצרניות הזיכרון עולים על שווי השוק שנוצר באנתרופיק",
+ "tone": "pos",
+ "url": "https://www.tikr.com/blog/memory-makers-gains-exceed-the-total-market-cap-creation-of-anthropic-per-chamath-palihapitiya-microns-profits-back-him-up?ref=yahoofinance&tlnk=yf-270101-fv8r25cv&.tsrc=rss",
+ "auto": true
+}
