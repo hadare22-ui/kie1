@@ -1,0 +1,23 @@
+{
+ "cat": "זיכרון",
+ "d": "01.01.2027",
+ "eff": {
+  "AAPL": "-",
+  "MU": "+",
+  "SKHY": "+"
+ },
+ "impact": "אפל (AAPL) נושאת עלויות זיכרון גבוהות יותר; מיקרון (MU) ואס-קיי הייניקס (SKHY) נהנות ממחירי זיכרון גבוהים יותר.",
+ "k": 2027010155,
+ "macro": "מחסור בזיכרון ומחירי DRAM גבוהים מעצבים מחדש את עלויות הייצור בענף המוליכים למחצה והמכשירים.",
+ "src": "Yahoo Finance",
+ "sum": "לפי הדיווחים, אפל תשלם לסמסונג כ-30% יותר עבור זיכרון DRAM לטלפונים. מניית מיקרון ירדה ב-2.61% ל-680.03 דולר ומניית אס-קיי הייניקס ירדה ב-0.72%.",
+ "t": [
+  "AAPL",
+  "MU",
+  "SKHY"
+ ],
+ "title": "אפל תשלם לסמסונג כ-30% יותר עבור DRAM לטלפונים",
+ "tone": "acc",
+ "url": "https://www.tikr.com/blog/apple-will-reportedly-pay-samsung-about-30-more-for-phone-dram-so-much-for-cheap-chinese-memory-rescuing-apple?ref=yahoofinance&tlnk=yf-261231-m44pfm6w&.tsrc=rss",
+ "auto": true
+}
