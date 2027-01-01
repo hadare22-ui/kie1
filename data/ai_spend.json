@@ -51,8 +51,8 @@
    }
   },
   "2027-01": {
-   "usd": 0.367265,
-   "calls": 196,
+   "usd": 0.378615,
+   "calls": 217,
    "by": {
     "collect_news": {
      "usd": 0.039919,
@@ -67,20 +67,20 @@
      "calls": 11
     },
     "news_ai": {
-     "usd": 0.020089,
-     "calls": 9
+     "usd": 0.027809,
+     "calls": 13
     },
     "collect_cards": {
-     "usd": 0.001387,
-     "calls": 2
+     "usd": 0.001761,
+     "calls": 3
     },
     "collect_regulation": {
      "usd": 0.003498,
      "calls": 5
     },
     "company_weekly": {
-     "usd": 0.0034,
-     "calls": 16
+     "usd": 0.006656,
+     "calls": 32
     },
     "auto_pages": {
      "usd": 0.024126,
@@ -98,5 +98,5 @@
   }
  },
  "limit_usd": 10.0,
- "updated": "2027-01-01T15:29+02:00"
+ "updated": "2027-01-01T17:38+02:00"
 }
