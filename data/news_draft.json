@@ -1,6 +1,6 @@
 {
  "log": {
-  "generated": "2027-01-01T09:10+02:00",
+  "generated": "2027-01-01T09:24+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
@@ -11,7 +11,7 @@
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2681,
+    "output_tokens": 2344,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -21,8 +21,7 @@
    }
   ],
   "errors": [
-   "main item duplicate: ברודקום מלווה לאורקל עד 15.7 מיליארד דולר עבור שבבי OpenAI",
-   "main item rejected: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מ-ASML בהיקף של כמעט 7 ['מספרים: 6.5']"
+   "main item duplicate: ברודקום מממנת עד 15.7 מיליארד דולר לשבבי OpenAI דרך אורקל"
   ],
   "rejected": 0,
   "items_collected": 288,
@@ -54,102 +53,31 @@
    "hidden": 0,
    "blocked": []
   },
-  "main_items": 4,
+  "main_items": 1,
   "pruned": []
  },
  "main": [
   {
-   "cat": "בינה מלאכותית",
+   "cat": "AI",
    "d": "01.01.2027",
    "eff": {
     "ANT": "-",
-    "AMZN": "-",
-    "DXYZ": "-",
-    "GOOG": "±"
+    "AMZN": "±",
+    "DXYZ": "±"
    },
-   "impact": "אמזון (AMZN) וחברת DXYZ, שמחזיקות בחשיפה לאנתרופיק, מושפעות מהירידה; אמזון גם נחשפת לסיכון מוניטין של ספקית ענן-AI.",
+   "impact": "אנתרופיק (ANT) ירדה; נגזרת עקיפה לאמזון (AMZN) ולדסטיני טק (DXYZ), שמחזיקות בנכס.",
    "k": 2027010159,
-   "macro": "סיכוני אבטחה ופרטיות הופכים לנושא מרכזי בתחרות בין מעבדות ה-AI, וכך גם לגורם רגולטורי שמשפיע על הערכות השווי.",
+   "macro": "התחרות במודלי ה-AI מתגברת, והאבטחה הופכת לנושא מרכזי לחברות המודלים.",
    "src": "Yahoo Finance",
-   "sum": "מניית אנתרופיק ירדה ב-5.65% ל-144.70 דולר במקביל להשקת Grok 5 Beta על ידי מאסק ולהתחייבות של אמודיי להפוך אבטחת סייבר ל״עדיפות עליונה״ ב-2027. ההתחייבות מגיעה בעקבות פריצות למעבדות AI.",
+   "sum": "מניית אנתרופיק ירדה ב-5.65% ביום המסחר האחרון של 2026 (31.12), לאחר שמאסק השיק את Grok 5 Beta ודריו אמודיי הכריז על אבטחה כ״עדיפות עליונה״.",
    "t": [
     "ANT",
     "AMZN",
-    "DXYZ",
-    "GOOG"
+    "DXYZ"
    ],
-   "title": "אנתרופיק צונחת ב-6% וחברת ה-AI מתחייבת לאבטחה כ״עדיפות עליונה״",
+   "title": "אנתרופיק צונחת ב-6% בעקבות השקת Grok 5 Beta ותחייבות לאבטחה",
    "tone": "neg",
    "url": "https://www.tikr.com/blog/anthropic-sinks-6-as-musk-ships-grok-5-beta-and-amodei-makes-security-its-top-priority?ref=yahoofinance&tlnk=yf-261231-xxcrh2gg&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "01.01.2027",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "±"
-   },
-   "impact": "אנבידיה (NVDA) נמצאת במרכז הדאגה; ברודקום (AVGO), שבורי הימר עליה, מוצגת כחלופה.",
-   "k": 2027010160,
-   "macro": "שאלת הקיימות של הוצאות ה-AI ורווחיותן מעסיקה את השוק ומשפיעה על תמחור מניות הענף.",
-   "src": "Yahoo Finance",
-   "sum": "מייקל בורי הביע דעה לפיה הפריחה הגדולה של ה-AI כבר מאחורינו, כשאנבידיה במרכז האזהרה שלו. מניית אנבידיה נסחרה ב-134.85 דולר בירידה של 1.33%.",
-   "t": [
-    "NVDA",
-    "AVGO"
-   ],
-   "title": "מייקל בורי סבור שהפריחה הגדולה של ה-AI כבר הסתיימה",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "01.01.2027",
-   "eff": {
-    "CRWV": "-",
-    "NVDA": "-",
-    "AMD": "-",
-    "AVGO": "+"
-   },
-   "impact": "קורוויב (CRWV) חשופה ללקוח מרכזי שעשוי לעבור לפתרונות פנימיים; אנבידיה ו-AMD מושפעות מהתחרות בשוק השבבים.",
-   "k": 2027010161,
-   "macro": "חברות ה-AI שואפות לשליטה בשרשרת האספקה של שבבים, מה שמשנה את מאזן הכוחות בין ספקים ללקוחות.",
-   "src": "Yahoo Finance",
-   "sum": "דיווחים מציינים ש-OpenAI מפתחת שבבים ייעודיים, ולקורוויב יש עד 22.4 מיליארד דולר מחוזיה. מניית קורוויב נסחרה ב-51.57 דולר בירידה של 4.18%.",
-   "t": [
-    "CRWV",
-    "NVDA",
-    "AMD",
-    "AVGO"
-   ],
-   "title": "OpenAI מקבלת שבבים משלה; לקורוויב חוזים של עד 22.4 מיליארד דולר",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/openai-is-getting-its-own-chips-coreweave-holds-up-to-22-4-billion-of-its-contracts?ref=yahoofinance&tlnk=yf-261231-prqg257c&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "01.01.2027",
-   "eff": {
-    "ORCL": "-",
-    "AVGO": "-",
-    "CRWV": "-"
-   },
-   "impact": "אורקל (ORCL) נחשפת לסיכון כפול בשל תלותה ב-OpenAI; ברודקום (AVGO) שוב חשופה לסיכון מול אותו לקוח.",
-   "k": 2027010162,
-   "macro": "תלות של חברות ענן בלקוח אחד במודל הון נשענת על אשראי, וזה מעלה את רגישות השוק לתנאי המימון.",
-   "src": "Yahoo Finance",
-   "sum": "על פי דיווח, מלווי OpenAI נעשים מחמירים יותר וצינור פרויקט Jupiter מתעכב. מניית אורקל נסחרה ב-111.04 דולר בירידה של 2.10%.",
-   "t": [
-    "ORCL",
-    "AVGO",
-    "CRWV"
-   ],
-   "title": "המלווים של OpenAI מתקשחים וצינור פרויקט Jupiter מתעכב",
-   "tone": "neg",
-   "url": "https://www.tikr.com/blog/oracle-openai-lenders-project-jupiter-pipeline-delay?ref=yahoofinance&tlnk=yf-261231-3frq69rx&.tsrc=rss",
    "auto": true
   }
  ]
