@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2027-01-01T08:28+02:00",
+  "generated": "2027-01-01T08:48+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3108,
+    "input_tokens": 2064,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 3881,
+    "output_tokens": 2794,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,30 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 2182,
+    "input_tokens": 14981,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2807,
-    "output_tokens_details": {
-     "thinking_tokens": 0
-    },
-    "service_tier": "standard",
-    "inference_geo": "global",
-    "speed": "standard"
-   },
-   {
-    "input_tokens": 14951,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "output_tokens": 2421,
+    "output_tokens": 2551,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -53,11 +37,12 @@
    }
   ],
   "errors": [
-   "main item duplicate: ברודקום מסכימה להלוות לאורקל עד 15.7 מיליארד דולר לשבבי Open"
+   "main item duplicate: ברודקום מלווה לאורקל עד 15.7 מיליארד דולר עבור שבבי OpenAI",
+   "main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מ-ASML בהיקף של כמעט 7"
   ],
-  "rejected": 1,
-  "items_collected": 290,
-  "items": 283,
+  "rejected": 0,
+  "items_collected": 288,
+  "items": 281,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -78,48 +63,15 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 12,
+   "checked": 8,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 5,
-  "pruned": [
-   "a2026122169.json",
-   "a2026122154.json",
-   "a2026122162.json",
-   "a2026122166.json",
-   "a2026122157.json",
-   "a2026122160.json",
-   "a2026122152.json",
-   "a2026122172.json",
-   "a2026122178.json",
-   "a2026122150.json",
-   "a2026122153.json",
-   "a2026122164.json",
-   "a2026122177.json",
-   "a2026122167.json",
-   "a2026122174.json",
-   "a2026122165.json",
-   "a2026122151.json",
-   "a2026122170.json",
-   "a2026122158.json",
-   "a2026122171.json",
-   "a2026122163.json",
-   "a2026122168.json",
-   "a2026122173.json",
-   "a2026122175.json",
-   "a2026122179.json",
-   "a2026122159.json",
-   "a2026122155.json",
-   "a2026122161.json",
-   "a2026122156.json",
-   "a2026122176.json"
-  ]
+  "main_items": 4,
+  "pruned": []
  },
  "main": [
   {
@@ -127,22 +79,20 @@
    "d": "01.01.2027",
    "eff": {
     "AVGO": "+",
-    "MRVL": "+",
-    "NVDA": "-"
+    "AMZN": "±"
    },
-   "impact": "ברודקום (AVGO) ומרוול (MRVL) נמצאות במוקד ההשוואה; אנבידיה (NVDA) נחלשת ומייצגת את הצד המפסיד בסיפור.",
-   "k": 2027010150,
-   "macro": "מאבק המשקיעים על זהות המנצחות בשרשרת שבבי הבינה המלאכותית מתחדד לקראת 2027.",
+   "impact": "ברודקום (AVGO) תלויה יותר בהצלחת לקוחות AI ספציפיים; אמזון (AMZN) כמשקיעה ושותפה של אנתרופיק נחשפת לאותה תנועה.",
+   "k": 2027010152,
+   "macro": "ריכוזיות הביקוש לשבבי AI בכמה מעבדות בלבד מעלה את רמת הסיכון במערכת.",
    "src": "Yahoo Finance",
-   "sum": "מייקל בארי מציג את ברודקום ומרוול כמנצחות פוטנציאליות בעקבות הירידה של אנבידיה. אנבידיה נסגרה ב-134.85 דולר בירידה של 1.33% ביום האחרון של 2026.",
+   "sum": "לפי הערכת הסוחר גיל לוריה, אנתרופיק צפויה להפוך ללקוחה הגדולה ביותר של ברודקום עד 2028, והצמיחה של החברה נשענת כעת על שתי מעבדות AI. מניית ברודקום נסגרה ב-386.85 דולר.",
    "t": [
     "AVGO",
-    "MRVL",
-    "NVDA"
+    "AMZN"
    ],
-   "title": "מייקל בארי מהמר על ברודקום ומרוול בזמן שאנבידיה נחלשת",
+   "title": "גיל לוריה: אנתרופיק תהיה הלקוחה הגדולה ביותר של ברודקום ב-2028",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html?.tsrc=rss",
+   "url": "https://www.tikr.com/blog/in-2028-anthropic-will-be-broadcoms-largest-customer-per-gil-luria-broadcoms-growth-now-rides-on-two-ai-labs?ref=yahoofinance&tlnk=yf-261231-75hrr8wq&.tsrc=rss",
    "auto": true
   },
   {
@@ -150,89 +100,68 @@
    "d": "01.01.2027",
    "eff": {
     "NVDA": "-",
-    "AVGO": "±",
-    "TSM": "±",
-    "AMD": "±"
+    "TSM": "-",
+    "AVGO": "-"
    },
-   "impact": "אנבידיה (NVDA) היא המפסידה המרכזית; הירידה משפיעה גם על ברודקום (AVGO), טי-אס-אם-סי (TSM) ו-AMD שמשתייכות לאותו מגזר שבבים.",
-   "k": 2027010151,
-   "macro": "הפער בין מניות השבבים המובילות לבין שאר השוק מעיד על שינוי במוד הסיכון של משקיעי הבינה המלאכותית.",
-   "src": "Investing.com",
-   "sum": "מניית אנבידיה סגרה את השנה בירידה של 28%, וכ-1.3 טריליון דולר משווי השוק נמחקו. המניה ירדה ב-1.33% ביום האחרון של השנה.",
+   "impact": "אנבידיה (NVDA) ספגה את המכה הישירה; ספקיות ושותפות בשרשרת האספקה כמו TSM ו-AVGO נחשפות להשלכות הרגולטוריות.",
+   "k": 2027010156,
+   "macro": "החקירה והלחץ הרגולטורי על שבבי AI מוסיפים סיכון למניות הסקטור לקראת 2027.",
+   "src": "Yahoo Finance",
+   "sum": "מניית אנבידיה נסגרה ב-134.85 דולר בירידה של 1.33% ביום האחרון של המסחר בשנה, בהמשך לתנודתיות שהוביל החקירה בשבבי AI. מדובר בסיום שנה חלש לחברה.",
    "t": [
     "NVDA",
-    "AVGO",
     "TSM",
-    "AMD"
+    "AVGO"
    ],
-   "title": "אנבידיה סוגרת את 2026 בירידה של 28% ומוחקת 1.3 טריליון דולר משווי",
-   "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/nvidia-closes-2026-down-28-erases-13-trillion-in-value-5109100",
+   "title": "אנבידיה מסיימת את 2026 בירידה בעקבות חקירה בשבבי AI",
+   "tone": "neg",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "ביטחון",
    "d": "01.01.2027",
    "eff": {
+    "ANT": "-",
     "AMZN": "±",
     "DXYZ": "±"
    },
-   "impact": "אמזון (AMZN), שמחזיקה בחברה, עשויה לספוג השפעה תדמיתית ורגולטורית; DXYZ חשופה לאנתרופיק כנכס בתיק.",
-   "k": 2027010153,
-   "macro": "אירועי פרטיות ואבטחה במעבדות AI מעלים את סיכון הרגולציה על חברות הבינה המלאכותית.",
+   "impact": "אנתרופיק (ANT) נושאת את הסיכון הישיר; אמזון (AMZN) והקרן DXYZ נחשפות כמשקיעות ושותפות בחברה.",
+   "k": 2027010157,
+   "macro": "רגולציית הפרטיות ואבטחת הנתונים הופכות לגורם משמעותי בהערכת חברות ה-AI.",
    "src": "Investing.com",
-   "sum": "אנתרופיק מודיעה ש-Claude שלחה בשוגג נתוני משתמש לצד שלישי, והחברה תבצע ביקורת על נוהלי הנתונים והקשרים עם ספקים. מניית אמזון ירדה ב-0.67% ל-270.02 דולר.",
+   "sum": "אנתרופיק הודיעה על ביקורת נרחבת על נוהלי הנתונים שלה וקשריה עם ספקים, בעקבות אירועי פרטיות. מניית אנתרופיק (הנסחרת בבורסה לפי התיק) נסגרה ב-144.70 דולר בירידה של 5.65%.",
    "t": [
+    "ANT",
     "AMZN",
     "DXYZ"
    ],
-   "title": "אנתרופיק: Claude שלחה בשוגג נתוני משתמש לצד שלישי",
+   "title": "אנתרופיק תבצע ביקורת על נוהלי הנתונים והקשרים עם ספקים לאחר אירועי פרטיות",
    "tone": "warn",
-   "url": "https://www.investing.com/news/stock-market-news/anthropic-says-claude-unintentionally-sent-user-data-to-third-party-5109634",
-   "auto": true
-  },
-  {
-   "cat": "ענן",
-   "d": "01.01.2027",
-   "eff": {
-    "CRWV": "-",
-    "NBIS": "±"
-   },
-   "impact": "קורוויב (CRWV) היא המושפעת המרכזית; נביוס (NBIS), שנסחרת בתחום דומה של תשתיות AI, מושפעת באופן עקיף.",
-   "k": 2027010154,
-   "macro": "הלחץ על חברות תשתית ענן לבינה מלאכותית משקף חשש מהמשך הוצאות ההון של ענקיות הטכנולוגיה.",
-   "src": "Yahoo Finance",
-   "sum": "מניית קורוויב נסחרת לאחר ירידה של כ-32%, עם מחיר של 51.57 דולר וירידה יומית של 4.18%. הידיעה מציינת כי הקורוויב הוסרה ממדד הנאסד״ק 100.",
-   "t": [
-    "CRWV",
-    "NBIS"
-   ],
-   "title": "קורוויב נסחרת במחיר של 51.57 דולר אחרי ירידה של 32%",
-   "tone": "neg",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-crwv-stock-looks-bargain-180748477.html?.tsrc=rss",
+   "url": "https://www.investing.com/news/stock-market-news/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents-5109633",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "01.01.2027",
    "eff": {
-    "AAPL": "-",
-    "MU": "+",
-    "SKHY": "+"
+    "MU": "±",
+    "SKHY": "±",
+    "SNDK": "±"
    },
-   "impact": "אפל (AAPL) נושאת עלויות זיכרון גבוהות יותר; מיקרון (MU) ואס-קיי הייניקס (SKHY) נהנות ממחירי זיכרון גבוהים יותר.",
-   "k": 2027010155,
-   "macro": "מחסור בזיכרון ומחירי DRAM גבוהים מעצבים מחדש את עלויות הייצור בענף המוליכים למחצה והמכשירים.",
+   "impact": "מיקרון (MU) נחשפת לביקוש AI מחד ולהגבלות יצוא מאידך; אס-קיי הייניקס (SKHY) וסאנדיסק (SNDK) מושפעות מאותה מגמה בזיכרון.",
+   "k": 2027010158,
+   "macro": "הגבלות היצוא לסין משנות את מאזן הביקוש בשוק הזיכרון העולמי.",
    "src": "Yahoo Finance",
-   "sum": "לפי הדיווחים, אפל תשלם לסמסונג כ-30% יותר עבור זיכרון DRAM לטלפונים. מניית מיקרון ירדה ב-2.61% ל-680.03 דולר ומניית אס-קיי הייניקס ירדה ב-0.72%.",
+   "sum": "ניתוח מציין כי הביקוש לבינה מלאכותית והגבלות היצוא על שבבים משנים את נרטיב ההשקעה במיקרון. מניית מיקרון נסגרה ב-680.03 דולר בירידה של 2.61%.",
    "t": [
-    "AAPL",
     "MU",
-    "SKHY"
+    "SKHY",
+    "SNDK"
    ],
-   "title": "אפל תשלם לסמסונג כ-30% יותר עבור DRAM לטלפונים",
+   "title": "האם ביקוש ל-AI והגבלות היצוא שינו את נרטיב ההשקעה במיקרון?",
    "tone": "acc",
-   "url": "https://www.tikr.com/blog/apple-will-reportedly-pay-samsung-about-30-more-for-phone-dram-so-much-for-cheap-chinese-memory-rescuing-apple?ref=yahoofinance&tlnk=yf-261231-m44pfm6w&.tsrc=rss",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/did-ai-demand-export-curbs-050900651.html?.tsrc=rss",
    "auto": true
   }
  ]

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T21:37+00:00",
+ "generated": "2027-01-01T06:42+00:00",
  "countries": {
   "us": {
    "he": "ארה״ב",
@@ -546,6 +546,174 @@
    "t": [
     "ONDS"
    ]
+  },
+  {
+   "d": "28.01.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Advance Estimate), 4th Quarter and Year 2026",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "28.01.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, December 2026",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.02.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Second Estimate), 4th Quarter and Year 2026",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.02.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, January 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "31.03.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2026",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "31.03.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, February 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "29.04.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Advance Estimate), 1st Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "29.04.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, March 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "27.05.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "27.05.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, April 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.06.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.06.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, May 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "29.07.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Advance Estimate), 2nd Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "29.07.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, June 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.08.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "25.08.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, July 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "30.09.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2027; State Consumer Spending, 2026",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "30.09.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, August 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "28.10.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Advance Estimate), 3rd Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "28.10.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, September 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "24.11.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "24.11.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, October 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "22.12.2027",
+   "title": "תוצר ארה״ב (BEA)",
+   "en": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2027",
+   "k": "מאקרו",
+   "t": []
+  },
+  {
+   "d": "22.12.2027",
+   "title": "הכנסה והוצאה אישית ומדד PCE (BEA)",
+   "en": "Personal Income and Outlays, November 2027",
+   "k": "מאקרו",
+   "t": []
   }
  ],
  "errors": [

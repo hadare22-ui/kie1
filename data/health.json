@@ -1,88 +1,117 @@
 {
- "generated": "2026-12-31T23:45+02:00",
+ "generated": "2027-01-01T08:51+02:00",
  "ok": false,
  "critical": [
-  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (61 ימים>50); countries.uk.y10.date 2026-12-17 (14 ימים>6)"
+  "טריות data/indices.json [המקור לא פרסם]: items.WIG20.date 2026-12-30 (פיגור 1 ימי מסחר)",
+  "טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (62 ימים>50); countries.uk.y10.date 2026-12-17 (15 ימים>6); countries.japan.y10.date 2026-12-25 (7 ימים>6)",
+  "טריות data/superinvestors.json [המקור לא פרסם]: funds.7.period 2026-03-31 (276 ימים>140)"
  ],
  "minor": [
+  "אתר משרד האוצר האמריקאי לא זמין — עקום האג״ח נלקח מהגיבוי (FRED)",
+  "חדשות 01.01.2027: רק 9 מתוך 10",
   "בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "רגולציה: 5 פריטים בלי הסבר בעברית",
+  "10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
+  "10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "חדשות ישראל 01.01.2027: רק 6 מתוך 10",
+  "חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item duplicate: ברודקום מלווה לאורקל עד 15.7 מיליארד דולר עבור שבבי OpenAI; main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מ-ASML בהיקף של כמעט 7",
   "מאקרו עולמי: BIS policy: HTTPError: HTTP Error 503: Service Unavailable; BIS CPI: HTTPError: HTTP Error 503: Service Unavailable",
-  "עמודים שלא עודכנו מעל 8 ימים: reports (14), vc (9)",
-  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (170 ימים>120)",
+  "משקיעי-על: הדוח האחרון של Pershing Square ישן (רבעון 1 2026) — לבדוק אם הקרן עברה לדווח תחת ישות אחרת",
+  "עמודים שלא עודכנו מעל 8 ימים: vc (10)",
+  "טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (171 ימים>120)",
   "לשון עתיד על תאריך שעבר (לעדכן את הטקסט): 1 — content/site/bonds.json.us.fed.note: יתפרסם ב-30.12"
  ],
  "issues": [
-  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (61 ימים>50); countries.uk.y10.date 2026-12-17 (14 ימים>6)",
+  "חשוב: טריות data/indices.json [המקור לא פרסם]: items.WIG20.date 2026-12-30 (פיגור 1 ימי מסחר)",
+  "חשוב: טריות data/macro_world.json [המקור לא פרסם]: countries.china.y10.period 2026-10-31 (62 ימים>50); countries.uk.y10.date 2026-12-17 (15 ימים>6); countries.japan.y10.date 2026-12-25 (7 ימים>6)",
+  "חשוב: טריות data/superinvestors.json [המקור לא פרסם]: funds.7.period 2026-03-31 (276 ימים>140)",
+  "משני: אתר משרד האוצר האמריקאי לא זמין — עקום האג״ח נלקח מהגיבוי (FRED)",
+  "משני: חדשות 01.01.2027: רק 9 מתוך 10",
   "משני: בדיקת קישורים — אתרים שחוסמים בדיקה אוטומטית (403/429) — הקישורים נשארים ללא אימות: investing.com",
-  "משני: רגולציה: 5 פריטים בלי הסבר בעברית",
+  "משני: 10 החדשות החמות: 1 ידיעות בלי הסבר בעברית",
+  "משני: 10 החדשות החמות: 1 הסברים נפסלו בבדיקה (מוצגת הכותרת בלבד)",
+  "משני: חדשות ישראל 01.01.2027: רק 6 מתוך 10",
+  "משני: חדשות אוטומטיות — ידיעות שנפסלו ולא פורסמו: main item duplicate: ברודקום מלווה לאורקל עד 15.7 מיליארד דולר עבור שבבי OpenAI; main item duplicate: אס-קיי הייניקס תרכוש ציוד ייצור שבבים מ-ASML בהיקף של כמעט 7",
   "משני: מאקרו עולמי: BIS policy: HTTPError: HTTP Error 503: Service Unavailable; BIS CPI: HTTPError: HTTP Error 503: Service Unavailable",
-  "משני: עמודים שלא עודכנו מעל 8 ימים: reports (14), vc (9)",
-  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (170 ימים>120)",
+  "משני: משקיעי-על: הדוח האחרון של Pershing Square ישן (רבעון 1 2026) — לבדוק אם הקרן עברה לדווח תחת ישות אחרת",
+  "משני: עמודים שלא עודכנו מעל 8 ימים: vc (10)",
+  "משני: טריות content/val/analysts.json [דורש רענון תוכן]: TASE 2026-07-14 (171 ימים>120)",
   "משני: לשון עתיד על תאריך שעבר (לעדכן את הטקסט): 1 — content/site/bonds.json.us.fed.note: יתפרסם ב-30.12"
  ],
  "info": {
-  "age_h_stocks": 0.2,
-  "age_h_indices": 0.2,
-  "age_h_fx": 0.2,
-  "age_h_rates": 0.2,
+  "age_h_stocks": 0.3,
+  "age_h_indices": 0.3,
+  "age_h_fx": 0.3,
+  "age_h_rates": 0.3,
   "age_h_research": 0.2,
-  "age_h_company_news": 0.0,
-  "age_h_hotnews": 3.4,
+  "age_h_company_news": 0.1,
+  "age_h_hotnews": 0.5,
   "debt_asof_old": [],
   "news_days": 10,
   "links_hot": {
-   "checked": 5,
+   "checked": 12,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0
   },
   "links_hot_il": {
-   "checked": 2,
+   "checked": 13,
    "dead": 0,
    "replaced": 0,
-   "dropped": 2,
+   "dropped": 0,
    "hidden": 0
   },
   "links_hot_vc": {
-   "checked": 0,
+   "checked": 3,
    "dead": 0,
    "replaced": 0,
    "dropped": 0,
    "hidden": 0
   },
   "links_news": {
-   "checked": 0,
+   "checked": 8,
    "dead": 0,
    "replaced": 0,
    "dropped": 2,
    "hidden": 0
   },
-  "news_items": 291,
-  "news_main": 0,
+  "news_pending": 1,
+  "news_pending_old": 1,
+  "news_items": 281,
+  "news_main": 4,
   "news_rejected": 0,
   "brief_source": "model",
-  "content_bonds_days": 0,
+  "content_bonds_days": 1,
   "content_brief_days": 0,
   "content_events_days": 0,
-  "content_houses_days": 4,
+  "content_houses_days": 5,
   "content_ilmarket_days": 0,
-  "content_outlook_days": 4,
-  "content_regions_days": 6,
-  "content_reports_days": 14,
-  "content_scen_days": 4,
+  "content_macro_days": 0,
+  "content_outlook_days": 5,
+  "content_regions_days": 0,
+  "content_scen_days": 0,
   "content_sectors_days": 0,
-  "content_vc_days": 9
+  "content_vc_days": 10
  },
  "freshness": {
   "checked": 524,
   "counts": {
    "auto": 0,
-   "source": 2,
+   "source": 5,
    "manual": 1
   },
   "stale": [
+   {
+    "file": "data/indices.json",
+    "path": "items.WIG20.date",
+    "date": "2026-12-30",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "lag_sessions": 1,
+    "tol": 0,
+    "market": "us"
+   },
    {
     "file": "data/macro_world.json",
     "path": "countries.china.y10.period",
@@ -90,7 +119,7 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 61,
+    "age_days": 62,
     "max_days": 50
    },
    {
@@ -100,8 +129,28 @@
     "cls": "source",
     "level": "crit",
     "label": "",
-    "age_days": 14,
+    "age_days": 15,
     "max_days": 6
+   },
+   {
+    "file": "data/macro_world.json",
+    "path": "countries.japan.y10.date",
+    "date": "2026-12-25",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "age_days": 7,
+    "max_days": 6
+   },
+   {
+    "file": "data/superinvestors.json",
+    "path": "funds.7.period",
+    "date": "2026-03-31",
+    "cls": "source",
+    "level": "crit",
+    "label": "",
+    "age_days": 276,
+    "max_days": 140
    },
    {
     "file": "content/val/analysts.json",
@@ -110,7 +159,7 @@
     "cls": "manual",
     "level": "low",
     "label": "יעדי אנליסטים",
-    "age_days": 170,
+    "age_days": 171,
     "max_days": 120
    }
   ],
