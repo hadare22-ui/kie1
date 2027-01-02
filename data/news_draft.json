@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2027-01-02T00:06+02:00",
+  "generated": "2027-01-02T08:25+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 607,
+    "input_tokens": 3225,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 187,
+    "output_tokens": 4325,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,30 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 11718,
+    "input_tokens": 812,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2647,
+    "output_tokens": 555,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   {
+    "input_tokens": 10594,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2492,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,10 +52,12 @@
     "speed": "standard"
    }
   ],
-  "errors": [],
+  "errors": [
+   "main item duplicate: אנתרופיק: Claude שלחה בשוגג נתוני משתמש לצד שלישי"
+  ],
   "rejected": 0,
-  "items_collected": 267,
-  "items": 264,
+  "items_collected": 269,
+  "items": 266,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -60,65 +78,17 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 1,
+   "checked": 8,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
-   "blocked": []
+   "blocked": [
+    "investing.com"
+   ]
   },
-  "main_items": 7,
-  "pruned": [
-   "a2026122277.json",
-   "a2026122267.json",
-   "a2026122283.json",
-   "a2026122271.json",
-   "a2026122282.json",
-   "a2026122263.json",
-   "a2026122265.json",
-   "a2026122279.json",
-   "a2026122272.json",
-   "a2026122255.json",
-   "a2026122284.json",
-   "a2026122250.json",
-   "a2026122266.json",
-   "a2026122276.json",
-   "a2026122268.json",
-   "a2026122281.json",
-   "a2026122260.json",
-   "a2026122287.json",
-   "a2026122293.json",
-   "a2026122256.json",
-   "a2026122274.json",
-   "a2026122280.json",
-   "a2026122273.json",
-   "a2026122295.json",
-   "a2026122285.json",
-   "a2026122259.json",
-   "a2026122252.json",
-   "a2026122290.json",
-   "a2026122286.json",
-   "a2026122270.json",
-   "a2026122261.json",
-   "a2026122253.json",
-   "a2026122278.json",
-   "a2026122292.json",
-   "a2026122264.json",
-   "a2026122291.json",
-   "a2026122275.json",
-   "a2026122294.json",
-   "a2026122297.json",
-   "a2026122254.json",
-   "a2026122251.json",
-   "a2026122289.json",
-   "a2026122257.json",
-   "a2026122269.json",
-   "a2026122296.json",
-   "a2026122298.json",
-   "a2026122288.json",
-   "a2026122262.json",
-   "a2026122258.json"
-  ]
+  "main_items": 5,
+  "pruned": []
  },
  "main": [
   {
@@ -126,129 +96,26 @@
    "d": "02.01.2027",
    "eff": {
     "NVDA": "±",
-    "AVGO": "+",
-    "MRVL": "-",
-    "AMD": "-"
+    "TSM": "±",
+    "CRWV": "±",
+    "NBIS": "±",
+    "AMD": "±"
    },
-   "impact": "אנבידיה וברודקום נמצאות במרכז הסיפור, ו-AMD ומרוול מוצגות כמתחרות שמשאירות מקום שולי יותר בשוק.",
-   "k": 2027010250,
-   "macro": "השוק מתרכז בשתי חברות מובילות בתשתיות ה-AI, ושאלת התחרות על הנתח בחישוב נשארת פתוחה.",
+   "impact": "אנבידיה עצמה, וכן מניות שבבים ותשתיות AI בתיק כמו TSM, CRWV, NBIS ו-AMD, שמושפעות ממצב הסנטימנט סביב מובילת שוק שבבי ה-AI.",
+   "k": 2027010257,
+   "macro": "ירידת מובילי שוק הטכנולוגיה בסוף השנה מתרחשת על רקע שאלות סביב תזרים הביקוש לשבבי AI ומרכזי נתונים.",
    "src": "Yahoo Finance",
-   "sum": "ג׳יל לוריא מתאר את חישוב ה-AI כמירוץ בין שתי חברות בלבד, אנבידיה וברודקום, ושואל איפה זה משאיר את AMD. אנבידיה נסחרת ב-134.85 דולר (-1.33%) וברודקום ב-386.85 דולר (-1.74%) ביום האחרון של 2026.",
+   "sum": "מניית אנבידיה סיימה את 2026 בירידה של 28%, ומאמר בפול מנתח את הביצועים ההיסטוריים של מניות לאחר שנה שלילית. המניה נסגרה ב-134.85 דולר ב-31.12 עם ירידה יומית של 1.33%.",
    "t": [
     "NVDA",
-    "AVGO",
-    "MRVL",
-    "AMD"
-   ],
-   "title": "לוריא: מירוץ חישוב ה-AI הוא למעשה בין אנבידיה לברודקום",
-   "tone": "acc",
-   "url": "https://www.tikr.com/blog/ai-compute-is-really-a-race-of-two-nvidia-and-broadcom-per-gil-luria-so-where-does-that-leave-amd?ref=yahoofinance&tlnk=yf-270101-jqqv52pr&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "02.01.2027",
-   "eff": {
-    "TSM": "-",
-    "NVDA": "-",
-    "AMD": "-"
-   },
-   "impact": "טי-אס-אם-סי נחשפת ישירות לסיכון הטייוואני, וגם אנבידיה ו-AMD תלויות בייצור השבבים שלה.",
-   "k": 2027010251,
-   "macro": "מתחים גיאופוליטיים סביב טייוואן ושרשרת האספקה של השבבים ממשיכים להיות גורם סיכון מרכזי לשוק השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "טראמפ טען כי חוק השבבים עלול להפוך פלישה סינית לטייוואן לבלתי נמנעת, והמשמעות היא סיכון גיאופוליטי למחזיקי TSMC. TSMC נסחרת ב-339.09 דולר (-0.67%) ביום 31.12.",
-   "t": [
     "TSM",
-    "NVDA",
+    "CRWV",
+    "NBIS",
     "AMD"
    ],
-   "title": "טראמפ מזהיר: חוק השבבים עלול להפוך פלישה סינית לטייוואן ל״בלתי נמנעת״",
-   "tone": "warn",
-   "url": "https://www.tikr.com/blog/trump-warns-the-chip-law-could-make-a-chinese-invasion-of-taiwan-inevitable-tsmc-holders-cant-shrug-that-off?ref=yahoofinance&tlnk=yf-270101-g6xf3wm6&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "02.01.2027",
-   "eff": {
-    "QCOM": "-"
-   },
-   "impact": "קוואלקול (QCOM) נחשפת לסיכון רגולטורי על יצוא, שעשוי לפגוע בתזרים שלה.",
-   "k": 2027010252,
-   "macro": "מגבלות היצוא לסין ממשיכות לעצב את תנאי התחרות והרווחיות בתעשיית השבבים.",
-   "src": "Yahoo Finance",
-   "sum": "הכתבה בוחנת האם קוואלקום תישאר זולה לנוכח סיכון יצוא שמאיים על תזרים המזומנים שלה. המניה נסחרת ב-158.28 דולר (-1.31%) ביום 31.12.",
-   "t": [
-    "QCOM"
-   ],
-   "title": "האם קוואלקום תישאר זולה כשתזרים המזומנים נתקל בסיכון יצוא?",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-qcom-stay-cheap-cash-150732325.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "שבבים",
-   "d": "02.01.2027",
-   "eff": {
-    "NVDA": "-",
-    "AVGO": "+",
-    "AMD": "+"
-   },
-   "impact": "אנבידיה עשויה לאבד נתח מהביקוש, וברודקום ו-AMD עשויות להיות נהנות אפשריות מהחלופות.",
-   "k": 2027010253,
-   "macro": "הביקוש לתשתיות AI מתפצל בין ספקים, ומונופול החישוב של אנבידיה נשאל.",
-   "src": "Yahoo Finance",
-   "sum": "מנכ״ל חברת ענן מסר כי לקוחות AI מתחילים לבקש חלופות לאנבידיה. אנבידיה נסחרת ב-134.85 דולר (-1.33%) ביום 31.12.",
-   "t": [
-    "NVDA",
-    "AVGO",
-    "AMD"
-   ],
-   "title": "בלעדי: ״הכל היה אנבידיה״, אבל לקוחות AI מתחילים לבקש חלופות, לפי מנכ״ל חברת ענן",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html?.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "02.01.2027",
-   "eff": {
-    "ANT": "-",
-    "DXYZ": "-"
-   },
-   "impact": "אנתרופיק עצמה (ANT) נחלשת, ודי״קסיי זי (DXYZ) שמחזיקה בה נחשפת לירידה.",
-   "k": 2027010254,
-   "macro": "תנודתיות חדה במניות ה-AI הפרטיות-לשעבר מעלה שאלות על תלות השוק בחברות בודדות.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנתרופיק ירדה ב-6% ליום 31.12 ונסחרת ב-144.70 דולר (-5.65%). לטרהוולף, לפי הכתבה, יש 19 מיליארד דולר תלויים בחברה.",
-   "t": [
-    "ANT",
-    "DXYZ"
-   ],
-   "title": "אנתרופיק צנחה ב-6%, ולטרהוולף יש 19 מיליארד דולר תלויים בה",
-   "tone": "neg",
-   "url": "https://www.tikr.com/blog/people-are-declauding-terawulf-has-19-billion-riding-on-anthropic-after-anthropics-6-drop?ref=yahoofinance&tlnk=yf-270101-v68rw2mp&.tsrc=rss",
-   "auto": true
-  },
-  {
-   "cat": "תוכנה",
-   "d": "02.01.2027",
-   "eff": {
-    "GOOG": "+"
-   },
-   "impact": "אלפבית (GOOG) מוצגת כמתחרה רצינית במודלי AI, ומאפשרת לה להיחשב כמנצחת מהתחרות הזו.",
-   "k": 2027010255,
-   "macro": "התחרות על מודלי ה-AI המתקדמים מעבירה את הנרטיב לשחקנים רבים ומעצבת את תחזיות ההשקעה בתוכנה.",
-   "src": "Yahoo Finance",
-   "sum": "מאסק התייחס ל-Gemini של גוגל ואמר שיהיה צורך בגרסה של 3.6T כדי להשתוות ל-Neon 2. אלפבית נסחרת ב-277.68 דולר (-0.26%) ביום 31.12.",
-   "t": [
-    "GOOG"
-   ],
-   "title": "מאסק על Gemini של גוגל: ״כנראה שנצטרך את 3.6T כדי להשתוות ל-Neon 2״",
-   "tone": "pos",
-   "url": "https://www.tikr.com/blog/musk-on-googles-gemini-we-probably-need-the-3-6t-to-match-neon-2-thats-a-win-for-alphabet?ref=yahoofinance&tlnk=yf-261231-chm4p4m8&.tsrc=rss",
+   "title": "אנבידיה ירדה ב-28% מתחילת 2026 — מה אומרת ההיסטוריה על השנה שאחרי שנה שלילית",
+   "tone": "acc",
+   "url": "https://www.fool.com/investing/2027/01/01/nvidia-is-down-28-for-2026-heres-what-history-says-about-the-year-after-a-down-year/?.tsrc=rss",
    "auto": true
   },
   {
@@ -257,17 +124,80 @@
    "eff": {
     "CVX": "+"
    },
-   "impact": "שברון (CVX) נהנית מעליית מחירי הנפט, לפי הכתבה.",
-   "k": 2027010256,
-   "macro": "מחירי הנפט מושפעים ממלאי חיץ נמוך ומהתנודתיות הגיאופוליטית במזרח התיכון.",
-   "src": "Yahoo Finance",
-   "sum": "הנפט נסחר עם מלאי חיץ קטן, וברנט זינקה ב-7% בסיום 2026. שברון נסחרת ב-215.87 דולר (+1.29%) ביום 31.12.",
+   "impact": "שברון (CVX) נהנית מעלייה במחירי הנפט; חברות טכנולוגיה ורכיבים רגישים לסיכון גיאופוליטי בתיק עשויות להיות מושפעות מתנודתיות שוק רחבה.",
+   "k": 2027010258,
+   "macro": "מתיחות גיאופוליטית במזרח התיכון מעלה את פרמיית הסיכון בשוק האנרגיה ועלולה להשפיע על מצב הריבית והאינפלציה.",
+   "src": "Investing.com",
+   "sum": "דיווחים על התקפות מחודשות על איראן מעלים את מחירי הנפט, לאחר שברנט זינקה ב-7% בסוף 2026 לפי ידיעות קודמות. שברון נסחרה ב-215.87 דולר ב-31.12 עם עלייה של 1.29%.",
    "t": [
     "CVX"
    ],
-   "title": "הנפט מסיים את 2026 עם ״מלאי חיץ קטן״, כשברנט זינקה ב-7%",
+   "title": "התקפות מחודשות על איראן מעלות לחץ לעלייה במחירי הנפט",
+   "tone": "warn",
+   "url": "https://www.investing.com/news/commodities-news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices-5109730",
+   "auto": true
+  },
+  {
+   "cat": "אנרגיה",
+   "d": "02.01.2027",
+   "eff": {
+    "BE": "-",
+    "CEG": "±",
+    "VRT": "±"
+   },
+   "impact": "בלום אנרג'י (BE) עצמה, ובצד זה גם קונסטליישן אנרג'י (CEG) וורטיב (VRT) שנסחרות על אותו נרטיב חשמל למרכזי נתונים.",
+   "k": 2027010259,
+   "macro": "מניות אנרגיה ותשתיות חשמל שנשענות על ביקוש מרכזי הנתונים של AI נעות בסנכרון עם מגמת שוק הטכנולוגיה.",
+   "src": "Yahoo Finance",
+   "sum": "מניית בלום אנרג'י ירדה יותר מהשוק הרחב ב-31.12, ונסגרה ב-205.54 דולר בירידה של 2.29%. הכותרת עוסקת בסיבות לירידה החדה יחסית.",
+   "t": [
+    "BE",
+    "CEG",
+    "VRT"
+   ],
+   "title": "למה מניית בלום אנרג'י (BE) ירדה יותר מהשוק הרחב",
+   "tone": "acc",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-bloom-energy-fell-220004229.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "זיכרון",
+   "d": "02.01.2027",
+   "eff": {
+    "MU": "±",
+    "SNDK": "±"
+   },
+   "impact": "מיקרון (MU) ו-סנדיסק (SNDK) רגישות לאותו מחזור זיכרון ולמחירי DRAM ו-NAND; ירידה בשווי ההוגן של יצרנית מתחרה משקפת ספקנות לגבי המחזור.",
+   "k": 2027010260,
+   "macro": "שוק הזיכרון מושפע מביקוש מרכזי נתונים ומהגבלות יצוא, וחלק מהדיווחים מדברים על סיכון למחזור ירידות.",
+   "src": "Yahoo Finance",
+   "sum": "אנליסטים מפרסמים הערכות שווי הוגן מעודכנות למניית SK hynix, עם הורדה מתונה ודעות חלוקות. מניית מיקרון נסחרה ב-680.03 דולר ב-31.12 עם ירידה של 2.61%.",
+   "t": [
+    "MU",
+    "SNDK"
+   ],
+   "title": "מניית SK hynix: הורדה מתונה בשווי ההוגן, אנליסטים חלוקים",
+   "tone": "warn",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-kose-a000660-stock-231329923.html?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "לוגיסטיקה",
+   "d": "02.01.2027",
+   "eff": {
+    "AMZN": "+"
+   },
+   "impact": "אמזון (AMZN) עצמה; הכותרת עוסקת בהרחבת פעילות הלוגיסטיקה והאוטומציה של החברה.",
+   "k": 2027010261,
+   "macro": "אוטומציה ובינה מלאכותית בלוגיסטיקה ממשיכה להיות מגמה מרכזית בשוק הצרכנות והענן.",
+   "src": "Yahoo Finance",
+   "sum": "אמזון החלה בניסויי משלוח באמצעות רובוטים באוסטין, טקסס. מניית אמזון נסגרה ב-270.02 דולר ב-31.12 עם ירידה של 0.67%.",
+   "t": [
+    "AMZN"
+   ],
+   "title": "אמזון מתחילה ניסויי משלוח באמצעות רובוטים באוסטין",
    "tone": "pos",
-   "url": "https://www.tikr.com/blog/oil-ends-2026-with-little-stock-buffer-as-brent-jumps-7-thats-good-news-for-exxon?ref=yahoofinance&tlnk=yf-270101-r76g2cwv&.tsrc=rss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-starts-delivery-001018241.html?.tsrc=rss",
    "auto": true
   }
  ]

@@ -505,6 +505,20 @@
    "targets": [
     "usco:ANT"
    ]
+  },
+  "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html": {
+   "day": "02.01.2027",
+   "title": "טראמפ אומר שארצות הברית תקפה את איראן מהאוויר",
+   "targets": [
+    "usco:CVX"
+   ]
+  },
+  "https://www.tikr.com/blog/warning-for-nvidia-investors-not-a-single-analyst-has-cut-its-2028-revenue-forecast-per-cameron-dawson?ref=yahoofinance&tlnk=yf-270101-5h2mh6hg&.tsrc=rss": {
+   "day": "02.01.2027",
+   "title": "לדעת קמרון דוסון: \"אף אנליסט אחד\" לא קיצץ את תחזית ההכנסות של אנבידיה לשנת 2028",
+   "targets": [
+    "usco:NVDA (ללא שינוי)"
+   ]
   }
  },
  "sections": {
@@ -533,9 +547,18 @@
   "usco:AMD": "2027-01-01T09:10+02:00",
   "usco:ORCL": "2027-01-01T08:28+02:00",
   "ilco:TEVA": "2026-12-30T08:28+02:00",
-  "usco:ANT": "2027-01-01T20:27+02:00"
+  "usco:ANT": "2027-01-01T20:27+02:00",
+  "usco:CVX": "2027-01-02T08:25+02:00"
  },
  "log": [
+  {
+   "at": "2027-01-02T08:25+02:00",
+   "updated": [
+    "CVX: 1 שורות בציר"
+   ],
+   "events": 2,
+   "calls_left": 6
+  },
   {
    "at": "2027-01-02T00:06+02:00",
    "events": 0,
