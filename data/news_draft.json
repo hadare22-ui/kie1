@@ -1,17 +1,17 @@
 {
  "log": {
-  "generated": "2027-01-02T08:25+02:00",
+  "generated": "2027-01-02T15:28+02:00",
   "model": "claude-haiku-5-5",
   "usage": [
    {
-    "input_tokens": 3225,
+    "input_tokens": 3332,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 4325,
+    "output_tokens": 4258,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -20,14 +20,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 812,
+    "input_tokens": 1276,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 555,
+    "output_tokens": 1398,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -36,14 +36,14 @@
     "speed": "standard"
    },
    {
-    "input_tokens": 10594,
+    "input_tokens": 10729,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
      "ephemeral_1h_input_tokens": 0
     },
-    "output_tokens": 2492,
+    "output_tokens": 2641,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
@@ -52,12 +52,10 @@
     "speed": "standard"
    }
   ],
-  "errors": [
-   "main item duplicate: אנתרופיק: Claude שלחה בשוגג נתוני משתמש לצד שלישי"
-  ],
+  "errors": [],
   "rejected": 0,
-  "items_collected": 269,
-  "items": 266,
+  "items_collected": 270,
+  "items": 267,
   "model_turn": true,
   "il_items": {
    "LUMI": 6,
@@ -78,126 +76,147 @@
    "NWMD": 0
   },
   "links": {
-   "checked": 8,
+   "checked": 14,
    "dead": 0,
    "replaced": 0,
    "dropped": 1,
    "hidden": 0,
-   "blocked": [
-    "investing.com"
-   ]
+   "blocked": []
   },
-  "main_items": 5,
+  "main_items": 6,
   "pruned": []
  },
  "main": [
-  {
-   "cat": "שבבים",
-   "d": "02.01.2027",
-   "eff": {
-    "NVDA": "±",
-    "TSM": "±",
-    "CRWV": "±",
-    "NBIS": "±",
-    "AMD": "±"
-   },
-   "impact": "אנבידיה עצמה, וכן מניות שבבים ותשתיות AI בתיק כמו TSM, CRWV, NBIS ו-AMD, שמושפעות ממצב הסנטימנט סביב מובילת שוק שבבי ה-AI.",
-   "k": 2027010257,
-   "macro": "ירידת מובילי שוק הטכנולוגיה בסוף השנה מתרחשת על רקע שאלות סביב תזרים הביקוש לשבבי AI ומרכזי נתונים.",
-   "src": "Yahoo Finance",
-   "sum": "מניית אנבידיה סיימה את 2026 בירידה של 28%, ומאמר בפול מנתח את הביצועים ההיסטוריים של מניות לאחר שנה שלילית. המניה נסגרה ב-134.85 דולר ב-31.12 עם ירידה יומית של 1.33%.",
-   "t": [
-    "NVDA",
-    "TSM",
-    "CRWV",
-    "NBIS",
-    "AMD"
-   ],
-   "title": "אנבידיה ירדה ב-28% מתחילת 2026 — מה אומרת ההיסטוריה על השנה שאחרי שנה שלילית",
-   "tone": "acc",
-   "url": "https://www.fool.com/investing/2027/01/01/nvidia-is-down-28-for-2026-heres-what-history-says-about-the-year-after-a-down-year/?.tsrc=rss",
-   "auto": true
-  },
   {
    "cat": "אנרגיה",
    "d": "02.01.2027",
    "eff": {
     "CVX": "+"
    },
-   "impact": "שברון (CVX) נהנית מעלייה במחירי הנפט; חברות טכנולוגיה ורכיבים רגישים לסיכון גיאופוליטי בתיק עשויות להיות מושפעות מתנודתיות שוק רחבה.",
-   "k": 2027010258,
-   "macro": "מתיחות גיאופוליטית במזרח התיכון מעלה את פרמיית הסיכון בשוק האנרגיה ועלולה להשפיע על מצב הריבית והאינפלציה.",
-   "src": "Investing.com",
-   "sum": "דיווחים על התקפות מחודשות על איראן מעלים את מחירי הנפט, לאחר שברנט זינקה ב-7% בסוף 2026 לפי ידיעות קודמות. שברון נסחרה ב-215.87 דולר ב-31.12 עם עלייה של 1.29%.",
+   "impact": "שברון (CVX) נהנית מעליית מחירי הנפט; מניות טכנולוגיה וצמיחה בתיק עלולות להיפגע מלחץ מאקרו ומאי-ודאות גיאופוליטית.",
+   "k": 2027010262,
+   "macro": "הסלמה צבאית במזרח התיכון מעלה את פרמיית הסיכון בשווקי האנרגיה ומשפיעה על תנודתיות השווקים בכלל.",
+   "src": "CNBC",
+   "sum": "ארה״ב ביצעה תקיפות אוויריות נגד איראן, ואנליסטים מעריכים שמחירי הנפט עשויים לחזור לרמה של מעל 100 דולר לחבית. מניית שברון (CVX) עלתה ב-1.29% ביום המסחר האחרון של 2026.",
    "t": [
     "CVX"
    ],
-   "title": "התקפות מחודשות על איראן מעלות לחץ לעלייה במחירי הנפט",
+   "title": "אנליסטים: מחירי הנפט עשויים לחזור מעל 100 דולר על רקע תקיפות אמריקאיות באיראן",
    "tone": "warn",
-   "url": "https://www.investing.com/news/commodities-news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices-5109730",
+   "url": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html",
    "auto": true
   },
   {
-   "cat": "אנרגיה",
+   "cat": "מאקרו",
    "d": "02.01.2027",
    "eff": {
-    "BE": "-",
-    "CEG": "±",
-    "VRT": "±"
+    "DXYZ": "±"
    },
-   "impact": "בלום אנרג'י (BE) עצמה, ובצד זה גם קונסטליישן אנרג'י (CEG) וורטיב (VRT) שנסחרות על אותו נרטיב חשמל למרכזי נתונים.",
-   "k": 2027010259,
-   "macro": "מניות אנרגיה ותשתיות חשמל שנשענות על ביקוש מרכזי הנתונים של AI נעות בסנכרון עם מגמת שוק הטכנולוגיה.",
+   "impact": "קרן Destiny Tech100 (DXYZ) נחשפת לשתי החברות, ולכן ההשוואה רלוונטית לאחזקותיה; אנתרופיק (ANT) עצמה מופיעה בתיק כחברה נסחרת.",
+   "k": 2027010263,
+   "macro": "שוק ההנפקות של חברות טכנולוגיה מתמקד בשאלה אילו חברות צמיחה יציגו תשואה טובה יותר בשנה הבאה.",
    "src": "Yahoo Finance",
-   "sum": "מניית בלום אנרג'י ירדה יותר מהשוק הרחב ב-31.12, ונסגרה ב-205.54 דולר בירידה של 2.29%. הכותרת עוסקת בסיבות לירידה החדה יחסית.",
+   "sum": "כתבה משווה בין אנתרופיק לבין SpaceX כבחירות להשקעה לשנת 2027, לאחר שתיהן הונפקו במהלך 2026. אנתרופיק נסחרת במחיר של 144.70 דולר לאחר ירידה של 5.65% ביום המסחר האחרון.",
    "t": [
-    "BE",
-    "CEG",
-    "VRT"
+    "DXYZ"
    ],
-   "title": "למה מניית בלום אנרג'י (BE) ירדה יותר מהשוק הרחב",
+   "title": "השוואה בין שתי הנפקות הגדולות של 2026: אנתרופיק מול SpaceX",
    "tone": "acc",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-bloom-energy-fell-220004229.html?.tsrc=rss",
+   "url": "https://www.fool.com/investing/2027/01/02/anthropic-vs-spacex-which-2026-ipo-is-the-best-pick-for-2027/?.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "ענן",
+   "d": "02.01.2027",
+   "eff": {
+    "GOOG": "-",
+    "DXYZ": "-"
+   },
+   "impact": "אלפאבית (GOOG) חשופה לסיכון שהעסקה תיפגע; קרן DXYZ מושפעת מאחזקותיה באנתרופיק.",
+   "k": 2027010264,
+   "macro": "בחינה רגולטורית ומשפטית של חברות AI מגבירה את אי-הוודאות בשוק ומשפיעה על הערכות השווי של החברות בתחום.",
+   "src": "Yahoo Finance",
+   "sum": "דיווחים מציינים בעיות משפטיות משמעותיות אצל אנתרופיק, שמעמידות תחת בחינה את עסקת הענן בשווי 121.3 מיליארד דולר עם אלפאבית. מניית אנתרופיק ירדה ב-5.65% ביום המסחר האחרון של 2026.",
+   "t": [
+    "GOOG",
+    "DXYZ"
+   ],
+   "title": "״בלגן משפטי אדיר״ של אנתרופיק מעמיד את עסקת הענן של אלפאבית בשווי 121.3 מיליארד דולר תחת בחינה",
+   "tone": "warn",
+   "url": "https://www.tikr.com/blog/anthropics-massive-legal-mess-puts-alphabets-121-3-billion-cloud-deal-under-scrutiny?ref=yahoofinance&tlnk=yf-270102-9mwf2gm6&.tsrc=rss",
+   "auto": true
+  },
+  {
+   "cat": "שבבים",
+   "d": "02.01.2027",
+   "eff": {
+    "NVDA": "+",
+    "AMD": "±",
+    "AVGO": "±"
+   },
+   "impact": "אנבידיה (NVDA) מושפעת ישירות מההודעה; מניות שבבים אחרות בתיק כמו AMD ו-AVGO עשויות לזוז בעקבותיה.",
+   "k": 2027010265,
+   "macro": "מניות השבבים נשארות מרכז הדיון בשוק ה-AI, והודעות של אישים מובילים משפיעות על מצב הרוח במגזר.",
+   "src": "Yahoo Finance",
+   "sum": "מאסק פרסם הודעה שנחשבת לחיובית עבור משקיעי אנבידיה, בלי פירוט נוסף בכותרת. מניית אנבידיה נסחרה ב-134.85 דולר ביום המסחר האחרון, לאחר ירידה של 1.33%.",
+   "t": [
+    "NVDA",
+    "AMD",
+    "AVGO"
+   ],
+   "title": "אילון מאסק הודיע על חדשות מצוינות למשקיעים במניית אנבידיה",
+   "tone": "pos",
+   "url": "https://www.fool.com/investing/2027/01/01/elon-musk-just-delivered-fantastic-news-for-nvidia-stock-investors/?.tsrc=rss",
    "auto": true
   },
   {
    "cat": "זיכרון",
    "d": "02.01.2027",
    "eff": {
-    "MU": "±",
-    "SNDK": "±"
+    "MU": "+",
+    "SNDK": "+",
+    "SKHY": "+",
+    "ANT": "-"
    },
-   "impact": "מיקרון (MU) ו-סנדיסק (SNDK) רגישות לאותו מחזור זיכרון ולמחירי DRAM ו-NAND; ירידה בשווי ההוגן של יצרנית מתחרה משקפת ספקנות לגבי המחזור.",
-   "k": 2027010260,
-   "macro": "שוק הזיכרון מושפע מביקוש מרכזי נתונים ומהגבלות יצוא, וחלק מהדיווחים מדברים על סיכון למחזור ירידות.",
+   "impact": "מיקרון (MU) נהנית מהרווחים החזקים בתחום הזיכרון; סנדיסק (SNDK) וסקהיניקס (SKHY) נמצאות באותו מגזר, ואנתרופיק (ANT) מושפעת מההשוואה.",
+   "k": 2027010266,
+   "macro": "ביקוש הזיכרון הנובע מבניית תשתיות AI הופך את יצרניות הזיכרון לאחד המגזרים הרווחיים ביותר בשוק.",
    "src": "Yahoo Finance",
-   "sum": "אנליסטים מפרסמים הערכות שווי הוגן מעודכנות למניית SK hynix, עם הורדה מתונה ודעות חלוקות. מניית מיקרון נסחרה ב-680.03 דולר ב-31.12 עם ירידה של 2.61%.",
+   "sum": "צ׳מת׳ פאליהפיטיה טען שהרווחים של יצרניות הזיכרון עולים על סך יצירת השווי של אנתרופיק, והרווחים של מיקרון תומכים בטענה. מניית מיקרון נסחרה ב-680.03 דולר לאחר ירידה של 2.61%.",
    "t": [
     "MU",
-    "SNDK"
+    "SNDK",
+    "SKHY",
+    "ANT"
    ],
-   "title": "מניית SK hynix: הורדה מתונה בשווי ההוגן, אנליסטים חלוקים",
-   "tone": "warn",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-kose-a000660-stock-231329923.html?.tsrc=rss",
+   "title": "הרווחים של יצרניות הזיכרון עולים על יצירת השווי של אנתרופיק, לפי פאליהפיטיה; רווחי מיקרון מאשרים",
+   "tone": "pos",
+   "url": "https://www.tikr.com/blog/memory-makers-gains-exceed-the-total-market-cap-creation-of-anthropic-per-chamath-palihapitiya-microns-profits-back-him-up?ref=yahoofinance&tlnk=yf-270101-fv8r25cv&.tsrc=rss",
    "auto": true
   },
   {
-   "cat": "לוגיסטיקה",
+   "cat": "רגולציה",
    "d": "02.01.2027",
    "eff": {
-    "AMZN": "+"
+    "GOOG": "-",
+    "META": "-",
+    "ANT": "-",
+    "DXYZ": "-"
    },
-   "impact": "אמזון (AMZN) עצמה; הכותרת עוסקת בהרחבת פעילות הלוגיסטיקה והאוטומציה של החברה.",
-   "k": 2027010261,
-   "macro": "אוטומציה ובינה מלאכותית בלוגיסטיקה ממשיכה להיות מגמה מרכזית בשוק הצרכנות והענן.",
-   "src": "Yahoo Finance",
-   "sum": "אמזון החלה בניסויי משלוח באמצעות רובוטים באוסטין, טקסס. מניית אמזון נסגרה ב-270.02 דולר ב-31.12 עם ירידה של 0.67%.",
+   "impact": "אלפאבית (GOOG) ומטא (META) נושאות בעלויות ציות ובסיכון רגולטורי; אנתרופיק (ANT) וקרן DXYZ חשופות לאותו סיכון.",
+   "k": 2027010267,
+   "macro": "הרגולציה על בינה מלאכותית מתהדקת בארה״ב ברמה המדינתית, ומוסיפה עלויות ציות לחברות הטכנולוגיה הגדולות.",
+   "src": "CNBC",
+   "sum": "חוק RAISE של מדינת ניו יורק נכנס לתוקף ב-1 בינואר 2027 וחל על חברות AI מובילות, כולל OpenAI, אנתרופיק, גוגל ומטא. החוק מחייב דיווח על אירועי בטיחות בינה מלאכותית.",
    "t": [
-    "AMZN"
+    "GOOG",
+    "META",
+    "ANT",
+    "DXYZ"
    ],
-   "title": "אמזון מתחילה ניסויי משלוח באמצעות רובוטים באוסטין",
-   "tone": "pos",
-   "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-starts-delivery-001018241.html?.tsrc=rss",
+   "title": "OpenAI, אנתרופיק, גוגל, מטא וחברות AI נוספות יהיו כפופות לחוק RAISE של ניו יורק מ-1 בינואר",
+   "tone": "warn",
+   "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
    "auto": true
   }
  ]
